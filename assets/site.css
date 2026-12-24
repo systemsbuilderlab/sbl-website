@@ -2824,3 +2824,7 @@ input:focus-visible+.cf-box,.cf-pill input:focus-visible+span{outline:2px solid 
 @media (max-width:520px){.ab-vals{grid-template-columns:1fr}}
 .ab-tm h3{color:#1d1d1f}
 .ab-nums{padding-top:56px!important}
+
+/* v6.79 launch: unconfirmed-text highlight and preview bar off */
+.tbc,.tile.ab .tbc{background:none;padding:0;box-shadow:none;border-radius:0;color:inherit}
+.preview-bar{display:none}
