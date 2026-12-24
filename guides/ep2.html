@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>คู่มือฟรี EP2 สร้างระบบอัตโนมัติด้วย Claude Code ทีละขั้น (ภาษาไทย) | System Builder Lab</title>
+<meta name="description" content="คู่มือภาษาไทยฟรี: ใช้ Claude Code ใน VS Code สร้างระบบทำจดหมายข่าว (newsletter) อัตโนมัติชิ้นแรก ตั้งแต่ติดตั้งจนส่งอีเมลได้ ไม่ต้องมีพื้นฐานเขียนโปรแกรม อัปเดตธันวาคม 2569">
+<link rel="canonical" href="https://systemsbuilderlab.com/guides/ep2">
+
+<link rel="alternate" hreflang="th" href="https://systemsbuilderlab.com/guides/ep2">
+
+<link rel="alternate" hreflang="x-default" href="https://systemsbuilderlab.com/guides/ep2">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="System Builder Lab">
+<meta property="og:locale" content="th_TH">
+<meta property="og:title" content="คู่มือ EP2 — สร้างระบบอัตโนมัติด้วย Claude Code">
+<meta property="og:description" content="คู่มือภาษาไทยฟรี: ใช้ Claude Code ใน VS Code สร้างระบบทำจดหมายข่าว (newsletter) อัตโนมัติชิ้นแรก ตั้งแต่ติดตั้งจนส่งอีเมลได้ ไม่ต้องมีพื้นฐานเขียนโปรแกรม อัปเดตธันวาคม 2569">
+<meta property="og:url" content="https://systemsbuilderlab.com/guides/ep2">
+<meta name="theme-color" content="#fafafc">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="preload" href="../assets/fonts/noto-sans-thai-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css?v=45cf0f13">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"หน้าแรก","item":"https://systemsbuilderlab.com/"},{"@type":"ListItem","position":2,"name":"คู่มือ EP2","item":"https://systemsbuilderlab.com/guides/ep2"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"ใช้ Windows ได้ไหม","acceptedAnswer":{"@type":"Answer","text":"ได้ VS Code และ Claude Code ใช้ได้ทั้ง Mac และ Windows ขั้นตอนเหมือนกัน ต่างแค่ปุ่มลัด ใช้ Ctrl แทน Cmd"}},{"@type":"Question","name":"ทั้งหมดนี้มีค่าใช้จ่ายเท่าไหร่","acceptedAnswer":{"@type":"Answer","text":"แผน Claude Pro 20 ดอลลาร์ต่อเดือน เติม Anthropic API เริ่มต้นประมาณ 5 ดอลลาร์ ส่วน VS Code, Tavily, Cloudinary และ Google Cloud ใช้แผนฟรีได้สำหรับระบบนี้"}},{"@type":"Question","name":"Claude ทำผิด หรือแก้ไฟล์เสีย ทำยังไง","acceptedAnswer":{"@type":"Answer","text":"บอก Claude ตรง ๆ ว่าผลที่ได้ผิดยังไง Claude จะหาสาเหตุและแก้ให้ ถ้าอยากย้อนกลับ ให้บอกว่า “ย้อนการแก้ไขล่าสุด” และควรเริ่มงานใหม่ในโหมด Plan เสมอ จะได้เห็นแผนก่อน Claude ลงมือ"}},{"@type":"Question","name":"ต้องอ่านโค้ดที่ Claude เขียนเป็นไหม","acceptedAnswer":{"@type":"Answer","text":"ไม่ต้อง แต่ควรอ่านไฟล์ใน workflows/ ซึ่งเป็นภาษาธรรมดา จะรู้ว่าระบบทำอะไรบ้าง ถ้าสงสัยตรงไหน ถาม Claude ให้อธิบายเป็นภาษาไทยได้"}}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">ข้ามไปเนื้อหา</a>
+<div class="preview-bar" role="note"><b>Preview v6</b> · ข้อความพื้นเหลือง <span class="tbc">แบบนี้</span> ต้องยืนยันก่อนขึ้นเว็บจริง</div>
+<header class="gnav">
+  <nav class="gnav-in" aria-label="เมนูหลัก">
+    <ul class="gnav-list">
+      <li class="logo"><a class="gnav-link gnav-logo" href="../index.html" aria-label="System Builder Lab"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M23 9.5H13.3a3.25 3.25 0 0 0 0 6.5h5.4a3.25 3.25 0 0 1 0 6.5H9" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/></svg><span class="wm" aria-hidden="true">System Builder Lab</span></a></li>
+      <li class="d"><a class="gnav-link" href="../services/consulting.html">ที่ปรึกษา</a></li><li class="d"><a class="gnav-link" href="../workshop.html" data-fly="fly-learn" aria-expanded="false" aria-controls="fly-learn">เวิร์กช็อป Claude</a></li><li class="d"><a class="gnav-link" href="../services/database.html" data-fly="fly-services" aria-expanded="false" aria-controls="fly-services">ระบบหลังบ้าน</a></li><li class="d"><a class="gnav-link" href="../services/automation.html" data-fly="fly-services" aria-expanded="false" aria-controls="fly-services">ระบบอัตโนมัติ</a></li><li class="d"><a class="gnav-link" href="../services/website.html" data-fly="fly-services" aria-expanded="false" aria-controls="fly-services">เว็บไซต์</a></li><li class="d"><a class="gnav-link" href="../services/server.html" data-fly="fly-services" aria-expanded="false" aria-controls="fly-services">เซิร์ฟเวอร์</a></li><li class="d"><a class="gnav-link" href="../blog/index.html" data-fly="fly-learn" aria-expanded="false" aria-controls="fly-learn">บล็อก</a></li><li class="d"><a class="gnav-link" href="../about.html">เกี่ยวกับเรา</a></li><li class="d"><a class="gnav-link" href="../contact.html">ติดต่อ</a></li>
+      <li class="d"><a class="gnav-link gnav-lang" href="../en/index.html" hreflang="en" lang="en" aria-label="English version"><b>TH</b>&nbsp;/&nbsp;EN</a></li>
+      <li><a class="gnav-link gnav-icon" href="../contact.html" aria-label="คุยทาง LINE"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.2c3.5 0 6.3 2.2 6.3 5s-2.8 5-6.3 5c-.6 0-1.2-.1-1.8-.2L3 13.6l.8-2.6C2.5 10 1.7 8.7 1.7 7.2c0-2.8 2.8-5 6.3-5z" stroke-linejoin="round"/></svg></a></li>
+      <li><button class="gnav-link gnav-burger" aria-label="เปิดเมนู" aria-expanded="false" aria-controls="mnav"><span></span></button></li>
+    </ul>
+  </nav>
+  <div class="flyout" id="fly-services"><div class="flyout-in"><div class="group big"><h3>บริการทั้งหมด</h3><a href="../services/consulting.html">ที่ปรึกษาระบบและ AI</a><a href="../services/database.html">ระบบหลังบ้าน (ฐานข้อมูล)</a><a href="../services/automation.html">ระบบอัตโนมัติและ AI</a><a href="../services/website.html">เว็บไซต์</a><a href="../services/server.html">เซิร์ฟเวอร์ของคุณเอง</a></div><div class="group small"><h3>เลือกบริการ</h3><a href="../services/index.html">บริการทั้งหมด</a><a href="../services/index.html#compare">เปรียบเทียบแพ็กเกจ</a><a href="../about.html#how">วิธีทำงานกับเรา</a><a href="../services/index.html#faq">คำถามที่พบบ่อย</a></div><div class="group small"><h3>ธุรกิจที่เราช่วย</h3><a href="../services/index.html#shop">ร้านค้าออนไลน์</a><a href="../services/index.html#clinic">คลินิกและบริการ</a><a href="../services/index.html#food">ร้านอาหารและคาเฟ่</a><a href="../services/index.html#b2b">ขายส่งและ B2B</a></div></div></div>
+  <div class="flyout" id="fly-learn"><div class="flyout-in"><div class="group big"><h3>เรียนรู้</h3><a href="../workshop.html">เวิร์กช็อป Claude</a><a href="../guides.html">คู่มือฟรี</a><a href="../blog/index.html">บล็อก</a></div><div class="group small"><h3>คู่มือ</h3><a href="../guides/ep1.html">EP1 รู้จัก Claude</a><a href="../guides/ep2.html">EP2 สร้างระบบอัตโนมัติ</a><a href="../guides.html#ep3">EP3 เซิร์ฟเวอร์ของคุณเอง</a></div><div class="group small"><h3>ชุมชน</h3><a href="https://www.facebook.com/systemsbuilderlab">Facebook</a><a href="https://www.tiktok.com/@systemsbuilderlab">TikTok</a></div></div></div>
+</header>
+<div class="curtain" aria-hidden="true"></div>
+<nav class="mnav" id="mnav" aria-label="เมนูมือถือ">
+  <a href="../services/consulting.html">ที่ปรึกษา</a><a href="../workshop.html">เวิร์กช็อป Claude</a><a href="../services/database.html">ระบบหลังบ้าน</a><a href="../services/automation.html">ระบบอัตโนมัติ</a><a href="../services/website.html">เว็บไซต์</a><a href="../services/server.html">เซิร์ฟเวอร์</a><a href="../blog/index.html">บล็อก</a><a href="../about.html">เกี่ยวกับเรา</a><a href="../contact.html">ติดต่อ</a>
+  <h3>คุยทาง LINE</h3><div class="sub"><a href="https://line.me/R/ti/p/@systemsbuilderlab">LINE @systemsbuilderlab</a><a href="../en/index.html" lang="en">English</a></div>
+</nav>
+<div class="po-prog" aria-hidden="true"></div>
+<main id="main">
+  <article class="gd-flow">
+    <header class="po-head">
+      <nav class="po-crumb" aria-label="breadcrumb"><a href="../index.html">หน้าแรก</a><span aria-hidden="true">›</span><span>คู่มือฟรี</span></nav>
+      <span class="po-cat">คู่มือฟรี · ลงมือทำ</span>
+      <h1>สร้างระบบอัตโนมัติ <span class="nw">ด้วย Claude Code</span></h1>
+      <p class="po-lede">จากศูนย์จนได้ระบบชิ้นแรกที่ใช้งานได้จริง: บอกหัวข้อหนึ่งประโยค แล้วระบบค้นข้อมูล เขียนจดหมายข่าว ทำกราฟ จัดหน้าตาตามแบรนด์ และส่งเข้าอีเมลให้ ไม่ต้องมีพื้นฐานเขียนโปรแกรม</p>
+      <div class="po-meta"><svg class="po-av" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M23 9.5H13.3a3.25 3.25 0 0 0 0 6.5h5.4a3.25 3.25 0 0 1 0 6.5H9" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/></svg><div><b>ทีม System Builder Lab</b><time datetime="2026-12-17">อัปเดต 17 ธันวาคม 2569</time> · อ่าน 22 นาที</div></div>
+    </header>
+
+    <div class="gd-cover">
+      <div class="gd-cover-in">
+        <div>
+          <ul>
+            <li>เข้าใจก่อนลงมือ: ระบบ agentic, WAT และ MCP</li>
+            <li>ติดตั้ง VS Code และ Claude Code แล้วเปิดโปรเจกต์แรก</li>
+            <li>วางแผนกับ Claude แล้วให้ Claude สร้างระบบ</li>
+            <li>ใส่ API key ทดสอบ และส่งจดหมายข่าวเข้าอีเมล</li>
+            <li>ให้ระบบทำงานเองตามเวลา และเก่งขึ้นทุกครั้งที่ใช้</li>
+          </ul>
+          <div class="gd-dl"><a class="btn" href="../guides/ep2.pdf" download>ดาวน์โหลด PDF</a><a class="btn secondary" href="#ch1">เริ่มอ่าน</a></div>
+          <p class="gd-asof">ชื่อเมนู ราคา และฟีเจอร์ ณ ธันวาคม 2569 ซึ่งเปลี่ยนได้ ถ้าหน้าจอไม่ตรงกับคู่มือ ดูแหล่งข้อมูลท้ายคู่มือ หรือถาม Claude ได้เลย</p>
+        </div>
+        <div class="gd-book"><div class="book nx nx2 big" aria-hidden="true"><svg class="nx-art" viewBox="0 0 200 300" preserveAspectRatio="xMidYMid slice"><g fill="#fff"><circle cx="47.2" cy="30.9" r="1.1" opacity="0.59"/><circle cx="18.0" cy="5.9" r="0.8" opacity="0.78"/><circle cx="153.0" cy="66.6" r="0.8" opacity="0.47"/><circle cx="34.5" cy="31.9" r="0.6" opacity="0.87"/><circle cx="5.1" cy="192.2" r="0.8" opacity="0.78"/><circle cx="38.7" cy="93.0" r="0.8" opacity="0.35"/><circle cx="121.2" cy="201.5" r="0.6" opacity="0.41"/><circle cx="94.7" cy="26.8" r="0.8" opacity="0.30"/><circle cx="58.4" cy="211.5" r="0.8" opacity="0.81"/><circle cx="101.7" cy="124.2" r="0.8" opacity="0.56"/><circle cx="32.3" cy="91.5" r="0.4" opacity="0.35"/><circle cx="92.5" cy="299.2" r="1.1" opacity="0.72"/><circle cx="29.0" cy="202.1" r="0.4" opacity="0.55"/><circle cx="40.5" cy="189.8" r="0.8" opacity="0.41"/><circle cx="87.2" cy="176.6" r="0.6" opacity="0.84"/><circle cx="20.2" cy="18.5" r="0.6" opacity="0.47"/><circle cx="116.4" cy="258.6" r="0.4" opacity="0.50"/><circle cx="35.5" cy="137.7" r="0.4" opacity="0.51"/><circle cx="16.5" cy="289.3" r="0.8" opacity="0.74"/><circle cx="192.0" cy="5.5" r="0.8" opacity="0.49"/><circle cx="30.6" cy="195.6" r="0.4" opacity="0.48"/><circle cx="38.3" cy="133.2" r="0.6" opacity="0.45"/><circle cx="119.8" cy="47.7" r="0.4" opacity="0.52"/><circle cx="91.0" cy="109.6" r="0.8" opacity="0.90"/><circle cx="114.3" cy="131.8" r="0.6" opacity="0.55"/><circle cx="41.6" cy="17.8" r="0.4" opacity="0.74"/><circle cx="119.1" cy="291.2" r="0.4" opacity="0.63"/><circle cx="116.5" cy="96.4" r="0.4" opacity="0.37"/><circle cx="105.8" cy="232.1" r="1.1" opacity="0.69"/><circle cx="40.1" cy="60.5" r="1.1" opacity="0.55"/><circle cx="7.4" cy="126.4" r="0.6" opacity="0.69"/><circle cx="85.6" cy="64.7" r="0.6" opacity="0.32"/><circle cx="50.9" cy="72.7" r="0.6" opacity="0.76"/><circle cx="83.4" cy="78.5" r="0.8" opacity="0.33"/><circle cx="185.6" cy="169.6" r="1.1" opacity="0.88"/><circle cx="130.6" cy="261.3" r="0.4" opacity="0.60"/><circle cx="18.6" cy="63.3" r="0.6" opacity="0.50"/><circle cx="131.4" cy="239.9" r="0.8" opacity="0.79"/><circle cx="105.6" cy="196.4" r="0.8" opacity="0.50"/><circle cx="78.4" cy="148.9" r="0.8" opacity="0.88"/><circle cx="133.7" cy="13.4" r="0.6" opacity="0.76"/><circle cx="53.9" cy="256.9" r="0.6" opacity="0.71"/><circle cx="92.9" cy="141.7" r="1.1" opacity="0.86"/><circle cx="43.7" cy="1.0" r="0.6" opacity="0.31"/><circle cx="175.3" cy="34.8" r="1.1" opacity="0.83"/><circle cx="110.1" cy="263.6" r="0.6" opacity="0.40"/><circle cx="121.7" cy="245.5" r="1.1" opacity="0.85"/><circle cx="87.9" cy="23.7" r="0.4" opacity="0.59"/><circle cx="172.9" cy="182.4" r="0.6" opacity="0.32"/><circle cx="15.9" cy="263.7" r="0.4" opacity="0.48"/><circle cx="69.4" cy="22.4" r="1.1" opacity="0.53"/><circle cx="157.5" cy="93.4" r="0.6" opacity="0.76"/><circle cx="171.1" cy="120.0" r="0.4" opacity="0.37"/><circle cx="124.2" cy="265.6" r="1.1" opacity="0.55"/><circle cx="142.2" cy="133.3" r="0.6" opacity="0.68"/><circle cx="185.9" cy="143.6" r="0.4" opacity="0.78"/><circle cx="33.5" cy="262.3" r="0.6" opacity="0.72"/><circle cx="65.3" cy="257.9" r="0.8" opacity="0.63"/><circle cx="180.8" cy="213.2" r="0.4" opacity="0.69"/><circle cx="24.2" cy="33.3" r="1.1" opacity="0.62"/><circle cx="104.1" cy="123.4" r="0.8" opacity="0.51"/><circle cx="153.3" cy="295.7" r="0.4" opacity="0.71"/><circle cx="121.9" cy="94.0" r="1.1" opacity="0.77"/><circle cx="113.7" cy="281.0" r="1.1" opacity="0.67"/><circle cx="88.4" cy="42.2" r="0.8" opacity="0.89"/><circle cx="68.0" cy="130.0" r="0.6" opacity="0.71"/><circle cx="124.4" cy="85.6" r="0.8" opacity="0.42"/><circle cx="158.8" cy="202.5" r="0.4" opacity="0.35"/><circle cx="129.1" cy="271.3" r="0.8" opacity="0.69"/><circle cx="65.3" cy="90.2" r="0.4" opacity="0.66"/></g><g fill="none" stroke="#9cc3ff" stroke-width="2.2"><rect x="38" y="80" width="124" height="86" rx="8"/><path d="M38 94h124" stroke-opacity=".6"/></g><g fill="#9cc3ff"><circle cx="48" cy="87" r="2.4"/><circle cx="56" cy="87" r="2.4"/><circle cx="64" cy="87" r="2.4"/></g><g stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none"><path d="M70 112l-14 13 14 13M130 112l14 13-14 13"/></g><line x1="100" y1="125" x2="115.1" y2="127.1" stroke="#f3a582" stroke-width="4.5" stroke-linecap="round"/><line x1="100" y1="125" x2="109.0" y2="132.0" stroke="#f3a582" stroke-width="4.5" stroke-linecap="round"/><line x1="100" y1="125" x2="105.1" y2="137.7" stroke="#f3a582" stroke-width="4.5" stroke-linecap="round"/><line x1="100" y1="125" x2="98.5" y2="135.5" stroke="#f3a582" stroke-width="4.5" stroke-linecap="round"/><line x1="100" y1="125" x2="90.6" y2="137.0" stroke="#f3a582" stroke-width="4.5" stroke-linecap="round"/><line x1="100" y1="125" x2="88.7" y2="129.6" stroke="#f3a582" stroke-width="4.5" stroke-linecap="round"/><line x1="100" y1="125" x2="87.2" y2="123.2" stroke="#f3a582" stroke-width="4.5" stroke-linecap="round"/><line x1="100" y1="125" x2="91.3" y2="118.2" stroke="#f3a582" stroke-width="4.5" stroke-linecap="round"/><line x1="100" y1="125" x2="94.6" y2="111.6" stroke="#f3a582" stroke-width="4.5" stroke-linecap="round"/><line x1="100" y1="125" x2="101.6" y2="113.3" stroke="#f3a582" stroke-width="4.5" stroke-linecap="round"/><line x1="100" y1="125" x2="108.4" y2="114.2" stroke="#f3a582" stroke-width="4.5" stroke-linecap="round"/><line x1="100" y1="125" x2="109.5" y2="121.2" stroke="#f3a582" stroke-width="4.5" stroke-linecap="round"/><g stroke="#9cc3ff" stroke-opacity=".5" stroke-width="1.5" fill="none"><path d="M100 166v18M60 184h80M60 184v10M100 184v10M140 184v10"/></g><g fill="#9cc3ff"><circle cx="60" cy="198" r="4"/><circle cx="100" cy="198" r="4"/><circle cx="140" cy="198" r="4"/></g></svg><small class="nx-au">SYSTEM BUILDER LAB</small><div class="nx-ti"><b>ระบบอัตโนมัติ</b><i>ด้วย CLAUDE CODE</i></div><span class="nx-ep">02</span></div></div>
+      </div>
+    </div>
+
+    <div class="po-body">
+      <nav class="po-toc" aria-label="ในคู่มือนี้"><details open><summary>ในคู่มือนี้</summary><a href="#ch1">ระบบ agentic ต่างจากระบบอัตโนมัติแบบเดิมยังไง</a><a href="#ch2">WAT: โครงสร้างที่ทำให้ระบบไม่พัง</a><a href="#ch3">API, API key และ MCP แบบเข้าใจง่าย</a><a href="#ch4">เตรียมเครื่อง: VS Code และ Claude Code</a><a href="#ch5">เปิดโปรเจกต์แรก และวาง CLAUDE.md</a><a href="#ch6">วางแผนกับ Claude แล้วให้ Claude สร้าง</a><a href="#ch7">ใส่ API key</a><a href="#ch8">ทดสอบครั้งแรก</a><a href="#ch9">ส่งจดหมายข่าวเข้าอีเมล</a><a href="#ch10">ให้ระบบทำงานเองตามเวลา</a><a href="#ch11">ยิ่งใช้ ระบบยิ่งดีขึ้น</a><a href="#ch12">ต่อยอดจากระบบแรก</a><a href="#sum">สรุป EP2</a></details></nav>
+      <div class="po-text">
+        <div class="po-sum"><b>ก่อนเริ่ม</b>
+          <ul>
+            <li>ควรอ่าน <a href="../guides/ep1.html">EP1 รู้จัก Claude</a> ก่อน จะเข้าใจคำว่าโมเดล, Claude Code และ VS Code</li>
+            <li>ต้องมีคอมพิวเตอร์ Mac หรือ Windows และบัญชี Claude แผน Pro ขึ้นไป</li>
+            <li>ใช้เวลาติดตั้งประมาณ 30 นาที และสร้างระบบแรกได้ในบ่ายเดียว</li>
+            <li>ระบบตัวอย่างคือจดหมายข่าว แต่วิธีคิดเดียวกันใช้สร้างระบบอื่นได้ทุกแบบ เช่น สรุปยอดขาย ตอบลูกค้า หรือทำรายงาน</li>
+          </ul>
+        </div>
+        <p>ข้อความที่ใช้สั่ง Claude ในคู่มือนี้ส่วนใหญ่เป็นภาษาอังกฤษ ก๊อปไปวางได้เลย หรือพิมพ์เป็นภาษาไทยก็ได้ Claude เข้าใจทั้งสองภาษา</p>
+        <figure class="gd-fig"><div class="fx-stage"><div class="fx-flow">
+          <div class="fx-step me"><i>1</i><b>คุณพิมพ์หัวข้อ</b><small>ประโยคเดียว</small></div><span class="fx-arr">→</span>
+          <div class="fx-step"><i>2</i><b>ค้นข้อมูล</b><small>Tavily</small></div><span class="fx-arr">→</span>
+          <div class="fx-step"><i>3</i><b>เขียนเนื้อหา</b><small>Claude</small></div><span class="fx-arr">→</span>
+          <div class="fx-step"><i>4</i><b>ทำกราฟ</b><small>โค้ด Python</small></div><span class="fx-arr">→</span>
+          <div class="fx-step"><i>5</i><b>จัดหน้า</b><small>ตามแบรนด์</small></div><span class="fx-arr">→</span>
+          <div class="fx-step"><i>6</i><b>ส่งอีเมล</b><small>Gmail</small></div>
+        </div></div><figcaption>ระบบที่จะสร้างในคู่มือนี้ เราทำแค่ขั้นที่ 1 ที่เหลือระบบทำเอง</figcaption></figure>
+
+        <p class="gd-part">ส่วนที่ 1 · เข้าใจก่อนลงมือ</p>
+        <p class="gd-k first">บทที่ 1</p>
+        <h2 class="gd-ch" id="ch1">ระบบ agentic ต่างจากระบบอัตโนมัติแบบเดิมยังไง</h2>
+        <p>ระบบอัตโนมัติแบบเดิม เช่น ที่ทำใน Make หรือ Zapier เราต้องคิดทุกขั้นเอง ลากต่อทีละกล่อง และคิดเผื่อทุกกรณีที่อาจพัง ถ้าพัง เราก็ต้องหาเองว่าพังตรงไหน</p>
+        <p>ระบบแบบ <strong>agentic</strong> คือการบอก AI ว่าอยากได้อะไร แล้ว AI คิดขั้นตอน เขียนโค้ด ลองรัน และแก้ปัญหาให้เองระหว่างสร้าง เราเป็นคนตัดสินใจ ส่วน AI เป็นคนลงมือ</p>
+        <div class="po-table"><table>
+          <thead><tr><th></th><th>แบบเดิม</th><th>แบบ agentic</th></tr></thead>
+          <tbody>
+            <tr><td>ใครคิดขั้นตอน</td><td>เราคิดเองทุกขั้น</td><td>บอกสิ่งที่อยากได้ AI เสนอขั้นตอนให้</td></tr>
+            <tr><td>กรณีพิเศษและข้อผิดพลาด</td><td>ต้องคิดเผื่อเองทั้งหมด</td><td>AI เจอแล้วแก้ให้ระหว่างสร้าง</td></tr>
+            <tr><td>ความเร็วในการสร้าง</td><td>ช้า ต้องลองผิดลองถูกเอง</td><td>เร็วกว่ามาก</td></tr>
+            <tr><td>ต้องเขียนโปรแกรมเป็นไหม</td><td>บางครั้งต้อง</td><td>ไม่ต้อง AI เขียนให้</td></tr>
+          </tbody>
+        </table></div>
+
+        <h3>AI ช่วยตอนสร้าง ส่วนตอนใช้งานจริงทำงานเหมือนเดิมทุกครั้ง</h3>
+        <p>ตอนที่เรานั่งทำงานกับ Claude Code ถ้ามีอะไรพัง Claude เห็นทันทีและแก้ให้ แต่พอเราตั้งให้ระบบทำงานเองทุกเช้าวันจันทร์ สิ่งที่ทำงานคือ <strong>ขั้นตอนและโค้ดที่ Claude เขียนไว้</strong> ไม่ใช่ Claude ที่คอยคิดใหม่ทุกครั้ง</p>
+        <p>นี่เป็นเรื่องดี เพราะระบบของธุรกิจควรทำงานเหมือนเดิมทุกครั้ง คาดเดาได้ ตรวจสอบได้ ถ้าวันไหนพัง เราค่อยเปิด Claude Code กลับมาให้ช่วยแก้</p>
+
+        <h3>สั่งให้ชัด ได้ผลดี</h3>
+        <p>Claude ทำได้ดีแค่ไหน ขึ้นกับว่าเราบอกชัดแค่ไหน บอกให้ครบว่าข้อมูลมาจากไหน ทำอะไร และผลลัพธ์ไปที่ไหน</p>
+        <div class="po-table"><table>
+          <thead><tr><th>บอกแบบนี้ ยังไม่พอ</th><th>บอกแบบนี้ ดีกว่า</th></tr></thead>
+          <tbody>
+            <tr><td>ทำระบบอัตโนมัติให้หน่อย</td><td>เมื่อมีคนกรอกฟอร์มสั่งซื้อ ให้บันทึกลง Google Sheets แล้วส่ง LINE แจ้งทีม ถ้าเบอร์โทรซ้ำกับลูกค้าเก่า ให้ใส่หมายเหตุว่าลูกค้าเก่า</td></tr>
+            <tr><td>ส่งอีเมลให้หน่อย</td><td>ทุกวันจันทร์ 9 โมง ดึงยอดขายสัปดาห์ที่แล้วจาก Google Sheets สรุปเป็นตาราง แล้วส่งเข้าอีเมลฉัน</td></tr>
+            <tr><td>ทำจดหมายข่าว</td><td>ค้นข้อมูลล่าสุดเรื่องที่ฉันบอก เขียนจดหมายข่าวภาษาไทย 5 หัวข้อ ทำกราฟ 2 รูป จัดหน้าตามโลโก้และสีแบรนด์ แล้วส่งเข้าอีเมลฉัน</td></tr>
+          </tbody>
+        </table></div>
+
+        <p class="gd-k">บทที่ 2</p>
+        <h2 class="gd-ch" id="ch2">WAT: โครงสร้างที่ทำให้ระบบไม่พัง</h2>
+        <p>ถ้าปล่อยให้ AI ทำทุกอย่างในหัวทีเดียว ความผิดพลาดจะสะสม สมมุติ AI ทำถูก 9 ใน 10 ครั้งต่อขั้น งาน 5 ขั้นติดกันจะถูกทั้งหมดแค่ประมาณ 6 ใน 10 ครั้ง เราจึงแบ่งงานเป็น 3 ส่วน เรียกสั้น ๆ ว่า <strong>WAT</strong></p>
+                <figure class="gd-fig"><div class="fx-stage wat"><div class="fx-wat">
+          <div class="fx-box fx-doc"><small>W · WORKFLOWS</small><b>คู่มือการทำงาน</b><p>1. ค้นข้อมูลหัวข้อที่ได้รับ</p><p>2. เขียนเนื้อหา 5 หัวข้อ</p><p>3. ทำกราฟ 2 รูป</p><p>4. จัดหน้าแล้วส่งอีเมล</p></div>
+          <span class="fx-arr">→</span>
+          <div class="fx-box fx-agent"><small>A · AGENT</small><span class="fx-claude" aria-hidden="true">✳</span><b>Claude Code</b>อ่านคู่มือ เลือกเครื่องมือ<br>เจอปัญหาก็แก้ แล้วรายงานเรา</div>
+          <span class="fx-arr">→</span>
+          <div class="fx-box"><small>T · TOOLS</small><b>เครื่องมือ</b><span class="fx-chip">research.py</span><span class="fx-chip">write_content.py</span><span class="fx-chip">make_charts.py</span><span class="fx-chip">send_email.py</span></div>
+        </div></div><figcaption>Claude อ่านคู่มือ (W) แล้วสั่งเครื่องมือ (T) ทำงานทีละขั้น</figcaption></figure>
+        <p>งานที่ต้องคิดให้ Claude ทำ งานที่ต้องแม่นยำให้โค้ดทำ ระบบจึงทั้งฉลาดและเชื่อถือได้ และทุกครั้งที่ Claude เจอวิธีที่ดีกว่า มันจะปรับคู่มือและเครื่องมือให้ดีขึ้นเรื่อย ๆ</p>
+
+        <h3>CLAUDE.md คือคำสั่งประจำโปรเจกต์</h3>
+        <p><strong>CLAUDE.md</strong> คือไฟล์ข้อความที่วางไว้ในโฟลเดอร์โปรเจกต์ Claude Code อ่านไฟล์นี้ทุกครั้งที่เริ่มทำงาน ใส่ไว้ว่าโปรเจกต์นี้ทำอะไร จัดไฟล์แบบไหน และมีกฎอะไรบ้าง เหมือนบรีฟงานที่ไม่ต้องพูดซ้ำทุกวัน</p>
+        <p>เราเตรียมไฟล์ CLAUDE.md แบบ WAT ไว้ให้แล้ว ใช้ในบทที่ 5</p>
+        <div class="po-tip"><b>ทำไมไฟล์นี้เป็นภาษาอังกฤษ</b>Claude อ่านภาษาไทยได้ดี แต่ข้อความภาษาอังกฤษมักใช้โทเค็นน้อยกว่า ไฟล์ที่ถูกอ่านทุกครั้งจึงควรสั้นและประหยัด ส่วนตอนคุยกับ Claude ใช้ภาษาไทยได้ตามปกติ</div>
+
+        <p class="gd-k">บทที่ 3</p>
+        <h2 class="gd-ch" id="ch3">API, API key และ MCP แบบเข้าใจง่าย</h2>
+        <p>ระบบที่เราจะสร้างต้องคุยกับบริการอื่น เช่น ค้นข้อมูลจาก Tavily และส่งอีเมลผ่าน Gmail ต้องรู้จัก 3 คำนี้ก่อน</p>
+        <div class="gd-term"><b>API<small>ศัพท์</small></b>ช่องทางที่บริการหนึ่งเปิดให้โปรแกรมอื่นเข้ามาใช้งานได้ เหมือนเคาน์เตอร์รับออเดอร์ของร้าน สั่งตามรูปแบบที่ร้านกำหนดแล้วได้ของกลับมา</div>
+        <div class="gd-term"><b>API key<small>ศัพท์</small></b>รหัสยืนยันว่าเป็นเรา เหมือนบัตรสมาชิกที่ยื่นที่เคาน์เตอร์ ใครได้ไปก็ใช้บัญชีเราได้ จึงต้องเก็บเป็นความลับ</div>
+        <div class="gd-term"><b>MCP (Model Context Protocol)<small>ศัพท์</small></b>มาตรฐานกลางที่ Anthropic ออกแบบในปี 2024 ให้ AI ต่อกับบริการต่าง ๆ ได้แบบเดียวกันหมด เหมือนปลั๊กพ่วงที่เสียบได้ทุกหัว บริการไหนทำ MCP ไว้ Claude ก็รู้ทันทีว่าบริการนั้นทำอะไรได้บ้าง</div>
+
+                <figure class="gd-fig"><div class="fx-stage"><div class="fx-mcp">
+          <div class="fx-box fx-agent" style="min-width:130px"><span class="fx-claude" aria-hidden="true">✳</span><b>Claude</b>ถามว่า<br>“ทำอะไรได้บ้าง”</div>
+          <div class="fx-plug"><span><b>MCP</b></span><span><b>MCP</b></span><span><b>MCP</b></span></div>
+          <div class="fx-svc"><div class="fx-box"><b>Gmail</b><small>ค้น · อ่าน · ร่าง · ส่งอีเมล</small></div><div class="fx-box"><b>Tavily</b><small>ค้นข้อมูลจากเว็บ</small></div><div class="fx-box"><b>Google Calendar</b><small>ดู · เพิ่มนัดหมาย</small></div></div>
+        </div></div><figcaption>MCP เป็นปลั๊กแบบเดียวกันทุกบริการ ข้างหลังแต่ละปลั๊กยังเป็น API ของบริการนั้น</figcaption></figure>
+        <h3>MCP ไม่ได้มาแทน API</h3>
+        <p>MCP ทำงานอยู่บน API อีกที เช่น ตัวเชื่อม Gmail ก็ยังเรียก API ของ Gmail อยู่ข้างใน สิ่งที่ MCP เพิ่มมาคือ Claude ถามได้ว่า “บริการนี้มีเครื่องมืออะไรให้ใช้บ้าง” แล้วเลือกใช้เองตามงาน ไม่ต้องมีคนเขียนลำดับไว้ล่วงหน้า</p>
+        <p>ตัวอย่าง: สั่งว่า “สรุปอีเมลลูกค้าสัปดาห์นี้” Claude เห็นว่าตัวเชื่อม Gmail มีเครื่องมือค้นอีเมลและเปิดอ่านอีเมล จึงค้นก่อน แล้วเปิดอ่านทีละฉบับ โดยไม่มีใครเขียนขั้นตอนนี้ไว้ให้</p>
+
+        <h3>ทำไมบางบริการกด Connect ได้เลย บางบริการต้องใช้ API key</h3>
+        <div class="po-table"><table>
+          <thead><tr><th>วิธีเชื่อม</th><th>ทำยังไง</th><th>ตัวอย่างในคู่มือนี้</th></tr></thead>
+          <tbody>
+            <tr><td><strong>ตัวเชื่อม (Connector)</strong></td><td>กด Connect ในหน้าตั้งค่าของ Claude แล้วล็อกอินบัญชีบริการนั้น ไม่ต้องเห็น API key เลย</td><td>Gmail</td></tr>
+            <tr><td><strong>API key</strong></td><td>สมัครที่เว็บของบริการ ก๊อป API key มาใส่ในไฟล์ .env ของโปรเจกต์</td><td>Tavily, Anthropic API</td></tr>
+          </tbody>
+        </table></div>
+        <p>ทั้งสองแบบ Claude ช่วยตั้งค่าให้ได้ แค่บอกว่าใส่ key ไว้ที่ไหน</p>
+
+        <p class="gd-part">ส่วนที่ 2 · สร้างระบบจดหมายข่าว</p>
+        <p class="gd-k">บทที่ 4</p>
+        <h2 class="gd-ch" id="ch4">เตรียมเครื่อง: VS Code และ Claude Code</h2>
+        <h3>สิ่งที่ต้องมี</h3>
+        <ul class="po-check">
+          <li>คอมพิวเตอร์ Mac หรือ Windows</li>
+          <li>บัญชี Claude แผน Pro ขึ้นไป (แผนฟรีใช้ Claude Code ไม่ได้)</li>
+          <li>บัญชี Gmail สำหรับรับจดหมายข่าว</li>
+          <li>เงินเติม Anthropic API ประมาณ 5 ดอลลาร์ (บทที่ 7 อธิบายว่าทำไม)</li>
+        </ul>
+
+        <h3>ติดตั้ง VS Code</h3>
+        <ol class="po-steps">
+          <li>ไปที่ <a href="https://code.visualstudio.com">code.visualstudio.com</a> กดดาวน์โหลดตามเครื่องของคุณ</li>
+          <li>เปิดไฟล์ที่ได้ แล้วติดตั้งตามปกติ บน Mac ลาก VS Code ไปไว้ในโฟลเดอร์ Applications</li>
+          <li>เปิดโปรแกรม VS Code</li>
+        </ol>
+
+        <h3>ติดตั้ง Claude Code ใน VS Code</h3>
+        <ol class="po-steps">
+          <li>ใน VS Code คลิกไอคอน <strong>Extensions</strong> ที่แถบซ้าย (รูปสี่เหลี่ยมสี่ช่อง) หรือกด <code>Cmd+Shift+X</code> บน Mac, <code>Ctrl+Shift+X</code> บน Windows</li>
+          <li>พิมพ์ค้นหา <strong>Claude Code</strong> แล้วเลือกตัวที่มาจาก Anthropic</li>
+          <li>กด <strong>Install</strong></li>
+          <li>คลิกไอคอน Claude (รูปดาวสีส้ม) ที่มุมขวาบนของหน้าแก้ไฟล์ แผง Claude Code จะเปิดขึ้นมา</li>
+          <li>ในหน้าล็อกอิน เลือก <strong>Claude.ai subscription</strong> แล้วล็อกอินบัญชี Claude ในเบราว์เซอร์ที่เปิดขึ้นมา จากนั้นกลับมาที่ VS Code</li>
+        </ol>
+                <figure class="gd-fig"><div class="fx-stage"><div class="fx-win">
+          <div class="fx-top"><i></i><i></i><i></i><span>Visual Studio Code</span></div>
+          <div class="fx-body no-panel">
+            <div class="fx-act"><i></i><i></i><span class="fx-hl"><span class="fx-n">1</span><i class="grid"></i></span><i></i></div>
+            <div class="fx-side"><h6>EXTENSIONS</h6><div class="fx-search">Claude Code</div>
+              <div class="fx-ext fx-hl"><span class="fx-n">2</span><span class="fx-claude" aria-hidden="true">✳</span><div><b>Claude Code</b><small>Anthropic</small><br><span class="fx-btn">Install</span></div></div></div>
+            <div class="fx-ed"><div class="fx-tab"><span>Welcome</span><b class="fx-pin"><span class="fx-n">3</span><span class="fx-claude" aria-hidden="true">✳</span></b></div>
+              <div class="fx-code"><div class="fx-line" style="width:40%"></div><div class="fx-line" style="width:70%"></div><div class="fx-line" style="width:55%"></div><div class="fx-line" style="width:62%"></div></div></div>
+          </div></div></div><figcaption>ภาพวาดอธิบาย: (1) ไอคอน Extensions (2) ค้นหา Claude Code แล้วกด Install (3) ไอคอน Claude มุมขวาบน เปิดแผง Claude Code</figcaption></figure>
+        <p>ส่วนเสริมนี้มี Claude Code มาในตัวแล้ว ไม่ต้องติดตั้งอย่างอื่นเพิ่ม</p>
+        <div class="po-tip"><b>ติดตั้งสำเร็จเมื่อ</b>เห็นช่องพิมพ์ข้อความของ Claude Code ในแผงด้านข้าง ลองพิมพ์ “สวัสดี” ถ้า Claude ตอบกลับ แปลว่าพร้อมแล้ว</div>
+
+        <p class="gd-k">บทที่ 5</p>
+        <h2 class="gd-ch" id="ch5">เปิดโปรเจกต์แรก และวาง CLAUDE.md</h2>
+        <ol class="po-steps">
+          <li>สร้างโฟลเดอร์ใหม่บนเครื่อง เช่น บน Desktop ชื่อ <code>newsletter</code></li>
+          <li>ใน VS Code ไปที่เมนู <strong>File → Open Folder</strong> แล้วเลือกโฟลเดอร์ที่เพิ่งสร้าง</li>
+          <li>ดาวน์โหลด <a href="../guides/CLAUDE.md" download>ไฟล์ CLAUDE.md ของเรา</a> แล้วลากไปวางในแถบไฟล์ด้านซ้ายของ VS Code</li>
+          <li>เปิดแผง Claude Code แล้วส่งข้อความด้านล่าง</li>
+        </ol>
+        <div class="po-prompt"><small>ข้อความที่ส่งให้ Claude</small>Read CLAUDE.md, then set up the project structure it describes. Tell me what you created.</div>
+        <p>Claude จะขออนุญาตสร้างโฟลเดอร์และไฟล์ กดอนุญาตได้ เมื่อเสร็จ โปรเจกต์จะหน้าตาประมาณนี้:</p>
+<pre class="gd-pre">newsletter/
+├── CLAUDE.md      คำสั่งประจำโปรเจกต์
+├── .env           เก็บ API key (ห้ามแชร์)
+├── .gitignore     รายชื่อไฟล์ที่ห้ามขึ้น GitHub
+├── workflows/     คู่มือการทำงาน (ภาษาธรรมดา)
+├── tools/         โค้ดที่ทำงานจริง
+└── .tmp/          ไฟล์ชั่วคราว ลบได้</pre>
+                <figure class="gd-fig"><div class="fx-stage"><div class="fx-win">
+          <div class="fx-top"><i></i><i></i><i></i><span>newsletter — Visual Studio Code</span></div>
+          <div class="fx-body">
+            <div class="fx-act"><i></i><i></i><i class="grid"></i></div>
+            <div class="fx-side"><h6>NEWSLETTER</h6><div class="fx-tree"><p>▸ .tmp</p><p>▸ tools</p><p>▸ workflows</p><p>.env</p><p>.gitignore</p><p class="on">CLAUDE.md</p></div></div>
+            <div class="fx-ed"><div class="fx-tab"><span>CLAUDE.md</span></div><div class="fx-code"><p><u># Project instructions (WAT)</u></p><p> </p><p><em>This project builds automations</em></p><p><em>with the WAT structure…</em></p><p> </p><p><u>## Your role (the Agent)</u></p><p><em>1. Look for a matching workflow…</em></p></div></div>
+            <div class="fx-panel"><h6><span class="fx-claude" aria-hidden="true">✳</span> Claude Code</h6>
+              <div class="fx-msg me">Read CLAUDE.md, then set up the project structure it describes.</div>
+              <div class="fx-msg ai"><p>สร้างให้แล้ว:</p><p>✓ workflows/</p><p>✓ tools/</p><p>✓ .tmp/</p><p>✓ .env และ .gitignore</p></div>
+              <div class="fx-input">พิมพ์ข้อความ…<small>Plan</small></div></div>
+          </div></div></div><figcaption>ภาพวาดอธิบาย: ซ้ายคือไฟล์ในโปรเจกต์ ตรงกลางคือไฟล์ที่เปิดอยู่ ขวาคือแผง Claude Code ที่เราพิมพ์คุย</figcaption></figure>
+        <div class="po-warn"><b>เรื่อง API key ต้องจำ</b>ใส่ API key ในไฟล์ <code>.env</code> เท่านั้น ห้ามวางในโค้ด ห้ามส่งในแชท และห้ามแชร์ไฟล์นี้ให้ใคร ไฟล์ <code>.gitignore</code> มีไว้กันไม่ให้ไฟล์นี้หลุดขึ้น GitHub โดยไม่ตั้งใจ</div>
+        <div class="po-tip"><b>ไม่มีไฟล์ของเรา ก็เริ่มได้</b>พิมพ์ <code>/init</code> ในแผง Claude Code แล้ว Claude จะสร้าง CLAUDE.md ตั้งต้นให้จากโปรเจกต์ที่มีอยู่</div>
+
+        <p class="gd-k">บทที่ 6</p>
+        <h2 class="gd-ch" id="ch6">วางแผนกับ Claude แล้วให้ Claude สร้าง</h2>
+        <h3>โหมดการทำงานของ Claude Code</h3>
+        <p>ด้านล่างช่องพิมพ์ของ Claude Code มีปุ่มเลือกโหมด เลือกว่าจะให้ Claude ถามเราก่อนทำแค่ไหน</p>
+        <div class="po-table"><table>
+          <thead><tr><th>โหมด</th><th>Claude ทำอะไรได้เอง</th><th>ใช้ตอนไหน</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Plan</strong></td><td>อ่านไฟล์และวางแผน ยังไม่แก้อะไร จนกว่าเราอนุมัติแผน</td><td>เริ่มงานใหม่ทุกครั้ง</td></tr>
+            <tr><td><strong>Manual</strong></td><td>ถามเราก่อนแก้ไฟล์หรือรันคำสั่งส่วนใหญ่</td><td>อยากดูทุกขั้นตอน</td></tr>
+            <tr><td><strong>Accept edits</strong></td><td>แก้ไฟล์และสร้างโฟลเดอร์ได้เลย แต่ยังถามก่อนรันคำสั่งอื่น</td><td>ช่วงสร้างระบบ</td></tr>
+            <tr><td><strong>Auto</strong></td><td>ทำได้เกือบทุกอย่าง โดยมีระบบตรวจความปลอดภัยทุกขั้น</td><td>ช่วงสร้างระบบ เมื่อไว้ใจแผนแล้ว</td></tr>
+          </tbody>
+        </table></div>
+                <figure class="gd-fig"><div class="fx-stage fit"><div class="fx-modes">
+          <div class="fx-menu"><p>Manual <small>ถามก่อนทำเกือบทุกอย่าง</small></p><p>Accept edits <small>แก้ไฟล์ได้เลย</small></p><p class="on">Plan <small>วางแผนก่อน ยังไม่แก้อะไร</small></p><p>Auto <small>ทำเอง มีระบบตรวจความปลอดภัย</small></p></div>
+          <div class="fx-input" style="background:#fff">พิมพ์ข้อความ…<small>Plan ▾</small></div>
+        </div></div><figcaption>ภาพวาดอธิบาย: กดปุ่มโหมดใต้ช่องพิมพ์ แล้วเลือก Plan ก่อนเริ่มงานใหม่</figcaption></figure>
+        <div class="po-warn"><b>อย่าใช้ Bypass permissions</b>ยังมีโหมด Bypass permissions ที่ไม่ถามอะไรเลย Anthropic แนะนำให้ใช้เฉพาะในเครื่องที่แยกไว้ทดลองเท่านั้น สำหรับเครื่องที่ใช้ทำงานจริง ใช้ Auto หรือ Accept edits ก็พอ</div>
+
+        <h3>วางแผนระบบจดหมายข่าว</h3>
+        <p>เลือกโหมด <strong>Plan</strong> แล้วส่งข้อความนี้:</p>
+        <div class="po-prompt"><small>ข้อความที่ส่งให้ Claude</small>I want to build a newsletter automation. When I give you a topic, research it, write the newsletter, create 2–3 simple charts, and build it as a good-looking HTML email. Then send it to my Gmail. Help me choose the tools, and tell me what I haven't thought of.</div>
+        <p>Claude จะถามกลับเพื่อเลือกเครื่องมือ คำถามอาจไม่ตรงกับนี้ทุกข้อ แต่ใกล้เคียงกัน คำตอบที่เราแนะนำ:</p>
+        <div class="po-table"><table>
+          <thead><tr><th>Claude ถาม</th><th>เราเลือก</th><th>เหตุผล</th></tr></thead>
+          <tbody>
+            <tr><td>ค้นข้อมูลด้วยอะไร</td><td>Tavily</td><td>ทำมาให้ AI ค้นเว็บโดยเฉพาะ แผนฟรีค้นได้ 1,000 ครั้งต่อเดือน</td></tr>
+            <tr><td>ทำกราฟด้วยอะไร</td><td>ให้โค้ด Python วาดกราฟ</td><td>ไม่ต้องสมัครบริการเพิ่ม ปรับสีตามแบรนด์ได้</td></tr>
+            <tr><td>ใส่รูปในอีเมลยังไง</td><td>อัปโหลดรูปไว้บน Cloudinary แล้วใส่ลิงก์</td><td>โปรแกรมอีเมลหลายตัวไม่แสดงรูปที่ฝังมาในอีเมลโดยตรง ดูบทที่ 9</td></tr>
+            <tr><td>ส่งอีเมลด้วยอะไร</td><td>Gmail</td><td>ทดสอบผ่านตัวเชื่อม Gmail ก่อน แล้วค่อยตั้งให้ส่งเองในบทที่ 10</td></tr>
+          </tbody>
+        </table></div>
+
+        <h3>ใส่แบรนด์ของคุณ (ข้ามได้)</h3>
+        <ol class="po-steps">
+          <li>สร้างโฟลเดอร์ <code>brand_assets</code> ในโปรเจกต์</li>
+          <li>ลากไฟล์โลโก้ (PNG) และไฟล์แนวทางแบรนด์ เช่น สีและฟอนต์ เข้าไปในโฟลเดอร์นั้น</li>
+          <li>ส่งข้อความด้านล่าง โดยพิมพ์ <code>@</code> แล้วเลือกไฟล์ เพื่อให้ Claude เปิดอ่านไฟล์นั้น</li>
+        </ol>
+        <div class="po-prompt"><small>ข้อความที่ส่งให้ Claude</small>Brand the whole newsletter with my logo @brand_assets/logo.png and my brand guidelines @brand_assets/brand.pdf</div>
+
+        <h3>อนุมัติแผน แล้วให้ Claude สร้าง</h3>
+        <ol class="po-steps">
+          <li>อ่านแผนที่ Claude เสนอ ถ้าอยากแก้ตรงไหน พิมพ์บอกได้เลย</li>
+          <li>เมื่อพอใจ กดอนุมัติแผน แล้วเปลี่ยนโหมดเป็น <strong>Auto</strong> หรือ <strong>Accept edits</strong></li>
+          <li>Claude จะสร้างไฟล์ทีละอย่าง และขีดฆ่ารายการที่เสร็จในแผน ระหว่างนี้ไปทำอย่างอื่นได้ ถ้า Claude ต้องการคำตอบ จะหยุดรอให้เรากลับมาตอบ</li>
+        </ol>
+
+        <p class="gd-k">บทที่ 7</p>
+        <h2 class="gd-ch" id="ch7">ใส่ API key</h2>
+        <p>ระบบนี้ใช้ API key 2 ตัว และใส่ไว้ในไฟล์ <code>.env</code> ทั้งคู่</p>
+        <div class="po-table"><table>
+          <thead><tr><th>บริการ</th><th>ใช้ทำอะไร</th><th>รับ key ที่ไหน</th></tr></thead>
+          <tbody>
+            <tr><td>Tavily</td><td>ค้นข้อมูลล่าสุดจากเว็บ</td><td><a href="https://app.tavily.com">app.tavily.com</a> สมัครแล้วเห็น API key ในหน้าแรก ไม่ต้องใช้บัตรเครดิต</td></tr>
+            <tr><td>Anthropic API</td><td>ให้โค้ดเรียก Claude มาเขียนเนื้อหา ตอนที่ระบบทำงานเองโดยไม่มีเรานั่งอยู่</td><td><a href="https://platform.claude.com/settings/keys">platform.claude.com</a> → API keys → Create key</td></tr>
+          </tbody>
+        </table></div>
+
+        <h3>แผน Pro กับ Anthropic API ต่างกันยังไง</h3>
+        <p><strong>แผน Pro</strong> คือเรานั่งคุยและสั่งงาน Claude เอง จ่ายรายเดือน <strong>Anthropic API</strong> คือให้โปรแกรมเรียกใช้ Claude ตอนที่เราไม่ได้อยู่ คิดเงินตามที่ใช้จริง สองอย่างนี้จ่ายแยกกัน แผน Pro ไม่รวมค่า API (แผน Max, Ultra และ Team มีเครดิต API ให้ทุกเดือน)</p>
+        <p>เติมเงินได้ที่หน้า Billing ของ <a href="https://platform.claude.com/settings/billing">platform.claude.com</a> ใช้บัญชีเดียวกับ Claude ได้ จดหมายข่าวหนึ่งฉบับใช้เงินไม่มาก เติมครั้งแรก 5 ดอลลาร์ก็พอสำหรับทดลอง</p>
+
+        <h3>ใส่ key ในไฟล์ .env</h3>
+        <ol class="po-steps">
+          <li>คลิกไฟล์ <code>.env</code> ในแถบซ้ายของ VS Code</li>
+          <li>จะเห็นบรรทัดประมาณ <code>TAVILY_API_KEY=</code> และ <code>ANTHROPIC_API_KEY=</code> (ถ้าไม่มี ให้ Claude เพิ่มให้)</li>
+          <li>วาง key แต่ละตัวต่อท้ายเครื่องหมาย = ไม่ต้องมีเว้นวรรคหรือเครื่องหมายคำพูด</li>
+          <li>กด <code>Cmd+S</code> บน Mac หรือ <code>Ctrl+S</code> บน Windows เพื่อบันทึก</li>
+        </ol>
+                <figure class="gd-fig"><div class="fx-stage fit"><div class="fx-win" style="max-width:520px;margin:0 auto">
+          <div class="fx-tab" style="font-family:var(--text)"><span>.env</span></div>
+          <div class="fx-code" style="font-family:ui-monospace,Menlo,monospace;font-size:12px"><p><em># ค้นข้อมูล</em></p><p>TAVILY_API_KEY=<u>tvly-••••••••••••</u></p><p> </p><p><em># ให้โค้ดเรียก Claude</em></p><p>ANTHROPIC_API_KEY=<u>sk-ant-••••••••••</u></p><p> </p><p><em># รูปในอีเมล (บทที่ 9)</em></p><p>CLOUDINARY_CLOUD_NAME=<u>••••••</u></p></div>
+        </div></div><figcaption>ภาพวาดอธิบาย: หน้าตาไฟล์ .env หนึ่งบรรทัดต่อหนึ่ง key วางต่อท้ายเครื่องหมาย = (ในภาพปิด key ไว้ด้วยจุด)</figcaption></figure>
+        <div class="po-warn"><b>ใส่ไว้ใน .env เท่านั้น</b>อย่าตั้ง ANTHROPIC_API_KEY ไว้ในเครื่องแบบถาวร เพราะ Claude Code จะเปลี่ยนไปใช้ key นั้นแทนแผนรายเดือนของคุณ และตัวเชื่อมจาก claude.ai เช่น Gmail จะใช้ไม่ได้</div>
+
+        <p class="gd-k">บทที่ 8</p>
+        <h2 class="gd-ch" id="ch8">ทดสอบครั้งแรก</h2>
+        <h3>ไฟล์ที่ Claude สร้างให้</h3>
+        <p>ชื่อไฟล์จริงอาจต่างจากนี้ แต่หน้าที่จะคล้ายกัน:</p>
+        <div class="po-table"><table>
+          <thead><tr><th>ไฟล์</th><th>ทำอะไร</th></tr></thead>
+          <tbody>
+            <tr><td><code>workflows/newsletter.md</code></td><td>คู่มือการทำงาน: ค้นข้อมูล → เขียน → ทำกราฟ → จัดหน้า → ส่ง</td></tr>
+            <tr><td><code>tools/research.py</code></td><td>ค้นข้อมูลด้วย Tavily แล้วเก็บผลไว้ใน .tmp</td></tr>
+            <tr><td><code>tools/write_content.py</code></td><td>เรียก Claude ผ่าน API ให้เขียนเนื้อหาจากผลค้นหา</td></tr>
+            <tr><td><code>tools/make_charts.py</code></td><td>วาดกราฟตามสีแบรนด์</td></tr>
+            <tr><td><code>tools/build_html.py</code></td><td>ประกอบทุกอย่างเป็นอีเมล HTML</td></tr>
+          </tbody>
+        </table></div>
+        <p>ลองเปิดไฟล์ใน <code>workflows/</code> ดู จะเห็นว่าเป็นภาษาธรรมดาทั้งหมด อ่านเข้าใจได้เลย และแก้เองได้ถ้าอยากเปลี่ยนขั้นตอน</p>
+
+        <h3>สั่งงานจริง</h3>
+        <div class="po-prompt"><small>ข้อความที่ส่งให้ Claude</small>Write me a newsletter about AI tools for small businesses in Thailand. Write it in Thai.</div>
+        <p>Claude จะทำตามคู่มือทีละขั้น ถ้าเจอปัญหา เช่น ลืมใส่ key หรือโค้ดมีจุดผิด Claude จะบอกว่าเกิดอะไรขึ้น แก้ให้ แล้วลองใหม่ ส่วนใหญ่เราแค่รอ หรือตอบคำถามที่ Claude ถาม</p>
+        <p>เมื่อเสร็จ Claude จะบอกที่อยู่ไฟล์จดหมายข่าว หรือเปิดให้ดูในเบราว์เซอร์ ดูให้ทั่วก่อนส่ง ถ้าอยากแก้ บอกได้เลย เช่น “ตัวหนังสือเล็กไป” หรือ “เพิ่มหัวข้อโปรโมชันท้ายฉบับ”</p>
+
+        <p class="gd-k">บทที่ 9</p>
+        <h2 class="gd-ch" id="ch9">ส่งจดหมายข่าวเข้าอีเมล</h2>
+        <h3>เชื่อม Gmail กับ Claude</h3>
+        <ol class="po-steps">
+          <li>ไปที่ <a href="https://claude.ai/customize/connectors">claude.ai/customize/connectors</a></li>
+          <li>กด <strong>+</strong> ข้าง Connectors แล้วเลือก Gmail</li>
+          <li>กด <strong>Connect</strong> แล้วล็อกอินบัญชี Google ที่จะใช้ส่ง</li>
+          <li>กลับมาที่ VS Code แล้วเริ่มแชทใหม่ใน Claude Code เพื่อให้ Claude เห็นตัวเชื่อมใหม่</li>
+        </ol>
+        <p>ตัวเชื่อมที่เพิ่มใน claude.ai จะใช้ใน Claude Code ได้เลย เมื่อล็อกอินด้วยบัญชี Claude เดียวกัน</p>
+        <div class="po-prompt"><small>ข้อความที่ส่งให้ Claude</small>Send this newsletter to my email.</div>
+        <p>Claude จะขอให้เรากดยืนยันก่อนส่งทุกครั้ง แล้วเปิด Gmail ดูได้เลย</p>
+
+                <figure class="gd-fig"><div class="fx-stage fit"><div class="fx-mail">
+          <div class="fx-mhead"><b>AI สำหรับธุรกิจเล็กในไทย: 5 เรื่องที่ควรรู้เดือนนี้</b><small>จาก: ระบบจดหมายข่าวของคุณ · ถึง: คุณ</small></div>
+          <div class="fx-nl"><div class="fx-brandbar"><i></i>ชื่อแบรนด์ของคุณ</div>
+            <h5>AI ช่วยร้านเล็กประหยัดเวลาได้แค่ไหน</h5><div class="fx-line" style="width:96%"></div><div class="fx-line" style="width:88%"></div><div class="fx-line" style="width:70%"></div>
+            <div class="fx-chart"><span style="height:35%"></span><span style="height:52%"></span><span style="height:48%"></span><span style="height:70%"></span><span style="height:88%"></span></div>
+            <div class="fx-line" style="width:92%"></div><div class="fx-line" style="width:80%"></div>
+            <span class="fx-btn">อ่านต่อ</span></div>
+        </div></div><figcaption>ภาพวาดอธิบาย: จดหมายข่าวที่ได้ มีโลโก้และสีแบรนด์ เนื้อหาเป็นหัวข้อ กราฟ และลิงก์แหล่งข้อมูล</figcaption></figure>
+        <h3>ถ้ารูปไม่ขึ้นในอีเมล</h3>
+        <p>ถ้า Claude ฝังรูปไว้ในตัวอีเมลโดยตรง โปรแกรมอีเมลหลายตัวจะไม่แสดงรูป วิธีที่ได้ผลกับทุกโปรแกรมคือเก็บรูปไว้บนเว็บ แล้วใส่ลิงก์รูปในอีเมล เราใช้ Cloudinary ซึ่งมีแผนฟรี ไม่ต้องใช้บัตรเครดิต</p>
+        <ol class="po-steps">
+          <li>สมัครที่ <a href="https://cloudinary.com">cloudinary.com</a></li>
+          <li>ในหน้าแรกหลังสมัคร จะเห็น Cloud name, API key และ API secret</li>
+          <li>ใส่ทั้ง 3 ค่าในไฟล์ <code>.env</code> แล้วบันทึก</li>
+          <li>ส่งข้อความด้านล่าง</li>
+        </ol>
+        <div class="po-prompt"><small>ข้อความที่ส่งให้ Claude</small>My Cloudinary keys are in .env. Upload the images there and use the links in the email, then send it again.</div>
+        <p>ทำครั้งเดียว ฉบับต่อไป Claude จะใช้วิธีนี้เอง เพราะจะบันทึกไว้ในคู่มือการทำงานแล้ว</p>
+
+        <p class="gd-part">ส่วนที่ 3 · ใช้งานจริง</p>
+        <p class="gd-k">บทที่ 10</p>
+        <h2 class="gd-ch" id="ch10">ให้ระบบทำงานเองตามเวลา</h2>
+        <p>ตอนนี้ระบบทำงานเมื่อเราสั่งใน Claude Code ขั้นต่อไปคือให้ทำงานเองทุกเช้าวันจันทร์ โดยไม่ต้องเปิดคอม ต้องเตรียม 2 อย่าง</p>
+
+        <h3>1. ให้โค้ดส่งอีเมลเองได้ (Gmail API)</h3>
+        <p>ตัวเชื่อม Gmail ใช้ได้เฉพาะตอนที่เราคุยกับ Claude ตอนระบบทำงานเอง โค้ดต้องส่งอีเมลผ่าน Gmail API ด้วยสิทธิ์ของเราเอง ตั้งค่าครั้งเดียวที่ Google Cloud ใช้เวลาประมาณ 10 นาที และไม่เสียเงิน</p>
+                <figure class="gd-fig"><div class="fx-stage"><div class="fx-flow">
+          <div class="fx-step"><i>1</i><b>Gmail API</b><small>Library → Enable</small></div><span class="fx-arr">→</span>
+          <div class="fx-step"><i>2</i><b>Google Auth Platform</b><small>ชื่อแอป · External</small></div><span class="fx-arr">→</span>
+          <div class="fx-step"><i>3</i><b>Audience</b><small>Test users → อีเมลคุณ</small></div><span class="fx-arr">→</span>
+          <div class="fx-step"><i>4</i><b>Clients</b><small>Desktop app</small></div><span class="fx-arr">→</span>
+          <div class="fx-step me"><i>✓</i><b>credentials.json</b><small>วางในโปรเจกต์</small></div>
+        </div></div><figcaption>ขั้นตอนใน Google Cloud ทั้งหมด ทำครั้งเดียว</figcaption></figure>
+        <ol class="po-steps">
+          <li>ไปที่ <a href="https://console.cloud.google.com">console.cloud.google.com</a> ถ้ามีข้อความชวนทดลองใช้ฟรี กดปิดได้</li>
+          <li>สร้างโปรเจกต์ใหม่ ตั้งชื่อเช่น Newsletter</li>
+          <li>ไปที่ <strong>APIs &amp; Services → Library</strong> ค้นหา Gmail API แล้วกด <strong>Enable</strong></li>
+          <li>ไปที่ <strong>Google Auth Platform</strong> กรอกชื่อแอปและอีเมลติดต่อ เลือกผู้ใช้แบบ <strong>External</strong></li>
+          <li>ในหน้า <strong>Audience</strong> ใต้ Test users กด <strong>Add users</strong> แล้วใส่อีเมลของคุณเอง</li>
+          <li>ในหน้า <strong>Clients</strong> กด <strong>Create Client</strong> เลือก Application type เป็น <strong>Desktop app</strong> ตั้งชื่อ แล้วกด Create</li>
+          <li>ดาวน์โหลดไฟล์ JSON ของ client ที่เพิ่งสร้าง เปลี่ยนชื่อเป็น <code>credentials.json</code> แล้ววางไว้ในโฟลเดอร์โปรเจกต์</li>
+          <li>ส่งข้อความด้านล่าง Claude จะเปิดเบราว์เซอร์ให้ล็อกอิน Google แล้วกด Allow</li>
+        </ol>
+        <div class="po-prompt"><small>ข้อความที่ส่งให้ Claude</small>credentials.json is in the project folder. Set up sending through the Gmail API, run the sign-in step, then send a test email to me.</div>
+        <div class="po-warn"><b>เรื่องที่คนมักพลาด</b>ไฟล์ที่ดาวน์โหลดจาก Google มีชื่อยาว ต้องเปลี่ยนชื่อเป็น credentials.json เอง และระหว่างที่แอปยังอยู่ในสถานะ Testing สิทธิ์จะหมดอายุทุก 7 วัน ถ้าจะใช้ยาว ให้กด Publish app ในหน้า Audience เพื่อเปลี่ยนเป็น In production ใช้เองได้ตามปกติ แต่ตอนล็อกอินจะเห็นคำเตือนว่าแอปยังไม่ผ่านการตรวจของ Google กดดำเนินการต่อได้เพราะเป็นแอปของเราเอง</div>
+        <p>ไฟล์ <code>credentials.json</code> และ <code>token.json</code> ที่ได้ เป็นความลับเหมือน API key ห้ามแชร์</p>
+
+        <h3>2. หาเครื่องที่เปิดอยู่ตลอด</h3>
+        <p>คอมของเราปิดบ้าง ไม่มีเน็ตบ้าง ระบบที่ต้องทำงานตามเวลาจึงควรอยู่บนเครื่องที่เปิดตลอด มีหลายทาง:</p>
+        <ul>
+          <li><strong>เซิร์ฟเวอร์ของตัวเอง:</strong> เช่าเครื่องรายเดือนแล้วตั้งเวลาให้รัน คุมได้ทั้งหมด ค่าใช้จ่ายคงที่ เป็นหัวข้อของคู่มือ EP3</li>
+          <li><strong>บริการรันโค้ดตามเวลา:</strong> เช่น GitHub Actions หรือ Modal เก็บโค้ดไว้บน GitHub แล้วตั้งเวลาให้รัน เหมาะกับงานเล็ก</li>
+        </ul>
+        <p>ไม่ว่าเลือกทางไหน บอก Claude ได้เลย เช่น “ช่วยตั้งให้ระบบนี้รันทุกวันจันทร์ 6 โมงเช้าบน GitHub Actions” Claude จะบอกทีละขั้นว่าต้องทำอะไร และย้าย key ไปเก็บไว้ในที่ปลอดภัยของบริการนั้น ไม่ใช่ในไฟล์</p>
+        <div class="po-tip"><b>สิ่งที่ถูกย้ายไปทำงานเอง</b>คือคู่มือการทำงานกับเครื่องมือ (W กับ T) ไม่ใช่ Claude Code ระบบจึงทำงานเหมือนเดิมทุกครั้ง ถ้าวันไหนพัง เปิด Claude Code ในโปรเจกต์เดิมแล้วบอกว่าเกิดอะไรขึ้น</div>
+
+        <p class="gd-k">บทที่ 11</p>
+        <h2 class="gd-ch" id="ch11">ยิ่งใช้ ระบบยิ่งดีขึ้น</h2>
+        <p>ทุกครั้งที่ใช้ ถ้าเจอปัญหาหรือเจอวิธีที่ดีกว่า ให้บอก Claude ว่า “จำไว้ด้วย” Claude จะแก้คู่มือการทำงาน เครื่องมือ หรือ CLAUDE.md ให้ ครั้งต่อไประบบจะไม่พลาดเรื่องเดิม</p>
+        <div class="po-prompt"><small>ข้อความที่ส่งให้ Claude</small>That worked. Update the workflow so it always does it this way from now on.</div>
+
+        <h3>Skills: ความถนัดที่ Claude หยิบมาใช้เมื่อต้องการ</h3>
+        <p><strong>Skill</strong> คือไฟล์คำแนะนำสำหรับงานเฉพาะอย่าง เช่น วิธีเขียนจดหมายข่าวในสไตล์ของแบรนด์เรา Claude เห็นชื่อและคำอธิบายของทุก skill และโหลดเนื้อหามาใช้เฉพาะตอนที่งานตรงกัน จึงไม่เปลืองความจำ</p>
+        <ol class="po-steps">
+          <li>ใช้ระบบไปสักหลายฉบับ จดไว้ว่าชอบอะไร ไม่ชอบอะไร เช่น ความยาว น้ำเสียง จำนวนกราฟ</li>
+          <li>ส่งข้อความด้านล่าง พร้อมสิ่งที่จดไว้</li>
+          <li>Claude จะสร้างไฟล์ <code>SKILL.md</code> ไว้ในโฟลเดอร์ <code>.claude/skills/</code> ของโปรเจกต์</li>
+          <li>ลองสั่งทำจดหมายข่าวฉบับใหม่ แล้วดูว่าดีขึ้นไหม</li>
+        </ol>
+        <div class="po-prompt"><small>ข้อความที่ส่งให้ Claude</small>Turn these newsletter preferences into a skill for this project: [สิ่งที่คุณชอบและไม่ชอบ]</div>
+
+        <p class="gd-k">บทที่ 12</p>
+        <h2 class="gd-ch" id="ch12">ต่อยอดจากระบบแรก</h2>
+        <p>สิ่งที่ได้จากคู่มือนี้ไม่ใช่แค่จดหมายข่าว แต่คือวิธีสร้างระบบ: บอกสิ่งที่อยากได้ให้ชัด วางแผนกับ Claude แยกงานเป็นคู่มือกับเครื่องมือ แล้วปรับให้ดีขึ้นทุกครั้งที่ใช้ วิธีเดียวกันนี้ใช้กับงานในธุรกิจได้อีกมาก เช่น</p>
+        <ul>
+          <li>สรุปยอดขายประจำสัปดาห์ส่งเข้า LINE หรืออีเมล</li>
+          <li>อ่านอีเมลลูกค้าแล้วร่างคำตอบรอให้ทีมตรวจ</li>
+          <li>รวบรวมราคาคู่แข่งทุกเดือนเป็นรายงาน</li>
+        </ul>
+
+        <h3>เริ่มจากตรงไหนดี</h3>
+        <div class="po-table"><table>
+          <thead><tr><th>เมื่อไหร่</th><th>ทำอะไร</th></tr></thead>
+          <tbody>
+            <tr><td>วันนี้</td><td>ติดตั้ง VS Code และ Claude Code เปิดโปรเจกต์แรก วาง CLAUDE.md</td></tr>
+            <tr><td>สัปดาห์นี้</td><td>สร้างระบบจดหมายข่าวตามคู่มือนี้ ทดสอบจนได้ฉบับที่พอใจ</td></tr>
+            <tr><td>เดือนนี้</td><td>เลือกงานซ้ำ ๆ ในธุรกิจของคุณหนึ่งงาน แล้วสร้างระบบด้วยวิธีเดียวกัน</td></tr>
+          </tbody>
+        </table></div>
+
+        <h3>ถ้าจะรับทำระบบให้คนอื่น</h3>
+        <p>ลูกค้าไม่ได้อยากซื้อ “โค้ด” หรือ “AI” แต่อยากได้เวลาคืน และความผิดพลาดที่น้อยลง เริ่มจากถามให้เข้าใจว่างานไหนกินเวลาที่สุด แล้วบอกผลลัพธ์เป็นตัวเลข เช่น “ลดงานคีย์ข้อมูลได้สัปดาห์ละ 5 ชั่วโมง” และตั้งราคาตามคุณค่าที่ระบบสร้าง ไม่ใช่ตามเวลาที่ใช้สร้าง</p>
+
+        <p class="gd-k">สรุป</p>
+        <h2 class="gd-ch" id="sum">สรุป EP2</h2>
+        <div class="gd-end"><b>สิ่งที่ควรจำ</b>
+          <ul>
+            <li>ระบบ agentic: บอกสิ่งที่อยากได้ AI คิดขั้นตอนและแก้ปัญหาตอนสร้าง ตอนใช้งานจริงระบบทำงานเหมือนเดิมทุกครั้ง</li>
+            <li>WAT: คู่มือการทำงาน (W) ผู้คุมงานคือ Claude (A) เครื่องมือที่เป็นโค้ด (T)</li>
+            <li>CLAUDE.md คือคำสั่งประจำโปรเจกต์ที่ Claude อ่านทุกครั้ง</li>
+            <li>เริ่มงานใหม่ด้วยโหมด Plan แล้วค่อยให้สร้างด้วย Auto หรือ Accept edits</li>
+            <li>API key อยู่ในไฟล์ .env เท่านั้น ห้ามแชร์</li>
+            <li>ทดสอบส่งผ่านตัวเชื่อม Gmail ให้ระบบทำงานเองด้วย Gmail API บนเครื่องที่เปิดตลอด</li>
+          </ul>
+        </div>
+
+        <h3 id="checklist">เช็กลิสต์</h3>
+        <ul class="po-check">
+          <li>ติดตั้ง VS Code และส่วนเสริม Claude Code แล้วล็อกอินด้วยแผน Pro ขึ้นไป</li>
+          <li>เปิดโฟลเดอร์โปรเจกต์ วาง CLAUDE.md และให้ Claude สร้างโครงสร้าง</li>
+          <li>วางแผนในโหมด Plan แล้วอนุมัติแผน</li>
+          <li>ใส่ key ของ Tavily และ Anthropic ใน .env</li>
+          <li>ทดสอบทำจดหมายข่าวฉบับแรก แล้วดูตัวอย่างก่อนส่ง</li>
+          <li>เชื่อม Gmail แล้วส่งเข้าอีเมลตัวเอง</li>
+          <li>ถ้าจะให้ทำงานเอง: ตั้งค่า Gmail API และเลือกเครื่องที่เปิดตลอด</li>
+        </ul>
+
+        <h3 id="faq">คำถามที่พบบ่อย</h3>
+        <div class="po-faq">
+          <details><summary>ใช้ Windows ได้ไหม</summary><div class="ans">ได้ VS Code และ Claude Code ใช้ได้ทั้ง Mac และ Windows ขั้นตอนเหมือนกัน ต่างแค่ปุ่มลัด ใช้ Ctrl แทน Cmd</div></details>
+          <details><summary>ทั้งหมดนี้มีค่าใช้จ่ายเท่าไหร่</summary><div class="ans">แผน Claude Pro 20 ดอลลาร์ต่อเดือน เติม Anthropic API เริ่มต้นประมาณ 5 ดอลลาร์ ส่วน VS Code, Tavily, Cloudinary และ Google Cloud ใช้แผนฟรีได้สำหรับระบบนี้</div></details>
+          <details><summary>Claude ทำผิด หรือแก้ไฟล์เสีย ทำยังไง</summary><div class="ans">บอก Claude ตรง ๆ ว่าผลที่ได้ผิดยังไง Claude จะหาสาเหตุและแก้ให้ ถ้าอยากย้อนกลับ ให้บอกว่า “ย้อนการแก้ไขล่าสุด” และควรเริ่มงานใหม่ในโหมด Plan เสมอ จะได้เห็นแผนก่อน Claude ลงมือ</div></details>
+          <details><summary>ต้องอ่านโค้ดที่ Claude เขียนเป็นไหม</summary><div class="ans">ไม่ต้อง แต่ควรอ่านไฟล์ใน workflows/ ซึ่งเป็นภาษาธรรมดา จะรู้ว่าระบบทำอะไรบ้าง ถ้าสงสัยตรงไหน ถาม Claude ให้อธิบายเป็นภาษาไทยได้</div></details>
+        </div>
+
+        <h3 id="terms">ศัพท์ในคู่มือนี้</h3>
+        <dl class="gd-gloss">
+          <dt>Agentic</dt><dd>ระบบที่ AI วางขั้นตอนและลงมือทำงานหลายขั้นเอง</dd>
+          <dt>WAT</dt><dd>Workflows (คู่มือ) + Agent (Claude) + Tools (โค้ด) วิธีจัดระบบในคู่มือนี้</dd>
+          <dt>CLAUDE.md</dt><dd>ไฟล์คำสั่งประจำโปรเจกต์ที่ Claude อ่านทุกครั้งที่เริ่มงาน</dd>
+          <dt>Workflow</dt><dd>ไฟล์ภาษาธรรมดาที่เขียนขั้นตอนของงานหนึ่งงาน</dd>
+          <dt>Tool</dt><dd>โค้ดสั้น ๆ ที่ทำงานจริงหนึ่งอย่าง เช่น ค้นข้อมูล ส่งอีเมล</dd>
+          <dt>API / API key</dt><dd>ช่องทางให้โปรแกรมใช้บริการอื่น / รหัสยืนยันตัวตนสำหรับช่องทางนั้น</dd>
+          <dt>MCP</dt><dd>มาตรฐานกลางที่ให้ AI ต่อกับบริการต่าง ๆ ได้แบบเดียวกัน</dd>
+          <dt>Connector</dt><dd>ตัวเชื่อมบริการ เช่น Gmail ที่เพิ่มได้ในหน้าตั้งค่าของ Claude</dd>
+          <dt>.env</dt><dd>ไฟล์เก็บ API key ของโปรเจกต์ ห้ามแชร์</dd>
+          <dt>OAuth</dt><dd>การให้สิทธิ์ด้วยการล็อกอินบัญชี แทนการให้รหัสผ่าน เช่น ตอนกด Allow ให้ Gmail</dd>
+          <dt>Plan</dt><dd>โหมดที่ Claude วางแผนก่อน ยังไม่แก้อะไรจนกว่าเราอนุมัติ</dd>
+          <dt>Skill</dt><dd>ไฟล์คำแนะนำสำหรับงานเฉพาะ ที่ Claude หยิบมาใช้เมื่องานตรงกัน</dd>
+          <dt>GitHub</dt><dd>เว็บเก็บไฟล์โปรเจกต์ออนไลน์ พร้อมประวัติการแก้ไข</dd>
+        </dl>
+
+        <h3 id="sources">แหล่งข้อมูล</h3>
+        <ul class="gd-src">
+          <li>ติดตั้งและใช้ Claude Code ใน VS Code: <a href="https://code.claude.com/docs/en/vs-code">Claude Code Docs · VS Code</a></li>
+          <li>โหมดการทำงาน: <a href="https://code.claude.com/docs/en/permission-modes">Claude Code Docs · Permission modes</a></li>
+          <li>CLAUDE.md และ /init: <a href="https://code.claude.com/docs/en/memory">Claude Code Docs · Memory</a></li>
+          <li>MCP และตัวเชื่อมจาก claude.ai: <a href="https://code.claude.com/docs/en/mcp">Claude Code Docs · MCP</a></li>
+          <li>Skills: <a href="https://code.claude.com/docs/en/skills">Claude Code Docs · Skills</a></li>
+          <li>ตัวเชื่อม Gmail: <a href="https://support.claude.com/en/articles/10166901-use-google-workspace-connectors">Claude Help · Google Workspace connectors</a></li>
+          <li>API คิดเงินแยกจากแผนรายเดือน: <a href="https://support.claude.com/en/articles/9876003-why-is-claude-api-usage-billed-separately-from-my-paid-claude-plan">Claude Help · API billing</a></li>
+          <li>แผนฟรีของ Tavily: <a href="https://www.tavily.com/pricing">tavily.com/pricing</a></li>
+          <li>แผนฟรีของ Cloudinary: <a href="https://cloudinary.com/pricing">cloudinary.com/pricing</a></li>
+          <li>ตั้งค่า OAuth ใน Google Cloud: <a href="https://developers.google.com/workspace/guides/create-credentials">Google Workspace · Create credentials</a></li>
+          <li>สิทธิ์หมดอายุ 7 วันในสถานะ Testing: <a href="https://developers.google.com/identity/protocols/oauth2">Google Identity · OAuth 2.0</a></li>
+        </ul>
+
+        <div class="po-author"><svg class="po-av" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M23 9.5H13.3a3.25 3.25 0 0 0 0 6.5h5.4a3.25 3.25 0 0 1 0 6.5H9" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/></svg><div><b>ทีม System Builder Lab</b>เราวางระบบให้ธุรกิจ SME ไทย และสอนใช้ Claude กับงานจริง คู่มือนี้แจกฟรี ใช้เรียนรู้ส่วนตัวได้ ห้ามนำไปขายต่อ</div></div>
+        <div class="po-cta">
+          <h2>อยากให้เราช่วยสร้างระบบแรก</h2>
+          <p>สร้างเองแล้วติดตรงไหน หรืออยากให้ทีมเราวางระบบให้ธุรกิจของคุณ คุยกับเราได้</p>
+          <a class="btn" href="../contact.html">ติดต่อเรา</a><a class="btn secondary" href="../workshop.html">ดูเวิร์กช็อป Claude</a>
+        </div>
+      </div>
+    </div>
+  </article>
+</main>
+<footer class="footer">
+  <div class="footer-in">
+    <div class="note"><p>ราคาทั้งหมดเป็นราคาเริ่มต้น ราคาจริงขึ้นกับขอบเขตงาน และสรุปในใบเสนอราคาก่อนเริ่มงาน</p><p>ค่าบริการของแพลตฟอร์ม เช่น LINE OA, Airtable และค่าใช้งาน AI ลูกค้าชำระกับผู้ให้บริการโดยตรง</p><p>ชื่อ ตัวเลข และข้อความในภาพตัวอย่างเป็นข้อมูลสมมุติ เพื่อแสดงหน้าตาของระบบ</p></div>
+    <nav class="crumbs" aria-label="breadcrumb"><a href="../index.html" aria-label="หน้าแรก"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M23 9.5H13.3a3.25 3.25 0 0 0 0 6.5h5.4a3.25 3.25 0 0 1 0 6.5H9" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/></svg></a> › <span>คู่มือ EP2</span></nav>
+    <div class="footer-cols"><div class="fcol"><h4><button class="fcol-btn" type="button">บริการ</button></h4><div class="fcol-links"><a href="../services/consulting.html">ที่ปรึกษาระบบและ AI</a><a href="../services/database.html">ระบบหลังบ้าน (ฐานข้อมูล)</a><a href="../services/automation.html">ระบบอัตโนมัติและ AI</a><a href="../services/website.html">เว็บไซต์</a><a href="../services/server.html">เซิร์ฟเวอร์ของคุณเอง</a></div></div><div class="fcol"><h4><button class="fcol-btn" type="button">เรียนรู้</button></h4><div class="fcol-links"><a href="../workshop.html">เวิร์กช็อป Claude</a><a href="../guides.html">คู่มือฟรี</a><a href="../blog/index.html">บล็อก</a><a href="../guides/ep1.html">EP1 รู้จัก Claude</a><a href="../guides/ep2.html">EP2 สร้างระบบอัตโนมัติ</a></div></div><div class="fcol"><h4><button class="fcol-btn" type="button">เลือกบริการ</button></h4><div class="fcol-links"><a href="../services/index.html">บริการทั้งหมด</a><a href="../services/index.html#compare">เปรียบเทียบแพ็กเกจ</a><a href="../about.html#how">วิธีทำงานกับเรา</a><a href="../services/index.html#faq">คำถามที่พบบ่อย</a></div></div><div class="fcol"><h4><button class="fcol-btn" type="button">เกี่ยวกับเรา</button></h4><div class="fcol-links"><a href="../about.html">ทีมของเรา</a><a href="../about.html#how">วิธีทำงาน</a><a href="../contact.html">ติดต่อ</a></div></div><div class="fcol"><h4><button class="fcol-btn" type="button">ติดตาม</button></h4><div class="fcol-links"><a href="https://line.me/R/ti/p/@systemsbuilderlab">LINE @systemsbuilderlab</a><a href="https://www.facebook.com/systemsbuilderlab">Facebook</a><a href="https://www.tiktok.com/@systemsbuilderlab">TikTok</a></div></div></div>
+    <p class="shop">ช่องทางอื่น: <a href="https://line.me/R/ti/p/@systemsbuilderlab">คุยกับเราทาง LINE</a> หรือดู <a href="../contact.html">ช่องทางติดต่อทั้งหมด</a></p>
+    <div class="base"><span>© 2026 System Builder Lab สงวนลิขสิทธิ์</span><nav><a href="../privacy.html">นโยบายความเป็นส่วนตัว</a><a href="../terms.html">ข้อกำหนดการใช้งาน</a></nav><span>ประเทศไทย · <a href="../en/index.html" lang="en" hreflang="en">English</a></span></div>
+  </div>
+</footer>
+<script src="../assets/site.js?v=104ae1e4" defer></script>
+</body>
+</html>

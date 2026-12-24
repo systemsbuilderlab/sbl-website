@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ruen Pinthong · Authentic Thai Cuisine</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300;1,9..144,400&family=Manrope:wght@400;500;600&family=Anuphan:wght@300;400;500;600&family=Taviraj:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--d1:#2b2219;--d2:#372717;--d3:#512c21;--gold:#e4cb9c;--brown:#765b4b;--cream:#f6efe4;--ease:cubic-bezier(.22,.8,.24,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{font-family:"Anuphan","Manrope",sans-serif;color:#372717;background:var(--d1);font-size:17px;line-height:1.75;overflow-x:clip}
+img,video{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.wrap{max-width:1180px;margin:0 auto;padding:0 32px}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.demo{position:relative;z-index:70;background:#120d09;color:#cdbfa9;font-size:13px;text-align:center;padding:6px 16px;height:32px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:"Anuphan",sans-serif}
+.demo b{color:#fff}
+
+/* header */
+header{position:sticky;top:0;z-index:60;background:linear-gradient(90deg,#2b2219 0%,#81776d 50%,#2b2219 100%);color:#fff;box-shadow:0 4px 18px rgba(0,0,0,.25)}
+.hd{display:flex;align-items:center;justify-content:space-between;height:88px;gap:24px}
+.logo{display:flex;align-items:center;gap:12px;line-height:1}
+.logo i{width:46px;height:46px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;font-style:normal;font-family:"Taviraj";font-size:26px;color:var(--gold)}
+.logo span{white-space:nowrap}.logo b{display:block;font-family:"Fraunces","Anuphan";font-weight:400;font-size:24px;letter-spacing:.06em;text-transform:lowercase}
+.logo small{display:block;font-family:"Manrope","Anuphan";font-size:9px;letter-spacing:.28em;margin-top:5px;color:var(--gold)}
+.menu{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.top{display:flex;gap:10px;font-family:"Manrope","Anuphan";font-size:12px}
+.top a{border:1px solid rgba(255,255,255,.7);border-radius:3px;padding:3px 14px;letter-spacing:.08em}
+.top a.rs{background:#fff;color:#000;border-color:#fff}
+.top a:hover{background:var(--gold);border-color:var(--gold);color:var(--d2)}
+nav{display:flex;gap:30px;font-family:"Manrope","Anuphan";font-weight:500;font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+nav a{opacity:.9;padding-bottom:3px;border-bottom:1px solid transparent}
+nav a:hover{opacity:1;border-color:var(--gold)}
+.mb{display:none;width:26px;height:18px;position:relative}
+.mb i{position:absolute;left:0;right:0;height:1.5px;background:#fff}.mb i:nth-child(1){top:0}.mb i:nth-child(2){top:8px}.mb i:nth-child(3){top:16px}
+
+/* banner */
+.banner{position:relative;height:calc(100svh - 120px);min-height:560px;overflow:hidden;background:#000}
+.sl{position:absolute;inset:0;opacity:0;transition:opacity 1.4s ease}
+.sl.on{opacity:1}
+.sl img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);transition:transform 7s ease-out}
+.sl.on img{transform:scale(1)}
+.sl::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,12,6,.78) 0%,rgba(20,12,6,.35) 45%,rgba(20,12,6,0) 70%)}
+.cap{position:absolute;left:max(32px,calc((100% - 1180px)/2 + 32px));bottom:22%;z-index:2;color:#fff;max-width:520px}
+.cap span{display:block;font-family:"Fraunces","Anuphan";letter-spacing:.24em;text-transform:uppercase;font-size:15px;color:var(--gold)}
+.cap h1,.cap h2{font-family:"Fraunces","Anuphan";font-weight:300;font-size:clamp(44px,5.6vw,76px);line-height:1.05;margin:12px 0 26px}
+.cap p{font-family:"Anuphan";font-size:19px;margin:-10px 0 28px;color:#efe6d8}
+.cap .sl-in{opacity:0;transform:translateY(24px);transition:opacity .9s .5s var(--ease),transform .9s .5s var(--ease)}
+.sl.on .cap .sl-in{opacity:1;transform:none}
+.bk{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--gold);color:var(--gold);padding:12px 32px;font-family:"Manrope","Anuphan";font-size:13px;letter-spacing:.2em;text-transform:uppercase;transition:background .3s,color .3s}
+.bk:hover{background:var(--gold);color:var(--d2)}
+.dots{position:absolute;bottom:34px;left:50%;transform:translateX(-50%);display:flex;gap:10px;z-index:3}
+.dots button{width:10px;height:10px;border-radius:50%;border:1px solid #fff;opacity:.7}
+.dots button.on{background:var(--gold);border-color:var(--gold);opacity:1}
+
+/* welcome */
+.welcome{background:var(--cream);padding:120px 0;position:relative;overflow:hidden}
+.welcome::before{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border:1px solid #e3d5bd;border-radius:50%}
+.wl{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;position:relative}
+.wl .pic{position:relative}
+.wl .pic img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.wl .pic::after{content:"";position:absolute;inset:22px -22px -22px 22px;border:1px solid var(--brown);z-index:-1}
+.sp{font-family:"Manrope","Anuphan";font-size:13px;letter-spacing:.55em;color:var(--brown);text-transform:uppercase}
+.wl .script{font-family:"Taviraj";font-weight:700;font-size:clamp(52px,6vw,78px);line-height:1.2;color:var(--d3);margin:30px 0 6px}
+.wl h2{font-family:"Fraunces","Anuphan";font-weight:300;font-size:30px;color:var(--d2);margin-bottom:20px}
+.wl p{color:#5a4637;font-size:18px}
+.sig{margin-top:30px;border-top:1px solid #d9c8ad;padding-top:20px;display:flex;gap:28px;font-family:"Fraunces","Anuphan";letter-spacing:.14em;text-transform:uppercase;font-size:14px;color:var(--brown)}
+.sig b{color:var(--d3);font-weight:600}
+
+/* menu */
+.sigd{background:var(--d2);color:#fff;padding:110px 0}
+.ct{text-align:center}
+.ct .sp{color:var(--gold)}
+.ct h2{font-family:"Fraunces","Anuphan";font-weight:300;font-size:clamp(34px,4vw,48px);margin:14px 0 50px}
+.dish{display:grid;grid-template-columns:repeat(4,1fr);gap:26px}
+.dish figure{text-align:center}
+.dish img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:50%;border:1px solid rgba(228,203,156,.5);padding:8px;transition:transform .6s var(--ease)}
+.dish figure:hover img{transform:rotate(6deg) scale(1.03)}
+.dish figcaption{margin-top:18px}
+.dish b{display:block;font-family:"Anuphan";font-weight:700;font-size:20px}
+.dish small{display:block;font-family:"Fraunces","Anuphan";letter-spacing:.12em;color:#c9b89c;text-transform:uppercase;font-size:12px}
+.dish span{display:block;color:var(--gold);font-family:"Manrope","Anuphan";margin-top:6px}
+
+/* rating */
+.rate{background:linear-gradient(180deg,#3a2a1c,#2b2219);color:#fff;padding:110px 0}
+.rt{display:grid;grid-template-columns:.8fr 1.2fr;gap:70px;align-items:center}
+.rt h2{font-family:"Fraunces","Anuphan";font-weight:300;font-size:38px;line-height:1.3}
+.rt h2 em{font-style:normal;color:var(--gold)}
+.stars{display:flex;align-items:center;gap:14px;margin:26px 0 10px}
+.stars i{color:var(--gold);font-style:normal;font-size:26px;letter-spacing:4px}
+.stars b{font-family:"Manrope","Anuphan";font-size:44px;font-weight:500}
+.rt p{color:#cdbfa9}
+.vid{position:relative;cursor:pointer;overflow:hidden}
+.vid img{width:100%;aspect-ratio:16/10;object-fit:cover;transition:transform .8s var(--ease)}
+.vid:hover img{transform:scale(1.05)}
+.vid::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.3)}
+.play{position:absolute;inset:0;margin:auto;width:92px;height:92px;border-radius:50%;border:1px solid #fff;display:grid;place-items:center;z-index:2;font-family:"Manrope","Anuphan";font-size:12px;letter-spacing:.2em;text-transform:uppercase}
+.play::before{content:"";position:absolute;inset:-12px;border:1px solid rgba(255,255,255,.4);border-radius:50%;animation:pu 2.2s infinite}
+@keyframes pu{0%{transform:scale(.9);opacity:1}100%{transform:scale(1.25);opacity:0}}
+.modal{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.88);display:none;place-items:center;padding:24px}
+.modal.open{display:grid}
+.modal video{width:min(960px,100%);}
+.modal .x{position:absolute;top:20px;right:28px;color:#fff;font-size:36px}
+
+/* news */
+.news{background:var(--cream);padding:110px 0}
+.news .ct h2{color:var(--d2)}
+.news .ct .sp{color:var(--brown)}
+.nw{position:relative}
+.track{display:flex;gap:28px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:6px}
+.track::-webkit-scrollbar{display:none}
+.card{flex:0 0 calc((100% - 56px)/3);scroll-snap-align:start;background:#fff;display:flex;flex-direction:column}
+.card img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.card div{padding:26px 26px 30px;display:flex;flex-direction:column;flex:1}
+.card time{font-family:"Manrope","Anuphan";font-size:12px;letter-spacing:.14em;color:var(--brown)}
+.card h3{font-family:"Fraunces","Anuphan";font-weight:600;font-size:19px;line-height:1.4;text-transform:uppercase;color:var(--d2);margin:10px 0}
+.card p{font-size:16px;color:#6a5646;flex:1}
+.card a{margin-top:18px;align-self:flex-start;font-family:"Manrope","Anuphan";font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--d3);border-bottom:1px solid var(--d3);padding-bottom:3px}
+.ar{position:absolute;top:36%;width:46px;height:46px;border-radius:50%;background:var(--d3);color:var(--gold);font-size:22px;display:grid;place-items:center;z-index:2}
+.ar.p{left:-23px}.ar.n{right:-23px}
+
+/* find */
+.find{background:var(--d2);color:#fff;padding:110px 0}
+.fd{display:grid;grid-template-columns:1fr 1.1fr;gap:60px;align-items:stretch}
+.fd h2{font-family:"Fraunces","Anuphan";font-weight:300;font-size:38px;line-height:1.3;margin:12px 0 24px}
+.fd .sp{color:var(--gold)}
+.fd dl{display:grid;grid-template-columns:110px 1fr;gap:10px 18px;color:#e9dfcf}
+.fd dt{font-family:"Manrope","Anuphan";font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);padding-top:4px}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.acts a{display:inline-flex;align-items:center;gap:8px;padding:12px 24px;font-family:"Manrope","Anuphan";font-size:13px;letter-spacing:.1em;border:1px solid var(--gold);color:var(--gold)}
+.acts a.ln{background:#06C755;border-color:#06C755;color:#fff}
+.acts a:hover{opacity:.85}
+.map{min-height:380px;border:1px solid rgba(228,203,156,.4)}
+.map iframe{width:100%;height:100%;min-height:380px;border:0;filter:sepia(.35) saturate(.8)}
+
+footer{background:#1c150f;color:#a8977f;text-align:center;padding:50px 0 34px;font-family:"Manrope","Anuphan";font-size:13px}
+footer .t{font-family:"Fraunces","Anuphan";letter-spacing:.3em;text-transform:uppercase;color:var(--gold);font-size:15px;margin-bottom:14px}
+footer p{margin-top:8px}
+
+.rv{opacity:0;transform:translateY(40px);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.15s}.rv.d2{transition-delay:.3s}.rv.d3{transition-delay:.45s}
+
+@media (max-width:980px){
+  nav,.top a:not(.rs){display:none}
+  .mb{display:block}
+  .menu{flex-direction:row;align-items:center;gap:18px}
+  nav.open{display:flex;position:absolute;top:88px;left:0;right:0;flex-direction:column;gap:0;background:#2b2219;padding:10px 32px 20px}
+  nav.open a{padding:14px 0;border-bottom:1px solid #4a3a2b}
+  .wl,.rt,.fd{grid-template-columns:1fr;gap:50px}
+  .dish{grid-template-columns:1fr 1fr}
+  .card{flex-basis:78%}
+  .ar{display:none}
+}
+@media (max-width:600px){
+  .wrap{padding:0 20px}
+  .hd{height:74px}
+  nav.open{top:74px}
+  .logo b{font-size:18px}.logo small{letter-spacing:.14em;font-size:8px}.sp{letter-spacing:.3em}.logo i{width:38px;height:38px;font-size:21px}
+  .welcome,.sigd,.rate,.news,.find{padding:76px 0}
+  .wl .pic::after{inset:14px -10px -14px 10px}
+  .cap{bottom:16%;right:20px}
+  .sig{flex-wrap:wrap;gap:8px 20px}
+  .fd dl{grid-template-columns:90px 1fr}
+}
+@media (prefers-reduced-motion:reduce){.rv,.cap .sl-in{opacity:1;transform:none;transition:none}.sl img{transition:none}}
+</style>
+</head>
+<body>
+<div class="demo">เว็บไซต์ตัวอย่างโดย <b>ทีม SBL</b> · ข้อมูลสมมติ</div>
+
+<header>
+  <div class="wrap hd">
+    <a class="logo" href="#home"><i>ป</i><span><b>ruen pinthong</b><small>AUTHENTIC THAI CUISINE</small></span></a>
+    <div class="menu">
+      <div class="top"><a href="#find">TH</a><a class="rs" href="#find">Reservation</a></div>
+      <nav id="nv" aria-label="เมนูหลัก"><a href="#home">Home</a><a href="#welcome">Our Story</a><a href="#dining">Dining</a><a href="#news">News</a><a href="#find">Find us</a></nav>
+      <button class="mb" id="mb" aria-label="เปิดเมนู"><i></i><i></i><i></i></button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="banner" id="home" aria-label="ภาพแนะนำร้าน">
+    <div class="sl on"><img src="img/s1.jpg" alt="แกงเขียวหวานในชามดำ"><div class="cap"><span class="sl-in">Authentic Thai Cuisine</span><h1 class="sl-in">Signature<br>dishes</h1><p class="sl-in">แกงเขียวหวานสูตรตำรับ โขลกพริกแกงเองทุกเช้า</p><a class="bk sl-in" href="#find">Book now</a></div></div>
+    <div class="sl"><img src="img/s2.jpg" alt="ต้มยำกุ้งน้ำข้น"><div class="cap"><span class="sl-in">Since 1998</span><h2 class="sl-in">Recipes<br>from home</h2><p class="sl-in">ต้มยำกุ้งน้ำข้น กุ้งแม่น้ำตัวโต</p><a class="bk sl-in" href="#find">Book now</a></div></div>
+    <div class="sl"><img src="img/s3.jpg" alt="ต้มยำกุ้งในชามขาว"><div class="cap"><span class="sl-in">Private dining</span><h2 class="sl-in">Celebrate<br>with family</h2><p class="sl-in">ห้องรับรองส่วนตัว 8–24 ที่นั่ง</p><a class="bk sl-in" href="#find">Book now</a></div></div>
+    <div class="dots" id="dots"><button class="on" aria-label="ภาพที่ 1"></button><button aria-label="ภาพที่ 2"></button><button aria-label="ภาพที่ 3"></button></div>
+  </section>
+
+  <section class="welcome" id="welcome">
+    <div class="wrap wl">
+      <div class="pic rv"><img src="img/welcome.jpg" alt="แกงพะแนงในกระทะเหล็ก"></div>
+      <div class="rv d1">
+        <p class="sp">Welcome message</p>
+        <p class="script">ยินดีต้อนรับ</p>
+        <h2>สู่เรือนปิ่นทอง</h2>
+        <p>ในเรือนไม้สักอายุกว่า 70 ปีกลางเมือง ครัวของเราปรุงอาหารไทยตำรับดั้งเดิม จากสูตรของคุณยายที่ส่งต่อกันมาสามรุ่น พริกแกงโขลกเองทุกเช้า กะทิคั้นสด และวัตถุดิบจากตลาดท้องถิ่น</p>
+        <p style="margin-top:14px">รับประทานที่ร้าน 80 ที่นั่ง พร้อมห้องรับรองส่วนตัวสำหรับงานเลี้ยงครอบครัวและการประชุม</p>
+        <div class="sig"><span><b>Authentic Thai Cuisine</b></span><span>Ruen Pinthong</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sigd" id="dining">
+    <div class="wrap ct">
+      <p class="sp rv">Signature</p>
+      <h2 class="rv">เมนูแนะนำของเรือน</h2>
+      <div class="dish">
+        <figure class="rv"><img src="img/s1.jpg" alt="แกงเขียวหวาน"><figcaption><b>แกงเขียวหวานเนื้อ</b><small>Green curry</small><span>฿ 280</span></figcaption></figure>
+        <figure class="rv d1"><img src="img/curry2.jpg" alt="แกงส้มและเครื่องเคียง"><figcaption><b>แกงส้มชะอมกุ้ง</b><small>Sour curry</small><span>฿ 320</span></figcaption></figure>
+        <figure class="rv d2"><img src="img/s2.jpg" alt="ต้มยำกุ้ง"><figcaption><b>ต้มยำกุ้งน้ำข้น</b><small>Tom yum goong</small><span>฿ 360</span></figcaption></figure>
+        <figure class="rv d3"><img src="img/dessert.jpg" alt="ข้าวเหนียวมะม่วง"><figcaption><b>ข้าวเหนียวมะม่วง</b><small>Mango sticky rice</small><span>฿ 160</span></figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="rate">
+    <div class="wrap rt">
+      <div class="rv">
+        <h2>Please see our<br><em>reviews and ratings</em><br>on Google</h2>
+        <div class="stars"><b>4.8</b><i>★★★★★</i></div>
+        <p>จากรีวิวกว่า 1,200 รีวิว · "แกงเขียวหวานรสจัดจ้าน บรรยากาศเหมือนกินข้าวบ้านญาติผู้ใหญ่"</p>
+      </div>
+      <div class="vid rv d1" id="vid" role="button" tabindex="0" aria-label="เปิดวิดีโอครัว"><img src="img/hero.jpg" alt="เชฟผัดอาหารในกระทะไฟแรง"><span class="play">Play</span></div>
+    </div>
+  </section>
+
+  <section class="news" id="news">
+    <div class="wrap ct">
+      <p class="sp rv">News &amp; Promotion</p>
+      <h2 class="rv">ข่าวสารและโปรโมชั่น</h2>
+      <div class="nw rv" style="text-align:left">
+        <button class="ar p" aria-label="ก่อนหน้า">‹</button><button class="ar n" aria-label="ถัดไป">›</button>
+        <div class="track" id="tr">
+          <article class="card"><img src="img/n1.jpg" alt="เชฟตกแต่งจาน"><div><time>12/01/2027</time><h3>แนะนำเชฟใหญ่<br>ของเรือนปิ่นทอง</h3><p>รู้จักเชฟผู้ดูแลครัวมากว่า 15 ปี และเมนูใหม่ประจำฤดูหนาว</p><a href="#news">Discover</a></div></article>
+          <article class="card"><img src="img/n2.jpg" alt="ผัดไทยกุ้งสด"><div><time>05/01/2027</time><h3>เมนูกลางวัน<br>เริ่มต้น 189 บาท</h3><p>เซ็ตอาหารกลางวันพร้อมเครื่องดื่ม จันทร์–ศุกร์ 11:00–14:00</p><a href="#news">Discover</a></div></article>
+          <article class="card"><img src="img/n3.jpg" alt="ข้าวเหนียวมะม่วงพร้อมดอกกล้วยไม้"><div><time>20/12/2026</time><h3>ข้าวเหนียวมะม่วง<br>ต้อนรับหน้าร้อน</h3><p>มะม่วงน้ำดอกไม้จากฉะเชิงเทรา กลับมาแล้วถึงสิ้นเดือนพฤษภาคม</p><a href="#news">Discover</a></div></article>
+          <article class="card"><img src="img/room.jpg" alt="บรรยากาศร้านยามค่ำ"><div><time>01/12/2026</time><h3>ห้องรับรองส่วนตัว<br>สำหรับงานเลี้ยง</h3><p>จองห้อง 8–24 ที่นั่ง พร้อมเมนูเซ็ตสำหรับครอบครัวและองค์กร</p><a href="#find">Discover</a></div></article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="find" id="find">
+    <div class="wrap fd">
+      <div class="rv">
+        <p class="sp">Find us</p>
+        <h2>จองโต๊ะ และเดินทางมาที่ร้าน</h2>
+        <dl>
+          <dt>Address</dt><dd>99/9 ถนนตัวอย่าง แขวงตัวอย่าง (ที่อยู่สมมติ)</dd>
+          <dt>Open</dt><dd>ทุกวัน 11:00–22:00 · สั่งอาหารรอบสุดท้าย 21:15</dd>
+          <dt>Parking</dt><dd>จอดรถได้ 20 คัน</dd>
+          <dt>Call</dt><dd>08x-xxx-xxxx</dd>
+        </dl>
+        <div class="acts"><a class="ln" href="#find">จองผ่าน LINE</a><a href="#find">โทรจอง</a><a href="#find">นำทาง Google Maps</a></div>
+      </div>
+      <div class="map rv d1"><iframe title="แผนที่ร้าน" loading="lazy" src="https://www.google.com/maps?q=Bangkok&z=12&output=embed"></iframe></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p class="t">Ruen Pinthong</p>
+  <p>Authentic Thai Cuisine · ชื่อร้านและข้อมูลเป็นข้อมูลสมมติ</p>
+  <p>เว็บไซต์ตัวอย่างโดยทีม SBL · ภาพจาก Pexels และวิดีโอจาก Mixkit</p>
+</footer>
+
+<div class="modal" id="md" aria-hidden="true"><button class="x" id="mx" aria-label="ปิดวิดีโอ">×</button><video id="mv" src="img/hero.mp4" controls playsinline muted></video></div>
+
+<script>
+const sls=[...document.querySelectorAll('.sl')],ds=[...document.querySelectorAll('#dots button')];let k=0,tm;
+const go=i=>{sls[k].classList.remove('on');ds[k].classList.remove('on');k=(i+sls.length)%sls.length;sls[k].classList.add('on');ds[k].classList.add('on')};
+const auto=()=>{clearInterval(tm);tm=setInterval(()=>go(k+1),6000)};auto();
+ds.forEach((d,i)=>d.onclick=()=>{go(i);auto()});
+document.getElementById('mb').onclick=()=>document.getElementById('nv').classList.toggle('open');
+document.querySelectorAll('#nv a').forEach(a=>a.onclick=()=>document.getElementById('nv').classList.remove('open'));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+const tr=document.getElementById('tr');
+document.querySelector('.ar.p').onclick=()=>tr.scrollBy({left:-tr.clientWidth/3,behavior:'smooth'});
+document.querySelector('.ar.n').onclick=()=>tr.scrollBy({left:tr.clientWidth/3,behavior:'smooth'});
+const md=document.getElementById('md'),mv=document.getElementById('mv'),v=document.getElementById('vid');
+const op=()=>{md.classList.add('open');md.setAttribute('aria-hidden','false');mv.play()};
+v.onclick=op;v.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();op()}};
+const cl=()=>{md.classList.remove('open');md.setAttribute('aria-hidden','true');mv.pause()};
+document.getElementById('mx').onclick=cl;md.onclick=e=>{if(e.target===md)cl()};
+addEventListener('keydown',e=>{if(e.key==='Escape')cl()});
+</script>
+</body>
+</html>

@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>คู่มือฟรี EP1 รู้จัก Claude ก่อนเริ่มใช้งานจริง (ภาษาไทย) | System Builder Lab</title>
+<meta name="description" content="คู่มือภาษาไทยฟรี: Claude คืออะไร เลือกโมเดลไหน แผนฟรีกับแผนเสียเงินต่างกันยังไง Chat, Cowork และ Claude Code ใช้ทำอะไร และควรเริ่มใช้ที่ไหน อัปเดตธันวาคม 2569">
+<link rel="canonical" href="https://systemsbuilderlab.com/guides/ep1">
+
+<link rel="alternate" hreflang="th" href="https://systemsbuilderlab.com/guides/ep1">
+
+<link rel="alternate" hreflang="x-default" href="https://systemsbuilderlab.com/guides/ep1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="System Builder Lab">
+<meta property="og:locale" content="th_TH">
+<meta property="og:title" content="คู่มือ EP1 — รู้จัก Claude ก่อนเริ่มใช้งานจริง">
+<meta property="og:description" content="คู่มือภาษาไทยฟรี: Claude คืออะไร เลือกโมเดลไหน แผนฟรีกับแผนเสียเงินต่างกันยังไง Chat, Cowork และ Claude Code ใช้ทำอะไร และควรเริ่มใช้ที่ไหน อัปเดตธันวาคม 2569">
+<meta property="og:url" content="https://systemsbuilderlab.com/guides/ep1">
+<meta name="theme-color" content="#fafafc">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="preload" href="../assets/fonts/noto-sans-thai-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css?v=45cf0f13">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"หน้าแรก","item":"https://systemsbuilderlab.com/"},{"@type":"ListItem","position":2,"name":"คู่มือ EP1","item":"https://systemsbuilderlab.com/guides/ep1"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"ใช้ Claude ภาษาไทยได้ไหม","acceptedAnswer":{"@type":"Answer","text":"ได้ พิมพ์ถามเป็นภาษาไทยได้ตามปกติ และ Claude ตอบเป็นภาษาไทยได้ดี"}},{"@type":"Question","name":"ต้องสมัครแผนเสียเงินเลยไหม","acceptedAnswer":{"@type":"Answer","text":"ไม่ต้อง เริ่มจากแผนฟรีได้ ต้องใช้ Pro ขึ้นไปเมื่ออยากใช้ Cowork หรือ Claude Code"}},{"@type":"Question","name":"ไม่เคยเขียนโปรแกรม ใช้ Claude Code ได้ไหม","acceptedAnswer":{"@type":"Answer","text":"ได้ เราสั่งงานเป็นภาษาธรรมดา Claude เป็นคนเขียนโค้ด เริ่มจากแอปบนคอมพิวเตอร์ หรือทำตาม EP2 ทีละขั้น"}}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">ข้ามไปเนื้อหา</a>
+<div class="preview-bar" role="note"><b>Preview v6</b> · ข้อความพื้นเหลือง <span class="tbc">แบบนี้</span> ต้องยืนยันก่อนขึ้นเว็บจริง</div>
+<header class="gnav">
+  <nav class="gnav-in" aria-label="เมนูหลัก">
+    <ul class="gnav-list">
+      <li class="logo"><a class="gnav-link gnav-logo" href="../index.html" aria-label="System Builder Lab"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M23 9.5H13.3a3.25 3.25 0 0 0 0 6.5h5.4a3.25 3.25 0 0 1 0 6.5H9" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/></svg><span class="wm" aria-hidden="true">System Builder Lab</span></a></li>
+      <li class="d"><a class="gnav-link" href="../services/consulting.html">ที่ปรึกษา</a></li><li class="d"><a class="gnav-link" href="../workshop.html" data-fly="fly-learn" aria-expanded="false" aria-controls="fly-learn">เวิร์กช็อป Claude</a></li><li class="d"><a class="gnav-link" href="../services/database.html" data-fly="fly-services" aria-expanded="false" aria-controls="fly-services">ระบบหลังบ้าน</a></li><li class="d"><a class="gnav-link" href="../services/automation.html" data-fly="fly-services" aria-expanded="false" aria-controls="fly-services">ระบบอัตโนมัติ</a></li><li class="d"><a class="gnav-link" href="../services/website.html" data-fly="fly-services" aria-expanded="false" aria-controls="fly-services">เว็บไซต์</a></li><li class="d"><a class="gnav-link" href="../services/server.html" data-fly="fly-services" aria-expanded="false" aria-controls="fly-services">เซิร์ฟเวอร์</a></li><li class="d"><a class="gnav-link" href="../blog/index.html" data-fly="fly-learn" aria-expanded="false" aria-controls="fly-learn">บล็อก</a></li><li class="d"><a class="gnav-link" href="../about.html">เกี่ยวกับเรา</a></li><li class="d"><a class="gnav-link" href="../contact.html">ติดต่อ</a></li>
+      <li class="d"><a class="gnav-link gnav-lang" href="../en/index.html" hreflang="en" lang="en" aria-label="English version"><b>TH</b>&nbsp;/&nbsp;EN</a></li>
+      <li><a class="gnav-link gnav-icon" href="../contact.html" aria-label="คุยทาง LINE"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.2c3.5 0 6.3 2.2 6.3 5s-2.8 5-6.3 5c-.6 0-1.2-.1-1.8-.2L3 13.6l.8-2.6C2.5 10 1.7 8.7 1.7 7.2c0-2.8 2.8-5 6.3-5z" stroke-linejoin="round"/></svg></a></li>
+      <li><button class="gnav-link gnav-burger" aria-label="เปิดเมนู" aria-expanded="false" aria-controls="mnav"><span></span></button></li>
+    </ul>
+  </nav>
+  <div class="flyout" id="fly-services"><div class="flyout-in"><div class="group big"><h3>บริการทั้งหมด</h3><a href="../services/consulting.html">ที่ปรึกษาระบบและ AI</a><a href="../services/database.html">ระบบหลังบ้าน (ฐานข้อมูล)</a><a href="../services/automation.html">ระบบอัตโนมัติและ AI</a><a href="../services/website.html">เว็บไซต์</a><a href="../services/server.html">เซิร์ฟเวอร์ของคุณเอง</a></div><div class="group small"><h3>เลือกบริการ</h3><a href="../services/index.html">บริการทั้งหมด</a><a href="../services/index.html#compare">เปรียบเทียบแพ็กเกจ</a><a href="../about.html#how">วิธีทำงานกับเรา</a><a href="../services/index.html#faq">คำถามที่พบบ่อย</a></div><div class="group small"><h3>ธุรกิจที่เราช่วย</h3><a href="../services/index.html#shop">ร้านค้าออนไลน์</a><a href="../services/index.html#clinic">คลินิกและบริการ</a><a href="../services/index.html#food">ร้านอาหารและคาเฟ่</a><a href="../services/index.html#b2b">ขายส่งและ B2B</a></div></div></div>
+  <div class="flyout" id="fly-learn"><div class="flyout-in"><div class="group big"><h3>เรียนรู้</h3><a href="../workshop.html">เวิร์กช็อป Claude</a><a href="../guides.html">คู่มือฟรี</a><a href="../blog/index.html">บล็อก</a></div><div class="group small"><h3>คู่มือ</h3><a href="../guides/ep1.html">EP1 รู้จัก Claude</a><a href="../guides/ep2.html">EP2 สร้างระบบอัตโนมัติ</a><a href="../guides.html#ep3">EP3 เซิร์ฟเวอร์ของคุณเอง</a></div><div class="group small"><h3>ชุมชน</h3><a href="https://www.facebook.com/systemsbuilderlab">Facebook</a><a href="https://www.tiktok.com/@systemsbuilderlab">TikTok</a></div></div></div>
+</header>
+<div class="curtain" aria-hidden="true"></div>
+<nav class="mnav" id="mnav" aria-label="เมนูมือถือ">
+  <a href="../services/consulting.html">ที่ปรึกษา</a><a href="../workshop.html">เวิร์กช็อป Claude</a><a href="../services/database.html">ระบบหลังบ้าน</a><a href="../services/automation.html">ระบบอัตโนมัติ</a><a href="../services/website.html">เว็บไซต์</a><a href="../services/server.html">เซิร์ฟเวอร์</a><a href="../blog/index.html">บล็อก</a><a href="../about.html">เกี่ยวกับเรา</a><a href="../contact.html">ติดต่อ</a>
+  <h3>คุยทาง LINE</h3><div class="sub"><a href="https://line.me/R/ti/p/@systemsbuilderlab">LINE @systemsbuilderlab</a><a href="../en/index.html" lang="en">English</a></div>
+</nav>
+<div class="po-prog" aria-hidden="true"></div>
+<main id="main">
+  <article>
+    <header class="po-head">
+      <nav class="po-crumb" aria-label="breadcrumb"><a href="../index.html">หน้าแรก</a><span aria-hidden="true">›</span><span>คู่มือฟรี</span></nav>
+      <span class="po-cat">คู่มือฟรี · สำหรับคนเริ่มต้น</span>
+      <h1>รู้จัก Claude <span class="nw">ก่อนเริ่มใช้งานจริง</span></h1>
+      <p class="po-lede">ก่อนลงมือใช้ Claude ทำงาน ควรรู้ว่ามันมีอะไรให้ใช้บ้าง แต่ละอย่างต่างกันยังไง และเริ่มจากตรงไหนถึงไม่เสียเวลา คู่มือนี้สรุปให้ครบในที่เดียว</p>
+      <div class="po-meta"><svg class="po-av" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M23 9.5H13.3a3.25 3.25 0 0 0 0 6.5h5.4a3.25 3.25 0 0 1 0 6.5H9" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/></svg><div><b>ทีม System Builder Lab</b><time datetime="2026-12-17">อัปเดต 17 ธันวาคม 2569</time> · อ่าน 10 นาที</div></div>
+    </header>
+
+    <div class="gd-cover">
+      <div class="gd-cover-in">
+        <div>
+          <ul>
+            <li>Claude คืออะไร ใครสร้าง</li>
+            <li>โมเดลของ Claude เลือกตัวไหนดี</li>
+            <li>แผนฟรีกับแผนเสียเงิน ต่างกันตรงไหน</li>
+            <li>Chat, Cowork และ Claude Code ใช้ทำอะไร</li>
+            <li>แอป Claude บนคอมพิวเตอร์</li>
+            <li>Claude Code ใช้ได้ที่ไหนบ้าง ควรเริ่มที่ไหน</li>
+          </ul>
+          <div class="gd-dl"><a class="btn" href="../guides/ep1.pdf" download>ดาวน์โหลด PDF</a><a class="btn secondary" href="#ch1">เริ่มอ่าน</a></div>
+          <p class="gd-asof">ข้อมูลรุ่นโมเดล ราคา และฟีเจอร์ ณ ธันวาคม 2569 ซึ่งเปลี่ยนได้เร็ว ดูแหล่งข้อมูลท้ายคู่มือ</p>
+        </div>
+        <div class="gd-book"><div class="book nx nx1 big" aria-hidden="true"><svg class="nx-art" viewBox="0 0 200 300" preserveAspectRatio="xMidYMid slice"><g fill="#fff"><circle cx="47.2" cy="30.9" r="1.1" opacity="0.59"/><circle cx="18.0" cy="5.9" r="0.8" opacity="0.78"/><circle cx="153.0" cy="66.6" r="0.8" opacity="0.47"/><circle cx="34.5" cy="31.9" r="0.6" opacity="0.87"/><circle cx="5.1" cy="192.2" r="0.8" opacity="0.78"/><circle cx="38.7" cy="93.0" r="0.8" opacity="0.35"/><circle cx="121.2" cy="201.5" r="0.6" opacity="0.41"/><circle cx="94.7" cy="26.8" r="0.8" opacity="0.30"/><circle cx="58.4" cy="211.5" r="0.8" opacity="0.81"/><circle cx="101.7" cy="124.2" r="0.8" opacity="0.56"/><circle cx="32.3" cy="91.5" r="0.4" opacity="0.35"/><circle cx="92.5" cy="299.2" r="1.1" opacity="0.72"/><circle cx="29.0" cy="202.1" r="0.4" opacity="0.55"/><circle cx="40.5" cy="189.8" r="0.8" opacity="0.41"/><circle cx="87.2" cy="176.6" r="0.6" opacity="0.84"/><circle cx="20.2" cy="18.5" r="0.6" opacity="0.47"/><circle cx="116.4" cy="258.6" r="0.4" opacity="0.50"/><circle cx="35.5" cy="137.7" r="0.4" opacity="0.51"/><circle cx="16.5" cy="289.3" r="0.8" opacity="0.74"/><circle cx="192.0" cy="5.5" r="0.8" opacity="0.49"/><circle cx="30.6" cy="195.6" r="0.4" opacity="0.48"/><circle cx="38.3" cy="133.2" r="0.6" opacity="0.45"/><circle cx="119.8" cy="47.7" r="0.4" opacity="0.52"/><circle cx="91.0" cy="109.6" r="0.8" opacity="0.90"/><circle cx="114.3" cy="131.8" r="0.6" opacity="0.55"/><circle cx="41.6" cy="17.8" r="0.4" opacity="0.74"/><circle cx="119.1" cy="291.2" r="0.4" opacity="0.63"/><circle cx="116.5" cy="96.4" r="0.4" opacity="0.37"/><circle cx="105.8" cy="232.1" r="1.1" opacity="0.69"/><circle cx="40.1" cy="60.5" r="1.1" opacity="0.55"/><circle cx="7.4" cy="126.4" r="0.6" opacity="0.69"/><circle cx="85.6" cy="64.7" r="0.6" opacity="0.32"/><circle cx="50.9" cy="72.7" r="0.6" opacity="0.76"/><circle cx="83.4" cy="78.5" r="0.8" opacity="0.33"/><circle cx="185.6" cy="169.6" r="1.1" opacity="0.88"/><circle cx="130.6" cy="261.3" r="0.4" opacity="0.60"/><circle cx="18.6" cy="63.3" r="0.6" opacity="0.50"/><circle cx="131.4" cy="239.9" r="0.8" opacity="0.79"/><circle cx="105.6" cy="196.4" r="0.8" opacity="0.50"/><circle cx="78.4" cy="148.9" r="0.8" opacity="0.88"/><circle cx="133.7" cy="13.4" r="0.6" opacity="0.76"/><circle cx="53.9" cy="256.9" r="0.6" opacity="0.71"/><circle cx="92.9" cy="141.7" r="1.1" opacity="0.86"/><circle cx="43.7" cy="1.0" r="0.6" opacity="0.31"/><circle cx="175.3" cy="34.8" r="1.1" opacity="0.83"/><circle cx="110.1" cy="263.6" r="0.6" opacity="0.40"/><circle cx="121.7" cy="245.5" r="1.1" opacity="0.85"/><circle cx="87.9" cy="23.7" r="0.4" opacity="0.59"/><circle cx="172.9" cy="182.4" r="0.6" opacity="0.32"/><circle cx="15.9" cy="263.7" r="0.4" opacity="0.48"/><circle cx="69.4" cy="22.4" r="1.1" opacity="0.53"/><circle cx="157.5" cy="93.4" r="0.6" opacity="0.76"/><circle cx="171.1" cy="120.0" r="0.4" opacity="0.37"/><circle cx="124.2" cy="265.6" r="1.1" opacity="0.55"/><circle cx="142.2" cy="133.3" r="0.6" opacity="0.68"/><circle cx="185.9" cy="143.6" r="0.4" opacity="0.78"/><circle cx="33.5" cy="262.3" r="0.6" opacity="0.72"/><circle cx="65.3" cy="257.9" r="0.8" opacity="0.63"/><circle cx="180.8" cy="213.2" r="0.4" opacity="0.69"/><circle cx="24.2" cy="33.3" r="1.1" opacity="0.62"/><circle cx="104.1" cy="123.4" r="0.8" opacity="0.51"/><circle cx="153.3" cy="295.7" r="0.4" opacity="0.71"/><circle cx="121.9" cy="94.0" r="1.1" opacity="0.77"/><circle cx="113.7" cy="281.0" r="1.1" opacity="0.67"/><circle cx="88.4" cy="42.2" r="0.8" opacity="0.89"/><circle cx="68.0" cy="130.0" r="0.6" opacity="0.71"/><circle cx="124.4" cy="85.6" r="0.8" opacity="0.42"/><circle cx="158.8" cy="202.5" r="0.4" opacity="0.35"/><circle cx="129.1" cy="271.3" r="0.8" opacity="0.69"/><circle cx="65.3" cy="90.2" r="0.4" opacity="0.66"/></g><defs><radialGradient id="nxg1"><stop offset="0" stop-color="#f6b393" stop-opacity=".55"/><stop offset="1" stop-color="#f6b393" stop-opacity="0"/></radialGradient></defs><circle cx="100" cy="128" r="80" fill="url(#nxg1)"/><line x1="100" y1="128" x2="145.6" y2="134.4" stroke="#f3a582" stroke-width="7" stroke-linecap="round"/><line x1="100" y1="128" x2="127.2" y2="149.2" stroke="#f3a582" stroke-width="7" stroke-linecap="round"/><line x1="100" y1="128" x2="115.5" y2="166.4" stroke="#f3a582" stroke-width="7" stroke-linecap="round"/><line x1="100" y1="128" x2="95.5" y2="159.9" stroke="#f3a582" stroke-width="7" stroke-linecap="round"/><line x1="100" y1="128" x2="71.7" y2="164.2" stroke="#f3a582" stroke-width="7" stroke-linecap="round"/><line x1="100" y1="128" x2="65.9" y2="141.8" stroke="#f3a582" stroke-width="7" stroke-linecap="round"/><line x1="100" y1="128" x2="61.3" y2="122.6" stroke="#f3a582" stroke-width="7" stroke-linecap="round"/><line x1="100" y1="128" x2="73.7" y2="107.5" stroke="#f3a582" stroke-width="7" stroke-linecap="round"/><line x1="100" y1="128" x2="83.6" y2="87.5" stroke="#f3a582" stroke-width="7" stroke-linecap="round"/><line x1="100" y1="128" x2="105.0" y2="92.7" stroke="#f3a582" stroke-width="7" stroke-linecap="round"/><line x1="100" y1="128" x2="125.5" y2="95.4" stroke="#f3a582" stroke-width="7" stroke-linecap="round"/><line x1="100" y1="128" x2="128.8" y2="116.4" stroke="#f3a582" stroke-width="7" stroke-linecap="round"/><circle cx="100" cy="128" r="56" fill="none" stroke="#fff" stroke-opacity=".25" stroke-dasharray="2 5"/></svg><small class="nx-au">SYSTEM BUILDER LAB</small><div class="nx-ti"><b>รู้จัก CLAUDE</b><i>ก่อนเริ่มใช้งานจริง</i></div><span class="nx-ep">01</span></div></div>
+      </div>
+    </div>
+
+    <div class="po-body">
+      <nav class="po-toc" aria-label="ในคู่มือนี้"><details open><summary>ในคู่มือนี้</summary><a href="#ch1">Claude คืออะไร ใครสร้าง</a><a href="#ch2">โมเดลของ Claude เลือกตัวไหนดี</a><a href="#ch3">แผนฟรีกับแผนเสียเงิน ต่างกันตรงไหน</a><a href="#ch4">Chat, Cowork และ Claude Code ใช้ทำอะไร</a><a href="#ch5">แอป Claude บนคอมพิวเตอร์</a><a href="#ch6">Claude Code ใช้ได้ที่ไหนบ้าง ควรเริ่มที่ไหน</a><a href="#sum">สรุป EP1 และก้าวต่อไป</a></details></nav>
+      <div class="po-text">
+        <div class="po-sum"><b>คู่มือนี้เหมาะกับใคร</b>
+          <ul>
+            <li>เจ้าของธุรกิจหรือคนทำงานที่ได้ยินชื่อ Claude แล้วอยากรู้ว่าควรเริ่มยังไง</li>
+            <li>คนที่ใช้ Claude แค่แชทถามตอบ และอยากรู้ว่ามันทำอะไรได้มากกว่านั้น</li>
+            <li>คนที่จะอ่าน EP2 ต่อ ซึ่งลงมือสร้างระบบด้วย Claude Code</li>
+          </ul>
+        </div>
+        <p>ไม่ต้องมีพื้นฐานเขียนโปรแกรม ศัพท์ที่ต้องรู้ เราอธิบายไว้ตรงที่ใช้ และรวมไว้ท้ายคู่มืออีกครั้ง</p>
+
+        <p class="gd-k first">บทที่ 1</p>
+        <h2 class="gd-ch" id="ch1">Claude คืออะไร ใครสร้าง</h2>
+        <p>Claude คือผู้ช่วย AI ที่เราพิมพ์คุยด้วยภาษาธรรมดาได้ ให้ช่วยคิด ช่วยเขียน สรุปเอกสาร วิเคราะห์ข้อมูล ไปจนถึงลงมือทำงานในคอมพิวเตอร์ให้ เช่น จัดไฟล์หรือเขียนโปรแกรม</p>
+        <p>Claude สร้างโดยบริษัท <strong>Anthropic</strong> จากสหรัฐอเมริกา ก่อตั้งปี 2021 โดยกลุ่มคนที่เคยทำงานที่ OpenAI (บริษัทที่สร้าง ChatGPT) นำโดยสองพี่น้อง Dario Amodei และ Daniela Amodei จุดที่บริษัทให้ความสำคัญตั้งแต่แรกคือ AI ที่ปลอดภัยและเชื่อถือได้</p>
+        <p>ปัจจุบัน Anthropic เป็นบริษัทมหาชน เข้าซื้อขายในตลาดหุ้น Nasdaq ตั้งแต่เดือนพฤศจิกายน 2026</p>
+
+        <h3>Claude ต่างจาก ChatGPT ยังไง</h3>
+        <p>ทั้งสองตัวเป็นผู้ช่วย AI ที่เก่งทั้งคู่ และใช้งานคล้ายกันมาก ความต่างที่คนใช้มักสังเกตเห็นคือ Claude เขียนภาษาเป็นธรรมชาติ อ่านเอกสารยาว ๆ ได้ดี และเด่นเรื่องงานเขียนโปรแกรม ผ่าน Claude Code ซึ่งเป็นเครื่องมือที่ EP2 ใช้ทั้งเล่ม</p>
+        <p>วิธีฝึกก็ต่างกันบ้าง Anthropic พัฒนาวิธีที่เรียกว่า <strong>Constitutional AI</strong> คือให้ AI เรียนรู้จากชุดหลักการที่เขียนไว้ชัดเจน เช่น ซื่อสัตย์ ช่วยเหลือ และไม่ทำร้ายใคร แทนที่จะพึ่งคนให้คะแนนคำตอบอย่างเดียว</p>
+        <div class="po-tip"><b>อยากเทียบละเอียด</b>อ่านบทความ <a href="../blog/claude-vs-chatgpt.html">Claude กับ ChatGPT ใช้อะไรดีสำหรับ SME</a> ซึ่งเทียบจากงานจริง</div>
+
+        <p class="gd-k">บทที่ 2</p>
+        <h2 class="gd-ch" id="ch2">โมเดลของ Claude เลือกตัวไหนดี</h2>
+        <p>Claude มีหลายรุ่นให้เลือก เรียกว่า <strong>โมเดล</strong> ทุกรุ่นคือ Claude เหมือนกัน แต่ต่างกันที่ความเร็ว ความเก่ง และราคา เหมือนเลือกรถให้เหมาะกับระยะทาง</p>
+        <div class="gd-term"><b>โมเดล (Model)<small>ศัพท์</small></b>“สมอง” ที่อยู่เบื้องหลัง Claude แต่ละรุ่นเก่งไม่เท่ากันและใช้ทรัพยากรไม่เท่ากัน ในแอปและเว็บ เลือกโมเดลได้จากเมนูใกล้ช่องพิมพ์</div>
+        <p>โมเดลรุ่นล่าสุดตอนนี้มี 4 ตัว:</p>
+        <div class="gd-cards four">
+          <div class="gd-card"><small>เร็วที่สุด</small><b>Haiku 5.5</b><p>งานจำนวนมากที่ต้องเร็ว เช่น คัดแยกข้อความ ดึงข้อมูลจากเอกสาร</p></div>
+          <div class="gd-card on"><small>ใช้บ่อยที่สุด</small><b>Sonnet 5.5</b><p>เร็วและเก่งในตัวเดียว เหมาะกับงานทั่วไปเกือบทั้งหมด</p></div>
+          <div class="gd-card"><small>งานยาว งานซับซ้อน</small><b>Opus 5.5</b><p>งานเขียนโปรแกรมที่ใช้เวลานาน และงานวิเคราะห์ที่ต้องคิดหลายขั้น</p></div>
+          <div class="gd-card"><small>เก่งที่สุด</small><b>Fable 5.2</b><p>งานที่ต้องใช้เหตุผลหนักมาก และงานที่ AI ต้องทำต่อเนื่องยาว ๆ</p></div>
+        </div>
+        <p><strong>คำแนะนำ:</strong> เริ่มที่ Sonnet สำหรับงานทั่วไป ถ้างานยากหรือคำตอบยังไม่ดีพอ ค่อยเปลี่ยนเป็น Opus หรือ Fable ส่วน Haiku เหมาะกับระบบอัตโนมัติที่ต้องประมวลผลข้อความจำนวนมาก มากกว่าการแชทเอง</p>
+
+        <h3>Token กับความจำของ Claude</h3>
+        <div class="gd-term"><b>Token (โทเค็น)<small>ศัพท์</small></b>หน่วยที่ AI ใช้นับข้อความ คำหนึ่งคำอาจเป็นหนึ่งหรือหลายโทเค็น ราคาของ Claude แบบจ่ายตามการใช้ (API) คิดเป็นจำนวนโทเค็น</div>
+        <div class="gd-term"><b>Context window (ความจำในหนึ่งการสนทนา)<small>ศัพท์</small></b>ปริมาณข้อความที่ Claude อ่านและจำได้พร้อมกันในการสนทนาเดียว โมเดลรุ่นล่าสุดทั้ง 4 ตัวรับได้ 1 ล้านโทเค็น พอสำหรับเอกสารยาวหลายร้อยหน้าในครั้งเดียว</div>
+        <p>ถ้าใช้ผ่านแอปหรือเว็บแบบรายเดือน ไม่ต้องคิดเรื่องราคาต่อโทเค็น เพราะจ่ายเป็นแผนรายเดือน ราคาต่อโทเค็นสำคัญเมื่อนำ Claude ไปต่อกับระบบของธุรกิจผ่าน API</p>
+        <div class="po-table"><table>
+          <thead><tr><th>โมเดล</th><th>ราคา API ต่อ 1 ล้านโทเค็น (ส่งเข้า / ตอบกลับ)</th><th>ความเร็ว</th></tr></thead>
+          <tbody>
+            <tr><td>Haiku 5.5</td><td>เริ่มต้น $0.10 / $0.50</td><td>เร็วที่สุด</td></tr>
+            <tr><td>Sonnet 5.5</td><td>$2 / $10</td><td>เร็ว</td></tr>
+            <tr><td>Opus 5.5</td><td>$4 / $20</td><td>ปานกลาง</td></tr>
+            <tr><td>Fable 5.2</td><td>$8 / $40</td><td>ปานกลาง</td></tr>
+          </tbody>
+        </table></div>
+
+        <p class="gd-k">บทที่ 3</p>
+        <h2 class="gd-ch" id="ch3">แผนฟรีกับแผนเสียเงิน ต่างกันตรงไหน</h2>
+        <p>ใช้ Claude ได้ฟรี แต่แผนฟรีใช้ได้แค่แชท ถ้าอยากให้ Claude ทำงานกับไฟล์ในเครื่อง (Cowork) หรือเขียนโปรแกรมให้ (Claude Code) ต้องใช้แผนเสียเงินตั้งแต่ Pro ขึ้นไป</p>
+        <div class="po-table"><table>
+          <thead><tr><th>แผน</th><th>ราคา (ดอลลาร์สหรัฐ)</th><th>เหมาะกับ</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Free</strong></td><td>ฟรี</td><td>ลองใช้ แชทถามตอบ เขียนข้อความ ยังไม่มี Claude Code และ Cowork</td></tr>
+            <tr><td><strong>Pro</strong></td><td>$20 ต่อเดือน (หรือ $17 ต่อเดือนถ้าจ่ายรายปี)</td><td>คนทำงานทั่วไป และคนที่จะเริ่มใช้ Claude Code หรือ Cowork</td></tr>
+            <tr><td><strong>Max</strong></td><td>$100 ต่อเดือน</td><td>คนที่ใช้หนักทุกวัน ใช้ได้มากกว่า Pro</td></tr>
+            <tr><td><strong>Ultra</strong></td><td>$200 ต่อเดือน</td><td>คนที่ใช้หนักมาก เช่น ให้ Claude Code ทำงานทั้งวัน</td></tr>
+            <tr><td><strong>Team</strong></td><td>$25 ต่อคนต่อเดือน (หรือ $20 ถ้าจ่ายรายปี)</td><td>ทีมในบริษัท จ่ายบิลเดียว ดูแลสมาชิกได้จากที่เดียว</td></tr>
+          </tbody>
+        </table></div>
+        <p>ยังมีแผน Team แบบใช้ได้มากขึ้น และแผน Enterprise สำหรับองค์กรใหญ่ ดูรายละเอียดล่าสุดได้ที่หน้าราคาของ Claude</p>
+        <div class="po-tip"><b>เริ่มแบบไม่เสียเงินเปล่า</b>ใช้แผนฟรีไปก่อนจนรู้ว่างานไหนช่วยได้จริง พอจะเริ่ม EP2 ค่อยสมัคร Pro รายเดือน ใช้ไม่คุ้มก็ยกเลิกได้</div>
+
+        <p class="gd-k">บทที่ 4</p>
+        <h2 class="gd-ch" id="ch4">Chat, Cowork และ Claude Code ใช้ทำอะไร</h2>
+        <p>Claude มีวิธีทำงาน 3 แบบ ความต่างที่สำคัญที่สุดคือ <strong>Claude เข้าถึงเครื่องของคุณได้แค่ไหน</strong> ลองนึกถึงการให้คนเข้าบ้าน:</p>
+        <div class="gd-cards">
+          <div class="gd-card"><small>คุยกันหน้าประตู</small><b>Chat</b><p>คุยถามตอบ แนบไฟล์ให้อ่านได้ แต่ Claude ไม่ได้เข้ามาแตะอะไรในเครื่องคุณ ใช้ได้ทุกแผนรวมถึงแผนฟรี</p></div>
+          <div class="gd-card"><small>ให้เข้าได้บางห้อง</small><b>Cowork</b><p>ทำงานกับไฟล์จริงเฉพาะโฟลเดอร์ที่คุณอนุญาต เช่น จัดไฟล์ ทำรายงานจากเอกสารหลายชิ้น อยู่ในแอปบนคอมพิวเตอร์ แผน Pro ขึ้นไป</p></div>
+          <div class="gd-card"><small>ให้กุญแจไปทำงาน</small><b>Claude Code</b><p>เขียนและแก้โปรแกรม รันคำสั่งในเครื่อง สร้างระบบอัตโนมัติ ทำงานในโฟลเดอร์โปรเจกต์ และขออนุญาตก่อนทำสิ่งสำคัญ แผน Pro ขึ้นไป</p></div>
+        </div>
+        <div class="po-table"><table>
+          <thead><tr><th>แบบ</th><th>เหมาะกับใคร</th><th>ตัวอย่างงาน</th></tr></thead>
+          <tbody>
+            <tr><td>Chat</td><td>ทุกคน</td><td>ถามคำถาม คิดไอเดีย ร่างข้อความ สรุปเอกสารที่แนบ</td></tr>
+            <tr><td>Cowork</td><td>คนทำงานเอกสาร ไม่ต้องเขียนโปรแกรม</td><td>จัดระเบียบไฟล์ รวมข้อมูลหลายไฟล์เป็นรายงาน แปลงใบเสร็จเป็นตาราง</td></tr>
+            <tr><td>Claude Code</td><td>คนที่อยากสร้างระบบหรือเครื่องมือของตัวเอง</td><td>ทำเว็บ ทำระบบอัตโนมัติ ต่อเครื่องมือหลายตัวเข้าด้วยกัน</td></tr>
+          </tbody>
+        </table></div>
+        <p>ชื่อ “Claude Code” ฟังดูเหมือนสำหรับโปรแกรมเมอร์เท่านั้น แต่จริง ๆ แล้วคนที่เขียนโปรแกรมไม่เป็นก็ใช้ได้ เพราะเราสั่งงานเป็นภาษาธรรมดา แล้ว Claude เขียนโค้ดให้ EP2 สอนแบบนี้ทั้งเล่ม</p>
+
+        <p class="gd-k">บทที่ 5</p>
+        <h2 class="gd-ch" id="ch5">แอป Claude บนคอมพิวเตอร์</h2>
+        <p>ใช้ Claude ผ่านเว็บ claude.ai ได้ แต่แอปบนคอมพิวเตอร์ทำได้มากกว่า เพราะแอปติดตั้งอยู่ในเครื่อง จึงทำงานกับไฟล์ในเครื่องได้เมื่อคุณอนุญาต ส่วนเว็บในเบราว์เซอร์ทำแบบนั้นไม่ได้</p>
+        <p>แอปเดียวมีครบทั้ง Chat, Cowork และ Claude Code ดาวน์โหลดฟรีได้ทุกแผน แต่ Cowork และ Claude Code ต้องใช้แผน Pro ขึ้นไป</p>
+        <div class="po-table"><table>
+          <thead><tr><th></th><th>เว็บ claude.ai</th><th>แอปบนคอมพิวเตอร์</th></tr></thead>
+          <tbody>
+            <tr><td>แชท</td><td>ได้</td><td>ได้</td></tr>
+            <tr><td>ทำงานกับไฟล์ในเครื่อง (Cowork)</td><td>ไม่ได้</td><td>ได้ (Pro ขึ้นไป)</td></tr>
+            <tr><td>Claude Code บนเครื่องของคุณ</td><td>ไม่ได้ (เว็บมี Claude Code ที่ทำงานบนคลาวด์แทน)</td><td>ได้ (Pro ขึ้นไป)</td></tr>
+            <tr><td>ใช้บนเครื่องไหน</td><td>ทุกเครื่องที่มีเบราว์เซอร์</td><td>Mac, Windows และ Linux (ยังเป็นรุ่นทดลอง)</td></tr>
+          </tbody>
+        </table></div>
+        <div class="po-warn"><b>ต้องเปิดแอปค้างไว้</b>เวลาให้ Cowork หรือ Claude Code ทำงานในเครื่อง ต้องเปิดแอปและเปิดคอมพิวเตอร์ไว้จนงานเสร็จ ระหว่างนั้นไปทำอย่างอื่นได้</div>
+        <p>ดาวน์โหลดได้ที่ <a href="https://claude.com/download">claude.com/download</a></p>
+
+        <p class="gd-k">บทที่ 6</p>
+        <h2 class="gd-ch" id="ch6">Claude Code ใช้ได้ที่ไหนบ้าง ควรเริ่มที่ไหน</h2>
+        <p>Claude Code เป็นตัวเดียวกันทุกที่ เก่งเท่ากัน ใช้โมเดลเดียวกัน ต่างกันแค่หน้าตาและที่ที่คุณนั่งทำงาน</p>
+        <p>ทุกแบบสั่งงาน Claude ด้วยการพิมพ์ภาษาธรรมดาเหมือนแชท เช่น “ทำหน้าเว็บร้านกาแฟให้หน่อย” ที่ต่างกันคือ <strong>ต้องพิมพ์คำสั่งคอมพิวเตอร์เองด้วยไหม</strong> และ <strong>Claude ทำงานบนเครื่องไหน</strong></p>
+        <div class="po-table"><table>
+          <thead><tr><th>ที่ใช้</th><th>หน้าตาเป็นยังไง</th><th>เหมาะกับ</th></tr></thead>
+          <tbody>
+            <tr><td><strong>แอปบนคอมพิวเตอร์</strong></td><td>หน้าตาเหมือนแชท เลือกโฟลเดอร์งานด้วยการคลิก แล้วพิมพ์บอก Claude ว่าอยากได้อะไร เห็นว่า Claude แก้ไฟล์ไหน เปิดหลายงานพร้อมกันได้</td><td>คนเริ่มต้น ที่ไม่อยากเรียนคำสั่งของ Terminal</td></tr>
+            <tr><td><strong>VS Code</strong></td><td>ส่วนเสริมในโปรแกรมแก้โค้ด VS Code เห็นไฟล์ทั้งโปรเจกต์ และเห็นจุดที่แก้ในไฟล์เลย</td><td>คนที่อยากเห็นไฟล์ไปพร้อมกับคุยกับ Claude</td></tr>
+            <tr><td><strong>JetBrains</strong></td><td>ส่วนเสริมในโปรแกรมกลุ่ม JetBrains เช่น IntelliJ หรือ PyCharm</td><td>คนที่ใช้โปรแกรมเหล่านี้อยู่แล้ว</td></tr>
+            <tr><td><strong>Terminal</strong></td><td>หน้าจอตัวหนังสือล้วน ไม่มีปุ่ม ต้องพิมพ์คำสั่งคอมพิวเตอร์เพื่อเข้าโฟลเดอร์และเปิด Claude เอง เป็นแบบที่มีฟีเจอร์ครบที่สุด</td><td>คนที่คล่องคอมพิวเตอร์ หรือทำงานบนเซิร์ฟเวอร์</td></tr>
+            <tr><td><strong>เว็บ</strong></td><td>เปิด claude.ai/code ในเบราว์เซอร์ แล้วสั่งงาน Claude ทำงานบนเครื่องของ Anthropic ไม่ใช่เครื่องคุณ จึงปิดคอมได้ งานยังทำต่อ ใช้กับโปรเจกต์ที่เก็บไว้บน GitHub</td><td>งานที่ใช้เวลานาน และไม่ต้องนั่งเฝ้า</td></tr>
+            <tr><td><strong>มือถือ</strong></td><td>สั่งงานแบบเดียวกับเว็บ และดูความคืบหน้าจากแอป Claude บน iPhone และ Android</td><td>สั่งงานหรือตามงานตอนไม่อยู่หน้าคอม</td></tr>
+          </tbody>
+        </table></div>
+        <div class="po-tip"><b>ตัวอย่างงานบนเว็บ</b>ตอนเย็นพิมพ์สั่งว่า “เพิ่มหน้าราคาสินค้าในเว็บไซต์ร้าน ให้หน้าตาเหมือนหน้าอื่น” แล้วปิดคอมกลับบ้าน Claude ทำงานต่อบนเครื่องของ Anthropic พรุ่งนี้เช้าเปิดมาดูงานที่เสร็จ ถ้าโอเคก็กดรับ ถ้ายังไม่ใช่ก็สั่งแก้ต่อ</div>
+        <div class="gd-term"><b>Terminal<small>ศัพท์</small></b>หน้าจอที่สั่งงานคอมพิวเตอร์ด้วยการพิมพ์คำสั่ง ไม่มีปุ่มให้กด มีอยู่ในทุกเครื่อง Mac และ Windows เช่น พิมพ์ <code>cd ร้านของฉัน</code> เพื่อเข้าโฟลเดอร์ แล้วพิมพ์ <code>claude</code> เพื่อเริ่มใช้ Claude Code</div>
+        <div class="gd-term"><b>GitHub<small>ศัพท์</small></b>เว็บสำหรับเก็บไฟล์ของโปรเจกต์ไว้ออนไลน์ เก็บประวัติทุกครั้งที่แก้ไข ย้อนกลับได้ EP2 สอนใช้ทีละขั้น</div>
+        <div class="gd-term"><b>VS Code<small>ศัพท์</small></b>โปรแกรมแก้ไขโค้ดฟรีจาก Microsoft ใช้กันแพร่หลายที่สุดโปรแกรมหนึ่ง ติดตั้งส่วนเสริม Claude Code เพิ่มเข้าไปได้</div>
+
+        <h3>เราแนะนำให้เริ่มยังไง</h3>
+        <ul>
+          <li><strong>ไม่เคยเขียนโปรแกรมเลย:</strong> เริ่มจากแอปบนคอมพิวเตอร์ ใช้ง่ายที่สุด คลิกเลือกโฟลเดอร์ แล้วคุยกับ Claude แบบแชทได้เลย ไม่ต้องเรียนคำสั่งของ Terminal</li>
+          <li><strong>อยากสร้างระบบของตัวเองตาม EP2:</strong> ใช้ VS Code เพราะเห็นไฟล์ทั้งหมดในโปรเจกต์ และเห็นทุกจุดที่ Claude แก้ ทำให้เข้าใจว่าระบบของเราประกอบด้วยอะไร EP2 สอนผ่าน VS Code ทีละขั้น</li>
+          <li><strong>คล่องคอมพิวเตอร์อยู่แล้ว:</strong> ลอง Terminal ได้เลย เบาและเร็วที่สุด</li>
+          <li><strong>มีงานยาวที่อยากให้ทำตอนไม่อยู่:</strong> ใช้แบบเว็บหรือมือถือ เมื่อเก็บโปรเจกต์ไว้บน GitHub แล้ว</li>
+        </ul>
+        <p>ทุกแบบใช้บัญชี Claude เดียวกัน เริ่มแบบหนึ่งแล้วเปลี่ยนไปอีกแบบทีหลังได้</p>
+
+        <p class="gd-k">สรุป</p>
+        <h2 class="gd-ch" id="sum">สรุป EP1 และก้าวต่อไป</h2>
+        <div class="gd-end"><b>สิ่งที่ควรจำ</b>
+          <ul>
+            <li>Claude คือผู้ช่วย AI จาก Anthropic ใช้ฟรีได้ในแบบแชท</li>
+            <li>มี 4 โมเดล เริ่มที่ Sonnet แล้วค่อยเปลี่ยนเมื่องานยากขึ้น</li>
+            <li>Chat ใช้คุย Cowork ทำงานกับไฟล์ Claude Code สร้างระบบ สองอย่างหลังต้องใช้แผน Pro ขึ้นไป</li>
+            <li>แอปบนคอมพิวเตอร์มีครบทุกอย่างในแอปเดียว</li>
+            <li>Claude Code ใช้ได้หลายที่ คนไม่เคยเขียนโปรแกรมเริ่มจากแอปได้ ส่วน EP2 สอนผ่าน VS Code</li>
+          </ul>
+        </div>
+        <p><strong><a href="../guides/ep2.html">EP2</a></strong> พาลงมือจริง ใช้ Claude Code สร้างระบบอัตโนมัติชิ้นแรกของคุณ ตั้งแต่ติดตั้งโปรแกรมจนระบบทำงานได้ ไม่ต้องมีพื้นฐานเขียนโปรแกรม</p>
+
+        <h3 id="faq">คำถามที่พบบ่อย</h3>
+        <div class="po-faq">
+          <details><summary>ใช้ Claude ภาษาไทยได้ไหม</summary><div class="ans">ได้ พิมพ์ถามเป็นภาษาไทยได้ตามปกติ และ Claude ตอบเป็นภาษาไทยได้ดี</div></details>
+          <details><summary>ต้องสมัครแผนเสียเงินเลยไหม</summary><div class="ans">ไม่ต้อง เริ่มจากแผนฟรีได้ ต้องใช้ Pro ขึ้นไปเมื่ออยากใช้ Cowork หรือ Claude Code</div></details>
+          <details><summary>ไม่เคยเขียนโปรแกรม ใช้ Claude Code ได้ไหม</summary><div class="ans">ได้ เราสั่งงานเป็นภาษาธรรมดา Claude เป็นคนเขียนโค้ด เริ่มจากแอปบนคอมพิวเตอร์ หรือทำตาม EP2 ทีละขั้น</div></details>
+        </div>
+
+        <h3 id="terms">ศัพท์ในคู่มือนี้</h3>
+        <dl class="gd-gloss">
+          <dt>AI ผู้ช่วย</dt><dd>โปรแกรมที่คุยกับเราด้วยภาษาธรรมดา เข้าใจคำถาม และช่วยทำงานได้</dd>
+          <dt>โมเดล</dt><dd>“สมอง” ของ AI แต่ละรุ่นเก่งและเร็วไม่เท่ากัน</dd>
+          <dt>Token</dt><dd>หน่วยนับข้อความของ AI ใช้คิดราคาแบบจ่ายตามการใช้</dd>
+          <dt>Context window</dt><dd>ปริมาณข้อความที่ AI อ่านและจำได้ในการสนทนาเดียว</dd>
+          <dt>API</dt><dd>ช่องทางให้โปรแกรมอื่นเรียกใช้ Claude ได้ เช่น ให้ระบบของร้านส่งข้อความไปให้ Claude ตอบ</dd>
+          <dt>Cowork</dt><dd>โหมดในแอปที่ Claude ทำงานกับไฟล์ในโฟลเดอร์ที่คุณอนุญาต</dd>
+          <dt>Claude Code</dt><dd>เครื่องมือที่ Claude เขียนโปรแกรมและสร้างระบบให้ตามที่เราสั่ง</dd>
+          <dt>Terminal</dt><dd>หน้าจอที่สั่งคอมพิวเตอร์ด้วยการพิมพ์คำสั่ง</dd>
+          <dt>GitHub</dt><dd>เว็บเก็บไฟล์ของโปรเจกต์ไว้ออนไลน์ พร้อมประวัติการแก้ไข</dd>
+          <dt>VS Code</dt><dd>โปรแกรมแก้ไขโค้ดฟรีจาก Microsoft ที่ติดตั้ง Claude Code เพิ่มได้</dd>
+        </dl>
+
+        <h3 id="sources">แหล่งข้อมูล</h3>
+        <ul class="gd-src">
+          <li>รุ่นโมเดล ราคา API และความจำ: <a href="https://platform.claude.com/docs/en/about-claude/models/overview">Claude Docs · Models overview</a></li>
+          <li>แผนและราคา: <a href="https://claude.com/pricing">claude.com/pricing</a></li>
+          <li>แอปบนคอมพิวเตอร์ และแผนที่ใช้ Cowork กับ Claude Code ได้: <a href="https://claude.com/download">claude.com/download</a></li>
+          <li>ที่ที่ใช้ Claude Code ได้: <a href="https://code.claude.com/docs/en/platforms">Claude Code Docs · Platforms</a></li>
+          <li>Anthropic เข้าตลาดหุ้น: <a href="https://www.anthropic.com/news/ipo-close">anthropic.com/news/ipo-close</a></li>
+          <li>Constitutional AI: <a href="https://www.anthropic.com/research/constitutional-ai-harmlessness-from-ai-feedback">anthropic.com/research</a></li>
+        </ul>
+
+        <div class="po-author"><svg class="po-av" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M23 9.5H13.3a3.25 3.25 0 0 0 0 6.5h5.4a3.25 3.25 0 0 1 0 6.5H9" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/></svg><div><b>ทีม System Builder Lab</b>เราวางระบบให้ธุรกิจ SME ไทย และสอนใช้ Claude กับงานจริง คู่มือนี้แจกฟรี ใช้เรียนรู้ส่วนตัวได้ ห้ามนำไปขายต่อ</div></div>
+        <div class="po-cta">
+          <h2>อยากให้ทีมใช้ Claude เป็นเร็วกว่านี้</h2>
+          <p>เวิร์กช็อปของเราสอนใช้ Claude กับงานจริงของธุรกิจคุณ เป็นภาษาไทย</p>
+          <a class="btn" href="../workshop.html">ดูเวิร์กช็อป Claude</a><a class="btn secondary" href="../contact.html">ติดต่อเรา</a>
+        </div>
+      </div>
+    </div>
+  </article>
+</main>
+<footer class="footer">
+  <div class="footer-in">
+    <div class="note"><p>ราคาทั้งหมดเป็นราคาเริ่มต้น ราคาจริงขึ้นกับขอบเขตงาน และสรุปในใบเสนอราคาก่อนเริ่มงาน</p><p>ค่าบริการของแพลตฟอร์ม เช่น LINE OA, Airtable และค่าใช้งาน AI ลูกค้าชำระกับผู้ให้บริการโดยตรง</p><p>ชื่อ ตัวเลข และข้อความในภาพตัวอย่างเป็นข้อมูลสมมุติ เพื่อแสดงหน้าตาของระบบ</p></div>
+    <nav class="crumbs" aria-label="breadcrumb"><a href="../index.html" aria-label="หน้าแรก"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M23 9.5H13.3a3.25 3.25 0 0 0 0 6.5h5.4a3.25 3.25 0 0 1 0 6.5H9" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/></svg></a> › <span>คู่มือ EP1</span></nav>
+    <div class="footer-cols"><div class="fcol"><h4><button class="fcol-btn" type="button">บริการ</button></h4><div class="fcol-links"><a href="../services/consulting.html">ที่ปรึกษาระบบและ AI</a><a href="../services/database.html">ระบบหลังบ้าน (ฐานข้อมูล)</a><a href="../services/automation.html">ระบบอัตโนมัติและ AI</a><a href="../services/website.html">เว็บไซต์</a><a href="../services/server.html">เซิร์ฟเวอร์ของคุณเอง</a></div></div><div class="fcol"><h4><button class="fcol-btn" type="button">เรียนรู้</button></h4><div class="fcol-links"><a href="../workshop.html">เวิร์กช็อป Claude</a><a href="../guides.html">คู่มือฟรี</a><a href="../blog/index.html">บล็อก</a><a href="../guides/ep1.html">EP1 รู้จัก Claude</a><a href="../guides/ep2.html">EP2 สร้างระบบอัตโนมัติ</a></div></div><div class="fcol"><h4><button class="fcol-btn" type="button">เลือกบริการ</button></h4><div class="fcol-links"><a href="../services/index.html">บริการทั้งหมด</a><a href="../services/index.html#compare">เปรียบเทียบแพ็กเกจ</a><a href="../about.html#how">วิธีทำงานกับเรา</a><a href="../services/index.html#faq">คำถามที่พบบ่อย</a></div></div><div class="fcol"><h4><button class="fcol-btn" type="button">เกี่ยวกับเรา</button></h4><div class="fcol-links"><a href="../about.html">ทีมของเรา</a><a href="../about.html#how">วิธีทำงาน</a><a href="../contact.html">ติดต่อ</a></div></div><div class="fcol"><h4><button class="fcol-btn" type="button">ติดตาม</button></h4><div class="fcol-links"><a href="https://line.me/R/ti/p/@systemsbuilderlab">LINE @systemsbuilderlab</a><a href="https://www.facebook.com/systemsbuilderlab">Facebook</a><a href="https://www.tiktok.com/@systemsbuilderlab">TikTok</a></div></div></div>
+    <p class="shop">ช่องทางอื่น: <a href="https://line.me/R/ti/p/@systemsbuilderlab">คุยกับเราทาง LINE</a> หรือดู <a href="../contact.html">ช่องทางติดต่อทั้งหมด</a></p>
+    <div class="base"><span>© 2026 System Builder Lab สงวนลิขสิทธิ์</span><nav><a href="../privacy.html">นโยบายความเป็นส่วนตัว</a><a href="../terms.html">ข้อกำหนดการใช้งาน</a></nav><span>ประเทศไทย · <a href="../en/index.html" lang="en" hreflang="en">English</a></span></div>
+  </div>
+</footer>
+<script src="../assets/site.js?v=104ae1e4" defer></script>
+</body>
+</html>

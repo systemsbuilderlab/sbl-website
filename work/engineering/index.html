@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Nava Power Engineering · นวพาวเวอร์ เอ็นจิเนียริ่ง | ผู้ผลิตตู้สวิตช์บอร์ดและระบบไฟฟ้าอุตสาหกรรม</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--b:#0b2a9c;--b2:#0a1f6e;--sky:#1d8ff0;--dk:#1b202b;--ink:#1d2433;--mut:#5f6675;--line:#e3e7ef;--ease:cubic-bezier(.2,.7,.2,1);--f:"Poppins","Prompt",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{font-family:var(--f);color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.demo{height:32px;line-height:31px;padding:0 12px;background:#111522;color:#b9bfcc;font-size:13px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.demo b{color:#fff}
+.w{max-width:1300px;margin:0 auto;padding:0 40px}
+
+/* header */
+.hd{position:sticky;top:0;z-index:50;background:#fff;box-shadow:0 1px 0 var(--line);transition:box-shadow .3s}
+.hd.sc{box-shadow:0 6px 24px rgba(10,30,90,.08)}
+.hd .in{display:flex;align-items:stretch;height:80px}
+.lg{display:flex;align-items:center;gap:10px;padding-left:26px;margin-right:auto}
+.lg svg{width:50px;height:50px}
+.lg b{font-size:34px;font-weight:700;color:var(--b);letter-spacing:.02em;line-height:1}
+.lg small{display:block;font-size:10.5px;font-weight:500;color:var(--mut);letter-spacing:.12em;margin-top:3px}
+.nv{display:flex;align-items:center;gap:6px}
+.nv a{padding:0 18px;font-size:15px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;height:80px;display:flex;align-items:center;position:relative}
+.nv a::after{content:"";position:absolute;left:18px;right:18px;bottom:20px;height:2px;background:var(--b);transform:scaleX(0);transition:transform .3s var(--ease)}
+.nv a:hover,.nv a.on{color:var(--b)}
+.nv a:hover::after,.nv a.on::after{transform:none}
+.lang{display:flex;align-items:center;gap:8px;background:#f1f2f5;padding:0 22px;margin-left:30px;font-size:14px;font-weight:500}
+.lang button{padding:4px 6px;border-radius:4px;color:#8a90a0}
+.lang button.on{color:var(--ink);background:#fff}
+.cta{display:flex;align-items:center;gap:10px;background:var(--b);color:#fff;padding:0 38px;font-size:15px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;transition:background .25s}
+.cta:hover{background:var(--b2)}
+.cta svg{width:18px;height:18px}
+.mb{display:none}
+
+/* hero */
+.hero{position:relative;height:620px;overflow:hidden;color:#fff;background:#07142e}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 50%;animation:kb 18s ease-out both}
+@keyframes kb{from{transform:scale(1.12)}to{transform:scale(1)}}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,#05183d 0,rgba(5,24,61,.92) 28%,rgba(5,24,61,.4) 55%,rgba(5,24,61,0) 75%)}
+.hero .w{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:center;max-width:none;padding:0 54px}
+.hero h1{font-size:62px;font-weight:600;line-height:1.1;letter-spacing:.01em}
+.hero h1 span{display:block;overflow:hidden}
+.hero h1 span i{display:block;font-style:normal;animation:up 1s var(--ease) both}
+.hero h1 span:nth-child(2) i{color:var(--sky);animation-delay:.15s}
+@keyframes up{from{transform:translateY(105%)}to{transform:none}}
+.hero p{font-size:18px;line-height:1.85;margin-top:80px;max-width:520px;animation:fd 1s .5s both}
+.hero .bt{display:flex;gap:12px;margin-top:30px;animation:fd 1s .7s both}
+@keyframes fd{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.btn{display:inline-flex;align-items:center;justify-content:space-between;gap:30px;height:56px;padding:0 20px;border-radius:4px;background:var(--b);color:#fff;font-size:16px;font-weight:500;transition:background .25s,transform .25s}
+.btn:hover{background:var(--b2);transform:translateY(-2px)}
+.btn i{width:22px;height:22px;border-radius:4px;background:#fff;color:var(--b);display:grid;place-items:center;font-style:normal;font-size:13px;font-weight:700}
+.btn.ln{background:transparent;border:1px solid rgba(255,255,255,.6)}
+.btn.ln:hover{background:rgba(255,255,255,.12)}
+.btn.dk2{background:#13265e}
+
+/* about */
+.ab{position:relative;padding:96px 0 80px;background:linear-gradient(rgba(255,255,255,.94),rgba(255,255,255,.94)),url(img/band.jpg) center/cover}
+.ab .w{display:grid;grid-template-columns:1fr 1.15fr;gap:54px;align-items:center}
+.ph{position:relative;height:610px}
+.ph .m{position:absolute;left:40px;right:0;top:50px;bottom:0;object-fit:cover;width:calc(100% - 40px);height:calc(100% - 50px)}
+.ph .s{position:absolute;left:0;top:0;width:240px;height:230px;object-fit:cover;border:4px solid #fff;box-shadow:0 10px 30px rgba(0,0,0,.15);z-index:2}
+.ph .yr{position:absolute;right:0;bottom:0;width:258px;padding:26px 20px;background:rgba(20,28,50,.82);backdrop-filter:blur(4px);color:#fff;text-align:center;z-index:2}
+.ph .yr b{font-size:56px;font-weight:600;line-height:1}
+.ph .yr p{font-size:14.5px;line-height:1.75;margin-top:10px}
+.ab h2{font-size:34px;font-weight:600;color:var(--b);line-height:1.3}
+.mc{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:28px}
+.mc a{display:flex;gap:16px;align-items:center;border:1px solid #d9dde6;border-radius:6px;padding:16px 18px;background:#fff;transition:box-shadow .3s,transform .3s}
+.mc a:hover{box-shadow:0 10px 26px rgba(10,30,90,.12);transform:translateY(-3px)}
+.mc svg{width:56px;height:56px;flex:none;color:var(--b)}
+.mc h3{font-size:17px;font-weight:600;color:var(--b2)}
+.mc h3 span{color:var(--sky)}
+.mc p{font-size:14px;color:var(--mut);line-height:1.6;margin-top:4px}
+.ab .tx{color:var(--mut);font-size:16px;line-height:2.1;margin-top:26px}
+.ab .tx b{color:var(--b)}
+.ab .bt{display:flex;gap:14px;margin-top:30px;flex-wrap:wrap}
+.ab .btn{min-width:290px}
+
+/* what we do */
+.wd{background:var(--dk);color:#fff;padding:60px 30px 50px;max-width:1300px;margin:0 auto;position:relative;z-index:2}
+.wd h2{font-size:38px;font-weight:600}
+.wd h3.sub{font-size:34px;font-weight:400;margin-top:16px}
+.wd>p{color:#c8ccd6;font-size:16.5px;line-height:2.1;margin-top:16px}
+.wg{display:grid;grid-template-columns:1.46fr 1fr 1fr;grid-template-rows:280px 280px;gap:20px;margin-top:30px}
+.wg>img{grid-row:1/3;width:100%;height:100%;object-fit:cover}
+.tl{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:26px;isolation:isolate}
+.tl img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .8s var(--ease)}
+.tl::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,20,50,.15),rgba(10,20,50,.85));z-index:-1;transition:background .4s}
+.tl:hover img{transform:scale(1.07)}
+.tl:hover::before{background:linear-gradient(180deg,rgba(11,42,156,.35),rgba(11,42,156,.92))}
+.tl h4{font-size:23px;font-weight:600;line-height:1.3;text-transform:uppercase}
+.tl p{font-size:14.5px;line-height:1.75;color:#e4e7ee;margin-top:6px}
+.tl span{font-size:13.5px;margin-top:12px;display:flex;align-items:center;gap:8px}
+.wd .end{border-top:0;padding-top:30px}
+.wd .end p{color:#c8ccd6;font-size:16.5px;line-height:2.1}
+.wd .end p+p{margin-top:12px}
+.wd .end b{color:#fff}
+
+/* products */
+.pr{background:linear-gradient(#fff 0,#eef2fb 140px,#f6f8fd);padding:200px 0 60px;margin-top:-140px}
+.pr .top{display:grid;grid-template-columns:1.2fr 1fr;gap:40px}
+.pr h2{font-size:36px;font-weight:500;line-height:1.35}
+.pr h2 b,.pr .tx b{color:var(--b);font-weight:700}
+.pr .tx{color:var(--mut);font-size:16.5px;line-height:2.05;margin-top:16px}
+.pr .seal{align-self:center;justify-self:center;width:260px;height:260px;border-radius:50%;border:1px dashed #b8c3e0;display:grid;place-items:center;text-align:center;color:var(--b);position:relative}
+.pr .seal::before{content:"";position:absolute;inset:16px;border-radius:50%;border:1px solid #d6ddef}
+.pr .seal b{font-size:54px;font-weight:600;display:block;line-height:1}
+.pr .seal span{font-size:14px;color:var(--mut);display:block;margin-top:6px;line-height:1.5}
+.rowh{display:flex;justify-content:space-between;align-items:center;margin-top:36px}
+.rowh h3{font-size:24px;font-weight:500;color:var(--b)}
+.ar{display:flex;gap:6px}
+.ar button{width:32px;height:32px;background:#c9ced9;color:#fff;font-size:16px;transition:background .2s}
+.ar button:hover{background:var(--b)}
+.car{overflow:hidden;margin-top:14px}
+.trk{display:flex;gap:22px;transition:transform .6s var(--ease)}
+.pc{flex:0 0 calc((100% - 66px)/4);background:#fff;border:1px solid #e6e9f0;border-radius:4px;padding:6px;transition:box-shadow .3s}
+.pc:hover{box-shadow:0 12px 30px rgba(10,30,90,.1)}
+.pc img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.pc div{padding:16px 10px 14px}
+.pc h4{font-size:16px;font-weight:500;line-height:1.5;min-height:48px}
+.pc p{font-size:13px;color:var(--mut);margin-top:4px;line-height:1.55}
+.pc a{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;margin-top:10px;color:var(--ink)}
+.pc a:hover{color:var(--b)}
+.pa{display:grid;grid-template-columns:1fr 1.3fr;gap:0;border-top:1px solid #dde2ec;margin-top:50px;padding-top:34px}
+.pa>div:first-child{border-right:1px solid #dde2ec;padding-right:26px}
+.pa>div:last-child{padding-left:26px}
+.lgs{display:flex;gap:14px;margin-top:18px;flex-wrap:wrap}
+.lgs span{flex:1 1 0;min-width:110px;height:64px;background:#fff;display:grid;place-items:center;font-weight:700;font-size:18px;letter-spacing:.02em;border-radius:4px;white-space:nowrap;padding:0 10px}
+
+/* projects */
+.pj{position:relative;color:#fff;padding:80px 0;overflow:hidden;background:#0a1640}
+.pj>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.25;filter:blur(2px)}
+.pj::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(10,22,64,.75),rgba(10,22,64,.92));z-index:1}
+.pj .w{position:relative;z-index:2;text-align:center}
+.pj small{font-size:15px;letter-spacing:.12em;color:#cbd3ea}
+.pj h2{font-size:38px;font-weight:400;line-height:1.35;margin-top:14px}
+.pg{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:40px}
+.pg img{width:100%;aspect-ratio:4/3;object-fit:cover;border:1px solid rgba(255,255,255,.15);transition:transform .5s var(--ease)}
+.pg>div:hover img{transform:translateY(-6px)}
+.pg h4{font-size:16.5px;font-weight:500;margin-top:26px;letter-spacing:.03em}
+.pg button{margin-top:22px;height:50px;padding:0 10px 0 22px;border-radius:30px;background:var(--b);font-size:14px;display:inline-flex;align-items:center;gap:16px;transition:background .25s}
+.pg button:hover{background:var(--sky)}
+.pg button i{width:22px;height:22px;border-radius:50%;background:#fff;color:var(--b);font-style:normal;display:grid;place-items:center;font-size:12px;font-weight:700}
+
+/* news */
+.nw{padding-top:70px;padding-bottom:80px}
+.nw h2{font-size:40px;font-weight:500}
+.ng{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:36px}
+.ng article{min-width:0;background:#f7f8fa;border:1px solid #edf0f4;transition:box-shadow .3s}
+.ng article:hover{box-shadow:0 14px 30px rgba(10,30,90,.1)}
+.ng img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.ng div{padding:20px 18px 24px}
+.ng h3{font-size:17.5px;font-weight:500;line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ng p{font-size:15px;color:var(--mut);line-height:1.9;margin-top:8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ng a{display:inline-flex;gap:8px;font-size:13.5px;margin-top:14px}
+.ng a:hover{color:var(--b)}
+
+/* rfq */
+.rq{background:#eef2fb;padding:80px 0}
+.rq .w{display:grid;grid-template-columns:.9fr 1.3fr;gap:50px;align-items:start}
+.rq h2{font-size:34px;font-weight:600;color:var(--b);line-height:1.3}
+.rq .tx{color:var(--mut);line-height:1.9;margin-top:14px}
+.rq ul{list-style:none;margin-top:22px}
+.rq li{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #d9e0ef;font-size:15px}
+.rq li b{color:var(--b);min-width:28px}
+.fm{background:#fff;border-radius:6px;padding:30px;box-shadow:0 14px 40px rgba(10,30,90,.08);display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fm label{font-size:13.5px;color:var(--mut);display:flex;flex-direction:column;gap:6px}
+.fm .full{grid-column:1/-1}
+.fm input,.fm select,.fm textarea{font:inherit;font-size:16px;color:var(--ink);border:1px solid #d6dbe6;border-radius:4px;padding:11px 12px;width:100%;background:#fff}
+.fm input:focus,.fm select:focus,.fm textarea:focus{outline:2px solid rgba(29,143,240,.3);border-color:var(--sky)}
+.fm textarea{min-height:84px;resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{border:1px solid #d6dbe6;border-radius:4px;padding:8px 14px;font-size:14px;transition:.2s}
+.chips button.on{background:var(--b);border-color:var(--b);color:#fff}
+.fm .btn{grid-column:1/-1;justify-content:center;border:0}
+.ok{grid-column:1/-1;display:none;background:#eefbf2;border:1px solid #b7e4c4;border-radius:6px;padding:16px;font-size:14.5px}
+.ok.show{display:block}
+.ok b{display:block;margin-bottom:6px}
+.lm{white-space:pre-line;background:#fff;border-left:3px solid #06c755;border-radius:6px;padding:12px 14px;margin-top:8px;font-size:14px;line-height:1.65}
+
+/* footer */
+footer{background:var(--dk);color:#fff;padding:56px 0 0}
+.fg{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:40px}
+footer .lg{padding:0}
+footer .lg b{color:#fff}
+footer h5{font-size:17px;font-weight:500;margin-bottom:14px}
+footer .fg p,footer li{color:#c3c8d3;font-size:15px;line-height:1.85;list-style:none}
+footer li::before{content:"•";margin-right:8px;color:#7d8597}
+footer li a:hover{color:#fff}
+footer h6{font-size:15px;font-weight:600;margin-top:16px}
+.big{font-size:27px;font-weight:600;margin-top:4px}
+.fp{display:grid;grid-template-columns:repeat(4,1fr);gap:8px 30px;border-top:1px solid #2d3443;margin-top:40px;padding-top:30px}
+.fp h5{grid-column:1/-1;margin-bottom:6px}
+.fb{border-top:1px solid #2d3443;margin-top:30px;padding:24px 0;display:flex;justify-content:space-between;align-items:center;font-size:15px}
+.fb .s{display:flex;gap:12px;align-items:center}
+.fb .s a{width:30px;height:30px;border-radius:50%;background:#fff;color:var(--dk);display:grid;place-items:center;font-size:10px;font-weight:700}
+.cp{border-top:1px solid #2d3443;padding:18px 0 22px;text-align:center;font-size:13px;color:#aeb4c1}
+
+/* modal */
+.md{position:fixed;inset:0;z-index:80;background:rgba(5,15,40,.6);display:grid;place-items:center;padding:20px;opacity:0;pointer-events:none;transition:opacity .3s}
+.md.open{opacity:1;pointer-events:auto}
+.mbx{background:#fff;border-radius:6px;max-width:620px;width:100%;padding:30px;transform:translateY(20px);transition:transform .4s var(--ease);max-height:86vh;overflow:auto}
+.md.open .mbx{transform:none}
+.mbx h3{font-size:22px;font-weight:600;color:var(--b);padding-right:30px}
+.mbx .x{float:right;font-size:28px;line-height:1;margin-top:-6px}
+.mbx table{width:100%;border-collapse:collapse;margin-top:18px;font-size:14.5px}
+.mbx th,.mbx td{text-align:left;padding:11px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.mbx th{font-weight:500;color:var(--mut);font-size:13px}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,30px);background:var(--b2);color:#fff;padding:12px 20px;border-radius:4px;font-size:14px;opacity:0;transition:.35s;z-index:95;pointer-events:none;max-width:calc(100% - 40px);text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+.rv{opacity:0;transform:translateY(30px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rv.in{opacity:1;transform:none}
+
+/* responsive */
+@media (max-width:1200px){.nv a{padding:0 11px;font-size:14px}.lang{margin-left:10px;padding:0 12px}.cta{padding:0 22px}}
+@media (max-width:1020px){
+  .nv,.lang{display:none}
+  .mb{display:grid;place-items:center;width:64px;color:var(--b)}
+  .mb svg{width:28px;height:28px}
+  .mm{display:none;background:#fff;border-top:1px solid var(--line);padding:6px 20px 16px}
+  .mm.open{display:block}
+  .mm a{display:block;padding:12px 0;border-bottom:1px solid var(--line);font-size:16px;font-weight:500}
+}
+@media (min-width:1021px){.mm{display:none!important}}
+@media (max-width:760px){
+  .w{padding:0 20px}
+  .hd .in{height:64px}
+  .lg{padding-left:16px;gap:8px}
+  .lg svg{width:38px;height:38px}
+  .lg b{font-size:26px}
+  .lg small{font-size:9px;letter-spacing:.06em}
+  .cta{padding:0 14px;font-size:0;gap:0}
+  .cta svg{width:22px;height:22px}
+  .hero{height:auto;min-height:560px}
+  .hero .w{padding:70px 20px 50px}
+  .hero::before{background:linear-gradient(180deg,rgba(5,24,61,.35),rgba(5,24,61,.88) 75%)}
+  .hero h1{font-size:44px}
+  .hero p{font-size:16px;margin-top:34px;line-height:1.75}
+  .hero .bt{flex-direction:column}
+  .btn{height:52px;font-size:15px}
+  .ab{padding:60px 0}
+  .ab .w{grid-template-columns:1fr;gap:34px}
+  .ph{height:400px}
+  .ph .s{width:150px;height:140px}
+  .ph .m{left:24px;top:34px;width:calc(100% - 24px);height:calc(100% - 34px)}
+  .ph .yr{width:180px;padding:18px 12px}
+  .ph .yr b{font-size:40px}
+  .ph .yr p{font-size:12.5px;line-height:1.6}
+  .ab h2{font-size:25px}
+  .mc{grid-template-columns:1fr;gap:12px}
+  .ab .tx{font-size:15px;line-height:1.95}
+  .ab .btn{min-width:0;width:100%}
+  .wd{padding:40px 20px}
+  .wd h2{font-size:28px}
+  .wd h3.sub{font-size:21px;line-height:1.45}
+  .wd>p,.wd .end p{font-size:15px;line-height:1.9}
+  .wg{grid-template-columns:1fr;grid-template-rows:none}
+  .wg>img{grid-row:auto;aspect-ratio:4/3}
+  .tl{min-height:240px;padding:20px}
+  .tl h4{font-size:20px}
+  .pr{padding:180px 0 50px}
+  .pr .top{grid-template-columns:1fr}
+  .pr .seal{display:none}
+  .pr h2{font-size:25px}
+  .pr .tx{font-size:15px;line-height:1.9}
+  .pc{flex:0 0 calc((100% - 22px)/1.4)}
+  .pa{grid-template-columns:1fr;gap:30px}
+  .pa>div:first-child{border-right:0;padding-right:0}
+  .pa>div:last-child{padding-left:0}
+  .lgs span{min-width:calc(50% - 7px);font-size:16px}
+  .pj{padding:60px 0}
+  .pj h2{font-size:24px}
+  .pg{grid-template-columns:1fr 1fr;gap:26px 14px}
+  .pg h4{font-size:14px;margin-top:14px}
+  .pg button{height:42px;font-size:12.5px;padding:0 8px 0 14px;gap:8px;margin-top:12px}
+  .nw{padding-top:56px;padding-bottom:56px}
+  .nw h2{font-size:28px}
+  .ng{grid-template-columns:1fr;gap:22px}
+  .rq{padding:56px 0}
+  .rq .w{grid-template-columns:1fr;gap:30px}
+  .rq h2{font-size:26px}
+  .fm{grid-template-columns:1fr;padding:20px}
+  .fg{grid-template-columns:1fr;gap:28px}
+  .fp{grid-template-columns:1fr 1fr;gap:4px 16px}
+  .fp li{font-size:13.5px}
+  .fb{flex-direction:column;gap:14px;align-items:flex-start}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="demo">เว็บไซต์ตัวอย่างโดย <b>ทีม SBL</b> · ข้อมูลสมมติ</div>
+
+<header class="hd" id="hd">
+  <div class="in">
+    <a class="lg" href="#top" aria-label="Nava Power หน้าแรก">
+      <svg viewBox="0 0 50 50" aria-hidden="true"><circle cx="25" cy="25" r="23" fill="#0b2a9c"/><path d="M28 8 15 28h9l-3 14 14-21h-9z" fill="#fff"/><circle cx="25" cy="25" r="23" fill="none" stroke="#1d8ff0" stroke-width="2"/></svg>
+      <span><b>NAVA</b><small>POWER ENGINEERING</small></span>
+    </a>
+    <nav class="nv">
+      <a href="#top" class="on">หน้าแรก</a><a href="#about">เกี่ยวกับเรา</a><a href="#what">ตู้สวิตช์บอร์ด</a><a href="#products">สินค้า</a><a href="#projects">ผลงาน</a><a href="#news">ข่าวสาร</a>
+    </nav>
+    <div class="lang"><button class="on" data-l="TH">TH</button>|<button data-l="EN">EN</button></div>
+    <a class="cta" href="#rfq"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="m3.5 6 8.5 7 8.5-7"/></svg>ติดต่อเรา</a>
+    <button class="mb" id="mb" aria-label="เมนู"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+  <div class="mm" id="mm"><a href="#about">เกี่ยวกับเรา</a><a href="#what">ตู้สวิตช์บอร์ด</a><a href="#products">สินค้า</a><a href="#projects">ผลงาน</a><a href="#news">ข่าวสาร</a><a href="#rfq">ขอใบเสนอราคา</a></div>
+</header>
+
+<section class="hero" id="top">
+  <img src="img/hero.jpg" alt="โรงงานอุตสาหกรรมขนาดใหญ่เปิดไฟสว่างยามค่ำคืน มองจากมุมสูง">
+  <div class="w">
+    <h1><span><i>POWER</i></span><span><i>RELIABILITY</i></span></h1>
+    <p>ออกแบบ ผลิต และติดตั้งตู้สวิตช์บอร์ดและระบบควบคุมไฟฟ้า สำหรับโรงงาน อาคาร และงานเรือ มาตรฐาน IEC 61439 ทดสอบทุกตู้ก่อนส่งมอบ</p>
+    <div class="bt"><a class="btn" href="#rfq">ขอใบเสนอราคา <i>↗</i></a><a class="btn ln" href="#projects">ดูผลงานของเรา <i>↗</i></a></div>
+  </div>
+</section>
+
+<section class="ab" id="about">
+  <div class="w">
+    <div class="ph rv">
+      <img class="m" src="img/bldg.jpg" alt="อาคารสำนักงานและโรงงานผนังโลหะสีเทาเข้มกับกรอบหน้าต่างสีส้ม" loading="lazy">
+      <img class="s" src="img/inset.jpg" alt="แถวตู้ควบคุมไฟฟ้าสีน้ำเงินในห้องไฟฟ้า" loading="lazy">
+      <div class="yr"><b data-n="22">0</b><b>+</b><p>ปีประสบการณ์<br>นวพาวเวอร์ เอ็นจิเนียริ่ง</p></div>
+    </div>
+    <div class="rv">
+      <h2>บริษัท นวพาวเวอร์ เอ็นจิเนียริ่ง จำกัด</h2>
+      <div class="mc">
+        <a href="#products"><svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="12" y="8" width="32" height="40" rx="2"/><path d="M28 8v40M16 15h8M16 21h8M32 15h8M32 21h8"/><circle cx="20" cy="33" r="3"/><circle cx="36" cy="33" r="3"/><path d="M16 42h8M32 42h8"/></svg><div><h3>สินค้า<span>ของเรา</span></h3><p>ตู้ MDB, MCC, ตู้ควบคุม และอุปกรณ์ไฟฟ้าโรงงาน</p></div></a>
+        <a href="#rfq"><svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="28" cy="28" r="8"/><path d="M28 10v6M28 40v6M10 28h6M40 28h6M15.3 15.3l4.2 4.2M36.5 36.5l4.2 4.2M15.3 40.7l4.2-4.2M36.5 19.5l4.2-4.2"/><circle cx="28" cy="28" r="18"/></svg><div><h3>งาน<span>บริการ</span></h3><p>ออกแบบ ติดตั้ง ทดสอบ และบำรุงรักษาแบบครบวงจร</p></div></a>
+      </div>
+      <p class="tx">เราเชี่ยวชาญการผลิตตู้สวิตช์บอร์ดแรงดันต่ำและแรงดันปานกลาง พร้อมงานออกแบบระบบไฟฟ้า จัดหาอุปกรณ์ ติดตั้ง ทดสอบระบบ และบริการหลังการขาย ทั้งระบบไฟฟ้า เครื่องมือวัด และระบบควบคุม <b>NAVA</b> ดูแลตั้งแต่แบบแนวคิดจนส่งมอบ สำหรับโรงงานอุตสาหกรรม อาคารพาณิชย์ และงานเรือ ในฐานะผู้รับผิดชอบรายเดียว</p>
+      <div class="bt"><button class="btn" data-dl="Company Profile 2569 (PDF 4.2 MB)">Company Profile <i>↗</i></button><button class="btn dk2" data-dl="แคตตาล็อกตู้สวิตช์บอร์ด (PDF 8.6 MB)">ดาวน์โหลดเอกสาร <i>↗</i></button></div>
+    </div>
+  </div>
+</section>
+
+<section class="wd rv" id="what">
+  <h2>What We Do</h2>
+  <h3 class="sub">ขับเคลื่อนอุตสาหกรรมด้วยงานวิศวกรรมที่ไว้ใจได้</h3>
+  <p>เราให้บริการงานวิศวกรรมไฟฟ้าแบบครบวงจร ผสานความสามารถหลักของทีม เพื่อดูแลลูกค้าใน 4 กลุ่มธุรกิจ:</p>
+  <div class="wg">
+    <img src="img/wwd.jpg" alt="ช่างไฟฟ้าสวมหมวกนิรภัยสีน้ำเงินตรวจสอบสายไฟในตู้ควบคุม" loading="lazy">
+    <a class="tl" href="#projects" data-pj="0"><img src="img/t-marine.jpg" alt="แท่นขุดเจาะและเรือในท่าเรือ" loading="lazy"><h4>งานเรือและนอกชายฝั่ง</h4><p>ระบบไฟฟ้าครบชุดสำหรับเรือ อู่ต่อเรือ และแท่นนอกชายฝั่ง</p><span>ดูรายละเอียด →</span></a>
+    <a class="tl" href="#projects" data-pj="1"><img src="img/t-ind.jpg" alt="หม้อแปลงไฟฟ้าสามตัวติดตั้งกลางแจ้ง" loading="lazy"><h4>โครงสร้างพื้นฐาน<br>อุตสาหกรรม</h4><p>ระบบจ่ายไฟและควบคุมสำหรับโรงงาน พลังงาน และงานกระบวนการผลิต</p><span>ดูรายละเอียด →</span></a>
+    <a class="tl" href="#projects" data-pj="2"><img src="img/t-sb.jpg" alt="ห้องไฟฟ้าที่มีตู้สวิตช์บอร์ดเรียงยาวสองฝั่ง" loading="lazy"><h4>ตู้สวิตช์บอร์ด</h4><p>ผลิตตู้ MDB, DB, MCC และตู้แรงดันปานกลาง ทดสอบตามมาตรฐาน IEC</p><span>ดูรายละเอียด →</span></a>
+    <a class="tl" href="#projects" data-pj="3"><img src="img/t-auto.jpg" alt="ช่างเปิดตู้ไฟฟ้าเพื่อตรวจสอบระบบ" loading="lazy"><h4>ไดรฟ์และระบบอัตโนมัติ</h4><p>วางระบบ PLC, VFD และ SCADA ให้เครื่องจักรทำงานต่อเนื่อง</p><span>ดูรายละเอียด →</span></a>
+  </div>
+  <div class="end">
+    <p>เมื่อรวมความสามารถทั้ง 4 ด้านเข้าด้วยกัน <b>NAVA</b> ดูแลลูกค้าได้ทั้งอุปกรณ์ ระบบ และบริการในที่เดียว เราเน้นงานวิศวกรรมที่ใช้ได้จริง ทำงานได้เสถียร ส่งมอบตรงเวลา และตอบกลับเร็วเมื่อมีปัญหา</p>
+  </div>
+</section>
+
+<section class="pr" id="products">
+  <div class="w">
+    <div class="top">
+      <div class="rv">
+        <h2><b>NAVA</b> จัดหาอุปกรณ์ไฟฟ้าสำหรับ<br>โรงงานและงานเรือ จากผู้ผลิตชั้นนำ</h2>
+        <p class="tx"><b>NAVA</b> คัดอุปกรณ์คุณภาพจากผู้ผลิตที่ได้มาตรฐาน ทั้งงานบนบกและงานเรือ ผ่านการรับรองตามมาตรฐานสากล ส่งของตรงเวลา และราคาแข่งขันได้ พร้อมทีมวิศวกรช่วยเลือกสเปกให้ตรงกับหน้างาน</p>
+      </div>
+      <div class="seal rv"><div><b data-n="1480">0</b><span>ตู้ที่ส่งมอบแล้ว<br>ตั้งแต่ปี 2547</span></div></div>
+    </div>
+    <div class="rowh"><h3>สินค้าของเรา</h3><div class="ar"><button id="pv" aria-label="ก่อนหน้า">‹</button><button id="nx" aria-label="ถัดไป">›</button></div></div>
+    <div class="car"><div class="trk" id="trk"></div></div>
+    <div class="pa">
+      <div class="rv"><h3 style="font-size:24px;font-weight:500;color:var(--b)">พันธมิตรของเรา</h3><div class="lgs"><span style="color:#0b2a9c">VOLTREX</span><span style="color:#c0392b;font-style:italic">Siam Cable</span><span style="color:#16806b">KONTRA</span></div></div>
+      <div class="rv"><h3 style="font-size:24px;font-weight:500;color:var(--b)">มาตรฐาน / การรับรอง</h3><div class="lgs"><span style="color:#1d2433">ISO 9001</span><span style="color:#0b2a9c">IEC 61439</span><span style="color:#d35400">มอก. 1436</span><span style="color:#16806b">ISO 45001</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="pj" id="projects">
+  <img src="img/band.jpg" alt="" loading="lazy">
+  <div class="w">
+    <small>PROJECT REFERENCE</small>
+    <h2 class="rv">ส่งมอบตู้สวิตช์บอร์ดและงานวิศวกรรมคุณภาพ<br>ให้โครงการหลากหลายประเภท</h2>
+    <div class="pg">
+      <div class="rv"><img src="img/j-off.jpg" alt="แท่นขุดเจาะนอกชายฝั่งและเรือลากจูงในทะเลสีฟ้า" loading="lazy"><h4>งานเรือและนอกชายฝั่ง</h4><button data-pj="0">ดูผลงานเพิ่มเติม <i>→</i></button></div>
+      <div class="rv"><img src="img/j-ref.jpg" alt="โรงกลั่นเปิดไฟยามค่ำคืน" loading="lazy"><h4>โครงสร้างพื้นฐานอุตสาหกรรม</h4><button data-pj="1">ดูผลงานเพิ่มเติม <i>→</i></button></div>
+      <div class="rv"><img src="img/j-sub.jpg" alt="สถานีไฟฟ้าย่อยมองจากมุมสูง" loading="lazy"><h4>ตู้สวิตช์บอร์ด</h4><button data-pj="2">ดูผลงานเพิ่มเติม <i>→</i></button></div>
+      <div class="rv"><img src="img/j-ws.jpg" alt="ช่างสวมหมวกนิรภัยตรวจสอบตู้ควบคุมในโรงงาน" loading="lazy"><h4>ไดรฟ์และระบบอัตโนมัติ</h4><button data-pj="3">ดูผลงานเพิ่มเติม <i>→</i></button></div>
+    </div>
+  </div>
+</section>
+
+<section class="nw w" id="news">
+  <h2 class="rv">ข่าวสารและบทความ</h2>
+  <div class="ng">
+    <article class="rv"><img src="img/n1.jpg" alt="ช่างเทคนิคหญิงตรวจซ่อมตู้ควบคุมไฟฟ้าในโรงงาน" loading="lazy"><div><h3>PM ตู้ MDB ประจำปี โรงงานอาหารแช่แข็ง ฉะเชิงเทรา</h3><p>เมื่อวันที่ 14 พฤศจิกายน 2569 ทีม Service Engineer เข้าตรวจวัดค่าความร้อนด้วยกล้องอินฟราเรด ขันแน่นจุดต่อ และทดสอบเบรกเกอร์ทั้ง 18 วงจร</p><a href="#news" data-read>อ่านต่อ →</a></div></article>
+    <article class="rv"><img src="img/n2.jpg" alt="ช่างในชุดสะท้อนแสงตรวจสอบระบบปั๊มดับเพลิง" loading="lazy"><div><h3>ส่งมอบตู้ควบคุมปั๊มดับเพลิง อาคารคลังสินค้า บางนา</h3><p>ระหว่างวันที่ 2–6 ตุลาคม 2569 ทีมติดตั้งและทดสอบตู้ Fire Pump Controller ตามมาตรฐาน NFPA 20 พร้อมอบรมเจ้าหน้าที่อาคาร</p><a href="#news" data-read>อ่านต่อ →</a></div></article>
+    <article class="rv"><img src="img/n3.jpg" alt="สถานีไฟฟ้าแรงสูงยามเย็น" loading="lazy"><div><h3>5 สัญญาณเตือนว่าตู้ไฟโรงงานควรได้รับการตรวจเช็ค</h3><p>ไฟกะพริบ เบรกเกอร์ตัดบ่อย มีกลิ่นไหม้ หรือได้ยินเสียงฮัม คือสัญญาณที่ไม่ควรมองข้าม บทความนี้สรุปวิธีสังเกตเบื้องต้นก่อนเรียกช่าง</p><a href="#news" data-read>อ่านต่อ →</a></div></article>
+  </div>
+</section>
+
+<section class="rq" id="rfq">
+  <div class="w">
+    <div class="rv">
+      <h2>ขอใบเสนอราคา<br>ตู้สวิตช์บอร์ด</h2>
+      <p class="tx">ส่งรายละเอียดงานมาได้เลย วิศวกรจะติดต่อกลับภายใน 1 วันทำการ พร้อมใบเสนอราคาเบื้องต้นภายใน 3 วันทำการ</p>
+      <ul>
+        <li><b>01</b>ส่งแบบ Single Line Diagram หรือรายการโหลด</li>
+        <li><b>02</b>วิศวกรสำรวจหน้างานฟรี ในกรุงเทพฯ และปริมณฑล</li>
+        <li><b>03</b>รับใบเสนอราคาและแบบ Shop Drawing</li>
+        <li><b>04</b>ผลิต ทดสอบ FAT ที่โรงงาน แล้วติดตั้งหน้างาน</li>
+      </ul>
+    </div>
+    <form class="fm rv" id="rf">
+      <label class="full">ประเภทตู้ที่ต้องการ<div class="chips" id="tp"><button type="button" class="on">ตู้ MDB</button><button type="button">ตู้ DB</button><button type="button">ตู้ MCC</button><button type="button">ตู้ควบคุม / PLC</button><button type="button">ตู้ Capacitor Bank</button><button type="button">งานเรือ</button></div></label>
+      <label>แรงดันไฟฟ้า<select name="v"><option>400/230V (แรงดันต่ำ)</option><option>22 kV</option><option>24 kV</option><option>33 kV</option></select></label>
+      <label>ขนาดกระแสเมน<select name="a"><option>ไม่เกิน 800A</option><option>800–1,600A</option><option>1,600–3,200A</option><option>มากกว่า 3,200A</option></select></label>
+      <label>ชื่อบริษัท<input name="c" value="บริษัท สยามฟู้ดแพค จำกัด" required></label>
+      <label>ชื่อผู้ติดต่อ<input name="n" value="คุณวิทยา" required></label>
+      <label>เบอร์โทร<input name="p" value="08x-xxx-xxxx" required></label>
+      <label>จังหวัดหน้างาน<input name="l" value="ชลบุรี (นิคมอมตะซิตี้)" required></label>
+      <label class="full">รายละเอียดงาน<textarea name="d">ขยายไลน์ผลิตใหม่ ต้องการตู้ MDB 1 ตู้ และตู้ DB ย่อย 4 ตู้ ต้องการใช้งานภายในเดือนมีนาคม</textarea></label>
+      <button class="btn" type="submit">ส่งคำขอใบเสนอราคา</button>
+      <div class="ok" id="ok"></div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="w">
+    <div class="fg">
+      <div>
+        <a class="lg" href="#top"><svg viewBox="0 0 50 50" aria-hidden="true"><circle cx="25" cy="25" r="23" fill="#fff"/><path d="M28 8 15 28h9l-3 14 14-21h-9z" fill="#0b2a9c"/></svg><span><b>NAVA</b></span></a>
+        <h5 style="margin-top:18px">บริษัท นวพาวเวอร์ เอ็นจิเนียริ่ง จำกัด</h5>
+        <h6>สำนักงานใหญ่</h6><p>ถนนอ่อนนุช เขตประเวศ กรุงเทพฯ (ที่อยู่สมมติ)</p>
+        <h6>โรงงาน</h6><p>ถนนบางนา–ตราด กม.23 จ.สมุทรปราการ (ที่อยู่สมมติ)</p>
+      </div>
+      <div><h5>ตู้สวิตช์บอร์ด</h5><ul><li><a href="#what">ตู้ Unit Substation</a></li><li><a href="#what">ตู้แรงดันปานกลาง (MV)</a></li><li><a href="#what">ตู้ควบคุม (Control Console)</a></li><li><a href="#what">ตู้ไดรฟ์และ PLC</a></li><li><a href="#what">ตู้ MCC</a></li><li><a href="#what">ตู้ MDB</a></li></ul></div>
+      <div><h5>พันธมิตร</h5><ul><li>VOLTREX – อุปกรณ์ป้องกันและเครื่องวัด</li><li>Siam Cable – สายไฟฟ้าอุตสาหกรรม</li><li>KONTRA – ระบบควบคุมอัตโนมัติ</li></ul></div>
+      <div><h5>ติดต่อเรา</h5><p>โทร</p><div class="big">08x-xxx-xxxx</div><p style="margin-top:12px">อีเมล</p><p style="color:#fff">sales@navapower.example</p><p style="margin-top:12px">LINE Official</p><p style="color:#fff">@navapower</p></div>
+    </div>
+    <div class="fp"><h5>สินค้า</h5><ul style="display:contents"><li>ระบบแบตเตอรี่และเครื่องชาร์จ</li><li>อุปกรณ์เดินสายไฟ</li><li>ระบบรางและถาดสายไฟ</li><li>เบรกเกอร์และคอนแทคเตอร์</li><li>หม้อแปลงแบบแห้ง</li><li>เครื่องกำเนิดไฟฟ้าดีเซล</li><li>อินเวอร์เตอร์ (VFD)</li><li>ระบบแจ้งเหตุเพลิงไหม้</li><li>มิเตอร์และรีเลย์ป้องกัน</li><li>สายไฟงานเรือ</li><li>PLC และระบบควบคุม</li><li>ไฟส่องสว่างงานเรือ</li></ul></div>
+    <div class="fb"><div><a href="#rfq">• นโยบายความเป็นส่วนตัว</a>&nbsp;&nbsp;&nbsp; <a href="#rfq">• ติดต่อเรา</a></div><div class="s">ติดตามเรา <a href="#top" aria-label="Facebook">f</a><a href="#top" aria-label="LINE">LINE</a></div></div>
+  </div>
+  <div class="cp">© 2569 บริษัท นวพาวเวอร์ เอ็นจิเนียริ่ง จำกัด (ชื่อและข้อมูลสมมติ) · ภาพจาก Pexels</div>
+</footer>
+
+<div class="md" id="md" role="dialog" aria-modal="true" aria-labelledby="mt"><div class="mbx"><button class="x" id="mx" aria-label="ปิด">×</button><h3 id="mt"></h3><table><thead><tr><th>ปี</th><th>โครงการ</th><th>ขอบเขตงาน</th></tr></thead><tbody id="mtb"></tbody></table></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+// header shadow
+addEventListener('scroll',()=>$('#hd').classList.toggle('sc',scrollY>10),{passive:true});
+$('#mb').onclick=()=>$('#mm').classList.toggle('open');
+$$('#mm a').forEach(a=>a.onclick=()=>$('#mm').classList.remove('open'));
+// active nav
+const secs=['top','about','what','products','projects','news'];
+addEventListener('scroll',()=>{let cur='top';secs.forEach(id=>{const el=document.getElementById(id);if(el&&el.getBoundingClientRect().top<140)cur=id});$$('.nv a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+cur))},{passive:true});
+// toast
+const T=$('#toast');let tt;const toast=m=>{T.textContent=m;T.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>T.classList.remove('show'),2600)};
+$$('.lang button').forEach(b=>b.onclick=()=>{$$('.lang button').forEach(x=>x.classList.toggle('on',x===b));if(b.dataset.l==='EN')toast('เว็บตัวอย่างนี้แสดงภาษาไทยอย่างเดียว (เว็บจริงทำ 2 ภาษาได้)')});
+$$('[data-dl]').forEach(b=>b.onclick=()=>toast('ตัวอย่าง: ปุ่มนี้จะดาวน์โหลด '+b.dataset.dl));
+$$('[data-read]').forEach(a=>a.onclick=e=>{e.preventDefault();toast('ตัวอย่าง: หน้าบทความเต็มจะเปิดที่นี่')});
+// products
+const P=[['ตู้สวิตช์บอร์ดแรงดันปานกลาง 24 kV','ตู้ RMU และ Switchgear สำหรับโรงงานและอาคาร','p-mv'],['ตู้ MCC และรีเลย์ควบคุมมอเตอร์','จัดวางรีเลย์และเทอร์มินัลเป็นระเบียบ ดูแลง่าย','p-mcc'],['เครื่องกำเนิดไฟฟ้าสำรอง','ขนาด 100–2,000 kVA พร้อมตู้ ATS','p-gen'],['ระบบ PLC และจอ HMI','ชุดควบคุมไลน์ผลิตอัตโนมัติ เชื่อม SCADA ได้','p-plc'],['สายไฟฟ้าอุตสาหกรรม','สายแรงต่ำและแรงปานกลาง ตัดตามความยาวที่ต้องการ','p-cable'],['มิเตอร์และรีเลย์ป้องกัน','วัดค่าไฟฟ้า แจ้งเตือน และตัดวงจรอัตโนมัติ','p-panel']];
+$('#trk').innerHTML=P.map(p=>`<div class="pc"><img src="img/${p[2]}.jpg" alt="${p[0]}" loading="lazy"><div><h4>${p[0]}</h4><p>${p[1]}</p><a href="#rfq">ขอสเปกและราคา →</a></div></div>`).join('');
+let ix=0;const per=()=>innerWidth<=760?1:4;
+function go(d){const max=P.length-per();ix=Math.max(0,Math.min(max,ix+d));const c=$('.pc');$('#trk').style.transform=`translateX(${-ix*(c.offsetWidth+22)}px)`}
+$('#pv').onclick=()=>go(-1);$('#nx').onclick=()=>go(1);addEventListener('resize',()=>go(0));
+// projects modal
+const J=[['งานเรือและนอกชายฝั่ง',[['2569','เรือลากจูง 2 ลำ อู่ต่อเรือ สมุทรปราการ','ตู้ MSB 440V และตู้ควบคุมเครื่องยนต์'],['2568','เรือขนส่งน้ำมันชายฝั่ง','ปรับปรุงระบบไฟฟ้าทั้งลำ 1,200 จุด'],['2567','แท่นผลิตนอกชายฝั่ง อ่าวไทย','ตู้ Distribution และ Navigation Light Panel']]],['โครงสร้างพื้นฐานอุตสาหกรรม',[['2569','โรงงานอาหารแช่แข็ง ฉะเชิงเทรา','Unit Substation 2,000 kVA + ตู้ MDB'],['2568','คลังสินค้าอัตโนมัติ บางนา','ระบบจ่ายไฟและตู้ ATS เครื่องกำเนิดไฟฟ้า'],['2567','โรงงานบรรจุภัณฑ์ ระยอง','ตู้ MDB 3,200A และ Capacitor Bank']]],['ตู้สวิตช์บอร์ด',[['2569','โรงพยาบาลเอกชน 300 เตียง','ตู้ MDB 2 ชุด และตู้ DB 46 ตู้'],['2568','อาคารสำนักงาน 28 ชั้น','ตู้ MDB, ตู้ Busway Tap-off และ FAT'],['2567','ห้างค้าปลีก 12 สาขา','ตู้ DB มาตรฐานเดียวกันทุกสาขา']]],['ไดรฟ์และระบบอัตโนมัติ',[['2569','ไลน์บรรจุเครื่องดื่ม ปทุมธานี','ตู้ VFD 22 ตัว และ PLC เชื่อม SCADA'],['2568','โรงบำบัดน้ำเสีย นิคมอุตสาหกรรม','ระบบควบคุมปั๊มอัตโนมัติ 14 ชุด'],['2567','โรงงานชิ้นส่วนยานยนต์','ตู้ควบคุมหุ่นยนต์เชื่อมและ HMI']]]];
+const md=$('#md');
+function openJ(i){$('#mt').textContent='ผลงาน: '+J[i][0];$('#mtb').innerHTML=J[i][1].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');md.classList.add('open')}
+$$('[data-pj]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();openJ(+b.dataset.pj)}));
+$('#mx').onclick=()=>md.classList.remove('open');md.onclick=e=>{if(e.target===md)md.classList.remove('open')};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')md.classList.remove('open')});
+// chips
+$$('#tp button').forEach(b=>b.onclick=()=>b.classList.toggle('on'));
+// form
+$('#rf').addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.target);const tp=$$('#tp .on').map(b=>b.textContent).join(', ')||'ยังไม่ระบุ';
+  const ok=$('#ok');ok.innerHTML=`<b>ส่งแล้ว (ตัวอย่าง)</b>ฝ่ายขายได้รับข้อความนี้ทาง LINE:<div class="lm">คำขอใบเสนอราคาใหม่
+บริษัท: ${f.get('c')}
+ผู้ติดต่อ: ${f.get('n')} · ${f.get('p')}
+หน้างาน: ${f.get('l')}
+ประเภทตู้: ${tp}
+แรงดัน: ${f.get('v')} · กระแสเมน: ${f.get('a')}
+รายละเอียด: ${f.get('d')}</div>`;ok.classList.add('show');ok.scrollIntoView({block:'nearest',behavior:'smooth'})});
+// counters + reveal
+function count(el){const n=+el.dataset.n,t0=performance.now();const step=t=>{const p=Math.min(1,(t-t0)/1400);el.textContent=Math.round(n*(1-Math.pow(1-p,3))).toLocaleString('en-US');if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');x.target.querySelectorAll('[data-n]').forEach(count);io.unobserve(x.target)}}),{threshold:.15});
+$$('.rv').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

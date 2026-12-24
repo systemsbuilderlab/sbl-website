@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Graphite Car Care</title>
+<meta name="claude:search" content="เว็บไซต์หน้าเดียวของร้านคาร์แคร์ ล้างรถ ขัดสี เคลือบแก้ว ทำความสะอาดภายใน โทนดำเทากราไฟต์กับแดง ภาพรถโฟมเต็มจอ ราคาบริการกดสลับตามขนาดรถ เก๋ง SUV กระบะ เวลาเปิด และปุ่มโทร LINE แผนที่ เหมือนเว็บร้านดีเทลลิ่งรถระดับพรีเมียม">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Prompt:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0f1012;--p1:#17181b;--p2:#1e2023;--line:#2b2e33;--ink:#eceef0;--mute:#9a9fa6;--red:#e2231a;--red2:#ff4a3d}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.75 "IBM Plex Sans Thai",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.disp{font-family:"Archivo","Prompt",sans-serif;font-weight:700;line-height:1.15;margin:0}
+h2{font-size:clamp(32px,4.4vw,54px)}
+p{margin:0 0 14px}
+a{color:inherit}
+img{display:block;max-width:100%;height:auto}
+.in{max-width:1220px;margin:0 auto}
+.band{padding-block:clamp(64px,9vw,128px);padding-inline:max(5vw,16px)}
+.tag{display:inline-flex;align-items:center;gap:10px;font-family:"Archivo","Prompt",sans-serif;font-weight:600;font-size:15px;color:var(--red2);letter-spacing:.08em;margin-bottom:14px}
+.tag::before{content:"";width:28px;height:2px;background:var(--red)}
+
+/* nav */
+nav{position:fixed;inset:30px 0 auto;z-index:20;padding:0 max(5vw,16px);transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+nav.solid{background:rgba(15,16,18,.92);backdrop-filter:blur(10px);border-color:var(--line)}
+nav .in{display:flex;align-items:center;gap:24px;height:76px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;line-height:1}
+.logo svg{width:34px;height:34px}
+.logo b{display:block;font-family:"Archivo","Prompt",sans-serif;font-size:22px;letter-spacing:.14em}
+.logo span{font-size:11px;letter-spacing:.32em;color:var(--mute)}
+.links{display:flex;gap:6px;margin-left:auto}
+.links a{text-decoration:none;font-size:16px;padding:10px 14px;color:#cfd2d6}
+.links a:hover{color:#fff}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:12px 28px;font-family:"Archivo","Prompt",sans-serif;font-weight:600;font-size:17px;text-decoration:none;color:#fff;border:1px solid rgba(255,255,255,.35);background:transparent;clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px);transition:background .2s,border-color .2s}
+.btn:hover{background:rgba(255,255,255,.08)}
+.btn:focus-visible{outline:2px solid var(--red2);outline-offset:3px}
+.btn.red{background:var(--red);border-color:var(--red)}
+.btn.red:hover{background:var(--red2)}
+.btn.line{background:#06c755;border-color:#06c755}
+.btn svg{width:19px;height:19px}
+.sm{min-height:46px;padding:8px 20px;font-size:15px}
+
+/* hero */
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:flex-end;padding:120px max(5vw,16px) clamp(48px,7vw,96px);overflow:hidden}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 55%;z-index:0;animation:zoom 18s ease-out forwards}
+@keyframes zoom{from{transform:scale(1.12)}to{transform:scale(1)}}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(10,11,12,.92) 0%,rgba(10,11,12,.55) 45%,rgba(10,11,12,.1) 75%),linear-gradient(0deg,rgba(10,11,12,.95) 0%,transparent 40%)}
+.hero .in{position:relative;z-index:2;width:100%}
+.hero h1{font-size:clamp(44px,7vw,92px);line-height:1.05;max-width:11em;margin-bottom:22px}
+.hero h1 em{font-style:normal;color:var(--red2)}
+.hero p{font-size:clamp(18px,1.7vw,21px);color:#c9ccd1;max-width:30em;margin-bottom:32px}
+.hero .btns{display:flex;flex-wrap:wrap;gap:12px}
+.specs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:clamp(40px,6vw,72px);border-top:1px solid rgba(255,255,255,.18)}
+.specs div{padding:20px 20px 0 0}
+.specs b{display:block;font-family:"Archivo","Prompt",sans-serif;font-size:clamp(22px,2.4vw,30px)}
+.specs span{font-size:15px;color:var(--mute)}
+
+/* ticker */
+.ticker{background:var(--red);overflow:hidden;white-space:nowrap;padding:16px 0}
+.ticker div{display:inline-flex;gap:48px;padding-right:48px;font-family:"Archivo","Prompt",sans-serif;font-weight:600;font-size:20px;animation:tick 30s linear infinite}
+.ticker span::after{content:"";display:inline-block;width:8px;height:8px;background:#fff;transform:rotate(45deg);margin-left:48px;vertical-align:middle;opacity:.7}
+@keyframes tick{to{transform:translateX(-100%)}}
+
+/* price */
+.price .top{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:40px}
+.price .top p{color:var(--mute);margin:12px 0 0;max-width:30em}
+.seg{display:inline-flex;background:var(--p1);border:1px solid var(--line);padding:5px;gap:4px}
+.seg button{font:600 16px "Archivo","Prompt",sans-serif;color:var(--mute);background:none;border:0;min-height:48px;padding:8px 22px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:#0f1012}
+.seg button:focus-visible{outline:2px solid var(--red2)}
+.plist{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.pi{background:var(--bg);padding:30px 28px;display:flex;flex-direction:column;gap:8px;position:relative;transition:background .25s}
+.pi:hover{background:var(--p1)}
+.pi::after{content:"";position:absolute;left:0;top:0;height:3px;width:0;background:var(--red);transition:width .35s}
+.pi:hover::after{width:100%}
+.pi h3{font-size:23px}
+.pi p{color:var(--mute);font-size:16px;margin:0}
+.pi .amt{margin-top:auto;padding-top:18px;display:flex;align-items:baseline;gap:8px}
+.pi .amt b{font-family:"Archivo","Prompt",sans-serif;font-size:40px;line-height:1}
+.pi .amt span{color:var(--mute);font-size:15px}
+.pi .time{font-size:14px;color:var(--mute)}
+.pi.hot{background:var(--p2)}
+.pi.hot .badge{position:absolute;top:24px;right:24px;font:600 13px "Archivo","Prompt",sans-serif;background:var(--red);padding:4px 10px}
+.price .note{color:var(--mute);font-size:15px;margin-top:20px}
+
+/* split */
+.split .in{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(32px,6vw,88px);align-items:center}
+.split .ph{position:relative}
+.split .ph img{width:100%;aspect-ratio:3/2;object-fit:cover}
+.split .ph::after{content:"";position:absolute;right:-14px;bottom:-14px;width:40%;height:40%;border-right:2px solid var(--red);border-bottom:2px solid var(--red);pointer-events:none}
+.checks{list-style:none;padding:0;margin:24px 0 0}
+.checks li{display:flex;gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
+.checks li::before{content:"";flex:none;width:10px;height:10px;margin-top:10px;background:var(--red);transform:rotate(45deg)}
+.split p{color:#c3c6cb}
+
+/* coating */
+.coat{position:relative;overflow:hidden;padding-block:clamp(96px,14vw,180px);padding-inline:max(5vw,16px)}
+.coat>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.coat::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(10,11,12,.15),rgba(10,11,12,.88) 62%)}
+.coat .in{position:relative;z-index:2;display:flex;justify-content:flex-end}
+.coat .box{max-width:540px}
+.coat p{color:#c9ccd1}
+.coat h2,.split h2{margin-bottom:18px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:30px 0}
+.stats div{border-left:2px solid var(--red);padding-left:14px}
+.stats b{display:block;font-family:"Archivo","Prompt",sans-serif;font-size:34px;line-height:1.1}
+.stats span{font-size:14px;color:var(--mute)}
+
+/* duo */
+.duo .in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.duo figure{margin:0;position:relative;overflow:hidden}
+.duo img{width:100%;aspect-ratio:3/2;object-fit:cover;transition:transform .6s}
+.duo figure:hover img{transform:scale(1.04)}
+.duo figcaption{position:absolute;left:0;bottom:0;right:0;padding:40px 24px 20px;background:linear-gradient(0deg,rgba(10,11,12,.9),transparent);font-family:"Archivo","Prompt",sans-serif;font-weight:600;font-size:22px}
+.duo figcaption span{display:block;font:400 15px "IBM Plex Sans Thai",sans-serif;color:var(--mute)}
+
+/* visit */
+.visit{background:var(--p1)}
+.visit .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(32px,6vw,88px);align-items:center}
+.visit img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.hours{list-style:none;padding:0;margin:24px 0 28px}
+.hours li{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--line)}
+.hours li span:last-child{font-family:"Archivo","Prompt",sans-serif;font-weight:600;font-size:19px}
+.visit p{color:var(--mute)}
+.visit .btns{display:flex;flex-wrap:wrap;gap:12px}
+
+/* contact */
+.contact{text-align:center;background:radial-gradient(ellipse at 50% 120%,rgba(226,35,26,.28),transparent 60%)}
+.contact .tag{justify-content:center}
+.contact h2{margin-bottom:12px}
+.contact>.in>p{color:var(--mute)}
+.contact .btns{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:32px}
+footer{border-top:1px solid var(--line);padding:28px max(5vw,16px);font-size:14px;color:var(--mute)}
+footer .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.float{position:fixed;left:0;right:0;bottom:0;z-index:19;display:none;gap:10px;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:rgba(15,16,18,.96);border-top:1px solid var(--line)}
+.float .btn{flex:1}
+
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero>img,.ticker div{animation:none}.pi::after,.duo img{transition:none}}
+@media(max-width:960px){
+.links{display:none}
+.plist{grid-template-columns:repeat(2,minmax(0,1fr))}
+.split .in,.visit .in{grid-template-columns:minmax(0,1fr)}
+.specs{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:700px){
+.plist,.duo .in{grid-template-columns:minmax(0,1fr)}
+.coat::before{background:rgba(10,11,12,.8)}
+.navcta{display:none}
+.float{display:flex}
+footer{padding-bottom:100px}
+.seg{width:100%}.seg button{flex:1;padding:8px 6px}
+.stats b{font-size:26px}
+.split .ph::after{right:-8px;bottom:-8px}
+}
+</style>
+</head>
+<body>
+<div class="sbl-demo" style="background:#111;color:#ddd;font:400 13px/30px 'IBM Plex Sans Thai',sans-serif;text-align:center;height:30px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;padding:0 12px;position:fixed;top:0;left:0;right:0;z-index:21">เว็บไซต์ตัวอย่างโดย <b style="color:#fff;font-weight:500">ทีม SBL</b> · ข้อมูลสมมติ</div>
+
+<nav id="nav"><div class="in">
+<a class="logo" href="#top"><svg viewBox="0 0 40 40"><path d="M20 2 36 11v18L20 38 4 29V11z" fill="none" stroke="#e2231a" stroke-width="2.5"/><path d="M13 22c2-6 12-6 14 0" stroke="#eceef0" stroke-width="2.5" fill="none" stroke-linecap="round"/><circle cx="20" cy="22" r="2.5" fill="#eceef0"/></svg><div><b>GRAPHITE</b><span>CAR CARE</span></div></a>
+<div class="links"><a href="#price">บริการและราคา</a><a href="#coating">เคลือบแก้ว</a><a href="#visit">เวลาเปิด</a><a href="#contact">ติดต่อ</a></div>
+<a class="btn line sm navcta" href="https://line.me/" target="_blank" rel="noopener">จองคิวทาง LINE</a>
+</div></nav>
+
+<header class="hero" id="top">
+<img src="img/hero.jpg" width="1344" height="756" alt="รถเก๋งสีดำเต็มไปด้วยโฟมล้างรถในห้องล้าง">
+<div class="in">
+<span class="tag">CAR WASH · DETAILING · COATING</span>
+<h1>ให้รถกลับมา<em>เงา</em> เหมือนวันแรกที่ออกจากโชว์รูม</h1>
+<p>ล้างรถ ขัดสี เคลือบแก้ว และทำความสะอาดภายในแบบละเอียด ใช้น้ำยาเกรดดีเทลลิ่ง รอในห้องแอร์ มีกาแฟให้</p>
+<div class="btns">
+<a class="btn red" href="tel:0865550147"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>โทร 086-555-0147</a>
+<a class="btn line" href="https://line.me/" target="_blank" rel="noopener">จองคิวทาง LINE</a>
+<a class="btn" href="https://maps.google.com/" target="_blank" rel="noopener">ดูแผนที่</a>
+</div>
+<div class="specs">
+<div><b>8:00 – 19:00</b><span>เปิดทุกวัน</span></div>
+<div><b>3 ช่องล้าง</b><span>ไม่ต้องรอนาน</span></div>
+<div><b>ห้องรับรอง</b><span>แอร์ · Wi-Fi · กาแฟ</span></div>
+<div><b>รับประกันงาน</b><span>เคลือบแก้ว 1–3 ปี</span></div>
+</div>
+</div>
+</header>
+
+<div class="ticker" aria-hidden="true"><div><span>ล้างสี ดูดฝุ่น</span><span>ล้างช่วงล่าง</span><span>ขัดลบรอยขนแมว</span><span>เคลือบแก้วเซรามิก</span><span>ฟอกเบาะหนัง</span><span>ล้างห้องเครื่อง</span><span>ขจัดคราบยางมะตอย</span></div><div><span>ล้างสี ดูดฝุ่น</span><span>ล้างช่วงล่าง</span><span>ขัดลบรอยขนแมว</span><span>เคลือบแก้วเซรามิก</span><span>ฟอกเบาะหนัง</span><span>ล้างห้องเครื่อง</span><span>ขจัดคราบยางมะตอย</span></div></div>
+
+<section class="band price" id="price"><div class="in">
+<div class="top">
+<div><span class="tag">SERVICES</span><h2>บริการและราคา</h2><p>เลือกขนาดรถเพื่อดูราคา รถที่สกปรกมากหรือมีคราบฝังแน่น ช่างจะแจ้งราคาก่อนเริ่มงาน</p></div>
+<div class="seg" role="group" aria-label="ขนาดรถ">
+<button type="button" id="sz0" aria-pressed="true" data-i="0">รถเก๋ง</button>
+<button type="button" id="sz1" aria-pressed="false" data-i="1">SUV</button>
+<button type="button" id="sz2" aria-pressed="false" data-i="2">กระบะ / ตู้</button>
+</div>
+</div>
+<div class="plist" id="plist"></div>
+<p class="note">ราคารวมน้ำยาและอุปกรณ์แล้ว</p>
+</div></section>
+
+<section class="band split"><div class="in">
+<div class="ph"><img src="img/polish.jpg" width="1248" height="832" alt="ช่างขัดสีรถสีแดงด้วยเครื่องขัด" loading="lazy"></div>
+<div>
+<span class="tag">PAINT CORRECTION</span>
+<h2>ขัดลบรอยขนแมว คืนความเงาให้สีรถ</h2>
+<p>รอยขนแมวจากการล้างผิดวิธีทำให้สีดูหมอง เราขัดทีละชั้นภายใต้ไฟตรวจสี แล้วเคลือบปิดผิวให้เงาลึก</p>
+<ul class="checks">
+<li>ตรวจสภาพสีด้วยไฟ LED ก่อนเริ่มงาน</li>
+<li>ขัด 2 ขั้นตอน ลบรอยขนแมวและคราบน้ำ</li>
+<li>เคลือบปิดผิวทุกคันหลังขัด</li>
+</ul>
+</div>
+</div></section>
+
+<section class="coat" id="coating">
+<img src="img/coating.jpg" width="1248" height="832" alt="เม็ดน้ำกลิ้งบนสีรถสีดำที่เคลือบแก้ว" loading="lazy">
+<div class="in"><div class="box">
+<span class="tag">CERAMIC COATING</span>
+<h2>เคลือบแก้ว น้ำไม่เกาะ ล้างง่ายขึ้นทุกครั้ง</h2>
+<p>ชั้นเคลือบเซรามิกช่วยกันแดด กันคราบน้ำ และขี้นก ให้รถเงาอยู่นาน พร้อมนัดตรวจสภาพฟรีทุก 6 เดือน</p>
+<div class="stats">
+<div><b>9H</b><span>ความแข็งของชั้นเคลือบ</span></div>
+<div><b>1–3 ปี</b><span>รับประกันตามแพ็กเกจ</span></div>
+<div><b>1 วัน</b><span>ใช้เวลาทำต่อคัน</span></div>
+</div>
+<a class="btn red" href="https://line.me/" target="_blank" rel="noopener">สอบถามแพ็กเกจเคลือบแก้ว</a>
+</div></div>
+</section>
+
+<section class="band duo"><div class="in">
+<figure><img src="img/wheel.jpg" width="1248" height="832" alt="ฉีดน้ำล้างล้อแม็กรถยนต์" loading="lazy"><figcaption>ล้างล้อและซุ้มล้อ<span>ขจัดฝุ่นเบรกและคราบยางมะตอย</span></figcaption></figure>
+<figure><img src="img/interior.jpg" width="1248" height="832" alt="ช่างทำความสะอาดเบาะหนังด้วยแปรง" loading="lazy"><figcaption>ทำความสะอาดภายใน<span>ฟอกเบาะ ดูดฝุ่น เช็ดคอนโซลทุกซอก</span></figcaption></figure>
+</div></section>
+
+<section class="band visit" id="visit"><div class="in">
+<div>
+<span class="tag">VISIT US</span>
+<h2>เวลาเปิดร้าน</h2>
+<ul class="hours">
+<li><span>จันทร์ – ศุกร์</span><span>8:00 – 19:00</span></li>
+<li><span>เสาร์ – อาทิตย์</span><span>8:00 – 19:00</span></li>
+<li><span>วันหยุดนักขัตฤกษ์</span><span>9:00 – 17:00</span></li>
+</ul>
+<p>ร้านอยู่ติดถนนใหญ่ เลี้ยวเข้าซอยแรกหลังปั๊มน้ำมัน จอดรถหน้าร้านได้ 6 คัน</p>
+<div class="btns">
+<a class="btn red" href="https://maps.google.com/" target="_blank" rel="noopener">เปิด Google Maps</a>
+<a class="btn" href="tel:0865550147">โทร 086-555-0147</a>
+</div>
+</div>
+<img src="img/shop.jpg" width="1344" height="756" alt="หน้าร้าน Graphite Car Care ตอนเย็น มีรถจอดหน้าร้าน" loading="lazy">
+</div></section>
+
+<section class="band contact" id="contact"><div class="in">
+<span class="tag">BOOK NOW</span>
+<h2>จองคิวล้างรถ หรือขอราคาเคลือบแก้ว</h2>
+<p>ส่งรุ่นรถและบริการที่สนใจมาทาง LINE ร้านตอบภายใน 15 นาทีในเวลาทำการ</p>
+<div class="btns">
+<a class="btn line" href="https://line.me/" target="_blank" rel="noopener">LINE @graphitecare</a>
+<a class="btn red" href="tel:0865550147">โทร 086-555-0147</a>
+<a class="btn" href="https://www.facebook.com/" target="_blank" rel="noopener">Facebook</a>
+<a class="btn" href="https://www.tiktok.com/" target="_blank" rel="noopener">TikTok</a>
+<a class="btn" href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a>
+</div>
+</div></section>
+
+<footer><div class="in"><span>© 2569 Graphite Car Care</span><span>เว็บไซต์โดย ทีม SBL</span></div></footer>
+
+<div class="float"><a class="btn red" href="tel:0865550147">โทร</a><a class="btn line" href="https://line.me/" target="_blank" rel="noopener">จองคิว LINE</a></div>
+
+<script>
+{
+const items=[
+["ล้างสี + ดูดฝุ่น","ล้างโฟม เช็ดแห้ง ดูดฝุ่นพรม เช็ดกระจก","45 นาที",[200,250,300]],
+["ล้าง + เคลือบสเปรย์","เพิ่มเคลือบเงาสูตรน้ำ อยู่ได้ประมาณ 1 เดือน","1 ชั่วโมง",[390,450,520],"ขายดี"],
+["ล้างช่วงล่าง + ห้องเครื่อง","ล้างคราบโคลน ฝุ่น และคราบน้ำมัน","1 ชั่วโมง",[350,400,450]],
+["ทำความสะอาดภายใน","ฟอกเบาะ ซักพรม เช็ดคอนโซล ดับกลิ่น","3–4 ชั่วโมง",[1290,1590,1890]],
+["ขัดสี + เคลือบ","ขัด 2 ขั้นตอน ลบรอยขนแมว แล้วเคลือบปิดผิว","5–6 ชั่วโมง",[1890,2290,2690]],
+["เคลือบแก้วเซรามิก 1 ปี","รวมขัดสีก่อนเคลือบ และตรวจสภาพฟรี 6 เดือน","1 วัน",[5900,6900,7900]]
+];
+const el=document.getElementById('plist');
+const fmt=n=>n.toLocaleString('en-US');
+function render(i){
+el.innerHTML=items.map(t=>`<article class="pi${t[4]?' hot':''}">${t[4]?`<span class="badge">${t[4]}</span>`:''}<h3>${t[0]}</h3><p>${t[1]}</p><div class="amt"><b>${fmt(t[3][i])}</b><span>บาท</span></div><span class="time">ใช้เวลาประมาณ ${t[2]}</span></article>`).join('');
+for(const b of document.querySelectorAll('.seg button'))b.setAttribute('aria-pressed',String(+b.dataset.i===i));
+}
+for(const b of document.querySelectorAll('.seg button'))b.addEventListener('click',()=>render(+b.dataset.i));
+render(0);
+const nav=document.getElementById('nav');
+const onScroll=()=>nav.classList.toggle('solid',scrollY>40);
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+}
+</script>
+</body>
+</html>

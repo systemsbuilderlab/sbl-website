@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>พูดได้ English by ครูฝน · คอร์สภาษาอังกฤษออนไลน์</title>
+<meta name="description" content="คอร์สภาษาอังกฤษออนไลน์ ตั้งแต่พื้นฐานถึงสอบ TGAT IELTS TOEIC (เว็บไซต์ตัวอย่าง ข้อมูลสมมติ)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@300;400;500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{--nv:#0E2A5C;--nv2:#163A78;--ink:#14213D;--mu:#5B667A;--bg:#F5F6FA;--ln:#E3E7EF;--sun:#FFC83D;--co:#F2553A;--mint:#1FA37A;--r:14px;--ease:cubic-bezier(.2,.75,.25,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:130px}
+body{font-family:"Anuphan",sans-serif;color:var(--ink);background:#fff;font-size:16px;line-height:1.65;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+ul{list-style:none}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.en{font-family:"Bricolage Grotesque","Anuphan",sans-serif}
+:focus-visible{outline:2px solid var(--sun);outline-offset:2px}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+.demo{background:#0A1C3F;color:#AFC0DD;font-size:13px;text-align:center;height:32px;line-height:32px;padding:0 14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.demo b{color:#fff;font-weight:600}
+
+/* header */
+header{position:sticky;top:0;z-index:60;background:var(--nv);color:#fff;transition:box-shadow .3s}
+header.sh{box-shadow:0 6px 24px rgba(8,20,50,.25)}
+.top{display:flex;align-items:center;gap:22px;height:70px}
+.logo{display:flex;align-items:center;gap:10px;flex:none}
+.logo .mk{width:38px;height:38px;border-radius:11px;background:var(--sun);color:var(--nv);display:grid;place-items:center;font-family:"Bricolage Grotesque";font-weight:800;font-size:19px;transform:rotate(-6deg)}
+.logo b{font-family:"Bricolage Grotesque";font-weight:800;font-size:21px;letter-spacing:-.01em;line-height:1}
+.logo small{display:block;font-size:11.5px;font-weight:400;color:#B9C7E2;margin-top:3px}
+.srch{flex:1;max-width:460px;margin-left:16px;position:relative}
+.srch input{width:100%;height:42px;border-radius:50px;border:0;background:rgba(255,255,255,.12);color:#fff;padding:0 18px 0 44px;outline:0;transition:background .3s}
+.srch input::placeholder{color:#B9C7E2}
+.srch input:focus{background:rgba(255,255,255,.2)}
+.srch svg{position:absolute;left:16px;top:11px;color:#B9C7E2}
+.tr{display:flex;align-items:center;gap:10px;margin-left:auto}
+.cartb{position:relative;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;transition:background .3s}
+.cartb:hover{background:rgba(255,255,255,.12)}
+.cartb em{position:absolute;top:2px;right:0;min-width:19px;height:19px;border-radius:10px;background:var(--co);color:#fff;font-style:normal;font-size:11.5px;font-weight:700;display:grid;place-items:center;padding:0 5px;transform:scale(0);transition:transform .3s var(--ease)}
+.cartb em.on{transform:scale(1)}
+.cartb.bump{animation:bump .5s}
+@keyframes bump{30%{transform:scale(1.2)}}
+.pill{height:38px;padding:0 18px;border-radius:50px;display:inline-flex;align-items:center;gap:8px;font-weight:500;font-size:14.5px;white-space:nowrap;transition:.25s}
+.pill.ol{border:1px solid rgba(255,255,255,.55)}.pill.ol:hover{background:rgba(255,255,255,.1)}
+.pill.so{background:#fff;color:var(--nv)}.pill.so:hover{background:var(--sun)}
+.sub{display:flex;gap:30px;height:52px;align-items:center;font-size:15px;border-top:1px solid rgba(255,255,255,.1);overflow-x:auto;scrollbar-width:none}
+.sub::-webkit-scrollbar{display:none}
+.sub a{display:flex;flex-direction:column;line-height:1.2;white-space:nowrap;font-weight:500}
+.sub a small{font-size:11.5px;color:#9FB2D6;font-weight:400}
+.sub a:hover{color:var(--sun)}
+.sub a .nw{display:inline-block;background:var(--co);color:#fff;font-size:10px;font-weight:700;border-radius:4px;padding:0 5px;margin-left:6px;vertical-align:2px}
+.burger{display:none}
+
+/* hero */
+.hero{background:linear-gradient(180deg,var(--nv) 0,var(--nv) 62%,#fff 62%);padding:26px 0 30px}
+.hg{display:grid;grid-template-columns:1fr 248px;gap:16px}
+.main{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:16/8.2;background:#0b2147;box-shadow:0 20px 50px rgba(8,20,50,.25)}
+.bn{position:absolute;inset:0;opacity:0;transition:opacity .7s;pointer-events:none}
+.bn.on{opacity:1;pointer-events:auto}
+.bn img{position:absolute;right:0;top:0;width:62%;height:100%;object-fit:cover}
+.bn .tx{position:absolute;left:0;top:0;bottom:0;width:58%;padding:40px 44px;display:flex;flex-direction:column;justify-content:center;color:#fff;clip-path:polygon(0 0,100% 0,82% 100%,0 100%)}
+.bn.b1 .tx{background:var(--co)}
+.bn.b2 .tx{background:#123E86}
+.bn.b3 .tx{background:#1C6B5A}
+.bn .tg{display:inline-flex;align-self:flex-start;background:rgba(255,255,255,.18);border-radius:50px;padding:3px 14px;font-size:13.5px;font-weight:500}
+.bn h1,.bn h2{font-size:clamp(28px,3.3vw,46px);font-weight:700;line-height:1.15;margin:14px 0 10px;max-width:440px}
+.bn h1 span,.bn h2 span{font-family:"Bricolage Grotesque";font-weight:800;display:block;font-size:1.45em;line-height:1;letter-spacing:-.02em;margin-top:4px;font-size:1.22em}
+.bn p{font-size:16px;max-width:380px;opacity:.95}
+.bn .cta{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+.btn{height:46px;padding:0 24px;border-radius:50px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:600;font-size:15.5px;white-space:nowrap;transition:.25s}
+.btn.sun{background:var(--sun);color:var(--nv)}.btn.sun:hover{background:#ffd76a;transform:translateY(-1px)}
+.btn.wh{background:#fff;color:var(--nv)}.btn.wh:hover{background:#eef2fb}
+.btn.nv{background:var(--nv);color:#fff}.btn.nv:hover{background:var(--nv2)}
+.btn.gh{border:1.5px solid var(--ln);background:#fff}.btn.gh:hover{border-color:var(--nv)}
+.btn.ln{background:#06C755;color:#fff}
+.cd{display:flex;gap:6px;margin-top:16px}
+.cd div{background:rgba(0,0,0,.2);border-radius:8px;min-width:52px;text-align:center;padding:4px 6px;line-height:1.1}
+.cd b{display:block;font-family:"Bricolage Grotesque";font-size:22px}
+.cd small{font-size:11px;opacity:.85}
+.arw{position:absolute;bottom:16px;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.9);color:var(--nv);display:grid;place-items:center;z-index:3;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+.arw.l{right:66px}.arw.r{right:16px}
+.ctr{position:absolute;left:44px;bottom:18px;z-index:3;background:rgba(0,0,0,.35);color:#fff;border-radius:50px;padding:2px 12px;font-size:13px}
+.thumbs{display:flex;flex-direction:column;gap:12px}
+.th{flex:1;border-radius:12px;overflow:hidden;position:relative;border:2px solid transparent;opacity:.65;transition:.3s;text-align:left;color:#fff;min-height:0}
+.th img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.th span{position:absolute;left:0;right:0;bottom:0;padding:18px 10px 8px;background:linear-gradient(transparent,rgba(0,0,0,.7));font-size:13px;font-weight:500;line-height:1.3}
+.th.on{opacity:1;border-color:var(--sun)}
+.th:hover{opacity:1}
+
+/* trust */
+.trust{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:22px}
+.trust div{display:flex;align-items:center;gap:12px;background:var(--bg);border-radius:12px;padding:14px 16px}
+.trust .ic{width:42px;height:42px;border-radius:10px;background:#fff;display:grid;place-items:center;color:var(--nv);flex:none}
+.trust b{display:block;font-size:17px;line-height:1.2}
+.trust span{font-size:13.5px;color:var(--mu)}
+
+/* sections */
+.sec{padding:64px 0}
+.sec.alt{background:var(--bg)}
+.sh2{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:24px}
+.sh2 h2{font-size:clamp(22px,2.3vw,28px);font-weight:700;line-height:1.3}
+.sh2 h2 .en{color:var(--co)}
+.sh2 p{color:var(--mu);font-size:15.5px;margin-top:2px}
+
+/* promo strip */
+.promo{background:linear-gradient(180deg,#FFF1E8,#fff);padding:46px 0 56px}
+.prow{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.pcard{display:grid;grid-template-columns:150px 1fr;gap:18px;background:#fff;border-radius:var(--r);padding:16px;box-shadow:0 8px 30px rgba(20,33,61,.08);position:relative}
+.pcard .cv{aspect-ratio:3/4}
+.pcard .pbtm{grid-column:1/-1}
+
+/* product card */
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px;margin-bottom:22px}
+.chips::-webkit-scrollbar{display:none}
+.chips button{height:38px;padding:0 18px;border-radius:50px;border:1px solid var(--ln);background:#fff;font-size:14.5px;font-weight:500;white-space:nowrap;transition:.2s}
+.chips button:hover{border-color:var(--nv)}
+.chips button.on{background:var(--nv);color:#fff;border-color:var(--nv)}
+.chips button i{font-style:normal;font-size:12px;color:var(--mu);margin-left:4px}
+.chips button.on i{color:#B9C7E2}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:#fff;border:1px solid var(--ln);border-radius:var(--r);padding:16px;display:grid;grid-template-columns:118px 1fr;gap:14px;transition:box-shadow .3s,transform .3s;animation:fi .45s}
+.card:hover{box-shadow:0 14px 34px rgba(20,33,61,.1);transform:translateY(-2px)}
+@keyframes fi{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.cv{border-radius:8px;overflow:hidden;position:relative;aspect-ratio:3/4;display:flex;flex-direction:column;justify-content:space-between;padding:10px;color:#fff;cursor:pointer;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
+.cv .ct{font-family:"Bricolage Grotesque";font-weight:800;line-height:.95;letter-spacing:-.02em;position:relative;z-index:2}
+.cv .cs{font-size:10px;line-height:1.3;position:relative;z-index:2;font-weight:500}
+.cv .lg{font-family:"Bricolage Grotesque";font-size:9px;font-weight:700;letter-spacing:.06em;opacity:.85;position:relative;z-index:2}
+.cv .deco{position:absolute;inset:0;z-index:1}
+.cv .nwb{position:absolute;right:-26px;top:10px;background:var(--co);color:#fff;font-size:9.5px;font-weight:700;padding:2px 30px;transform:rotate(40deg);z-index:3}
+.meta .ty{font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--nv2)}
+.meta h3{font-size:16.5px;font-weight:600;line-height:1.35;margin:2px 0 6px;cursor:pointer}
+.meta h3:hover{color:var(--nv2)}
+.tags{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:6px}
+.tags span{font-size:11.5px;border:1px solid var(--ln);border-radius:5px;padding:0 7px;color:var(--mu);background:#fff}
+.tags span.lv{background:#EAF0FB;border-color:#EAF0FB;color:var(--nv2);font-weight:600}
+.meta p{font-size:13.5px;color:var(--mu);line-height:1.5;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.pbtm{grid-column:1/-1;display:flex;align-items:center;gap:10px;margin-top:4px}
+.pr{margin-right:auto;line-height:1.15}
+.pr s{display:block;font-size:12.5px;color:#9AA3B2}
+.pr b{font-size:21px;font-weight:700}
+.pr b small{font-size:14px;font-weight:600}
+.pr .off{display:inline-block;background:#FFE4DD;color:var(--co);font-size:11.5px;font-weight:700;border-radius:4px;padding:0 6px;margin-left:6px;vertical-align:3px}
+.ac{width:42px;height:42px;border-radius:50%;border:1px solid var(--ln);display:grid;place-items:center;color:var(--nv);transition:.25s;flex:none}
+.ac:hover{border-color:var(--nv);background:#EAF0FB}
+.ac.in{background:var(--mint);border-color:var(--mint);color:#fff}
+.buy{height:42px;padding:0 22px;border-radius:50px;background:var(--nv);color:#fff;font-weight:600;font-size:15px;transition:.25s;white-space:nowrap}
+.buy:hover{background:var(--nv2)}
+.empty{grid-column:1/-1;text-align:center;padding:50px 20px;color:var(--mu);background:var(--bg);border-radius:var(--r)}
+.more{margin-top:20px}
+
+/* placement test */
+.pt{background:var(--nv);color:#fff;border-radius:22px;display:grid;grid-template-columns:1fr 1.15fr;overflow:hidden}
+.pt .ph{position:relative;min-height:440px}
+.pt .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pt .ph .bub{position:absolute;left:22px;bottom:22px;background:#fff;color:var(--ink);border-radius:14px 14px 14px 4px;padding:12px 16px;font-size:14.5px;max-width:250px;box-shadow:0 10px 30px rgba(0,0,0,.2)}
+.pt .ph .bub b{color:var(--co)}
+.pt .bx{padding:42px 46px}
+.pt .k{font-size:13.5px;color:var(--sun);font-weight:600}
+.pt h2{font-size:clamp(24px,2.5vw,32px);line-height:1.3;margin:6px 0 4px}
+.pt .lead{color:#C2CFE6;font-size:15.5px}
+.qbar{height:6px;background:rgba(255,255,255,.15);border-radius:3px;margin:24px 0 18px;overflow:hidden}
+.qbar i{display:block;height:100%;width:0;background:var(--sun);border-radius:3px;transition:width .4s var(--ease)}
+.qn{font-size:13.5px;color:#9FB2D6}
+.qq{font-family:"Bricolage Grotesque","Anuphan";font-size:21px;font-weight:700;margin:4px 0 16px;line-height:1.35}
+.qq u{text-decoration:none;border-bottom:2px dashed var(--sun)}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opts button{min-height:52px;border-radius:12px;background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.18);text-align:left;padding:10px 16px;font-size:16px;transition:.2s}
+.opts button:hover{background:rgba(255,255,255,.16);border-color:#fff}
+.opts button.ok{background:var(--mint);border-color:var(--mint)}
+.opts button.no{background:#B5372A;border-color:#B5372A}
+.res{display:none;animation:fi .5s}
+.res.on{display:block}
+.res .lvb{display:inline-flex;align-items:baseline;gap:10px;background:#fff;color:var(--nv);border-radius:14px;padding:10px 20px;margin:18px 0 12px}
+.res .lvb b{font-family:"Bricolage Grotesque";font-size:42px;line-height:1}
+.res p{color:#D5DEEE}
+.res .rc{display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.08);border-radius:14px;padding:12px;margin:18px 0}
+.res .rc .cv{width:64px;flex:none;padding:6px}
+.res .rc .cv .ct{font-size:11px}
+.res .rc .cv .cs,.res .rc .cv .lg{display:none}
+.res .rc b{display:block}
+.res .rc span{font-size:14px;color:#C2CFE6}
+
+/* bundle */
+.bgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.bun{background:#fff;border-radius:18px;border:1px solid var(--ln);padding:22px;display:grid;grid-template-columns:auto 1fr;gap:20px;position:relative;overflow:hidden}
+.bun .stk{display:flex;width:170px;height:150px;position:relative}
+.bun .stk .cv{position:absolute;width:92px;box-shadow:0 8px 20px rgba(0,0,0,.18)}
+.bun .stk .cv .cs,.bun .stk .cv .lg{display:none}
+.bun .stk .cv .ct{font-size:13px}
+.bun .stk .cv:nth-child(1){left:0;top:24px;transform:rotate(-8deg)}
+.bun .stk .cv:nth-child(2){left:40px;top:6px;z-index:2}
+.bun .stk .cv:nth-child(3){left:80px;top:24px;transform:rotate(8deg)}
+.bun h3{font-size:20px;line-height:1.3}
+.bun ul{margin:8px 0 6px}
+.bun li{font-size:14.5px;color:var(--mu);display:flex;gap:8px;align-items:flex-start}
+.bun li svg{width:17px;height:17px;color:var(--mint);margin-top:3px}
+.bun .save{position:absolute;right:18px;top:18px;background:var(--sun);color:var(--nv);border-radius:50px;font-size:13px;font-weight:700;padding:2px 12px}
+
+/* teacher */
+.tch{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.tch .pics{position:relative;padding:0 40px 50px 0}
+.tch .pics .a{border-radius:20px;overflow:hidden;aspect-ratio:4/3.3}
+.tch .pics .a img{width:100%;height:100%;object-fit:cover}
+.tch .pics .b{position:absolute;right:0;bottom:0;width:46%;border-radius:16px;overflow:hidden;border:6px solid #fff;box-shadow:0 14px 34px rgba(20,33,61,.15);aspect-ratio:4/3}
+.tch .pics .b img{width:100%;height:100%;object-fit:cover}
+.tch .pics .sticker{position:absolute;left:-14px;top:22px;background:var(--sun);color:var(--nv);border-radius:12px;padding:8px 14px;font-weight:700;font-size:14px;transform:rotate(-5deg);box-shadow:0 8px 20px rgba(0,0,0,.12)}
+.tch .k{color:var(--co);font-weight:600;font-size:14.5px}
+.tch h2{font-size:clamp(26px,2.8vw,36px);line-height:1.25;margin:6px 0 14px}
+.tch p{color:var(--mu);margin-bottom:10px}
+.cred{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px 0}
+.cred div{border:1px solid var(--ln);border-radius:12px;padding:12px 14px}
+.cred b{font-family:"Bricolage Grotesque";font-size:28px;line-height:1;display:block}
+.cred span{font-size:13px;color:var(--mu)}
+
+/* steps */
+.steps{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:0;counter-reset:s;position:relative}
+.steps li{padding:0 18px 0 0;position:relative}
+.steps li::before{counter-increment:s;content:counter(s);width:44px;height:44px;border-radius:50%;background:#fff;border:2px solid var(--nv);color:var(--nv);font-family:"Bricolage Grotesque";font-weight:800;font-size:18px;display:grid;place-items:center;position:relative;z-index:2;margin-bottom:14px}
+.steps li::after{content:"";position:absolute;left:44px;right:0;top:22px;border-top:2px dashed #C6D0E2}
+.steps li:last-child::after{display:none}
+.steps h3{font-size:17px}
+.steps p{font-size:14.5px;color:var(--mu)}
+.pp{display:inline-flex;align-items:center;gap:6px;background:#E7F0FF;color:var(--nv2);border-radius:6px;font-size:12.5px;font-weight:600;padding:1px 8px;margin-top:6px}
+
+/* reviews */
+.rv-g{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.rv{background:#fff;border:1px solid var(--ln);border-radius:var(--r);padding:22px;display:flex;flex-direction:column}
+.stars{display:flex;gap:2px;color:#F5A623;margin-bottom:10px}
+.stars svg{width:17px;height:17px;fill:currentColor;stroke:none}
+.rv p{font-size:15px;flex:1}
+.rv .tags{margin:14px 0}
+.who{display:flex;align-items:center;gap:12px;border-top:1px solid var(--ln);padding-top:14px}
+.av{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:16px;flex:none}
+.who b{display:block;font-size:15px;line-height:1.3}
+.who span{font-size:13px;color:var(--mu)}
+.score{margin-left:auto;text-align:right;line-height:1.15}
+.score b{font-family:"Bricolage Grotesque";font-size:22px;color:var(--mint)}
+.score span{display:block;font-size:11.5px}
+
+/* faq */
+.faq{max-width:820px;margin:0 auto}
+.faq details{border-bottom:1px solid var(--ln)}
+.faq summary{list-style:none;cursor:pointer;padding:18px 40px 18px 0;font-weight:600;font-size:16.5px;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";position:absolute;right:8px;top:24px;width:10px;height:10px;border-right:2px solid var(--nv);border-bottom:2px solid var(--nv);transform:rotate(45deg);transition:transform .3s}
+.faq details[open] summary::after{transform:rotate(-135deg);top:28px}
+.faq details p{color:var(--mu);padding:0 0 18px;font-size:15.5px}
+
+/* line band */
+.band{display:grid;grid-template-columns:1fr 1fr;border-radius:20px;overflow:hidden;min-height:280px}
+.band .ph{position:relative;background:var(--sun)}
+.band .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.band .bx{background:var(--nv);color:#fff;padding:44px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.band h2{font-size:clamp(24px,2.4vw,30px);line-height:1.3}
+.band p{color:#C2CFE6;margin:8px 0 20px}
+
+/* footer */
+footer{padding:50px 0 28px;border-top:1px solid var(--ln);margin-top:64px}
+.fg{display:grid;grid-template-columns:1.3fr 2fr;gap:40px}
+footer .logo b{color:var(--nv)}
+footer .logo small{color:var(--mu)}
+.fc{font-size:14px;color:var(--mu);margin-top:16px}
+.fl{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.fl h4{font-size:15px;margin-bottom:8px}
+.fl a{display:block;font-size:14px;color:var(--mu);padding:3px 0}
+.fl a:hover{color:var(--nv)}
+.fb{display:flex;justify-content:space-between;align-items:center;gap:20px;border-top:1px solid var(--ln);margin-top:36px;padding-top:20px;font-size:13.5px;color:var(--mu)}
+.fb .pay{display:flex;gap:8px;align-items:center}
+.fb .pay span{border:1px solid var(--ln);border-radius:6px;padding:1px 8px;font-size:12px;font-weight:600;color:var(--ink)}
+
+/* drawer & modal */
+.ov{position:fixed;inset:0;z-index:90;background:rgba(10,20,45,.5);opacity:0;pointer-events:none;transition:opacity .3s}
+.ov.on{opacity:1;pointer-events:auto}
+.drw{position:fixed;right:0;top:0;bottom:0;z-index:95;width:min(440px,100%);background:#fff;transform:translateX(100%);transition:transform .45s var(--ease);display:flex;flex-direction:column}
+.drw.on{transform:none}
+.dh{display:flex;align-items:center;justify-content:space-between;padding:18px 22px;border-bottom:1px solid var(--ln)}
+.dh h3{font-size:19px}
+.dh .x{width:40px;height:40px;border-radius:50%;font-size:26px;line-height:1}
+.dh .x:hover{background:var(--bg)}
+.stp{display:flex;gap:6px;padding:12px 22px;font-size:13px;color:var(--mu);border-bottom:1px solid var(--ln)}
+.stp span{flex:1;text-align:center;padding-bottom:6px;border-bottom:3px solid var(--ln)}
+.stp span.on{color:var(--nv);border-color:var(--nv);font-weight:600}
+.db{flex:1;overflow-y:auto;padding:18px 22px}
+.df{border-top:1px solid var(--ln);padding:16px 22px 20px;background:#fff}
+.ci{display:grid;grid-template-columns:56px 1fr auto;gap:12px;padding:12px 0;border-bottom:1px solid var(--ln);align-items:center}
+.ci .cv{width:56px;padding:5px}
+.ci .cv .ct{font-size:10px}
+.ci .cv .cs,.ci .cv .lg,.ci .cv .nwb{display:none}
+.ci h4{font-size:14.5px;font-weight:600;line-height:1.35}
+.ci small{color:var(--mu);font-size:12.5px}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--ln);border-radius:50px;margin-top:4px}
+.qty button{width:28px;height:28px;font-size:16px}
+.qty span{min-width:20px;text-align:center;font-size:14px}
+.ci .rt{text-align:right}
+.ci .rt b{display:block;font-size:15.5px}
+.ci .rm{font-size:12.5px;color:var(--mu);text-decoration:underline}
+.cpn{display:flex;gap:8px;margin:16px 0 6px}
+.cpn input{flex:1;height:42px;border:1px solid var(--ln);border-radius:10px;padding:0 12px;text-transform:uppercase;outline:0}
+.cpn input:focus{border-color:var(--nv)}
+.cpn button{height:42px;padding:0 16px;border-radius:10px;background:var(--bg);font-weight:600}
+.cmsg{font-size:13px;min-height:18px}
+.cmsg.ok{color:var(--mint)}.cmsg.no{color:var(--co)}
+.sum div{display:flex;justify-content:space-between;font-size:15px;padding:3px 0}
+.sum .ds{color:var(--mint)}
+.sum .tt{font-size:19px;font-weight:700;border-top:1px dashed var(--ln);margin-top:8px;padding-top:10px}
+.df .btn{width:100%;margin-top:12px}
+.dempty{text-align:center;padding:60px 10px;color:var(--mu)}
+.dempty svg{width:56px;height:56px;margin:0 auto 12px;color:#C6D0E2}
+.f{margin-bottom:14px}
+.f label{display:block;font-size:14px;font-weight:600;margin-bottom:5px}
+.f input,.f select{width:100%;height:46px;border:1px solid var(--ln);border-radius:10px;padding:0 14px;outline:0;font-size:15.5px;background:#fff}
+.f input:focus,.f select:focus{border-color:var(--nv)}
+.f small{font-size:12.5px;color:var(--mu)}
+.err{color:var(--co);font-size:13.5px;min-height:18px}
+.qr{text-align:center}
+.qr .ppl{display:inline-flex;align-items:center;gap:8px;background:#113566;color:#fff;border-radius:8px 8px 0 0;padding:8px 18px;font-weight:700;font-size:15px;letter-spacing:.02em}
+.qr .box{border:2px solid #113566;border-radius:0 0 14px 14px;padding:18px;display:inline-block;background:#fff}
+.qr svg{width:200px;height:200px;display:block}
+.qr .amt{font-size:30px;font-weight:700;margin:12px 0 0;font-family:"Bricolage Grotesque","Anuphan"}
+.qr .nm{font-size:13.5px;color:var(--mu)}
+.qr .tm{display:inline-block;margin-top:12px;background:#FFF4D6;border-radius:50px;padding:3px 14px;font-size:13.5px}
+.qr .wm{font-size:12px;color:var(--co);margin-top:6px}
+.done{text-align:center}
+.done .okc{width:66px;height:66px;border-radius:50%;background:var(--mint);color:#fff;display:grid;place-items:center;margin:6px auto 12px}
+.done .okc svg{width:34px;height:34px;stroke-width:2.6}
+.done h3{font-size:22px}
+.done .sb{color:var(--mu);font-size:14.5px;margin:4px 0 16px}
+.lnp{background:#8CABD9;border-radius:14px;padding:12px;text-align:left}
+.lnp .hd{display:flex;align-items:center;gap:8px;font-size:12.5px;color:#22344f;margin-bottom:8px}
+.lnp .hd i{width:24px;height:24px;border-radius:50%;background:var(--sun);color:var(--nv);display:grid;place-items:center;font-style:normal;font-weight:800;font-size:12px}
+.lnp .bb{background:#fff;border-radius:4px 16px 16px 16px;padding:12px 14px;font-size:14px;line-height:1.6;white-space:pre-line}
+.lnp .t{font-size:11px;color:#2d3f5a;text-align:right;margin-top:4px}
+
+.md{position:fixed;inset:0;z-index:96;display:grid;place-items:center;padding:20px;opacity:0;pointer-events:none;transition:opacity .3s}
+.md.on{opacity:1;pointer-events:auto}
+.md .bx{background:#fff;border-radius:18px;width:min(760px,100%);max-height:90vh;overflow:auto;display:grid;grid-template-columns:220px 1fr;gap:24px;padding:26px;position:relative;transform:translateY(16px);transition:transform .4s var(--ease)}
+.md.on .bx{transform:none}
+.md .x{position:absolute;right:12px;top:10px;width:40px;height:40px;border-radius:50%;font-size:26px}
+.md .x:hover{background:var(--bg)}
+.md h3{font-size:22px;line-height:1.3;margin:4px 0 8px}
+.md .ls{margin:14px 0;border:1px solid var(--ln);border-radius:12px;overflow:hidden}
+.md .ls li{display:flex;justify-content:space-between;gap:10px;padding:9px 14px;font-size:14.5px;border-bottom:1px solid var(--ln)}
+.md .ls li:last-child{border:0}
+.md .ls li span{color:var(--mu);white-space:nowrap}
+.md .inc{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--mu);margin-bottom:14px}
+.md .inc span{display:flex;align-items:center;gap:6px}
+.md .inc svg{width:16px;height:16px;color:var(--mint)}
+
+.toast{visibility:hidden;opacity:0;position:fixed;left:50%;bottom:24px;z-index:99;transform:translate(-50%,120px);background:var(--ink);color:#fff;border-radius:50px;padding:10px 12px 10px 20px;display:flex;align-items:center;gap:14px;font-size:14.5px;transition:transform .4s var(--ease),opacity .4s,visibility .4s;box-shadow:0 10px 30px rgba(0,0,0,.25);max-width:calc(100vw - 32px)}
+.toast.on{transform:translate(-50%,0);visibility:visible;opacity:1}
+.toast button{background:var(--sun);color:var(--nv);border-radius:50px;padding:5px 14px;font-weight:600;font-size:14px;white-space:nowrap}
+
+.up{opacity:0;transform:translateY(24px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.up.in{opacity:1;transform:none}
+
+@media (max-width:1080px){
+ .grid{grid-template-columns:repeat(2,1fr)}
+ .hg{grid-template-columns:1fr}
+ .thumbs{flex-direction:row}
+ .th{height:84px;flex:1}
+ .main{aspect-ratio:16/9}
+ .pt{grid-template-columns:1fr}
+ .pt .ph{min-height:280px}
+ .steps{grid-template-columns:1fr 1fr;gap:28px 0}
+ .steps li:nth-child(2)::after{display:none}
+ .rv-g{grid-template-columns:1fr 1fr}
+}
+@media (max-width:860px){
+ .srch,.tr .pill{display:none}
+ .burger{display:grid;place-items:center;width:42px;height:42px}
+ .msrch{display:block!important}
+ .trust{grid-template-columns:1fr 1fr}
+ .prow,.bgrid{grid-template-columns:1fr}
+ .tch{grid-template-columns:1fr;gap:30px}
+ .band{grid-template-columns:1fr}
+ .band .ph{min-height:220px}
+ .fg{grid-template-columns:1fr}
+ .md .bx{grid-template-columns:1fr}
+ .md .bx>.cv{width:150px}
+}
+@media (max-width:640px){
+ body{font-size:15px}
+ .wrap{padding:0 16px}
+ .demo{font-size:12px}
+ .top{height:62px;gap:10px}
+ .logo .mk{width:34px;height:34px;font-size:17px}
+ .logo b{font-size:18px}
+ .logo small{font-size:10.5px}
+ .sub{gap:22px;height:48px;font-size:14px}
+ .hero{padding:16px 0 20px}
+ .main{aspect-ratio:auto;height:470px}
+ .bn img{width:100%;height:46%;top:auto;bottom:0}
+ .bn .tx{width:100%;bottom:auto;height:60%;clip-path:polygon(0 0,100% 0,100% 84%,0 100%);padding:22px 20px 40px;justify-content:flex-start}
+ .bn h1,.bn h2{font-size:24px;margin:10px 0 6px}
+ .bn p{font-size:14px}
+ .bn .cta{margin-top:12px}
+ .bn .cta .btn{height:40px;padding:0 16px;font-size:14px}
+ .cd{display:none}
+ .arw{display:none}
+ .ctr{left:auto;right:12px;bottom:12px}
+ .th{height:64px}
+ .th span{font-size:11px;padding:10px 6px 5px}
+ .trust div{padding:10px;gap:10px}
+ .trust .ic{width:36px;height:36px}
+ .trust b{font-size:15px}.trust span{font-size:12px}
+ .sec{padding:48px 0}
+ .sh2{flex-direction:column;align-items:flex-start;gap:8px}
+ .pcard{grid-template-columns:110px 1fr;gap:12px;padding:14px}
+ .grid{grid-template-columns:1fr}
+ .card{grid-template-columns:104px 1fr}
+ .buy{padding:0 18px}
+ .pt .bx{padding:28px 20px}
+ .opts{grid-template-columns:1fr}
+ .bun{grid-template-columns:1fr;padding:18px}
+ .bun .stk{margin:0 auto}
+ .tch .pics{padding:0 24px 40px 0}
+ .tch .pics .sticker{left:8px;top:10px;font-size:13px}
+ .cred b{font-size:22px}
+ .steps{grid-template-columns:1fr;gap:22px}
+ .steps li{display:grid;grid-template-columns:44px 1fr;column-gap:14px;padding:0}
+ .steps li::before{grid-row:span 3;margin:0}
+ .steps li::after{display:none}
+ .rv-g{grid-template-columns:1fr}
+ .band .bx{padding:28px 22px}
+ .fl{grid-template-columns:1fr 1fr}
+ .fb{flex-direction:column;align-items:flex-start}
+ .md .bx{padding:20px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.up{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="demo">เว็บไซต์ตัวอย่างโดย <b>ทีม SBL</b> · ข้อมูลสมมติ</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="s-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
+ <symbol id="s-cart" viewBox="0 0 24 24"><path d="M3 4h2.2l2.3 11.2a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.1L21 8H6.2"/><circle cx="9.5" cy="20" r="1.3"/><circle cx="17.5" cy="20" r="1.3"/></symbol>
+ <symbol id="s-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+ <symbol id="s-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+ <symbol id="s-l" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+ <symbol id="s-r" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+ <symbol id="s-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M16 4.8a3.3 3.3 0 0 1 0 6.4M18.5 14.8c1.7.7 2.8 2.4 3 5.2"/></symbol>
+ <symbol id="s-star" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.5 6 .7-4.5 4.1 1.2 5.9L12 16.8l-5.3 2.9 1.2-5.9-4.5-4.1 6-.7z"/></symbol>
+ <symbol id="s-play" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10.5 9.3v5.4l4.5-2.7z"/></symbol>
+ <symbol id="s-infinity" viewBox="0 0 24 24"><path d="M7.5 15.5c-2 0-3.5-1.6-3.5-3.5s1.5-3.5 3.5-3.5c3.5 0 5.5 7 9 7 2 0 3.5-1.6 3.5-3.5s-1.5-3.5-3.5-3.5c-3.5 0-5.5 7-9 7z"/></symbol>
+ <symbol id="s-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></symbol>
+ <symbol id="s-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></symbol>
+ <symbol id="s-line" viewBox="0 0 24 24"><path d="M12 3.5c-5 0-9 3.2-9 7.2 0 3.6 3.2 6.6 7.5 7.1.3.1.7.2.8.5.1.3 0 .7 0 1l-.1.8c0 .3-.2 1 .8.6 1-.4 5.6-3.3 7.6-5.6 1.4-1.5 2.4-3 2.4-4.4 0-4-4-7.2-9-7.2z"/></symbol>
+ <symbol id="s-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+ <symbol id="s-doc" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></symbol>
+</svg>
+
+<header id="hdr">
+ <div class="wrap">
+  <div class="top">
+   <a href="#top" class="logo" aria-label="พูดได้ English หน้าแรก"><span class="mk">P</span><span><b>Pooddai</b><small>พูดได้ English by ครูฝน</small></span></a>
+   <label class="srch"><svg class="i"><use href="#s-search"/></svg><input id="q" type="search" placeholder="อยากเรียนอะไร เช่น TGAT, Speaking, IELTS" aria-label="ค้นหาคอร์ส"></label>
+   <div class="tr">
+    <button class="cartb" id="cartb" aria-label="ตะกร้าสินค้า"><svg class="i" style="width:24px;height:24px"><use href="#s-cart"/></svg><em id="cc">0</em></button>
+    <a href="#test" class="pill ol">ทำแบบทดสอบ</a>
+    <a href="#courses" class="pill so">เข้าสู่ระบบ</a>
+    <button class="burger" id="mq" aria-label="ค้นหา"><svg class="i" style="width:22px;height:22px"><use href="#s-search"/></svg></button>
+   </div>
+  </div>
+  <label class="srch msrch" style="display:none;max-width:none;margin:0 0 12px"><svg class="i"><use href="#s-search"/></svg><input id="q2" type="search" placeholder="ค้นหาคอร์ส เช่น TGAT, IELTS" aria-label="ค้นหาคอร์ส"></label>
+  <nav class="sub">
+   <a href="#courses" data-go="all">คอร์สเรียน<small>ทั้งหมด 12 รายการ</small></a>
+   <a href="#bundles">แพ็กสุดคุ้ม<small>ประหยัดสูงสุด 30%</small></a>
+   <a href="#courses" data-go="book">หนังสือ<small>ส่งฟรีทั่วไทย</small></a>
+   <a href="#test">วัดระดับฟรี<span class="nw">NEW</span><small>รู้ผลใน 2 นาที</small></a>
+   <a href="#teacher">ครูฝน<small>ผู้สอน</small></a>
+   <a href="#reviews">รีวิว<small>จากผู้เรียนจริง</small></a>
+  </nav>
+ </div>
+</header>
+
+<main id="top">
+<section class="hero">
+ <div class="wrap">
+  <div class="hg">
+   <div class="main" id="car">
+    <div class="bn b1 on">
+     <img src="img/b1.jpg" alt="นักเรียนหญิงยิ้มโบกมือหน้าแล็ปท็อปในห้องสมุด"><!-- pexels 8199255 -->
+     <div class="tx">
+      <span class="tg">New Year Sale · ถึง 15 ม.ค. 2570</span>
+      <h1>ลดรับปีใหม่ <span>-15% ทุกคอร์ส</span></h1>
+      <p>ใส่โค้ด <b>NEWYEAR27</b> ตอนชำระเงิน ใช้ได้กับคอร์สและแพ็กทุกตัว</p>
+      <div class="cd" id="cd"><div><b>00</b><small>วัน</small></div><div><b>00</b><small>ชม.</small></div><div><b>00</b><small>นาที</small></div><div><b>00</b><small>วินาที</small></div></div>
+      <div class="cta"><a href="#courses" class="btn sun">เลือกคอร์ส</a></div>
+     </div>
+    </div>
+    <div class="bn b2">
+     <img src="img/b3.jpg" alt="ผู้เรียนสวมหูฟังจดโน้ตที่โต๊ะ" loading="lazy"><!-- pexels 7120912 -->
+     <div class="tx">
+      <span class="tg">TGAT ENG · Dek70</span>
+      <h2>เตรียมสอบ TGAT <span>Mock 6 ชุด</span></h2>
+      <p>เฉลยละเอียดทุกข้อเป็นคลิป พร้อมสรุปศัพท์ที่ออกบ่อย 1,200 คำ</p>
+      <div class="cta"><button class="btn sun" data-add="tgat">ใส่ตะกร้า 2,490 ฿</button><button class="btn wh" data-view="tgat">ดูบทเรียน</button></div>
+     </div>
+    </div>
+    <div class="bn b3">
+     <img src="img/b2.jpg" alt="ผู้เรียนนั่งอ่านหนังสือกับแล็ปท็อปในสวน" loading="lazy"><!-- pexels 9872879 -->
+     <div class="tx">
+      <span class="tg">ไม่รู้จะเริ่มตรงไหน?</span>
+      <h2>วัดระดับฟรี <span>รู้ผลใน 2 นาที</span></h2>
+      <p>ตอบ 5 ข้อ แล้วระบบแนะนำคอร์สที่ตรงกับระดับ CEFR ของคุณ</p>
+      <div class="cta"><a href="#test" class="btn sun">เริ่มทำแบบทดสอบ</a></div>
+     </div>
+    </div>
+    <button class="arw l" id="pv" aria-label="แบนเนอร์ก่อนหน้า"><svg class="i"><use href="#s-l"/></svg></button>
+    <button class="arw r" id="nx" aria-label="แบนเนอร์ถัดไป"><svg class="i"><use href="#s-r"/></svg></button>
+    <span class="ctr" id="ctr">1 / 3</span>
+   </div>
+   <div class="thumbs">
+    <button class="th on" data-i="0"><img src="img/b1.jpg" alt=""><span>ลดรับปีใหม่ 15%</span></button>
+    <button class="th" data-i="1"><img src="img/b3.jpg" alt="" loading="lazy"><span>TGAT ENG Mock 6 ชุด</span></button>
+    <button class="th" data-i="2"><img src="img/b2.jpg" alt="" loading="lazy"><span>วัดระดับภาษาฟรี</span></button>
+   </div>
+  </div>
+  <div class="trust">
+   <div><span class="ic"><svg class="i"><use href="#s-users"/></svg></span><p><b>48,600+</b><span>ผู้เรียนตั้งแต่ปี 2563</span></p></div>
+   <div><span class="ic"><svg class="i"><use href="#s-star"/></svg></span><p><b>4.9 / 5</b><span>จาก 3,214 รีวิว</span></p></div>
+   <div><span class="ic"><svg class="i"><use href="#s-infinity"/></svg></span><p><b>ดูซ้ำได้ 1 ปี</b><span>ทุกอุปกรณ์</span></p></div>
+   <div><span class="ic"><svg class="i"><use href="#s-chat"/></svg></span><p><b>ถามครูได้</b><span>ในกลุ่ม LINE ตอบใน 24 ชม.</span></p></div>
+  </div>
+ </div>
+</section>
+
+<section class="promo">
+ <div class="wrap">
+  <div class="sh2 up"><div><h2>ขายดีช่วงปีใหม่ <span class="en">#Dek70</span></h2><p>ราคาลดอยู่แล้ว ใส่โค้ด NEWYEAR27 ลดเพิ่มอีก 15% ถึง 15 ม.ค. 2570</p></div></div>
+  <div class="prow" id="prow"></div>
+ </div>
+</section>
+
+<section class="sec" id="courses">
+ <div class="wrap">
+  <div class="sh2 up"><div><h2>เลือกคอร์สตามเป้าหมาย</h2><p>ทุกคอร์สบอกระดับ CEFR ชัดเจน ไม่แน่ใจระดับตัวเอง <a href="#test" style="color:var(--nv2);text-decoration:underline">ทำแบบทดสอบฟรี</a></p></div></div>
+  <div class="chips" id="chips" role="tablist"></div>
+  <div class="grid" id="grid"></div>
+ </div>
+</section>
+
+<section class="sec alt" id="test">
+ <div class="wrap">
+  <div class="pt up">
+   <div class="ph"><img src="img/test.jpg" alt="ผู้เรียนยิ้มชูนิ้วโป้งหน้าแล็ปท็อป" loading="lazy"><!-- pexels 8374305 --><div class="bub">“ทำแบบทดสอบแล้วรู้เลยว่าต้องเริ่มที่ <b>B1</b> ไม่ต้องเสียเงินเรียนซ้ำ”</div></div>
+   <div class="bx">
+    <div class="k">English Placement Test · ฟรี</div>
+    <h2>วัดระดับภาษาอังกฤษ<br>5 ข้อ 2 นาที</h2>
+    <p class="lead">เลือกคำตอบที่ถูกต้อง ระบบจะบอกระดับ CEFR และแนะนำคอร์สที่ควรเริ่ม</p>
+    <div class="qbar"><i id="qb"></i></div>
+    <div id="quiz"><div class="qn" id="qn"></div><div class="qq" id="qq"></div><div class="opts" id="opts"></div></div>
+    <div class="res" id="res">
+     <div class="lvb"><b id="rl">B1</b><span id="rn">Intermediate</span></div>
+     <p id="rt"></p>
+     <div class="rc" id="rc"></div>
+     <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn sun" id="radd">ใส่ตะกร้าคอร์สที่แนะนำ</button><button class="btn" style="border:1.5px solid rgba(255,255,255,.4);color:#fff" id="rre">ทำใหม่</button></div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="bundles">
+ <div class="wrap">
+  <div class="sh2 up"><div><h2>แพ็กสุดคุ้ม ครบทุกเส้นทาง</h2><p>ซื้อเป็นแพ็กถูกกว่าซื้อแยก เรียนต่อเนื่องตามลำดับที่ครูวางไว้</p></div></div>
+  <div class="bgrid" id="bgrid"></div>
+ </div>
+</section>
+
+<section class="sec alt" id="teacher">
+ <div class="wrap tch">
+  <div class="pics up">
+   <div class="a"><img src="img/teacher.jpg" alt="ครูฝนสอนออนไลน์หน้าแล็ปท็อปพร้อมไฟริงไลต์" loading="lazy"><!-- pexels 8370422 --></div>
+   <div class="b"><img src="img/bts.jpg" alt="ทีมผู้ช่วยสอนตั้งกล้องมือถืออัดคลิป" loading="lazy"><!-- pexels 7777139 --></div>
+   <span class="sticker">อัดใหม่ทุกปี ตามข้อสอบล่าสุด</span>
+  </div>
+  <div class="up">
+   <div class="k">ผู้สอน</div>
+   <h2>ครูฝน สอนแบบคนไทย<br>ที่เคยพูดไม่ได้มาก่อน</h2>
+   <p>ครูฝนเรียนภาษาอังกฤษในโรงเรียนรัฐบาลต่างจังหวัด เคยสอบตกวิชาภาษาอังกฤษตอน ม.4 ก่อนจะฝึกเองจนได้ทุนเรียนต่อปริญญาโทด้านการสอนภาษาอังกฤษ จึงเข้าใจว่าคนไทยติดตรงไหน</p>
+   <p>สอนพิเศษมา 11 ปี ก่อนเปิดคอร์สออนไลน์ในปี 2563 ทุกคอร์สอธิบายเป็นภาษาไทย ใช้ตัวอย่างจากชีวิตจริง และมีทีมผู้ช่วยสอน 6 คนคอยตอบคำถามในกลุ่ม LINE</p>
+   <div class="cred">
+    <div><b>8.0</b><span>คะแนน IELTS ของครูฝน</span></div>
+    <div><b>11</b><span>ปีที่สอนภาษาอังกฤษ</span></div>
+    <div><b>186K</b><span>ผู้ติดตามช่องสอนฟรี</span></div>
+   </div>
+   <a href="#courses" class="btn nv">ดูคอร์สทั้งหมดของครูฝน</a>
+  </div>
+ </div>
+</section>
+
+<section class="sec">
+ <div class="wrap">
+  <div class="sh2 up"><div><h2>ซื้อแล้วเรียนได้ภายใน 5 นาที</h2><p>ไม่ต้องรอแอดมินตอบ ระบบเปิดสิทธิ์ให้อัตโนมัติหลังโอนเงิน</p></div></div>
+  <ol class="steps up">
+   <li><h3>เลือกคอร์สใส่ตะกร้า</h3><p>ซื้อหลายคอร์สพร้อมกันได้ ใส่โค้ดส่วนลดตอนชำระเงิน</p></li>
+   <li><h3>กรอกชื่อและอีเมล</h3><p>ใช้อีเมลนี้เข้าเรียน ไม่ต้องสมัครสมาชิกก่อน</p></li>
+   <li><h3>สแกนจ่ายพร้อมเพย์</h3><p>QR มียอดเงินให้แล้ว สแกนผ่านแอปธนาคารไหนก็ได้</p><span class="pp">PromptPay · ไม่มีค่าธรรมเนียม</span></li>
+   <li><h3>เข้าเรียนทันที</h3><p>ได้ลิงก์เข้าเรียนทางอีเมลและ LINE พร้อมใบเสร็จ</p></li>
+  </ol>
+ </div>
+</section>
+
+<section class="sec alt" id="reviews">
+ <div class="wrap">
+  <div class="sh2 up"><div><h2>รีวิวจากผู้เรียน</h2><p>คะแนนเฉลี่ย 4.9 จาก 3,214 รีวิว (ชื่อสมมติ)</p></div></div>
+  <div class="rv-g">
+   <div class="rv up"><div class="stars"><svg><use href="#s-star"/></svg><svg><use href="#s-star"/></svg><svg><use href="#s-star"/></svg><svg><use href="#s-star"/></svg><svg><use href="#s-star"/></svg></div><p>ทำ Mock ครบ 6 ชุด แล้วดูคลิปเฉลยทุกข้อ ข้อที่ผิดซ้ำๆ ครูสรุปเป็นแพทเทิร์นให้ ทำให้รู้ว่าพลาดเพราะอะไร ไม่ใช่แค่จำคำตอบ</p><div class="tags"><span class="lv">TGAT ENG</span><span>ม.6</span></div><div class="who"><span class="av" style="background:#FFE4DD;color:#C23E25">มน</span><div><b>น้องมายด์</b><span>นักเรียน ม.6 นนทบุรี</span></div><div class="score"><b>87</b><span>คะแนน TGAT</span></div></div></div>
+   <div class="rv up"><div class="stars"><svg><use href="#s-star"/></svg><svg><use href="#s-star"/></svg><svg><use href="#s-star"/></svg><svg><use href="#s-star"/></svg><svg><use href="#s-star"/></svg></div><p>ทำงานบริษัทญี่ปุ่น ต้องประชุมกับทีมสิงคโปร์ทุกสัปดาห์ เรียน English for Work กับ Speaking ควบกัน 2 เดือน ตอนนี้กล้าพูดในที่ประชุมแล้ว ประโยคในคอร์สเอาไปใช้ได้เลย</p><div class="tags"><span class="lv">English for Work</span><span>วัยทำงาน</span></div><div class="who"><span class="av" style="background:#E3F4EE;color:#16795A">ภท</span><div><b>คุณภัทร</b><span>Project Coordinator</span></div><div class="score"><b>B2</b><span>จาก A2</span></div></div></div>
+   <div class="rv up"><div class="stars"><svg><use href="#s-star"/></svg><svg><use href="#s-star"/></svg><svg><use href="#s-star"/></svg><svg><use href="#s-star"/></svg><svg><use href="#s-star"/></svg></div><p>สอบ IELTS ครั้งแรกได้ 5.5 เรียน IELTS 6.5 Ready ส่ง Writing ให้ทีมตรวจครบ 12 ชิ้น สอบรอบสองได้ 7.0 ทันยื่นเรียนต่อพอดี คุ้มกว่าเรียนสดเยอะ</p><div class="tags"><span class="lv">IELTS</span><span>เรียนต่อต่างประเทศ</span></div><div class="who"><span class="av" style="background:#EAF0FB;color:#163A78">ธน</span><div><b>คุณธนา</b><span>ป.ตรี วิศวกรรม</span></div><div class="score"><b>7.0</b><span>IELTS Overall</span></div></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="sec">
+ <div class="wrap">
+  <div class="sh2 up" style="justify-content:center;text-align:center"><div><h2>คำถามที่พบบ่อย</h2></div></div>
+  <div class="faq up">
+   <details open><summary>ซื้อแล้วเรียนได้นานแค่ไหน</summary><p>ทุกคอร์สดูซ้ำได้ไม่จำกัดครั้งเป็นเวลา 1 ปีนับจากวันที่ซื้อ ยกเว้นคอร์ส IELTS ที่ดูได้ 18 เดือน เรียนผ่านเว็บหรือมือถือได้ทั้ง iOS และ Android</p></details>
+   <details><summary>ชำระเงินช่องทางไหนได้บ้าง</summary><p>สแกน QR พร้อมเพย์ผ่านแอปธนาคารได้ทุกธนาคาร ระบบตรวจยอดและเปิดสิทธิ์อัตโนมัติภายใน 5 นาที ต้องการใบกำกับภาษีเต็มรูปแบบให้ระบุตอนชำระเงิน</p></details>
+   <details><summary>หนังสือส่งกี่วัน</summary><p>ส่งฟรีทั่วไทยด้วยขนส่งเอกชน ได้รับใน 2–4 วันทำการ ได้เลขพัสดุทาง LINE หลังแพ็กของเสร็จ</p></details>
+   <details><summary>ถ้าเรียนแล้วไม่เหมาะ ขอคืนเงินได้ไหม</summary><p>ขอคืนเงินเต็มจำนวนได้ภายใน 7 วัน หากดูบทเรียนไม่เกิน 20% ของคอร์ส แจ้งทีมงานทาง LINE พร้อมเลขคำสั่งซื้อ</p></details>
+   <details><summary>ซื้อให้ลูกหรือซื้อเป็นของขวัญได้ไหม</summary><p>ได้ กรอกอีเมลของผู้เรียนตอนชำระเงิน หรือเลือกรับเป็นบัตรของขวัญดิจิทัลพร้อมข้อความ ส่งให้ผู้รับทาง LINE หรืออีเมล</p></details>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="wrap">
+  <div class="band up">
+   <div class="ph"><img src="img/anywhere.jpg" alt="ผู้เรียนสวมหูฟังเรียนออนไลน์ที่บ้าน" loading="lazy"><!-- pexels 7120937 --></div>
+   <div class="bx">
+    <h2>ยังเลือกคอร์สไม่ได้?</h2>
+    <p>ทักแอดมินทาง LINE บอกเป้าหมายกับเวลาที่มี ทีมงานช่วยจัดแผนเรียนให้ฟรี ตอบทุกวัน 9:00–21:00 น.</p>
+    <a href="#courses" class="btn ln"><svg class="i"><use href="#s-line"/></svg>แชทกับทีมงาน (ตัวอย่าง)</a>
+   </div>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <div class="fg">
+   <div>
+    <a href="#top" class="logo"><span class="mk">P</span><span><b>Pooddai</b><small>พูดได้ English by ครูฝน</small></span></a>
+    <p class="fc">บริษัท พูดได้ เอ็ดดูเคชั่น จำกัด (ข้อมูลสมมติ)<br>โทร 08x-xxx-xxxx · อีเมล hello@pooddai.example</p>
+   </div>
+   <div class="fl">
+    <div><h4>คอร์สเรียน</h4><a href="#courses" data-go="basic">พื้นฐาน</a><a href="#courses" data-go="speak">พูด-สื่อสาร</a><a href="#courses" data-go="exam">สอบเข้ามหาลัย</a><a href="#courses" data-go="intl">IELTS / TOEIC</a></div>
+    <div><h4>ช่วยเหลือ</h4><a href="#reviews">รีวิว</a><a href="#test">วัดระดับฟรี</a><a href="#top">วิธีสั่งซื้อ</a><a href="#top">ขอใบกำกับภาษี</a></div>
+    <div><h4>นโยบาย</h4><a href="#top">เงื่อนไขการใช้งาน</a><a href="#top">นโยบายคืนเงิน</a><a href="#top">ความเป็นส่วนตัว</a></div>
+    <div><h4>ติดตาม</h4><a href="#top">YouTube</a><a href="#top">TikTok</a><a href="#top">Facebook</a><a href="#top">LINE Official</a></div>
+   </div>
+  </div>
+  <div class="fb"><span>© 2026 Pooddai English. สงวนลิขสิทธิ์</span><span class="pay">ชำระเงินด้วย <span>PromptPay</span><span>QR ทุกธนาคาร</span></span></div>
+ </div>
+</footer>
+
+<div class="ov" id="ov"></div>
+<aside class="drw" id="drw" aria-label="ตะกร้าสินค้า" aria-hidden="true">
+ <div class="dh"><h3 id="dt">ตะกร้าของฉัน</h3><button class="x" id="dx" aria-label="ปิด">×</button></div>
+ <div class="stp" id="stp"><span class="on">ตะกร้า</span><span>ข้อมูลผู้เรียน</span><span>ชำระเงิน</span></div>
+ <div class="db" id="db"></div>
+ <div class="df" id="df"></div>
+</aside>
+
+<div class="md" id="md" role="dialog" aria-modal="true" aria-labelledby="mdh"><div class="bx" id="mbx"></div></div>
+<div class="toast" id="toast" role="status"><span id="tt"></span><button id="tgo">ดูตะกร้า</button></div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const fmt=n=>n.toLocaleString('th-TH');
+/* ----- data ----- */
+const P=[
+ {id:'zero',ty:'COURSE',cat:['basic'],t:'English ตั้งไข่ Grammar from Zero',lv:'A1–A2',tg:['Grammar','Vocab'],d:'ปูพื้นไวยากรณ์ตั้งแต่ศูนย์ อธิบายเป็นภาษาไทยทีละขั้น เหมาะกับคนที่ทิ้งภาษาอังกฤษไปนาน',p:2900,o:4500,les:64,hr:18,cv:{bg:'#FFC83D',fg:'#0E2A5C',t:'ENGLISH<br>ตั้งไข่',s:'Grammar from zero ไม่มีพื้นก็เรียนได้',deco:'dots'},hot:1},
+ {id:'speak',ty:'COURSE',cat:['speak'],t:'พูดได้ใน 30 วัน Speaking Daily',lv:'A2–B1',tg:['Speaking','Listening'],d:'วันละ 15 นาที ฝึกพูดตามสถานการณ์จริง 30 หัวข้อ มีไฟล์เสียงให้พูดตามและอัดเสียงส่งครูตรวจ 4 ครั้ง',p:3490,o:4900,les:30,hr:12,cv:{bg:'#F2553A',fg:'#fff',t:'30<br>DAYS',s:'พูดได้ใน 30 วัน',deco:'ring'},hot:1},
+ {id:'vocab',ty:'COURSE',cat:['basic','speak'],t:'Vocab 3,000 คำ ที่ใช้จริง',lv:'A2–B2',tg:['Vocab','Reading'],d:'ศัพท์ 3,000 คำที่เจอบ่อยในข่าว งาน และข้อสอบ จัดเป็นหมวด พร้อมแฟลชการ์ดในแอปทบทวนทุกวัน',p:1990,o:2900,les:40,hr:10,cv:{bg:'#1FA37A',fg:'#fff',t:'3,000<br>WORDS',s:'ศัพท์ที่ใช้จริงทุกวัน',deco:'stripe'}},
+ {id:'tgat',ty:'COURSE',cat:['exam'],t:'TGAT ENG เต็มสูตร + Mock 6 ชุด',lv:'B1–C1',tg:['TGAT','TCAS','Reading'],d:'สรุปทุกพาร์ตของข้อสอบ TGAT1 ทำ Mock 6 ชุดเสมือนจริง เฉลยละเอียดเป็นคลิปทุกข้อ อัปเดตตามสอบ Dek70',p:2490,o:3200,les:52,hr:22,cv:{bg:'#0E2A5C',fg:'#FFC83D',t:'TGAT<br>ENG',s:'Mock 6 ชุด อัปเดต Dek70',deco:'grid'},nw:1,hot:1},
+ {id:'alevel',ty:'COURSE',cat:['exam'],t:'A-Level ENG ทำข้อสอบให้ทันเวลา',lv:'B1–C1',tg:['A-Level','TCAS'],d:'เทคนิคอ่านเร็ว Reading 6 แบบ และ Grammar ที่ออกซ้ำทุกปี พร้อมข้อสอบย้อนหลังวิเคราะห์ 4 ปี',p:2290,o:2900,les:44,hr:16,cv:{bg:'#7A4DD8',fg:'#fff',t:'A-<br>LEVEL',s:'อ่านทัน ทำทัน',deco:'dots'}},
+ {id:'ielts',ty:'COURSE',cat:['intl'],t:'IELTS 6.5 Ready ครบ 4 ทักษะ',lv:'B1–B2',tg:['IELTS','Writing','Speaking'],d:'ครบ Listening Reading Writing Speaking ส่ง Writing ให้ทีมตรวจ 12 ชิ้น และนัดซ้อม Speaking สดออนไลน์ 2 ครั้ง',p:8900,o:11900,les:96,hr:40,cv:{bg:'#E63E6D',fg:'#fff',t:'IELTS<br>6.5',s:'ครบ 4 ทักษะ ตรวจ Writing',deco:'ring'},hot:1},
+ {id:'toeic',ty:'COURSE',cat:['intl','work'],t:'TOEIC 750+ สำหรับคนทำงาน',lv:'B1–B2',tg:['TOEIC','Listening'],d:'เทคนิค Listening Part 1–4 และ Reading Part 5–7 พร้อมแบบฝึก 1,000 ข้อ เหมาะกับคนที่ต้องใช้คะแนนสมัครงาน',p:3900,o:4900,les:58,hr:20,cv:{bg:'#2E7CF6',fg:'#fff',t:'TOEIC<br>750+',s:'Listening & Reading',deco:'stripe'}},
+ {id:'work',ty:'COURSE',cat:['work','speak'],t:'English for Work อีเมลและประชุม',lv:'B1',tg:['Writing','Speaking'],d:'เขียนอีเมลให้สุภาพและตรงประเด็น ประโยคสำหรับประชุมออนไลน์ นำเสนองาน และคุยงานกับลูกค้าต่างชาติ',p:2690,o:3500,les:36,hr:11,cv:{bg:'#14213D',fg:'#fff',t:'WORK<br>MODE',s:'Email · Meeting · Present',deco:'grid'},nw:1},
+ {id:'book1',ty:'BOOK',cat:['book','basic'],t:'หนังสือ Grammar ฉบับโน้ตย่อ',lv:'A1–B1',tg:['Grammar','ส่งฟรี'],d:'สรุปไวยากรณ์ 48 เรื่องในหนังสือ 216 หน้า ภาพประกอบสี มี QR สแกนดูคลิปอธิบายทุกบท',p:390,o:450,les:48,hr:0,cv:{bg:'#FFF1E0',fg:'#C23E25',t:'NOTE<br>ย่อ',s:'Grammar 48 เรื่อง 216 หน้า',deco:'paper'}},
+ {id:'book2',ty:'BOOK',cat:['book','speak'],t:'หนังสือ 500 ประโยคพูดได้ทันที',lv:'A2–B1',tg:['Speaking','ส่งฟรี'],d:'500 ประโยคใช้บ่อยในชีวิตประจำวัน แบ่ง 25 สถานการณ์ พร้อมไฟล์เสียงเจ้าของภาษาอ่านทุกประโยค',p:290,o:350,les:25,hr:0,cv:{bg:'#E7F0FF',fg:'#0E2A5C',t:'500<br>ประโยค',s:'พูดได้ทันที 25 สถานการณ์',deco:'paper'}}
+];
+const B=[
+ {id:'bstart',t:'Starter Bundle เริ่มจากศูนย์จนพูดได้',items:['zero','speak','vocab'],p:6400,pts:['เรียนตามลำดับ 3 คอร์ส รวม 134 บทเรียน','ได้หนังสือ Grammar ฉบับโน้ตย่อฟรี','ดูซ้ำได้ 18 เดือน']},
+ {id:'bexam',t:'Exam Bundle TGAT + A-Level',items:['tgat','alevel','vocab'],p:5290,pts:['ครบทุกวิชาภาษาอังกฤษสำหรับ TCAS70','Live ติวก่อนสอบ 2 ครั้ง (มี.ค. 2570)','ตรวจคะแนน Mock เทียบกับรุ่นพี่']}
+];
+B.forEach(b=>{b.o=b.items.reduce((s,i)=>s+P.find(x=>x.id===i).p,0);b.ty='BUNDLE';b.cv={bg:'#0E2A5C',fg:'#fff',t:'BUNDLE',s:'',deco:'grid'};b.lv='แพ็ก';b.les=b.items.reduce((s,i)=>s+P.find(x=>x.id===i).les,0)});
+const ALL=[...P,...B];const byId=id=>ALL.find(x=>x.id===id);
+const CATS=[['all','ทั้งหมด'],['basic','พื้นฐาน'],['speak','พูด-สื่อสาร'],['exam','สอบเข้ามหาลัย'],['intl','IELTS / TOEIC'],['work','ภาษาเพื่อการทำงาน'],['book','หนังสือ']];
+/* ----- covers ----- */
+function deco(k,fg){if(fg.length===4)fg='#'+[...fg.slice(1)].map(x=>x+x).join('');const c=fg+'33';
+ if(k==='dots')return `<svg class="deco" viewBox="0 0 90 120" preserveAspectRatio="none">${[...Array(20)].map((_,i)=>`<circle cx="${50+(i%5)*8}" cy="${18+Math.floor(i/5)*8}" r="2.2" fill="${c}"/>`).join('')}</svg>`;
+ if(k==='ring')return `<svg class="deco" viewBox="0 0 90 120"><circle cx="78" cy="96" r="38" fill="none" stroke="${c}" stroke-width="10"/><circle cx="78" cy="96" r="16" fill="${c}"/></svg>`;
+ if(k==='stripe')return `<svg class="deco" viewBox="0 0 90 120" preserveAspectRatio="none">${[0,1,2,3,4].map(i=>`<rect x="${-20+i*22}" y="60" width="9" height="90" fill="${c}" transform="rotate(-25 45 90)"/>`).join('')}</svg>`;
+ if(k==='grid')return `<svg class="deco" viewBox="0 0 90 120" preserveAspectRatio="none"><path d="${[...Array(7)].map((_,i)=>`M${i*15} 0V120`).join('')}${[...Array(9)].map((_,i)=>`M0 ${i*15}H90`).join('')}" stroke="${c}" stroke-width=".8"/></svg>`;
+ if(k==='paper')return `<svg class="deco" viewBox="0 0 90 120" preserveAspectRatio="none"><rect x="0" y="0" width="7" height="120" fill="${fg}"/><path d="M16 80H80M16 88H80M16 96H64" stroke="${c}" stroke-width="2"/></svg>`;
+ return ''}
+function cover(o,big){const c=o.cv;const sz=big?30:Math.max(15,Math.min(23,140/Math.max(...c.t.split('<br>').map(s=>s.length))));
+ return `<div class="cv" style="background:${c.bg};color:${c.fg}" data-view="${o.id}" role="button" tabindex="0" aria-label="ดูรายละเอียด ${o.t}">${deco(c.deco,c.fg)}${o.nw?'<span class="nwb">NEW</span>':''}<span class="lg">POODDAI</span><span class="ct" style="font-size:${sz}px">${c.t}</span><span class="cs">${c.s}</span></div>`}
+const off=o=>o.o?Math.round((1-o.p/o.o)*100):0;
+function card(o,cls='card'){const inC=cart[o.id];
+ return `<article class="${cls}">${cover(o)}<div class="meta"><div class="ty">${o.ty}</div><h3 data-view="${o.id}">${o.t}</h3><div class="tags"><span class="lv">${o.lv}</span>${o.tg.map(t=>`<span>${t}</span>`).join('')}</div><p>${o.d}</p></div>
+ <div class="pbtm"><div class="pr">${o.o?`<s>${fmt(o.o)} ฿</s>`:''}<b>${fmt(o.p)} <small>฿</small></b>${off(o)?`<span class="off">-${off(o)}%</span>`:''}</div><button class="ac ${inC?'in':''}" data-add="${o.id}" aria-label="ใส่ตะกร้า ${o.t}"><svg class="i"><use href="#s-${inC?'check':'cart'}"/></svg></button><button class="buy" data-buy="${o.id}">ซื้อเลย</button></div></article>`}
+/* ----- state ----- */
+let cart={};try{cart=JSON.parse(sessionStorage.getItem('pd-cart')||'{}')}catch(e){}
+let coupon=null,cat='all',query='',step=0;
+const save=()=>{try{sessionStorage.setItem('pd-cart',JSON.stringify(cart))}catch(e){}};
+/* ----- render lists ----- */
+function rPromo(){$('#prow').innerHTML=['tgat','ielts'].map(id=>card(byId(id),'card pcard')).join('')}
+function rChips(){$('#chips').innerHTML=CATS.map(([k,n])=>`<button role="tab" aria-selected="${cat===k}" class="${cat===k?'on':''}" data-cat="${k}">${n}<i>${k==='all'?P.length:P.filter(p=>p.cat.includes(k)).length}</i></button>`).join('')}
+function rGrid(){const q=query.trim().toLowerCase();
+ const L=P.filter(p=>(cat==='all'||p.cat.includes(cat))&&(!q||(p.t+' '+p.tg.join(' ')+' '+p.d+' '+p.lv).toLowerCase().includes(q)));
+ $('#grid').innerHTML=L.length?L.map(o=>card(o)).join(''):`<div class="empty">ไม่พบคอร์สที่ตรงกับ “${query.replace(/[<>&"]/g,'')}” ลองค้นคำว่า TGAT, Speaking หรือ IELTS</div>`}
+function rBundles(){$('#bgrid').innerHTML=B.map(b=>`<article class="bun up in"><span class="save">ประหยัด ${fmt(b.o-b.p)} ฿</span><div class="stk">${b.items.map(i=>cover(byId(i))).join('')}</div><div><div class="meta"><div class="ty">BUNDLE · ${b.items.length} คอร์ส</div></div><h3>${b.t}</h3><ul>${b.pts.map(t=>`<li><svg class="i"><use href="#s-check"/></svg>${t}</li>`).join('')}</ul><div class="pbtm" style="margin-top:12px"><div class="pr"><s>${fmt(b.o)} ฿</s><b>${fmt(b.p)} <small>฿</small></b><span class="off">-${off(b)}%</span></div><button class="ac ${cart[b.id]?'in':''}" data-add="${b.id}" aria-label="ใส่ตะกร้า ${b.t}"><svg class="i"><use href="#s-${cart[b.id]?'check':'cart'}"/></svg></button><button class="buy" data-buy="${b.id}">ซื้อเลย</button></div></div></article>`).join('')}
+function rAll(){rPromo();rGrid();rBundles();rBadge()}
+function rBadge(){const n=Object.values(cart).reduce((a,b)=>a+b,0);const e=$('#cc');e.textContent=n;e.classList.toggle('on',n>0)}
+/* ----- cart ops ----- */
+function add(id,silent){if(!byId(id))return;const isBook=byId(id).ty==='BOOK';cart[id]=isBook?(cart[id]||0)+1:1;save();rAll();
+ const cb=$('#cartb');cb.classList.remove('bump');void cb.offsetWidth;cb.classList.add('bump');if(!silent)toast(`เพิ่ม “${byId(id).t}” ลงตะกร้าแล้ว`)}
+let tmo;function toast(m){$('#tt').textContent=m;$('#toast').classList.add('on');clearTimeout(tmo);tmo=setTimeout(()=>$('#toast').classList.remove('on'),3200)}
+const CODES={NEWYEAR27:{r:.15,n:'ลดปีใหม่ 15%'},POODDAI100:{a:100,n:'ส่วนลด 100 บาท'}};
+function totals(){const items=Object.entries(cart).map(([id,q])=>({o:byId(id),q})).filter(x=>x.o);
+ const sub=items.reduce((s,x)=>s+x.o.p*x.q,0);let disc=0;if(coupon&&sub){const c=CODES[coupon];disc=c.r?Math.round(sub*c.r):Math.min(c.a,sub)}
+ return {items,sub,disc,tot:sub-disc}}
+/* ----- drawer ----- */
+const drw=$('#drw'),ov=$('#ov');
+function openD(s=0){step=s;rD();drw.classList.add('on');ov.classList.add('on');drw.setAttribute('aria-hidden','false');$('#toast').classList.remove('on')}
+function closeD(){drw.classList.remove('on');ov.classList.remove('on');$('#md').classList.remove('on');drw.setAttribute('aria-hidden','true');clearInterval(qrT);if(step===3){step=0}}
+let buyer={},qrT,order='';
+function rD(){const T=totals();$$('#stp span').forEach((s,i)=>s.classList.toggle('on',i<=Math.min(step,2)));$('#stp').style.display=step===3?'none':'flex';
+ const db=$('#db'),df=$('#df');
+ if(step===0){$('#dt').textContent='ตะกร้าของฉัน';
+  if(!T.items.length){db.innerHTML=`<div class="dempty"><svg class="i"><use href="#s-cart"/></svg><p>ยังไม่มีคอร์สในตะกร้า</p><button class="btn nv" style="margin-top:14px" data-close data-go="all">เลือกคอร์ส</button></div>`;df.innerHTML='';return}
+  db.innerHTML=T.items.map(({o,q})=>`<div class="ci">${cover(o)}<div><h4>${o.t}</h4><small>${o.ty==='BOOK'?'หนังสือ · ส่งฟรี':o.ty==='BUNDLE'?'แพ็ก '+o.items.length+' คอร์ส':'คอร์สออนไลน์ · '+o.les+' บทเรียน'}</small>${o.ty==='BOOK'?`<div><span class="qty"><button data-q="${o.id}" data-d="-1" aria-label="ลดจำนวน">−</button><span>${q}</span><button data-q="${o.id}" data-d="1" aria-label="เพิ่มจำนวน">+</button></span></div>`:''}</div><div class="rt"><b>${fmt(o.p*q)} ฿</b><button class="rm" data-rm="${o.id}">ลบ</button></div></div>`).join('')+
+   `<div class="cpn"><input id="cpi" placeholder="โค้ดส่วนลด" value="${coupon||''}" aria-label="โค้ดส่วนลด"><button id="cpb">${coupon?'ยกเลิก':'ใช้โค้ด'}</button></div><div class="cmsg ${coupon?'ok':''}" id="cpm">${coupon?'ใช้โค้ด '+coupon+' แล้ว · '+CODES[coupon].n:'ลองใส่ NEWYEAR27'}</div>`;
+  df.innerHTML=sumH(T)+`<button class="btn nv" id="go1">ดำเนินการต่อ</button>`;
+  $('#cpb').onclick=()=>{if(coupon){coupon=null;rD();return}const v=$('#cpi').value.trim().toUpperCase();if(CODES[v]){coupon=v;rD()}else{const m=$('#cpm');m.className='cmsg no';m.textContent='ไม่พบโค้ดนี้ หรือโค้ดหมดอายุแล้ว'}};
+  $('#go1').onclick=()=>{step=1;rD()}}
+ else if(step===1){$('#dt').textContent='ข้อมูลผู้เรียน';const hasBook=T.items.some(x=>x.o.ty==='BOOK');
+  db.innerHTML=`<div class="f"><label for="bn">ชื่อ-นามสกุล</label><input id="bn" value="${buyer.n||''}" autocomplete="name"></div>
+  <div class="f"><label for="be">อีเมลสำหรับเข้าเรียน</label><input id="be" type="email" value="${buyer.e||''}" autocomplete="email"><small>ระบบส่งลิงก์เข้าเรียนและใบเสร็จไปที่อีเมลนี้</small></div>
+  <div class="f"><label for="bp">เบอร์โทร</label><input id="bp" type="tel" placeholder="08x-xxx-xxxx" value="${buyer.p||''}" autocomplete="tel"></div>
+  ${hasBook?`<div class="f"><label for="ba">ที่อยู่จัดส่งหนังสือ</label><input id="ba" value="${buyer.a||''}" placeholder="บ้านเลขที่ ถนน ตำบล อำเภอ จังหวัด รหัสไปรษณีย์"></div>`:''}
+  <div class="f"><label for="bw">ใบกำกับภาษี</label><select id="bw"><option>ไม่ต้องการ</option><option>ต้องการ (บุคคลธรรมดา)</option><option>ต้องการ (นิติบุคคล)</option></select></div><div class="err" id="ber"></div>`;
+  df.innerHTML=sumH(T)+`<div style="display:flex;gap:8px"><button class="btn gh" id="bk" style="flex:none;width:auto;margin-top:12px">ย้อนกลับ</button><button class="btn nv" id="go2">ไปชำระเงิน</button></div>`;
+  $('#bk').onclick=()=>{step=0;rD()};
+  $('#go2').onclick=()=>{const n=$('#bn').value.trim(),e=$('#be').value.trim(),p=$('#bp').value.trim(),a=$('#ba')?$('#ba').value.trim():'-';
+   if(!n||!e||!p||!a){$('#ber').textContent='กรุณากรอกข้อมูลให้ครบ';return}
+   if(!/^\S+@\S+\.\S+$/.test(e)){$('#ber').textContent='รูปแบบอีเมลไม่ถูกต้อง';return}
+   if(!/^0\d{8,9}$/.test(p.replace(/[-\s]/g,''))){$('#ber').textContent='รูปแบบเบอร์โทรไม่ถูกต้อง';return}
+   buyer={n,e,p,a:a==='-'?'':a};step=2;rD()}}
+ else if(step===2){$('#dt').textContent='ชำระเงิน';order='PD'+String(Date.now()).slice(-6);
+  db.innerHTML=`<div class="qr"><div class="ppl">PromptPay</div><br><div class="box">${qrSvg(order)}<div class="amt">${fmt(T.tot)} ฿</div><div class="nm">บจก. พูดได้ เอ็ดดูเคชั่น (สมมติ) · คำสั่งซื้อ ${order}</div></div><div><span class="tm">QR หมดอายุใน <b id="qt">15:00</b></span></div><p class="wm">QR ตัวอย่างสำหรับเว็บไซต์ตัวอย่าง ห้ามสแกนจ่ายจริง</p></div>`;
+  df.innerHTML=sumH(T)+`<button class="btn sun" id="paid">ฉันโอนเงินแล้ว (จำลอง)</button>`;
+  let s=900;clearInterval(qrT);qrT=setInterval(()=>{s--;const e=$('#qt');if(!e||s<0){clearInterval(qrT);return}e.textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')},1000);
+  $('#paid').onclick=()=>{clearInterval(qrT);step=3;rD()}}
+ else{$('#dt').textContent='สั่งซื้อสำเร็จ';const now=new Date();
+  const lines=T.items.map(x=>`• ${x.o.t}${x.q>1?' ×'+x.q:''}  ${fmt(x.o.p*x.q)} ฿`).join('\n');
+  const msg=`คำสั่งซื้อใหม่ ${order} (ชำระแล้ว)\nลูกค้า: ${buyer.n}\nโทร: ${buyer.p}\nอีเมล: ${buyer.e}\n${lines}${T.disc?`\nส่วนลด ${coupon}: −${fmt(T.disc)} ฿`:''}\nยอดรับ: ${fmt(T.tot)} ฿ ผ่านพร้อมเพย์${buyer.a?`\nจัดส่งหนังสือ: ${buyer.a}`:''}\n\nระบบเปิดสิทธิ์เข้าเรียนให้แล้ว`;
+  db.innerHTML=`<div class="done"><div class="okc"><svg class="i"><use href="#s-check"/></svg></div><h3>ส่งแล้ว (ตัวอย่าง)</h3><p class="sb">ในเว็บจริง ผู้เรียนจะได้ลิงก์เข้าเรียนทางอีเมล และร้านได้รับข้อความนี้ทาง LINE</p>
+  <div class="lnp"><div class="hd"><i>P</i>Pooddai Shop · แจ้งเตือนคำสั่งซื้อ</div><div class="bb"></div><div class="t">${now.toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'})}</div></div></div>`;
+  db.querySelector('.bb').textContent=msg;
+  df.innerHTML=`<button class="btn nv" id="fin">กลับไปเลือกคอร์สต่อ</button>`;
+  cart={};coupon=null;save();rAll();$('#fin').onclick=closeD}}
+function sumH(T){return `<div class="sum"><div><span>ราคาสินค้า</span><span>${fmt(T.sub)} ฿</span></div>${T.disc?`<div class="ds"><span>ส่วนลด ${coupon}</span><span>−${fmt(T.disc)} ฿</span></div>`:''}<div class="tt"><span>ยอดชำระ</span><span>${fmt(T.tot)} ฿</span></div></div>`}
+function qrSvg(seed){let h=0;for(const c of seed)h=(h*31+c.charCodeAt(0))>>>0;const r=()=>(h=(h*1103515245+12345)>>>0,h/4294967296);
+ const N=29;let d='';const fin=(x,y)=>x<8&&y<8||x>N-9&&y<8||x<8&&y>N-9;
+ for(let y=0;y<N;y++)for(let x=0;x<N;x++){if(fin(x,y))continue;if(r()>.52)d+=`M${x} ${y}h1v1h-1z`}
+ const f=(x,y)=>`<rect x="${x}" y="${y}" width="7" height="7" fill="none" stroke="#111" stroke-width="1" transform="translate(.5 .5)" /><rect x="${x+2}" y="${y+2}" width="3" height="3" fill="#111"/>`;
+ return `<svg viewBox="-1 -1 ${N+2} ${N+2}" role="img" aria-label="QR พร้อมเพย์ตัวอย่าง"><rect x="-1" y="-1" width="${N+2}" height="${N+2}" fill="#fff"/><path d="${d}" fill="#111"/>${f(0,0)}${f(N-7,0)}${f(0,N-7)}<rect x="${N/2-2.5}" y="${N/2-2.5}" width="5" height="5" rx="1" fill="#113566"/></svg>`}
+/* ----- detail modal ----- */
+const md=$('#md');
+const LESS={zero:['Parts of speech และโครงสร้างประโยค','Tense ที่ใช้บ่อย 6 แบบ','Article, Preposition, Pronoun','ประโยคคำถามและปฏิเสธ','ทบทวน + แบบทดสอบท้ายคอร์ส'],speak:['แนะนำตัวและสมอลทอล์ก','สั่งอาหาร ซื้อของ ถามทาง','คุยงานและนัดหมาย','เล่าเรื่องและแสดงความเห็น','อัดเสียงส่งครูตรวจ 4 ครั้ง'],tgat:['ภาพรวมข้อสอบ TGAT1 และการแบ่งเวลา','Speaking & Conversation','Reading Comprehension','Text Completion','Mock Test 6 ชุด + เฉลยคลิป'],ielts:['Listening Section 1–4','Reading: True/False/Not Given','Writing Task 1 และ 2 (ตรวจ 12 ชิ้น)','Speaking Part 1–3 + ซ้อมสด 2 ครั้ง','Full Mock Test 3 ชุด']};
+function view(id){const o=byId(id);if(!o)return;const ls=LESS[id]||(o.items?o.items.map(i=>byId(i).t):['บทนำและวิธีเรียน','เนื้อหาหลักตามระดับ '+o.lv,'แบบฝึกหัดท้ายบท','สรุปและแบบทดสอบ']);
+ $('#mbx').innerHTML=`<button class="x" aria-label="ปิด">×</button>${o.items?`<div>${cover(byId(o.items[0]))}</div>`:cover(o,1)}<div><div class="meta"><div class="ty">${o.ty}</div></div><h3 id="mdh">${o.t}</h3><div class="tags"><span class="lv">${o.lv}</span>${(o.tg||[]).map(t=>`<span>${t}</span>`).join('')}</div><p style="color:var(--mu)">${o.d||o.pts.join(' · ')}</p>
+ <ul class="ls">${ls.map((l,i)=>`<li>${i+1}. ${l}<span>${o.ty==='BOOK'?'บท':'ส่วน'} ${i+1}</span></li>`).join('')}</ul>
+ <div class="inc">${o.ty==='BOOK'?`<span><svg class="i"><use href="#s-doc"/></svg>${o.les} บท</span><span><svg class="i"><use href="#s-check"/></svg>ส่งฟรีทั่วไทย</span>`:`<span><svg class="i"><use href="#s-play"/></svg>${o.les} บทเรียน</span>${o.hr?`<span><svg class="i"><use href="#s-clock"/></svg>${o.hr} ชั่วโมง</span>`:''}<span><svg class="i"><use href="#s-infinity"/></svg>ดูซ้ำได้ 1 ปี</span><span><svg class="i"><use href="#s-doc"/></svg>เอกสาร PDF</span>`}</div>
+ <div class="pbtm"><div class="pr">${o.o?`<s>${fmt(o.o)} ฿</s>`:''}<b>${fmt(o.p)} <small>฿</small></b></div><button class="ac ${cart[o.id]?'in':''}" data-add="${o.id}" aria-label="ใส่ตะกร้า"><svg class="i"><use href="#s-${cart[o.id]?'check':'cart'}"/></svg></button><button class="buy" data-buy="${o.id}">ซื้อเลย</button></div></div>`;
+ md.classList.add('on');ov.classList.add('on')}
+/* ----- events ----- */
+document.addEventListener('click',e=>{const t=e.target;
+ const ad=t.closest('[data-add]');if(ad){add(ad.dataset.add);if(md.classList.contains('on'))view(ad.dataset.add);return}
+ const by=t.closest('[data-buy]');if(by){if(!cart[by.dataset.buy])add(by.dataset.buy,1);md.classList.remove('on');openD(0);return}
+ const vw=t.closest('[data-view]');if(vw){view(vw.dataset.view);return}
+ const ch=t.closest('[data-cat]');if(ch){cat=ch.dataset.cat;query='';$('#q').value='';$('#q2').value='';rChips();rGrid();return}
+ const gl=t.closest('[data-go]');if(gl){cat=gl.dataset.go;query='';$('#q').value='';$('#q2').value='';rChips();rGrid();if(gl.hasAttribute('data-close')){closeD();location.hash='courses'}return}
+ const q=t.closest('[data-q]');if(q){const id=q.dataset.q;cart[id]=Math.max(1,(cart[id]||1)+ +q.dataset.d);save();rBadge();rD();return}
+ const rm=t.closest('[data-rm]');if(rm){delete cart[rm.dataset.rm];save();rAll();rD();return}
+ if(t.closest('.md .x')||t===md){md.classList.remove('on');if(!drw.classList.contains('on'))ov.classList.remove('on')}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(md.classList.contains('on')){md.classList.remove('on');if(!drw.classList.contains('on'))ov.classList.remove('on')}else closeD()}
+ if((e.key==='Enter'||e.key===' ')&&e.target.matches('.cv[data-view]')){e.preventDefault();view(e.target.dataset.view)}});
+$('#cartb').onclick=()=>openD(0);$('#tgo').onclick=()=>openD(0);$('#dx').onclick=closeD;ov.onclick=closeD;
+$('#mq').onclick=()=>{const m=$('.msrch');m.style.display=m.style.display==='block'?'none':'block';$('#q2').focus()};
+const onQ=v=>{query=v;cat='all';rChips();rGrid()};
+$('#q').addEventListener('input',e=>{onQ(e.target.value)});$('#q2').addEventListener('input',e=>{onQ(e.target.value)});
+$('#q').addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('courses').scrollIntoView({behavior:'smooth'})});
+$('#q2').addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('courses').scrollIntoView({behavior:'smooth'})});
+addEventListener('scroll',()=>$('#hdr').classList.toggle('sh',scrollY>10),{passive:true});
+/* ----- carousel ----- */
+const bns=$$('.bn'),ths=$$('.th');let bi=0,bt;
+function show(i){bi=(i+bns.length)%bns.length;bns.forEach((b,j)=>b.classList.toggle('on',j===bi));ths.forEach((b,j)=>b.classList.toggle('on',j===bi));$('#ctr').textContent=`${bi+1} / ${bns.length}`;clearTimeout(bt);bt=setTimeout(()=>show(bi+1),6000)}
+ths.forEach(b=>b.onclick=()=>show(+b.dataset.i));$('#pv').onclick=()=>show(bi-1);$('#nx').onclick=()=>show(bi+1);
+let sx=null;$('#car').addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});$('#car').addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40)show(bi+(dx<0?1:-1));sx=null});
+show(0);
+/* countdown to 15 Jan 2027 23:59 */
+const END=new Date('2027-01-15T23:59:59+07:00');
+function tick(){let s=Math.max(0,Math.floor((END-new Date())/1000));const v=[Math.floor(s/86400),Math.floor(s%86400/3600),Math.floor(s%3600/60),s%60];$$('#cd b').forEach((b,i)=>b.textContent=String(v[i]).padStart(2,'0'))}
+tick();setInterval(tick,1000);
+/* ----- placement quiz ----- */
+const Q=[
+ ['She ___ to work by bus every day.',['go','goes','going','gone'],1],
+ ['I have lived in Chiang Mai ___ 2019.',['for','since','from','at'],1],
+ ['If I ___ more time, I would learn Japanese too.',['have','had','will have','am having'],1],
+ ['The report <u>must be finished</u> by Friday. ความหมายใกล้เคียงที่สุดคือ',['ต้องเสร็จภายในวันศุกร์','อาจเสร็จวันศุกร์','เสร็จไปแล้ววันศุกร์','ไม่ต้องเสร็จวันศุกร์'],0],
+ ['Hardly ___ the meeting started when the power went out.',['the meeting had','had the meeting','did the meeting','the meeting has'],1]
+];
+const LV=[['A1','Beginner','เริ่มจากพื้นฐานไวยากรณ์ก่อน แล้วค่อยฝึกพูด จะไปได้เร็วกว่า','zero'],['A2','Elementary','พื้นฐานพอมีแล้ว เน้นฝึกพูดและเพิ่มคลังศัพท์ให้ใช้ได้จริง','speak'],['B1','Intermediate','พร้อมเตรียมสอบหรือใช้ภาษาในงาน ลองคอร์สที่ตรงกับเป้าหมาย','tgat'],['B2','Upper-Intermediate','ระดับนี้เตรียมสอบ IELTS หรือ TOEIC ได้เลย','ielts'],['C1','Advanced','เก่งมาก ฝึกข้อสอบระดับสูงเพื่อเก็บคะแนนเต็ม','ielts']];
+let qi=0,sc=0,rec='zero';
+function rQ(){$('#qb').style.width=(qi/Q.length*100)+'%';const q=Q[qi];$('#qn').textContent=`ข้อ ${qi+1} จาก ${Q.length}`;$('#qq').innerHTML=q[0];
+ $('#opts').innerHTML=q[1].map((o,i)=>`<button data-o="${i}">${o}</button>`).join('');
+ $$('#opts button').forEach(b=>b.onclick=()=>{if($('#opts').dataset.lock)return;$('#opts').dataset.lock=1;const ok=+b.dataset.o===q[2];if(ok)sc++;b.classList.add(ok?'ok':'no');if(!ok)$$('#opts button')[q[2]].classList.add('ok');
+  setTimeout(()=>{delete $('#opts').dataset.lock;qi++;if(qi<Q.length)rQ();else res()},700)})}
+function res(){$('#qb').style.width='100%';$('#quiz').style.display='none';const l=LV[Math.min(4,sc)];rec=l[3];
+ $('#rl').textContent=l[0];$('#rn').textContent=l[1];$('#rt').textContent=`ตอบถูก ${sc} จาก 5 ข้อ · ${l[2]}`;const o=byId(rec);
+ $('#rc').innerHTML=`${cover(o)}<div><b>คอร์สที่แนะนำ: ${o.t}</b><span>${o.lv} · ${o.les} บทเรียน · ${fmt(o.p)} บาท</span></div>`;$('#res').classList.add('on')}
+$('#radd').onclick=()=>add(rec);
+$('#rre').onclick=()=>{qi=0;sc=0;$('#res').classList.remove('on');$('#quiz').style.display='block';rQ()};
+rQ();
+/* ----- init ----- */
+rChips();rAll();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
+$$('.up').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

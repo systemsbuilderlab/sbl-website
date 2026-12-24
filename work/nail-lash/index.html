@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mira Nail &amp; Lash Studio</title>
+<meta name="claude:search" content="เว็บไซต์หน้าเดียวของร้านทำเล็บและต่อขนตาแนวเรียบหรู รูปในกรอบทรงโค้ง โทนขาวงาช้างและทองแชมเปญ มีบริการพร้อมราคา ผลงานเล็บและขนตา ข้อควรรู้ก่อนมาร้าน เวลาเปิด และปุ่มจองคิวทาง LINE โทร แผนที่ Instagram TikTok เหมือนเว็บสตูดิโอความงามระดับพรีเมียม">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Noto+Sans+Thai:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f8f3f1,#191614);--ink:light-dark(#2b2521,#f1e8e4);--mute:light-dark(#857669,#b8a19b);
+--sand:light-dark(#eee4e0,#24201c);--gold:light-dark(#a07e52,#ba9b94);--line:light-dark(#dbcbc7,#3a332d);--deep:#3d342d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 19px/1.8 "Noto Sans Thai",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:400;margin:0;line-height:1.3}
+h2{font-size:clamp(32px,4vw,48px)}
+p{margin:0 0 14px}
+a{color:inherit}
+img{display:block;max-width:100%;height:auto}
+.in{max-width:1180px;margin:0 auto}
+.band{padding-block:clamp(64px,9vw,128px);padding-inline:max(5vw,16px)}
+.en{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:500;color:var(--gold);font-size:26px;display:block;margin-bottom:6px}
+.arch{border-radius:999px 999px 0 0;overflow:hidden}
+.arch img{width:100%;height:100%;object-fit:cover}
+
+/* nav */
+nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:0 max(5vw,16px)}
+nav .in{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:76px}
+nav .l,nav .r{display:flex;gap:26px;font-size:17px}
+nav .r{justify-content:flex-end;align-items:center}
+nav a{text-decoration:none}
+nav .l a:hover,nav .r a:not(.btn):hover{color:var(--gold)}
+.logo{text-align:center;text-decoration:none;line-height:1}
+.logo b{display:block;font-family:"Cormorant Garamond",serif;font-weight:600;font-size:34px;letter-spacing:.06em}
+.logo span{font-size:13px;letter-spacing:.2em;color:var(--mute)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:12px 28px;font-size:17px;font-weight:400;text-decoration:none;border:1px solid var(--ink);color:var(--ink);background:transparent;border-radius:0;letter-spacing:.02em}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.btn:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.btn.dark{background:var(--ink);color:var(--bg)}
+.btn.dark:hover{background:var(--gold);border-color:var(--gold);color:#ffffff}
+.btn.line{background:#a85a66;border-color:#a85a66;color:#ffffff}
+.btn svg{width:18px;height:18px}
+.sm{min-height:46px;padding:8px 20px}
+
+/* hero */
+.hero{--tint:#e6b7b8;padding-top:clamp(36px,5vw,72px);padding-bottom:clamp(56px,7vw,96px);background:radial-gradient(70% 90% at 85% 30%,color-mix(in srgb,var(--tint) 30%,transparent),transparent 70%),var(--bg);transition:background .6s}
+.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(32px,5vw,80px);align-items:center}
+.hero h1{font-size:clamp(38px,5vw,64px);line-height:1.25;margin:10px 0 20px}
+.hero p{color:var(--mute);font-size:20px;max-width:28em;margin-bottom:28px}
+.hero .btns{display:flex;flex-wrap:wrap;gap:12px}
+.hero .meta{display:flex;gap:36px;margin-top:36px;padding-top:22px;border-top:1px solid var(--line);font-size:16px;color:var(--mute)}
+.hero .meta b{display:block;color:var(--ink);font-weight:500;font-size:19px}
+.pick{margin:0 0 30px;padding:18px 20px;border:1px solid var(--line);background:color-mix(in srgb,var(--bg) 80%,#ffffff)}
+.pick .lb{display:flex;justify-content:space-between;gap:12px;font-size:15px;color:var(--mute);margin-bottom:12px}
+.pick .lb b{color:var(--ink);font-weight:500}
+.sw{display:flex;gap:10px;flex-wrap:wrap}
+.sw button{width:38px;height:38px;border-radius:50%;border:2px solid var(--bg);outline:1px solid var(--line);background:var(--c);cursor:pointer;padding:0;transition:transform .2s}
+.sw button:hover{transform:translateY(-2px)}
+.sw button[aria-pressed=true]{outline:2px solid var(--ink);outline-offset:2px}
+.sw button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.col{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:repeat(6,minmax(0,1fr));aspect-ratio:1/1.02;gap:14px}
+.col figure{margin:0;overflow:hidden;position:relative}
+.col img{width:100%;height:100%;object-fit:cover}
+.col .c1{grid-column:2/6;grid-row:1/6;border-radius:999px 999px 0 0}
+.col .c2{grid-column:1/3;grid-row:4/7;border-radius:50%;aspect-ratio:1;align-self:end;border:6px solid var(--bg);z-index:2}
+.col .c3{grid-column:5/7;grid-row:4/7;border:6px solid var(--bg);z-index:2;align-self:end;aspect-ratio:3/4}
+.col .c3::after{content:"";position:absolute;inset:0;background:var(--tint);mix-blend-mode:color;opacity:.75;transition:background .6s}
+.nails{position:absolute;left:50%;top:6%;transform:translateX(-50%);z-index:3;display:flex;align-items:flex-end;gap:7px;padding:14px 18px 12px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(6px);box-shadow:0 10px 30px rgba(0,0,0,.08)}
+.nails i{display:block;width:20px;height:32px;border-radius:50% 50% 42% 42%/62% 62% 38% 38%;background:linear-gradient(105deg,rgba(255,255,255,.55) 0 18%,transparent 30%),var(--tint);box-shadow:inset 0 -3px 0 rgba(0,0,0,.08);transition:background .6s}
+.nails i:nth-child(1){height:24px}.nails i:nth-child(2){height:32px}.nails i:nth-child(3){height:35px}.nails i:nth-child(4){height:30px}.nails i:nth-child(5){height:22px;width:16px}
+.nails span{margin-left:8px;white-space:nowrap;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:19px;line-height:1.1;align-self:center}
+.nails span small{display:block;font-family:"Noto Sans Thai",sans-serif;font-style:normal;font-size:13px;color:var(--mute)}
+@media(prefers-reduced-motion:reduce){.hero,.nails i,.col .c3::after{transition:none}}
+
+/* intro strip */
+.intro{background:var(--sand);text-align:center}
+.intro p{font-size:clamp(22px,2.6vw,31px);line-height:1.7;max-width:34em;margin:0 auto;font-weight:300}
+.intro p em{font-style:normal;color:var(--gold)}
+
+/* services */
+.svc .head{text-align:center;margin-bottom:clamp(36px,5vw,64px)}
+.svc .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px)}
+.svc h3{font-size:28px;display:flex;justify-content:space-between;align-items:baseline;padding-bottom:16px;border-bottom:1px solid var(--ink);margin-bottom:8px}
+.svc h3 small{font-family:"Cormorant Garamond",serif;font-style:italic;color:var(--gold);font-size:26px}
+.sv{display:grid;grid-template-columns:1fr auto;gap:2px 20px;padding:18px 0;border-bottom:1px solid var(--line)}
+.sv b{font-weight:500;font-size:21px}
+.sv .p{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:30px;text-align:right;grid-row:span 2;align-self:center}
+.sv small{color:var(--mute);font-size:16px}
+.svc .note{text-align:center;color:var(--mute);font-size:16px;margin-top:32px}
+
+/* gallery */
+.gal{background:var(--sand)}
+.gal .grid{display:grid;grid-template-columns:1.1fr .9fr .9fr;grid-template-rows:auto auto;gap:18px;margin-top:40px}
+.gal figure{margin:0;overflow:hidden}
+.gal img{width:100%;height:100%;object-fit:cover}
+.gal .g1{grid-row:span 2}
+.gal .g1 img{aspect-ratio:auto;min-height:100%}
+.gal .g2,.gal .g3{aspect-ratio:4/3}
+.gal .g4{grid-column:span 2;aspect-ratio:16/7}
+.gal .top{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+.gal .top p{color:var(--mute);margin:0;max-width:26em}
+
+/* before you come */
+.tips .in{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,6vw,96px)}
+.tips ol{list-style:none;padding:0;margin:0;counter-reset:t}
+.tips li{counter-increment:t;display:grid;grid-template-columns:56px 1fr;padding:20px 0;border-bottom:1px solid var(--line)}
+.tips li::before{content:counter(t);font-family:"Cormorant Garamond",serif;font-size:38px;color:var(--gold);line-height:1}
+.tips li b{display:block;font-weight:500;font-size:21px;margin-bottom:2px}
+.tips li span{color:var(--mute);font-size:17px}
+
+/* visit */
+.visit{background:var(--deep);color:#f1e8e4}
+.visit .in{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,6vw,96px);align-items:center}
+.visit .arch{aspect-ratio:4/5;max-width:440px}
+.visit .en{color:#ba9b94}
+.hours{list-style:none;padding:0;margin:26px 0 30px}
+.hours li{display:flex;justify-content:space-between;padding:13px 0;border-bottom:1px solid rgba(241,232,228,.2)}
+.hours li span:first-child{color:#c9b3ae}
+.visit p{color:#c9b3ae}
+.visit .btn{border-color:#f1e8e4;color:#f1e8e4}
+.visit .btn:hover{background:#f1e8e4;color:var(--deep)}
+.visit .btns{display:flex;gap:12px;flex-wrap:wrap}
+
+/* contact */
+.contact{text-align:center}
+.contact h2{margin-bottom:10px}
+.contact>.in>p{color:var(--mute)}
+.contact .btns{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:30px}
+footer{border-top:1px solid var(--line);padding:30px max(5vw,16px);font-size:15px;color:var(--mute)}
+footer .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.float{position:fixed;left:0;right:0;bottom:0;z-index:9;display:none;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid var(--line)}
+.float .btn{width:100%}
+
+@media(max-width:900px){
+nav .l{display:none}
+nav .in{grid-template-columns:auto 1fr}
+.logo{text-align:left}
+.svc .cols,.tips .in{grid-template-columns:minmax(0,1fr)}
+.gal .grid{grid-template-columns:1fr 1fr}
+.gal .g1{grid-row:auto;grid-column:span 2;aspect-ratio:4/3}
+.gal .g4{grid-column:span 2}
+}
+@media(max-width:760px){
+.hero .in,.visit .in{grid-template-columns:minmax(0,1fr)}
+.col{order:-1;max-width:330px;width:100%;margin-inline:auto}
+.nails{padding:10px 12px;gap:5px}.nails i{width:15px;height:24px!important}
+nav .r a:not(.btn){display:none}
+.visit .arch{max-width:none;aspect-ratio:4/4}
+.float{display:block}
+footer{padding-bottom:96px}
+}
+@media(max-width:480px){
+.gal .grid{grid-template-columns:minmax(0,1fr)}
+.gal .g1,.gal .g4{grid-column:auto}
+.gal .g4{aspect-ratio:4/3}
+.hero .meta{gap:20px}
+}
+</style>
+</head>
+<body>
+<div class="sbl-demo" style="background:#111111;color:#dddddd;font:400 13px/30px 'IBM Plex Sans Thai',sans-serif;text-align:center;height:30px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;padding:0 12px">เว็บไซต์ตัวอย่างโดย <b style="color:#ffffff;font-weight:500">ทีม SBL</b> · ข้อมูลสมมติ</div>
+
+<nav><div class="in">
+<div class="l"><a href="#services">บริการและราคา</a><a href="#work">ผลงาน</a><a href="#tips">ก่อนมาร้าน</a></div>
+<a class="logo" href="#top"><b>MIRA</b><span>NAIL &amp; LASH STUDIO</span></a>
+<div class="r"><a href="#visit">เวลาเปิด</a><a class="btn line sm" href="https://line.me/" target="_blank" rel="noopener">จองคิว</a></div>
+</div></nav>
+
+<header class="band hero" id="top"><div class="in">
+<div>
+<span class="en">Nail &amp; Lash Studio</span>
+<h1>เลือกสีที่ใช่ แล้วนัดวันมาทำ ใช้เวลาแค่หนึ่งชั่วโมง</h1>
+<p>ทำเล็บเจล ต่อเล็บ และต่อขนตา ในร้านเงียบ ๆ นัดหมายล่วงหน้า ไม่ต้องรอคิว เครื่องมือฆ่าเชื้อทุกครั้ง</p>
+<div class="pick">
+<div class="lb"><span>สีเจลประจำเดือนนี้ · กดเพื่อลองสี</span><b id="swPrice">ทาสีเจลมือ 450 บาท</b></div>
+<div class="sw" id="sw" role="group" aria-label="เลือกสีเจล"></div>
+</div>
+<div class="btns">
+<a class="btn line" id="swBook" href="https://line.me/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.6s6-3.6 8.2-6.1C21.7 14.1 22 12.6 22 11c0-4.4-4.5-8-10-8z"/></svg>จองสีนี้ทาง LINE</a>
+<a class="btn" href="tel:0925550136">โทร 092-555-0136</a>
+</div>
+<div class="meta">
+<div><b>10:00 – 20:00</b>เปิดทุกวัน ยกเว้นวันพุธ</div>
+<div><b>นัดหมายล่วงหน้า</b>จองผ่าน LINE ได้ทุกวัน</div>
+</div>
+</div>
+<div class="col">
+<figure class="c1"><img src="img/hero.jpg" width="1152" height="864" alt="ภายในร้าน Mira โต๊ะทำเล็บหินอ่อน เก้าอี้สีครีม"></figure>
+<figure class="c2"><img src="img/nails-1.jpg" width="1152" height="864" alt="เล็บเจลสีนู้ดชมพูเส้นทองบาง"></figure>
+<figure class="c3"><img src="img/colors.jpg" width="1152" height="864" alt="ขวดสีเจลบนชั้นหินอ่อน"></figure>
+<div class="nails" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><span id="swName">Ballet Rose<small>ชมพูบัลเลต์</small></span></div>
+</div>
+</div></header>
+
+<section class="band intro"><div class="in">
+<p>เราเชื่อว่าเล็บและขนตาที่สวยที่สุด คือแบบที่<em>เข้ากับตัวคุณ</em> ช่างจะช่วยเลือกสีและทรงให้เหมาะกับมือ รูปตา และไลฟ์สไตล์ของแต่ละคน</p>
+</div></section>
+
+<section class="band svc" id="services"><div class="in">
+<div class="head"><span class="en">Menu</span><h2>บริการและราคา</h2></div>
+<div class="cols" id="svc"></div>
+<p class="note">ราคาอาจเปลี่ยนตามความยาวเล็บและลายที่เลือก ช่างจะแจ้งราคาก่อนเริ่มทุกครั้ง</p>
+</div></section>
+
+<section class="band gal" id="work"><div class="in">
+<div class="top">
+<div><span class="en">Our work</span><h2>ผลงานจากร้าน</h2></div>
+<p>ดูผลงานล่าสุดเพิ่มเติมได้ที่ Instagram และ TikTok ของร้าน</p>
+</div>
+<div class="grid">
+<figure class="g1"><img src="img/nails-1.jpg" width="1152" height="864" alt="เล็บเจลสีนู้ดชมพูเส้นทองบาง" loading="lazy"></figure>
+<figure class="g2"><img src="img/nails-2.jpg" width="1152" height="864" alt="เล็บเฟรนช์สีขาวน้ำนม" loading="lazy"></figure>
+<figure class="g3"><img src="img/lash.jpg" width="1152" height="864" alt="ต่อขนตาแบบธรรมชาติ" loading="lazy"></figure>
+<figure class="g4"><img src="img/colors.jpg" width="1152" height="864" alt="สีเจลโทนนู้ดบนชั้นหินอ่อน" loading="lazy"></figure>
+</div>
+</div></section>
+
+<section class="band tips" id="tips"><div class="in">
+<div><span class="en">Before your visit</span><h2>ก่อนมาร้าน</h2></div>
+<ol>
+<li><div><b>จองคิวล่วงหน้าอย่างน้อย 1 วัน</b><span>ทักทาง LINE แจ้งบริการ วัน และเวลาที่สะดวก</span></div></li>
+<li><div><b>มาก่อนเวลานัด 5–10 นาที</b><span>ถ้าสายเกิน 15 นาที ขออนุญาตเลื่อนคิว</span></div></li>
+<li><div><b>ต่อขนตา ไม่ต้องแต่งตามา</b><span>งดมาสคาร่าและครีมรอบดวงตาในวันที่มาทำ</span></div></li>
+<li><div><b>เล็บเจลอยู่ได้ 3–4 สัปดาห์</b><span>ถ้าหลุดภายใน 5 วัน แก้ให้ฟรี</span></div></li>
+</ol>
+</div></section>
+
+<section class="band visit" id="visit"><div class="in">
+<div class="arch"><img src="img/lounge.jpg" width="1152" height="864" alt="มุมนั่งรอในร้าน โซฟาสีครีมและกระจกทรงโค้ง" loading="lazy"></div>
+<div>
+<span class="en">Visit us</span>
+<h2>เวลาเปิดร้าน</h2>
+<ul class="hours" id="hrs"></ul>
+<p>ร้านอยู่ชั้น 1 อาคารสีขาว ตรงข้ามสวนสาธารณะ มีที่จอดรถ 4 คัน</p>
+<div class="btns">
+<a class="btn" href="https://maps.google.com/" target="_blank" rel="noopener">ดูแผนที่ Google Maps</a>
+<a class="btn" href="tel:0925550136">โทร 092-555-0136</a>
+</div>
+</div>
+</div></section>
+
+<section class="band contact" id="contact"><div class="in">
+<span class="en">Book an appointment</span>
+<h2>จองคิว หรือสอบถามราคา</h2>
+<p>ส่งรูปลายเล็บที่ชอบมาทาง LINE ช่างจะประเมินราคาให้ก่อน</p>
+<div class="btns">
+<a class="btn line" href="https://line.me/" target="_blank" rel="noopener">LINE @mirastudio</a>
+<a class="btn dark" href="tel:0925550136">โทร 092-555-0136</a>
+<a class="btn" href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a>
+<a class="btn" href="https://www.tiktok.com/" target="_blank" rel="noopener">TikTok</a>
+<a class="btn" href="https://www.facebook.com/" target="_blank" rel="noopener">Facebook</a>
+</div>
+</div></section>
+
+<footer><div class="in">
+<span>© 2569 Mira Nail &amp; Lash Studio</span>
+<span>เว็บไซต์โดย ทีม SBL</span>
+</div></footer>
+
+<div class="float"><a class="btn line" href="https://line.me/" target="_blank" rel="noopener">จองคิวทาง LINE</a></div>
+
+<script>
+{
+const C=[["Milk Bath","ขาวน้ำนม","#efe6e1",450],["Ballet Rose","ชมพูบัลเลต์","#e6b7b8",450],["Mauve Taupe","ม่วงตุ่น","#b48a8f",450],["Champagne","แชมเปญเส้นทอง","#d6b98a",600],["Mocha","มอคค่า","#7a5646",450],["Cherry Wine","เชอร์รี่ไวน์","#7a1f2e",450]];
+const sw=document.getElementById('sw'),hero=document.getElementById('top');
+sw.innerHTML=C.map((c,i)=>`<button type="button" style="--c:${c[2]}" aria-label="${c[0]} ${c[1]}" aria-pressed="${i==1}" data-i="${i}"></button>`).join('');
+sw.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const c=C[+b.dataset.i];
+sw.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+hero.style.setProperty('--tint',c[2]);
+document.getElementById('swName').innerHTML=`${c[0]}<small>${c[1]}</small>`;
+document.getElementById('swPrice').textContent=`ทาสีเจลมือ ${c[3]} บาท`;});
+}
+{
+const svc=[
+["ทำเล็บ","Nails",[["ทาสีเจลมือ","สีพื้น 1 สี · 60 นาที",450],["ทาสีเจลเท้า","สีพื้น 1 สี · 60 นาที",450],["เล็บเฟรนช์ / เส้นทอง","เพิ่มจากสีพื้น",150],["ต่อเล็บเจล","รวมทาสี · 90 นาที",890],["ถอดเจล + บำรุงเล็บ","30 นาที",200]]],
+["ต่อขนตา","Lashes",[["ต่อขนตาแบบธรรมชาติ","เส้นต่อเส้น · 90 นาที",790],["ต่อขนตาวอลุ่มบาง","ดูฟูเบา · 120 นาที",1190],["เติมขนตา","ภายใน 3 สัปดาห์",450],["ลิฟติ้งขนตา","อยู่ได้ 6–8 สัปดาห์",690],["ถอดขนตา","15 นาที",150]]]
+];
+document.getElementById('svc').innerHTML=svc.map(g=>`<div><h3>${g[0]}<small>${g[1]}</small></h3>${g[2].map(s=>`<div class="sv"><b>${s[0]}</b><span class="p">${s[2].toLocaleString()}</span><small>${s[1]}</small></div>`).join('')}</div>`).join('');
+const hrs=[["จันทร์ – อังคาร","10:00 – 20:00"],["พุธ","ปิด"],["พฤหัส – อาทิตย์","10:00 – 20:00"]];
+document.getElementById('hrs').innerHTML=hrs.map(h=>`<li><span>${h[0]}</span><span>${h[1]}</span></li>`).join('');
+}
+</script>
+</body>
+</html>

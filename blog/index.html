@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>บล็อก ระบบหลังบ้าน ระบบอัตโนมัติ และ AI สำหรับ SME ไทย | System Builder Lab</title>
+<meta name="description" content="บทความภาษาไทยอ่านง่าย เรื่องระบบหลังบ้าน ระบบอัตโนมัติ การใช้ Claude และ AI ในงาน และเว็บไซต์สำหรับ SME เขียนจากงานจริงของทีมวางระบบ">
+<link rel="canonical" href="https://systemsbuilderlab.com/blog/">
+
+<link rel="alternate" hreflang="th" href="https://systemsbuilderlab.com/blog/">
+<link rel="alternate" hreflang="en" href="https://systemsbuilderlab.com/en/blog/">
+<link rel="alternate" hreflang="x-default" href="https://systemsbuilderlab.com/blog/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="System Builder Lab">
+<meta property="og:locale" content="th_TH">
+<meta property="og:title" content="บล็อก — System Builder Lab">
+<meta property="og:description" content="บทความภาษาไทยอ่านง่าย เรื่องระบบหลังบ้าน ระบบอัตโนมัติ การใช้ Claude และ AI ในงาน และเว็บไซต์สำหรับ SME เขียนจากงานจริงของทีมวางระบบ">
+<meta property="og:url" content="https://systemsbuilderlab.com/blog/">
+<meta name="theme-color" content="#fafafc">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="preload" href="../assets/fonts/noto-sans-thai-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css?v=45cf0f13">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"หน้าแรก","item":"https://systemsbuilderlab.com/"},{"@type":"ListItem","position":2,"name":"บล็อก","item":"https://systemsbuilderlab.com/blog/"}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">ข้ามไปเนื้อหา</a>
+<div class="preview-bar" role="note"><b>Preview v6</b> · ข้อความพื้นเหลือง <span class="tbc">แบบนี้</span> ต้องยืนยันก่อนขึ้นเว็บจริง</div>
+<header class="gnav">
+  <nav class="gnav-in" aria-label="เมนูหลัก">
+    <ul class="gnav-list">
+      <li class="logo"><a class="gnav-link gnav-logo" href="../index.html" aria-label="System Builder Lab"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M23 9.5H13.3a3.25 3.25 0 0 0 0 6.5h5.4a3.25 3.25 0 0 1 0 6.5H9" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/></svg><span class="wm" aria-hidden="true">System Builder Lab</span></a></li>
+      <li class="d"><a class="gnav-link" href="../services/consulting.html">ที่ปรึกษา</a></li><li class="d"><a class="gnav-link" href="../workshop.html" data-fly="fly-learn" aria-expanded="false" aria-controls="fly-learn">เวิร์กช็อป Claude</a></li><li class="d"><a class="gnav-link" href="../services/database.html" data-fly="fly-services" aria-expanded="false" aria-controls="fly-services">ระบบหลังบ้าน</a></li><li class="d"><a class="gnav-link" href="../services/automation.html" data-fly="fly-services" aria-expanded="false" aria-controls="fly-services">ระบบอัตโนมัติ</a></li><li class="d"><a class="gnav-link" href="../services/website.html" data-fly="fly-services" aria-expanded="false" aria-controls="fly-services">เว็บไซต์</a></li><li class="d"><a class="gnav-link" href="../services/server.html" data-fly="fly-services" aria-expanded="false" aria-controls="fly-services">เซิร์ฟเวอร์</a></li><li class="d"><a class="gnav-link" href="../blog/index.html" data-fly="fly-learn" aria-expanded="false" aria-controls="fly-learn">บล็อก</a></li><li class="d"><a class="gnav-link" href="../about.html">เกี่ยวกับเรา</a></li><li class="d"><a class="gnav-link" href="../contact.html">ติดต่อ</a></li>
+      <li class="d"><a class="gnav-link gnav-lang" href="../en/blog/index.html" hreflang="en" lang="en" aria-label="English version"><b>TH</b>&nbsp;/&nbsp;EN</a></li>
+      <li><a class="gnav-link gnav-icon" href="../contact.html" aria-label="คุยทาง LINE"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.2c3.5 0 6.3 2.2 6.3 5s-2.8 5-6.3 5c-.6 0-1.2-.1-1.8-.2L3 13.6l.8-2.6C2.5 10 1.7 8.7 1.7 7.2c0-2.8 2.8-5 6.3-5z" stroke-linejoin="round"/></svg></a></li>
+      <li><button class="gnav-link gnav-burger" aria-label="เปิดเมนู" aria-expanded="false" aria-controls="mnav"><span></span></button></li>
+    </ul>
+  </nav>
+  <div class="flyout" id="fly-services"><div class="flyout-in"><div class="group big"><h3>บริการทั้งหมด</h3><a href="../services/consulting.html">ที่ปรึกษาระบบและ AI</a><a href="../services/database.html">ระบบหลังบ้าน (ฐานข้อมูล)</a><a href="../services/automation.html">ระบบอัตโนมัติและ AI</a><a href="../services/website.html">เว็บไซต์</a><a href="../services/server.html">เซิร์ฟเวอร์ของคุณเอง</a></div><div class="group small"><h3>เลือกบริการ</h3><a href="../services/index.html">บริการทั้งหมด</a><a href="../services/index.html#compare">เปรียบเทียบแพ็กเกจ</a><a href="../about.html#how">วิธีทำงานกับเรา</a><a href="../services/index.html#faq">คำถามที่พบบ่อย</a></div><div class="group small"><h3>ธุรกิจที่เราช่วย</h3><a href="../services/index.html#shop">ร้านค้าออนไลน์</a><a href="../services/index.html#clinic">คลินิกและบริการ</a><a href="../services/index.html#food">ร้านอาหารและคาเฟ่</a><a href="../services/index.html#b2b">ขายส่งและ B2B</a></div></div></div>
+  <div class="flyout" id="fly-learn"><div class="flyout-in"><div class="group big"><h3>เรียนรู้</h3><a href="../workshop.html">เวิร์กช็อป Claude</a><a href="../guides.html">คู่มือฟรี</a><a href="../blog/index.html">บล็อก</a></div><div class="group small"><h3>คู่มือ</h3><a href="../guides/ep1.html">EP1 รู้จัก Claude</a><a href="../guides/ep2.html">EP2 สร้างระบบอัตโนมัติ</a><a href="../guides.html#ep3">EP3 เซิร์ฟเวอร์ของคุณเอง</a></div><div class="group small"><h3>ชุมชน</h3><a href="https://www.facebook.com/systemsbuilderlab">Facebook</a><a href="https://www.tiktok.com/@systemsbuilderlab">TikTok</a></div></div></div>
+</header>
+<div class="curtain" aria-hidden="true"></div>
+<nav class="mnav" id="mnav" aria-label="เมนูมือถือ">
+  <a href="../services/consulting.html">ที่ปรึกษา</a><a href="../workshop.html">เวิร์กช็อป Claude</a><a href="../services/database.html">ระบบหลังบ้าน</a><a href="../services/automation.html">ระบบอัตโนมัติ</a><a href="../services/website.html">เว็บไซต์</a><a href="../services/server.html">เซิร์ฟเวอร์</a><a href="../blog/index.html">บล็อก</a><a href="../about.html">เกี่ยวกับเรา</a><a href="../contact.html">ติดต่อ</a>
+  <h3>คุยทาง LINE</h3><div class="sub"><a href="https://line.me/R/ti/p/@systemsbuilderlab">LINE @systemsbuilderlab</a><a href="../en/blog/index.html" lang="en">English</a></div>
+</nav>
+<main id="main">
+  <section class="bx-hero" aria-labelledby="h">
+    <h1 class="headline-hero reveal" id="h">บล็อก</h1>
+    <p class="subhead-tile reveal">ความรู้เรื่องระบบ สำหรับเจ้าของ SME <span class="nw">อ่านง่าย ใช้ได้จริง</span> เขียนจากงานที่เราทำทุกวัน</p>
+    <div class="bx-chips" role="group" aria-label="เลือกหมวด">
+      <button type="button" data-f="all" aria-pressed="true">ทั้งหมด</button>
+      <button type="button" data-f="backoffice" aria-pressed="false">ระบบหลังบ้าน</button>
+      <button type="button" data-f="automation" aria-pressed="false">ระบบอัตโนมัติ</button>
+      <button type="button" data-f="ai" aria-pressed="false">ใช้ AI ในงาน</button>
+      <button type="button" data-f="web" aria-pressed="false">เว็บไซต์</button>
+      <button type="button" data-f="server" aria-pressed="false">เซิร์ฟเวอร์</button>
+    </div>
+  </section>
+
+  <div class="bx-in">
+    <div class="bx-feat" data-cat="backoffice"><a href="../blog/back-office-system-sme.html"><img src="../assets/blog/photos/back-office-system-sme.jpg" width="1200" height="630" alt=""><span class="bx-tx"><small>ระบบหลังบ้าน · บทความแนะนำ</small><h2>ระบบหลังบ้านคืออะไร SME <span class="nw">ต้องมีไหม</span></h2><p>7 สัญญาณว่าถึงเวลาต้องมี เทียบ Excel โปรแกรมสำเร็จรูป และ Airtable พร้อมวิธีเริ่ม 5 ขั้นที่ไม่เสียเงินฟรี</p><em>17 ธ.ค. 2569 · อ่าน 6 นาที</em></span></a></div>
+
+    <h2 class="bx-h">บทความทั้งหมด</h2>
+    <div class="bx-grid">
+      <a class="bx-card" data-cat="automation" href="../blog/automation-where-to-start.html"><img src="../assets/blog/photos/automation-where-to-start.jpg" width="1200" height="630" alt="" loading="lazy"><span class="bx-tx"><small>ระบบอัตโนมัติ</small><b>ระบบอัตโนมัติสำหรับ SME เริ่มจาก<span class="nw">งานไหนก่อน</span></b><p>8 งานที่เริ่มได้เลย เทียบ Make n8n Zapier และสูตรคิดว่าคุ้มไหม</p><em>17 ธ.ค. 2569 · อ่าน 5 นาที</em></span></a><a class="bx-card" data-cat="ai" href="../blog/what-is-claude.html"><img src="../assets/blog/photos/what-is-claude.jpg" width="1200" height="630" alt="" loading="lazy"><span class="bx-tx"><small>ใช้ AI ในงาน</small><b>Claude คืออะไร ใช้ทำงาน<span class="nw">ธุรกิจยังไง</span></b><p>10 งานที่ใช้ได้วันนี้ พร้อมตัวอย่างคำสั่งภาษาไทยที่ก๊อปไปใช้ได้เลย</p><em>17 ธ.ค. 2569 · อ่าน 5 นาที</em></span></a><a class="bx-card" data-cat="backoffice" href="../blog/excel-to-system.html"><img src="../assets/blog/photos/excel-to-system.jpg" width="1200" height="630" alt="" loading="lazy"><span class="bx-tx"><small>ระบบหลังบ้าน</small><b>เมื่อไหร่ควร<span class="nw">เลิกใช้ Excel</span></b><p>6 สัญญาณว่าธุรกิจโตเกินตารางแล้ว ควรย้ายไปที่ไหน และย้ายยังไงไม่ให้งานสะดุด</p><em>17 ธ.ค. 2569 · อ่าน 3 นาที</em></span></a><a class="bx-card" data-cat="automation" href="../blog/make-vs-n8n.html"><img src="../assets/blog/photos/make-vs-n8n.jpg" width="1200" height="630" alt="" loading="lazy"><span class="bx-tx"><small>ระบบอัตโนมัติ</small><b>Make กับ n8n <span class="nw">เลือกอะไรดี</span></b><p>เทียบความง่าย วิธีคิดเงิน และที่เก็บข้อมูล พร้อมคำแนะนำว่าธุรกิจแบบไหนควรใช้ตัวไหน</p><em>17 ธ.ค. 2569 · อ่าน 3 นาที</em></span></a><a class="bx-card" data-cat="automation" href="../blog/line-oa-auto-reply.html"><img src="../assets/blog/photos/line-oa-auto-reply.jpg" width="1200" height="630" alt="" loading="lazy"><span class="bx-tx"><small>ระบบอัตโนมัติ</small><b>ตอบแชท LINE OA อัตโนมัติ <span class="nw">ต้องเตรียมอะไรบ้าง</span></b><p>3 ระดับของการตอบอัตโนมัติ ข้อมูลที่ต้องเตรียม และสิ่งที่ไม่ควรให้ระบบตอบเอง</p><em>17 ธ.ค. 2569 · อ่าน 3 นาที</em></span></a><a class="bx-card" data-cat="ai" href="../blog/claude-vs-chatgpt.html"><img src="../assets/blog/photos/claude-vs-chatgpt.jpg" width="1200" height="630" alt="" loading="lazy"><span class="bx-tx"><small>ใช้ AI ในงาน</small><b>Claude กับ ChatGPT <span class="nw">ใช้อะไรดี</span>สำหรับ SME</b><p>วิธีทดสอบกับงานจริง 5 งานใน 1 ชั่วโมง และสิ่งที่ต้องดูนอกจากความเก่ง</p><em>17 ธ.ค. 2569 · อ่าน 3 นาที</em></span></a><a class="bx-card" data-cat="web" href="../blog/website-cost.html"><img src="../assets/blog/photos/website-cost.jpg" width="1200" height="630" alt="" loading="lazy"><span class="bx-tx"><small>เว็บไซต์</small><b>ทำเว็บไซต์ ราคาเท่าไหร่ <span class="nw">ปี 2569 ต้องจ่ายอะไรบ้าง</span></b><p>ราคาต่างกันเพราะอะไร ค่าใช้จ่ายครั้งเดียวกับรายปี และคำถามที่ควรถามก่อนจ้าง</p><em>17 ธ.ค. 2569 · อ่าน 4 นาที</em></span></a><a class="bx-card" data-cat="backoffice" href="../blog/airtable-vs-google-sheets.html"><img src="../assets/blog/photos/airtable-vs-google-sheets.jpg" width="1200" height="630" alt="" loading="lazy"><span class="bx-tx"><small>ระบบหลังบ้าน</small><b>Airtable กับ Google Sheets <span class="nw">ต่างกันยังไง</span></b><p>ต่างกันตรงไหน งานแบบไหนเหมาะกับตัวไหน และสัญญาณว่าควรย้าย</p><em>17 ธ.ค. 2569 · อ่าน 3 นาที</em></span></a><a class="bx-card" data-cat="automation" href="../blog/slip-check.html"><img src="../assets/blog/photos/slip-check.jpg" width="1200" height="630" alt="" loading="lazy"><span class="bx-tx"><small>ระบบอัตโนมัติ</small><b>เช็คสลิปโอนเงินอัตโนมัติ <span class="nw">ทำได้แค่ไหน</span> ปลอดภัยไหม</b><p>3 วิธีตรวจการโอนเงิน วิธีไหนกันสลิปปลอมได้จริง และต่อเข้าระบบออเดอร์ยังไง</p><em>17 ธ.ค. 2569 · อ่าน 3 นาที</em></span></a><a class="bx-card" data-cat="web" href="../blog/found-on-google.html"><img src="../assets/blog/photos/found-on-google.jpg" width="1200" height="630" alt="" loading="lazy"><span class="bx-tx"><small>เว็บไซต์</small><b>ทำยังไงให้ร้าน<span class="nw">ค้นเจอใน Google</span></b><p>7 ขั้นที่ทำเองได้ ตั้งแต่ปักหมุด Google Maps รีวิว จนถึงเว็บไซต์ที่ Google เข้าใจ</p><em>17 ธ.ค. 2569 · อ่าน 3 นาที</em></span></a><a class="bx-card" data-cat="server" href="../blog/own-server.html"><img src="../assets/blog/photos/own-server.jpg" width="1200" height="630" alt="" loading="lazy"><span class="bx-tx"><small>เซิร์ฟเวอร์</small><b>เซิร์ฟเวอร์ของตัวเองคืออะไร <span class="nw">ลดค่ารายเดือน</span>ได้จริงไหม</b><p>ลดค่าใช้จ่ายได้เมื่อไหร่ ต้องดูแลอะไรบ้าง และเมื่อไหร่ที่ยังไม่ควรทำ</p><em>17 ธ.ค. 2569 · อ่าน 3 นาที</em></span></a><a class="bx-card" data-cat="backoffice" href="../blog/stock-system-sme.html"><img src="../assets/blog/photos/stock-system-sme.jpg" width="1200" height="630" alt="" loading="lazy"><span class="bx-tx"><small>ระบบหลังบ้าน</small><b>ระบบสต็อกสินค้าสำหรับ SME <span class="nw">เริ่มยังไง</span></b><p>ข้อมูลที่ต้องเก็บ จุดสั่งซื้อ การนับสต็อก และการตัดสต็อกอัตโนมัติเมื่อขายหลายช่องทาง</p><em>17 ธ.ค. 2569 · อ่าน 3 นาที</em></span></a><a class="bx-card" data-cat="ai" href="../blog/prompts-for-business.html"><img src="../assets/blog/photos/prompts-for-business.jpg" width="1200" height="630" alt="" loading="lazy"><span class="bx-tx"><small>ใช้ AI ในงาน</small><b>20 คำสั่ง AI ภาษาไทย <span class="nw">สำหรับเจ้าของธุรกิจ</span></b><p>ตัวอย่างคำสั่งสำหรับงานลูกค้า การตลาด เอกสาร ตัวเลข และทีม ก๊อปไปใช้ได้เลย</p><em>17 ธ.ค. 2569 · อ่าน 4 นาที</em></span></a><a class="bx-card" data-cat="backoffice" href="../blog/pdpa-customer-data.html"><img src="../assets/blog/photos/pdpa-customer-data.jpg" width="1200" height="630" alt="" loading="lazy"><span class="bx-tx"><small>ระบบหลังบ้าน</small><b>PDPA กับข้อมูลลูกค้าในระบบ <span class="nw">ต้องทำอะไรบ้าง</span></b><p>สิ่งที่ธุรกิจเล็กต้องทำ อธิบายแบบไม่ใช้ศัพท์กฎหมาย พร้อมเช็กลิสต์สำหรับระบบของคุณ</p><em>17 ธ.ค. 2569 · อ่าน 3 นาที</em></span></a>
+      <a class="bx-card" data-cat="ai" href="../guides.html"><span class="bx-th-guide" aria-hidden="true"></span><span class="bx-tx"><small>คู่มือฟรี · PDF</small><b>คู่มือ Claude ภาษาไทย EP1–EP3</b><p>ตั้งแต่รู้จัก Claude จนสร้าง Newsletter และระบบแรกของคุณ ทีละขั้น</p><em>ดาวน์โหลดฟรี</em></span></a>
+    </div>
+
+    <h2 class="bx-h">เรียนรู้ตามหัวข้อ</h2>
+    <div class="bx-hubs">
+      <a class="bx-hub" href="../services/database.html"><b>ระบบหลังบ้าน</b><span>รวมออเดอร์ ลูกค้า สต็อก และงานของทีมไว้ที่เดียว</span><i>ดูบริการ ›</i></a>
+      <a class="bx-hub" href="../services/automation.html"><b>ระบบอัตโนมัติ</b><span>ลดงานซ้ำซ้อน ให้ระบบแจ้งเตือน บันทึก และตอบแชทแทน</span><i>ดูบริการ ›</i></a>
+      <a class="bx-hub" href="../workshop.html"><b>ใช้ AI ในงาน</b><span>ใช้ Claude กับงานจริงของธุรกิจคุณ ทั้งทีม</span><i>ดูเวิร์กช็อป ›</i></a>
+      <a class="bx-hub" href="../services/website.html"><b>เว็บไซต์</b><span>เว็บที่ลูกค้าเชื่อ ค้นเจอใน Google และแก้ไขเองได้</span><i>ดูบริการ ›</i></a>
+    </div>
+  </div>
+
+  <section class="bx-cta" aria-labelledby="cta-h">
+    <h2 id="cta-h">มีคำถามเรื่องระบบของคุณ</h2>
+    <p>ถามเราทาง LINE ได้เลย คำถามที่คนถามบ่อย เราจะเขียนเป็นบทความถัดไป</p>
+    <a class="btn" href="../contact.html">ติดต่อเรา</a>
+  </section>
+  <div class="bx-end"></div>
+</main>
+<footer class="footer">
+  <div class="footer-in">
+    <div class="note"><p>ราคาทั้งหมดเป็นราคาเริ่มต้น ราคาจริงขึ้นกับขอบเขตงาน และสรุปในใบเสนอราคาก่อนเริ่มงาน</p><p>ค่าบริการของแพลตฟอร์ม เช่น LINE OA, Airtable และค่าใช้งาน AI ลูกค้าชำระกับผู้ให้บริการโดยตรง</p><p>ชื่อ ตัวเลข และข้อความในภาพตัวอย่างเป็นข้อมูลสมมุติ เพื่อแสดงหน้าตาของระบบ</p></div>
+    <nav class="crumbs" aria-label="breadcrumb"><a href="../index.html" aria-label="หน้าแรก"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M23 9.5H13.3a3.25 3.25 0 0 0 0 6.5h5.4a3.25 3.25 0 0 1 0 6.5H9" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/></svg></a> › <span>บล็อก</span></nav>
+    <div class="footer-cols"><div class="fcol"><h4><button class="fcol-btn" type="button">บริการ</button></h4><div class="fcol-links"><a href="../services/consulting.html">ที่ปรึกษาระบบและ AI</a><a href="../services/database.html">ระบบหลังบ้าน (ฐานข้อมูล)</a><a href="../services/automation.html">ระบบอัตโนมัติและ AI</a><a href="../services/website.html">เว็บไซต์</a><a href="../services/server.html">เซิร์ฟเวอร์ของคุณเอง</a></div></div><div class="fcol"><h4><button class="fcol-btn" type="button">เรียนรู้</button></h4><div class="fcol-links"><a href="../workshop.html">เวิร์กช็อป Claude</a><a href="../guides.html">คู่มือฟรี</a><a href="../blog/index.html">บล็อก</a><a href="../guides/ep1.html">EP1 รู้จัก Claude</a><a href="../guides/ep2.html">EP2 สร้างระบบอัตโนมัติ</a></div></div><div class="fcol"><h4><button class="fcol-btn" type="button">เลือกบริการ</button></h4><div class="fcol-links"><a href="../services/index.html">บริการทั้งหมด</a><a href="../services/index.html#compare">เปรียบเทียบแพ็กเกจ</a><a href="../about.html#how">วิธีทำงานกับเรา</a><a href="../services/index.html#faq">คำถามที่พบบ่อย</a></div></div><div class="fcol"><h4><button class="fcol-btn" type="button">เกี่ยวกับเรา</button></h4><div class="fcol-links"><a href="../about.html">ทีมของเรา</a><a href="../about.html#how">วิธีทำงาน</a><a href="../contact.html">ติดต่อ</a></div></div><div class="fcol"><h4><button class="fcol-btn" type="button">ติดตาม</button></h4><div class="fcol-links"><a href="https://line.me/R/ti/p/@systemsbuilderlab">LINE @systemsbuilderlab</a><a href="https://www.facebook.com/systemsbuilderlab">Facebook</a><a href="https://www.tiktok.com/@systemsbuilderlab">TikTok</a></div></div></div>
+    <p class="shop">ช่องทางอื่น: <a href="https://line.me/R/ti/p/@systemsbuilderlab">คุยกับเราทาง LINE</a> หรือดู <a href="../contact.html">ช่องทางติดต่อทั้งหมด</a></p>
+    <div class="base"><span>© 2026 System Builder Lab สงวนลิขสิทธิ์</span><nav><a href="../privacy.html">นโยบายความเป็นส่วนตัว</a><a href="../terms.html">ข้อกำหนดการใช้งาน</a></nav><span>ประเทศไทย · <a href="../en/blog/index.html" lang="en" hreflang="en">English</a></span></div>
+  </div>
+</footer>
+<script src="../assets/site.js?v=104ae1e4" defer></script>
+</body>
+</html>

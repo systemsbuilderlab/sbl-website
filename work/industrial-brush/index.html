@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>TBK ไทยบรัชกิจ · โรงงานผลิตแปรงอุตสาหกรรม ปะเก็น ฉนวน วาล์ว (เว็บไซต์ตัวอย่าง)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700&family=Barlow+Condensed:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#16181c;--mut:#5d6470;--bg:#f2f2f2;--line:#e2e2e2;--red:#d42a2f;--steel:#3f5f7f;--steel2:#2f4a65;--dark:#0e0f12;--w:1140px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:110px}
+body{font-family:'Noto Sans Thai',sans-serif;color:var(--ink);background:var(--bg);font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,video{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+.bc{font-family:'Barlow Condensed',sans-serif;letter-spacing:.02em}
+.demo{position:relative;z-index:60;height:32px;line-height:31px;padding:0 12px;background:#111;color:#cfcfcf;font-size:13px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.demo b{color:#fff;font-weight:600}
+.w{max-width:var(--w);margin:0 auto;padding-left:24px;padding-right:24px}
+.grid-bg{background-color:var(--bg);background-image:linear-gradient(#e4e4e4 1px,transparent 1px),linear-gradient(90deg,#e4e4e4 1px,transparent 1px);background-size:120px 120px;background-position:-1px -1px}
+
+/* header */
+header{position:sticky;top:0;z-index:50;background:var(--dark);color:#fff;transition:box-shadow .3s}
+header.sc{box-shadow:0 6px 24px rgba(0,0,0,.35)}
+.hd{display:flex;align-items:center;gap:28px;height:78px}
+.lg{display:flex;align-items:center;gap:10px;margin-right:auto}
+.lg .mk{font-family:'Barlow Condensed';font-weight:700;font-style:italic;font-size:38px;line-height:1;color:var(--red);letter-spacing:-.01em;transform:skewX(-6deg)}
+.lg .tx{font-size:12px;line-height:1.25;color:#bdbdbd}
+.lg .tx b{display:block;color:#fff;font-size:14px;font-weight:600}
+nav.mn{display:flex;gap:26px;font-size:15px}
+nav.mn a{color:#e6e6e6;position:relative;padding:6px 0}
+nav.mn a.on,nav.mn a:hover{color:#8fb0d1}
+.srch{position:relative;width:200px}
+.srch input{width:100%;height:38px;border-radius:20px;border:0;background:#fff;color:#222;padding:0 38px 0 16px;font-size:14px}
+.srch button{position:absolute;right:6px;top:5px;width:28px;height:28px;border:0;background:none;color:var(--red);cursor:pointer}
+#mb{display:none;width:42px;height:42px;border:1px solid #333;background:none;border-radius:6px;cursor:pointer;color:#fff}
+.mm{position:fixed;left:0;right:0;top:110px;background:var(--dark);padding:12px 24px 24px;transform:translateY(-12px);opacity:0;visibility:hidden;transition:.25s;z-index:49;border-top:1px solid #222}
+.mm.open{transform:none;opacity:1;visibility:visible}
+.mm a{display:block;padding:12px 0;border-bottom:1px solid #222;color:#eee}
+.mm .srch{width:100%;margin-top:14px}
+
+/* hero */
+.hero{position:relative;height:min(720px,calc(100vh - 110px));min-height:560px;color:#fff;overflow:hidden;background:#111}
+.hero video,.hero .po{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.72) 0%,rgba(0,0,0,.45) 55%,rgba(0,0,0,.15) 100%)}
+.hero .w{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:center}
+.hero h1{font-size:clamp(36px,5.6vw,76px);line-height:1.32;font-weight:500;letter-spacing:-.005em}
+.hero .sub{font-size:clamp(18px,2.2vw,30px);font-weight:500;margin-top:48px;text-transform:uppercase}
+.hero p{max-width:900px;font-size:clamp(15px,1.5vw,21px);margin-top:18px;color:#ececec;line-height:1.75}
+.hero .cta{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 24px;border-radius:4px;font-weight:500;font-size:15px;cursor:pointer;border:0;transition:.2s}
+.btn.r{background:var(--red);color:#fff}.btn.r:hover{background:#b51f24}
+.btn.o{border:1px solid rgba(255,255,255,.6);color:#fff;background:transparent}.btn.o:hover{background:rgba(255,255,255,.1)}
+.btn.s{background:var(--steel);color:#fff}.btn.s:hover{background:var(--steel2)}
+.vt{position:absolute;right:24px;bottom:22px;z-index:3;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.5);background:rgba(0,0,0,.3);color:#fff;cursor:pointer}
+
+/* stats */
+.stats{padding-top:72px;padding-bottom:56px}
+.st{display:grid;grid-template-columns:repeat(4,1fr);text-align:center;gap:20px}
+.st b span{font:inherit;color:inherit}
+.st b{display:block;font-family:'Noto Sans Thai';font-weight:700;font-size:54px;line-height:1.1;color:var(--steel)}
+.st b small{font-size:26px}
+.st>div>span{display:block;font-size:17px;color:#333}
+
+.kick{display:block;text-align:center;color:var(--steel);font-size:15px;font-weight:600}
+.h2{text-align:center;font-size:clamp(26px,3vw,34px);font-weight:500;margin-top:10px;line-height:1.4}
+.h2+.bar,.bar{width:76px;height:2px;background:var(--steel);margin:18px auto 0}
+.bar.lng{width:min(568px,70%)}
+
+/* partners */
+.part{padding-top:32px;padding-bottom:40px}
+.lgs{display:grid;grid-template-columns:repeat(3,1fr);gap:28px 40px;max-width:900px;margin:44px auto 0;align-items:center}
+.lgo{display:flex;align-items:center;justify-content:center;gap:10px;height:76px;font-family:'Barlow Condensed';font-weight:700;font-size:34px;letter-spacing:.02em;color:#1e2d3d;filter:grayscale(.15)}
+.lgo i{font-style:normal}
+.lgo .ic{width:42px;height:42px;flex:none}
+.lgo small{display:block;font-size:12px;letter-spacing:.3em;font-weight:500;color:#777;margin-top:-6px}
+.cls{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;margin-top:40px;align-items:center}
+.cl{height:64px;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:600;font-size:15px;line-height:1.3;color:#44505d;border:1px solid #dcdcdc;background:rgba(255,255,255,.55);border-radius:3px;padding:0 8px}
+.cl em{display:block;font-family:'Barlow Condensed';font-style:normal;font-weight:500;font-size:12px;letter-spacing:.12em;color:#8a8f96}
+
+/* reel */
+.reel{padding-top:64px;padding-bottom:40px}
+.reel .lead{text-align:center;color:#555;font-size:15px;margin-top:6px}
+.rbox{max-width:760px;margin:32px auto 0;background:#fff;border:1px solid #e5e5e5;position:relative;aspect-ratio:16/9;overflow:hidden;cursor:pointer}
+.rbox .cv{position:absolute;inset:0;display:grid;grid-template-columns:1.05fr 1fr;align-items:center;padding:36px;gap:24px}
+.rbox .cv .mk{font-family:'Barlow Condensed';font-weight:700;font-style:italic;font-size:44px;color:var(--red);line-height:1}
+.rbox .cv small{display:block;font-family:'Barlow Condensed';font-size:13px;letter-spacing:.18em;color:#666;margin-top:22px}
+.rbox .cv h3{font-family:'Barlow Condensed';font-weight:700;font-size:44px;line-height:1;margin-top:6px;color:#1b1b1b}
+.rbox .cv h3 span{display:block;font-weight:400;font-size:30px;color:#444}
+.rbox .cv p{font-weight:700;color:var(--steel);font-size:20px;margin-top:10px}
+.rbox .cv img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.rbox .cv figcaption{font-family:'Barlow Condensed';font-size:11px;letter-spacing:.2em;color:#888;margin-top:8px}
+.rbox .pl{position:absolute;left:50%;top:50%;width:74px;height:52px;margin:-26px 0 0 -37px;border-radius:12px;background:var(--red);border:0;color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 20px rgba(212,42,47,.35);transition:transform .2s}
+.rbox:hover .pl{transform:scale(1.07)}
+.rbox video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none;background:#000}
+.rbox.play video{display:block}.rbox.play .cv,.rbox.play .pl{display:none}
+.cap{text-align:center;font-size:13px;color:#666;margin-top:12px}
+
+/* popular */
+.pop{padding-top:56px;padding-bottom:70px}
+.pp{display:grid;grid-template-columns:repeat(3,1fr);gap:34px;margin-top:40px}
+.pp figure{text-align:center;cursor:pointer}
+.pp .im{aspect-ratio:1/1;overflow:hidden;background:#fff}
+.pp img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.pp figure:hover img{transform:scale(1.05)}
+.pp figcaption{margin-top:14px;font-size:16px;line-height:1.5;color:#333}
+
+/* products */
+.prod{background:#f5f5f5;padding-top:72px;padding-bottom:40px}
+.fl{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:30px}
+.fl button{height:38px;padding:0 18px;border-radius:20px;border:1px solid #cfd5dc;background:#fff;font-size:14px;cursor:pointer;color:#3b4652}
+.fl button.on{background:var(--steel);border-color:var(--steel);color:#fff}
+.qnote{text-align:center;font-size:14px;color:#666;margin-top:12px;min-height:22px}
+.pg{display:grid;grid-template-columns:1fr 1fr;gap:46px 60px;margin-top:32px}
+.card{position:relative;background:#fff;border:1px solid #e3e3e3;aspect-ratio:539/350;overflow:hidden}
+.card img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.card:hover img{transform:scale(1.04)}
+.card .cp{position:absolute;left:0;right:0;bottom:0;padding:14px 22px 14px;background:linear-gradient(0deg,rgba(55,62,72,.86),rgba(80,88,98,.7));color:#fff;display:flex;align-items:flex-end;gap:14px}
+.card .cp div{flex:1;min-width:0}
+.card h3{font-size:21px;font-weight:500;line-height:1.35}
+.card .cp small{display:block;font-family:'Barlow Condensed';font-size:14px;letter-spacing:.05em;text-transform:uppercase;color:#dde2e8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card .add{flex:none;height:34px;padding:0 14px;border-radius:3px;border:1px solid rgba(255,255,255,.7);background:transparent;color:#fff;font-size:13px;cursor:pointer;white-space:nowrap}
+.card .add.in{background:#fff;color:var(--steel);border-color:#fff}
+.card .wm{position:absolute;right:18px;top:14px;font-family:'Barlow Condensed';font-weight:700;font-style:italic;font-size:22px;color:rgba(255,255,255,.75);text-shadow:0 1px 4px rgba(0,0,0,.35)}
+.card.hide{display:none}
+.empty{display:none;text-align:center;padding:40px 0;color:#666}
+.cust{font-size:19px;line-height:2.05;color:#2b2b2b;padding-top:44px;padding-bottom:84px}
+.cust a{color:var(--steel);font-weight:600;font-size:1.22em;background:linear-gradient(transparent 62%,#e3ecf5 62%);border-bottom:1px solid #8fa9c2;padding:0 4px}
+.cust a:hover{background:#e3ecf5}
+
+/* services */
+.svc{padding-top:84px;padding-bottom:90px}
+.sband{position:relative;margin-top:50px}
+.sband:before{content:"";position:absolute;left:max(24px,calc(50% - 640px));right:max(24px,calc(50% - 640px));top:36%;bottom:-76px;background:var(--steel)}
+.sv{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.sv article{position:relative;aspect-ratio:560/434;border:2px solid #fff;overflow:hidden;background:#fff;color:#fff}
+.sv img{width:100%;height:100%;object-fit:cover}
+.sv article:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,30,42,0) 30%,rgba(20,30,42,.78) 58%,rgba(20,30,42,.95) 100%)}
+.sv .t{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:26px 30px;text-align:center}
+.sv h3{font-size:27px;font-weight:500}
+.sv p{font-size:15px;color:#dbe3ea;max-width:420px;margin:6px auto 0;line-height:1.6}
+.sv ul{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:12px}
+.sv li{font-size:12.5px;border:1px solid rgba(255,255,255,.4);border-radius:14px;padding:2px 10px}
+
+/* about */
+.ab{padding-top:150px;padding-bottom:100px}
+.abg{display:grid;grid-template-columns:1.05fr 1fr;gap:60px;align-items:center}
+.abg .ph{position:relative}
+.abg .ph img{width:100%;aspect-ratio:4/3.2;object-fit:cover;object-position:50% 85%}
+.abg .ph .tag{position:absolute;left:-14px;bottom:-22px;background:var(--red);color:#fff;padding:16px 22px;line-height:1.2}
+.abg .ph .tag b{font-family:'Barlow Condensed';font-size:44px;font-weight:700;display:block}
+.abg .ph .tag span{font-size:13px}
+.abg small{font-size:22px;color:#333}
+.abg h2{font-size:clamp(28px,3.2vw,38px);color:var(--steel);font-weight:600;line-height:1.35}
+.abg p{margin-top:18px;color:#3a3f46;font-size:16px}
+.tl{list-style:none;margin-top:24px;border-left:2px solid #cfd8e1;padding-left:20px}
+.tl li{position:relative;padding:6px 0;font-size:15px;color:#333}
+.tl li:before{content:"";position:absolute;left:-27px;top:15px;width:12px;height:12px;border-radius:50%;background:#fff;border:2px solid var(--steel)}
+.tl b{font-family:'Barlow Condensed';font-size:19px;color:var(--steel);margin-right:8px}
+
+/* branches + rfq */
+.br{background:#fff;padding-top:84px;padding-bottom:90px}
+.brg{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:44px;border:1px solid #e1e1e1}
+.brg article{padding:30px 28px;border-right:1px solid #e1e1e1;position:relative}
+.brg article:last-child{border-right:0}
+.brg .no{font-size:13.5px;font-weight:600;color:var(--red)}
+.brg h3{font-size:22px;font-weight:600;margin-top:4px}
+.brg h3 span{display:block;font-family:'Barlow Condensed';font-weight:500;font-size:15px;letter-spacing:.12em;color:#8a8f96}
+.brg dl{margin-top:16px;font-size:14.5px;display:grid;grid-template-columns:70px 1fr;gap:6px 10px;color:#3a3f46}
+.brg dt{color:#8a8f96}
+.brg .zn{margin-top:16px;font-size:13.5px;color:#555;background:#f4f6f8;padding:10px 12px;border-left:3px solid var(--steel)}
+.brg article.hl{background:#f7f9fb}
+.brg article.hl:before{content:"";position:absolute;left:-1px;right:-1px;top:-1px;height:3px;background:var(--steel)}
+
+.rfq{display:grid;grid-template-columns:.85fr 1.15fr;gap:56px;margin-top:84px;align-items:start}
+.rfq .side h2{font-size:32px;font-weight:600;line-height:1.35}
+.rfq .side p{margin-top:12px;color:#4a5058}
+.rfq .side ol{margin-top:22px;padding-left:0;list-style:none;counter-reset:s}
+.rfq .side li{counter-increment:s;position:relative;padding:10px 0 10px 46px;border-bottom:1px dashed #ddd;font-size:15px}
+.rfq .side li:before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:9px;font-family:'Barlow Condensed';font-weight:700;font-size:22px;color:var(--red)}
+.rfq .side .ph{margin-top:22px;font-size:15px}
+.rfq .side .ph b{font-family:'Barlow Condensed';font-size:30px;color:var(--steel);display:block;letter-spacing:.02em}
+form.f{background:#f3f4f6;padding:32px;border-top:4px solid var(--red)}
+.f .r2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.f label{display:block;font-size:14px;color:#444;margin-bottom:14px}
+.f label span{display:block;margin-bottom:6px}
+.f input,.f select,.f textarea{width:100%;height:46px;border:1px solid #d3d7dc;background:#fff;border-radius:3px;padding:0 12px;font-size:15px}
+.f textarea{height:110px;padding:10px 12px;resize:vertical}
+.f input:focus,.f select:focus,.f textarea:focus{outline:2px solid #9bb4cc;outline-offset:0;border-color:var(--steel)}
+.picked{display:flex;flex-wrap:wrap;gap:6px;min-height:46px;border:1px dashed #b9c4cf;background:#fff;padding:8px;border-radius:3px;margin-bottom:14px;align-items:center}
+.picked .ph0{font-size:13.5px;color:#888;padding:0 4px}
+.picked button{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px;border-radius:14px;border:0;background:#e3ebf3;color:var(--steel2);font-size:13px;cursor:pointer}
+.picked button i{font-style:normal;font-size:15px;line-height:1}
+.f .row{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.f .chk{display:flex;align-items:center;gap:8px;font-size:14px;margin:0}
+.f .chk input{width:auto;height:auto}
+.f .err{color:var(--red);font-size:13.5px;min-height:20px}
+.ok{display:none;margin-top:16px;background:#fff;border:1px solid #cfe0cf;border-left:4px solid #2f8f4e;padding:16px 18px}
+.ok.show{display:block}
+.ok b{color:#2f8f4e}
+.ok .lm{white-space:pre-line;font-size:14px;background:#f1f8f2;border-radius:10px;padding:12px 14px;margin-top:10px;color:#24452c}
+
+/* footer */
+footer{background:#e9e9ea;color:#3a3f46;padding-top:64px;font-size:14.5px}
+.fg{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:40px}
+footer h4{font-size:16px;font-weight:600;color:#1d2228;margin-bottom:14px}
+footer ul{list-style:none}
+footer li{padding:4px 0}
+footer a:hover{color:var(--steel)}
+footer .mk{font-family:'Barlow Condensed';font-weight:700;font-style:italic;font-size:40px;color:var(--red);line-height:1}
+footer .ab2{margin-top:12px;line-height:1.75}
+.fb{margin-top:48px;border-top:1px solid #d6d6d8;padding:18px 0 24px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;color:#6b7078}
+
+.fab{position:fixed;right:22px;bottom:22px;z-index:40;display:flex;align-items:center;gap:10px}
+.fab span{background:#fff;padding:8px 14px;border-radius:8px;font-size:13.5px;box-shadow:0 4px 14px rgba(0,0,0,.12)}
+.fab a{width:54px;height:54px;border-radius:50%;background:var(--red);display:grid;place-items:center;color:#fff;box-shadow:0 6px 18px rgba(212,42,47,.4)}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,30px);opacity:0;background:#1d2228;color:#fff;padding:12px 20px;border-radius:6px;font-size:14px;z-index:80;transition:.3s;pointer-events:none;max-width:calc(100% - 40px)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+.rv.in{opacity:1;transform:none}
+
+@media(max-width:1080px){nav.mn{gap:18px;font-size:14px}.srch{width:160px}}
+@media(max-width:900px){
+ nav.mn,.hd>.srch{display:none}#mb{display:grid;place-items:center}
+ .hd{height:68px}.mm{top:100px}
+ html{scroll-padding-top:100px}
+ .st{grid-template-columns:1fr 1fr;gap:30px 10px}
+ .lgs{grid-template-columns:1fr 1fr}
+ .cls{grid-template-columns:repeat(3,1fr)}
+ .pp{grid-template-columns:1fr 1fr 1fr;gap:16px}
+ .pg{grid-template-columns:1fr;gap:26px}
+ .abg,.rfq{grid-template-columns:1fr;gap:44px}
+ .brg{grid-template-columns:1fr}.brg article{border-right:0;border-bottom:1px solid #e1e1e1}.brg article:last-child{border-bottom:0}
+ .fg{grid-template-columns:1fr 1fr}
+}
+@media(max-width:600px){
+ .w{padding-left:18px;padding-right:18px}
+ .lg .mk{font-size:32px}.lg .tx{font-size:11px}
+ .hero{min-height:600px;height:calc(100svh - 100px)}
+ .hero:after{background:linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,.7))}
+ .hero .sub{margin-top:26px;font-size:17px;line-height:1.45}
+ .hero p{font-size:15px}
+ .btn{height:46px;padding:0 18px}
+ .st b{font-size:40px}.st>div>span{font-size:15px}
+ .lgo{font-size:24px;height:56px}.lgo .ic{width:30px;height:30px}
+ .cls{grid-template-columns:1fr 1fr}
+ .rbox .cv{padding:16px;gap:12px}.rbox .cv .mk{font-size:26px}.rbox .cv small{margin-top:8px;font-size:10px}.rbox .cv h3{font-size:24px}.rbox .cv h3 span{font-size:16px}.rbox .cv p{font-size:13px}.rbox .cv figcaption{display:none}
+ .pp{grid-template-columns:1fr;gap:28px}.pp .im{aspect-ratio:16/10}
+ .card{aspect-ratio:4/3.3}.card h3{font-size:17px}.card .cp{padding:12px 14px;flex-direction:column;align-items:stretch;gap:8px}.card .add{align-self:flex-start}
+ .cust{font-size:16.5px;line-height:2}
+ .sv{grid-template-columns:1fr}.sv article{aspect-ratio:4/3.4}.sv h3{font-size:23px}
+ .sband:before{top:20%;bottom:-40px;left:0;right:0}
+ .ab{padding-top:110px}
+ .f .r2{grid-template-columns:1fr;gap:0}
+ form.f{padding:22px 18px}
+ .fg{grid-template-columns:1fr;gap:28px}
+ .fab span{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="demo">เว็บไซต์ตัวอย่างโดย <b>ทีม SBL</b> · ข้อมูลสมมติ</div>
+
+<header id="hd">
+ <div class="w hd">
+  <a href="#top" class="lg" aria-label="TBK ไทยบรัชกิจ หน้าแรก"><span class="mk">TBK</span><span class="tx"><b>ไทยบรัชกิจ</b>THAIBRUSHKIJ CO., LTD.</span></a>
+  <nav class="mn" aria-label="เมนูหลัก">
+   <a href="#top" class="on">หน้าแรก</a><a href="#about">เกี่ยวกับเรา</a><a href="#products">สินค้า</a><a href="#services">บริการ</a><a href="#branches">สาขา</a><a href="#rfq">ขอใบเสนอราคา</a>
+  </nav>
+  <form class="srch" role="search" data-s><input type="search" placeholder="ค้นหาสินค้า" aria-label="ค้นหาสินค้า"><button aria-label="ค้นหา"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button></form>
+  <button id="mb" aria-label="เปิดเมนู" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+ </div>
+</header>
+<div class="mm" id="mm">
+ <a href="#top">หน้าแรก</a><a href="#about">เกี่ยวกับเรา</a><a href="#products">สินค้า</a><a href="#services">บริการ</a><a href="#branches">สาขา</a><a href="#rfq">ขอใบเสนอราคา</a>
+ <form class="srch" role="search" data-s><input type="search" placeholder="ค้นหาสินค้า เช่น แปรงลวด ปะเก็น" aria-label="ค้นหาสินค้า"><button aria-label="ค้นหา"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button></form>
+</div>
+
+<main id="top">
+<section class="hero">
+ <img class="po" src="img/hero.jpg" alt="">
+ <video id="hv" autoplay muted loop playsinline poster="img/hero.jpg"><source src="img/hero.mp4" type="video/mp4"></video>
+ <div class="w">
+  <h1>โรงงานผลิตแปรงอุตสาหกรรม<br>ปะเก็น ฉนวน วาล์ว<br>ครบจบที่เดียว</h1>
+  <div class="sub bc">TBK Industrial Brush Specialist · Bangkok · Chonburi · Samut Prakan</div>
+  <p>ผลิตและจำหน่ายแปรงอุตสาหกรรมทุกแบบ แปรงลูกกลิ้ง แปรงแถบ แปรงลวด แปรงไนลอน และแปรงที่ต้องทำเฉพาะงาน รับสั่งผลิตตามแบบหรือตามตัวอย่างเก่า มีเกรดสำหรับโรงงานอาหาร ส่งทั่วประเทศ</p>
+  <div class="cta"><a href="#rfq" class="btn r">ขอใบเสนอราคา</a><a href="#products" class="btn o">ดูสินค้าทั้งหมด</a></div>
+ </div>
+ <button class="vt" id="vt" aria-label="หยุดวิดีโอ"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></button>
+</section>
+
+<div class="grid-bg">
+<section class="stats w">
+ <div class="st">
+  <div class="rv"><b><span data-n="22">0</span>+</b><span>ปีที่ผลิตแปรงให้โรงงาน</span></div>
+  <div class="rv"><b><span data-n="640">0</span>+</b><span>โรงงานที่สั่งซ้ำ</span></div>
+  <div class="rv"><b><span data-n="1200">0</span>+</b><span>รายการสินค้าในสต็อก</span></div>
+  <div class="rv"><b><span data-n="24">0</span><small>ชม.</small></b><span>ส่งใบเสนอราคา</span></div>
+ </div>
+</section>
+
+<section class="part w">
+ <span class="kick">พันธมิตรของเรา</span>
+ <h2 class="h2">แบรนด์วัตถุดิบและอะไหล่ที่เราเป็นตัวแทน</h2>
+ <div class="bar lng"></div>
+ <div class="lgs rv">
+  <div class="lgo"><svg class="ic" viewBox="0 0 40 40"><path d="M4 30 20 6l16 24" fill="none" stroke="#c0392b" stroke-width="5"/></svg><i>VERTEX</i></div>
+  <div class="lgo" style="color:#333"><i>NORD<span style="color:#e67e22">·</span>BRUSH</i></div>
+  <div class="lgo" style="color:#4a4a7a"><svg class="ic" viewBox="0 0 40 40"><circle cx="20" cy="20" r="15" fill="none" stroke="#4a4a7a" stroke-width="4"/><circle cx="20" cy="20" r="6" fill="#4a4a7a"/></svg><span><i>KAIZEN SEAL</i><small>GASKET SYSTEMS</small></span></div>
+  <div class="lgo" style="color:#2f7d4a"><i>FLEXO</i><i style="color:#1e2d3d">TEC</i></div>
+  <div class="lgo" style="color:#d35400"><svg class="ic" viewBox="0 0 40 40"><path d="M6 26c8-14 20-14 28-4" fill="none" stroke="#d35400" stroke-width="5" stroke-linecap="round"/></svg><i>TORCHLINE</i></div>
+  <div class="lgo" style="color:#1f4e79"><span><i>GRAFIL</i><small>PACKING &amp; VALVE</small></span></div>
+ </div>
+
+ <span class="kick" style="margin-top:70px">ลูกค้าองค์กร</span>
+ <h2 class="h2">โรงงานอุตสาหกรรมที่ใช้แปรงและอะไหล่ของเรา</h2>
+ <div class="bar lng"></div>
+ <div class="cls rv">
+  <div class="cl"><span>สยามโพลีเมอร์<em>PLASTIC</em></span></div>
+  <div class="cl"><span>ไทยฟู้ดแพ็ค<em>FOOD</em></span></div>
+  <div class="cl"><span>อีสเทิร์นสตีล<em>STEEL</em></span></div>
+  <div class="cl"><span>บางปูเคมีคอล<em>CHEMICAL</em></span></div>
+  <div class="cl"><span>ชลพัฒน์ ออโต้พาร์ท<em>AUTOMOTIVE</em></span></div>
+  <div class="cl"><span>เอเชียกลาสแวร์<em>GLASS</em></span></div>
+ </div>
+</section>
+
+<section class="reel w">
+ <h2 class="h2">ชมสินค้าและงานผลิตของ TBK</h2>
+ <p class="lead">แปรงอุตสาหกรรม ใบปาดสายพาน ปะเก็น ข้อต่อหดขยาย ลูกกลิ้งยาง และท่ออ่อน</p>
+ <div class="bar lng" style="background:#bbb;height:1px;margin-top:22px"></div>
+ <div class="rbox rv" id="rbox" role="button" tabindex="0" aria-label="เล่นคลิปงานผลิต">
+  <div class="cv">
+   <div><span class="mk">TBK</span><small>PRODUCT REEL · 2026</small><h3>INDUSTRIAL PARTS<span>&amp; Brush Solutions</span></h3><p>สินค้าและงานผลิต TBK</p></div>
+   <figure><img src="img/reel.jpg" alt="ช่างกำลังเจียรชิ้นงานด้วยหินเจียร"><figcaption>FIG. 01 — TBK WORKSHOP</figcaption></figure>
+  </div>
+  <button class="pl" tabindex="-1" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M7 4v16l13-8z"/></svg></button>
+  <video id="rv" muted playsinline controls preload="none" poster="img/hero.jpg"><source src="img/hero.mp4" type="video/mp4"></video>
+ </div>
+ <p class="cap">คลิป: งานเจียรและขัดชิ้นงานในโรงงาน (คลิปตัวอย่าง)</p>
+</section>
+
+<section class="pop w">
+ <h2 class="h2" style="font-size:clamp(30px,3.6vw,42px);font-weight:600">สินค้านิยม</h2>
+ <div class="pp">
+  <figure class="rv" data-go="แปรงลูกกลิ้ง"><div class="im"><img src="img/c-wheel.jpg" alt="แปรงล้อขัดติดเครื่อง"></div><figcaption>แปรงล้อขัดครีบ แปรงไนลอนผสมผงขัด<br>Abrasive Wheel Brush</figcaption></figure>
+  <figure class="rv" data-go="ซีล"><div class="im"><img src="img/c-gasket.jpg" alt="ปะเก็นโลหะกองรวมกัน"></div><figcaption>ปะเก็นสไปรอลวาวด์ แหวนซีลโลหะ<br>Spiral Wound Gasket</figcaption></figure>
+  <figure class="rv" data-go="ลูกกลิ้ง"><div class="im"><img src="img/c-roll.jpg" alt="แปรงลูกกลิ้งในเครื่องจักร"></div><figcaption>แปรงลูกกลิ้งสำหรับสายพานลำเลียง<br>Conveyor Roller Brush</figcaption></figure>
+ </div>
+</section>
+</div>
+
+<section class="prod" id="products">
+ <div class="w">
+  <h2 class="h2" style="font-size:clamp(30px,3.6vw,42px);font-weight:600">สินค้าของเรา</h2>
+  <div class="bar"></div>
+  <div class="fl" id="fl" role="tablist" aria-label="หมวดสินค้า">
+   <button class="on" data-c="all">ทั้งหมด</button><button data-c="brush">แปรงอุตสาหกรรม</button><button data-c="seal">ปะเก็น · ซีล</button><button data-c="flow">วาล์ว · ท่อ</button><button data-c="mro">ฉนวน · สายพาน · ลูกกลิ้ง</button>
+  </div>
+  <p class="qnote" id="qn"></p>
+  <div class="pg" id="pg"></div>
+  <p class="empty" id="emp">ไม่พบสินค้าที่ค้นหา ลองพิมพ์คำอื่น หรือ<a href="#rfq" style="color:var(--steel);text-decoration:underline">ส่งแบบมาให้เราผลิต</a></p>
+ </div>
+ <p class="cust w rv">ต้องการแปรงขนาดหรือสเปกพิเศษ? ดูบริการ <a href="#services">รับสั่งผลิตแปรงตามแบบ</a> เรามีทีมดูแลโรงงานใน <a href="#branches" data-br="1">พื้นที่ชลบุรี</a> ครอบคลุมนิคมอุตสาหกรรมแถบศรีราชา แหลมฉบัง และบ่อวิน และดูแลโรงงานใน <a href="#branches" data-br="2">พื้นที่สมุทรปราการ</a> ครอบคลุมบางปู บางพลี และบางเสาธง</p>
+</section>
+
+<section class="svc grid-bg" id="services">
+ <div class="w">
+  <h2 class="h2" style="font-weight:600">บริการของเรา</h2>
+  <div class="bar"></div>
+ </div>
+ <div class="sband">
+  <div class="w sv">
+   <article class="rv"><img src="img/qc.jpg" alt="วิศวกรตรวจงานในโรงงาน"><div class="t"><h3>ให้คำปรึกษา และแนะนำ</h3><p>ส่งรูปเครื่องจักรหรือชิ้นงานเก่ามา ทีมช่างจะบอกขนาด วัสดุขน และรอบหมุนที่เหมาะกับงาน ก่อนผลิตจริง</p><ul><li>วัดหน้างานฟรี*</li><li>ทำแบบ 2D ให้</li><li>ทดลองตัวอย่าง</li></ul></div></article>
+   <article class="rv"><img src="img/team.jpg" alt="ช่างกำลังประกอบชิ้นงานในโรงงาน"><div class="t"><h3>ติดตั้ง และซ่อมแซม</h3><p>เปลี่ยนขนแปรงบนแกนเดิม ซ่อมลูกกลิ้ง หุ้มยางใหม่ ติดตั้งใบปาดสายพาน พร้อมนัดเข้าตรวจตามรอบ</p><ul><li>เปลี่ยนขนบนแกนเดิม</li><li>หุ้มยางลูกกลิ้ง</li><li>PM รายไตรมาส</li></ul></div></article>
+  </div>
+ </div>
+</section>
+
+<section class="ab grid-bg" id="about">
+ <div class="w abg">
+  <div class="ph rv"><img src="img/about.jpg" alt="ช่างในโรงงานกำลังขึ้นรูปชิ้นงานโลหะ"><div class="tag"><b>2547</b><span>เริ่มผลิตแปรงลวดในห้องแถว 2 คูหา</span></div></div>
+  <div class="rv">
+   <small>เกี่ยวกับ</small>
+   <h2>บริษัท ไทยบรัชกิจ จำกัด</h2>
+   <p>เราเริ่มจากรับซ่อมแปรงลวดให้โรงงานแถวบางขุนเทียน วันนี้มีเครื่องฝังขนแปรง 14 เครื่อง ช่างประจำ 38 คน และคลังอะไหล่ 3 แห่ง งานส่วนใหญ่ยังเป็นแบบเดิม คือโรงงานส่งแปรงที่สึกแล้วมา เราวัด ทำแบบ แล้วผลิตให้ใช้ได้กับเครื่องเดิมทันที</p>
+   <ul class="tl">
+    <li><b>2547</b>เปิดร้านซ่อมและผลิตแปรงลวด ย่านบางขุนเทียน</li>
+    <li><b>2555</b>ขยายไลน์ปะเก็น ซีล และวาล์ว ตามคำขอลูกค้าเดิม</li>
+    <li><b>2561</b>เปิดคลังและทีมช่างที่ศรีราชา ชลบุรี</li>
+    <li><b>2566</b>เปิดสาขาบางพลี สมุทรปราการ และเริ่มไลน์เกรดอาหาร</li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<section class="br" id="branches">
+ <div class="w">
+  <span class="kick">3 สาขา</span>
+  <h2 class="h2">ใกล้โรงงานคุณ ส่งของได้ภายในวัน</h2>
+  <div class="bar"></div>
+  <div class="brg">
+   <article data-b="0"><span class="no">01 · สำนักงานใหญ่</span><h3>กรุงเทพฯ<span>BANGKOK HQ</span></h3><dl><dt>ที่อยู่</dt><dd>99/9 ถ.พระรามที่ 2 แขวงแสมดำ เขตบางขุนเทียน (ที่อยู่สมมติ)</dd><dt>โทร</dt><dd>081-246-7710</dd><dt>เปิด</dt><dd>จ.–ส. 08:00–17:30</dd></dl><div class="zn">โรงงานผลิตหลัก · เครื่องฝังขนแปรง 14 เครื่อง</div></article>
+   <article data-b="1"><span class="no">02 · สาขา</span><h3>ชลบุรี<span>CHONBURI · SRIRACHA</span></h3><dl><dt>ที่อยู่</dt><dd>55/12 ม.3 ต.บึง อ.ศรีราชา (ที่อยู่สมมติ)</dd><dt>โทร</dt><dd>082-519-3364</dd><dt>เปิด</dt><dd>จ.–ส. 08:00–17:30</dd></dl><div class="zn">ดูแล: ศรีราชา · แหลมฉบัง · บ่อวิน · ปลวกแดง</div></article>
+   <article data-b="2"><span class="no">03 · สาขา</span><h3>สมุทรปราการ<span>SAMUT PRAKAN · BANG PHLI</span></h3><dl><dt>ที่อยู่</dt><dd>128/4 ม.9 ต.บางพลีใหญ่ อ.บางพลี (ที่อยู่สมมติ)</dd><dt>โทร</dt><dd>089-730-2185</dd><dt>เปิด</dt><dd>จ.–ศ. 08:00–17:00</dd></dl><div class="zn">ดูแล: บางปู · บางพลี · บางเสาธง · กิ่งแก้ว</div></article>
+  </div>
+
+  <div class="rfq" id="rfq">
+   <div class="side rv">
+    <h2>ขอใบเสนอราคา<br>ภายใน 24 ชั่วโมง</h2>
+    <p>กด “ขอราคา” ที่สินค้าด้านบน หรือพิมพ์รายการเองก็ได้ ถ้ามีรูปแปรงเก่า ส่งตามทาง LINE หลังกดส่งฟอร์ม</p>
+    <ol>
+     <li>ส่งรายการ ขนาด และจำนวน</li>
+     <li>ช่างโทรกลับยืนยันสเปก ภายในวันทำการ</li>
+     <li>รับใบเสนอราคา PDF พร้อมระยะเวลาผลิต</li>
+     <li>ผลิตเสร็จ 5–12 วัน ส่งฟรีในเขตบริการ</li>
+    </ol>
+    <div class="ph">ฝ่ายขาย<b>081-246-7710</b>LINE: @tbkbrush (สมมติ)</div>
+   </div>
+   <form class="f rv" id="rf" novalidate>
+    <span style="display:block;font-size:14px;color:#444;margin-bottom:6px">รายการที่เลือก</span>
+    <div class="picked" id="pk"><span class="ph0">ยังไม่ได้เลือก กด “ขอราคา” ที่การ์ดสินค้า</span></div>
+    <div class="r2">
+     <label><span>ชื่อผู้ติดต่อ *</span><input name="n" autocomplete="name" placeholder="เช่น คุณวิชัย"></label>
+     <label><span>บริษัท / โรงงาน</span><input name="co" autocomplete="organization" placeholder="ชื่อโรงงาน"></label>
+    </div>
+    <div class="r2">
+     <label><span>เบอร์โทร *</span><input name="p" type="tel" inputmode="tel" autocomplete="tel" placeholder="08x-xxx-xxxx"></label>
+     <label><span>สาขาที่ใกล้ที่สุด</span><select name="b" id="bsel"><option>กรุงเทพฯ (บางขุนเทียน)</option><option>ชลบุรี (ศรีราชา)</option><option>สมุทรปราการ (บางพลี)</option></select></label>
+    </div>
+    <label><span>รายละเอียดเพิ่ม (ขนาด จำนวน ใช้กับเครื่องอะไร)</span><textarea name="d" placeholder="เช่น แปรงลูกกลิ้งไนลอน Ø120 ยาว 1,200 มม. 4 ลูก ใช้ล้างแผ่นเหล็กก่อนพ่นสี"></textarea></label>
+    <div class="row"><label class="chk"><input type="checkbox" name="fg"> ต้องการเกรดสัมผัสอาหาร</label><label class="chk"><input type="checkbox" name="vs"> ให้ช่างเข้าวัดหน้างาน</label></div>
+    <p class="err" id="er" role="alert"></p>
+    <button class="btn r" type="submit" style="width:100%;justify-content:center">ส่งขอใบเสนอราคา</button>
+    <div class="ok" id="ok" aria-live="polite"><b>ส่งแล้ว (ตัวอย่าง)</b> · ระบบจะส่งข้อความนี้เข้า LINE ฝ่ายขาย
+     <div class="lm" id="lm"></div>
+    </div>
+   </form>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="w fg">
+  <div><span class="mk">TBK</span><p class="ab2">บริษัท ไทยบรัชกิจ จำกัด<br>ผู้ผลิตแปรงอุตสาหกรรม ปะเก็น ฉนวน และวาล์ว สำหรับโรงงานในภาคกลางและภาคตะวันออก</p></div>
+  <div><h4>ติดต่อ</h4><ul><li>ฝ่ายขาย 081-246-7710</li><li>ชลบุรี 082-519-3364</li><li>สมุทรปราการ 089-730-2185</li><li>LINE: @tbkbrush (สมมติ)</li></ul></div>
+  <div><h4>สินค้า</h4><ul><li><a href="#products" data-q="แปรง">แปรงอุตสาหกรรม</a></li><li><a href="#products" data-q="ปะเก็น">ปะเก็นและซีล</a></li><li><a href="#products" data-q="วาล์ว">วาล์วและหน้าแปลน</a></li><li><a href="#products" data-q="ฉนวน">ฉนวนกันความร้อน</a></li><li><a href="#products" data-q="สายพาน">สายพานและใบปาด</a></li></ul></div>
+  <div><h4>พื้นที่จัดส่งฟรี</h4><ul><li>กรุงเทพฯ และปริมณฑล</li><li>ชลบุรี · ระยอง</li><li>สมุทรปราการ · ฉะเชิงเทรา</li><li>ต่างจังหวัด ส่งขนส่งเอกชน</li></ul></div>
+ </div>
+ <div class="w fb"><span>© 2026 ไทยบรัชกิจ (ชื่อสมมติ) · ภาพจาก Pexels และวิดีโอจาก Mixkit</span><span>เว็บไซต์ตัวอย่างโดยทีม SBL</span></div>
+</footer>
+
+<div class="fab"><span>ติดต่อเรา</span><a href="#rfq" aria-label="ติดต่อเรา"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C6.5 3 2 6.6 2 11c0 2.5 1.4 4.7 3.7 6.2L5 21l4-2.2c1 .2 2 .3 3 .3 5.5 0 10-3.6 10-8S17.5 3 12 3z"/></svg></a></div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),2600)};
+
+/* products */
+const P=[
+ ['c-wheel','brush','แปรงอุตสาหกรรม Industrial Brushes','Roller brush · Strip brush · Wire brush · Wheel brush','แปรง ลวด ไนลอน ล้อ'],
+ ['c-roll','brush','แปรงลูกกลิ้ง แปรงล้างสายพาน','Conveyor roller brush · Belt cleaning brush','แปรง ลูกกลิ้ง สายพาน'],
+ ['c-sweep','brush','แปรงรถกวาด แปรงจานกวาดพื้น','Disc sweeper brush · Road sweeper brush','แปรง กวาด รถกวาด'],
+ ['c-hand','brush','แปรงมือ แปรงขนธรรมชาติ เกรดอาหาร','Hand brush · Natural bristle · Food grade','แปรง มือ อาหาร ขนม้า'],
+ ['c-gasket','seal','ปะเก็น สไปรอลวาวด์ แพคกิ้งซีล','Gasket · Spiral wound · Gland packing','ปะเก็น ซีล แพคกิ้ง'],
+ ['c-valve','flow','วาล์วประตูน้ำ เกทวาล์ว','Gate valve · Butterfly valve · Check valve','วาล์ว ประตูน้ำ'],
+ ['c-gate','flow','หน้าแปลน วาล์ว และฟิตติ้ง','Flange · Valve · Fitting','วาล์ว หน้าแปลน ฟิตติ้ง ท่อ'],
+ ['c-hose','flow','ท่ออ่อนสแตนเลส ท่อยางทนความร้อน','Flexible hose · Braided hose · Heat resistant','ท่อ ท่ออ่อน สายยาง'],
+ ['c-ins','mro','ฉนวนกันความร้อน หุ้มท่อไอน้ำ','Ceramic fiber · Fiberglass · Pipe lagging','ฉนวน ความร้อน หุ้มท่อ'],
+ ['c-belt','mro','สายพาน ใบปาดสายพาน','V-belt · Belt cleaner · Scraper','สายพาน ใบปาด'],
+ ['c-roller','mro','งานหล่อลูกกลิ้งยาง และแผ่นยาง','Rubber coated roller · Rubber sheet','ลูกกลิ้ง ยาง หุ้มยาง']
+];
+const pg=$('#pg');
+pg.innerHTML=P.map((p,i)=>`<article class="card rv" data-c="${p[1]}" data-k="${(p[2]+' '+p[3]+' '+p[4]).toLowerCase()}"><img src="img/${p[0]}.jpg" alt="${p[2]}" loading="lazy"><span class="wm">TBK</span><div class="cp"><div><h3>${p[2]}</h3><small>${p[3]}</small></div><button class="add" type="button" data-i="${i}">+ ขอราคา</button></div></article>`).join('');
+let cat='all',q='';
+function apply(){
+ let n=0;
+ $$('.card').forEach(c=>{const ok=(cat==='all'||c.dataset.c===cat)&&(!q||c.dataset.k.includes(q));c.classList.toggle('hide',!ok);if(ok){n++;c.classList.add('in')}});
+ $('#emp').style.display=n?'none':'block';
+ $('#qn').innerHTML=q?`ผลการค้นหา “${q.replace(/[<>&]/g,'')}” · ${n} หมวด · <a href="#products" id="qc" style="color:var(--steel);text-decoration:underline">ล้างคำค้น</a>`:'';
+ const qc=$('#qc');if(qc)qc.onclick=e=>{e.preventDefault();$('#fl [data-c=all]').click()};
+}
+$('#fl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$$('#fl button').forEach(x=>x.classList.toggle('on',x===b));cat=b.dataset.c;q='';$$('[data-s] input').forEach(i=>i.value='');apply()});
+function search(v){q=v.trim().toLowerCase();cat='all';$$('#fl button').forEach(x=>x.classList.toggle('on',x.dataset.c==='all'));apply();$('#mm').classList.remove('open');$('#mb').setAttribute('aria-expanded','false');$('#products').scrollIntoView()}
+$$('[data-s]').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();search(f.querySelector('input').value)}));
+$$('[data-q]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();search(a.dataset.q)}));
+$$('[data-go]').forEach(f=>f.addEventListener('click',()=>search(f.dataset.go)));
+
+/* rfq picks */
+const pick=new Set();
+function drawPick(){
+ const pk=$('#pk');
+ pk.innerHTML=pick.size?[...pick].map(i=>`<button type="button" data-i="${i}">${P[i][2].split(' ').slice(0,2).join(' ')} <i aria-hidden="true">×</i></button>`).join(''):'<span class="ph0">ยังไม่ได้เลือก กด “ขอราคา” ที่การ์ดสินค้า</span>';
+ $$('.card .add').forEach(b=>{const on=pick.has(+b.dataset.i);b.classList.toggle('in',on);b.textContent=on?'✓ เลือกแล้ว':'+ ขอราคา'});
+}
+pg.addEventListener('click',e=>{const b=e.target.closest('.add');if(!b)return;const i=+b.dataset.i;if(pick.has(i)){pick.delete(i)}else{pick.add(i);toast('เพิ่ม “'+P[i][2].split(' ').slice(0,2).join(' ')+'” ในใบขอราคาแล้ว')}drawPick()});
+$('#pk').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pick.delete(+b.dataset.i);drawPick()});
+
+/* branch links pick branch */
+$$('[data-br]').forEach(a=>a.addEventListener('click',()=>{$('#bsel').selectedIndex=+a.dataset.br;$$('.brg article').forEach((x,i)=>x.classList.toggle('hl',i==a.dataset.br))}));
+
+/* form */
+$('#rf').addEventListener('submit',e=>{
+ e.preventDefault();const f=e.target,er=$('#er');
+ const n=f.n.value.trim(),p=f.p.value.replace(/\D/g,'');
+ if(!n){er.textContent='กรุณากรอกชื่อผู้ติดต่อ';f.n.focus();return}
+ if(p.length<9||p.length>10){er.textContent='กรุณากรอกเบอร์โทรให้ครบ 9–10 หลัก';f.p.focus();return}
+ if(!pick.size&&!f.d.value.trim()){er.textContent='เลือกสินค้าอย่างน้อย 1 รายการ หรือพิมพ์รายละเอียดที่ต้องการ';return}
+ er.textContent='';
+ const items=[...pick].map(i=>'• '+P[i][2]).join('\n');
+ const ref='RFQ-'+(6900+Math.floor(Math.random()*90));
+ $('#lm').textContent=`[ขอใบเสนอราคาใหม่] ${ref}
+คุณ${n.replace(/^คุณ/,'')}${f.co.value.trim()?' · '+f.co.value.trim():''}
+โทร ${f.p.value.trim()}
+สาขา: ${f.b.value}
+${items||'• (ไม่ได้เลือกจากการ์ด)'}${f.d.value.trim()?'\nรายละเอียด: '+f.d.value.trim():''}${f.fg.checked?'\n— ต้องการเกรดสัมผัสอาหาร':''}${f.vs.checked?'\n— ขอนัดช่างวัดหน้างาน':''}
+ตอบกลับลูกค้าภายใน 24 ชม.`;
+ $('#ok').classList.add('show');$('#ok').scrollIntoView({block:'nearest'});
+});
+
+/* header, menu */
+const mb=$('#mb'),mm=$('#mm');
+mb.addEventListener('click',()=>{const o=mm.classList.toggle('open');mb.setAttribute('aria-expanded',o)});
+mm.addEventListener('click',e=>{if(e.target.tagName==='A'){mm.classList.remove('open');mb.setAttribute('aria-expanded','false')}});
+const hd=$('#hd'),links=$$('nav.mn a'),secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+addEventListener('scroll',()=>{hd.classList.toggle('sc',scrollY>40);let cur=0;secs.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<160)cur=i});links.forEach((a,i)=>a.classList.toggle('on',i===cur))},{passive:true});
+
+/* hero video toggle */
+const hv=$('#hv'),vt=$('#vt');
+vt.addEventListener('click',()=>{if(hv.paused){hv.play();vt.innerHTML='<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>';vt.setAttribute('aria-label','หยุดวิดีโอ')}else{hv.pause();vt.innerHTML='<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg>';vt.setAttribute('aria-label','เล่นวิดีโอ')}});
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){hv.removeAttribute('autoplay');hv.pause()}
+
+/* reel */
+const rb=$('#rbox'),rv=$('#rv');
+const playReel=()=>{if(rb.classList.contains('play'))return;rb.classList.add('play');rv.play().catch(()=>{})};
+rb.addEventListener('click',playReel);rb.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();playReel()}});
+
+/* reveal + counters */
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);x.target.querySelectorAll('[data-n]').forEach(count)}}),{threshold:.15});
+$$('.rv').forEach(e=>io.observe(e));
+function count(el){const t=+el.dataset.n,d=1400,s=performance.now();const f=n=>{const k=Math.min(1,(n-s)/d);el.textContent=Math.round(t*(1-Math.pow(1-k,3))).toLocaleString('en-US');if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+})();
+</script>
+</body>
+</html>

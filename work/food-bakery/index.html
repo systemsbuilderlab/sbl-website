@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marigold Bakery · เบเกอรี่อบสดทุกวัน สั่งออนไลน์</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;500;700&family=Prompt:wght@300;400;500&family=Cormorant+Garamond:ital,wght@1,500&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#c9a227;--gold2:#e6c65c;--ink:#222;--muted:#6b6b6b;--bg:#f5f5f3;--line:#e6e2d6}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{font-family:"Arimo","Prompt",sans-serif;color:var(--ink);background:#fff;font-size:16px;line-height:1.6;overflow-x:clip}
+.th{font-family:"Prompt",sans-serif;font-weight:300}
+img,video{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.wrap{max-width:1140px;margin:0 auto;padding:0 28px}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.demo{background:#222;color:#ddd;font-size:13px;text-align:center;padding:6px 16px;height:32px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:"Prompt"}
+.demo b{color:#fff;font-weight:500}
+
+/* header */
+header{position:sticky;top:0;z-index:50;background:#fff;box-shadow:0 1px 0 var(--line)}
+.hd{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:82px;gap:24px}
+.hd nav{display:flex;gap:34px;font-weight:700;font-size:13px}
+.hd nav.l{justify-content:flex-end}
+.hd nav a:hover{color:var(--gold)}
+.logo{text-align:center;line-height:1;color:var(--gold)}
+.logo b{display:block;font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:500;font-size:40px;letter-spacing:.01em}
+.logo small{display:block;font-size:9px;letter-spacing:.34em;margin-top:6px}
+.hr{display:flex;align-items:center;gap:22px;justify-content:space-between}
+.flags{display:flex;gap:6px;font-size:11px;font-weight:700}
+.flags span{border:1px solid var(--line);padding:2px 6px;border-radius:3px}
+.flags span.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.cartbtn{position:relative;display:inline-flex;align-items:center;gap:8px;background:var(--gold);color:#fff;border-radius:99px;padding:9px 18px;font-weight:700;font-size:13px}
+.cartbtn svg{width:18px;height:18px}
+.cartbtn i{font-style:normal;background:#fff;color:var(--gold);border-radius:99px;min-width:22px;height:22px;display:grid;place-items:center;font-size:12px;padding:0 6px}
+.cartbtn.bump{animation:bump .4s}
+@keyframes bump{50%{transform:scale(1.12)}}
+.mb{display:none}
+
+/* hero */
+.hero{position:relative;height:min(78vh,720px);min-height:420px;overflow:hidden;background:#eee}
+.hero video,.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.35),rgba(0,0,0,0) 45%)}
+.wm{position:absolute;right:6%;bottom:9%;z-index:2;color:var(--gold2);text-align:right;line-height:1}
+.wm b{display:block;font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:500;font-size:clamp(36px,4vw,56px)}
+.wm small{display:block;font-family:"Prompt";color:#fff;font-size:15px;margin-top:8px}
+.hero .ord{position:absolute;left:6%;bottom:9%;z-index:2;background:#fff;color:var(--ink);padding:14px 26px;border-radius:99px;font-weight:700;font-size:14px;display:inline-flex;gap:10px;align-items:center}
+.hero .ord:hover{background:var(--gold);color:#fff}
+
+/* products */
+.prod{background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.008' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='600' height='600' filter='url(%23n)'/%3E%3C/svg%3E");padding:80px 0 90px}
+h2{text-align:center;font-size:34px;font-weight:700;margin-bottom:40px}
+h2 small{display:block;font-family:"Prompt";font-weight:300;font-size:16px;color:var(--muted);margin-top:6px}
+.pg{display:grid;grid-template-columns:repeat(5,1fr);gap:22px}
+.pg a{text-align:center;display:block}
+.pg img{width:100%;aspect-ratio:1;object-fit:cover;transition:transform .5s,box-shadow .5s}
+.pg a:hover img{transform:translateY(-6px);box-shadow:0 14px 28px rgba(0,0,0,.12)}
+.pg h3{color:var(--gold);font-size:21px;font-weight:500;margin:14px 0 6px;line-height:1.2}
+.pg p{font-family:"Prompt";font-weight:300;font-size:13.5px;color:#555;max-width:180px;margin:0 auto}
+
+/* shop */
+.shop{padding:90px 0}
+.tabs{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:-12px 0 36px}
+.tabs button{border:1px solid var(--line);border-radius:99px;padding:8px 20px;font-family:"Prompt";font-size:14px}
+.tabs button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.sg{display:grid;grid-template-columns:repeat(4,1fr);gap:26px}
+.it{display:flex;flex-direction:column}
+.it[hidden]{display:none}
+.it .ph{position:relative;overflow:hidden;background:var(--bg)}
+.it img{width:100%;aspect-ratio:4/5;object-fit:cover;transition:transform .6s}
+.it:hover img{transform:scale(1.04)}
+.tag{position:absolute;left:10px;top:10px;background:#fff;font-size:11px;font-weight:700;padding:4px 10px;border-radius:99px}
+.tag.hot{background:var(--gold);color:#fff}
+.it h4{font-family:"Prompt";font-weight:400;font-size:16px;margin:12px 0 2px}
+.it .en{font-size:12px;color:var(--muted)}
+.it .row{display:flex;align-items:center;justify-content:space-between;margin-top:10px}
+.it .pr{font-weight:700;font-size:17px}
+.add{border:1px solid var(--ink);border-radius:99px;padding:7px 16px;font-size:13px;font-weight:700;transition:background .2s,color .2s}
+.add:hover{background:var(--ink);color:#fff}
+.add.done{background:var(--gold);border-color:var(--gold);color:#fff}
+.note{display:flex;justify-content:center;flex-wrap:wrap;gap:12px 36px;margin-top:46px;font-family:"Prompt";font-weight:300;color:#555;font-size:14px}
+.note b{font-weight:500;color:var(--ink)}
+
+/* branches */
+.br{display:grid;grid-template-columns:1.1fr 1fr;min-height:420px;background:var(--bg)}
+.br img{width:100%;height:100%;object-fit:cover}
+.br div{padding:70px 8%;display:flex;flex-direction:column;justify-content:center}
+.br h2{text-align:left;margin-bottom:16px}
+.br ul{list-style:none;font-family:"Prompt";font-weight:300}
+.br li{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid var(--line)}
+.br li span{color:var(--muted);white-space:nowrap}
+
+/* cart */
+.ov{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.4);opacity:0;pointer-events:none;transition:opacity .3s}
+.ov.open{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(420px,100vw);z-index:81;background:#fff;transform:translateX(100%);transition:transform .45s cubic-bezier(.22,.8,.24,1);display:flex;flex-direction:column}
+.drawer.open{transform:none}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:22px 24px;border-bottom:1px solid var(--line)}
+.dh b{font-size:18px}
+.dh button{font-size:28px;line-height:1}
+.lines{flex:1;overflow:auto;padding:8px 24px}
+.ln{display:grid;grid-template-columns:64px 1fr auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.ln img{width:64px;height:64px;object-fit:cover}
+.ln b{display:block;font-family:"Prompt";font-weight:400;font-size:15px}
+.ln small{color:var(--muted)}
+.qty{display:flex;align-items:center;gap:8px}
+.qty button{width:26px;height:26px;border:1px solid var(--line);border-radius:50%}
+.empty{padding:40px 0;text-align:center;color:var(--muted);font-family:"Prompt"}
+.df{padding:20px 24px 26px;border-top:1px solid var(--line);font-family:"Prompt"}
+.df .t{display:flex;justify-content:space-between;margin-bottom:6px;font-size:15px}
+.df .t.big{font-size:19px;font-weight:500}
+.df label{display:block;font-size:13px;color:var(--muted);margin:10px 0 4px}
+.df select,.df input{width:100%;font:inherit;font-size:15px;border:1px solid var(--line);border-radius:8px;padding:9px 12px}
+.pay{width:100%;margin-top:16px;background:var(--ink);color:#fff;border-radius:99px;padding:14px;font-weight:500;font-size:16px}
+.pay:disabled{opacity:.35;cursor:not-allowed}
+.ok{display:none;padding:24px;font-family:"Prompt";text-align:center}
+.ok.show{display:block}
+.qr{width:180px;height:180px;margin:14px auto;border:8px solid #fff;outline:1px solid var(--line);background:
+ repeating-linear-gradient(90deg,#111 0 6px,#fff 6px 12px),repeating-linear-gradient(0deg,#111 0 6px,#fff 6px 12px);background-blend-mode:difference;position:relative}
+.qr::after{content:"PromptPay";position:absolute;inset:auto 0 -30px;font-size:12px;color:#1a3d7c;font-weight:700}
+.lm{margin-top:40px;text-align:left;background:#f7f7f5;border-left:4px solid #06C755;border-radius:8px;padding:12px 14px;font-size:13px;white-space:pre-line}
+
+footer{border-top:3px solid var(--gold);text-align:center;padding:40px 20px 30px;font-size:12px;color:#444}
+footer b{display:block;font-size:14px}
+footer .tg{font-weight:700;font-size:11px;margin:4px 0 16px}
+.soc{display:flex;justify-content:center;gap:8px;margin:8px 0 16px}
+.soc span{width:26px;height:26px;border-radius:5px;display:grid;place-items:center;color:#fff;font-size:12px;font-weight:700}
+footer p{margin-top:4px}
+
+.rv{opacity:0;transform:translateY(30px);transition:opacity .9s,transform .9s}
+.rv.in{opacity:1;transform:none}
+
+@media (max-width:980px){
+  .hd{grid-template-columns:auto 1fr auto}
+  .hd nav{display:none}
+  .mb{display:block;font-size:24px}
+  .hr .flags{display:none}
+  .pg{grid-template-columns:repeat(3,1fr)}
+  .sg{grid-template-columns:repeat(2,1fr)}
+  .br{grid-template-columns:1fr}
+  .br img{height:280px}
+}
+@media (max-width:600px){
+  .wrap{padding:0 18px}
+  .hd{height:70px}
+  .logo b{font-size:32px}
+  .cartbtn span{display:none}
+  .pg{grid-template-columns:1fr 1fr}
+  .pg a:last-child{grid-column:span 2}
+  .pg a:last-child img{aspect-ratio:2/1}
+  .sg{gap:16px}
+  .add{padding:6px 10px;font-size:12px}
+  .wm{right:18px;bottom:96px}
+  .hero .ord{left:18px;bottom:26px}
+  .br div{padding:50px 20px}
+}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+<div class="demo">เว็บไซต์ตัวอย่างโดย <b>ทีม SBL</b> · ข้อมูลสมมติ · ตะกร้าและการชำระเงินเป็นตัวอย่าง</div>
+
+<header>
+  <div class="wrap hd">
+    <nav class="l" aria-label="เมนูซ้าย"><a href="#about">About Us</a><a href="#products">Products</a><a href="#branches">Branches</a></nav>
+    <a class="logo" href="#top"><b>Marigold</b><small>BAKERY</small></a>
+    <div class="hr">
+      <nav aria-label="เมนูขวา"><a href="#shop">Order Online</a><a href="#branches">Contact Us</a></nav>
+      <div class="flags"><span class="on">TH</span><span>EN</span></div>
+      <button class="cartbtn" id="cb" aria-label="เปิดตะกร้า"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 7h14l-1.5 12h-11zM9 7a3 3 0 0 1 6 0"/></svg><span>ตะกร้า</span><i id="cn">0</i></button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <img src="img/hero.jpg" alt="">
+    <video autoplay muted loop playsinline poster="img/hero.jpg"><source src="img/hero.mp4" type="video/mp4"></video>
+    <a class="ord" href="#shop">สั่งออนไลน์ รับเองหรือส่งถึงบ้าน →</a>
+    <div class="wm"><b>Marigold Bakery</b><small>อบใหม่ทุกเช้า ทีละชิ้น ด้วยเนยสดแท้</small></div>
+  </section>
+
+  <section class="prod" id="products">
+    <div class="wrap">
+      <h2 class="rv">Our Products<small>ขนมอบของเรา</small></h2>
+      <div class="pg" id="about">
+        <a class="rv" href="#shop" data-go="pastry"><img src="img/tart.jpg" alt="ทาร์ตผลไม้"><h3>Marigold Pastry</h3><p>ทาร์ตไข่และพายสูตรฮ่องกง อบใหม่ทุก 2 ชั่วโมง ไม่ใช้เนยเทียม</p></a>
+        <a class="rv" href="#shop" data-go="box"><img src="img/box.jpg" alt="กล่องสแน็กบ็อกซ์"><h3>Snack Box</h3><p>ชุดขนมสำหรับประชุมและงานเลี้ยง สั่งขั้นต่ำ 20 กล่อง</p></a>
+        <a class="rv" href="#shop" data-go="gift"><img src="img/gift.jpg" alt="กล่องของขวัญขนม"><h3>Gift Set</h3><p>กล่องของขวัญพร้อมการ์ดเขียนข้อความ สำหรับทุกเทศกาล</p></a>
+        <a class="rv" href="#shop" data-go="bread"><img src="img/croissants.jpg" alt="ครัวซองต์"><h3>Croissant &amp; Bread</h3><p>ครัวซองต์เนยฝรั่งเศส พับแป้ง 27 ชั้น หมักแป้ง 48 ชั่วโมง</p></a>
+        <a class="rv" href="#branches"><img src="img/display.jpg" alt="ตู้ขนมหน้าร้าน"><h3>Branches</h3><p>12 สาขาทั่วกรุงเทพฯ และปริมณฑล รับสินค้าเองได้ทุกสาขา</p></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="shop" id="shop">
+    <div class="wrap">
+      <h2 class="rv">Order Online<small>สั่งก่อน 14:00 ส่งภายในวัน · ขั้นต่ำ 300 บาท</small></h2>
+      <div class="tabs" id="tabs"><button class="on" data-f="all">ทั้งหมด</button><button data-f="pastry">พาย &amp; ทาร์ต</button><button data-f="bread">ครัวซองต์ &amp; ขนมปัง</button><button data-f="box">สแน็กบ็อกซ์</button><button data-f="gift">ของขวัญ</button></div>
+      <div class="sg" id="sg"></div>
+      <div class="note"><span><b>ส่งฟรี</b> เมื่อสั่งครบ 800 บาท</span><span><b>ชำระด้วย</b> พร้อมเพย์ · บัตร</span><span><b>รับเองที่สาขา</b> ไม่มีค่าส่ง</span><span><b>ออเดอร์แจ้งเข้า LINE</b> ร้านยืนยันใน 10 นาที</span></div>
+    </div>
+  </section>
+
+  <section class="br" id="branches">
+    <img src="img/croissant.jpg" alt="ครัวซองต์อบใหม่">
+    <div>
+      <h2>Branches</h2>
+      <ul>
+        <li>สาขาสุขุมวิท 39<span>07:00–20:00</span></li>
+        <li>สาขาอารีย์<span>07:00–19:00</span></li>
+        <li>สาขาบางนา<span>08:00–20:00</span></li>
+        <li>สาขานนทบุรี<span>08:00–20:00</span></li>
+        <li>และอีก 8 สาขา<span>ดูทั้งหมด ›</span></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <b>Marigold Bakery</b>
+  <p class="tg">Baked fresh, one piece at a time.</p>
+  <b style="font-size:12px">Follow Us</b>
+  <div class="soc" aria-hidden="true"><span style="background:#3b5998">f</span><span style="background:#c13584">ig</span><span style="background:#06C755">L</span></div>
+  <p>LINE @marigoldbakery · โทร 08x-xxx-xxxx</p>
+  <p>© Marigold Bakery (ชื่อสมมติ) · เว็บไซต์ตัวอย่างโดยทีม SBL · ภาพจาก Pexels และวิดีโอจาก Mixkit</p>
+</footer>
+
+<div class="ov" id="ov"></div>
+<aside class="drawer" id="dr" aria-label="ตะกร้าสินค้า" aria-hidden="true">
+  <div class="dh"><b>ตะกร้าของคุณ</b><button id="dx" aria-label="ปิดตะกร้า">×</button></div>
+  <div class="lines" id="lines"></div>
+  <div class="df" id="df">
+    <div class="t"><span>ค่าสินค้า</span><span id="sub">฿0</span></div>
+    <div class="t"><span>ค่าส่ง</span><span id="ship">฿0</span></div>
+    <div class="t big"><span>รวม</span><span id="tot">฿0</span></div>
+    <label for="how">รับสินค้า</label><select id="how"><option value="d">ส่งถึงบ้าน (฿60 · ฟรีเมื่อครบ ฿800)</option><option value="p">รับเองที่สาขาสุขุมวิท 39</option></select>
+    <label for="when">วันที่ต้องการ</label><input type="date" id="when">
+    <button class="pay" id="pay" disabled>ชำระด้วยพร้อมเพย์</button>
+  </div>
+  <div class="ok" id="ok"><b>สแกนเพื่อชำระ (ตัวอย่าง)</b><div class="qr" aria-hidden="true"></div><p id="okt" style="margin-top:40px"></p><div class="lm" id="lm"></div></div>
+</aside>
+
+<script>
+const P=[
+ {id:1,c:'pastry',n:'ทาร์ตผลไม้สด',e:'Fruit tart',p:120,img:'tart',t:'ขายดี'},
+ {id:2,c:'pastry',n:'ทาร์ตไข่ ถาด 12 ชิ้น',e:'Egg tart · 12 pcs',p:480,img:'tarts'},
+ {id:3,c:'pastry',n:'พายไก่ซอสครีม',e:'Chicken pie',p:65,img:'chickenpie',t:'ใหม่'},
+ {id:4,c:'pastry',n:'พายสับปะรด',e:'Pineapple pie · ชิ้นใหญ่',p:95,img:'pie'},
+ {id:5,c:'bread',n:'ครัวซองต์เนยสด',e:'Butter croissant',p:75,img:'croissant',t:'ขายดี'},
+ {id:6,c:'bread',n:'พัฟชีสมะเขือเทศ',e:'Tomato cheese puff',p:85,img:'danish'},
+ {id:7,c:'bread',n:'ครัวซองต์ อัลมอนด์',e:'Almond croissant',p:95,img:'puff'},
+ {id:8,c:'box',n:'สแน็กบ็อกซ์ ชุด A',e:'ขนม 2 + น้ำ 1 · ขั้นต่ำ 20',p:55,img:'box'},
+ {id:9,c:'gift',n:'กล่องของขวัญ คุกกี้รวม',e:'Gift box · 16 ชิ้น',p:590,img:'gift',t:'พร้อมการ์ด'},
+ {id:10,c:'box',n:'ชุดเบรกประชุม',e:'Croissant + tart · ขั้นต่ำ 20',p:89,img:'croissants'}];
+const sg=document.getElementById('sg'),cart={};
+sg.innerHTML=P.map(x=>`<article class="it" data-c="${x.c}"><div class="ph"><img src="img/${x.img}.jpg" alt="${x.n}" loading="lazy">${x.t?`<span class="tag ${x.t==='ขายดี'?'hot':''}">${x.t}</span>`:''}</div><h4>${x.n}</h4><span class="en">${x.e}</span><div class="row"><span class="pr">฿${x.p}</span><button class="add" data-id="${x.id}">+ ใส่ตะกร้า</button></div></article>`).join('');
+const fmt=n=>'฿'+n.toLocaleString();
+const filt=f=>{document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.f===f));sg.querySelectorAll('.it').forEach(i=>i.hidden=!(f==='all'||i.dataset.c===f))};
+document.getElementById('tabs').onclick=e=>{const b=e.target.closest('button');if(b)filt(b.dataset.f)};
+document.querySelectorAll('[data-go]').forEach(a=>a.addEventListener('click',()=>filt(a.dataset.go)));
+const render=()=>{
+  const ids=Object.keys(cart).filter(k=>cart[k]>0),L=document.getElementById('lines');
+  let sub=0,n=0;ids.forEach(k=>{const x=P.find(p=>p.id==k);sub+=x.p*cart[k];n+=cart[k]});
+  document.getElementById('cn').textContent=n;
+  L.innerHTML=ids.length?ids.map(k=>{const x=P.find(p=>p.id==k);return `<div class="ln"><img src="img/${x.img}.jpg" alt=""><div><b>${x.n}</b><small>${fmt(x.p)}</small></div><div class="qty"><button data-q="-1" data-id="${k}" aria-label="ลด">−</button>${cart[k]}<button data-q="1" data-id="${k}" aria-label="เพิ่ม">+</button></div></div>`}).join(''):'<p class="empty">ยังไม่มีสินค้าในตะกร้า</p>';
+  const ship=document.getElementById('how').value==='p'||sub>=800||sub===0?0:60;
+  document.getElementById('sub').textContent=fmt(sub);document.getElementById('ship').textContent=fmt(ship);document.getElementById('tot').textContent=fmt(sub+ship);
+  document.getElementById('pay').disabled=sub<300;document.getElementById('pay').textContent=sub<300&&sub>0?'ขั้นต่ำ ฿300':'ชำระด้วยพร้อมเพย์';
+  return {sub,ship,ids};
+};
+const ov=document.getElementById('ov'),dr=document.getElementById('dr');
+const open=o=>{ov.classList.toggle('open',o);dr.classList.toggle('open',o);dr.setAttribute('aria-hidden',!o)};
+sg.onclick=e=>{const b=e.target.closest('.add');if(!b)return;cart[b.dataset.id]=(cart[b.dataset.id]||0)+1;render();b.classList.add('done');b.textContent='✓ เพิ่มแล้ว';setTimeout(()=>{b.classList.remove('done');b.textContent='+ ใส่ตะกร้า'},1200);const c=document.getElementById('cb');c.classList.remove('bump');void c.offsetWidth;c.classList.add('bump')};
+document.getElementById('lines').onclick=e=>{const b=e.target.closest('[data-q]');if(!b)return;cart[b.dataset.id]=Math.max(0,cart[b.dataset.id]+(+b.dataset.q));render()};
+document.getElementById('how').onchange=render;
+document.getElementById('cb').onclick=()=>{document.getElementById('ok').classList.remove('show');document.getElementById('df').style.display='';open(true)};
+document.getElementById('dx').onclick=()=>open(false);ov.onclick=()=>open(false);
+addEventListener('keydown',e=>{if(e.key==='Escape')open(false)});
+const w=document.getElementById('when');w.value=new Date(Date.now()+864e5).toISOString().slice(0,10);
+document.getElementById('pay').onclick=()=>{const r=render();const no='MG'+Math.floor(1000+Math.random()*9000);
+  document.getElementById('okt').textContent=`ออเดอร์ ${no} · ยอด ${fmt(r.sub+r.ship)}`;
+  document.getElementById('lm').textContent=`🧾 ออเดอร์ใหม่ ${no}\n`+r.ids.map(k=>{const x=P.find(p=>p.id==k);return `• ${x.n} × ${cart[k]}`}).join('\n')+`\nรับ: ${document.getElementById('how').selectedOptions[0].text.split(' (')[0]} · ${w.value}\nยอด ${fmt(r.sub+r.ship)} · รอชำระพร้อมเพย์`;
+  document.getElementById('df').style.display='none';document.getElementById('ok').classList.add('show')};
+render();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

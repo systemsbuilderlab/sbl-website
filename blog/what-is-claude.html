@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Claude คืออะไร ใช้ทำงานธุรกิจยังไง พร้อมตัวอย่างคำสั่งภาษาไทย | System Builder Lab</title>
+<meta name="description" content="Claude คือ AI ผู้ช่วยจาก Anthropic ที่อ่าน เขียน สรุป และวิเคราะห์งานได้ บทความนี้อธิบายแบบง่าย 10 งานธุรกิจที่ใช้ Claude ได้วันนี้ พร้อมตัวอย่างคำสั่งภาษาไทย วิธีสั่งงานให้ได้ผล และข้อควรระวังเรื่องข้อมูล">
+<link rel="canonical" href="https://systemsbuilderlab.com/blog/what-is-claude">
+
+<link rel="alternate" hreflang="th" href="https://systemsbuilderlab.com/blog/what-is-claude">
+
+<link rel="alternate" hreflang="x-default" href="https://systemsbuilderlab.com/blog/what-is-claude">
+<meta property="og:type" content="article"><meta property="og:image" content="https://systemsbuilderlab.com/assets/blog/photos/what-is-claude.jpg">
+<meta property="og:site_name" content="System Builder Lab">
+<meta property="og:locale" content="th_TH">
+<meta property="og:title" content="Claude คืออะไร ใช้ทำงานธุรกิจยังไง">
+<meta property="og:description" content="Claude คือ AI ผู้ช่วยจาก Anthropic ที่อ่าน เขียน สรุป และวิเคราะห์งานได้ บทความนี้อธิบายแบบง่าย 10 งานธุรกิจที่ใช้ Claude ได้วันนี้ พร้อมตัวอย่างคำสั่งภาษาไทย วิธีสั่งงานให้ได้ผล และข้อควรระวังเรื่องข้อมูล">
+<meta property="og:url" content="https://systemsbuilderlab.com/blog/what-is-claude">
+<meta name="theme-color" content="#fafafc">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="preload" href="../assets/fonts/noto-sans-thai-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css?v=45cf0f13">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"Claude คืออะไร ใช้ทำงานธุรกิจยังไง","description":"Claude คือ AI ผู้ช่วยจาก Anthropic ที่อ่าน เขียน สรุป และวิเคราะห์งานได้ บทความนี้อธิบายแบบง่าย 10 งานธุรกิจที่ใช้ Claude ได้วันนี้ พร้อมตัวอย่างคำสั่งภาษาไทย วิธีสั่งงานให้ได้ผล และข้อควรระวังเรื่องข้อมูล","inLanguage":"th","mainEntityOfPage":"https://systemsbuilderlab.com/blog/what-is-claude","image":"https://systemsbuilderlab.com/assets/blog/photos/what-is-claude.jpg","datePublished":"2026-12-17","dateModified":"2026-12-17","articleSection":"ใช้ AI ในงาน","keywords":"Claude คืออะไร, Claude AI, วิธีใช้ Claude, AI ทำงาน, AI สำหรับ SME, prompt ภาษาไทย","author":{"@type":"Organization","name":"System Builder Lab","url":"https://systemsbuilderlab.com/"},"publisher":{"@id":"https://systemsbuilderlab.com/#org"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"หน้าแรก","item":"https://systemsbuilderlab.com/"},{"@type":"ListItem","position":2,"name":"บล็อก","item":"https://systemsbuilderlab.com/blog/"},{"@type":"ListItem","position":3,"name":"Claude คืออะไร ใช้ทำงานธุรกิจยังไง","item":"https://systemsbuilderlab.com/blog/what-is-claude"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Claude ใช้ภาษาไทยได้ไหม","acceptedAnswer":{"@type":"Answer","text":"ได้ พิมพ์ถามและสั่งงานเป็นภาษาไทยได้เลย และให้ตอบเป็นภาษาไทยได้ ถ้าคำตอบยังแข็ง ๆ ให้บอกว่า \"เขียนแบบคนไทยคุยกัน\" หรือยกตัวอย่างน้ำเสียงที่อยากได้"}},{"@type":"Question","name":"Claude ใช้ฟรีได้ไหม","acceptedAnswer":{"@type":"Answer","text":"มีแบบฟรีให้ลองใช้ และมีแบบเสียเงินที่ใช้ได้มากขึ้นและมีความสามารถเพิ่ม ราคาและเงื่อนไขเปลี่ยนได้ ดูข้อมูลล่าสุดที่ claude.ai"}},{"@type":"Question","name":"ต้องเก่งคอมพิวเตอร์ไหมถึงจะใช้ได้","acceptedAnswer":{"@type":"Answer","text":"ไม่ต้อง ถ้าพิมพ์แชท LINE ได้ ก็ใช้ Claude ได้ สิ่งที่ต้องฝึกคือการบอกบริบทให้ชัด ซึ่งฝึกได้จากการใช้กับงานจริงทุกวัน"}},{"@type":"Question","name":"Claude จะมาแทนพนักงานไหม","acceptedAnswer":{"@type":"Answer","text":"ในงานของ SME ที่เราเห็น Claude ช่วยให้คนในทีมทำงานเร็วขึ้น โดยเฉพาะงานเขียนและงานเอกสาร แต่ยังต้องมีคนตัดสินใจ ตรวจทาน และดูแลลูกค้า"}}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">ข้ามไปเนื้อหา</a>
+<div class="preview-bar" role="note"><b>Preview v6</b> · ข้อความพื้นเหลือง <span class="tbc">แบบนี้</span> ต้องยืนยันก่อนขึ้นเว็บจริง</div>
+<header class="gnav">
+  <nav class="gnav-in" aria-label="เมนูหลัก">
+    <ul class="gnav-list">
+      <li class="logo"><a class="gnav-link gnav-logo" href="../index.html" aria-label="System Builder Lab"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M23 9.5H13.3a3.25 3.25 0 0 0 0 6.5h5.4a3.25 3.25 0 0 1 0 6.5H9" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/></svg><span class="wm" aria-hidden="true">System Builder Lab</span></a></li>
+      <li class="d"><a class="gnav-link" href="../services/consulting.html">ที่ปรึกษา</a></li><li class="d"><a class="gnav-link" href="../workshop.html" data-fly="fly-learn" aria-expanded="false" aria-controls="fly-learn">เวิร์กช็อป Claude</a></li><li class="d"><a class="gnav-link" href="../services/database.html" data-fly="fly-services" aria-expanded="false" aria-controls="fly-services">ระบบหลังบ้าน</a></li><li class="d"><a class="gnav-link" href="../services/automation.html" data-fly="fly-services" aria-expanded="false" aria-controls="fly-services">ระบบอัตโนมัติ</a></li><li class="d"><a class="gnav-link" href="../services/website.html" data-fly="fly-services" aria-expanded="false" aria-controls="fly-services">เว็บไซต์</a></li><li class="d"><a class="gnav-link" href="../services/server.html" data-fly="fly-services" aria-expanded="false" aria-controls="fly-services">เซิร์ฟเวอร์</a></li><li class="d"><a class="gnav-link" href="../blog/index.html" data-fly="fly-learn" aria-expanded="false" aria-controls="fly-learn">บล็อก</a></li><li class="d"><a class="gnav-link" href="../about.html">เกี่ยวกับเรา</a></li><li class="d"><a class="gnav-link" href="../contact.html">ติดต่อ</a></li>
+      <li class="d"><a class="gnav-link gnav-lang" href="../en/blog/index.html" hreflang="en" lang="en" aria-label="English version"><b>TH</b>&nbsp;/&nbsp;EN</a></li>
+      <li><a class="gnav-link gnav-icon" href="../contact.html" aria-label="คุยทาง LINE"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.2c3.5 0 6.3 2.2 6.3 5s-2.8 5-6.3 5c-.6 0-1.2-.1-1.8-.2L3 13.6l.8-2.6C2.5 10 1.7 8.7 1.7 7.2c0-2.8 2.8-5 6.3-5z" stroke-linejoin="round"/></svg></a></li>
+      <li><button class="gnav-link gnav-burger" aria-label="เปิดเมนู" aria-expanded="false" aria-controls="mnav"><span></span></button></li>
+    </ul>
+  </nav>
+  <div class="flyout" id="fly-services"><div class="flyout-in"><div class="group big"><h3>บริการทั้งหมด</h3><a href="../services/consulting.html">ที่ปรึกษาระบบและ AI</a><a href="../services/database.html">ระบบหลังบ้าน (ฐานข้อมูล)</a><a href="../services/automation.html">ระบบอัตโนมัติและ AI</a><a href="../services/website.html">เว็บไซต์</a><a href="../services/server.html">เซิร์ฟเวอร์ของคุณเอง</a></div><div class="group small"><h3>เลือกบริการ</h3><a href="../services/index.html">บริการทั้งหมด</a><a href="../services/index.html#compare">เปรียบเทียบแพ็กเกจ</a><a href="../about.html#how">วิธีทำงานกับเรา</a><a href="../services/index.html#faq">คำถามที่พบบ่อย</a></div><div class="group small"><h3>ธุรกิจที่เราช่วย</h3><a href="../services/index.html#shop">ร้านค้าออนไลน์</a><a href="../services/index.html#clinic">คลินิกและบริการ</a><a href="../services/index.html#food">ร้านอาหารและคาเฟ่</a><a href="../services/index.html#b2b">ขายส่งและ B2B</a></div></div></div>
+  <div class="flyout" id="fly-learn"><div class="flyout-in"><div class="group big"><h3>เรียนรู้</h3><a href="../workshop.html">เวิร์กช็อป Claude</a><a href="../guides.html">คู่มือฟรี</a><a href="../blog/index.html">บล็อก</a></div><div class="group small"><h3>คู่มือ</h3><a href="../guides/ep1.html">EP1 รู้จัก Claude</a><a href="../guides/ep2.html">EP2 สร้างระบบอัตโนมัติ</a><a href="../guides.html#ep3">EP3 เซิร์ฟเวอร์ของคุณเอง</a></div><div class="group small"><h3>ชุมชน</h3><a href="https://www.facebook.com/systemsbuilderlab">Facebook</a><a href="https://www.tiktok.com/@systemsbuilderlab">TikTok</a></div></div></div>
+</header>
+<div class="curtain" aria-hidden="true"></div>
+<nav class="mnav" id="mnav" aria-label="เมนูมือถือ">
+  <a href="../services/consulting.html">ที่ปรึกษา</a><a href="../workshop.html">เวิร์กช็อป Claude</a><a href="../services/database.html">ระบบหลังบ้าน</a><a href="../services/automation.html">ระบบอัตโนมัติ</a><a href="../services/website.html">เว็บไซต์</a><a href="../services/server.html">เซิร์ฟเวอร์</a><a href="../blog/index.html">บล็อก</a><a href="../about.html">เกี่ยวกับเรา</a><a href="../contact.html">ติดต่อ</a>
+  <h3>คุยทาง LINE</h3><div class="sub"><a href="https://line.me/R/ti/p/@systemsbuilderlab">LINE @systemsbuilderlab</a><a href="../en/blog/index.html" lang="en">English</a></div>
+</nav>
+<div class="po-prog" aria-hidden="true"></div>
+<main id="main">
+  <article>
+    <header class="po-head">
+      <nav class="po-crumb" aria-label="breadcrumb"><a href="../index.html">หน้าแรก</a><span aria-hidden="true">›</span><a href="../blog/index.html">บล็อก</a><span aria-hidden="true">›</span><a href="../blog/index.html#ai">ใช้ AI ในงาน</a></nav>
+      <span class="po-cat">ใช้ AI ในงาน</span>
+      <h1>Claude คืออะไร ใช้ทำงาน<span class="nw">ธุรกิจยังไง</span></h1>
+      <p class="po-lede">Claude เป็น AI ที่คุยภาษาไทยได้ อ่านเอกสารยาว ๆ สรุปให้ ร่างข้อความ และช่วยคิดงานได้ บทความนี้อธิบายแบบไม่ต้องรู้เทคนิค พร้อมตัวอย่างคำสั่งที่เอาไปใช้กับงานของคุณได้เลย</p>
+      <div class="po-meta"><svg class="po-av" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M23 9.5H13.3a3.25 3.25 0 0 0 0 6.5h5.4a3.25 3.25 0 0 1 0 6.5H9" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/></svg><div><b>ทีม System Builder Lab</b><time datetime="2026-12-17">17 ธันวาคม 2569</time> · อ่าน 5 นาที</div></div>
+    </header>
+    <figure class="po-cover"><img src="../assets/blog/photos/what-is-claude.jpg" width="1200" height="630" alt="ผู้หญิงยิ้มขณะทำงานบนแล็ปท็อปที่โต๊ะ" fetchpriority="high"><figcaption>ภาพ: Pexels</figcaption></figure>
+    <div class="po-body">
+      <nav class="po-toc" aria-label="ในบทความนี้"><details open><summary>ในบทความนี้</summary><a href="#what">Claude คืออะไร</a><a href="#vs">Claude ต่างจาก ChatGPT ยังไง</a><a href="#ten">10 งานธุรกิจที่ใช้ Claude ได้วันนี้</a><a href="#prompt">สั่งงานยังไงให้ได้ผลดี</a><a href="#careful">ข้อควรระวัง</a><a href="#next">เริ่มต้นยังไงต่อ</a><a href="#faq">คำถามที่พบบ่อย</a></details></nav>
+      <div class="po-text">
+<div class="po-sum"><b>สรุปใน 30 วินาที</b>
+          <ul>
+            <li>Claude คือ AI ผู้ช่วยจากบริษัท Anthropic ใช้ผ่านเว็บ แอปมือถือ และแอปบนคอมพิวเตอร์ มีทั้งแบบฟรีและแบบเสียเงิน</li>
+            <li>เก่งเรื่องอ่าน เขียน สรุป และคิดเป็นขั้นตอน เหมาะกับงานเอกสาร งานตอบลูกค้า และงานวางแผน</li>
+            <li>ยิ่งบอกบริบทของธุรกิจคุณชัด ผลลัพธ์ยิ่งดี และต้องตรวจทานก่อนใช้จริงทุกครั้ง</li>
+          </ul>
+        </div>
+
+        <h2 id="what">Claude คืออะไร</h2>
+        <p>Claude เป็น AI ผู้ช่วยที่พัฒนาโดย Anthropic บริษัทวิจัย AI จากสหรัฐอเมริกา คุณพิมพ์คุยกับ Claude เหมือนคุยกับผู้ช่วยคนหนึ่ง เป็นภาษาไทยก็ได้ แล้ว Claude จะตอบ เขียน หรือทำงานให้ตามที่สั่ง</p>
+        <p>สิ่งที่ Claude ทำได้ดี:</p>
+        <ul>
+          <li><strong>อ่านเอกสารให้</strong> ส่งไฟล์ PDF สัญญา รายงาน หรือรูปภาพไป แล้วให้สรุปหรือถามคำถามจากเอกสารนั้น</li>
+          <li><strong>เขียนและแก้ข้อความ</strong> โพสต์ อีเมล คำตอบลูกค้า คำอธิบายสินค้า</li>
+          <li><strong>คิดเป็นขั้นตอน</strong> วางแผนงาน แยกงานใหญ่เป็นงานย่อย ช่วยเปรียบเทียบทางเลือก</li>
+          <li><strong>ทำงานกับตัวเลข</strong> อ่านตาราง ช่วยหาแนวโน้ม และอธิบายให้เข้าใจง่าย</li>
+        </ul>
+        <p>เริ่มใช้ได้ที่ <a href="https://claude.ai" rel="noopener">claude.ai</a> หรือดาวน์โหลดแอปบนมือถือ ราคาแบบเสียเงินเปลี่ยนได้ ดูราคาล่าสุดที่เว็บไซต์ของ Claude</p>
+
+        <h2 id="vs">Claude ต่างจาก ChatGPT ยังไง</h2>
+        <p>ทั้งสองเป็น AI ผู้ช่วยที่เก่งพอ ๆ กันในงานทั่วไป และทั้งสองพัฒนาเร็วมาก เราจึงไม่แนะนำให้เลือกจากรีวิวอย่างเดียว วิธีที่ดีที่สุดคือ <strong>ลองงานจริงของคุณกับทั้งสองตัว</strong> แล้วดูว่าตัวไหนตอบตรงใจกว่า</p>
+        <p>จากที่เราใช้ทำงานทุกวัน Claude เหมาะกับงานที่ต้องอ่านเอกสารยาว ๆ งานเขียนที่ต้องการน้ำเสียงเป็นธรรมชาติ และงานที่ต้องคิดหลายขั้นตอน ทีมเราใช้ Claude เป็นเครื่องมือหลักในงานเกือบทั้งหมด</p>
+
+        <h2 id="ten">10 งานธุรกิจที่ใช้ Claude ได้วันนี้</h2>
+        <h3>งานลูกค้า</h3>
+        <ol>
+          <li><strong>ร่างคำตอบลูกค้า</strong> ที่สุภาพและตรงประเด็น โดยเฉพาะเคสที่ตอบยาก</li>
+          <li><strong>ทำคำตอบคำถามที่พบบ่อย</strong> จากแชทเก่า ๆ ให้ทีมใช้ตอบเหมือนกัน</li>
+          <li><strong>สรุปรีวิวลูกค้า</strong> ว่าลูกค้าชอบอะไร บ่นเรื่องอะไรบ่อยที่สุด</li>
+        </ol>
+        <div class="po-prompt"><small>ลองพิมพ์</small>ฉันเปิดร้านเบเกอรี่ส่งออนไลน์ ลูกค้าบ่นว่าเค้กมาถึงแล้วหน้าเละ ช่วยร่างคำตอบที่ขอโทษอย่างจริงใจ เสนอทางแก้ 2 แบบ ให้ลูกค้าเลือก ความยาวไม่เกิน 5 บรรทัด น้ำเสียงเป็นกันเอง</div>
+        <h3>งานเอกสาร</h3>
+        <ol start="4">
+          <li><strong>สรุปเอกสารยาว</strong> เช่น สัญญา ข้อเสนอจากซัพพลายเออร์ หรือรายงาน</li>
+          <li><strong>ร่างใบเสนอราคาหรืออีเมล</strong> จากข้อมูลไม่กี่บรรทัด</li>
+          <li><strong>เขียนคู่มือการทำงาน</strong> (SOP) จากที่คุณเล่าให้ฟังว่าทำงานยังไง</li>
+        </ol>
+        <div class="po-prompt"><small>ลองพิมพ์</small>(แนบไฟล์สัญญา) สรุปสัญญานี้เป็นข้อ ๆ ไม่เกิน 10 ข้อ บอกว่าฉันต้องจ่ายอะไร เมื่อไหร่ ยกเลิกได้ไหม และมีข้อไหนที่ควรถามคู่สัญญาก่อนเซ็น</div>
+        <h3>งานการตลาด</h3>
+        <ol start="7">
+          <li><strong>คิดไอเดียโพสต์</strong> สำหรับทั้งเดือน ตามสินค้าและลูกค้าของคุณ</li>
+          <li><strong>เขียนคำอธิบายสินค้า</strong> หลายแบบ ให้เลือกแบบที่ชอบ</li>
+        </ol>
+        <h3>งานวางแผนและตัวเลข</h3>
+        <ol start="9">
+          <li><strong>อ่านยอดขายแล้วอธิบาย</strong> วางตารางยอดขาย แล้วถามว่าเดือนนี้มีอะไรผิดปกติ</li>
+          <li><strong>วางแผนงานใหญ่</strong> เช่น เปิดสาขาใหม่ แยกเป็นงานย่อย พร้อมสิ่งที่ต้องเตรียม</li>
+        </ol>
+        <div class="po-prompt"><small>ลองพิมพ์</small>(วางตารางยอดขาย 3 เดือน) ช่วยดูว่าสินค้าไหนยอดตก สินค้าไหนยอดขึ้น และเสนอสิ่งที่ฉันควรลองทำเดือนหน้า 3 ข้อ อธิบายแบบคนไม่เก่งตัวเลขเข้าใจ</div>
+
+        <h2 id="prompt">สั่งงานยังไงให้ได้ผลดี</h2>
+        <p>คำสั่งสั้น ๆ ได้คำตอบกลาง ๆ คำสั่งที่มีบริบทได้คำตอบที่ใช้ได้จริง จำง่าย ๆ ว่าให้บอก 4 อย่าง:</p>
+        <ol class="po-steps">
+          <li><strong>คุณเป็นใคร ธุรกิจอะไร</strong><br>"ฉันเปิดคลินิกความงาม ลูกค้าส่วนใหญ่อายุ 25–40"</li>
+          <li><strong>อยากได้อะไร</strong><br>"ช่วยเขียนข้อความเตือนนัดลูกค้า"</li>
+          <li><strong>มีข้อมูลอะไรให้</strong><br>แนบไฟล์ วางตาราง หรือยกตัวอย่างข้อความเดิมที่เคยใช้</li>
+          <li><strong>อยากได้ผลลัพธ์หน้าตาแบบไหน</strong><br>"ยาวไม่เกิน 3 บรรทัด ขอ 3 แบบ แบบสุภาพ แบบเป็นกันเอง และแบบสั้นที่สุด"</li>
+        </ol>
+        <div class="po-tip"><b>ไม่ถูกใจ ให้สั่งแก้ต่อ</b>ไม่ต้องพิมพ์ใหม่ตั้งแต่ต้น บอกต่อได้เลยว่า "สั้นลงอีก" "เป็นกันเองขึ้น" หรือ "ตัดข้อ 2 ออก" การคุยต่อหลายรอบคือวิธีที่ได้งานดีที่สุด</div>
+
+        <h2 id="careful">ข้อควรระวัง</h2>
+        <ul>
+          <li><strong>ตรวจทานทุกครั้ง</strong> AI ตอบผิดได้ โดยเฉพาะตัวเลข ข้อกฎหมาย และข้อมูลล่าสุด อย่าส่งให้ลูกค้าโดยไม่อ่าน</li>
+          <li><strong>ระวังข้อมูลลูกค้าและความลับ</strong> ก่อนส่งข้อมูลส่วนบุคคลของลูกค้าหรือข้อมูลลับของบริษัท ให้ตัดชื่อ เบอร์ และเลขบัญชีออกก่อน และอ่านนโยบายการใช้ข้อมูลของแผนที่คุณใช้</li>
+          <li><strong>AI ไม่ได้รู้จักธุรกิจคุณ</strong> ถ้าไม่บอกบริบท คำตอบจะเป็นแบบทั่วไป ยิ่งให้ข้อมูลมาก ยิ่งตรงกับงานคุณ</li>
+        </ul>
+        <div class="po-warn"><b>ข้อมูลส่วนบุคคล (PDPA)</b>ถ้าจะให้ AI ทำงานกับข้อมูลลูกค้าเป็นประจำ เช่น ตอบแชทจากข้อมูลจริง ควรวางระบบให้ข้อมูลไหลเท่าที่จำเป็น และรู้ว่าข้อมูลไปเก็บที่ไหน ไม่ใช่ก๊อปวางทั้งหมดเข้าไปในแชท</div>
+
+        <h2 id="next">เริ่มต้นยังไงต่อ</h2>
+        <ul>
+          <li>อ่าน <a href="../guides/ep1.html">คู่มือฟรี EP1 รู้จัก Claude</a> ภาษาไทย ทีละขั้น ตั้งแต่สมัครจนใช้งานจริง</li>
+          <li>อยากให้ทีมใช้เป็นจริงกับงานของคุณเอง ดู <a href="../workshop.html">เวิร์กช็อป Claude</a></li>
+          <li>อยากให้ AI ทำงานกับข้อมูลในระบบของคุณ เช่น ตอบลูกค้าจากสต็อกจริง อ่าน <a href="../blog/automation-where-to-start.html">ระบบอัตโนมัติสำหรับ SME เริ่มจากงานไหนก่อน</a></li>
+        </ul>
+
+        <h2 id="faq">คำถามที่พบบ่อย</h2>
+        <div class="po-faq">
+          <details><summary>Claude ใช้ภาษาไทยได้ไหม</summary><div class="ans">ได้ พิมพ์ถามและสั่งงานเป็นภาษาไทยได้เลย และให้ตอบเป็นภาษาไทยได้ ถ้าคำตอบยังแข็ง ๆ ให้บอกว่า "เขียนแบบคนไทยคุยกัน" หรือยกตัวอย่างน้ำเสียงที่อยากได้</div></details>
+          <details><summary>Claude ใช้ฟรีได้ไหม</summary><div class="ans">มีแบบฟรีให้ลองใช้ และมีแบบเสียเงินที่ใช้ได้มากขึ้นและมีความสามารถเพิ่ม ราคาและเงื่อนไขเปลี่ยนได้ ดูข้อมูลล่าสุดที่ claude.ai</div></details>
+          <details><summary>ต้องเก่งคอมพิวเตอร์ไหมถึงจะใช้ได้</summary><div class="ans">ไม่ต้อง ถ้าพิมพ์แชท LINE ได้ ก็ใช้ Claude ได้ สิ่งที่ต้องฝึกคือการบอกบริบทให้ชัด ซึ่งฝึกได้จากการใช้กับงานจริงทุกวัน</div></details>
+          <details><summary>Claude จะมาแทนพนักงานไหม</summary><div class="ans">ในงานของ SME ที่เราเห็น Claude ช่วยให้คนในทีมทำงานเร็วขึ้น โดยเฉพาะงานเขียนและงานเอกสาร แต่ยังต้องมีคนตัดสินใจ ตรวจทาน และดูแลลูกค้า</div></details>
+        </div>
+        <div class="po-author"><svg class="po-av" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M23 9.5H13.3a3.25 3.25 0 0 0 0 6.5h5.4a3.25 3.25 0 0 1 0 6.5H9" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/></svg><div><b>ทีม System Builder Lab</b>เราวางระบบให้ธุรกิจ SME ไทย ทั้งระบบหลังบ้าน ระบบอัตโนมัติ เว็บไซต์ และสอนใช้ Claude บทความนี้เขียนจากสิ่งที่เราเจอในงานจริง โดยไม่ใส่ชื่อลูกค้า</div></div>
+        <div class="po-cta">
+          <h2>อยากให้ทีมใช้ Claude เป็นกับงานจริง</h2>
+          <p>เวิร์กช็อปที่ใช้งานจริงของธุรกิจคุณเป็นโจทย์ ทีมกลับไปใช้ได้ทันที</p>
+          <a class="btn" href="../workshop.html">ดูเวิร์กช็อป Claude</a><a class="btn secondary" href="https://line.me/R/ti/p/@systemsbuilderlab">คุยทาง LINE</a>
+        </div>
+        <p class="po-upd">อัปเดตล่าสุด 17 ธันวาคม 2569</p>
+      </div>
+    </div>
+  </article>
+  <section class="po-rel" aria-labelledby="rel-h">
+    <div class="bx-in">
+      <h2 class="bx-h" id="rel-h">อ่านต่อ</h2>
+      <div class="bx-grid"><a class="bx-card" data-cat="ai" href="../blog/claude-vs-chatgpt.html"><img src="../assets/blog/photos/claude-vs-chatgpt.jpg" width="1200" height="630" alt="" loading="lazy"><span class="bx-tx"><small>ใช้ AI ในงาน</small><b>Claude กับ ChatGPT <span class="nw">ใช้อะไรดี</span>สำหรับ SME</b><p>วิธีทดสอบกับงานจริง 5 งานใน 1 ชั่วโมง และสิ่งที่ต้องดูนอกจากความเก่ง</p><em>17 ธ.ค. 2569 · อ่าน 3 นาที</em></span></a><a class="bx-card" data-cat="ai" href="../blog/prompts-for-business.html"><img src="../assets/blog/photos/prompts-for-business.jpg" width="1200" height="630" alt="" loading="lazy"><span class="bx-tx"><small>ใช้ AI ในงาน</small><b>20 คำสั่ง AI ภาษาไทย <span class="nw">สำหรับเจ้าของธุรกิจ</span></b><p>ตัวอย่างคำสั่งสำหรับงานลูกค้า การตลาด เอกสาร ตัวเลข และทีม ก๊อปไปใช้ได้เลย</p><em>17 ธ.ค. 2569 · อ่าน 4 นาที</em></span></a><a class="bx-card" data-cat="backoffice" href="../blog/back-office-system-sme.html"><img src="../assets/blog/photos/back-office-system-sme.jpg" width="1200" height="630" alt="" loading="lazy"><span class="bx-tx"><small>ระบบหลังบ้าน</small><b>ระบบหลังบ้านคืออะไร SME <span class="nw">ต้องมีไหม</span></b><p>7 สัญญาณว่าถึงเวลาต้องมี เทียบ Excel โปรแกรมสำเร็จรูป และ Airtable พร้อมวิธีเริ่ม 5 ขั้นที่ไม่เสียเงินฟรี</p><em>17 ธ.ค. 2569 · อ่าน 6 นาที</em></span></a></div>
+    </div>
+  </section>
+</main>
+<footer class="footer">
+  <div class="footer-in">
+    <div class="note"><p>ราคาทั้งหมดเป็นราคาเริ่มต้น ราคาจริงขึ้นกับขอบเขตงาน และสรุปในใบเสนอราคาก่อนเริ่มงาน</p><p>ค่าบริการของแพลตฟอร์ม เช่น LINE OA, Airtable และค่าใช้งาน AI ลูกค้าชำระกับผู้ให้บริการโดยตรง</p><p>ชื่อ ตัวเลข และข้อความในภาพตัวอย่างเป็นข้อมูลสมมุติ เพื่อแสดงหน้าตาของระบบ</p></div>
+    <nav class="crumbs" aria-label="breadcrumb"><a href="../index.html" aria-label="หน้าแรก"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M23 9.5H13.3a3.25 3.25 0 0 0 0 6.5h5.4a3.25 3.25 0 0 1 0 6.5H9" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/></svg></a> › <span>Claude คืออะไร ใช้ทำงานธุรกิจยังไง</span></nav>
+    <div class="footer-cols"><div class="fcol"><h4><button class="fcol-btn" type="button">บริการ</button></h4><div class="fcol-links"><a href="../services/consulting.html">ที่ปรึกษาระบบและ AI</a><a href="../services/database.html">ระบบหลังบ้าน (ฐานข้อมูล)</a><a href="../services/automation.html">ระบบอัตโนมัติและ AI</a><a href="../services/website.html">เว็บไซต์</a><a href="../services/server.html">เซิร์ฟเวอร์ของคุณเอง</a></div></div><div class="fcol"><h4><button class="fcol-btn" type="button">เรียนรู้</button></h4><div class="fcol-links"><a href="../workshop.html">เวิร์กช็อป Claude</a><a href="../guides.html">คู่มือฟรี</a><a href="../blog/index.html">บล็อก</a><a href="../guides/ep1.html">EP1 รู้จัก Claude</a><a href="../guides/ep2.html">EP2 สร้างระบบอัตโนมัติ</a></div></div><div class="fcol"><h4><button class="fcol-btn" type="button">เลือกบริการ</button></h4><div class="fcol-links"><a href="../services/index.html">บริการทั้งหมด</a><a href="../services/index.html#compare">เปรียบเทียบแพ็กเกจ</a><a href="../about.html#how">วิธีทำงานกับเรา</a><a href="../services/index.html#faq">คำถามที่พบบ่อย</a></div></div><div class="fcol"><h4><button class="fcol-btn" type="button">เกี่ยวกับเรา</button></h4><div class="fcol-links"><a href="../about.html">ทีมของเรา</a><a href="../about.html#how">วิธีทำงาน</a><a href="../contact.html">ติดต่อ</a></div></div><div class="fcol"><h4><button class="fcol-btn" type="button">ติดตาม</button></h4><div class="fcol-links"><a href="https://line.me/R/ti/p/@systemsbuilderlab">LINE @systemsbuilderlab</a><a href="https://www.facebook.com/systemsbuilderlab">Facebook</a><a href="https://www.tiktok.com/@systemsbuilderlab">TikTok</a></div></div></div>
+    <p class="shop">ช่องทางอื่น: <a href="https://line.me/R/ti/p/@systemsbuilderlab">คุยกับเราทาง LINE</a> หรือดู <a href="../contact.html">ช่องทางติดต่อทั้งหมด</a></p>
+    <div class="base"><span>© 2026 System Builder Lab สงวนลิขสิทธิ์</span><nav><a href="../privacy.html">นโยบายความเป็นส่วนตัว</a><a href="../terms.html">ข้อกำหนดการใช้งาน</a></nav><span>ประเทศไทย · <a href="../en/blog/index.html" lang="en" hreflang="en">English</a></span></div>
+  </div>
+</footer>
+<script src="../assets/site.js?v=104ae1e4" defer></script>
+</body>
+</html>

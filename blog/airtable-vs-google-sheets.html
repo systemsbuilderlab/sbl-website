@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Airtable กับ Google Sheets ต่างกันยังไง เลือกอะไรเป็นระบบหลังบ้านของ SME | System Builder Lab</title>
+<meta name="description" content="Airtable กับ Google Sheets หน้าตาคล้ายกันแต่ทำงานต่างกัน บทความนี้อธิบายแบบง่ายว่าต่างกันตรงไหน ตัวอย่างงานที่เหมาะกับแต่ละตัว ค่าใช้จ่าย และสัญญาณว่าควรย้ายจาก Sheets ไป Airtable">
+<link rel="canonical" href="https://systemsbuilderlab.com/blog/airtable-vs-google-sheets">
+
+<link rel="alternate" hreflang="th" href="https://systemsbuilderlab.com/blog/airtable-vs-google-sheets">
+
+<link rel="alternate" hreflang="x-default" href="https://systemsbuilderlab.com/blog/airtable-vs-google-sheets">
+<meta property="og:type" content="article"><meta property="og:image" content="https://systemsbuilderlab.com/assets/blog/photos/airtable-vs-google-sheets.jpg">
+<meta property="og:site_name" content="System Builder Lab">
+<meta property="og:locale" content="th_TH">
+<meta property="og:title" content="Airtable กับ Google Sheets ต่างกันยังไง">
+<meta property="og:description" content="Airtable กับ Google Sheets หน้าตาคล้ายกันแต่ทำงานต่างกัน บทความนี้อธิบายแบบง่ายว่าต่างกันตรงไหน ตัวอย่างงานที่เหมาะกับแต่ละตัว ค่าใช้จ่าย และสัญญาณว่าควรย้ายจาก Sheets ไป Airtable">
+<meta property="og:url" content="https://systemsbuilderlab.com/blog/airtable-vs-google-sheets">
+<meta name="theme-color" content="#fafafc">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="preload" href="../assets/fonts/noto-sans-thai-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css?v=45cf0f13">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"Airtable กับ Google Sheets ต่างกันยังไง","description":"Airtable กับ Google Sheets หน้าตาคล้ายกันแต่ทำงานต่างกัน บทความนี้อธิบายแบบง่ายว่าต่างกันตรงไหน ตัวอย่างงานที่เหมาะกับแต่ละตัว ค่าใช้จ่าย และสัญญาณว่าควรย้ายจาก Sheets ไป Airtable","inLanguage":"th","mainEntityOfPage":"https://systemsbuilderlab.com/blog/airtable-vs-google-sheets","image":"https://systemsbuilderlab.com/assets/blog/photos/airtable-vs-google-sheets.jpg","datePublished":"2026-12-17","dateModified":"2026-12-17","articleSection":"ระบบหลังบ้าน","keywords":"Airtable กับ Google Sheets, Airtable คืออะไร, Airtable vs Google Sheets, ฐานข้อมูล no-code, ระบบหลังบ้าน","author":{"@type":"Organization","name":"System Builder Lab","url":"https://systemsbuilderlab.com/"},"publisher":{"@id":"https://systemsbuilderlab.com/#org"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"หน้าแรก","item":"https://systemsbuilderlab.com/"},{"@type":"ListItem","position":2,"name":"บล็อก","item":"https://systemsbuilderlab.com/blog/"},{"@type":"ListItem","position":3,"name":"Airtable กับ Google Sheets ต่างกันยังไง","item":"https://systemsbuilderlab.com/blog/airtable-vs-google-sheets"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Airtable ภาษาไทยได้ไหม","acceptedAnswer":{"@type":"Answer","text":"ข้อมูลภาษาไทยใส่ได้ปกติ ทั้งชื่อตาราง ชื่อคอลัมน์ และข้อมูล แต่เมนูของโปรแกรมเป็นภาษาอังกฤษ ทีมที่ใช้งานประจำวันส่วนใหญ่ใช้ผ่านหน้าจอที่ออกแบบให้เป็นภาษาไทยได้"}},{"@type":"Question","name":"ย้ายจาก Google Sheets ไป Airtable ยากไหม","acceptedAnswer":{"@type":"Answer","text":"นำเข้าข้อมูลได้ แต่ควรออกแบบโครงตารางใหม่ก่อน เช่น แยกลูกค้าออกจากออเดอร์ ไม่ใช่ย้ายตารางเดิมไปทั้งก้อน ไม่อย่างนั้นจะไม่ได้ประโยชน์ของฐานข้อมูล"}},{"@type":"Question","name":"ข้อมูลใน Airtable ปลอดภัยไหม","acceptedAnswer":{"@type":"Answer","text":"Airtable เป็นบริการระดับสากลที่มีมาตรการความปลอดภัย แต่สิ่งที่คุณต้องดูแลเองคือ ใครเข้าถึงข้อมูลอะไรได้ และเก็บข้อมูลลูกค้าเท่าที่จำเป็น อ่านเพิ่มเรื่อง PDPA ในบล็อกของเรา"}}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">ข้ามไปเนื้อหา</a>
+<div class="preview-bar" role="note"><b>Preview v6</b> · ข้อความพื้นเหลือง <span class="tbc">แบบนี้</span> ต้องยืนยันก่อนขึ้นเว็บจริง</div>
+<header class="gnav">
+  <nav class="gnav-in" aria-label="เมนูหลัก">
+    <ul class="gnav-list">
+      <li class="logo"><a class="gnav-link gnav-logo" href="../index.html" aria-label="System Builder Lab"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M23 9.5H13.3a3.25 3.25 0 0 0 0 6.5h5.4a3.25 3.25 0 0 1 0 6.5H9" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/></svg><span class="wm" aria-hidden="true">System Builder Lab</span></a></li>
+      <li class="d"><a class="gnav-link" href="../services/consulting.html">ที่ปรึกษา</a></li><li class="d"><a class="gnav-link" href="../workshop.html" data-fly="fly-learn" aria-expanded="false" aria-controls="fly-learn">เวิร์กช็อป Claude</a></li><li class="d"><a class="gnav-link" href="../services/database.html" data-fly="fly-services" aria-expanded="false" aria-controls="fly-services">ระบบหลังบ้าน</a></li><li class="d"><a class="gnav-link" href="../services/automation.html" data-fly="fly-services" aria-expanded="false" aria-controls="fly-services">ระบบอัตโนมัติ</a></li><li class="d"><a class="gnav-link" href="../services/website.html" data-fly="fly-services" aria-expanded="false" aria-controls="fly-services">เว็บไซต์</a></li><li class="d"><a class="gnav-link" href="../services/server.html" data-fly="fly-services" aria-expanded="false" aria-controls="fly-services">เซิร์ฟเวอร์</a></li><li class="d"><a class="gnav-link" href="../blog/index.html" data-fly="fly-learn" aria-expanded="false" aria-controls="fly-learn">บล็อก</a></li><li class="d"><a class="gnav-link" href="../about.html">เกี่ยวกับเรา</a></li><li class="d"><a class="gnav-link" href="../contact.html">ติดต่อ</a></li>
+      <li class="d"><a class="gnav-link gnav-lang" href="../en/blog/index.html" hreflang="en" lang="en" aria-label="English version"><b>TH</b>&nbsp;/&nbsp;EN</a></li>
+      <li><a class="gnav-link gnav-icon" href="../contact.html" aria-label="คุยทาง LINE"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.2c3.5 0 6.3 2.2 6.3 5s-2.8 5-6.3 5c-.6 0-1.2-.1-1.8-.2L3 13.6l.8-2.6C2.5 10 1.7 8.7 1.7 7.2c0-2.8 2.8-5 6.3-5z" stroke-linejoin="round"/></svg></a></li>
+      <li><button class="gnav-link gnav-burger" aria-label="เปิดเมนู" aria-expanded="false" aria-controls="mnav"><span></span></button></li>
+    </ul>
+  </nav>
+  <div class="flyout" id="fly-services"><div class="flyout-in"><div class="group big"><h3>บริการทั้งหมด</h3><a href="../services/consulting.html">ที่ปรึกษาระบบและ AI</a><a href="../services/database.html">ระบบหลังบ้าน (ฐานข้อมูล)</a><a href="../services/automation.html">ระบบอัตโนมัติและ AI</a><a href="../services/website.html">เว็บไซต์</a><a href="../services/server.html">เซิร์ฟเวอร์ของคุณเอง</a></div><div class="group small"><h3>เลือกบริการ</h3><a href="../services/index.html">บริการทั้งหมด</a><a href="../services/index.html#compare">เปรียบเทียบแพ็กเกจ</a><a href="../about.html#how">วิธีทำงานกับเรา</a><a href="../services/index.html#faq">คำถามที่พบบ่อย</a></div><div class="group small"><h3>ธุรกิจที่เราช่วย</h3><a href="../services/index.html#shop">ร้านค้าออนไลน์</a><a href="../services/index.html#clinic">คลินิกและบริการ</a><a href="../services/index.html#food">ร้านอาหารและคาเฟ่</a><a href="../services/index.html#b2b">ขายส่งและ B2B</a></div></div></div>
+  <div class="flyout" id="fly-learn"><div class="flyout-in"><div class="group big"><h3>เรียนรู้</h3><a href="../workshop.html">เวิร์กช็อป Claude</a><a href="../guides.html">คู่มือฟรี</a><a href="../blog/index.html">บล็อก</a></div><div class="group small"><h3>คู่มือ</h3><a href="../guides/ep1.html">EP1 รู้จัก Claude</a><a href="../guides/ep2.html">EP2 สร้างระบบอัตโนมัติ</a><a href="../guides.html#ep3">EP3 เซิร์ฟเวอร์ของคุณเอง</a></div><div class="group small"><h3>ชุมชน</h3><a href="https://www.facebook.com/systemsbuilderlab">Facebook</a><a href="https://www.tiktok.com/@systemsbuilderlab">TikTok</a></div></div></div>
+</header>
+<div class="curtain" aria-hidden="true"></div>
+<nav class="mnav" id="mnav" aria-label="เมนูมือถือ">
+  <a href="../services/consulting.html">ที่ปรึกษา</a><a href="../workshop.html">เวิร์กช็อป Claude</a><a href="../services/database.html">ระบบหลังบ้าน</a><a href="../services/automation.html">ระบบอัตโนมัติ</a><a href="../services/website.html">เว็บไซต์</a><a href="../services/server.html">เซิร์ฟเวอร์</a><a href="../blog/index.html">บล็อก</a><a href="../about.html">เกี่ยวกับเรา</a><a href="../contact.html">ติดต่อ</a>
+  <h3>คุยทาง LINE</h3><div class="sub"><a href="https://line.me/R/ti/p/@systemsbuilderlab">LINE @systemsbuilderlab</a><a href="../en/blog/index.html" lang="en">English</a></div>
+</nav>
+<div class="po-prog" aria-hidden="true"></div>
+<main id="main">
+  <article>
+    <header class="po-head">
+      <nav class="po-crumb" aria-label="breadcrumb"><a href="../index.html">หน้าแรก</a><span aria-hidden="true">›</span><a href="../blog/index.html">บล็อก</a><span aria-hidden="true">›</span><a href="../blog/index.html#backoffice">ระบบหลังบ้าน</a></nav>
+      <span class="po-cat">ระบบหลังบ้าน</span>
+      <h1>Airtable กับ Google Sheets <span class="nw">ต่างกันยังไง</span></h1>
+      <p class="po-lede">ทั้งสองดูเหมือนตารางเหมือนกัน แต่ข้างในต่างกันมาก Google Sheets คือตารางคำนวณ ส่วน Airtable คือฐานข้อมูลที่หน้าตาเหมือนตาราง ความต่างนี้สำคัญเมื่อคุณจะใช้เป็นระบบหลังบ้าน</p>
+      <div class="po-meta"><svg class="po-av" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M23 9.5H13.3a3.25 3.25 0 0 0 0 6.5h5.4a3.25 3.25 0 0 1 0 6.5H9" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/></svg><div><b>ทีม System Builder Lab</b><time datetime="2026-12-17">17 ธันวาคม 2569</time> · อ่าน 3 นาที</div></div>
+    </header>
+    <figure class="po-cover"><img src="../assets/blog/photos/airtable-vs-google-sheets.jpg" width="1200" height="630" alt="นักธุรกิจนั่งโต๊ะทำงาน มีเอกสารกราฟและสมุดวางอยู่" fetchpriority="high"><figcaption>ภาพ: Pexels</figcaption></figure>
+    <div class="po-body">
+      <nav class="po-toc" aria-label="ในบทความนี้"><details open><summary>ในบทความนี้</summary><a href="#diff">ความต่างที่สำคัญที่สุด</a><a href="#compare">เทียบทีละเรื่อง</a><a href="#which">งานแบบไหนเหมาะกับตัวไหน</a><a href="#both">ใช้คู่กันก็ได้</a><a href="#faq">คำถามที่พบบ่อย</a></details></nav>
+      <div class="po-text">
+<div class="po-sum"><b>สรุปใน 30 วินาที</b>
+          <ul>
+            <li><strong>Google Sheets</strong> เก่งเรื่องคำนวณ ทำรายงาน และใช้ฟรี เหมาะกับข้อมูลชุดเดียวและทีมเล็ก</li>
+            <li><strong>Airtable</strong> เก่งเรื่องเก็บข้อมูลหลายอย่างที่เชื่อมกัน เช่น ลูกค้า ออเดอร์ สินค้า และมีหน้าจอให้ทีมใช้ง่าย</li>
+            <li>ถ้าเริ่มต้องก๊อปข้อมูลข้ามแท็บ หรือคนแก้ผิดช่องบ่อย คือสัญญาณว่าควรย้ายไป Airtable</li>
+          </ul>
+        </div>
+
+        <h2 id="diff">ความต่างที่สำคัญที่สุด</h2>
+        <p>ใน Google Sheets ทุกช่องใส่อะไรก็ได้ ตัวเลข ข้อความ หรือสูตร ซึ่งยืดหยุ่นมาก แต่ก็แปลว่า <strong>ใครจะพิมพ์อะไรลงไปก็ได้</strong></p>
+        <p>ใน Airtable แต่ละคอลัมน์มีชนิดชัดเจน เช่น คอลัมน์ "สถานะ" เลือกได้แค่ "รอชำระ" "ชำระแล้ว" "ส่งแล้ว" คอลัมน์ "ลูกค้า" ลิงก์ไปที่ตารางลูกค้าจริง ข้อมูลจึงสะอาดและเชื่อมกันได้</p>
+        <div class="po-tip"><b>ตัวอย่างให้เห็นภาพ</b>ใน Sheets ถ้าลูกค้าคนเดียวสั่ง 10 ครั้ง ชื่อและเบอร์จะถูกพิมพ์ซ้ำ 10 แถว ถ้าเบอร์เปลี่ยน ต้องแก้ 10 ที่ ใน Airtable ลูกค้ามีแถวเดียวในตารางลูกค้า ทุกออเดอร์ลิงก์มาที่แถวนั้น แก้ที่เดียวเปลี่ยนทั้งหมด</div>
+
+        <h2 id="compare">เทียบทีละเรื่อง</h2>
+        <div class="po-table"><table>
+          <thead><tr><th></th><th>Google Sheets</th><th>Airtable</th></tr></thead>
+          <tbody>
+            <tr><td><strong>เหมาะกับ</strong></td><td>คำนวณ รายงาน ข้อมูลชุดเดียว</td><td>ข้อมูลหลายชุดที่เชื่อมกัน งานประจำวันของทีม</td></tr>
+            <tr><td><strong>ข้อมูลเชื่อมกัน</strong></td><td>ต้องใช้สูตรดึงข้ามแท็บ</td><td>ลิงก์ระหว่างตารางได้ในตัว</td></tr>
+            <tr><td><strong>ป้องกันพิมพ์ผิด</strong></td><td>ตั้งได้บางส่วน</td><td>ชนิดข้อมูลชัดเจนทุกคอลัมน์</td></tr>
+            <tr><td><strong>หน้าจอสำหรับทีม</strong></td><td>เป็นตารางเป็นหลัก</td><td>มีมุมมองแบบการ์ด ปฏิทิน คันบัง ฟอร์ม และหน้าจอใช้งาน (Interface)</td></tr>
+            <tr><td><strong>ระบบอัตโนมัติ</strong></td><td>ผ่านสคริปต์หรือเครื่องมือภายนอก</td><td>มีในตัว และเชื่อมเครื่องมือภายนอกง่าย</td></tr>
+            <tr><td><strong>ค่าใช้จ่าย</strong></td><td>ฟรีกับบัญชี Google</td><td>มีแผนฟรีแต่จำกัด ใช้กับทีมจริงมักต้องจ่ายรายเดือนต่อคน</td></tr>
+            <tr><td><strong>ขนาดข้อมูล</strong></td><td>รองรับได้มาก แต่ไฟล์ใหญ่จะช้า</td><td>จำกัดจำนวนแถวต่อฐานตามแผน</td></tr>
+          </tbody>
+        </table></div>
+
+        <h2 id="which">งานแบบไหนเหมาะกับตัวไหน</h2>
+        <h3>ใช้ Google Sheets ต่อได้เลย</h3>
+        <ul class="po-check">
+          <li>ทำงบประมาณ คำนวณต้นทุน ทำรายงานสรุป</li>
+          <li>รายการเดียวง่าย ๆ เช่น รายชื่อซัพพลายเออร์</li>
+          <li>ทีม 1–3 คน ข้อมูลไม่ซับซ้อน</li>
+        </ul>
+        <h3>ควรใช้ Airtable</h3>
+        <ul class="po-check">
+          <li>ติดตามออเดอร์ตั้งแต่สั่งจนส่ง โดยหลายคนอัปเดตสถานะ</li>
+          <li>ลูกค้า คอร์ส นัดหมาย ที่ต้องเชื่อมกัน เช่น คลินิก โรงเรียน ฟิตเนส</li>
+          <li>อยากให้ทีมหน้างานกรอกข้อมูลผ่านฟอร์มหรือมือถือ</li>
+          <li>อยากต่อระบบอัตโนมัติ เช่น แจ้งเตือนเข้า LINE เมื่อสถานะเปลี่ยน</li>
+        </ul>
+
+        <h2 id="both">ใช้คู่กันก็ได้</h2>
+        <p>หลายธุรกิจใช้ Airtable เป็นที่เก็บข้อมูลหลัก แล้วดึงข้อมูลออกมาที่ Google Sheets เพื่อทำรายงานหรือคำนวณที่ซับซ้อน เป็นการใช้จุดเด่นของทั้งสองตัว</p>
+        <p>ถ้ายังใช้ Excel อยู่และไม่แน่ใจว่าถึงเวลาย้ายหรือยัง อ่าน <a href="../blog/excel-to-system.html">เมื่อไหร่ควรเลิกใช้ Excel</a></p>
+
+        <h2 id="faq">คำถามที่พบบ่อย</h2>
+        <div class="po-faq">
+          <details><summary>Airtable ภาษาไทยได้ไหม</summary><div class="ans">ข้อมูลภาษาไทยใส่ได้ปกติ ทั้งชื่อตาราง ชื่อคอลัมน์ และข้อมูล แต่เมนูของโปรแกรมเป็นภาษาอังกฤษ ทีมที่ใช้งานประจำวันส่วนใหญ่ใช้ผ่านหน้าจอที่ออกแบบให้เป็นภาษาไทยได้</div></details>
+          <details><summary>ย้ายจาก Google Sheets ไป Airtable ยากไหม</summary><div class="ans">นำเข้าข้อมูลได้ แต่ควรออกแบบโครงตารางใหม่ก่อน เช่น แยกลูกค้าออกจากออเดอร์ ไม่ใช่ย้ายตารางเดิมไปทั้งก้อน ไม่อย่างนั้นจะไม่ได้ประโยชน์ของฐานข้อมูล</div></details>
+          <details><summary>ข้อมูลใน Airtable ปลอดภัยไหม</summary><div class="ans">Airtable เป็นบริการระดับสากลที่มีมาตรการความปลอดภัย แต่สิ่งที่คุณต้องดูแลเองคือ ใครเข้าถึงข้อมูลอะไรได้ และเก็บข้อมูลลูกค้าเท่าที่จำเป็น อ่านเพิ่มเรื่อง PDPA ในบล็อกของเรา</div></details>
+        </div>
+        <div class="po-author"><svg class="po-av" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M23 9.5H13.3a3.25 3.25 0 0 0 0 6.5h5.4a3.25 3.25 0 0 1 0 6.5H9" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/></svg><div><b>ทีม System Builder Lab</b>เราวางระบบให้ธุรกิจ SME ไทย ทั้งระบบหลังบ้าน ระบบอัตโนมัติ เว็บไซต์ และสอนใช้ Claude บทความนี้เขียนจากสิ่งที่เราเจอในงานจริง โดยไม่ใส่ชื่อลูกค้า</div></div>
+        <div class="po-cta">
+          <h2>อยากรู้ว่าข้อมูลของคุณเหมาะกับแบบไหน</h2>
+          <p>เราออกแบบระบบหลังบ้านทั้งบน Google Sheets และ Airtable เลือกตามงานจริง ไม่ใช่ตามเครื่องมือที่เราถนัด</p>
+          <a class="btn" href="https://line.me/R/ti/p/@systemsbuilderlab">คุยทาง LINE</a><a class="btn secondary" href="../services/database.html">ดูบริการระบบหลังบ้าน</a>
+        </div>
+        <p class="po-upd">อัปเดตล่าสุด 17 ธันวาคม 2569</p>
+      </div>
+    </div>
+  </article>
+  <section class="po-rel" aria-labelledby="rel-h">
+    <div class="bx-in">
+      <h2 class="bx-h" id="rel-h">อ่านต่อ</h2>
+      <div class="bx-grid"><a class="bx-card" data-cat="backoffice" href="../blog/back-office-system-sme.html"><img src="../assets/blog/photos/back-office-system-sme.jpg" width="1200" height="630" alt="" loading="lazy"><span class="bx-tx"><small>ระบบหลังบ้าน</small><b>ระบบหลังบ้านคืออะไร SME <span class="nw">ต้องมีไหม</span></b><p>7 สัญญาณว่าถึงเวลาต้องมี เทียบ Excel โปรแกรมสำเร็จรูป และ Airtable พร้อมวิธีเริ่ม 5 ขั้นที่ไม่เสียเงินฟรี</p><em>17 ธ.ค. 2569 · อ่าน 6 นาที</em></span></a><a class="bx-card" data-cat="backoffice" href="../blog/excel-to-system.html"><img src="../assets/blog/photos/excel-to-system.jpg" width="1200" height="630" alt="" loading="lazy"><span class="bx-tx"><small>ระบบหลังบ้าน</small><b>เมื่อไหร่ควร<span class="nw">เลิกใช้ Excel</span></b><p>6 สัญญาณว่าธุรกิจโตเกินตารางแล้ว ควรย้ายไปที่ไหน และย้ายยังไงไม่ให้งานสะดุด</p><em>17 ธ.ค. 2569 · อ่าน 3 นาที</em></span></a><a class="bx-card" data-cat="backoffice" href="../blog/stock-system-sme.html"><img src="../assets/blog/photos/stock-system-sme.jpg" width="1200" height="630" alt="" loading="lazy"><span class="bx-tx"><small>ระบบหลังบ้าน</small><b>ระบบสต็อกสินค้าสำหรับ SME <span class="nw">เริ่มยังไง</span></b><p>ข้อมูลที่ต้องเก็บ จุดสั่งซื้อ การนับสต็อก และการตัดสต็อกอัตโนมัติเมื่อขายหลายช่องทาง</p><em>17 ธ.ค. 2569 · อ่าน 3 นาที</em></span></a></div>
+    </div>
+  </section>
+</main>
+<footer class="footer">
+  <div class="footer-in">
+    <div class="note"><p>ราคาทั้งหมดเป็นราคาเริ่มต้น ราคาจริงขึ้นกับขอบเขตงาน และสรุปในใบเสนอราคาก่อนเริ่มงาน</p><p>ค่าบริการของแพลตฟอร์ม เช่น LINE OA, Airtable และค่าใช้งาน AI ลูกค้าชำระกับผู้ให้บริการโดยตรง</p><p>ชื่อ ตัวเลข และข้อความในภาพตัวอย่างเป็นข้อมูลสมมุติ เพื่อแสดงหน้าตาของระบบ</p></div>
+    <nav class="crumbs" aria-label="breadcrumb"><a href="../index.html" aria-label="หน้าแรก"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M23 9.5H13.3a3.25 3.25 0 0 0 0 6.5h5.4a3.25 3.25 0 0 1 0 6.5H9" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/></svg></a> › <span>Airtable กับ Google Sheets ต่างกันยังไง</span></nav>
+    <div class="footer-cols"><div class="fcol"><h4><button class="fcol-btn" type="button">บริการ</button></h4><div class="fcol-links"><a href="../services/consulting.html">ที่ปรึกษาระบบและ AI</a><a href="../services/database.html">ระบบหลังบ้าน (ฐานข้อมูล)</a><a href="../services/automation.html">ระบบอัตโนมัติและ AI</a><a href="../services/website.html">เว็บไซต์</a><a href="../services/server.html">เซิร์ฟเวอร์ของคุณเอง</a></div></div><div class="fcol"><h4><button class="fcol-btn" type="button">เรียนรู้</button></h4><div class="fcol-links"><a href="../workshop.html">เวิร์กช็อป Claude</a><a href="../guides.html">คู่มือฟรี</a><a href="../blog/index.html">บล็อก</a><a href="../guides/ep1.html">EP1 รู้จัก Claude</a><a href="../guides/ep2.html">EP2 สร้างระบบอัตโนมัติ</a></div></div><div class="fcol"><h4><button class="fcol-btn" type="button">เลือกบริการ</button></h4><div class="fcol-links"><a href="../services/index.html">บริการทั้งหมด</a><a href="../services/index.html#compare">เปรียบเทียบแพ็กเกจ</a><a href="../about.html#how">วิธีทำงานกับเรา</a><a href="../services/index.html#faq">คำถามที่พบบ่อย</a></div></div><div class="fcol"><h4><button class="fcol-btn" type="button">เกี่ยวกับเรา</button></h4><div class="fcol-links"><a href="../about.html">ทีมของเรา</a><a href="../about.html#how">วิธีทำงาน</a><a href="../contact.html">ติดต่อ</a></div></div><div class="fcol"><h4><button class="fcol-btn" type="button">ติดตาม</button></h4><div class="fcol-links"><a href="https://line.me/R/ti/p/@systemsbuilderlab">LINE @systemsbuilderlab</a><a href="https://www.facebook.com/systemsbuilderlab">Facebook</a><a href="https://www.tiktok.com/@systemsbuilderlab">TikTok</a></div></div></div>
+    <p class="shop">ช่องทางอื่น: <a href="https://line.me/R/ti/p/@systemsbuilderlab">คุยกับเราทาง LINE</a> หรือดู <a href="../contact.html">ช่องทางติดต่อทั้งหมด</a></p>
+    <div class="base"><span>© 2026 System Builder Lab สงวนลิขสิทธิ์</span><nav><a href="../privacy.html">นโยบายความเป็นส่วนตัว</a><a href="../terms.html">ข้อกำหนดการใช้งาน</a></nav><span>ประเทศไทย · <a href="../en/blog/index.html" lang="en" hreflang="en">English</a></span></div>
+  </div>
+</footer>
+<script src="../assets/site.js?v=104ae1e4" defer></script>
+</body>
+</html>

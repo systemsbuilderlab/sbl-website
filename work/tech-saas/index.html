@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>ตะหลิว POS — ระบบหน้าร้านและหลังร้านสำหรับร้านอาหาร</title>
+<meta name="description" content="ระบบ POS ร้านอาหาร สั่งผ่าน QR จอครัว สต็อกวัตถุดิบ และรายงานยอดขาย เริ่ม 590 บาท/เดือน">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F2F4F7;--ink:#0F1720;--ink2:#46505C;--mute:#7A8490;--line:#DCE1E8;--blue:#2350E6;--blue-d:#1638A8;--blue-l:#E6ECFD;--mint:#14A36E;--amber:#E9A21B;--red:#D9483B;--card:#fff;--r:22px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Prompt',sans-serif;font-weight:400;color:var(--ink);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased}
+.num,.en{font-family:'Poppins','Prompt',sans-serif}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 28px}
+.demo{position:relative;z-index:70;background:#0F1720;color:#C9D1DB;font-size:13px;text-align:center;padding:6px 16px;height:32px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.demo b{color:#fff;font-weight:600}
+/* header */
+.hd{position:sticky;top:0;z-index:60;background:rgba(242,244,247,.92);backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .2s}
+.hd.s{border-color:var(--line)}
+.hd .wrap{display:flex;align-items:center;gap:28px;height:72px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:600;font-size:20px;letter-spacing:-.01em}
+.logo svg{width:34px;height:34px}
+.logo small{display:block;font-family:'Poppins';font-size:10px;letter-spacing:.18em;color:var(--mute);font-weight:500;line-height:1;margin-top:2px}
+.nav{display:flex;gap:26px;margin-left:12px;font-size:15px;color:var(--ink2)}
+.nav a:hover{color:var(--blue)}
+.hd .act{margin-left:auto;display:flex;gap:10px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 22px;border-radius:999px;font-weight:500;font-size:15px;transition:background .2s,transform .2s,color .2s;white-space:nowrap}
+.btn svg{width:18px;height:18px}
+.btn-p{background:var(--blue);color:#fff}.btn-p:hover{background:var(--blue-d)}
+.btn-o{border:1.5px solid var(--ink);color:var(--ink)}.btn-o:hover{background:var(--ink);color:#fff}
+.btn-w{background:#fff;color:var(--ink)}.btn-w:hover{background:var(--blue-l)}
+.btn-g{border:1.5px solid rgba(255,255,255,.55);color:#fff}.btn-g:hover{background:rgba(255,255,255,.14)}
+.link{font-size:15px;color:var(--ink2)}
+.burger{display:none;width:44px;height:44px;border-radius:12px;background:#fff;align-items:center;justify-content:center}
+.burger svg{width:22px;height:22px}
+.mnav{display:none}
+/* hero */
+.hero{padding:10px 0 0}
+.hero-ph{position:relative;border-radius:0 0 34px 34px;overflow:hidden;min-height:600px;margin:0 14px;background:#2a1d16}
+.hero-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 40%}
+.hero-ph:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,16,22,.86) 0%,rgba(12,16,22,.62) 42%,rgba(12,16,22,.05) 75%)}
+.hero-tx{position:relative;z-index:2;color:#fff;max-width:640px;padding:96px 0 200px}
+.pill{display:inline-flex;align-items:center;gap:8px;font-size:13px;padding:6px 14px 6px 8px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2)}
+.pill i{font-style:normal;background:var(--blue);padding:2px 9px;border-radius:999px;font-size:12px;font-weight:500}
+.hero h1{font-size:56px;line-height:1.18;font-weight:600;letter-spacing:-.015em;margin:22px 0 18px}
+.hero h1 em{font-style:normal;color:#9FB6FF}
+.hero p.lead{font-size:18px;color:#D8DEE6;max-width:520px;font-weight:300}
+.hero .cta{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
+.hero .note{margin-top:18px;font-size:13px;color:#B5BEC9;display:flex;gap:18px;flex-wrap:wrap}
+.hero .note span{display:inline-flex;align-items:center;gap:6px}
+.hero .note svg{width:16px;height:16px;color:#7FE0B5}
+/* overlap bento */
+.bento{position:relative;z-index:5;margin-top:-150px;background:#fff;border-radius:28px;padding:30px;display:grid;grid-template-columns:1.05fr 1.5fr .95fr;gap:20px;box-shadow:0 30px 60px -30px rgba(15,23,32,.28)}
+.b-intro{padding:10px 8px}
+.eyebrow{font-family:'Poppins';font-size:12px;font-weight:600;letter-spacing:.14em;color:var(--blue);text-transform:uppercase}
+.b-intro h2{font-size:26px;line-height:1.3;font-weight:600;margin:10px 0 12px}
+.b-intro p{color:var(--ink2);font-size:15px}
+.big{font-family:'Poppins';font-weight:600;font-size:54px;line-height:1;color:var(--blue);margin-top:22px;letter-spacing:-.02em}
+.big sup{font-size:26px}
+.b-intro .sm{font-size:13px;color:var(--mute);margin-top:4px}
+/* pos mock */
+.pos{background:#0F1720;border-radius:20px;padding:14px;color:#fff;font-size:12px;display:flex;flex-direction:column;gap:10px;min-height:330px}
+.pos-top{display:flex;justify-content:space-between;align-items:center;color:#9AA6B4;font-size:11.5px}
+.pos-top b{color:#fff;font-weight:500;font-size:13px}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--mint);margin-right:6px}
+.tables{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;flex:1}
+.tb{border-radius:12px;padding:9px 10px;background:#1C2633;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;transition:transform .15s,outline-color .15s;outline:2px solid transparent;text-align:left;min-height:62px}
+.tb:hover{transform:translateY(-2px)}
+.tb.on{outline-color:#9FB6FF}
+.tb b{font-family:'Poppins';font-size:14px;font-weight:600}
+.tb span{font-size:10.5px;color:#9AA6B4}
+.tb span em{font-style:normal}
+.tb.eat{background:#173A2E}.tb.eat span{color:#7FE0B5}
+.tb.bill{background:#3F3112}.tb.bill span{color:#F4C766}
+.tb.new{background:#1E2F66}.tb.new span{color:#B9C8FF}
+.pos-bar{display:flex;gap:6px;flex-wrap:wrap;font-size:10.5px;color:#9AA6B4}
+.pos-bar i{font-style:normal;display:inline-flex;align-items:center;gap:5px;margin-right:6px}
+.pos-bar i:before{content:"";width:8px;height:8px;border-radius:3px;background:var(--c)}
+.pos-sel{background:#1C2633;border-radius:12px;padding:10px 12px;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.pos-sel small{color:#9AA6B4;display:block;font-size:10.5px}
+.pos-sel .num{font-size:18px;font-weight:600}
+.b-side{display:grid;grid-template-rows:auto 1fr;gap:20px}
+.b-blue{background:var(--blue);color:#fff;border-radius:20px;padding:22px}
+.b-blue svg{width:30px;height:30px;margin-bottom:12px}
+.b-blue h3{font-size:18px;font-weight:600;line-height:1.35}
+.b-blue p{font-size:13.5px;color:#DCE4FF;margin-top:8px}
+.b-ph{border-radius:20px;overflow:hidden;min-height:150px;position:relative}
+.b-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.b-ph span{position:absolute;left:12px;bottom:12px;background:#fff;color:var(--ink);font-size:12px;padding:5px 11px;border-radius:999px;font-weight:500}
+/* shops strip */
+.shops{padding:54px 0 20px;text-align:center}
+.shops p{font-size:14px;color:var(--mute)}
+.shops ul{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:12px 38px;margin-top:18px}
+.shops li{font-size:18px;font-weight:600;color:#9AA3AE;letter-spacing:-.01em}
+.shops li.en{font-family:'Poppins';font-weight:600;letter-spacing:.02em}
+/* sections */
+section{padding:96px 0}
+.sh{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:44px;flex-wrap:wrap}
+.sh h2{font-size:40px;line-height:1.22;font-weight:600;letter-spacing:-.015em;margin-top:10px;max-width:640px}
+.sh p{max-width:420px;color:var(--ink2)}
+/* features tabs */
+.ftabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.ftabs button{height:44px;padding:0 18px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:15px;color:var(--ink2);display:inline-flex;align-items:center;gap:8px}
+.ftabs button svg{width:18px;height:18px}
+.ftabs button[aria-selected=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.fpanel{display:none;grid-template-columns:1fr 1.15fr;gap:24px;background:#fff;border-radius:var(--r);padding:28px}
+.fpanel.on{display:grid}
+.fpanel h3{font-size:28px;font-weight:600;line-height:1.3;margin:8px 0 12px}
+.fpanel>div>p{color:var(--ink2)}
+.flist{list-style:none;margin-top:22px;display:grid;gap:14px}
+.flist li{display:grid;grid-template-columns:26px 1fr;gap:10px;font-size:15px}
+.flist li svg{width:22px;height:22px;color:var(--blue);margin-top:2px}
+.flist b{font-weight:500}
+.fstat{display:flex;gap:28px;margin-top:26px;padding-top:22px;border-top:1px solid var(--line)}
+.fstat div b{display:block;font-family:'Poppins';font-size:30px;font-weight:600;color:var(--ink);line-height:1.1}
+.fstat div span{font-size:13px;color:var(--mute)}
+.screen{background:var(--bg);border-radius:18px;padding:18px;min-height:380px;display:flex;flex-direction:column;gap:12px}
+/* menu screen */
+.cats{display:flex;gap:6px;flex-wrap:wrap}
+.cats span{font-size:12.5px;padding:5px 12px;border-radius:999px;background:#fff;border:1px solid var(--line)}
+.cats span.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.msplit{display:grid;grid-template-columns:1.4fr 1fr;gap:12px;flex:1}
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-content:start}
+.mi{background:#fff;border-radius:14px;padding:8px;display:flex;flex-direction:column;gap:6px;text-align:left;border:1.5px solid transparent;transition:border-color .15s}
+.mi:hover{border-color:var(--blue)}
+.mi img{border-radius:10px;aspect-ratio:4/3;object-fit:cover;width:100%}
+.mi b{font-size:13px;font-weight:500;line-height:1.3}
+.mi span{font-size:12.5px;color:var(--blue);font-family:'Poppins';font-weight:600}
+.ticket{background:#fff;border-radius:14px;padding:12px;font-size:12.5px;display:flex;flex-direction:column}
+.ticket h4{font-size:13px;font-weight:600;display:flex;justify-content:space-between;border-bottom:1px dashed var(--line);padding-bottom:8px;margin-bottom:6px}
+.ticket ul{list-style:none;flex:1;display:flex;flex-direction:column;gap:5px;min-height:90px}
+.ticket li{display:flex;justify-content:space-between;gap:8px}
+.ticket li em{font-style:normal;color:var(--mute)}
+.ticket .tot{display:flex;justify-content:space-between;font-weight:600;border-top:1px dashed var(--line);padding-top:8px;margin-top:8px;font-size:14px}
+.ticket .pay{margin-top:10px;background:var(--ink);color:#fff;border-radius:10px;height:38px;font-size:13px;font-weight:500}
+.ticket .pay:disabled{opacity:.35;cursor:default}
+.ticket .hint{color:var(--mute);font-size:11.5px}
+/* qr screen */
+.qrwrap{display:grid;grid-template-columns:200px 1fr;gap:16px;align-items:center;flex:1}
+.phone{background:#0F1720;border-radius:28px;padding:9px;width:200px}
+.phone-in{background:#fff;border-radius:21px;overflow:hidden;font-size:11.5px}
+.phone-in .ph-h{background:var(--blue);color:#fff;padding:12px 12px 10px}
+.phone-in .ph-h b{display:block;font-size:13px}
+.phone-in .ph-i{display:flex;gap:8px;align-items:center;padding:8px 10px;border-bottom:1px solid #eef1f5}
+.phone-in .ph-i img{width:38px;height:38px;border-radius:8px;object-fit:cover}
+.phone-in .ph-i div{flex:1;line-height:1.3}
+.phone-in .ph-i span{font-family:'Poppins';font-weight:600;color:var(--blue)}
+.phone-in .ph-f{padding:10px}
+.phone-in .ph-f div{background:var(--ink);color:#fff;text-align:center;border-radius:10px;padding:8px;font-weight:500}
+.qrsteps{list-style:none;display:grid;gap:10px;counter-reset:s}
+.qrsteps li{background:#fff;border-radius:14px;padding:12px 14px 12px 48px;position:relative;font-size:13.5px;counter-increment:s}
+.qrsteps li:before{content:counter(s);position:absolute;left:14px;top:12px;width:24px;height:24px;border-radius:50%;background:var(--blue-l);color:var(--blue);font-family:'Poppins';font-weight:600;font-size:12px;display:flex;align-items:center;justify-content:center}
+.qrsteps b{font-weight:500;display:block}
+.qrsteps span{color:var(--mute);font-size:12.5px}
+/* kds */
+.kds{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;flex:1}
+.kt{background:#fff;border-radius:14px;padding:12px;font-size:12.5px;border-top:5px solid var(--c);display:flex;flex-direction:column;gap:6px}
+.kt header{display:flex;justify-content:space-between;font-weight:600;font-size:13px}
+.kt header em{font-style:normal;font-family:'Poppins';color:var(--c)}
+.kt ul{list-style:none;flex:1}
+.kt li{padding:3px 0;border-bottom:1px dashed #edf0f4}
+.kt li.done{color:var(--mute);text-decoration:line-through}
+.kt small{color:var(--mute)}
+.kt button{background:var(--bg);border-radius:9px;height:34px;font-size:12.5px;font-weight:500}
+.kt button:hover{background:var(--blue-l);color:var(--blue)}
+.kt.out{opacity:.35}
+/* stock */
+.stk{background:#fff;border-radius:14px;overflow:hidden;font-size:13px}
+.stk table{width:100%;border-collapse:collapse}
+.stk th,.stk td{padding:10px 12px;text-align:left;border-bottom:1px solid #eef1f5}
+.stk th{font-weight:500;color:var(--mute);font-size:12px;background:#FAFBFC}
+.lv{display:flex;align-items:center;gap:8px}
+.lv i{display:block;height:6px;border-radius:9px;background:#E7EBF0;width:80px;overflow:hidden}
+.lv i b{display:block;height:100%;background:var(--c)}
+.tag{font-size:11.5px;padding:2px 9px;border-radius:999px;background:var(--bg)}
+.tag.low{background:#FDECEA;color:var(--red)}
+.tag.ok{background:#E6F6EF;color:var(--mint)}
+.alert{background:#0F1720;color:#fff;border-radius:14px;padding:12px 14px;font-size:13px;display:flex;gap:10px;align-items:flex-start}
+.alert svg{width:20px;height:20px;color:#F4C766;flex:none;margin-top:1px}
+/* report */
+.rp{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.rp div{background:#fff;border-radius:14px;padding:12px}
+.rp small{font-size:12px;color:var(--mute)}
+.rp b{display:block;font-family:'Poppins';font-size:20px;font-weight:600}
+.rp em{font-style:normal;font-size:12px;color:var(--mint)}
+.chart{background:#fff;border-radius:14px;padding:14px;flex:1;display:flex;flex-direction:column}
+.chart header{display:flex;justify-content:space-between;font-size:13px;font-weight:500}
+.chart header span{color:var(--mute);font-weight:400;font-size:12px}
+.bars{display:flex;align-items:flex-end;gap:10px;flex:1;margin-top:12px;min-height:150px}
+.bars div{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end}
+.bars i{display:block;width:100%;border-radius:8px 8px 3px 3px;background:var(--blue-l);transition:height .6s}
+.bars div.hi i{background:var(--blue)}
+.bars span{font-size:11.5px;color:var(--mute)}
+/* compare */
+.cmp{background:var(--ink);color:#fff}
+.cmp .sh p{color:#AEB8C4}
+.cmp .eyebrow{color:#9FB6FF}
+.cmp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.cc{background:#18222E;border-radius:var(--r);padding:26px;border:1px solid #243140}
+.cc.hl{background:#1A2A55;border-color:#2F4BA8}
+.cc header{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.cc h3{font-size:18px;font-weight:500}
+.cc .pct{font-family:'Poppins';font-size:44px;font-weight:600;line-height:1;color:#9FB6FF}
+.cc .pct small{font-size:14px;color:#AEB8C4;font-weight:400;display:block;text-align:right;margin-top:4px}
+.row{margin-top:20px}
+.row label{display:flex;justify-content:space-between;font-size:13px;color:#AEB8C4;margin-bottom:6px}
+.row label b{color:#fff;font-weight:500;font-family:'Poppins'}
+.track{height:10px;border-radius:9px;background:#243140;overflow:hidden}
+.track i{display:block;height:100%;border-radius:9px;width:0;transition:width 1.1s cubic-bezier(.2,.7,.2,1)}
+.track .old{background:#6B7684}
+.track .new{background:#7D9BFF}
+.cc p{font-size:13px;color:#AEB8C4;margin-top:18px;padding-top:14px;border-top:1px solid #243140}
+.cmp .foot{font-size:12.5px;color:#7A8490;margin-top:20px}
+/* hardware + integrations */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.panel{background:#fff;border-radius:var(--r);padding:30px}
+.panel h3{font-size:24px;font-weight:600;margin:8px 0 6px}
+.panel>p{color:var(--ink2);font-size:15px}
+.hw{list-style:none;margin-top:20px}
+.hw li{display:grid;grid-template-columns:44px 1fr auto;gap:14px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+.hw li svg{width:44px;height:44px;padding:10px;border-radius:12px;background:var(--bg);color:var(--ink)}
+.hw li b{font-weight:500;display:block}
+.hw li small{color:var(--mute);font-size:13px}
+.hw li .num{font-weight:600}
+.hw .sum{display:flex;justify-content:space-between;align-items:center;margin-top:8px;padding:14px 16px;border-radius:14px;background:var(--blue-l);color:var(--blue-d);font-size:14px}
+.hw .sum b{font-family:'Poppins';font-size:20px}
+.ints{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+.int{border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;gap:12px;align-items:flex-start}
+.int svg{width:36px;height:36px;padding:8px;border-radius:10px;background:var(--ink);color:#fff;flex:none}
+.int b{font-weight:500;display:block;font-size:15px}
+.int small{color:var(--mute);font-size:13px;line-height:1.45;display:block}
+.photo-panel{border-radius:var(--r);overflow:hidden;position:relative;min-height:240px;margin-top:20px}
+.photo-panel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* pricing */
+.toggle{display:inline-flex;background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px}
+.toggle button{height:38px;padding:0 18px;border-radius:999px;font-size:14px;color:var(--ink2)}
+.toggle button.on{background:var(--ink);color:#fff}
+.toggle em{font-style:normal;font-size:11.5px;background:#E6F6EF;color:var(--mint);padding:2px 8px;border-radius:999px;margin-left:6px}
+.toggle button.on em{background:#1d4d3a;color:#9CEBC8}
+.plans{display:grid;grid-template-columns:1fr 1.08fr 1fr;gap:18px;align-items:stretch}
+.plan{background:#fff;border-radius:var(--r);padding:30px;display:flex;flex-direction:column;border:1.5px solid transparent}
+.plan.pop{border-color:var(--blue);position:relative}
+.plan.pop:before{content:"ร้านส่วนใหญ่เลือก";position:absolute;top:-13px;left:30px;background:var(--blue);color:#fff;font-size:12.5px;padding:3px 12px;border-radius:999px}
+.plan h3{font-size:20px;font-weight:600}
+.plan .for{font-size:14px;color:var(--mute);margin-top:2px}
+.price{margin:20px 0 4px;display:flex;align-items:baseline;gap:6px}
+.price b{font-family:'Poppins';font-size:46px;font-weight:600;letter-spacing:-.02em;line-height:1}
+.price span{color:var(--mute);font-size:14px}
+.plan .yr{font-size:13px;color:var(--mute);min-height:20px}
+.plan ul{list-style:none;margin:22px 0 26px;display:grid;gap:10px;font-size:14.5px;flex:1}
+.plan li{display:grid;grid-template-columns:20px 1fr;gap:10px}
+.plan li svg{width:18px;height:18px;color:var(--mint);margin-top:3px}
+.plan li.no{color:#AAB2BC}.plan li.no svg{color:#C9CFD6}
+.plan .btn{justify-content:center}
+.pnote{text-align:center;font-size:13.5px;color:var(--mute);margin-top:24px}
+/* story */
+.story{display:grid;grid-template-columns:1fr 1fr;gap:0;background:#fff;border-radius:28px;overflow:hidden}
+.story-ph{position:relative;min-height:520px}
+.story-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.story-ph span{position:absolute;left:20px;top:20px;background:rgba(15,23,32,.75);color:#fff;font-size:13px;padding:6px 14px;border-radius:999px}
+.story-tx{padding:48px}
+.story-tx blockquote{font-size:24px;line-height:1.5;font-weight:500;margin:16px 0 22px;letter-spacing:-.005em}
+.who{display:flex;gap:12px;align-items:center}
+.av{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:600;color:#fff;background:var(--c,#2350E6);flex:none;font-size:16px}
+.who b{display:block;font-weight:500}
+.who small{color:var(--mute);font-size:13px}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:34px}
+.kpis div{background:var(--bg);border-radius:16px;padding:16px}
+.kpis b{display:block;font-family:'Poppins';font-size:28px;font-weight:600;color:var(--blue);line-height:1.1}
+.kpis span{font-size:13px;color:var(--ink2)}
+.revs{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:18px;margin-top:18px}
+.rev{background:#fff;border-radius:var(--r);padding:24px;display:flex;flex-direction:column;gap:16px}
+.rev p{font-size:15px;flex:1}
+.stars{display:flex;gap:2px;color:#F0A81B}.stars svg{width:16px;height:16px}
+/* faq */
+.faq{display:grid;grid-template-columns:.8fr 1.2fr;gap:50px}
+.faq h2{font-size:40px;line-height:1.22;font-weight:600;margin:10px 0 14px}
+.faq .side p{color:var(--ink2)}
+.qa{border-top:1px solid var(--line)}
+.qa:last-child{border-bottom:1px solid var(--line)}
+.qa button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:20px;text-align:left;padding:22px 0;font-size:17px;font-weight:500}
+.qa button svg{width:22px;height:22px;flex:none;transition:transform .25s;color:var(--blue)}
+.qa.open button svg{transform:rotate(45deg)}
+.qa .ans{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s}
+.qa.open .ans{grid-template-rows:1fr}
+.qa .ans>div{overflow:hidden;color:var(--ink2);font-size:15px}
+.qa .ans p{padding:0 40px 22px 0}
+/* demo form */
+.book{background:var(--blue);border-radius:32px;padding:56px;color:#fff;display:grid;grid-template-columns:.9fr 1.1fr;gap:50px}
+.book h2{font-size:40px;line-height:1.22;font-weight:600;margin:10px 0 16px}
+.book .eyebrow{color:#C9D6FF}
+.book>div>p{color:#DCE4FF}
+.bk-list{list-style:none;margin-top:26px;display:grid;gap:14px}
+.bk-list li{display:flex;gap:12px;font-size:15px}
+.bk-list svg{width:22px;height:22px;flex:none;color:#fff;margin-top:2px}
+.contact-mini{margin-top:30px;padding-top:24px;border-top:1px solid rgba(255,255,255,.25);font-size:14px;color:#DCE4FF;display:grid;gap:6px}
+.contact-mini b{color:#fff;font-weight:500}
+form.f{background:#fff;color:var(--ink);border-radius:24px;padding:28px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.f label{display:flex;flex-direction:column;gap:6px;font-size:13.5px;font-weight:500}
+.f .full{grid-column:1/-1}
+.f input,.f select{height:48px;border:1px solid var(--line);border-radius:12px;padding:0 14px;font:inherit;font-weight:400;font-size:15px;background:#fff;color:var(--ink);width:100%}
+.f input:focus,.f select:focus{outline:2px solid var(--blue);outline-offset:-1px;border-color:var(--blue)}
+.f fieldset{border:0;grid-column:1/-1}
+.f legend{font-size:13.5px;font-weight:500;margin-bottom:8px}
+.days,.slots{display:flex;gap:8px;flex-wrap:wrap}
+.days button,.slots button{border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:13.5px;text-align:center;min-width:64px;line-height:1.3;background:#fff}
+.days button small{display:block;font-size:11.5px;color:var(--mute)}
+.days button.on,.slots button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.days button.on small{color:#C9D1DB}
+.slots button:disabled{opacity:.35;text-decoration:line-through;cursor:not-allowed}
+.f .sub{grid-column:1/-1;justify-content:center;height:52px;font-size:16px}
+.f .err{grid-column:1/-1;color:var(--red);font-size:13.5px;display:none}
+.ok{display:none;grid-column:1/-1;background:#E6F6EF;border-radius:16px;padding:18px;font-size:14px;color:#0E5A3E}
+.ok.show{display:block}
+.lm{margin-top:12px;background:#fff;border-radius:14px;padding:14px;color:var(--ink);font-size:13.5px;white-space:pre-line;border-left:4px solid #06C755;line-height:1.55}
+.lm-h{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--mute);margin-top:12px}
+.lm-h i{width:20px;height:20px;border-radius:6px;background:#06C755;display:inline-block}
+/* footer */
+footer{padding:70px 0 30px;font-size:14px;color:var(--ink2)}
+.ft{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;padding-bottom:40px;border-bottom:1px solid var(--line)}
+.ft p{margin-top:14px;max-width:320px}
+.ft h5{font-size:14px;font-weight:600;color:var(--ink);margin-bottom:12px}
+.ft ul{list-style:none;display:grid;gap:8px}
+.ft a:hover{color:var(--blue)}
+.fb{display:flex;justify-content:space-between;gap:20px;padding-top:22px;font-size:13px;color:var(--mute);flex-wrap:wrap}
+/* reveal */
+.rv{opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s}
+.rv.in{opacity:1;transform:none}
+@media (max-width:1080px){
+ .bento{grid-template-columns:1fr 1fr}.b-intro{grid-column:1/-1}
+ .nav{display:none}.burger{display:flex}.hd .act .link,.hd .act .btn-o{display:none}
+ .mnav.open{display:flex;flex-direction:column;position:fixed;top:104px;left:0;right:0;background:#fff;padding:12px 28px 24px;z-index:59;border-bottom:1px solid var(--line);box-shadow:0 20px 30px -20px rgba(0,0,0,.2)}
+ .mnav a{padding:14px 0;border-bottom:1px solid var(--line);font-size:17px}
+ .fpanel{grid-template-columns:1fr}
+ .cmp-grid{grid-template-columns:1fr}
+ .two,.story,.faq,.book{grid-template-columns:1fr}
+ .plans{grid-template-columns:1fr;max-width:520px;margin:0 auto}
+ .revs{grid-template-columns:1fr}
+ .ft{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+ .demo{font-size:12px}
+ .wrap{padding:0 18px}
+ .hd .wrap{height:64px;gap:12px}
+ .mnav.open{top:96px}
+ .logo{font-size:18px}
+ .hd .act .btn-p{height:40px;padding:0 14px;font-size:14px}
+ .hero-ph{margin:0 8px;min-height:0;border-radius:0 0 26px 26px}
+ .hero-ph img{object-position:70% 40%}
+ .hero-ph:after{background:linear-gradient(180deg,rgba(12,16,22,.25) 0%,rgba(12,16,22,.55) 30%,rgba(12,16,22,.9) 62%)}
+ .pl-x,.pc{display:none}
+ .hero-tx{padding-top:220px!important}
+ .hero-tx{padding:56px 0 150px}
+ .hero h1{font-size:36px}
+ .hero p.lead{font-size:16px}
+ .hero .cta .btn{flex:1;justify-content:center}
+ .bento{grid-template-columns:1fr;padding:18px;margin-top:-110px;border-radius:22px}
+ .big{font-size:44px}
+ .tables{grid-template-columns:repeat(3,1fr)}
+ .tb:nth-child(n+10){display:none}
+ section{padding:70px 0}
+ .sh h2,.faq h2,.book h2{font-size:30px}
+ .fpanel{padding:18px}
+ .fpanel h3{font-size:23px}
+ .screen{padding:12px;min-height:0}
+ .msplit{grid-template-columns:1fr}
+ .qrwrap{grid-template-columns:1fr;justify-items:center}
+ .kds{grid-template-columns:1fr}
+ .rp{grid-template-columns:1fr 1fr}.rp div:last-child{grid-column:1/-1}
+ .stk .hide{display:none}
+ .fstat{gap:18px;flex-wrap:wrap}
+ .ints{grid-template-columns:1fr}
+ .panel{padding:22px}
+ .story-ph{min-height:280px}
+ .story-tx{padding:26px}
+ .story-tx blockquote{font-size:19px}
+ .kpis{grid-template-columns:1fr 1fr 1fr;gap:8px}.kpis b{font-size:21px}.kpis div{padding:12px}
+ .book{padding:28px 18px;border-radius:24px}
+ form.f{grid-template-columns:1fr;padding:18px}
+ .ft{grid-template-columns:1fr 1fr;gap:28px}.ft>div:first-child{grid-column:1/-1}
+ .ftabs{flex-wrap:nowrap;overflow-x:auto;margin:0 -18px 22px;padding:0 18px;scrollbar-width:none}
+ .ftabs button{flex:none}
+}
+</style>
+</head>
+<body>
+<div class="demo">เว็บไซต์ตัวอย่างโดย <b>ทีม SBL</b> · ข้อมูลสมมติ</div>
+
+<header class="hd" id="hd">
+ <div class="wrap">
+  <a href="#top" class="logo" aria-label="ตะหลิว POS">
+   <svg viewBox="0 0 34 34" fill="none"><rect width="34" height="34" rx="10" fill="#2350E6"/><path d="M9 21.5h11.5a4 4 0 0 0 4-4V12H13a4 4 0 0 0-4 4v5.5Z" fill="#fff"/><path d="M24.5 12l3-3" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><path d="M12.5 16h8.5M12.5 18.5h6" stroke="#2350E6" stroke-width="1.4" stroke-linecap="round"/></svg>
+   <span>ตะหลิว<small>TALIO POS</small></span>
+  </a>
+  <nav class="nav" aria-label="เมนูหลัก">
+   <a href="#features">ฟีเจอร์</a><a href="#compare">ประหยัดเท่าไหร่</a><a href="#pricing">ราคา</a><a href="#stories">ร้านที่ใช้จริง</a><a href="#faq">คำถาม</a>
+  </nav>
+  <div class="act">
+   <a href="#demo" class="link">เข้าสู่ระบบ</a>
+   <a href="#demo" class="btn btn-p">ขอเดโมฟรี</a>
+   <button class="burger" id="burger" aria-label="เปิดเมนู" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+ </div>
+</header>
+<nav class="mnav" id="mnav" aria-label="เมนูมือถือ">
+ <a href="#features">ฟีเจอร์</a><a href="#compare">ประหยัดเท่าไหร่</a><a href="#pricing">ราคา</a><a href="#stories">ร้านที่ใช้จริง</a><a href="#faq">คำถาม</a><a href="#demo">ขอเดโมฟรี</a>
+</nav>
+
+<main id="top">
+<section class="hero" style="padding-top:0">
+ <div class="hero-ph">
+  <!-- pexels 4473492 -->
+  <img src="img/hero.jpg" alt="พนักงานร้านคาเฟ่กำลังกดสั่งอาหารที่จอ POS หน้าร้าน" fetchpriority="high">
+  <div class="wrap">
+   <div class="hero-tx">
+    <span class="pill"><i>ใหม่</i> รองรับ e-Tax Invoice<span class="pl-x"> ตามประกาศกรมสรรพากร ปี 2570</span></span>
+    <h1>หน้าร้าน ครัว สต็อก<br><em>คุยกันในระบบเดียว</em></h1>
+    <p class="lead">ระบบ POS สำหรับร้านอาหารและคาเฟ่ ลูกค้าสั่งผ่าน QR ออร์เดอร์เด้งเข้าจอครัว ตัดสต็อกวัตถุดิบให้อัตโนมัติ และสรุปยอดส่ง LINE ทุกคืน</p>
+    <div class="cta">
+     <a href="#demo" class="btn btn-w">นัดดูเดโม 30 นาที <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+     <a href="#pricing" class="btn btn-g">ดูราคา เริ่ม 590.-/เดือน</a>
+    </div>
+    <div class="note">
+     <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg>ทดลองฟรี 14 วัน</span>
+     <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg>ใช้กับแท็บเล็ตที่มีอยู่ได้</span>
+     <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg>ไม่มีสัญญาผูกมัด</span>
+    </div>
+   </div>
+  </div>
+ </div>
+ <div class="wrap">
+  <div class="bento">
+   <div class="b-intro">
+    <span class="eyebrow">Why Talio</span>
+    <h2>ทำโดยคนที่เคยเปิดร้านอาหารมาก่อน</h2>
+    <p>เราเริ่มจากร้านก๋วยเตี๋ยวของครอบครัวที่ลาดพร้าว ปี 2564 ปิดยอดด้วยมือทุกคืนจนทนไม่ไหว เลยเขียนระบบขึ้นมาเอง</p>
+    <div class="big num">3,200<sup>+</sup></div>
+    <div class="sm">ร้านใน 61 จังหวัดใช้งานอยู่ตอนนี้</div>
+   </div>
+   <div class="pos" aria-label="ตัวอย่างหน้าจอผังโต๊ะ">
+    <div class="pos-top"><span><span class="dot"></span>ออนไลน์ · สาขาลาดพร้าว 71</span><b class="num" id="clock">12:41</b></div>
+    <div class="tables" id="tables"></div>
+    <div class="pos-bar"><i style="--c:#7FE0B5">กำลังทาน</i><i style="--c:#F4C766">รอเช็กบิล</i><i style="--c:#B9C8FF">เพิ่งสั่ง</i><i style="--c:#1C2633;outline:1px solid #3a4756">ว่าง</i></div>
+    <div class="pos-sel" id="possel"><div><small>แตะโต๊ะเพื่อดูยอด</small><b>โต๊ะ 4 · 3 คน</b></div><div class="num">฿ 485</div></div>
+   </div>
+   <div class="b-side">
+    <div class="b-blue">
+     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4M7 9h5M7 12h8"/></svg>
+     <h3>ครัวเห็นออร์เดอร์ภายใน 2 วินาที</h3>
+     <p>ไม่ต้องเดินถือใบสั่ง ไม่มีบิลหาย</p>
+    </div>
+    <div class="b-ph">
+     <!-- pexels 36912709 -->
+     <img src="img/kitchen.jpg" alt="พ่อครัวในครัวร้านอาหารกำลังเตรียมออร์เดอร์" loading="lazy">
+     <span>จอครัว KDS</span>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<div class="shops wrap rv">
+ <p>ร้านที่ใช้ตะหลิวทุกวัน ตั้งแต่ร้านริมทางจนถึงร้าน 12 สาขา</p>
+ <ul>
+  <li>ก๋วยเตี๋ยวเรือลุงเฉื่อย</li><li class="en">PLAENGNAM CAFÉ</li><li>ส้มตำนัวตาหวาน</li><li>ครัวบ้านทุ่งศรี</li><li class="en">MOKKA ROASTERY</li><li>หมูกระทะสะพานเหลือง</li><li>ข้าวมันไก่เจ๊ลั้ง</li>
+ </ul>
+</div>
+
+<section id="features">
+ <div class="wrap">
+  <div class="sh rv">
+   <div><span class="eyebrow">Features</span><h2>5 งานที่ร้านทำทุกวัน รวมไว้ในแอปเดียว</h2></div>
+   <p>ลองกดเล่นในหน้าจอตัวอย่างด้านล่างได้เลย เหมือนที่พนักงานร้านใช้จริง</p>
+  </div>
+  <div class="ftabs" role="tablist">
+   <button role="tab" aria-selected="true" data-t="pos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M7 20h10"/></svg>หน้าร้าน POS</button>
+   <button role="tab" aria-selected="false" data-t="qr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h2v2M20 14v6h-6"/></svg>สั่งผ่าน QR</button>
+   <button role="tab" aria-selected="false" data-t="kds"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 3v8a3 3 0 0 0 6 0V3M9 3v18M17 3c-2 2-2 6 0 8v10"/></svg>จอครัว</button>
+   <button role="tab" aria-selected="false" data-t="stk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5 9 5 9-5ZM3 8v8l9 5 9-5V8M12 13v8"/></svg>สต็อกวัตถุดิบ</button>
+   <button role="tab" aria-selected="false" data-t="rp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>รายงานยอดขาย</button>
+  </div>
+
+  <div class="fpanel on" data-p="pos">
+   <div>
+    <span class="eyebrow">หน้าร้าน POS</span>
+    <h3>กดสั่ง แยกบิล รับเงิน จบในหน้าจอเดียว</h3>
+    <p>เมนูเป็นรูป พนักงานใหม่ใช้เป็นภายในครึ่งวัน ไม่ต้องจำรหัสอาหาร</p>
+    <ul class="flist">
+     <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg><span><b>แยกบิล / รวมโต๊ะ</b> แบ่งจ่ายตามคนหรือตามจานได้ในคลิกเดียว</span></li>
+     <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg><span><b>QR พร้อมเพย์ขึ้นยอดอัตโนมัติ</b> ไม่ต้องพิมพ์ตัวเลขเอง ไม่ต้องเช็กสลิปทีละใบ</span></li>
+     <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg><span><b>ใช้ได้แม้เน็ตหลุด</b> ขายต่อได้ ระบบซิงก์ยอดให้เองเมื่อกลับมาออนไลน์</span></li>
+    </ul>
+    <div class="fstat"><div><b>12 วินาที</b><span>เวลาเฉลี่ยต่อบิล</span></div><div><b>0 บาท</b><span>ค่าธรรมเนียมรับ QR</span></div></div>
+   </div>
+   <div class="screen">
+    <div class="cats"><span class="on">จานเดียว</span><span>ยำ / ส้มตำ</span><span>เครื่องดื่ม</span><span>ของหวาน</span></div>
+    <div class="msplit">
+     <div class="mgrid" id="menu">
+      <!-- pexels 10756648 --><button class="mi" data-n="ผัดไทยกุ้งสด" data-p="89"><img src="img/m-padthai.jpg" alt="ผัดไทย" loading="lazy"><b>ผัดไทยกุ้งสด</b><span>฿89</span></button>
+      <!-- pexels 2781537 --><button class="mi" data-n="ข้าวหน้าไก่ผักชี" data-p="65"><img src="img/m-chicken.jpg" alt="ข้าวหน้าไก่" loading="lazy"><b>ข้าวหน้าไก่ผักชี</b><span>฿65</span></button>
+      <!-- pexels 12829942 --><button class="mi" data-n="ยำแตงกวาพริกสด" data-p="55"><img src="img/m-salad.jpg" alt="ยำแตงกวา" loading="lazy"><b>ยำแตงกวาพริกสด</b><span>฿55</span></button>
+      <!-- pexels 38028984 --><button class="mi" data-n="กาแฟเย็นนมสด" data-p="45"><img src="img/m-coffee.jpg" alt="กาแฟเย็น" loading="lazy"><b>กาแฟเย็นนมสด</b><span>฿45</span></button>
+     </div>
+     <div class="ticket">
+      <h4><span>โต๊ะ 7</span><span class="num" style="color:var(--mute);font-weight:400">#A-1043</span></h4>
+      <ul id="tk"><li class="hint">แตะเมนูทางซ้ายเพื่อเพิ่มรายการ</li></ul>
+      <div class="tot"><span>รวม</span><span class="num" id="tkt">฿0</span></div>
+      <button class="pay" id="pay" disabled>สร้าง QR รับเงิน</button>
+     </div>
+    </div>
+   </div>
+  </div>
+
+  <div class="fpanel" data-p="qr">
+   <div>
+    <span class="eyebrow">สั่งผ่าน QR ที่โต๊ะ</span>
+    <h3>ลูกค้าสแกน สั่ง จ่าย เองได้ ไม่ต้องรอพนักงาน</h3>
+    <p>ไม่ต้องโหลดแอป เปิดด้วยกล้องมือถือได้ทันที เมนูมีภาษาไทย อังกฤษ จีน</p>
+    <ul class="flist">
+     <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg><span><b>QR ผูกกับโต๊ะ</b> ออร์เดอร์เข้าถูกโต๊ะเสมอ เปลี่ยนโต๊ะได้จากหน้าร้าน</span></li>
+     <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg><span><b>ปิดเมนูที่ของหมด</b> ครัวกดปิดได้เอง ลูกค้าไม่สั่งของที่ไม่มี</span></li>
+     <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg><span><b>เสนอเมนูเพิ่ม</b> เช่น "เพิ่มไข่ดาว +10" เพิ่มยอดต่อบิลเฉลี่ย 8%</span></li>
+    </ul>
+    <div class="fstat"><div><b>−1 คน</b><span>พนักงานรับออร์เดอร์ช่วงพีค</span></div><div><b>3 ภาษา</b><span>ไทย · EN · 中文</span></div></div>
+   </div>
+   <div class="screen">
+    <div class="qrwrap">
+     <div class="phone"><div class="phone-in">
+      <div class="ph-h"><small>ร้านส้มตำนัวตาหวาน</small><b>โต๊ะ 12 · สั่งอาหาร</b></div>
+      <div class="ph-i"><img src="img/m-salad.jpg" alt=""><div>ยำแตงกวาพริกสด<br><span>฿55</span></div><small>×1</small></div>
+      <div class="ph-i"><img src="img/m-chicken.jpg" alt=""><div>ข้าวหน้าไก่ผักชี<br><span>฿65</span></div><small>×2</small></div>
+      <div class="ph-i"><img src="img/m-coffee.jpg" alt=""><div>กาแฟเย็นนมสด<br><span>฿45</span></div><small>×1</small></div>
+      <div class="ph-f"><div>ส่งออร์เดอร์ · ฿230</div></div>
+     </div></div>
+     <ol class="qrsteps">
+      <li><b>สแกน QR บนโต๊ะ</b><span>เปิดเมนูในเบราว์เซอร์ ไม่ต้องลงแอป</span></li>
+      <li><b>เลือกเมนู + หมายเหตุ</b><span>"ไม่ใส่ผักชี" "เผ็ดน้อย" ไปถึงครัวครบ</span></li>
+      <li><b>ออร์เดอร์เข้าจอครัวทันที</b><span>หน้าร้านเห็นยอดของโต๊ะ 12 อัปเดตตาม</span></li>
+      <li><b>จ่ายที่โต๊ะหรือที่เคาน์เตอร์</b><span>QR พร้อมเพย์ เงินสด หรือบัตร</span></li>
+     </ol>
+    </div>
+   </div>
+  </div>
+
+  <div class="fpanel" data-p="kds">
+   <div>
+    <span class="eyebrow">จอครัว KDS</span>
+    <h3>ครัวรู้ว่าต้องทำอะไรก่อน ไม่ต้องตะโกนถาม</h3>
+    <p>ออร์เดอร์เรียงตามเวลา ขึ้นสีส้มเมื่อรอเกิน 10 นาที แยกจอตามสถานี (ผัด / ยำ / เครื่องดื่ม) ได้</p>
+    <ul class="flist">
+     <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg><span><b>แตะเพื่อเสร็จทีละจาน</b> พนักงานเสิร์ฟเห็นทันทีว่าจานไหนพร้อม</span></li>
+     <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg><span><b>ใช้กับเครื่องพิมพ์ครัวเดิมได้</b> ถ้ายังอยากได้ใบกระดาษ</span></li>
+    </ul>
+    <div class="fstat"><div><b>−34%</b><span>ออร์เดอร์ตกหล่น (เฉลี่ยลูกค้า)</span></div></div>
+   </div>
+   <div class="screen">
+    <div class="kds" id="kds">
+     <div class="kt" style="--c:#D9483B"><header><span>โต๊ะ 3</span><em class="num">12:08</em></header><ul><li>ผัดไทยกุ้งสด ×2</li><li>ไข่เจียวหมูสับ ×1</li><li>ข้าวสวย ×3</li></ul><small>รอ 14 นาที · เผ็ดน้อย</small><button>เสร็จทั้งบิล</button></div>
+     <div class="kt" style="--c:#E9A21B"><header><span>QR โต๊ะ 12</span><em class="num">12:15</em></header><ul><li>ยำแตงกวาพริกสด ×1</li><li>ข้าวหน้าไก่ผักชี ×2</li></ul><small>รอ 7 นาที · ไม่ใส่ผักชี 1 จาน</small><button>เสร็จทั้งบิล</button></div>
+     <div class="kt" style="--c:#2350E6"><header><span>กลับบ้าน #A-1046</span><em class="num">12:19</em></header><ul><li>กะเพราหมูกรอบ ×2</li><li>ต้มยำกุ้งน้ำข้น ×1</li></ul><small>รอ 3 นาที · ไรเดอร์ถึง 12:35</small><button>เสร็จทั้งบิล</button></div>
+    </div>
+   </div>
+  </div>
+
+  <div class="fpanel" data-p="stk">
+   <div>
+    <span class="eyebrow">สต็อกวัตถุดิบ</span>
+    <h3>ขายผัดไทย 1 จาน กุ้งลด 4 ตัวให้เอง</h3>
+    <p>ผูกสูตรกับวัตถุดิบครั้งเดียว ระบบตัดสต็อกทุกบิล เตือนก่อนของหมดและบอกต้นทุนจริงต่อจาน</p>
+    <ul class="flist">
+     <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg><span><b>ต้นทุนต่อจาน (Food cost %)</b> เห็นว่าเมนูไหนขายดีแต่กำไรบาง</span></li>
+     <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg><span><b>ใบสั่งซื้อส่งซัพพลายเออร์ทาง LINE</b> ร่างให้อัตโนมัติจากของที่ใกล้หมด</span></li>
+    </ul>
+    <div class="fstat"><div><b>8% → 3%</b><span>ของเสียเฉลี่ยหลังใช้ 3 เดือน</span></div></div>
+   </div>
+   <div class="screen">
+    <div class="alert"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3l10 18H2L12 3ZM12 10v5M12 18v.5"/></svg><span>กุ้งสดเหลือพอขายอีก ~11 จาน (ประมาณถึง 14:30) · <b>ร่างใบสั่งซื้อ 3 กก. แล้ว</b></span></div>
+    <div class="stk"><table>
+     <thead><tr><th>วัตถุดิบ</th><th>คงเหลือ</th><th class="hide">ใช้/วัน</th><th>สถานะ</th></tr></thead>
+     <tbody>
+      <tr><td>กุ้งขาว (ไซซ์ 40)</td><td><div class="lv"><i><b style="width:14%;--c:#D9483B"></b></i><span class="num">0.9 กก.</span></div></td><td class="hide num">3.2 กก.</td><td><span class="tag low">ใกล้หมด</span></td></tr>
+      <tr><td>เส้นจันท์</td><td><div class="lv"><i><b style="width:62%;--c:#14A36E"></b></i><span class="num">6 กก.</span></div></td><td class="hide num">2.5 กก.</td><td><span class="tag ok">พอ 2 วัน</span></td></tr>
+      <tr><td>อกไก่</td><td><div class="lv"><i><b style="width:38%;--c:#E9A21B"></b></i><span class="num">3.4 กก.</span></div></td><td class="hide num">2.8 กก.</td><td><span class="tag">สั่งพรุ่งนี้</span></td></tr>
+      <tr><td>นมสด 2 ลิตร</td><td><div class="lv"><i><b style="width:80%;--c:#14A36E"></b></i><span class="num">12 ขวด</span></div></td><td class="hide num">4 ขวด</td><td><span class="tag ok">พอ 3 วัน</span></td></tr>
+      <tr><td>แตงกวา</td><td><div class="lv"><i><b style="width:55%;--c:#14A36E"></b></i><span class="num">4 กก.</span></div></td><td class="hide num">1.6 กก.</td><td><span class="tag ok">พอ 2 วัน</span></td></tr>
+     </tbody></table></div>
+   </div>
+  </div>
+
+  <div class="fpanel" data-p="rp">
+   <div>
+    <span class="eyebrow">รายงานยอดขาย</span>
+    <h3>ปิดร้านแล้วยอดส่งเข้า LINE เจ้าของภายใน 1 นาที</h3>
+    <p>ดูได้ทุกสาขาจากมือถือ ยอดขาย ต้นทุน เมนูขายดี ช่วงเวลาที่คนแน่น ส่งออก Excel ให้บัญชีได้</p>
+    <ul class="flist">
+     <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg><span><b>เทียบสาขา</b> ดูว่าสาขาไหนยอดตก ตั้งแต่วันแรก ไม่ต้องรอสิ้นเดือน</span></li>
+     <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg><span><b>เงินสดเกิน/ขาด</b> นับลิ้นชักตอนปิดกะ ระบบเทียบให้ทันที</span></li>
+    </ul>
+    <div class="fstat"><div><b>10 นาที</b><span>เวลาปิดยอดต่อวัน (จากเดิม ~1.5 ชม.)</span></div></div>
+   </div>
+   <div class="screen">
+    <div class="rp">
+     <div><small>ยอดขายวันนี้</small><b>฿ 18,640</b><em>+12% จากอังคารก่อน</em></div>
+     <div><small>จำนวนบิล</small><b>214</b><em>เฉลี่ย ฿87/บิล</em></div>
+     <div><small>Food cost</small><b>31.4%</b><em>ต่ำกว่าเป้า 35%</em></div>
+    </div>
+    <div class="chart">
+     <header>ยอดขายรายชั่วโมง <span>อังคาร 12 ม.ค. 2570 · สาขาลาดพร้าว 71</span></header>
+     <div class="bars" id="bars"></div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="cmp" id="compare">
+ <div class="wrap">
+  <div class="sh rv">
+   <div><span class="eyebrow">Before / After</span><h2>ร้าน 12 โต๊ะ ประหยัดได้เท่าไหร่ใน 3 เดือนแรก</h2></div>
+   <p>ตัวเลขเฉลี่ยจากร้านลูกค้า 146 ร้านที่ย้ายมาจากการจดมือและเครื่องคิดเงินแบบเดิม ช่วง ก.ค.–ธ.ค. 2569</p>
+  </div>
+  <div class="cmp-grid">
+   <article class="cc rv">
+    <header><h3>เวลาปิดยอดต่อวัน</h3><div class="pct num">−89%<small>ต่อวัน</small></div></header>
+    <div class="row"><label>แบบเดิม (จดมือ + Excel) <b>90 นาที</b></label><div class="track"><i class="old" data-w="100"></i></div></div>
+    <div class="row"><label>ใช้ตะหลิว <b>10 นาที</b></label><div class="track"><i class="new" data-w="11"></i></div></div>
+    <p>เดือนละ ~40 ชม. ที่เจ้าของได้คืน เท่ากับค่าแรงพนักงานพาร์ตไทม์ ~2,400 บาท</p>
+   </article>
+   <article class="cc hl rv">
+    <header><h3>ออร์เดอร์ผิด / ตกหล่น</h3><div class="pct num">−86%<small>ต่อเดือน</small></div></header>
+    <div class="row"><label>แบบเดิม <b>22 ครั้ง</b></label><div class="track"><i class="old" data-w="100"></i></div></div>
+    <div class="row"><label>ใช้ตะหลิว <b>3 ครั้ง</b></label><div class="track"><i class="new" data-w="14"></i></div></div>
+    <p>จานที่ทำผิดแล้วต้องทิ้ง เฉลี่ยจานละ 70 บาท ลดได้ ~1,330 บาท/เดือน</p>
+   </article>
+   <article class="cc rv">
+    <header><h3>วัตถุดิบเสีย / หาย</h3><div class="pct num">−62%<small>ของต้นทุน</small></div></header>
+    <div class="row"><label>แบบเดิม <b>8% ของต้นทุน</b></label><div class="track"><i class="old" data-w="100"></i></div></div>
+    <div class="row"><label>ใช้ตะหลิว <b>3% ของต้นทุน</b></label><div class="track"><i class="new" data-w="38"></i></div></div>
+    <p>ร้านต้นทุนวัตถุดิบ 120,000/เดือน ประหยัดได้ ~6,000 บาท/เดือน</p>
+   </article>
+  </div>
+  <p class="foot">* ตัวเลขเฉลี่ยจากร้านขนาด 8–15 โต๊ะ ผลของแต่ละร้านอาจต่างกันตามเมนูและจำนวนพนักงาน</p>
+ </div>
+</section>
+
+<section>
+ <div class="wrap two">
+  <div class="panel rv">
+   <span class="eyebrow">Hardware</span>
+   <h3>ชุดเริ่มต้นสำหรับร้านที่ยังไม่มีอุปกรณ์</h3>
+   <p>มีแท็บเล็ตอยู่แล้ว? ใช้ของเดิมได้เลย ซื้อเฉพาะชิ้นที่ขาด ทุกชิ้นประกัน 1 ปี เปลี่ยนเครื่องให้ภายใน 48 ชม.</p>
+   <ul class="hw">
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M9 21h6M12 17v4"/></svg><div><b>แท็บเล็ต 10.1" พร้อมขาตั้งหมุนได้</b><small>ลูกค้าเห็นยอดและ QR จากอีกฝั่ง</small></div><span class="num">6,900</span></li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M7 8V3h10v5M6 17H4a1 1 0 0 1-1-1v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6a1 1 0 0 1-1 1h-2"/><rect x="7" y="14" width="10" height="7"/></svg><div><b>เครื่องพิมพ์ใบเสร็จ 80 มม. (LAN)</b><small>ใช้เป็นเครื่องพิมพ์ครัวได้</small></div><span class="num">3,490</span></li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="3" y="9" width="18" height="10" rx="1"/><path d="M6 9V6h12v3M10 14h4"/></svg><div><b>ลิ้นชักเก็บเงิน 5 ช่อง</b><small>เปิดอัตโนมัติเมื่อรับเงินสด</small></div><span class="num">1,990</span></li>
+   </ul>
+   <div class="hw"><div class="sum"><span>ราคาชุด (ลดแล้ว 1,390)</span><b>11,000.-</b></div></div>
+  </div>
+  <div class="panel rv">
+   <span class="eyebrow">Integrations</span>
+   <h3>ต่อกับระบบที่ร้านใช้อยู่แล้ว</h3>
+   <p>ไม่ต้องเปลี่ยนทุกอย่างในวันเดียว เชื่อมทีละอย่างตามที่ร้านพร้อม</p>
+   <div class="ints">
+    <div class="int"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 8h3v3H8zM13 13h3v3h-3zM13 8h3M8 16h3"/></svg><div><b>QR พร้อมเพย์</b><small>ยอดเข้าแล้วบิลปิดเอง</small></div></div>
+    <div class="int"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 5h16v11H8l-4 4V5Z"/></svg><div><b>LINE OA ของร้าน</b><small>สรุปยอด แจ้งของใกล้หมด</small></div></div>
+    <div class="int"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="7" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="M10 17h5M7 14l3-7h5l3 7"/></svg><div><b>แอปเดลิเวอรี 4 เจ้าหลัก</b><small>ออร์เดอร์รวมเข้าจอครัวเดียว</small></div></div>
+    <div class="int"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5"/></svg><div><b>e-Tax Invoice</b><small>ออกใบกำกับภาษีจากบิลได้เลย</small></div></div>
+   </div>
+   <div class="photo-panel">
+    <!-- pexels 4473496 -->
+    <img src="img/cashier.jpg" alt="พนักงานหน้าร้านยิ้มขณะใช้จอสั่งอาหาร" loading="lazy">
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="pricing" style="padding-top:30px">
+ <div class="wrap">
+  <div class="sh rv">
+   <div><span class="eyebrow">Pricing</span><h2>ราคาตามขนาดร้าน ไม่มีค่าธรรมเนียมแอบแฝง</h2></div>
+   <div class="toggle" role="group" aria-label="รอบการจ่าย"><button class="on" data-c="m">รายเดือน</button><button data-c="y">รายปี <em>ประหยัด 15%</em></button></div>
+  </div>
+  <div class="plans">
+   <article class="plan rv">
+    <h3>เริ่มต้น</h3><p class="for">ร้านเล็ก รถเข็น คาเฟ่ 1 เครื่อง</p>
+    <div class="price"><b class="pp" data-m="590" data-y="500">590</b><span>บาท/เดือน</span></div>
+    <p class="yr" data-m="จ่ายรายเดือน ยกเลิกได้ทุกเมื่อ" data-y="จ่ายปีละ 6,000 บาท">จ่ายรายเดือน ยกเลิกได้ทุกเมื่อ</p>
+    <ul>
+     <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg>POS 1 เครื่อง ไม่จำกัดบิล</li>
+     <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg>QR พร้อมเพย์ + เงินสด</li>
+     <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg>สรุปยอดรายวันทาง LINE</li>
+     <li class="no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>สั่งผ่าน QR ที่โต๊ะ</li>
+     <li class="no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>จอครัว / สต็อกวัตถุดิบ</li>
+    </ul>
+    <a href="#demo" class="btn btn-o" data-plan="เริ่มต้น">ทดลองฟรี 14 วัน</a>
+   </article>
+   <article class="plan pop rv">
+    <h3>มาตรฐาน</h3><p class="for">ร้านอาหาร 8–30 โต๊ะ</p>
+    <div class="price"><b class="pp" data-m="1,290" data-y="1,097">1,290</b><span>บาท/เดือน</span></div>
+    <p class="yr" data-m="จ่ายรายเดือน ยกเลิกได้ทุกเมื่อ" data-y="จ่ายปีละ 13,160 บาท">จ่ายรายเดือน ยกเลิกได้ทุกเมื่อ</p>
+    <ul>
+     <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg>ทุกอย่างในแพ็กเริ่มต้น</li>
+     <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg>POS 3 เครื่อง + จอครัว 2 จอ</li>
+     <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg>สั่งผ่าน QR ที่โต๊ะ 3 ภาษา</li>
+     <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg>สต็อกวัตถุดิบ + ต้นทุนต่อจาน</li>
+     <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg>ทีมงานไปตั้งค่าที่ร้าน (กทม.–ปริมณฑล)</li>
+    </ul>
+    <a href="#demo" class="btn btn-p" data-plan="มาตรฐาน">นัดดูเดโม</a>
+   </article>
+   <article class="plan rv">
+    <h3>หลายสาขา</h3><p class="for">ตั้งแต่ 2 สาขาขึ้นไป / แฟรนไชส์</p>
+    <div class="price"><b class="pp" data-m="2,490" data-y="2,117">2,490</b><span>บาท/สาขา/เดือน</span></div>
+    <p class="yr" data-m="ตั้งแต่ 6 สาขา ลดเพิ่ม 10%" data-y="จ่ายปีละ 25,400 บาท/สาขา">ตั้งแต่ 6 สาขา ลดเพิ่ม 10%</p>
+    <ul>
+     <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg>ทุกอย่างในแพ็กมาตรฐาน</li>
+     <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg>แก้เมนู/ราคาทุกสาขาจากที่เดียว</li>
+     <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg>รายงานเทียบสาขา + โอนสต็อก</li>
+     <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg>สิทธิ์ผู้จัดการแยกรายสาขา</li>
+     <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg>ผู้ดูแลบัญชีส่วนตัว ตอบใน 15 นาที</li>
+    </ul>
+    <a href="#demo" class="btn btn-o" data-plan="หลายสาขา">คุยกับฝ่ายขาย</a>
+   </article>
+  </div>
+  <p class="pnote">ราคายังไม่รวม VAT 7% · โปรต้นปี 2570: ฟรีค่าติดตั้งและย้ายเมนูจากระบบเดิม (ปกติ 2,500.-) สมัครถึง 31 มี.ค. 2570</p>
+ </div>
+</section>
+
+<section id="stories" style="padding-top:40px">
+ <div class="wrap">
+  <div class="sh rv"><div><span class="eyebrow">Customer story</span><h2>ร้านที่ใช้จริง เล่าให้ฟังเอง</h2></div></div>
+  <div class="story rv">
+   <div class="story-ph">
+    <!-- pexels 6223013 -->
+    <img src="img/owner.jpg" alt="เจ้าของร้านอาหารผูกผ้ากันเปื้อนเตรียมเปิดร้าน" loading="lazy">
+    <span>ครัวบ้านทุ่งศรี · 2 สาขา นนทบุรี</span>
+   </div>
+   <div class="story-tx">
+    <span class="eyebrow">ใช้งานมา 14 เดือน</span>
+    <blockquote>"ก่อนหน้านี้ปิดร้านสี่ทุ่ม นั่งรวมบิลถึงเที่ยงคืน ตอนนี้ยอดเด้งเข้า LINE ตั้งแต่ยังเก็บโต๊ะไม่เสร็จ เปิดสาขาสองได้เพราะไม่ต้องเฝ้าร้านเองทุกวันแล้ว"</blockquote>
+    <div class="who"><div class="av" style="--c:#1638A8">ฝ</div><div><b>คุณฝน</b><small>เจ้าของร้านครัวบ้านทุ่งศรี</small></div></div>
+    <div class="kpis">
+     <div><b class="num">+1</b><span>สาขาใหม่ใน 8 เดือน</span></div>
+     <div><b class="num">−6.2k</b><span>ของเสียต่อเดือน (บาท)</span></div>
+     <div><b class="num">4 วัน</b><span>ตั้งค่าจนใช้งานได้</span></div>
+    </div>
+   </div>
+  </div>
+  <div class="revs">
+   <div class="rev rv"><div class="stars" aria-label="5 ดาว"></div><p>"ช่วงเที่ยงลูกค้าสั่งผ่าน QR เกือบครึ่งร้าน พนักงานหน้าร้านเหลือสองคนก็เอาอยู่ ที่ชอบคือเมนูที่ของหมดกดปิดจากในครัวได้เลย"</p><div class="who"><div class="av" style="--c:#14A36E">ต</div><div><b>คุณต่าย</b><small>ส้มตำนัวตาหวาน · บางนา</small></div></div></div>
+   <div class="rev rv"><div class="stars" aria-label="5 ดาว"></div><p>"ย้ายเมนู 80 กว่ารายการจากเครื่องเก่า ทีมงานทำให้หมดภายในวันเดียว"</p><div class="who"><div class="av" style="--c:#E9A21B">บ</div><div><b>คุณบอส</b><small>Plaengnam Café · เชียงใหม่</small></div></div></div>
+   <div class="rev rv"><div class="stars" aria-label="5 ดาว"></div><p>"ดูยอด 3 สาขาจากมือถือ เห็นเลยว่าสาขาไหนเงินสดขาด"</p><div class="who"><div class="av" style="--c:#0F1720">อ</div><div><b>คุณอ้อม</b><small>หมูกระทะสะพานเหลือง</small></div></div></div>
+  </div>
+ </div>
+</section>
+
+<section id="faq" style="padding-top:30px">
+ <div class="wrap faq">
+  <div class="side rv">
+   <span class="eyebrow">FAQ</span>
+   <h2>คำถามที่เจ้าของร้านถามบ่อย</h2>
+   <p>ถามเพิ่มได้ทาง LINE <b>@talio-pos</b> หรือโทร 08x-xxx-xxxx ทุกวัน 09:00–22:00 (ร้านปิดดึก เราก็ตอบดึก)</p>
+  </div>
+  <div id="qas">
+   <div class="qa open"><button aria-expanded="true">ต้องซื้อเครื่องใหม่ไหม ใช้ไอแพดที่มีอยู่ได้หรือเปล่า<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button><div class="ans"><div><p>ใช้ได้ทั้ง iPad, แท็บเล็ต Android (ตั้งแต่ Android 9) และคอมพิวเตอร์ Windows ถ้ามีเครื่องพิมพ์ใบเสร็จอยู่แล้ว ส่งรุ่นมาให้เราเช็กก่อนได้</p></div></div></div>
+   <div class="qa"><button aria-expanded="false">เน็ตหลุดตอนลูกค้าเต็มร้านจะเกิดอะไรขึ้น<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button><div class="ans"><div><p>ขายต่อได้ตามปกติในโหมดออฟไลน์ บิลเก็บไว้ในเครื่อง พอเน็ตกลับมาระบบส่งขึ้นคลาวด์เอง ยกเว้น QR พร้อมเพย์ที่ต้องใช้เน็ต (รับเงินสดหรือโอนแล้วกดยืนยันเองได้)</p></div></div></div>
+   <div class="qa"><button aria-expanded="false">ย้ายเมนูและข้อมูลจากระบบเดิมยุ่งไหม<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button><div class="ans"><div><p>ส่งรูปเมนูหรือไฟล์ Excel มาให้ ทีมงานสร้างเมนูให้ภายใน 1–2 วันทำการ ฟรีถึง 31 มี.ค. 2570</p></div></div></div>
+   <div class="qa"><button aria-expanded="false">ยกเลิกกลางคันได้ไหม มีค่าปรับหรือเปล่า<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button><div class="ans"><div><p>แพ็กรายเดือนยกเลิกได้ทุกเมื่อ ไม่มีค่าปรับ ส่งออกข้อมูลยอดขายทั้งหมดเป็น Excel ได้ก่อนปิดบัญชี</p></div></div></div>
+   <div class="qa"><button aria-expanded="false">ข้อมูลร้านปลอดภัยแค่ไหน<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button><div class="ans"><div><p>เก็บบนเซิร์ฟเวอร์ในสิงคโปร์ เข้ารหัสทั้งตอนส่งและตอนเก็บ สำรองข้อมูลทุก 6 ชั่วโมง พนักงานแต่ละคนมีรหัสของตัวเอง เจ้าของเห็นว่าใครยกเลิกบิลเมื่อไหร่</p></div></div></div>
+  </div>
+ </div>
+</section>
+
+<section id="demo" style="padding-top:20px">
+ <div class="wrap">
+  <div class="book">
+   <div class="rv">
+    <span class="eyebrow">Book a demo</span>
+    <h2>นัดดูเดโมกับทีมงาน 30 นาที ฟรี</h2>
+    <p>คุยผ่าน Google Meet หรือให้ทีมไปที่ร้าน (กทม.–ปริมณฑล) เราตั้งเมนูตัวอย่างของร้านคุณให้ดูก่อนตัดสินใจ</p>
+    <ul class="bk-list">
+     <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg>ลองสั่งอาหารผ่าน QR ด้วยมือถือของคุณเอง</li>
+     <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg>คำนวณค่าใช้จ่ายจริงตามจำนวนเครื่องและสาขา</li>
+     <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg>ไม่มีการโทรตามขาย ถ้าไม่สนใจก็จบแค่นั้น</li>
+    </ul>
+    <div class="contact-mini">
+     <span><b>LINE</b> @talio-pos</span>
+     <span><b>โทร</b> 08x-xxx-xxxx · ทุกวัน 09:00–22:00</span>
+     <span><b>ออฟฟิศ</b> ลาดพร้าว กรุงเทพฯ (นัดล่วงหน้า)</span>
+    </div>
+   </div>
+   <form class="f rv" id="f" novalidate>
+    <label>ชื่อผู้ติดต่อ<input name="name" required placeholder="เช่น คุณฝน"></label>
+    <label>ชื่อร้าน<input name="shop" required placeholder="เช่น ครัวบ้านทุ่งศรี"></label>
+    <label>ประเภทร้าน<select name="type"><option>ร้านอาหารตามสั่ง / จานเดียว</option><option>คาเฟ่ / ร้านกาแฟ</option><option>ร้านปิ้งย่าง / ชาบู / บุฟเฟต์</option><option>ร้านอาหารนั่งทาน 30 โต๊ะขึ้นไป</option><option>ฟู้ดทรัค / รถเข็น</option></select></label>
+    <label>จำนวนสาขา<select name="br"><option>1 สาขา</option><option>2–5 สาขา</option><option>6 สาขาขึ้นไป</option></select></label>
+    <fieldset><legend>เลือกวันที่สะดวก</legend><div class="days" id="days"></div></fieldset>
+    <fieldset><legend>ช่วงเวลา (ร้านส่วนใหญ่สะดวกช่วงบ่าย)</legend><div class="slots" id="slots"><button type="button">10:00</button><button type="button" disabled>11:00</button><button type="button" class="on">14:00</button><button type="button">15:00</button><button type="button">16:00</button><button type="button" disabled>17:00</button></div></fieldset>
+    <label>รูปแบบ<select name="mode"><option>ออนไลน์ (Google Meet)</option><option>ให้ทีมงานไปที่ร้าน</option></select></label>
+    <label>เบอร์โทรหรือ LINE ID<input name="tel" required placeholder="08x-xxx-xxxx"></label>
+    <p class="err" id="err">กรุณากรอกชื่อ ชื่อร้าน และเบอร์โทร/LINE ให้ครบ</p>
+    <button class="btn btn-p sub" type="submit">ยืนยันนัดเดโม</button>
+    <div class="ok" id="ok" role="status"><b>ส่งแล้ว (ตัวอย่าง)</b> · ทีมงานจะยืนยันนัดภายใน 1 ชั่วโมง
+     <div class="lm-h"><i></i>ข้อความที่ทีมขายได้รับทาง LINE</div>
+     <div class="lm" id="lm"></div>
+    </div>
+   </form>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <div class="ft">
+   <div>
+    <a href="#top" class="logo"><svg viewBox="0 0 34 34" fill="none"><rect width="34" height="34" rx="10" fill="#2350E6"/><path d="M9 21.5h11.5a4 4 0 0 0 4-4V12H13a4 4 0 0 0-4 4v5.5Z" fill="#fff"/><path d="M24.5 12l3-3" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><path d="M12.5 16h8.5M12.5 18.5h6" stroke="#2350E6" stroke-width="1.4" stroke-linecap="round"/></svg><span>ตะหลิว<small>TALIO POS</small></span></a>
+    <p>บริษัท ตะหลิว เทคโนโลยี จำกัด (สมมติ) ระบบหน้าร้านและหลังร้านสำหรับร้านอาหารไทย</p>
+   </div>
+   <div><h5>ผลิตภัณฑ์</h5><ul><li><a href="#features">หน้าร้าน POS</a></li><li><a href="#features">สั่งผ่าน QR</a></li><li><a href="#features">จอครัว</a></li><li><a href="#features">สต็อกวัตถุดิบ</a></li></ul></div>
+   <div><h5>บริษัท</h5><ul><li><a href="#stories">ร้านที่ใช้จริง</a></li><li><a href="#pricing">ราคา</a></li><li><a href="#faq">คำถามที่พบบ่อย</a></li><li><a href="#demo">ร่วมงานกับเรา</a></li></ul></div>
+   <div><h5>ติดต่อ</h5><ul><li>LINE @talio-pos</li><li>08x-xxx-xxxx</li><li>ทุกวัน 09:00–22:00</li></ul></div>
+  </div>
+  <div class="fb"><span>© 2570 Talio Technology (ข้อมูลสมมติ)</span><span>นโยบายความเป็นส่วนตัว · ข้อกำหนดการใช้งาน</span></div>
+ </div>
+</footer>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+// header
+const hd=$('#hd');addEventListener('scroll',()=>hd.classList.toggle('s',scrollY>10),{passive:true});
+const bg=$('#burger'),mn=$('#mnav');bg.onclick=()=>{const o=mn.classList.toggle('open');bg.setAttribute('aria-expanded',o)};
+mn.querySelectorAll('a').forEach(a=>a.onclick=()=>{mn.classList.remove('open');bg.setAttribute('aria-expanded',false)});
+// clock
+const ck=$('#clock');const tick=()=>{const d=new Date();ck.textContent=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};tick();setInterval(tick,30000);
+// tables
+const T=[[1,'eat',2,340],[2,'',0,0],[3,'bill',4,1120],[4,'eat',3,485],[5,'new',2,155],[6,'',0,0],[7,'new',5,0],[8,'eat',2,260],[9,'',0,0],[10,'bill',6,1640],[11,'eat',4,730],[12,'new',3,230]];
+const lab={eat:'กำลังทาน',bill:'รอเช็กบิล',new:'เพิ่งสั่ง','':'ว่าง'};
+const tw=$('#tables'),ps=$('#possel');
+T.forEach(([n,s,p,amt])=>{const b=document.createElement('button');b.className='tb '+s+(n===4?' on':'');b.innerHTML='<b>'+(n<10?'0'+n:n)+'</b><span>'+(p?'<em class="pc">'+p+' คน · </em>':'')+lab[s]+'</span>';b.onclick=()=>{tw.querySelectorAll('.tb').forEach(x=>x.classList.remove('on'));b.classList.add('on');ps.innerHTML='<div><small>'+(s?lab[s]:'โต๊ะว่าง พร้อมรับลูกค้า')+'</small><b>โต๊ะ '+n+(p?' · '+p+' คน':'')+'</b></div><div class="num">'+(s?'฿ '+(amt||230).toLocaleString():'—')+'</div>'};tw.appendChild(b)});
+// tabs
+$$('.ftabs button').forEach(b=>b.onclick=()=>{$$('.ftabs button').forEach(x=>x.setAttribute('aria-selected',x===b));$$('.fpanel').forEach(p=>p.classList.toggle('on',p.dataset.p===b.dataset.t));if(b.dataset.t==='rp')drawBars()});
+// menu ticket
+const items={};const tk=$('#tk'),tkt=$('#tkt'),pay=$('#pay');
+function rt(){const k=Object.keys(items);if(!k.length){tk.innerHTML='<li class="hint">แตะเมนูทางซ้ายเพื่อเพิ่มรายการ</li>';tkt.textContent='฿0';pay.disabled=true;return}
+ let t=0;tk.innerHTML=k.map(n=>{const it=items[n];t+=it.p*it.q;return '<li><span>'+n+' <em>×'+it.q+'</em></span><span class="num">'+(it.p*it.q)+'</span></li>'}).join('');tkt.textContent='฿'+t.toLocaleString();pay.disabled=false;pay.textContent='สร้าง QR รับเงิน ฿'+t.toLocaleString()}
+$$('#menu .mi').forEach(m=>m.onclick=()=>{const n=m.dataset.n;items[n]=items[n]||{p:+m.dataset.p,q:0};items[n].q++;rt()});
+pay.onclick=()=>{pay.textContent='รับเงินแล้ว (ตัวอย่าง) · ส่งเข้าครัวแล้ว';pay.disabled=true;setTimeout(()=>{for(const k in items)delete items[k];rt()},2200)};
+// kds
+$$('#kds .kt button').forEach(b=>b.onclick=()=>{const k=b.closest('.kt');k.querySelectorAll('li').forEach(l=>l.classList.add('done'));b.textContent='เสิร์ฟแล้ว';setTimeout(()=>k.classList.add('out'),400)});
+$$('#kds li').forEach(l=>{l.style.cursor='pointer';l.onclick=()=>l.classList.toggle('done')});
+// bars
+const H=[['10',22],['11',48],['12',100],['13',86],['14',34],['15',20],['16',28],['17',52],['18',90],['19',95],['20',61]];
+const bw=$('#bars');bw.innerHTML=H.map(([h,v])=>'<div class="'+(v>=85?'hi':'')+'"><i style="height:0%" data-h="'+v+'"></i><span>'+h+'</span></div>').join('');
+function drawBars(){requestAnimationFrame(()=>bw.querySelectorAll('i').forEach(i=>i.style.height=i.dataset.h+'%'))}
+// stars
+$$('.stars').forEach(s=>s.innerHTML='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.9 7.5.6-5.7 5 1.7 7.4L12 18l-6.5 3.9 1.7-7.4-5.7-5 7.5-.6z"/></svg>'.repeat(5));
+// pricing toggle
+$$('.toggle button').forEach(b=>b.onclick=()=>{$$('.toggle button').forEach(x=>x.classList.toggle('on',x===b));const c=b.dataset.c;$$('.pp').forEach(p=>p.textContent=p.dataset[c]);$$('.yr').forEach(p=>p.textContent=p.dataset[c])});
+// faq
+$$('.qa button').forEach(b=>b.onclick=()=>{const q=b.parentElement,o=q.classList.toggle('open');b.setAttribute('aria-expanded',o)});
+// days (next 6 weekdays from a fixed demo date in Jan 2027)
+const dn=['อา.','จ.','อ.','พ.','พฤ.','ศ.','ส.'],mt=['ม.ค.','ก.พ.','มี.ค.'];
+const dw=$('#days');let d=new Date(2027,0,11),c=0;while(c<6){if(d.getDay()!==0){const b=document.createElement('button');b.type='button';b.dataset.v=dn[d.getDay()]+' '+d.getDate()+' '+mt[d.getMonth()]+' 2570';b.innerHTML=dn[d.getDay()]+' '+d.getDate()+'<small>'+mt[d.getMonth()]+'</small>';if(!c)b.classList.add('on');dw.appendChild(b);c++}d.setDate(d.getDate()+1)}
+const pick=w=>w.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;w.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on')});pick(dw);pick($('#slots'));
+// plan buttons prefill
+$$('[data-plan]').forEach(a=>a.addEventListener('click',()=>{window._plan=a.dataset.plan}));
+// form
+$('#f').onsubmit=e=>{e.preventDefault();const f=e.target;const v=n=>f.elements[n].value.trim();
+ if(!v('name')||!v('shop')||!v('tel')){$('#err').style.display='block';return}$('#err').style.display='none';
+ const day=dw.querySelector('.on').dataset.v,slot=$('#slots .on').textContent;
+ $('#lm').textContent='[นัดเดโมใหม่ จากเว็บไซต์]\nร้าน: '+v('shop')+' · '+f.elements.type.value+'\nผู้ติดต่อ: '+v('name')+' · '+v('tel')+'\nสาขา: '+f.elements.br.value+(window._plan?' · สนใจแพ็ก'+window._plan:'')+'\nนัด: '+day+' เวลา '+slot+' น.\nรูปแบบ: '+f.elements.mode.value;
+ $('#ok').classList.add('show');f.querySelector('.sub').textContent='ส่งแล้ว (ตัวอย่าง)';f.querySelector('.sub').disabled=true;$('#ok').scrollIntoView({behavior:'smooth',block:'nearest'})};
+// reveal + compare bars
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');en.target.querySelectorAll('.track i').forEach(i=>i.style.width=i.dataset.w+'%');io.unobserve(en.target)}}),{threshold:.12});
+$$('.rv').forEach(el=>io.observe(el));
+})();
+</script>
+</body>
+</html>

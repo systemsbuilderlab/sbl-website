@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taddee Hair Studio · ตัดดี แฮร์ สตูดิโอ นิมมานฯ</title>
+<meta name="claude:search" content="เว็บไซต์หน้าเดียวของร้านทำผมแนวเรียบโปร่ง โทนครีมกับน้ำตาลเข้มและสีอิฐ ตัวหนังสือเซอริฟ รูปมุมโค้งมน ตารางราคาตัดและทำสีที่เปลี่ยนตามความยาวผม ผลงานแยกหมวด ช่างทำผม ตัวช่วยจองคิวทาง LINE แผนที่และเวลาเปิด">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Anuphan:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f2efef;--card:#f9f7f7;--ink:#232323;--mute:#7c6d62;--rust:#d4483b;--rust2:#b13427;--line:#e1dbda;--sand:#e5e0e0}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.75 "Anuphan",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;font-weight:500;line-height:1.25}
+h2{font-size:clamp(30px,3.6vw,46px)}
+p{margin:0 0 12px}
+a{color:inherit}
+img{display:block;max-width:100%;height:auto}
+button,input,select{font:inherit;color:inherit}
+.in{max-width:1220px;margin:0 auto}
+.band{padding:clamp(64px,8vw,116px) max(4.5vw,16px)}
+.ser{font-family:"Instrument Serif",serif;font-weight:400}
+.it{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;color:var(--rust)}
+.kick{display:block;font-family:"Instrument Serif",serif;font-style:italic;font-size:24px;color:var(--rust);margin-bottom:6px}
+.mute{color:var(--mute)}
+
+.demo{position:relative;z-index:70;background:#1c1613;color:#cfb3b0;font-size:13px;text-align:center;padding:6px 16px;height:32px;line-height:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.demo b{color:#ffffff;font-weight:500}
+
+header.top{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:0 max(4.5vw,16px)}
+header.top .in{display:flex;align-items:center;gap:30px;height:72px}
+.logo{text-decoration:none;line-height:1;display:flex;align-items:baseline;gap:10px}
+.logo b{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;font-size:34px;letter-spacing:-.01em}
+.logo span{font-size:13px;color:var(--mute);letter-spacing:.08em}
+header.top nav{display:flex;gap:26px;margin-left:auto;font-size:16px}
+header.top nav a{text-decoration:none}
+header.top nav a:hover{color:var(--rust)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:50px;padding:10px 24px;border-radius:999px;border:1px solid var(--ink);background:transparent;font-size:16px;font-weight:500;text-decoration:none;cursor:pointer;transition:background .2s,color .2s}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.btn.line{background:#d4483b;border-color:#d4483b;color:#ffffff}
+.btn.line:hover{background:#7e3830}
+.btn.dark{background:var(--ink);color:var(--bg)}
+.btn.dark:hover{background:var(--rust);border-color:var(--rust)}
+.btn.sm{min-height:42px;padding:6px 18px;font-size:15px}
+.btn svg{width:19px;height:19px;flex:none}
+.btn:focus-visible,a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--rust);outline-offset:3px}
+
+/* hero: big type + moving portfolio */
+.hero{padding:clamp(40px,5vw,72px) 0 clamp(40px,5vw,64px);overflow:hidden}
+.hx{padding:0 max(4.5vw,16px)}
+.hx-row{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:22px}
+.hero h1{font-size:clamp(44px,7.4vw,118px);line-height:1.04;letter-spacing:-.025em;margin:6px 0 0}
+.hero h1 .it{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;color:var(--rust);letter-spacing:0}
+.hx-low{display:flex;align-items:center;gap:20px 28px;flex-wrap:wrap;margin:26px 0 36px}
+.hero p{font-size:16.5px;color:var(--mute);max-width:360px;margin:0}
+.hero .btns{display:flex;flex-wrap:wrap;gap:10px}
+.hx-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.hx-meta{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.rate{display:inline-flex;align-items:center;gap:12px;padding:8px 18px 8px 10px;border:1px solid var(--line);border-radius:999px;background:var(--card);font-size:15px}
+.rate b{font-family:"Instrument Serif",serif;font-size:28px;font-weight:400;line-height:1;background:var(--ink);color:var(--bg);border-radius:999px;padding:6px 12px 4px}
+.rate .stars{color:var(--rust);letter-spacing:2px}
+.slot{display:inline-flex;align-items:center;gap:12px;padding:8px 10px 8px 18px;border-radius:999px;background:var(--ink);color:#f2efef;font-size:14.5px;flex-wrap:wrap}
+.slot small{font-size:14px;display:flex;align-items:center}
+.slot b{font-weight:500}
+.slot .times{display:flex;gap:6px}
+.slot .times span{background:rgba(255,255,255,.12);border-radius:999px;padding:3px 12px;font-size:14px}
+.slot .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#ff7a6b;margin-right:8px;box-shadow:0 0 0 4px rgba(255,122,107,.2)}
+.mq{display:flex;flex-direction:column;gap:14px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.mq-row{display:flex;gap:14px;width:max-content;animation:mq 60s linear infinite}
+.mq-row.rev{animation-direction:reverse;animation-duration:70s}
+.mq:hover .mq-row{animation-play-state:paused}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(calc(-50% - 7px))}}
+.mq figure{position:relative;width:220px;flex:none;border-radius:20px;overflow:hidden;margin:0}
+.mq-row.rev figure{width:300px}
+.mq img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;transition:transform .6s}
+.mq-row.rev img{aspect-ratio:4/3}
+.mq figure:hover img{transform:scale(1.05)}
+.mq figcaption{position:absolute;left:10px;bottom:10px;right:10px;background:rgba(250,248,248,.92);border-radius:12px;padding:6px 10px;font-size:13px;line-height:1.35;display:flex;justify-content:space-between;gap:8px}
+.mq figcaption b{font-weight:600}
+.mq figcaption span{white-space:nowrap}
+.hx-top{margin-bottom:8px}
+@media (prefers-reduced-motion:reduce){.mq-row{animation:none}}
+
+.strip{border-block:1px solid var(--line);padding:0 max(4.5vw,16px);background:var(--card)}
+.strip .in{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:16px 0;font-size:15px}
+.strip span{display:inline-flex;align-items:center;gap:8px}
+.strip svg{width:18px;height:18px;color:var(--rust)}
+
+/* prices */
+.ph{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:34px}
+.toggles{display:grid;gap:10px;justify-items:end}
+.tg{display:inline-flex;flex-wrap:wrap;gap:4px;background:var(--sand);border-radius:999px;padding:4px}
+.tg button{border:0;background:transparent;border-radius:999px;padding:6px 16px;font-size:15px;cursor:pointer}
+.tg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.tg-l{font-size:13px;color:var(--mute);margin-right:6px;align-self:center;padding-left:8px}
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(32px,5vw,80px)}
+.pcat{padding-top:18px}
+.pcat h3{font-family:"Instrument Serif",serif;font-size:34px;font-weight:400;border-bottom:1px solid var(--ink);padding-bottom:6px;margin-bottom:4px;display:flex;justify-content:space-between;align-items:baseline}
+.pcat h3 small{font-family:"Anuphan";font-size:14px;color:var(--mute)}
+.pr{display:grid;grid-template-columns:1fr auto;gap:2px 20px;padding:13px 0;border-bottom:1px dashed var(--line)}
+.pr b{font-weight:500}
+.pr small{grid-column:1;font-size:14px;color:var(--mute);line-height:1.5}
+.pr .v{grid-row:1;grid-column:2;font-family:"Instrument Serif",serif;font-size:24px;line-height:1.2;white-space:nowrap}
+.pr .v.chg{animation:fl .5s}
+@keyframes fl{from{color:var(--rust)}}
+.pnote{margin-top:24px;font-size:15px;color:var(--mute)}
+
+/* works */
+.works{background:var(--card);border-block:1px solid var(--line)}
+.wf{display:flex;flex-wrap:wrap;gap:8px}
+.wf button{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:6px 18px;cursor:pointer;font-size:15px}
+.wf button[aria-pressed=true]{background:var(--rust);border-color:var(--rust);color:#ffffff}
+.wgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:34px}
+.wk{margin:0}
+.wk img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:22px}
+.wk:nth-child(4n+2){margin-top:40px}
+.wk:nth-child(4n+4){margin-top:24px}
+.wk figcaption{padding:10px 4px 0;font-size:15px;line-height:1.5}
+.wk figcaption small{display:block;color:var(--mute);font-size:13px}
+.wk[hidden]{display:none}
+
+/* process */
+.proc .in{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(32px,5vw,80px);align-items:center}
+.proc .ims{display:grid;grid-template-columns:1.3fr 1fr;grid-template-rows:1fr 1fr;gap:14px;height:min(640px,70vw)}
+.proc .ims img{width:100%;height:100%;object-fit:cover;border-radius:22px}
+.proc .ims img:first-child{grid-row:span 2}
+.steps{list-style:none;padding:0;margin:26px 0 0;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:54px 1fr;padding:16px 0;border-top:1px solid var(--line)}
+.steps li::before{content:"0" counter(s);font-family:"Instrument Serif",serif;font-style:italic;font-size:30px;color:var(--rust);line-height:1.1}
+.steps b{font-weight:600;display:block}
+.steps span{color:var(--mute);font-size:16px}
+
+/* stylists */
+.sty{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:36px}
+.st{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px}
+.st .av{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;color:#ffffff;font-size:24px;font-weight:500;margin-bottom:14px}
+.st h3{font-size:21px}
+.st .lv{font-size:14px;color:var(--rust)}
+.st p{font-size:15px;color:var(--mute);margin:8px 0 12px}
+.st .q{font-size:14px;border-top:1px solid var(--line);padding-top:10px}
+.st .q b{font-weight:600}
+
+/* line booking helper */
+.lb{background:var(--ink);color:#ece8e7;border-radius:32px;margin:0 max(4.5vw,16px);padding:clamp(36px,5vw,64px)}
+.lb .in{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,70px)}
+.lb h2{color:#ffffff}
+.lb .mute{color:#bc948f}
+.lb .kick{color:#ee9a8f}
+.lbf .lab{display:block;font-size:14px;color:#bc948f;margin:16px 0 8px}
+.lbf .chips{display:flex;flex-wrap:wrap;gap:8px}
+.lbf .chips button{border:1px solid #57483e;background:transparent;color:#ece8e7;border-radius:999px;padding:6px 14px;cursor:pointer;font-size:15px}
+.lbf .chips button[aria-pressed=true]{background:#ece8e7;color:var(--ink);border-color:#ece8e7}
+.lbf .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.lbf input,.lbf select{width:100%;background:#352a24;border:1px solid #57483e;border-radius:14px;color:#ffffff;padding:12px 14px;font-size:16px}
+.chat{background:#f0eded;border-radius:24px;padding:18px;color:var(--ink);display:flex;flex-direction:column;gap:10px;min-height:100%}
+.chat .hd{display:flex;align-items:center;gap:10px;font-size:15px;border-bottom:1px solid #dcd5d5;padding-bottom:12px}
+.chat .hd i{width:36px;height:36px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-family:"Instrument Serif";font-style:italic;font-size:20px}
+.chat .hd small{display:block;color:var(--mute);font-size:12px}
+.bub{align-self:flex-end;background:#d4483b;color:#ffffff;border-radius:18px 18px 4px 18px;padding:12px 16px;font-size:15px;line-height:1.65;white-space:pre-line;max-width:92%}
+.bub.shop{align-self:flex-start;background:#ffffff;color:var(--ink);border-radius:18px 18px 18px 4px}
+.chat .send{margin-top:auto;width:100%}
+.chat .err{color:#d4483b;font-size:14px;min-height:1.2em}
+.sent{display:none;font-size:13px;color:var(--mute);text-align:right}
+.sent.show{display:block}
+
+/* reviews */
+.rvs{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,40px);margin-top:36px}
+.rv q{display:block;font-size:20px;line-height:1.65;quotes:none}
+.rv q::before{content:"“";display:block;font-family:"Instrument Serif",serif;font-size:64px;line-height:.6;color:var(--rust);margin-bottom:8px}
+.rv .who{display:flex;align-items:center;gap:10px;margin-top:16px;font-size:14px;color:var(--mute)}
+.rv .who i{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:#ffffff;font-style:normal;font-size:15px}
+.rv .who b{color:var(--ink);font-weight:600}
+
+/* visit */
+.visit .in{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(30px,5vw,72px);align-items:start}
+.hrs{list-style:none;padding:0;margin:20px 0 24px}
+.hrs li{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
+.hrs li.off span:last-child{color:var(--rust)}
+.soc{display:flex;gap:10px;margin-top:22px}
+.soc a{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;background:var(--card)}
+.soc svg{width:20px;height:20px}
+.map{position:relative;border-radius:28px;overflow:hidden;aspect-ratio:6/5;background:#e6e1e0;border:1px solid var(--line)}
+.map svg{width:100%;height:100%;display:block}
+.map .pin{position:absolute;left:58%;top:47%;transform:translate(-22px,-100%);background:var(--ink);color:var(--bg);border-radius:14px;padding:10px 14px;font-size:14px;line-height:1.4;white-space:nowrap}
+.map .pin::after{content:"";position:absolute;left:14px;bottom:-7px;border:8px solid transparent;border-bottom:0;border-top-color:var(--ink)}
+.map .pin small{display:block;color:#d3b9b6;font-size:12px}
+
+footer{padding:40px max(4.5vw,16px) 40px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+footer .in{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+.fab{display:none}
+
+@media(max-width:1000px){
+  header.top nav{display:none}
+  header.top .in{justify-content:space-between}
+  .wgrid{grid-template-columns:repeat(3,1fr)}
+  .wk:nth-child(n){margin-top:0}
+  .wk:nth-child(3n+2){margin-top:30px}
+  .sty{grid-template-columns:1fr 1fr}
+}
+@media(max-width:760px){
+  body{font-size:17px}
+  .demo{font-size:12px}
+  header.top .in{height:62px}
+  .logo b{font-size:28px}.logo span{display:none}
+  .pgrid,.proc .in,.lb .in,.visit .in{grid-template-columns:1fr}
+  .mq figure{width:160px}.mq-row.rev figure{width:220px}
+  .slot{border-radius:18px}
+  .hx-meta{margin-left:0}
+  .mq figcaption{display:block;font-size:12px}
+  .mq figcaption span{display:block;opacity:.75}
+  .map .pin{left:46%}
+  .toggles{justify-items:start}
+  .tg{border-radius:18px}
+  .wgrid{grid-template-columns:1fr 1fr;gap:12px}
+  .wk:nth-child(n){margin-top:0}
+  .wk:nth-child(2n){margin-top:28px}
+  .proc .ims{height:auto;grid-template-rows:220px 160px;grid-template-columns:1fr 1fr}
+  .proc .ims img:first-child{grid-row:auto;grid-column:span 2}
+  .sty{grid-template-columns:1fr}
+  .lb{border-radius:24px;margin:0 10px;padding:28px 18px}
+  .lbf .row{grid-template-columns:1fr}
+  .rvs{grid-template-columns:1fr}
+  .rv q{font-size:18px}
+  footer{padding-bottom:100px}
+  .fab{display:flex;position:fixed;right:14px;bottom:14px;z-index:60;align-items:center;gap:8px;background:#d4483b;color:#ffffff;text-decoration:none;border-radius:999px;padding:12px 20px;font-weight:600;box-shadow:0 10px 24px rgba(0,0,0,.25)}
+  .fab svg{width:22px;height:22px}
+}
+</style>
+</head>
+<body>
+<div class="demo">เว็บไซต์ตัวอย่างโดย <b>ทีม SBL</b> · ข้อมูลสมมติ · ปุ่ม LINE ทดลองกดได้ แต่ไม่มีการส่งจริง</div>
+
+<header class="top"><div class="in">
+  <a class="logo" href="#top" aria-label="Taddee Hair Studio หน้าแรก"><b>Taddee</b><span>ตัดดี แฮร์ สตูดิโอ</span></a>
+  <nav aria-label="เมนูหลัก"><a href="#price">ราคา</a><a href="#works">ผลงาน</a><a href="#team">ช่างทำผม</a><a href="#visit">เวลาเปิด &amp; แผนที่</a></nav>
+  <a class="btn line sm" href="#book"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5 1.1-.5 5.9-3.5 8-6C21.4 14.3 22 12.7 22 11c0-4.4-4.5-8-10-8z"/></svg>จองคิว</a>
+</div></header>
+
+<section class="hero" id="top">
+  <div class="hx">
+    <div class="hx-top"><span class="kick">Hair Studio · Nimman, Chiang Mai</span>
+<div class="hx-meta">
+        <div class="slot" aria-live="polite"><small><span class="dot"></span><b id="todayLbl">วันนี้</b></small><div class="times" id="todayTimes"></div></div>
+        <div class="rate"><b>4.9</b><span><span class="stars">★★★★★</span> 640 รีวิว</span></div>
+      </div>
+    </div>
+    <h1>ตัดให้เข้ากับหน้า<br>ไม่ใช่ตามเทรนด์ <span class="it">cut for you.</span></h1>
+    <div class="hx-low">
+      <p>ร้านทำผม 6 เก้าอี้ในซอยนิมมานฯ ช่าง 4 คน ปรึกษาก่อนตัดทุกครั้ง ใช้สีแอมโมเนียต่ำ บอกราคาก่อนเริ่มเสมอ</p>
+      <div class="btns">
+        <a class="btn line" href="#book"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5 1.1-.5 5.9-3.5 8-6C21.4 14.3 22 12.7 22 11c0-4.4-4.5-8-10-8z"/></svg>จองคิวทาง LINE</a>
+        <a class="btn" href="#price">ดูราคา</a>
+      </div>
+    </div>
+  </div>
+  <div class="mq" aria-label="ผลงานล่าสุดของร้าน">
+    <div class="mq-row"><figure><!-- pexels 9604192 --><img src="img/hero.jpg" alt="ลอนใหญ่ธรรมชาติ" decoding="async" width="800" height="1000"><figcaption><b>ลอนใหญ่ธรรมชาติ</b><span>3,500 บาท</span></figcaption></figure><figure><!-- pexels 7703309 --><img src="img/w-bob.jpg" alt="บ็อบ + Money Piece" decoding="async" width="800" height="1000"><figcaption><b>บ็อบ + Money Piece</b><span>2,300 บาท</span></figcaption></figure><figure><!-- pexels 7752412 --><img src="img/w-balayage.jpg" alt="Balayage พีชชมพู" decoding="async" width="800" height="1000"><figcaption><b>Balayage พีชชมพู</b><span>4,800 บาท</span></figcaption></figure><figure><!-- pexels 7068484 --><img src="img/w-pastel.jpg" alt="ไล่สีลาเวนเดอร์" decoding="async" width="800" height="1000"><figcaption><b>ไล่สีลาเวนเดอร์</b><span>5,200 บาท</span></figcaption></figure><figure><!-- pexels 7755215 --><img src="img/w-curl.jpg" alt="เลเยอร์ผมลอน" decoding="async" width="800" height="1000"><figcaption><b>เลเยอร์ผมลอน</b><span>850 บาท</span></figcaption></figure><figure><!-- pexels 31326107 --><img src="img/w-long.jpg" alt="ดัดดิจิตอล" decoding="async" width="800" height="1000"><figcaption><b>ดัดดิจิตอล</b><span>3,500 บาท</span></figcaption></figure><figure aria-hidden="true"><!-- pexels 9604192 --><img src="img/hero.jpg" alt="" decoding="async" width="800" height="1000"><figcaption><b>ลอนใหญ่ธรรมชาติ</b><span>3,500 บาท</span></figcaption></figure><figure aria-hidden="true"><!-- pexels 7703309 --><img src="img/w-bob.jpg" alt="" decoding="async" width="800" height="1000"><figcaption><b>บ็อบ + Money Piece</b><span>2,300 บาท</span></figcaption></figure><figure aria-hidden="true"><!-- pexels 7752412 --><img src="img/w-balayage.jpg" alt="" decoding="async" width="800" height="1000"><figcaption><b>Balayage พีชชมพู</b><span>4,800 บาท</span></figcaption></figure><figure aria-hidden="true"><!-- pexels 7068484 --><img src="img/w-pastel.jpg" alt="" decoding="async" width="800" height="1000"><figcaption><b>ไล่สีลาเวนเดอร์</b><span>5,200 บาท</span></figcaption></figure><figure aria-hidden="true"><!-- pexels 7755215 --><img src="img/w-curl.jpg" alt="" decoding="async" width="800" height="1000"><figcaption><b>เลเยอร์ผมลอน</b><span>850 บาท</span></figcaption></figure><figure aria-hidden="true"><!-- pexels 31326107 --><img src="img/w-long.jpg" alt="" decoding="async" width="800" height="1000"><figcaption><b>ดัดดิจิตอล</b><span>3,500 บาท</span></figcaption></figure></div>
+    <div class="mq-row rev"><figure><!-- pexels 7755213 --><img src="img/cut.jpg" alt="ตัดซอยเข้ารูปหน้า" decoding="async" width="800" height="1000"><figcaption><b>ตัดซอยเข้ารูปหน้า</b><span>750 บาท</span></figcaption></figure><figure><!-- pexels 4123782 --><img src="img/w-colorbob.jpg" alt="บ็อบสีสองโทน" decoding="async" width="800" height="1000"><figcaption><b>บ็อบสีสองโทน</b><span>3,900 บาท</span></figcaption></figure><figure><!-- pexels 20894394 --><img src="img/foil.jpg" alt="ไฮไลท์ฟอยล์" decoding="async" width="800" height="1000"><figcaption><b>ไฮไลท์ฟอยล์</b><span>2,200 บาท</span></figcaption></figure><figure><!-- pexels 18503633 --><img src="img/w-men.jpg" alt="รองทรงเฟดต่ำ" decoding="async" width="800" height="1000"><figcaption><b>รองทรงเฟดต่ำ</b><span>450 บาท</span></figcaption></figure><figure><!-- pexels 10028673 --><img src="img/blow.jpg" alt="เป่าจัดทรง" decoding="async" width="800" height="1000"><figcaption><b>เป่าจัดทรง</b><span>450 บาท</span></figcaption></figure><figure><!-- pexels 7750124 --><img src="img/interior.jpg" alt="ร้าน 6 เก้าอี้ นิมมานฯ" decoding="async" width="800" height="1000"><figcaption><b>ร้าน 6 เก้าอี้ นิมมานฯ</b></figcaption></figure><figure aria-hidden="true"><!-- pexels 7755213 --><img src="img/cut.jpg" alt="" decoding="async" width="800" height="1000"><figcaption><b>ตัดซอยเข้ารูปหน้า</b><span>750 บาท</span></figcaption></figure><figure aria-hidden="true"><!-- pexels 4123782 --><img src="img/w-colorbob.jpg" alt="" decoding="async" width="800" height="1000"><figcaption><b>บ็อบสีสองโทน</b><span>3,900 บาท</span></figcaption></figure><figure aria-hidden="true"><!-- pexels 20894394 --><img src="img/foil.jpg" alt="" decoding="async" width="800" height="1000"><figcaption><b>ไฮไลท์ฟอยล์</b><span>2,200 บาท</span></figcaption></figure><figure aria-hidden="true"><!-- pexels 18503633 --><img src="img/w-men.jpg" alt="" decoding="async" width="800" height="1000"><figcaption><b>รองทรงเฟดต่ำ</b><span>450 บาท</span></figcaption></figure><figure aria-hidden="true"><!-- pexels 10028673 --><img src="img/blow.jpg" alt="" decoding="async" width="800" height="1000"><figcaption><b>เป่าจัดทรง</b><span>450 บาท</span></figcaption></figure><figure aria-hidden="true"><!-- pexels 7750124 --><img src="img/interior.jpg" alt="" decoding="async" width="800" height="1000"><figcaption><b>ร้าน 6 เก้าอี้ นิมมานฯ</b></figcaption></figure></div>
+  </div>
+</section>
+
+
+<div class="strip"><div class="in">
+  <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>อ.–ศ. 10:00–20:00 · ส.–อา. 09:30–19:00 · หยุดจันทร์</span>
+  <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 20V10l8-6 8 6v10"/><path d="M10 20v-6h4v6"/></svg>Walk-in ได้ถ้าคิวว่าง แนะนำจองล่วงหน้า</span>
+  <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M8 14v-4h3a2 2 0 0 1 0 4H8"/></svg>จอดหน้าร้านได้ 3 คัน</span>
+</div></div>
+
+<section class="band" id="price"><div class="in">
+  <div class="ph">
+    <div><span class="kick">Price List</span><h2>ราคา บอกก่อนทำ</h2><p class="mute" style="margin:8px 0 0;max-width:30em">เลือกความยาวผมและช่างที่ต้องการ ราคาจะเปลี่ยนให้ดูทันที</p></div>
+    <div class="toggles">
+      <div class="tg" id="tgLen" role="group" aria-label="ความยาวผม"><span class="tg-l">ความยาวผม</span><button type="button" data-v="0" aria-pressed="false">สั้น</button><button type="button" data-v="1" aria-pressed="true">ประบ่า</button><button type="button" data-v="2" aria-pressed="false">ยาวกลางหลัง</button><button type="button" data-v="3" aria-pressed="false">ยาวมาก</button></div>
+      <div class="tg" id="tgLv" role="group" aria-label="ระดับช่าง"><span class="tg-l">ช่าง</span><button type="button" data-v="0" aria-pressed="true">สไตลิสต์</button><button type="button" data-v="1" aria-pressed="false">ซีเนียร์ (+20%)</button></div>
+    </div>
+  </div>
+  <div class="pgrid" id="pgrid"></div>
+  <p class="pnote">ราคารวมสระไดร์แล้ว · ผมหนาหรือแก้สีเดิมอาจมีค่าใช้จ่ายเพิ่ม ช่างจะแจ้งก่อนเริ่มทุกครั้ง · ชำระเงินสด โอน หรือพร้อมเพย์</p>
+</div></section>
+
+<section class="band works" id="works"><div class="in">
+  <div class="ph" style="margin-bottom:0">
+    <div><span class="kick">Recent Works</span><h2>ผลงานล่าสุดในร้าน</h2></div>
+    <div class="wf" id="wf" role="group" aria-label="กรองผลงาน"><button type="button" data-f="all" aria-pressed="true">ทั้งหมด</button><button type="button" data-f="cut" aria-pressed="false">ตัด</button><button type="button" data-f="color" aria-pressed="false">ทำสี</button><button type="button" data-f="perm" aria-pressed="false">ดัด</button></div>
+  </div>
+  <div class="wgrid" id="wgrid">
+    <figure class="wk" data-f="cut color"><!-- pexels 7703309 --><img src="img/w-bob.jpg" alt="ผมบ็อบสั้นสีดำ ไฮไลท์สีบลอนด์ด้านหน้า" width="853" height="1067" loading="lazy"><figcaption>บ็อบสั้น + Money Piece<small>ช่างแนน · 2,300 บาท</small></figcaption></figure>
+    <figure class="wk" data-f="color"><!-- pexels 7752412 --><img src="img/w-balayage.jpg" alt="ผมยาวทำสีบาลายาจโทนชมพูอ่อน" width="854" height="1068" loading="lazy"><figcaption>Balayage โทนพีชชมพู<small>ช่างเอิร์ธ · 4,800 บาท</small></figcaption></figure>
+    <figure class="wk" data-f="color"><!-- pexels 7068484 --><img src="img/w-pastel.jpg" alt="ผมยาวทำสีม่วงพาสเทลไล่ปลาย" width="853" height="1067" loading="lazy"><figcaption>ไล่สีม่วงลาเวนเดอร์<small>ช่างเอิร์ธ · 5,200 บาท</small></figcaption></figure>
+    <figure class="wk" data-f="cut color"><!-- pexels 4123782 --><img src="img/w-colorbob.jpg" alt="ผมบ็อบตรงทำสีส้มเขียวสองโทน" width="853" height="1067" loading="lazy"><figcaption>บ็อบตรง สีสองโทน<small>ช่างนัท · 3,900 บาท</small></figcaption></figure>
+    <figure class="wk" data-f="cut"><!-- pexels 18503633 --><img src="img/w-men.jpg" alt="ตัดผมผู้ชายรองทรงเฟดด้วยปัตตาเลี่ยน" width="853" height="1067" loading="lazy"><figcaption>รองทรงเฟดต่ำ<small>ช่างโอ๊ต · 450 บาท</small></figcaption></figure>
+    <figure class="wk" data-f="perm cut"><!-- pexels 7755215 --><img src="img/w-curl.jpg" alt="ผมลอนสั้นฟูหลังตัดเลเยอร์" width="853" height="1067" loading="lazy"><figcaption>ตัดเลเยอร์ผมลอนธรรมชาติ<small>ช่างแนน · 850 บาท</small></figcaption></figure>
+    <figure class="wk" data-f="perm"><!-- pexels 31326107 --><img src="img/w-long.jpg" alt="ผมยาวดัดลอนใหญ่สีน้ำตาลเข้ม" width="852" height="1065" loading="lazy"><figcaption>ดัดดิจิตอลลอนใหญ่<small>ช่างนัท · 3,500 บาท</small></figcaption></figure>
+    <figure class="wk" data-f="perm"><!-- pexels 9604192 --><img src="img/hero.jpg" alt="ผมยาวดัดลอนคลื่นเป็นธรรมชาติ" width="1400" height="934" loading="lazy" style="object-position:62% 30%"><figcaption>ดัดเกาหลีลอนคลื่น<small>ช่างนัท · 3,200 บาท</small></figcaption></figure>
+  </div>
+</div></section>
+
+<section class="band proc"><div class="in">
+  <div class="ims">
+    <!-- pexels 7750124 --><img src="img/interior.jpg" alt="ภายในร้านทำผม กระจกกลมมีไฟ เก้าอี้ตัดผม" width="1400" height="914" loading="lazy">
+    <!-- pexels 20894394 --><img src="img/foil.jpg" alt="ช่างทาสีผมบนฟอยล์ทำไฮไลท์" width="1100" height="734" loading="lazy">
+    <!-- pexels 10028673 --><img src="img/blow.jpg" alt="ช่างเป่าผมยาวด้วยแปรงกลม" width="1100" height="734" loading="lazy">
+  </div>
+  <div>
+    <span class="kick">How We Work</span>
+    <h2>ก่อนกรรไกรแตะผม เราคุยกัน 10 นาที</h2>
+    <ul class="steps">
+      <li><div><b>ดูรูปหน้าและสภาพผม</b><span>ดูทิศทางผม ขวัญ และสีเดิม แล้วเสนอทรงที่ดูแลเองที่บ้านได้</span></div></li>
+      <li><div><b>สรุปทรง สี และราคาก่อนเริ่ม</b><span>ถ้าต้องฟอกหลายรอบหรือใช้เวลาเกิน 3 ชม. จะบอกตั้งแต่ตอนนี้</span></div></li>
+      <li><div><b>สอนจัดทรงก่อนกลับ</b><span>บอกวิธีเป่าและผลิตภัณฑ์ที่ใช้ ทักมาถามทาง LINE ได้ใน 7 วัน แก้ทรงฟรี</span></div></li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="band" id="team" style="padding-top:0"><div class="in">
+  <span class="kick">Our Stylists</span>
+  <h2>ช่างทำผม 4 คน</h2>
+  <div class="sty" id="sty"></div>
+</div></section>
+
+<section id="book" style="padding-bottom:clamp(64px,8vw,116px)"><div class="lb"><div class="in">
+  <div class="lbf">
+    <span class="kick">Book via LINE</span>
+    <h2>จองคิวทาง LINE ใน 3 คลิก</h2>
+    <p class="mute" style="margin-top:8px">เลือกบริการ ช่าง และเวลาที่สะดวก ระบบจะเขียนข้อความให้ แล้วกดส่งเข้า LINE ร้านได้เลย ร้านตอบยืนยันภายใน 10 นาทีในเวลาทำการ</p>
+    <span class="lab">บริการ (เลือกได้หลายอย่าง)</span>
+    <div class="chips" id="bSvc"></div>
+    <span class="lab">ช่าง</span>
+    <div class="chips" id="bSty"></div>
+    <span class="lab">วันและเวลาที่สะดวก</span>
+    <div class="row"><select id="bDay" aria-label="วัน"></select><select id="bTime" aria-label="เวลา"></select></div>
+    <span class="lab">ชื่อเล่น</span>
+    <input id="bName" placeholder="เช่น มายด์" autocomplete="nickname">
+  </div>
+  <div class="chat" aria-live="polite">
+    <div class="hd"><i>T</i><span><b>Taddee Hair Studio</b><small>LINE Official · ตอบเร็วในเวลาทำการ</small></span></div>
+    <div class="bub shop">สวัสดีค่ะ ส่งข้อความจองคิวได้เลยนะคะ ร้านจะเช็คคิวช่างแล้วยืนยันให้ค่ะ</div>
+    <div class="bub" id="msg"></div>
+    <div class="bub shop" id="reply" hidden></div>
+    <span class="sent" id="sent">ส่งแล้ว (ตัวอย่าง) · ไม่มีการส่งจริง</span>
+    <span class="err" id="err" role="alert"></span>
+    <button class="btn line send" type="button" id="send"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5 1.1-.5 5.9-3.5 8-6C21.4 14.3 22 12.7 22 11c0-4.4-4.5-8-10-8z"/></svg>ส่งข้อความนี้เข้า LINE ร้าน</button>
+  </div>
+</div></div></section>
+
+<section class="band" style="padding-top:0"><div class="in">
+  <span class="kick">Reviews</span>
+  <h2>ลูกค้าเล่าให้ฟัง</h2>
+  <div class="rvs">
+    <div class="rv"><q>บอกแค่ว่าอยากได้บ็อบที่ไม่ต้องไดร์ทุกเช้า ช่างแนนตัดให้แบบตื่นมาสะบัดก็เข้าทรง ผ่านมา 2 เดือนทรงยังดีอยู่</q><div class="who"><i style="background:#d4483b">ม</i><span><b>มายด์</b> · ตัดบ็อบ</span></div></div>
+    <div class="rv"><q>ฟอกมาจากร้านอื่นแล้วผมพัง ช่างเอิร์ธบอกตรงๆ ว่าต้องทำ 2 รอบ ห่างกัน 3 สัปดาห์ ราคาแจ้งก่อนครบ ไม่มีบวกเพิ่มตอนจ่าย</q><div class="who"><i style="background:#845550">ป</i><span><b>ปุ้ย</b> · แก้สี + บาลายาจ</span></div></div>
+    <div class="rv"><q>ตัดกับช่างโอ๊ตมา 3 ปี จองผ่าน LINE ทุกเดือน ไม่ต้องรอ ร้านเงียบ ไม่เปิดเพลงดัง</q><div class="who"><i style="background:#3e3530">ก</i><span><b>ก้อง</b> · ลูกค้าประจำ</span></div></div>
+  </div>
+</div></section>
+
+<section class="band visit" id="visit" style="background:var(--card);border-top:1px solid var(--line)"><div class="in">
+  <div>
+    <span class="kick">Visit</span>
+    <h2>เวลาเปิดและที่ตั้ง</h2>
+    <p class="mute" style="margin-top:10px">ซอยนิมมานเหมินท์ (ที่อยู่สมมติ) ตึกแถวสีขาว ประตูไม้ ข้างร้านกาแฟ เชียงใหม่</p>
+    <ul class="hrs"><li class="off"><span>จันทร์</span><span>หยุด</span></li><li><span>อังคาร – ศุกร์</span><span>10:00 – 20:00</span></li><li><span>เสาร์ – อาทิตย์</span><span>09:30 – 19:00</span></li><li><span>รับคิวทำสีรอบสุดท้าย</span><span>16:30</span></li></ul>
+    <div style="display:flex;flex-wrap:wrap;gap:10px">
+      <a class="btn line" href="#book">จองคิวทาง LINE</a>
+      <a class="btn" href="tel:08x-xxx-xxxx">โทร 08x-xxx-xxxx</a>
+      <a class="btn" href="https://maps.google.com/" target="_blank" rel="noopener">Google Maps</a>
+    </div>
+    <div class="soc">
+      <a href="#" aria-label="Instagram ของร้าน (ตัวอย่าง)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+      <a href="#" aria-label="Facebook ของร้าน (ตัวอย่าง)"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v7h4v-7h3l1-4h-4V8z"/></svg></a>
+      <a href="#" aria-label="TikTok ของร้าน (ตัวอย่าง)"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 3c.4 2.3 1.9 3.8 4 4v3.2c-1.5 0-2.9-.4-4-1.2V15a6 6 0 1 1-6-6v3.3a2.7 2.7 0 1 0 2.7 2.7V3H16z"/></svg></a>
+    </div>
+  </div>
+  <div class="map" aria-label="แผนที่จำลอง">
+    <svg viewBox="0 0 600 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <rect width="600" height="500" fill="#e6e1e0"/>
+      <path d="M0 150h600M0 380h600" stroke="#f9f7f7" stroke-width="30"/>
+      <path d="M120 0v500M470 0v500" stroke="#f9f7f7" stroke-width="18"/>
+      <path d="M300 150v230M200 150v230M400 150v230" stroke="#f9f7f7" stroke-width="10"/>
+      <rect x="140" y="180" width="45" height="80" rx="4" fill="#d3cac9"/><rect x="215" y="180" width="70" height="60" rx="4" fill="#d3cac9"/><rect x="315" y="260" width="70" height="90" rx="4" fill="#d3cac9"/><rect x="415" y="180" width="40" height="160" rx="4" fill="#d5cdcc"/><rect x="215" y="270" width="70" height="80" rx="4" fill="#d3cac9"/>
+      <text x="20" y="140" fill="#7c6d62" font-size="14" font-family="sans-serif">ถ.นิมมานเหมินท์</text>
+      <text x="292" y="300" fill="#7c6d62" font-size="12" font-family="sans-serif" transform="rotate(-90 292 300)">ซอย 9</text>
+      <circle cx="348" cy="236" r="10" fill="#d4483b" stroke="#ffffff" stroke-width="3"/>
+    </svg>
+    <div class="pin">Taddee Hair Studio<small>ตึกแถวสีขาว ประตูไม้</small></div>
+  </div>
+</div></section>
+
+<footer><div class="in">
+  <a class="logo" href="#top"><b>Taddee</b><span>ตัดดี แฮร์ สตูดิโอ</span></a>
+  <span>© 2570 Taddee Hair Studio (ชื่อสมมติ) · เว็บไซต์ตัวอย่างโดยทีม SBL</span>
+</div></footer>
+
+<a class="fab" href="#book"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5 1.1-.5 5.9-3.5 8-6C21.4 14.3 22 12.7 22 11c0-4.4-4.5-8-10-8z"/></svg>จองคิว LINE</a>
+
+<script>
+const $=s=>document.querySelector(s),fmt=n=>n.toLocaleString('th-TH');
+/* price data: [name, note, [short, shoulder, mid, long] or single, scalesWithLevel] */
+const P=[
+ ['Cut & Style','ตัดและจัดทรง',[
+   ['ตัดผมผู้หญิง','รวมสระ ไดร์ จัดทรง',[650,750,850,950],1],
+   ['ตัดผมผู้ชาย','รวมสระ เซ็ตทรง',[450,450,550,650],1],
+   ['ตัดหน้าม้า / เล็มปลาย','ลูกค้าเดิม ภายใน 6 สัปดาห์',[200,200,250,250],0],
+   ['สระไดร์ / ไดร์ลอน','สำหรับงานหรือถ่ายรูป',[350,450,550,650],0]]],
+ ['Colour','ทำสี',[
+   ['ทำสีโทนเดียว','สีแอมโมเนียต่ำ กลิ่นไม่แรง',[1500,1900,2400,2900],1],
+   ['เติมโคนผม','ไม่เกิน 2 ซม. ภายใน 8 สัปดาห์',[1200,1200,1200,1200],0],
+   ['ไฮไลท์ / Money Piece','รวมฟอกบางส่วน',[1800,2200,2800,3400],1],
+   ['Balayage / ไล่สี','รวมฟอก ทรีตเมนต์บอนด์',[3200,3900,4800,5800],1]]],
+ ['Perm & Straight','ดัดและยืด',[
+   ['ดัดเกาหลีลอนคลื่น','ดัดร้อน ลอนอยู่ 3–4 เดือน',[2500,3200,3800,4500],1],
+   ['ดัดดิจิตอลลอนใหญ่','เหมาะผมยาวประบ่าขึ้นไป',[2800,3500,4200,4900],1],
+   ['ยืดวอลลุ่ม','ไม่ลีบแบน ผมตก',[2200,2900,3600,4300],1]]],
+ ['Treatment','ทรีตเมนต์',[
+   ['ทรีตเมนต์ฟื้นฟูบอนด์','สำหรับผมทำสี/ฟอก',[900,1100,1300,1500],0],
+   ['สปาหนังศีรษะ 45 นาที','สครับ นวด อบไอน้ำ',[790,790,790,790],0],
+   ['เคราตินเคลือบเงา','ลดชี้ฟู อยู่ 2–3 เดือน',[1800,2300,2800,3300],0]]]
+];
+let len=1,lv=0;
+function renderPrices(flash){
+  $('#pgrid').innerHTML=P.map(c=>`<div class="pcat"><h3>${c[0]}<small>${c[1]}</small></h3>${c[2].map(r=>{let v=r[2][len];if(lv&&r[3])v=Math.round(v*1.2/50)*50;const same=new Set(r[2]).size===1;return `<div class="pr"><b>${r[0]}</b><span class="v${flash?' chg':''}">${same?'':''}${fmt(v)}</span><small>${r[1]}</small></div>`}).join('')}</div>`).join('');
+}
+function tg(id,cb){$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$(id).querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));cb(+b.dataset.v)})}
+tg('#tgLen',v=>{len=v;renderPrices(1)});tg('#tgLv',v=>{lv=v;renderPrices(1)});renderPrices();
+
+/* works filter */
+$('#wf').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('#wf').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));const f=b.dataset.f;document.querySelectorAll('#wgrid .wk').forEach(w=>w.hidden=!(f==='all'||w.dataset.f.split(' ').includes(f)))});
+
+/* stylists */
+const DN=['อา.','จ.','อ.','พ.','พฤ.','ศ.','ส.'],MN=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+const ST=[['nan','ช่างแนน','น','#d4483b','ซีเนียร์ · 11 ปี','ถนัดผมสั้นและบ็อบ ตัดให้ดูแลง่าย ไม่ต้องไดร์ทุกวัน',1],['earth','ช่างเอิร์ธ','อ','#845550','ซีเนียร์ · คัลเลอร์ลิสต์','ทำสีแฟชั่น บาลายาจ และแก้สีที่พังมาจากที่อื่น',2],['nat','ช่างนัท','ท','#8a6a4a','สไตลิสต์ · 6 ปี','ดัดลอนเกาหลี ดัดดิจิตอล และผมยาวเลเยอร์',0],['oat','ช่างโอ๊ต','ต','#3e3530','สไตลิสต์ · 7 ปี','ตัดผมผู้ชาย รองทรง เฟด และผมนักเรียน',0]];
+const days=[...Array(14)].map((_,i)=>{const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()+i);return d}).filter(d=>d.getDay()!==1);
+const dl=d=>`${DN[d.getDay()]} ${d.getDate()} ${MN[d.getMonth()]}`;
+$('#sty').innerHTML=ST.map(s=>{const d=days[Math.min(s[6]+1,days.length-1)];return `<div class="st"><div class="av" style="background:${s[3]}">${s[2]}</div><h3>${s[1]}</h3><span class="lv">${s[4]}</span><p>${s[5]}</p><div class="q">คิวว่างเร็วสุด <b>${dl(d)} ${['13:00','15:30','11:00'][s[6]]||'11:00'}</b></div></div>`}).join('');
+
+/* today slots in hero */
+(function(){const now=new Date(),wd=now.getDay();const t=$('#todayTimes');
+  if(wd===1){$('#todayLbl').textContent='วันนี้ร้านหยุด · พรุ่งนี้ว่าง';t.innerHTML=['10:30','13:00','16:00'].map(x=>`<span>${x}</span>`).join('');return}
+  const close=wd===0||wd===6?19:20;const all=['10:30','11:30','13:00','14:30','15:30','17:00','18:00'];
+  const left=all.filter(x=>+x.split(':')[0]>now.getHours()&&+x.split(':')[0]<close-1).slice(0,3);
+  $('#todayLbl').textContent=left.length?`${dl(now)} · ตัด/สระไดร์`:'วันนี้คิวเต็มแล้ว · พรุ่งนี้ว่าง';
+  t.innerHTML=(left.length?left:['10:30','13:00','15:30']).map(x=>`<span>${x}</span>`).join('');})();
+
+/* LINE booking helper */
+const SV=['ตัดผม','ทำสี','ไฮไลท์ / บาลายาจ','ดัด','ยืด','ทรีตเมนต์','สปาหนังศีรษะ'];
+const B={svc:new Set(['ตัดผม']),sty:'ช่างคนไหนก็ได้'};
+$('#bSvc').innerHTML=SV.map(s=>`<button type="button" aria-pressed="${B.svc.has(s)}">${s}</button>`).join('');
+$('#bSty').innerHTML=['ช่างคนไหนก็ได้',...ST.map(s=>s[1])].map((s,i)=>`<button type="button" aria-pressed="${i===0}">${s}</button>`).join('');
+$('#bDay').innerHTML=days.slice(1,10).map(d=>`<option>${dl(d)}</option>`).join('');
+$('#bTime').innerHTML=['10:00–12:00 (เช้า)','12:00–15:00 (บ่าย)','15:00–18:00 (เย็น)','ช่วงไหนก็ได้'].map(x=>`<option>${x}</option>`).join('');
+function msg(){const n=$('#bName').value.trim();$('#msg').textContent=`จองคิวค่ะ\nชื่อ: ${n||'(ชื่อเล่น)'}\nบริการ: ${[...B.svc].join(', ')||'-'}\nความยาวผม: ${['สั้น','ประบ่า','ยาวกลางหลัง','ยาวมาก'][len]}\nช่าง: ${B.sty}\nสะดวก: ${$('#bDay').value} ${$('#bTime').value}`;$('#reply').hidden=true;$('#sent').classList.remove('show');$('#send').disabled=false}
+$('#bSvc').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const s=b.textContent;B.svc.has(s)?B.svc.delete(s):B.svc.add(s);b.setAttribute('aria-pressed',B.svc.has(s));msg()});
+$('#bSty').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('#bSty').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));B.sty=b.textContent;msg()});
+['#bDay','#bTime','#bName'].forEach(id=>$(id).addEventListener('input',msg));
+document.querySelectorAll('#tgLen button').forEach(b=>b.addEventListener('click',msg));
+$('#send').addEventListener('click',()=>{if(!$('#bName').value.trim()){$('#err').textContent='ใส่ชื่อเล่นก่อนส่งนะคะ';$('#bName').focus();return}if(!B.svc.size){$('#err').textContent='เลือกบริการอย่างน้อย 1 อย่าง';return}
+  $('#err').textContent='';const r=$('#reply');r.hidden=false;r.textContent=`ได้รับแล้วค่ะคุณ${$('#bName').value.trim()} ร้านขอเช็คคิว${B.sty==='ช่างคนไหนก็ได้'?'ช่าง':B.sty}สักครู่ จะยืนยันเวลาให้ภายใน 10 นาทีนะคะ`;$('#sent').classList.add('show');$('#send').disabled=true});
+msg();
+</script>
+</body>
+</html>

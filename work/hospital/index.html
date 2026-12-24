@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>โรงพยาบาลรักษ์ทะเล · Raktalay Hospital</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bl:#184B88;--bl2:#2563B5;--gr:#019271;--gr2:#0BA57F;--sky:#EEF4FB;--mint:#E8F5F1;--ink:#1D2939;--mut:#667085;--line:#E4E9F0;--ease:cubic-bezier(.22,.8,.24,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{overflow-x:clip;scroll-behavior:smooth;scroll-padding-top:110px}
+body{font-family:"IBM Plex Sans Thai",sans-serif;color:var(--ink);background:#fff;font-size:15.5px;line-height:1.7;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+.wrap{max-width:1200px;margin:0 auto;padding:0 28px}
+.nt{font-family:"Noto Sans Thai",sans-serif}
+:focus-visible{outline:2px solid var(--bl2);outline-offset:3px}
+
+.demo{position:relative;z-index:90;background:#0d2a4f;color:#c9d6e8;font-size:13px;text-align:center;padding:6px 16px;height:32px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.demo b{color:#fff;font-weight:600}
+
+.tb{background:linear-gradient(90deg,var(--bl) 0%,#1d6aa3 55%,var(--gr) 100%);color:#fff;font-size:13px}
+.tb .wrap{display:flex;justify-content:space-between;align-items:center;height:36px;gap:16px}
+.tb span,.tb a{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.tb svg{width:14px;height:14px}
+.tb .l,.tb .r{display:flex;gap:22px;align-items:center}
+.flag{width:20px;height:13px;border-radius:2px;display:inline-block}
+.flag.th{background:linear-gradient(#A51931 0 16.6%,#F4F5F8 16.6% 33.3%,#2D2A4A 33.3% 66.6%,#F4F5F8 66.6% 83.3%,#A51931 83.3%)}
+.flag.en{background:#1f3d8a;position:relative;overflow:hidden}
+.flag.en::before{content:"";position:absolute;inset:0;background:linear-gradient(#fff,#fff) center/100% 30% no-repeat,linear-gradient(#fff,#fff) center/26% 100% no-repeat}
+.flag.en::after{content:"";position:absolute;inset:0;background:linear-gradient(#c8102e,#c8102e) center/100% 16% no-repeat,linear-gradient(#c8102e,#c8102e) center/14% 100% no-repeat}
+
+header{position:sticky;top:0;z-index:60;background:#fff;transition:box-shadow .3s}
+header.solid{box-shadow:0 6px 22px rgba(24,75,136,.12)}
+.hrow{display:flex;align-items:center;justify-content:space-between;height:66px;gap:20px;transition:height .3s}
+header.solid .hrow{height:58px}
+.logo{display:flex;align-items:center;gap:8px;line-height:1}
+.logo svg{width:34px;height:34px}
+.logo small{display:block;font-size:9.5px;color:var(--mut)}
+.logo b{display:block;font-size:22px;font-weight:700;color:var(--bl);letter-spacing:-.01em}
+nav.mn{display:flex;gap:28px;font-size:14.5px;font-weight:500;color:#25324a}
+nav.mn a{position:relative;padding:6px 0}
+nav.mn a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--gr);transform:scaleX(0);transition:transform .3s var(--ease)}
+nav.mn a:hover::after{transform:none}
+.hr{display:flex;gap:10px;align-items:center}
+.sbtn{width:38px;height:38px;border-radius:50%;background:var(--bl2);color:#fff;display:grid;place-items:center}
+.sbtn svg{width:17px;height:17px}
+.cbtn{display:inline-flex;align-items:center;gap:8px;background:var(--bl);color:#fff;border-radius:99px;padding:8px 20px;font-weight:500;font-size:14.5px;transition:background .3s}
+.cbtn:hover{background:var(--bl2)}
+.cbtn svg{width:16px;height:16px}
+.burger{display:none;width:40px;height:40px;place-items:center}
+.burger i{display:block;width:22px;height:2px;background:var(--bl);box-shadow:0 -7px 0 var(--bl),0 7px 0 var(--bl)}
+.drawer{position:fixed;inset:0;z-index:95;background:rgba(13,42,79,.45);opacity:0;visibility:hidden;overflow:hidden;transition:opacity .3s,visibility .3s}
+.drawer.open{opacity:1;visibility:visible}
+.drawer aside{position:absolute;right:0;top:0;bottom:0;width:min(320px,86vw);background:#fff;padding:22px 26px;transform:translateX(100%);transition:transform .4s var(--ease);display:flex;flex-direction:column}
+.drawer.open aside{transform:none}
+.drawer .x{align-self:flex-end;font-size:30px;line-height:1;color:var(--bl)}
+.drawer aside a{padding:12px 0;border-bottom:1px solid var(--line);font-size:16px}
+
+/* hero */
+.hero{position:relative;height:560px;overflow:hidden;background:#dce9f6}
+.sl{position:absolute;inset:0 0 76px;opacity:0;transition:opacity 1s ease;display:flex;align-items:center}
+.sl.on{opacity:1;z-index:2}
+.sl img{position:absolute;right:0;top:0;width:60%;height:100%;object-fit:cover;-webkit-mask:linear-gradient(90deg,transparent 0,#000 22%);mask:linear-gradient(90deg,transparent 0,#000 22%);transform:scale(1.06);transition:transform 6s ease-out}
+.sl.on img{transform:none}
+.s1{background:linear-gradient(110deg,#F4F8FD 0%,#E0ECF9 45%,#cfe1f5 100%)}
+.s2{background:linear-gradient(110deg,#FFF7E8 0%,#FDEBD0 50%,#f7d9b5 100%)}
+.s3{background:linear-gradient(110deg,#EAF7F2 0%,#D3EFE5 50%,#bfe5d7 100%)}
+.sl .wrap{width:100%}
+.sc{position:relative;z-index:3;max-width:560px}
+.tag{display:inline-block;border-radius:99px;padding:3px 14px;font-size:13px;font-weight:600;color:#fff;background:var(--bl2)}
+.s2 .tag{background:#E8833A}.s3 .tag{background:var(--gr)}
+.sc h1,.sc h2{font-size:clamp(30px,3.8vw,48px);font-weight:700;line-height:1.2;color:var(--bl);margin:12px 0 10px}
+.s2 h2{color:#8A3E12}.s3 h2{color:#0b5a47}
+.sc h1 em,.sc h2 em{font-style:normal;color:var(--gr)}
+.s2 h2 em{color:#E8833A}
+.sc p{color:#3c4a5e;font-size:16.5px;max-width:480px}
+.price{display:inline-flex;align-items:baseline;gap:8px;margin-top:16px;background:#fff;border-radius:10px;padding:6px 16px;box-shadow:0 8px 20px rgba(24,75,136,.12)}
+.price small{color:var(--mut);font-size:13px}.price b{font-size:32px;color:#d9363e;line-height:1.2}.price s{color:#98a2b3;font-size:14px}
+.sbtns{display:flex;gap:10px;margin-top:18px}
+.b1{display:inline-flex;align-items:center;gap:6px;background:var(--bl);color:#fff;border-radius:99px;padding:8px 20px;font-weight:500;font-size:14.5px;transition:background .3s,gap .3s}
+.b1:hover{background:var(--bl2);gap:10px}
+.b1 svg{width:14px;height:14px}
+.b1.w{background:#fff;color:var(--bl)}
+.dts{position:absolute;left:50%;bottom:96px;transform:translateX(-50%);z-index:5;display:flex;gap:8px}
+.dts button{width:8px;height:8px;border-radius:99px;background:rgba(24,75,136,.25);transition:.35s}
+.dts button.on{width:26px;background:var(--bl)}
+.quick{position:absolute;left:0;right:0;bottom:0;z-index:6;display:grid;grid-template-columns:1fr 1fr 1fr}
+.quick a,.quick button{display:flex;align-items:center;justify-content:center;gap:12px;height:76px;color:#fff;font-size:18px;font-weight:500;transition:filter .3s}
+.quick a:hover,.quick button:hover{filter:brightness(1.1)}
+.quick svg{width:30px;height:30px}
+.quick>:nth-child(1){background:rgba(24,75,136,.92)}
+.quick>:nth-child(2){background:rgba(37,99,181,.92)}
+.quick>:nth-child(3){background:rgba(1,146,113,.92)}
+
+/* centers */
+.sec{padding:76px 0}
+.hd2{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:26px}
+.hd2 small{display:block;color:var(--gr);font-weight:600;font-size:14.5px}
+.hd2 h2{font-size:clamp(22px,2.4vw,30px);font-weight:600;color:var(--bl);line-height:1.3}
+.hd2 a{color:var(--bl2);font-size:14px;font-weight:500;white-space:nowrap}
+.hd2 a:hover{text-decoration:underline}
+.trk{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:6px}
+.trk::-webkit-scrollbar{display:none}
+.cc{position:relative;flex:0 0 calc((100% - 60px)/4);scroll-snap-align:start;aspect-ratio:1/1.22;border-radius:14px;overflow:hidden;color:#fff;display:block}
+.cc img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.cc:hover img{transform:scale(1.06)}
+.cc::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(24,75,136,0) 45%,rgba(24,75,136,.9))}
+.cc .ar{position:absolute;right:12px;top:12px;z-index:2;width:30px;height:30px;border-radius:7px;background:var(--bl2);display:grid;place-items:center}
+.cc .ar svg{width:14px;height:14px}
+.cc h3{position:absolute;left:16px;right:16px;bottom:14px;z-index:2;font-size:17.5px;font-weight:500;line-height:1.35}
+.cc h3 small{display:block;font-size:12.5px;opacity:.85;font-weight:400}
+.pdots{display:flex;justify-content:center;gap:6px;margin-top:18px}
+.pdots i{width:6px;height:6px;border-radius:99px;background:#cdd6e2;transition:.3s}
+.pdots i.on{width:22px;background:var(--bl)}
+
+/* about */
+.about{background:linear-gradient(135deg,#F4F8FD,#EAF1FA);border-radius:20px;padding:48px 50px 30px}
+.ab{display:grid;grid-template-columns:1fr 1.05fr;gap:40px;align-items:center}
+.ab small{color:var(--gr);font-weight:600;font-size:14.5px}
+.ab h2{font-size:clamp(24px,2.6vw,32px);color:var(--bl);font-weight:600;line-height:1.35;margin:4px 0 12px}
+.ab h2 span{color:var(--bl2)}
+.ab p{color:#475467;font-size:15px}
+.ab ul{list-style:none;margin-top:16px;display:grid;gap:10px}
+.ab li{display:grid;grid-template-columns:22px 1fr;gap:10px;font-size:14.5px;color:#344054}
+.ab li i{width:20px;height:20px;border-radius:50%;background:var(--gr);display:grid;place-items:center;margin-top:3px}
+.ab li i svg{width:11px;height:11px;color:#fff}
+.abim{display:grid;grid-template-columns:1fr .8fr;gap:16px;align-items:end}
+.abim img{width:100%;object-fit:cover}
+.abim img:nth-child(1){aspect-ratio:3/3.7;border-radius:110px 110px 20px 20px}
+.abim img:nth-child(2){aspect-ratio:3/4.4;border-radius:20px 20px 110px 110px;margin-bottom:30px}
+.nums{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:30px}
+.nums div{background:#fff;border-radius:12px;padding:14px 16px;border:1px solid var(--line)}
+.nums b{display:block;font-size:26px;color:var(--bl);font-weight:700;line-height:1.2}
+.nums span{font-size:13px;color:var(--mut)}
+.aw{display:flex;gap:18px;align-items:center;border-top:1px solid #d7e2ef;margin-top:28px;padding-top:20px}
+.seal{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;font-size:10px;font-weight:700;color:#fff;text-align:center;line-height:1.1;flex:none}
+.seal.g{background:radial-gradient(circle at 35% 30%,#f7e19a,#c3962b);color:#5b3d00;box-shadow:inset 0 0 0 3px rgba(255,255,255,.5)}
+.seal.b{background:#fff;border:2px solid var(--bl2);color:var(--bl2)}
+.aw b{display:block;color:var(--bl);font-size:16px;font-weight:600}
+.aw span{font-size:13.5px;color:var(--mut)}
+
+/* packages */
+.pk{flex:0 0 calc((100% - 40px)/3);scroll-snap-align:start;display:flex;flex-direction:column}
+.pk .im{position:relative;aspect-ratio:1/1;border-radius:14px;overflow:hidden;background:#eef3f9}
+.pk .im img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.pk:hover .im img{transform:scale(1.05)}
+.pk .im .ov{position:absolute;left:14px;right:14px;top:14px;display:flex;justify-content:space-between;align-items:flex-start}
+.pk .im .ov span{background:var(--bl);color:#fff;font-size:12.5px;border-radius:6px;padding:1px 10px}
+.pk .im .ov em{font-style:normal;background:#d9363e;color:#fff;font-size:12.5px;font-weight:600;border-radius:6px;padding:1px 10px}
+.pk .im .pb{position:absolute;left:14px;bottom:14px;background:#fff;border-radius:10px;padding:6px 14px;box-shadow:0 8px 18px rgba(0,0,0,.12);line-height:1.2}
+.pk .im .pb small{display:block;font-size:11.5px;color:var(--mut)}
+.pk .im .pb b{font-size:26px;color:#d9363e}
+.pk .im .pb s{font-size:12.5px;color:#98a2b3;margin-left:6px}
+.pk h3{font-size:17px;font-weight:600;color:var(--bl);margin-top:14px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.pk .sub{font-size:13.5px;color:var(--mut)}
+.pk .meta{display:grid;gap:4px;margin:10px 0 12px;font-size:13.5px;color:#344054}
+.pk .meta span{display:flex;gap:6px;align-items:center}
+.pk .meta svg{width:14px;height:14px;color:var(--bl)}
+.pk .b1{align-self:flex-start;padding:6px 16px;font-size:13.5px}
+
+/* articles */
+.art{background:var(--mint);border-radius:20px;padding:40px 40px}
+.ag{display:grid;grid-template-columns:1fr 1fr;gap:28px 40px;margin-top:10px}
+.ai{display:grid;grid-template-columns:170px 1fr;gap:18px;align-items:start}
+.ai img{width:170px;height:118px;object-fit:cover;border-radius:10px}
+.ai h3{font-size:16.5px;font-weight:600;color:#1d2939;line-height:1.45}
+.ai p{font-size:13.5px;color:var(--mut);margin-top:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ai .b1{margin-top:10px;padding:4px 14px;font-size:13px}
+
+/* cta cards */
+.c2{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.cb{border-radius:16px;padding:26px 30px;color:#fff;display:grid;grid-template-columns:62px 1fr;gap:18px;align-items:start}
+.cb.b{background:linear-gradient(135deg,#2563B5,#184B88)}
+.cb.g{background:linear-gradient(135deg,#0BA57F,#017a5f)}
+.cb .ic{width:62px;height:62px;border-radius:50%;border:2px solid rgba(255,255,255,.6);display:grid;place-items:center}
+.cb .ic svg{width:28px;height:28px}
+.cb h3{font-size:19px;font-weight:600}
+.cb p{font-size:13.5px;opacity:.92}
+.cb .big{font-size:30px;font-weight:700;margin-top:8px;display:inline-block;letter-spacing:.02em}
+.cb .brs{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+.cb .brs a{border:1px solid rgba(255,255,255,.7);border-radius:99px;padding:3px 14px;font-size:13.5px;transition:background .3s}
+.cb .brs a:hover{background:rgba(255,255,255,.18)}
+
+footer{background:var(--sky);margin-top:70px;font-size:14px;color:#344054}
+.fg{display:grid;grid-template-columns:1.1fr 1.4fr 1fr;gap:40px;padding:50px 0 34px}
+.fg h4{color:var(--bl);font-size:17px;font-weight:600;margin-bottom:10px}
+.fbr{margin-top:18px}
+.fbr b{display:block;color:var(--bl);font-size:15px}
+.fbr p{font-size:13.5px;color:#475467;line-height:1.7}
+.fbr .t{display:flex;align-items:center;gap:6px;font-weight:600;margin-top:4px}
+.fbr .t svg{width:14px;height:14px}
+.sv2{display:grid;grid-template-columns:1fr 1fr;gap:2px 30px}
+.sv2 a{padding:3px 0;font-size:14px}
+.sv2 a:hover{color:var(--bl2)}
+.seals{display:flex;gap:12px;margin:12px 0 22px}
+.so{display:flex;gap:10px}
+.so a{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:#fff}
+.so svg{width:14px;height:14px}
+.so a:nth-child(1){background:#1877F2}.so a:nth-child(2){background:#FF0000}.so a:nth-child(3){background:#111}.so a:nth-child(4){background:#06C755}
+.fb{background:var(--bl);color:#dbe6f3;font-size:12.5px}
+.fb .wrap{display:flex;justify-content:space-between;gap:12px;padding-top:12px;padding-bottom:12px;flex-wrap:wrap}
+
+/* modal */
+.mdl{position:fixed;inset:0;z-index:100;background:rgba(13,42,79,.55);display:grid;place-items:center;padding:16px;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.mdl.open{opacity:1;visibility:visible}
+.mbx{background:#fff;border-radius:18px;width:min(560px,100%);max-height:calc(100vh - 32px);overflow:auto;padding:26px 28px;transform:translateY(20px);transition:transform .4s var(--ease)}
+.mdl.open .mbx{transform:none}
+.mbx .mh{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.mbx h3{font-size:22px;color:var(--bl);font-weight:600}
+.mbx .x{font-size:28px;line-height:1;color:var(--mut)}
+.mbx .sub{font-size:13.5px;color:var(--mut);margin-bottom:16px}
+.fl{display:flex;flex-direction:column;gap:5px;font-size:13.5px;color:#344054;margin-bottom:12px}
+.fl input,.fl select{border:1px solid #d0d5dd;border-radius:8px;padding:9px 12px;font-size:15px;background:#fff}
+.fl input:focus,.fl select:focus{outline:0;border-color:var(--bl2);box-shadow:0 0 0 3px rgba(37,99,181,.12)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.slots{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.slots button{border:1px solid #d0d5dd;border-radius:8px;padding:5px 12px;font-size:14px}
+.slots button.on{background:var(--bl);border-color:var(--bl);color:#fff}
+.slots button:disabled{opacity:.4;text-decoration:line-through;cursor:not-allowed}
+.drc{display:flex;gap:12px;align-items:center;background:var(--sky);border-radius:10px;padding:10px 12px;margin-bottom:12px;font-size:13.5px}
+.drc .av{width:42px;height:42px;border-radius:50%;background:var(--bl);color:#fff;display:grid;place-items:center;font-weight:600;flex:none}
+.drc b{display:block;color:var(--bl);font-size:14.5px}
+.go{width:100%;background:var(--gr);color:#fff;border-radius:99px;padding:11px;font-weight:600;font-size:16px;transition:background .3s}
+.go:hover{background:var(--gr2)}
+.err{color:#d92d20;font-size:13.5px;margin-top:8px;display:none}
+.note{font-size:12px;color:#98a2b3;margin-top:8px;text-align:center}
+.ok{display:none}
+.ok.show{display:block}
+.ok h4{font-size:20px;color:var(--gr);margin-bottom:2px}
+.ok>p{font-size:13.5px;color:var(--mut);margin-bottom:12px}
+.lm{background:#8CABD8;border-radius:12px;padding:14px}
+.lm .hdr{display:flex;align-items:center;gap:8px;font-size:12.5px;color:#163056;margin-bottom:10px}
+.lm .hdr i{width:24px;height:24px;border-radius:50%;background:#06C755;display:grid;place-items:center;color:#fff;font-style:normal;font-size:11px;font-weight:700}
+.bub{background:#fff;border-radius:4px 16px 16px 16px;padding:10px 14px;font-size:14px;line-height:1.7;white-space:pre-line;max-width:94%}
+.lm time{display:block;font-size:11px;color:#253f66;margin-top:6px}
+
+/* cookie */
+.ck{position:fixed;left:16px;right:16px;bottom:16px;z-index:80;max-width:900px;margin:0 auto;background:#fff;border-radius:14px;box-shadow:0 14px 40px rgba(13,42,79,.22);padding:16px 20px;display:flex;gap:18px;align-items:center;transform:translateY(140%);transition:transform .5s var(--ease)}
+.ck.show{transform:none}
+.ck p{font-size:13.5px;color:#475467;flex:1}
+.ck p b{display:block;color:var(--bl);font-size:14.5px}
+.ck .bt{display:flex;gap:8px;flex:none}
+.ck .bt button{border-radius:8px;padding:6px 14px;font-size:13.5px;font-weight:500}
+.ck .a{background:var(--gr);color:#fff}.ck .d{background:var(--bl);color:#fff}.ck .s{color:var(--bl2);text-decoration:underline}
+.chat{position:fixed;right:18px;bottom:22px;z-index:70;width:52px;height:52px;border-radius:50%;background:var(--bl2);color:#fff;display:grid;place-items:center;box-shadow:0 8px 22px rgba(24,75,136,.35)}
+.chat svg{width:24px;height:24px}
+
+.up{opacity:0;transform:translateY(26px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.up.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.up{opacity:1;transform:none}}
+
+@media (max-width:1080px){nav.mn{gap:16px;font-size:13.5px}.cc{flex-basis:calc((100% - 40px)/3)}}
+@media (max-width:860px){
+  .wrap{padding:0 18px}
+  .tb .l span:nth-child(2),.tb .r a:nth-child(-n+2){display:none}
+  nav.mn,.cbtn,.sbtn{display:none}
+  .burger{display:grid}
+  .hero{height:560px}
+  .sl{align-items:flex-start;padding-top:30px}
+  .sl img{top:auto;bottom:0;width:100%;height:48%;-webkit-mask:linear-gradient(180deg,transparent 0,#000 30%);mask:linear-gradient(180deg,transparent 0,#000 30%)}
+  .sc h1,.sc h2{font-size:28px}
+  .sc p{font-size:14.5px}
+  .price b{font-size:24px}
+  .sbtns{display:none}
+  .dts{bottom:88px}
+  .quick a,.quick button{flex-direction:column;gap:2px;height:76px;font-size:12.5px;text-align:center;line-height:1.3}
+  .quick svg{width:24px;height:24px}
+  .quick .dk{display:none}
+  .sec{padding:54px 0}
+  .hd2{flex-direction:column;align-items:flex-start;gap:4px}
+  .cc{flex-basis:70%}
+  .about{padding:28px 18px;border-radius:16px}
+  .ab{grid-template-columns:1fr}
+  .nums{grid-template-columns:1fr 1fr}
+  .aw{flex-wrap:wrap}
+  .pk{flex-basis:80%}
+  .art{padding:28px 18px}
+  .ag{grid-template-columns:1fr;gap:20px}
+  .ai{grid-template-columns:110px 1fr;gap:12px}
+  .ai img{width:110px;height:90px}
+  .ai h3{font-size:15px}
+  .c2{grid-template-columns:1fr}
+  .cb{grid-template-columns:48px 1fr;padding:22px 18px}
+  .cb .ic{width:48px;height:48px}
+  .cb .big{font-size:24px}
+  .fg{grid-template-columns:1fr;gap:28px}
+  .two{grid-template-columns:1fr}
+  .ck{flex-direction:column;align-items:stretch;bottom:10px;left:10px;right:10px}
+  .chat{right:14px;bottom:16px}
+  .fb .wrap{padding-bottom:70px}
+}
+</style>
+</head>
+<body>
+<div class="demo">เว็บไซต์ตัวอย่างโดย <b>ทีม SBL</b> · ข้อมูลสมมติ</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="none" stroke="#184B88" stroke-width="3"/><path d="M6 24c4-4 8-4 12 0s8 4 12 0 6-3 6-3" fill="none" stroke="#019271" stroke-width="3" stroke-linecap="round"/><path d="M17 8h6v5h5v6h-5v1h-6v-1h-5v-6h5z" fill="#184B88"/></symbol>
+  <symbol id="i-fb" viewBox="0 0 24 24"><path fill="currentColor" d="M14 8V6.2c0-.8.2-1.2 1.4-1.2H17V2h-2.6C11.3 2 10.5 3.6 10.5 6v2H8v3h2.5v11H14V11h2.6l.4-3z"/></symbol>
+  <symbol id="i-yt" viewBox="0 0 24 24"><path fill="currentColor" d="M22 8.2c-.2-1.6-1-2.7-2.7-2.9C16.6 5 12 5 12 5s-4.6 0-7.3.3C3 5.5 2.2 6.6 2 8.2 1.8 10 1.8 12 1.8 12s0 2 .2 3.8c.2 1.6 1 2.7 2.7 2.9C7.4 19 12 19 12 19s4.6 0 7.3-.3c1.7-.2 2.5-1.3 2.7-2.9.2-1.8.2-3.8.2-3.8s0-2-.2-3.8zM10 15V9l5.2 3z"/></symbol>
+  <symbol id="i-tt" viewBox="0 0 24 24"><path fill="currentColor" d="M16.5 2h-3.3v13.3a2.9 2.9 0 1 1-2.1-2.8V9.1a6.3 6.3 0 1 0 5.4 6.2V8.6a7.7 7.7 0 0 0 4.5 1.4V6.7a4.5 4.5 0 0 1-4.5-4.7z"/></symbol>
+  <symbol id="i-line" viewBox="0 0 24 24"><path fill="currentColor" d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.6 1.1-.5 6-3.5 8.2-6 1.5-1.7 1.8-3.3 1.8-4.9C22 6.6 17.5 3 12 3z"/></symbol>
+  <symbol id="i-tel" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></g></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></g></symbol>
+  <symbol id="i-s" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></g></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 6 10 7 10-7"/></g></symbol>
+  <symbol id="i-ar" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.6" d="M7 17 17 7M8 7h9v9"/></symbol>
+  <symbol id="i-r" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.6" d="m9 5 7 7-7 7"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="3.4" d="m4 12 5 5L20 6"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9z"/><circle cx="8" cy="8" r="1.5"/></g></symbol>
+  <symbol id="i-steth" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M8 4v8a6 6 0 0 0 12 0V4"/><path d="M14 18v3a6 6 0 0 0 12 0v-3"/><circle cx="26" cy="15" r="3"/></g></symbol>
+  <symbol id="i-doc" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="16" cy="9" r="5"/><path d="M6 28a10 10 0 0 1 20 0"/><path d="M16 19v5M13.5 21.5h5"/></g></symbol>
+  <symbol id="i-gift" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="2.2"><rect x="5" y="12" width="22" height="15" rx="2"/><path d="M3 9h26v4H3zM16 9v18"/><path d="M16 9c-2-5-8-5-7-1s7 1 7 1 6 3 7-1-5-4-7 1"/></g></symbol>
+  <symbol id="i-headset" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 18v-3a11 11 0 0 1 22 0v3"/><rect x="3" y="17" width="6" height="9" rx="2"/><rect x="23" y="17" width="6" height="9" rx="2"/></g></symbol>
+  <symbol id="i-map" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="2.2"><path d="M16 29s9-8 9-15a9 9 0 1 0-18 0c0 7 9 15 9 15z"/><circle cx="16" cy="14" r="3.5"/></g></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a8 8 0 0 1-11.8 7L4 20l1-4.6A8 8 0 1 1 21 12z"/></g></symbol>
+</svg>
+
+<div class="tb"><div class="wrap">
+  <div class="l"><a href="tel:08xxxxxxxx"><svg><use href="#i-tel"/></svg>สายด่วน 08x-xxx-xxxx</a><span><svg><use href="#i-line"/></svg>Line ID : @raktalay</span></div>
+  <div class="r"><a href="#"><svg><use href="#i-user"/></svg>เข้าสู่ระบบ</a><a href="#contact"><svg><use href="#i-pin"/></svg>แผนที่โรงพยาบาล</a><span><i class="flag th"></i><i class="flag en"></i></span></div>
+</div></div>
+
+<header id="hd">
+  <div class="wrap hrow">
+    <a href="#" class="logo" aria-label="โรงพยาบาลรักษ์ทะเล"><svg><use href="#logo"/></svg><span><small>โรงพยาบาล</small><b>รักษ์ทะเล</b></span></a>
+    <nav class="mn" aria-label="เมนูหลัก">
+      <a href="#about">เกี่ยวกับเรา</a><a href="#centers">ข้อมูลการบริการ</a><a href="#packages">แพ็กเกจและโปรโมชั่น</a><a href="#articles">สุขภาพน่ารู้</a><a href="#articles">ข่าวสารและกิจกรรม</a><a href="#contact">นักลงทุนสัมพันธ์</a>
+    </nav>
+    <div class="hr">
+      <button class="sbtn" aria-label="ค้นหา"><svg><use href="#i-s"/></svg></button>
+      <a href="#contact" class="cbtn"><svg><use href="#i-mail"/></svg>ติดต่อเรา</a>
+      <button class="burger" id="burger" aria-label="เปิดเมนู"><i></i></button>
+    </div>
+  </div>
+</header>
+<div class="drawer" id="drawer"><aside>
+  <button class="x" id="dx" aria-label="ปิดเมนู">&times;</button>
+  <a href="#about">เกี่ยวกับเรา</a><a href="#centers">ศูนย์การรักษา</a><a href="#packages">แพ็กเกจและโปรโมชั่น</a><a href="#articles">สุขภาพน่ารู้</a><a href="#contact">ติดต่อเรา / แผนที่</a><a href="#" data-book>นัดหมายแพทย์</a>
+</aside></div>
+
+<section class="hero" id="hero">
+  <div class="sl s1 on">
+    <img src="img/h1.jpg" alt="พยาบาลอธิบายผลตรวจให้ผู้ป่วยหญิงดูบนแท็บเล็ต">
+    <div class="wrap"><div class="sc"><span class="tag">แพ็กเกจหัวใจ</span><h1>ตรวจหัวใจละเอียด<br><em>รู้ทันก่อนเกิดโรค</em></h1><p>คลื่นไฟฟ้าหัวใจ เดินสายพาน อัลตราซาวด์หัวใจ และพบแพทย์โรคหัวใจ ในวันเดียว รู้ผลภายใน 3 ชั่วโมง</p><div class="price"><small>ราคาพิเศษ</small><b>5,990.-</b><s>8,730</s></div><div class="sbtns"><a href="#packages" class="b1">ดูแพ็กเกจ <svg><use href="#i-r"/></svg></a><button class="b1 w" data-book>นัดหมายแพทย์</button></div></div></div>
+  </div>
+  <div class="sl s2">
+    <img src="img/h2.jpg" alt="พยาบาลตรวจเด็กผู้หญิงในห้องตรวจ">
+    <div class="wrap"><div class="sc"><span class="tag">ศูนย์สุขภาพเด็ก</span><h2>วัคซีนไข้หวัดใหญ่<br><em>สำหรับเด็ก 6 เดือนขึ้นไป</em></h2><p>ฉีดได้ทุกวัน 08:00–20:00 น. ไม่ต้องนัด พร้อมสมุดบันทึกวัคซีนดิจิทัลผ่าน LINE</p><div class="price"><small>เข็มละ</small><b>690.-</b><s>950</s></div></div></div>
+  </div>
+  <div class="sl s3">
+    <img src="img/h3.jpg" alt="อาคารโรงพยาบาลยามค่ำ">
+    <div class="wrap"><div class="sc"><span class="tag">สาขาใหม่</span><h2>รักษ์ทะเล ศรีราชา<br><em>เปิดให้บริการแล้ว</em></h2><p>120 เตียง ศูนย์อุบัติเหตุและฉุกเฉิน 24 ชั่วโมง ห้อง ICU 12 เตียง และศูนย์ไตเทียม รองรับประกันสังคม</p><div class="sbtns"><a href="#contact" class="b1">ดูแผนที่ <svg><use href="#i-r"/></svg></a></div></div></div>
+  </div>
+  <div class="dts" id="dts"><button class="on" aria-label="สไลด์ 1"></button><button aria-label="สไลด์ 2"></button><button aria-label="สไลด์ 3"></button></div>
+  <div class="quick">
+    <a href="#centers"><svg><use href="#i-steth"/></svg><span>ศูนย์<span class="dk">การรักษา</span>เฉพาะทาง</span></a>
+    <button type="button" data-book><svg><use href="#i-doc"/></svg><span>นัดหมายแพทย์</span></button>
+    <a href="#packages"><svg><use href="#i-gift"/></svg><span><span class="dk">โปรโมชั่นและ</span>แพ็กเกจ</span></a>
+  </div>
+</section>
+
+<section class="sec" id="centers">
+  <div class="wrap">
+    <div class="hd2 up"><div><small>ศูนย์การรักษา</small><h2>เพื่อผู้รับบริการจากทั้งในจังหวัดชลบุรี และภาคตะวันออก</h2></div><a href="#centers">ดูทั้งหมด ›</a></div>
+    <div class="trk" id="ctrk">
+      <a href="#" data-book data-c="ศูนย์กระดูกสันหลัง" class="cc up"><img src="img/c-spine.jpg" alt="แพทย์อธิบายแบบจำลองกระดูกสันหลัง" loading="lazy"><span class="ar"><svg><use href="#i-ar"/></svg></span><h3>ศูนย์กระดูกสันหลัง<small>ผ่าตัดแผลเล็กด้วยกล้อง</small></h3></a>
+      <a href="#" data-book data-c="ศูนย์สุขภาพเด็ก" class="cc up"><img src="img/c-kids.jpg" alt="เด็กผู้หญิงพ่นยาในคลินิก" loading="lazy"><span class="ar"><svg><use href="#i-ar"/></svg></span><h3>ศูนย์สุขภาพเด็ก<small>กุมารแพทย์ 24 ชั่วโมง</small></h3></a>
+      <a href="#" data-book data-c="ศูนย์ตรวจสุขภาพ" class="cc up"><img src="img/c-check.jpg" alt="พยาบาลเก็บตัวอย่างตรวจ" loading="lazy"><span class="ar"><svg><use href="#i-ar"/></svg></span><h3>ศูนย์ตรวจสุขภาพ<small>ตรวจเสร็จ รู้ผลในวันเดียว</small></h3></a>
+      <a href="#" data-book data-c="ศูนย์รังสีวินิจฉัย" class="cc up"><img src="img/c-mri.jpg" alt="ผู้ป่วยเตรียมเข้าเครื่อง MRI" loading="lazy"><span class="ar"><svg><use href="#i-ar"/></svg></span><h3>ศูนย์รังสีวินิจฉัย<small>MRI 3 Tesla · CT 128 สไลซ์</small></h3></a>
+      <a href="#" data-book data-c="ศูนย์กายภาพบำบัด" class="cc up"><img src="img/c-physio.jpg" alt="นักกายภาพติดเทปที่หลังผู้ป่วย" loading="lazy"><span class="ar"><svg><use href="#i-ar"/></svg></span><h3>ศูนย์กายภาพบำบัด<small>ฟื้นฟูหลังผ่าตัดและออฟฟิศซินโดรม</small></h3></a>
+      <a href="#" data-book data-c="ศูนย์หัวใจ" class="cc up"><img src="img/c-heart.jpg" alt="วัดความดันโลหิต" loading="lazy"><span class="ar"><svg><use href="#i-ar"/></svg></span><h3>ศูนย์หัวใจและหลอดเลือด<small>สวนหัวใจฉุกเฉิน 24 ชม.</small></h3></a>
+    </div>
+    <div class="pdots" id="cdots"></div>
+  </div>
+</section>
+
+<section class="wrap" id="about">
+  <div class="about up">
+    <div class="ab">
+      <div>
+        <small>เกี่ยวกับเรา</small>
+        <h2>เปลี่ยนแปลงชีวิตของคุณให้ดีขึ้น<br><span>เริ่มจากการมีสุขภาพที่ดี</span></h2>
+        <p>ดูแลคนภาคตะวันออกมาตั้งแต่ปี 2532 ด้วยทีมแพทย์เฉพาะทางกว่า 180 ท่าน และมาตรฐานระดับสากล ในการดูแลรักษาเพื่อให้คุณมั่นใจในทุกขั้นตอน</p>
+        <ul>
+          <li><i><svg><use href="#i-check"/></svg></i>ตรวจวินิจฉัยครบในที่เดียว ตั้งแต่แล็บ เอกซเรย์ จนถึง MRI เพื่อหาสาเหตุและวิธีรักษาที่เหมาะที่สุด</li>
+          <li><i><svg><use href="#i-check"/></svg></i>แพทย์ พยาบาล และบุคลากรดูแลผู้ป่วยทุกช่วงวัย ตั้งแต่ทารกแรกเกิดจนถึงผู้สูงอายุ</li>
+          <li><i><svg><use href="#i-check"/></svg></i>รองรับประกันสังคม ประกันสุขภาพกว่า 40 บริษัท และผู้ป่วยต่างชาติพร้อมล่าม</li>
+        </ul>
+      </div>
+      <div class="abim"><img src="img/ab1.jpg" alt="เจ้าหน้าที่พูดคุยกับผู้ป่วยหญิง" loading="lazy"><img src="img/ab2.jpg" alt="แพทย์อธิบายเอกสารผลตรวจ" loading="lazy"></div>
+    </div>
+    <div class="nums"><div><b>36 ปี</b><span>ดูแลคนภาคตะวันออก</span></div><div><b>2 สาขา</b><span>บางแสน · ศรีราชา</span></div><div><b>420 เตียง</b><span>รวมทั้ง 2 สาขา</span></div><div><b>180+</b><span>แพทย์เฉพาะทาง</span></div></div>
+    <div class="aw"><span class="seal g">HA<br>2568</span><span class="seal b">JCI<br>STD</span><div><b>รางวัลและการรับรอง</b><span>ผ่านการรับรองคุณภาพสถานพยาบาล เพื่อให้คุณมั่นใจในทุกขั้นตอนการดูแลสุขภาพจากเรา (ข้อมูลสมมติ)</span></div></div>
+  </div>
+</section>
+
+<section class="sec" id="packages">
+  <div class="wrap">
+    <div class="hd2 up"><div><h2>แพ็กเกจและโปรโมชั่น</h2><small>เราคัดสรรมาเพื่อคุณและคนที่คุณรัก</small></div><a href="#packages">ดูแพ็กเกจทั้งหมด ›</a></div>
+    <div class="trk" id="ptrk">
+      <article class="pk up"><div class="im"><img src="img/p1.jpg" alt="แพทย์วัดความดันผู้ป่วยชาย" loading="lazy"><div class="ov"><span>ตรวจสุขภาพ</span><em>-31%</em></div><div class="pb"><small>ตรวจ 16 รายการ</small><b>4,990</b><s>7,240</s></div></div><h3>โปรแกรมตรวจสุขภาพเพศชาย</h3><div class="sub">อายุ 40 ปีขึ้นไป · ตรวจต่อมลูกหมาก PSA</div><div class="meta"><span><svg><use href="#i-pin"/></svg>รักษ์ทะเล บางแสน · ศรีราชา</span><span><svg><use href="#i-tag"/></svg>4,990 บาท · ถึง 31 ม.ค. 2570</span></div><button class="b1" data-book data-c="ศูนย์ตรวจสุขภาพ">ดูรายละเอียด ›</button></article>
+      <article class="pk up"><div class="im"><img src="img/p2.jpg" alt="แพทย์วัดความดันผู้ป่วยหญิง" loading="lazy"><div class="ov"><span>หัวใจ</span><em>ผ่อน 0%</em></div><div class="pb"><small>ฉีดสีหลอดเลือดหัวใจ</small><b>54,990</b></div></div><h3>แพ็กเกจฉีดสีหลอดเลือดหัวใจ</h3><div class="sub">รวมค่าห้องพัก 1 คืน และแพทย์โรคหัวใจ</div><div class="meta"><span><svg><use href="#i-pin"/></svg>รักษ์ทะเล บางแสน</span><span><svg><use href="#i-tag"/></svg>54,990 บาท</span></div><button class="b1" data-book data-c="ศูนย์หัวใจ">ดูรายละเอียด ›</button></article>
+      <article class="pk up"><div class="im"><img src="img/p3.jpg" alt="เจ้าหน้าที่ให้คำปรึกษาผู้ป่วย" loading="lazy"><div class="ov"><span>พันธุกรรม</span><em>ใหม่</em></div><div class="pb"><small>วิเคราะห์ยีน 30 โรค</small><b>10,990</b><s>13,500</s></div></div><h3>ตรวจความเสี่ยงทางพันธุกรรม DNA</h3><div class="sub">เก็บตัวอย่างน้ำลาย ไม่ต้องเจาะเลือด</div><div class="meta"><span><svg><use href="#i-pin"/></svg>รักษ์ทะเล บางแสน · ศรีราชา</span><span><svg><use href="#i-tag"/></svg>10,990 บาท</span></div><button class="b1" data-book data-c="ศูนย์ตรวจสุขภาพ">ดูรายละเอียด ›</button></article>
+      <article class="pk up"><div class="im"><img src="img/p4.jpg" alt="แพทย์ตรวจเด็กผู้หญิง" loading="lazy"><div class="ov"><span>เด็ก</span><em>-20%</em></div><div class="pb"><small>ตรวจพัฒนาการ + วัคซีน</small><b>2,490</b><s>3,100</s></div></div><h3>ตรวจสุขภาพเด็กก่อนเข้าเรียน</h3><div class="sub">อายุ 3–12 ปี · ใบรับรองแพทย์ภาษาอังกฤษ</div><div class="meta"><span><svg><use href="#i-pin"/></svg>รักษ์ทะเล ศรีราชา</span><span><svg><use href="#i-tag"/></svg>2,490 บาท</span></div><button class="b1" data-book data-c="ศูนย์สุขภาพเด็ก">ดูรายละเอียด ›</button></article>
+    </div>
+    <div class="pdots" id="pdots"></div>
+  </div>
+</section>
+
+<section class="wrap" id="articles">
+  <div class="art up">
+    <div class="hd2"><div><h2>สุขภาพน่ารู้</h2><small>บทความสุขภาพและการรักษา</small></div><a href="#articles">ดูบทความทั้งหมด ›</a></div>
+    <div class="ag">
+      <article class="ai"><img src="img/a1.jpg" alt="วัดความดันด้วยเครื่องแบบเข็ม" loading="lazy"><div><h3>ความดันสูงไม่มีอาการ วัดเองที่บ้านอย่างไรให้แม่น</h3><p>วัดตอนเช้าก่อนกินยา นั่งพัก 5 นาที วัด 2 ครั้งห่างกัน 1 นาที แล้วจดค่าเฉลี่ยไว้ให้แพทย์ดู</p><a href="#" class="b1">อ่านต่อ ›</a></div></article>
+      <article class="ai"><img src="img/a2.jpg" alt="แพทย์ตรวจช่องปากเด็ก" loading="lazy"><div><h3>ลูกเป็นไข้สูง เมื่อไรต้องรีบพามาโรงพยาบาล</h3><p>ไข้เกิน 39 องศาในเด็กต่ำกว่า 3 เดือน ซึม ไม่ยอมกินนม หรือชัก ให้มาห้องฉุกเฉินทันที</p><a href="#" class="b1">อ่านต่อ ›</a></div></article>
+      <article class="ai"><img src="img/a3.jpg" alt="นักกายภาพตรวจหลังผู้ป่วย" loading="lazy"><div><h3>ปวดหลังร้าวลงขา แบบไหนเป็นหมอนรองกระดูกทับเส้น</h3><p>อาการชา อ่อนแรง หรือปวดมากขึ้นเวลาไอ จาม เป็นสัญญาณที่ควรตรวจ MRI ก่อนเริ่มกายภาพ</p><a href="#" class="b1">อ่านต่อ ›</a></div></article>
+      <article class="ai"><img src="img/a4.jpg" alt="แพทย์อธิบายผลตรวจ" loading="lazy"><div><h3>อ่านผลตรวจสุขภาพเองได้ ค่าไหนต้องระวัง</h3><p>น้ำตาล ไขมัน LDL ค่าไต และค่าตับ แต่ละค่าหมายถึงอะไร และเกินเท่าไรถึงควรพบแพทย์</p><a href="#" class="b1">อ่านต่อ ›</a></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="contact">
+  <div class="wrap c2">
+    <div class="cb b up"><span class="ic"><svg><use href="#i-headset"/></svg></span><div><h3>ติดต่อได้ 24 ชั่วโมง</h3><p>ให้คุณอุ่นใจได้ทุกเวลา เรามีทีมแพทย์ที่พร้อมดูแลคุณอย่างรวดเร็ว และรักษาโดยใช้มาตรฐานเดียวกัน</p><a class="big" href="tel:08xxxxxxxx">08x-xxx-xxxx</a></div></div>
+    <div class="cb g up"><span class="ic"><svg><use href="#i-map"/></svg></span><div><h3>แผนที่โรงพยาบาล</h3><p>ท่านสามารถดูเส้นทางการเดินทางผ่าน Google Maps</p><div class="brs"><a href="#contact">รักษ์ทะเล บางแสน</a><a href="#contact">รักษ์ทะเล ศรีราชา</a></div></div></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap fg">
+    <div>
+      <a href="#" class="logo"><svg><use href="#logo"/></svg><span><small>โรงพยาบาล</small><b>รักษ์ทะเล</b></span></a>
+      <div class="fbr"><b>โรงพยาบาลรักษ์ทะเล บางแสน</b><p>ถนนบางแสนสาย 1 อ.เมืองชลบุรี จ.ชลบุรี (ข้อมูลสมมติ)</p><span class="t"><svg><use href="#i-tel"/></svg>โทร. 08x-xxx-xxxx</span></div>
+      <div class="fbr"><b>โรงพยาบาลรักษ์ทะเล ศรีราชา</b><p>ถนนสุขุมวิท อ.ศรีราชา จ.ชลบุรี (ข้อมูลสมมติ)</p><span class="t"><svg><use href="#i-tel"/></svg>โทร. 08x-xxx-xxxx</span></div>
+    </div>
+    <div><h4>บริการของเรา</h4><div class="sv2"><a href="#centers">ศูนย์หัวใจและหลอดเลือด</a><a href="#centers">แผนกฝังเข็ม</a><a href="#centers">แผนกอายุรกรรม</a><a href="#centers">แผนกกุมารเวช</a><a href="#centers">แผนกฉุกเฉิน 24 ชม.</a><a href="#centers">แผนกศัลยกรรม</a><a href="#centers">ศัลยกรรมกระดูกและข้อ</a><a href="#centers">แผนกสูตินรีเวช</a><a href="#centers">ศูนย์ตรวจสุขภาพ</a><a href="#centers">ผิวหนังและความงาม</a><a href="#centers">ศูนย์กายภาพบำบัด</a><a href="#centers">แผนกจักษุ</a><a href="#centers">ศูนย์ไตเทียม</a><a href="#centers">แผนกหู คอ จมูก</a><a href="#packages">บัตรสมาชิก</a><a href="#centers">ศูนย์กระดูกสันหลัง</a></div></div>
+    <div><h4>รางวัลและการรับรอง</h4><p style="font-size:13.5px">เราใช้มาตรฐานระดับสากลในการรักษา เพื่อให้คุณมั่นใจในทุกขั้นตอนของการดูแลสุขภาพจากเรา</p><div class="seals"><span class="seal g">HA<br>2568</span><span class="seal b">JCI<br>STD</span></div><h4>ติดตามเรา</h4><div class="so"><a href="#" aria-label="Facebook"><svg><use href="#i-fb"/></svg></a><a href="#" aria-label="YouTube"><svg><use href="#i-yt"/></svg></a><a href="#" aria-label="TikTok"><svg><use href="#i-tt"/></svg></a><a href="#" aria-label="LINE"><svg><use href="#i-line"/></svg></a></div></div>
+  </div>
+  <div class="fb"><div class="wrap"><span>ข้อกำหนดและเงื่อนไข · นโยบายความเป็นส่วนตัว · ภาพจาก Pexels และวิดีโอจาก Mixkit</span><span>©2569 Raktalay Hospital · เว็บไซต์ตัวอย่าง ข้อมูลสมมติ</span></div></div>
+</footer>
+
+<a href="#" class="chat" data-book aria-label="นัดหมายแพทย์"><svg><use href="#i-chat"/></svg></a>
+
+<div class="ck" id="ck" role="dialog" aria-label="การใช้คุกกี้"><p><b>เว็บไซต์นี้ใช้คุกกี้</b>เราใช้คุกกี้เพื่อเพิ่มประสบการณ์ที่ดีในการใช้เว็บไซต์ และวิเคราะห์การใช้งาน อ่านเพิ่มเติมได้ที่นโยบายคุกกี้</p><div class="bt"><button class="s" data-ck>การตั้งค่าคุกกี้</button><button class="d" data-ck>ยกเลิก</button><button class="a" data-ck>ยอมรับทั้งหมด</button></div></div>
+
+<div class="mdl" id="mdl" role="dialog" aria-modal="true" aria-labelledby="mt">
+  <div class="mbx">
+    <div class="mh"><h3 id="mt">นัดหมายแพทย์</h3><button class="x" id="mx" aria-label="ปิด">&times;</button></div>
+    <p class="sub">เลือกสาขา ศูนย์ และแพทย์ เจ้าหน้าที่จะส่งข้อความยืนยันทาง LINE และ SMS</p>
+    <form id="bf" novalidate>
+      <div id="fbody">
+        <div class="two"><label class="fl">สาขา<select id="br"><option>รักษ์ทะเล บางแสน</option><option>รักษ์ทะเล ศรีราชา</option></select></label>
+        <label class="fl">ศูนย์ / แผนก<select id="ce"></select></label></div>
+        <label class="fl">แพทย์<select id="dr"></select></label>
+        <div class="drc" id="drc"></div>
+        <label class="fl">วันที่<input type="date" id="dt"></label>
+        <div class="slots" id="slots"></div>
+        <div class="two"><label class="fl">ชื่อ-นามสกุล<input id="nm" autocomplete="name"></label><label class="fl">เบอร์โทร<input id="ph" inputmode="tel" placeholder="08x-xxx-xxxx"></label></div>
+        <button class="go" type="submit">ยืนยันการนัดหมาย</button>
+        <div class="err" id="err" role="alert"></div>
+        <p class="note">ตัวอย่างระบบ ข้อมูลไม่ถูกส่งไปที่ใด</p>
+      </div>
+      <div class="ok" id="ok" role="status">
+        <h4>ส่งแล้ว (ตัวอย่าง)</h4>
+        <p>ศูนย์นัดหมายได้รับข้อความนี้ทาง LINE ทันที</p>
+        <div class="lm"><div class="hdr"><i>L</i>LINE OA · โรงพยาบาลรักษ์ทะเล</div><div class="bub" id="lm"></div><time id="lt"></time></div>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+(()=>{
+  const hd=document.getElementById('hd');const s=()=>hd.classList.toggle('solid',scrollY>40);s();addEventListener('scroll',s,{passive:true});
+  const dw=document.getElementById('drawer');document.getElementById('burger').onclick=()=>dw.classList.add('open');
+  document.getElementById('dx').onclick=()=>dw.classList.remove('open');dw.addEventListener('click',e=>{if(e.target===dw||e.target.tagName==='A')dw.classList.remove('open')});
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
+  document.querySelectorAll('.up').forEach(el=>io.observe(el));
+
+  // hero
+  const sl=[...document.querySelectorAll('.sl')],dt=[...document.querySelectorAll('#dts button')];let c=0,tm;
+  const go=i=>{c=(i+sl.length)%sl.length;sl.forEach((x,k)=>x.classList.toggle('on',k===c));dt.forEach((x,k)=>x.classList.toggle('on',k===c));clearInterval(tm);tm=setInterval(()=>go(c+1),6000)};
+  dt.forEach((d,k)=>d.onclick=()=>go(k));go(0);
+
+  // carousels dots
+  [['ctrk','cdots'],['ptrk','pdots']].forEach(([t,d])=>{const tr=document.getElementById(t),dd=document.getElementById(d);
+    const draw=()=>{if(!tr.clientWidth)return;const n=Math.min(8,Math.max(1,Math.round(tr.scrollWidth/tr.clientWidth)));dd.innerHTML='<i></i>'.repeat(n);upd()};
+    const upd=()=>{const n=dd.children.length,i=Math.round(tr.scrollLeft/((tr.scrollWidth-tr.clientWidth)||1)*(n-1));[...dd.children].forEach((x,k)=>x.classList.toggle('on',k===i))};
+    tr.addEventListener('scroll',upd,{passive:true});addEventListener('resize',draw);draw()});
+
+  // cookie
+  const ck=document.getElementById('ck');setTimeout(()=>ck.classList.add('show'),4000);
+  ck.querySelectorAll('[data-ck]').forEach(b=>b.onclick=()=>ck.classList.remove('show'));
+
+  // appointment modal
+  const D={'ศูนย์หัวใจ':[['นพ.ธนวัฒน์ ศรีวงศ์','อายุรแพทย์โรคหัวใจ · จ.–ศ. 09:00–16:00']],
+    'ศูนย์สุขภาพเด็ก':[['พญ.อรุณี ใจดี','กุมารแพทย์ · ทุกวัน 08:00–20:00'],['นพ.กิตติ พัฒนา','กุมารแพทย์โรคภูมิแพ้ · อ.,พฤ.']],
+    'ศูนย์ตรวจสุขภาพ':[['พญ.ศศิธร มั่นคง','เวชศาสตร์ป้องกัน · ทุกวัน 07:00–15:00']],
+    'ศูนย์กระดูกสันหลัง':[['นพ.วีรยุทธ แก้วประเสริฐ','ศัลยแพทย์กระดูกสันหลัง · จ.,พ.,ศ.']],
+    'ศูนย์รังสีวินิจฉัย':[['นพ.ปกรณ์ เรืองศรี','รังสีแพทย์ · จ.–ส.']],
+    'ศูนย์กายภาพบำบัด':[['พญ.นันทนา บุญมา','เวชศาสตร์ฟื้นฟู · ทุกวัน']]};
+  const m=document.getElementById('mdl'),ce=document.getElementById('ce'),dr=document.getElementById('dr'),drc=document.getElementById('drc'),dte=document.getElementById('dt'),slots=document.getElementById('slots');let slot=null;
+  ce.innerHTML=Object.keys(D).map(k=>`<option>${k}</option>`).join('');
+  const fillDr=()=>{dr.innerHTML=D[ce.value].map(d=>`<option>${d[0]}</option>`).join('');showDr()};
+  const showDr=()=>{const d=D[ce.value].find(x=>x[0]===dr.value);drc.innerHTML=`<span class="av">${d[0].replace(/^(นพ\.|พญ\.)/,'').charAt(0)}</span><span><b>${d[0]}</b>${d[1]}</span>`};
+  ce.onchange=fillDr;dr.onchange=showDr;
+  const t=new Date();t.setDate(t.getDate()+1);dte.min=t.toISOString().slice(0,10);
+  dte.onchange=()=>{slot=null;const seed=new Date(dte.value).getDate();slots.innerHTML=['08:30','09:30','10:30','13:00','14:00','15:30'].map((x,i)=>`<button type="button" ${((seed+i*2)%5===0)?'disabled title="เต็ม"':''}>${x}</button>`).join('')};
+  slots.onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;slots.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));slot=b.textContent};
+  const open=c=>{if(c&&D[c])ce.value=c;fillDr();document.getElementById('fbody').style.display='';document.getElementById('ok').classList.remove('show');m.classList.add('open');setTimeout(()=>ce.focus(),300)};
+  document.addEventListener('click',e=>{const b=e.target.closest('[data-book]');if(!b)return;e.preventDefault();dw.classList.remove('open');open(b.dataset.c)});
+  const close=()=>m.classList.remove('open');document.getElementById('mx').onclick=close;m.onclick=e=>{if(e.target===m)close()};addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+  const f=document.getElementById('bf'),err=document.getElementById('err');
+  f.addEventListener('submit',e=>{e.preventDefault();const nm=document.getElementById('nm').value.trim(),ph=document.getElementById('ph').value.trim();
+    const msg=!dte.value?'กรุณาเลือกวันที่':!slot?'กรุณาเลือกเวลา':!nm?'กรุณากรอกชื่อ-นามสกุล':!/^[0-9\- ]{9,12}$/.test(ph)?'กรุณากรอกเบอร์โทรให้ถูกต้อง':'';
+    if(msg){err.textContent=msg;err.style.display='block';return}err.style.display='none';
+    const d=new Date(dte.value+'T00:00');
+    document.getElementById('lm').textContent=`นัดหมายแพทย์ใหม่ (เว็บไซต์)\nผู้ป่วย: ${nm}\nโทร: ${ph}\nสาขา: ${document.getElementById('br').value}\nศูนย์: ${ce.value}\nแพทย์: ${dr.value}\nวันที่: ${d.toLocaleDateString('th-TH',{weekday:'short',day:'numeric',month:'short',year:'numeric'})} เวลา ${slot} น.\n→ โปรดมาก่อนเวลานัด 30 นาที พร้อมบัตรประชาชน`;
+    const n=new Date();document.getElementById('lt').textContent=`${String(n.getHours()).padStart(2,'0')}:${String(n.getMinutes()).padStart(2,'0')} · อ่านแล้ว`;
+    document.getElementById('fbody').style.display='none';document.getElementById('ok').classList.add('show')});
+})();
+</script>
+</body>
+</html>

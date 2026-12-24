@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ฟืนทอง Woodfire Steakhouse · สเต๊กเตาถ่านไม้ เอกมัย</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Italianno&family=Taviraj:wght@400;500;600&family=Sarabun:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--coal:#120E0C;--coal2:#1C1512;--wood:#2B1E17;--ember:#D9772B;--ember2:#F09A4E;--brass:#B8925A;--bone:#EFE6D8;--mute:#A89884;--line:rgba(184,146,90,.28);--ease:cubic-bezier(.22,.8,.24,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{font-family:"Sarabun",sans-serif;font-weight:300;color:var(--bone);background:var(--coal);font-size:17px;line-height:1.8;overflow-x:clip}
+img,video{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+input,select{font:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+.cz{font-family:"Cinzel",serif}
+.sc{font-family:"Italianno",cursive;font-weight:400;color:var(--ember2);line-height:1}
+:focus-visible{outline:1px dashed var(--ember);outline-offset:4px}
+.demo{position:relative;z-index:70;background:#080605;color:#B5A894;font-size:13px;text-align:center;padding:6px 16px;height:32px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.demo b{color:#fff;font-weight:500}
+
+header{position:fixed;left:0;right:0;top:32px;z-index:60;transition:background .4s,top .3s,box-shadow .4s}
+header.solid{top:0;background:rgba(18,14,12,.94);backdrop-filter:blur(8px);box-shadow:0 1px 0 var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:86px;gap:24px}
+.logo{display:flex;align-items:center;gap:12px;line-height:1.05}
+.logo svg{width:40px;height:40px;color:var(--ember)}
+.logo b{display:block;font-family:"Cinzel",serif;font-weight:600;font-size:20px;letter-spacing:.14em}
+.logo small{display:block;font-family:"Taviraj",serif;font-size:13px;color:var(--brass);letter-spacing:.06em}
+.menu{display:flex;gap:34px;font-family:"Cinzel",serif;font-size:13.5px;letter-spacing:.16em}
+.menu a{opacity:.8;transition:opacity .2s,color .2s}.menu a:hover{opacity:1;color:var(--ember2)}
+.bk{display:inline-flex;align-items:center;gap:10px;font-family:"Cinzel",serif;font-size:13.5px;letter-spacing:.14em;border:1px solid var(--ember);padding:12px 22px;transition:background .3s;white-space:nowrap}
+.bk:hover{background:var(--ember);color:var(--coal)}
+.bk.fill{background:var(--ember);color:var(--coal)}
+.bk.fill:hover{background:var(--ember2)}
+.bk.line{border-color:#06C755;background:#06C755;color:#fff}
+.bk svg{width:17px;height:17px}
+.burger{display:none;width:44px;height:44px;place-items:center}
+.burger svg{width:28px;height:28px}
+.drawer{position:fixed;inset:0;z-index:80;background:rgba(10,8,7,.97);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;opacity:0;pointer-events:none;transition:opacity .35s}
+.drawer.open{opacity:1;pointer-events:auto}
+.drawer a{font-family:"Cinzel",serif;font-size:24px;letter-spacing:.14em;padding:8px}
+.drawer .x{position:absolute;top:44px;right:26px;font-size:36px;color:var(--ember)}
+
+/* hero */
+.hero{position:relative;height:100svh;min-height:680px;display:grid;place-items:center;text-align:center;overflow:hidden}
+.hero video,.hero .ps{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(70% 60% at 50% 50%,rgba(12,9,8,.35),rgba(12,9,8,.85)),linear-gradient(180deg,rgba(12,9,8,.6),rgba(12,9,8,0) 30%,rgba(12,9,8,0) 70%,var(--coal))}
+.hin{position:relative;z-index:2;padding:0 24px}
+.hin .sc{font-size:clamp(46px,5vw,70px)}
+.hin h1{font-family:"Cinzel",serif;font-weight:500;font-size:clamp(46px,7.6vw,112px);letter-spacing:.08em;line-height:1;margin:6px 0 4px}
+.orn{display:flex;align-items:center;justify-content:center;gap:16px;color:var(--brass);font-family:"Cinzel",serif;font-size:13px;letter-spacing:.32em}
+.orn::before,.orn::after{content:"";width:70px;height:1px;background:linear-gradient(90deg,transparent,var(--brass))}
+.orn::after{transform:scaleX(-1)}
+.hin p{font-family:"Taviraj",serif;font-size:clamp(18px,1.8vw,23px);margin:24px auto 34px;max-width:620px;color:#E6D9C6}
+.hin .row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.scroll{position:absolute;bottom:34px;left:50%;transform:translateX(-50%);z-index:2;width:1px;height:56px;background:linear-gradient(var(--brass),transparent)}
+.hstrip{position:absolute;left:0;right:0;bottom:0;z-index:3;display:flex;justify-content:center;gap:56px;padding:0 24px 30px;font-size:14px;color:#CDBEA9}
+.hstrip b{color:var(--ember2);font-weight:500;margin-right:6px}
+
+/* welcome */
+.welcome{padding:140px 0 120px}
+.wg{display:grid;grid-template-columns:1fr 1fr;gap:90px;align-items:center}
+.stack{position:relative;height:620px}
+.stack img{position:absolute;object-fit:cover;box-shadow:0 30px 60px rgba(0,0,0,.5)}
+.stack .a{left:0;top:0;width:68%;height:78%}
+.stack .b{right:0;bottom:0;width:52%;height:56%;border:10px solid var(--coal)}
+.stack .badge{position:absolute;left:52%;top:46%;width:126px;height:126px;border-radius:50%;background:var(--ember);color:var(--coal);display:grid;place-items:center;text-align:center;font-family:"Cinzel",serif;font-weight:600;font-size:13px;letter-spacing:.08em;line-height:1.3;transform:translate(-50%,-50%) rotate(-8deg);z-index:2}
+.stack .badge b{display:block;font-size:38px;line-height:1}
+.wtxt .sc{font-size:56px}
+.wtxt h2{font-family:"Taviraj",serif;font-weight:500;font-size:clamp(30px,3.4vw,44px);line-height:1.35;margin:4px 0 22px}
+.wtxt p{color:#CDBEA9;margin-bottom:16px}
+.sig{display:flex;align-items:center;gap:16px;margin-top:30px}
+.sig .sc{font-size:44px}
+.sig span{font-size:14px;color:var(--mute);line-height:1.5}
+
+/* menu */
+.menu-sec{background:var(--coal2);padding:130px 0;position:relative}
+.menu-sec::before{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='.06'/%3E%3C/svg%3E");pointer-events:none}
+.hd{text-align:center;margin-bottom:54px;position:relative}
+.hd .sc{font-size:58px}
+.hd h2{font-family:"Cinzel",serif;font-weight:500;font-size:clamp(34px,4vw,54px);letter-spacing:.1em;line-height:1.1}
+.hd p{color:var(--mute);max-width:560px;margin:16px auto 0}
+.tabs{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-bottom:50px;position:relative}
+.tabs button{font-family:"Cinzel",serif;font-size:14px;letter-spacing:.14em;padding:12px 22px;border-bottom:1px solid transparent;color:var(--mute);min-height:44px}
+.tabs button[aria-selected="true"]{color:var(--ember2);border-color:var(--ember)}
+.mgrid{display:grid;grid-template-columns:1fr 380px;gap:70px;position:relative}
+.list{display:none}
+.list.on{display:block}
+.mi{padding:20px 0;border-bottom:1px dashed var(--line)}
+.mi .t{display:flex;align-items:baseline;gap:14px}
+.mi h3{font-family:"Taviraj",serif;font-weight:500;font-size:21px;white-space:nowrap}
+.mi .dots{flex:1;border-bottom:1px dotted rgba(184,146,90,.5);transform:translateY(-6px);min-width:20px}
+.mi .p{font-family:"Cinzel",serif;font-size:19px;color:var(--ember2);white-space:nowrap}
+.mi p{font-size:15px;color:var(--mute);margin-top:2px}
+.mi .tg{display:inline-block;font-size:12px;letter-spacing:.08em;border:1px solid var(--line);color:var(--brass);padding:0 8px;margin-left:8px;vertical-align:3px;font-family:"Sarabun"}
+.mside{position:sticky;top:110px;align-self:start}
+.mside img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.mside .cap{border:1px solid var(--line);border-top:0;padding:20px 22px;font-size:15px;color:#CDBEA9}
+.mside .cap b{display:block;font-family:"Taviraj",serif;font-weight:500;font-size:20px;color:var(--bone)}
+
+/* doneness */
+.done{padding:120px 0;border-top:1px solid var(--line)}
+.dg{display:grid;grid-template-columns:.9fr 1.1fr;gap:80px;align-items:center}
+.dg h2{font-family:"Taviraj",serif;font-weight:500;font-size:clamp(30px,3.4vw,44px);line-height:1.3}
+.dg .sc{font-size:52px}
+.dg>div>p{color:#CDBEA9;margin:16px 0 0}
+.meat{position:relative;aspect-ratio:16/9;border-radius:50% 46% 44% 52%/52% 48% 52% 48%;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.6);background:#3A2015}
+.meat .crust{position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 16px #4A2A18,inset 0 0 0 22px #5C3520}
+.meat .core{position:absolute;inset:22px;border-radius:inherit;transition:background .6s}
+.meat .lines{position:absolute;inset:22px;border-radius:inherit;background:radial-gradient(circle at 30% 40%,rgba(255,235,220,.22) 0 2px,transparent 3px) 0 0/38px 31px,radial-gradient(circle at 70% 60%,rgba(255,235,220,.16) 0 1.5px,transparent 2.5px) 0 0/27px 23px}
+.rng{margin-top:34px}
+.rng input{width:100%;accent-color:var(--ember);height:30px}
+.rlab{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-top:6px;font-family:"Cinzel",serif;letter-spacing:.08em}
+.dinfo{display:flex;gap:40px;margin-top:26px;border-top:1px solid var(--line);padding-top:22px;flex-wrap:wrap}
+.dinfo div span{display:block;font-size:13px;color:var(--mute)}
+.dinfo div b{font-family:"Taviraj",serif;font-weight:500;font-size:24px}
+.dnote{font-size:15px;color:#CDBEA9;margin-top:14px;min-height:54px}
+
+/* aging */
+.aging{position:relative;padding:140px 0;overflow:hidden}
+.aging .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.35}
+.aging::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--coal) 25%,rgba(18,14,12,.4))}
+.ag{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:end}
+.ag .sc{font-size:56px}
+.ag h2{font-family:"Taviraj",serif;font-weight:500;font-size:clamp(32px,3.6vw,48px);line-height:1.3}
+.ag p{color:#CDBEA9;margin-top:16px;max-width:500px}
+.days{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);background:rgba(18,14,12,.6);backdrop-filter:blur(6px)}
+.days div{padding:30px 22px;border-right:1px solid var(--line)}
+.days div:last-child{border-right:0}
+.days b{display:block;font-family:"Cinzel",serif;font-weight:500;font-size:56px;line-height:1;color:var(--ember2)}
+.days span{display:block;font-family:"Cinzel",serif;font-size:12px;letter-spacing:.2em;color:var(--brass);margin:6px 0 10px}
+.days p{font-size:14.5px;margin:0;color:#CDBEA9}
+
+/* set */
+.setsec{padding:140px 0}
+.setg{display:grid;grid-template-columns:1.1fr .9fr;border:1px solid var(--line)}
+.setg img{width:100%;height:100%;object-fit:cover;min-height:520px}
+.setb{padding:56px 52px;background:var(--coal2);position:relative}
+.setb .sc{font-size:52px}
+.setb h2{font-family:"Cinzel",serif;font-weight:500;font-size:clamp(30px,3vw,42px);letter-spacing:.06em;line-height:1.15}
+.setb h2 small{display:block;font-family:"Taviraj",serif;font-size:20px;letter-spacing:0;color:#CDBEA9;margin-top:8px}
+.course{list-style:none;margin:28px 0;counter-reset:c}
+.course li{padding:12px 0 12px 46px;position:relative;border-bottom:1px solid var(--line);font-size:16px}
+.course li::before{counter-increment:c;content:counter(c,upper-roman);position:absolute;left:0;top:12px;font-family:"Cinzel",serif;color:var(--brass);font-size:15px}
+.course li small{display:block;color:var(--mute);font-size:14px}
+.pricebig{display:flex;align-items:baseline;gap:14px;margin-bottom:26px}
+.pricebig b{font-family:"Cinzel",serif;font-weight:500;font-size:52px;color:var(--ember2);line-height:1}
+.pricebig span{color:var(--mute);font-size:15px}
+
+/* gallery band */
+.band{display:grid;grid-template-columns:1.2fr .8fr 1fr;grid-template-rows:420px;overflow:hidden}
+.band img{width:100%;height:100%;min-height:0;object-fit:cover;filter:saturate(.9)}
+
+/* reserve */
+.reserve{padding:140px 0;background:linear-gradient(180deg,var(--coal),#1A120E)}
+.rg{display:grid;grid-template-columns:.8fr 1.2fr;gap:80px}
+.rg .sc{font-size:56px}
+.rg h2{font-family:"Cinzel",serif;font-weight:500;font-size:clamp(34px,4vw,52px);letter-spacing:.08em;line-height:1.1}
+.rg .side p{color:#CDBEA9;margin:18px 0 26px}
+.hours{border-top:1px solid var(--line)}
+.hours div{display:flex;justify-content:space-between;padding:13px 0;border-bottom:1px solid var(--line);font-size:15.5px}
+.hours div span:last-child{color:var(--ember2)}
+form.rf{border:1px solid var(--line);padding:42px;background:rgba(28,21,18,.7)}
+.f2{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px}
+.f2.f2b{grid-template-columns:1fr 1fr}
+.fd{display:block;margin-bottom:20px}
+.fd span{display:block;font-family:"Cinzel",serif;font-size:12px;letter-spacing:.18em;color:var(--brass);margin-bottom:8px}
+.fd input,.fd select{width:100%;height:50px;background:transparent;border:0;border-bottom:1px solid rgba(184,146,90,.5);color:var(--bone);padding:0 2px;border-radius:0;color-scheme:dark}
+.fd select option{background:var(--coal2)}
+.fd input:focus,.fd select:focus{outline:none;border-color:var(--ember)}
+.zones{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:22px}
+.zones button{border:1px solid var(--line);padding:14px 12px;text-align:left;line-height:1.45;transition:border-color .2s,background .2s}
+.zones button b{display:block;font-family:"Taviraj",serif;font-weight:500;font-size:17px}
+.zones button small{font-size:13px;color:var(--mute)}
+.zones button[aria-pressed="true"]{border-color:var(--ember);background:rgba(217,119,43,.12)}
+.rf .bk{width:100%;justify-content:center;padding:16px;font-size:14.5px}
+.rf .note{font-size:13.5px;color:var(--mute);text-align:center;margin-top:12px}
+
+/* reviews */
+.revs{padding:120px 0;border-top:1px solid var(--line)}
+.rvg{display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+.rvg article{padding:0 40px;border-left:1px solid var(--line);text-align:center}
+.rvg article:first-child{border-left:0}
+.stars{color:var(--ember2);letter-spacing:4px;font-size:15px}
+.rvg p{font-family:"Taviraj",serif;font-size:19px;line-height:1.7;margin:16px 0 22px}
+.who{display:inline-flex;gap:12px;align-items:center;text-align:left;font-size:14px;line-height:1.4}
+.who i{width:44px;height:44px;border-radius:50%;background:var(--wood);border:1px solid var(--brass);display:grid;place-items:center;font-style:normal;color:var(--ember2);font-family:"Taviraj",serif;font-size:15px}
+.who span{color:var(--mute)}
+
+footer{background:#0A0807;border-top:1px solid var(--line);padding:70px 0 30px}
+.fg{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:50px}
+.fg h4{font-family:"Cinzel",serif;font-weight:500;font-size:14px;letter-spacing:.2em;color:var(--brass);margin-bottom:14px}
+.fg p,.fg a{font-size:15px;color:#CDBEA9;display:block}
+.map{margin-top:14px;border:1px solid var(--line);aspect-ratio:16/9}
+.map svg{width:100%;height:100%}
+.copy{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:50px;padding-top:24px;border-top:1px solid var(--line);font-size:13px;color:#7D6F5F}
+
+.ok{position:fixed;inset:0;z-index:90;background:rgba(8,6,5,.75);display:grid;place-items:center;padding:20px;opacity:0;pointer-events:none;transition:opacity .3s}
+.ok.show{opacity:1;pointer-events:auto}
+.okb{background:var(--coal2);border:1px solid var(--ember);max-width:420px;width:100%;padding:32px 28px;transform:translateY(14px);transition:transform .35s var(--ease)}
+.ok.show .okb{transform:none}
+.okb h3{font-family:"Taviraj",serif;font-weight:500;font-size:24px;color:var(--ember2)}
+.okb>p{font-size:14.5px;color:var(--mute);margin:4px 0 16px}
+.lchat{background:#8CABD8;border-radius:6px;padding:14px}
+.lchat .lh{display:flex;align-items:center;gap:8px;font-size:13px;color:#fff;margin-bottom:10px}
+.lchat .lh i{width:26px;height:26px;border-radius:50%;background:var(--coal);display:grid;place-items:center;color:var(--ember2);font-style:normal;font-family:"Cinzel";font-size:12px}
+.bub{background:#fff;border-radius:4px 14px 14px 14px;padding:12px 14px;font-size:14px;white-space:pre-line;line-height:1.6;color:#222}
+.okb .bk{width:100%;justify-content:center;margin-top:18px}
+.fab{display:none}
+
+.rv{opacity:0;transform:translateY(28px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.rv.in{opacity:1;transform:none}
+
+@media (max-width:1080px){
+  .menu{display:none}.burger{display:grid}
+  .nav .bk:not(.fill){display:none}
+  .wg,.dg,.ag,.rg{grid-template-columns:1fr;gap:56px}
+  .mgrid{grid-template-columns:1fr}
+  .mside{position:static;display:grid;grid-template-columns:1fr 1fr;align-items:stretch}
+  .mside img{aspect-ratio:auto;height:100%}
+  .mside .cap{border-top:1px solid var(--line);border-left:0}
+  .setg{grid-template-columns:1fr}
+  .setg img{min-height:360px}
+  .hstrip{gap:28px;font-size:13px}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  .wrap{padding:0 20px}
+  .demo{font-size:12px}
+  .nav{height:70px}
+  .logo svg{width:34px;height:34px}
+  .logo b{font-size:16px}.logo small{font-size:12px}
+  .lx{display:none}
+  .f2.f2b{grid-template-columns:1fr}
+  .f2.f2b .fd:first-child{grid-column:auto}
+  .nav .bk.fill{padding:9px 12px;font-size:12px;letter-spacing:.08em}
+  .hin h1{font-size:46px;letter-spacing:.05em}
+  .orn{font-size:11px;letter-spacing:.2em;white-space:nowrap;gap:10px}
+  .orn::before,.orn::after{width:28px}
+  .hstrip{flex-direction:column;align-items:center;gap:2px;padding-bottom:24px}
+  .scroll{display:none}
+  .welcome{padding:90px 0 80px}
+  .stack{height:440px}
+  .stack .badge{width:100px;height:100px;font-size:11px}
+  .stack .badge b{font-size:30px}
+  .menu-sec,.setsec,.reserve,.aging{padding:90px 0}
+  .done,.revs{padding:80px 0}
+  .tabs{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;margin:0 -20px 36px;padding:0 20px;scrollbar-width:none}
+  .tabs button{flex:none;padding:10px 14px;font-size:13px}
+  .mi h3{font-size:18px;white-space:normal}
+  .mi .p{font-size:17px}
+  .mside{grid-template-columns:1fr}
+  .days{grid-template-columns:1fr}
+  .days div{border-right:0;border-bottom:1px solid var(--line);padding:22px 18px}
+  .days div:last-child{border-bottom:0}
+  .setb{padding:36px 22px}
+  .pricebig b{font-size:42px}
+  .band{grid-template-columns:1fr 1fr;grid-template-rows:auto}
+  .band img{aspect-ratio:1}
+  .band img:first-child{grid-column:span 2;aspect-ratio:16/10}
+  form.rf{padding:26px 18px}
+  .f2{grid-template-columns:1fr 1fr;gap:0 14px}
+  .f2 .fd:first-child{grid-column:span 2}
+  .zones{grid-template-columns:1fr}
+  .rvg{grid-template-columns:1fr;gap:50px}
+  .rvg article{border-left:0;padding:0}
+  .fg{grid-template-columns:1fr;gap:36px}
+  .fab{display:flex;position:fixed;right:16px;bottom:16px;z-index:55;width:58px;height:58px;border-radius:50%;background:var(--ember);color:var(--coal);align-items:center;justify-content:center;box-shadow:0 10px 24px rgba(0,0,0,.5)}
+  .fab svg{width:26px;height:26px}
+}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+<div class="demo">เว็บไซต์ตัวอย่างโดย <b>ทีม SBL</b> · ข้อมูลสมมติ</div>
+
+<header id="hd">
+  <div class="wrap nav">
+    <a class="logo" href="#top" aria-label="ฟืนทอง หน้าแรก">
+      <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M20 4c3 6 9 9 9 17a9 9 0 0 1-18 0c0-4 2-7 4-9 0 3 1 5 3 6-1-6 1-10 2-14z"/><path d="M8 34h24M12 38h16"/></svg>
+      <span><b>FUENTHONG</b><small>ฟืนทอง<span class="lx"> · Woodfire Steakhouse</span></small></span>
+    </a>
+    <nav class="menu" aria-label="เมนูหลัก"><a href="#about">Story</a><a href="#menu">Menu</a><a href="#aging">Dry-Aged</a><a href="#set">For Two</a><a href="#visit">Visit</a></nav>
+    <div style="display:flex;gap:10px;align-items:center"><a class="bk" href="tel:08x-xxx-xxxx">08x-xxx-xxxx</a><a class="bk fill" href="#reserve">จองโต๊ะ</a><button class="burger" id="mb" aria-label="เปิดเมนู"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M4 9h20M4 14h20M4 19h20"/></svg></button></div>
+  </div>
+</header>
+<div class="drawer" id="dr" aria-hidden="true">
+  <button class="x" id="dx" aria-label="ปิดเมนู">×</button>
+  <a href="#about">Story</a><a href="#menu">Menu</a><a href="#aging">Dry-Aged</a><a href="#set">For Two</a><a href="#reserve">Reserve</a><a href="#visit">Visit</a>
+</div>
+
+<main id="top">
+<section class="hero">
+  <img class="ps" src="img/hero-poster.jpg" alt="" aria-hidden="true">
+  <video autoplay muted loop playsinline preload="metadata" poster="img/hero-poster.jpg" aria-label="วิดีโอเนื้อย่างบนเตาถ่านไม้มีเปลวไฟ"><source src="img/hero.mp4" type="video/mp4"></video><!-- pexels video 35579074 -->
+  <div class="hin">
+    <span class="sc">Fire, Salt &amp; Time</span>
+    <h1>FUENTHONG</h1>
+    <div class="orn">WOODFIRE STEAKHOUSE<span class="lx"> · EKKAMAI</span></div>
+    <p>สเต๊กย่างเตาถ่านไม้ลำไยจากลำพูน เนื้อบ่มแห้งในห้องบ่มของร้านเอง 21 ถึง 45 วัน</p>
+    <div class="row"><a class="bk fill" href="#reserve">จองโต๊ะคืนนี้</a><a class="bk" href="#menu">ดูเมนูและราคา</a></div>
+  </div>
+  <div class="hstrip"><span><b>อ.–อา.</b>17:30 – 23:00</span><span><b>ที่จอด</b>12 คัน + valet</span><span><b>เฉลี่ย</b>1,400–2,200 บาท / ท่าน</span></div>
+</section>
+
+<section class="welcome" id="about">
+  <div class="wrap wg">
+    <div class="stack rv">
+      <img class="a" src="img/kitchen.jpg" alt="เชฟย่างเนื้อบนเตาถ่านที่มีเปลวไฟในครัวเปิด" loading="lazy"><!-- pexels 36782569 -->
+      <img class="b" src="img/table.jpg" alt="โต๊ะไม้ในห้องอาหารที่มีโคมไฟเล็กส่องสว่าง" loading="lazy"><!-- pexels 19472716 -->
+      <div class="badge"><span><b>650°</b>ความร้อน<br>ของถ่านไม้</span></div>
+    </div>
+    <div class="wtxt rv">
+      <span class="sc">Welcome to the fire</span>
+      <h2>ร้านเล็กๆ ที่ใช้ไฟจริง<br>ไม่ใช้แก๊สแม้แต่หัวเดียว</h2>
+      <p>เตาย่างของเราสร้างเองจากเหล็กหล่อหนา 12 มิล ใช้ถ่านไม้ลำไยที่ให้ความร้อนสูงและกลิ่นหอมหวาน เนื้อทุกชิ้นย่างต่อหน้าแขกที่นั่งเคาน์เตอร์ ผิวนอกกรอบ ข้างในฉ่ำตามระดับที่คุณสั่ง</p>
+      <p>เราเลือกเนื้อจากฟาร์มไทย-วากิวในโคราชเป็นหลัก และนำเข้าเฉพาะส่วนที่ฟาร์มไทยยังทำได้ไม่ดีเท่า เพื่อให้ราคาจับต้องได้โดยไม่ลดคุณภาพ</p>
+      <div class="sig"><span class="sc">Chef Tor</span><span>เชฟต่อ หัวหน้าเตา<br>ประสบการณ์ย่าง 14 ปี</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="menu-sec" id="menu">
+  <div class="wrap">
+    <div class="hd rv"><span class="sc">From the grill</span><h2>THE MENU</h2><p>ราคาสเต๊กรวมซอสหนึ่งชนิดและผักย่างตามฤดูกาล ราคายังไม่รวม VAT และค่าบริการ 10%</p></div>
+    <div class="tabs" role="tablist" id="tabs">
+      <button role="tab" aria-selected="true" data-t="steak">Steaks</button>
+      <button role="tab" aria-selected="false" data-t="start">Starters</button>
+      <button role="tab" aria-selected="false" data-t="side">Sides &amp; Sauce</button>
+      <button role="tab" aria-selected="false" data-t="drink">Wine &amp; Drinks</button>
+    </div>
+    <div class="mgrid">
+      <div>
+        <div class="list on" data-l="steak">
+          <div class="mi"><div class="t"><h3>ไทย-วากิว ริบอาย<span class="tg">MB 4–5</span></h3><i class="dots"></i><span class="p">1,450</span></div><p>300 กรัม ฟาร์มโคราช ไขมันแทรกสวย นุ่มแต่ยังมีเนื้อสัมผัส</p></div>
+          <div class="mi"><div class="t"><h3>เดรายเอจ ที-โบน 35 วัน</h3><i class="dots"></i><span class="p">2,890</span></div><p>800 กรัม สำหรับ 2 ท่าน ได้ทั้งสันในและสันนอกในชิ้นเดียว</p></div>
+          <div class="mi"><div class="t"><h3>ฟิเลมิยอง ออสเตรเลีย</h3><i class="dots"></i><span class="p">1,290</span></div><p>220 กรัม เกรนเฟด 150 วัน ส่วนที่นุ่มที่สุด แนะนำมีเดียมแรร์</p></div>
+          <div class="mi"><div class="t"><h3>โทมาฮอว์ก ไทย-วากิว<span class="tg">สั่งล่วงหน้า</span></h3><i class="dots"></i><span class="p">4,200</span></div><p>1.2 กิโลกรัม เสิร์ฟบนเขียงไม้ พร้อมไขกระดูกย่าง สำหรับ 3–4 ท่าน</p></div>
+          <div class="mi"><div class="t"><h3>สันคอ US Prime</h3><i class="dots"></i><span class="p">1,150</span></div><p>280 กรัม รสเนื้อเข้ม ชุ่มฉ่ำ เหมาะกับคนชอบเนื้อแน่น</p></div>
+          <div class="mi"><div class="t"><h3>A5 วากิวญี่ปุ่น คาโกชิมะ</h3><i class="dots"></i><span class="p">890 / 50g</span></div><p>สั่งขั้นต่ำ 100 กรัม ย่างเร็วบนตะแกรงเหล็กหล่อ ทานกับเกลือภูเขา</p></div>
+        </div>
+        <div class="list" data-l="start">
+          <div class="mi"><div class="t"><h3>ไขกระดูกย่างถ่าน</h3><i class="dots"></i><span class="p">390</span></div><p>ทาบนขนมปังซาวโดว์ปิ้ง โรยเกลือเกล็ดและพาสลีย์</p></div>
+          <div class="mi"><div class="t"><h3>ทาร์ทาร์เนื้อหั่นมือ</h3><i class="dots"></i><span class="p">450</span></div><p>ไข่แดงดองซีอิ๊ว เคเปอร์ และข้าวเกรียบกุ้ง</p></div>
+          <div class="mi"><div class="t"><h3>หอยเชลล์ฮอกไกโด เนยไหม้</h3><i class="dots"></i><span class="p">520</span></div><p>3 ตัว ย่างในเปลือกบนถ่าน</p></div>
+          <div class="mi"><div class="t"><h3>สลัดผักกาดหอมย่าง</h3><i class="dots"></i><span class="p">280</span></div><p>น้ำสลัดซีซาร์ใส่ปลาแอนโชวี่ และเบคอนกรอบ</p></div>
+        </div>
+        <div class="list" data-l="side">
+          <div class="mi"><div class="t"><h3>มันบดเนยสด</h3><i class="dots"></i><span class="p">180</span></div><p>สัดส่วนมันต่อเนย 2:1 แบบที่เชฟชอบ</p></div>
+          <div class="mi"><div class="t"><h3>ผักย่างตามฤดูกาล</h3><i class="dots"></i><span class="p">220</span></div><p>ผักจากฟาร์มเขาใหญ่ เปลี่ยนทุกสัปดาห์</p></div>
+          <div class="mi"><div class="t"><h3>เห็ดรวมผัดกระเทียม</h3><i class="dots"></i><span class="p">210</span></div><p>เห็ดออรินจิ ชิเมจิ และเห็ดหอมสด</p></div>
+          <div class="mi"><div class="t"><h3>ซอสเสริม</h3><i class="dots"></i><span class="p">80</span></div><p>พริกไทยดำ · เห็ดทรัฟเฟิล · ชิมิชูรี · แจ่วมะขามคั่ว</p></div>
+        </div>
+        <div class="list" data-l="drink">
+          <div class="mi"><div class="t"><h3>ไวน์แดงประจำบ้าน (แก้ว)</h3><i class="dots"></i><span class="p">320</span></div><p>มาลเบค อาร์เจนตินา เข้ากับริบอาย</p></div>
+          <div class="mi"><div class="t"><h3>ไวน์ทั้งขวด</h3><i class="dots"></i><span class="p">1,600+</span></div><p>มีให้เลือก 42 ขวด ซอมเมอลิเย่ร์ช่วยเลือกตามงบได้</p></div>
+          <div class="mi"><div class="t"><h3>ค่าเปิดขวด (Corkage)</h3><i class="dots"></i><span class="p">500</span></div><p>ต่อขวด ฟรีขวดแรกทุกวันอังคาร</p></div>
+          <div class="mi"><div class="t"><h3>ม็อกเทลรมควัน</h3><i class="dots"></i><span class="p">190</span></div><p>ชาดำ น้ำผึ้งป่า เปลือกส้ม รมควันไม้เชอร์รี่ที่โต๊ะ</p></div>
+        </div>
+      </div>
+      <aside class="mside rv">
+        <img src="img/filet.jpg" alt="ฟิเลมิยองย่างวางบนจานสีดำโรยผักไมโครกรีน" loading="lazy"><!-- pexels 1639561 -->
+        <div class="cap"><b>Chef's pick เดือนนี้</b>ฟิเลมิยองมีเดียมแรร์ กับซอสแจ่วมะขามคั่ว รสไทยที่เข้ากับเนื้อเกรนเฟดแบบไม่น่าเชื่อ</div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="done" id="done">
+  <div class="wrap dg">
+    <div class="rv">
+      <span class="sc">How do you like it?</span>
+      <h2>เลือกระดับความสุก<br>ก่อนสั่งได้เลย</h2>
+      <p>เลื่อนดูว่าแต่ละระดับข้างในเนื้อเป็นสีอะไร อุณหภูมิกลางชิ้นเท่าไหร่ ถ้าไม่แน่ใจ เชฟแนะนำมีเดียมแรร์สำหรับริบอาย</p>
+      <div class="rng"><input type="range" min="0" max="4" step="1" value="1" id="dn" aria-label="ระดับความสุก"><div class="rlab"><span>RARE</span><span>MED-RARE</span><span>MEDIUM</span><span>MED-WELL</span><span>WELL</span></div></div>
+      <div class="dinfo"><div><span>ระดับ</span><b id="dname">มีเดียมแรร์</b></div><div><span>อุณหภูมิกลางชิ้น</span><b id="dtemp">54–57°C</b></div><div><span>เวลาบนเตา (ริบอาย)</span><b id="dtime">7 นาที</b></div></div>
+      <p class="dnote" id="dnote">ชมพูอมแดงตรงกลาง ไขมันละลายพอดี ระดับที่เชฟแนะนำสำหรับเนื้อที่มีไขมันแทรก</p>
+    </div>
+    <div class="meat rv" aria-hidden="true"><div class="core" id="core"></div><div class="lines"></div><div class="crust"></div></div>
+  </div>
+</section>
+
+<section class="aging" id="aging">
+  <img class="bg" src="img/butcher.jpg" alt="" loading="lazy"><!-- pexels 13279400 -->
+  <div class="wrap ag">
+    <div class="rv">
+      <span class="sc">The aging room</span>
+      <h2>ห้องบ่มเนื้อของเราเอง<br>2°C ความชื้น 80%</h2>
+      <p>เนื้อทั้งก้อนแขวนบ่มบนชั้นเกลือหิมาลัย น้ำในเนื้อระเหยออก รสเนื้อเข้มข้นขึ้น เส้นใยนุ่มขึ้น ยิ่งบ่มนานกลิ่นยิ่งชัด คล้ายถั่วคั่วและชีสบลู</p>
+    </div>
+    <div class="days rv">
+      <div><b>21</b><span>DAYS</span><p>นุ่มขึ้นชัด รสยังสะอาด เหมาะกับคนลองครั้งแรก</p></div>
+      <div><b>35</b><span>DAYS</span><p>จุดที่ลงตัวที่สุด กลิ่นถั่วคั่วชัด ขายดีที่สุดในร้าน</p></div>
+      <div><b>45</b><span>DAYS</span><p>เข้มข้นแบบผู้ใหญ่ มีวันละ 6 ชิ้นเท่านั้น</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="setsec" id="set">
+  <div class="wrap">
+    <div class="setg rv">
+      <img src="img/tomahawk.jpg" alt="สเต๊กโทมาฮอว์กย่างบนเขียงไม้พร้อมผักย่าง" loading="lazy"><!-- pexels 36750227 -->
+      <div class="setb">
+        <span class="sc">Dinner for two</span>
+        <h2>FIRESIDE SET<small>ชุดดินเนอร์ 2 ท่าน นั่งเคาน์เตอร์หน้าเตา</small></h2>
+        <ul class="course">
+          <li>ไขกระดูกย่างกับซาวโดว์<small>หรือทาร์ทาร์เนื้อหั่นมือ</small></li>
+          <li>สลัดผักกาดหอมย่าง</li>
+          <li>เดรายเอจ ที-โบน 35 วัน 800 กรัม<small>พร้อมซอส 2 ชนิด มันบด และผักย่าง</small></li>
+          <li>บาสก์ชีสเค้กอบถ่าน<small>พร้อมไวน์แดงประจำบ้าน 2 แก้ว</small></li>
+        </ul>
+        <div class="pricebig"><b>4,990</b><span>บาท / 2 ท่าน<br>ปกติ 5,960 บาท</span></div>
+        <a class="bk fill" href="#reserve" data-zone="counter">จองเซ็ตนี้ที่เคาน์เตอร์</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="band" aria-hidden="true">
+  <img src="img/fire.jpg" alt="" loading="lazy"><!-- pexels 36683019 -->
+  <img src="img/wine.jpg" alt="" loading="lazy"><!-- pexels 40024601 -->
+  <img src="img/bar.jpg" alt="" loading="lazy"><!-- pexels 9566086 -->
+</div>
+
+<section class="reserve" id="reserve">
+  <div class="wrap rg">
+    <div class="side rv">
+      <span class="sc">Save your seat</span>
+      <h2>RESERVE</h2>
+      <p>มี 44 ที่นั่ง เคาน์เตอร์หน้าเตา 10 ที่ ศุกร์–เสาร์มักเต็มก่อน 2 วัน มาเป็นกลุ่ม 9 ท่านขึ้นไปจองห้องส่วนตัวได้</p>
+      <div class="hours">
+        <div><span>อังคาร – พฤหัส</span><span>17:30 – 22:30</span></div>
+        <div><span>ศุกร์ – อาทิตย์</span><span>17:00 – 23:00</span></div>
+        <div><span>จันทร์</span><span>ปิด</span></div>
+        <div><span>สั่งอาหารรอบสุดท้าย</span><span>21:45</span></div>
+      </div>
+    </div>
+    <form class="rf rv" id="rf" novalidate>
+      <div class="f2">
+        <label class="fd"><span>DATE</span><input type="date" name="d" min="2027-01-05" max="2027-03-31" value="2027-01-15"></label>
+        <label class="fd"><span>TIME</span><select name="t"><option>17:30</option><option>18:00</option><option selected>18:30</option><option>19:00</option><option>19:30</option><option>20:00</option><option>20:30</option><option>21:00</option></select></label>
+        <label class="fd"><span>GUESTS</span><select name="g"><option>1 ท่าน</option><option selected>2 ท่าน</option><option>3 ท่าน</option><option>4 ท่าน</option><option>5–8 ท่าน</option><option>9 ท่านขึ้นไป</option></select></label>
+      </div>
+      <span class="fd" style="margin-bottom:10px"><span>ZONE</span></span>
+      <div class="zones" id="zones">
+        <button type="button" data-z="ห้องอาหารหลัก" aria-pressed="true"><b>ห้องอาหารหลัก</b><small>โต๊ะ 2–6 ท่าน</small></button>
+        <button type="button" data-z="เคาน์เตอร์หน้าเตา" data-k="counter" aria-pressed="false"><b>เคาน์เตอร์หน้าเตา</b><small>ดูเชฟย่าง 10 ที่</small></button>
+        <button type="button" data-z="ห้องส่วนตัว" aria-pressed="false"><b>ห้องส่วนตัว</b><small>9–16 ท่าน · ขั้นต่ำ 18,000</small></button>
+      </div>
+      <div class="f2 f2b">
+        <label class="fd"><span>NAME</span><input name="n" required placeholder="ชื่อผู้จอง"></label>
+        <label class="fd"><span>PHONE / LINE</span><input name="c" required placeholder="08x-xxx-xxxx"></label>
+      </div>
+      <label class="fd"><span>OCCASION (ไม่บังคับ)</span><select name="o"><option value="">ไม่ระบุ</option><option>วันเกิด</option><option>ครบรอบ</option><option>ขอแต่งงาน</option><option>เลี้ยงลูกค้า</option></select></label>
+      <button class="bk fill" type="submit">ยืนยันการจอง</button>
+      <p class="note">ไม่มีค่ามัดจำสำหรับ 1–8 ท่าน · กรุณาแจ้งยกเลิกล่วงหน้า 3 ชั่วโมง</p>
+    </form>
+  </div>
+</section>
+
+<section class="revs">
+  <div class="wrap">
+    <div class="hd rv" style="margin-bottom:60px"><span class="sc">Kind words</span><h2>GUESTS</h2></div>
+    <div class="rvg">
+      <article class="rv"><div class="stars">★★★★★</div><p>“นั่งเคาน์เตอร์หน้าเตา เห็นเชฟพลิกเนื้อทุกจังหวะ ที-โบน 35 วันกลิ่นหอมจริง คุ้มกว่าร้านโรงแรมเยอะ”</p><div class="who"><i>อาร์ม</i><div>คุณอาร์ม<br><span>ฉลองวันเกิด · ธ.ค. 2569</span></div></div></article>
+      <article class="rv"><div class="stars">★★★★★</div><p>“บอกตอนจองว่าจะขอแฟนแต่งงาน ร้านเตรียมมุมไว้ให้ เสิร์ฟแหวนมากับจานของหวาน ทีมงานใส่ใจมาก”</p><div class="who"><i>เจ</i><div>คุณเจ<br><span>ขอแต่งงาน · พ.ย. 2569</span></div></div></article>
+      <article class="rv"><div class="stars">★★★★★</div><p>“พาลูกค้าต่างชาติมา เขาชอบซอสแจ่วมะขามคั่วจนขอสูตร ห้องส่วนตัวเงียบ คุยงานได้สบาย”</p><div class="who"><i>ปุ้ย</i><div>คุณปุ้ย<br><span>เลี้ยงลูกค้า · ต.ค. 2569</span></div></div></article>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer id="visit">
+  <div class="wrap">
+    <div class="fg">
+      <div>
+        <a class="logo" href="#top" style="margin-bottom:18px"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M20 4c3 6 9 9 9 17a9 9 0 0 1-18 0c0-4 2-7 4-9 0 3 1 5 3 6-1-6 1-10 2-14z"/><path d="M8 34h24M12 38h16"/></svg><span><b>FUENTHONG</b><small>ฟืนทอง<span class="lx"> · Woodfire Steakhouse</span></small></span></a>
+        <p>ซอยเอกมัย (ข้อมูลสมมติ) · ห่าง BTS เอกมัย 8 นาทีโดยแท็กซี่<br>dress code: smart casual</p>
+        <div class="map" role="img" aria-label="แผนที่จำลอง"><svg viewBox="0 0 320 180" aria-hidden="true"><rect width="320" height="180" fill="#120E0C"/><path d="M0 60h320M0 140h320M90 0v180M220 0v180" stroke="#2B1E17" stroke-width="8"/><path d="M40 0v180" stroke="#3A2A20" stroke-width="12"/><text x="48" y="20" fill="#7D6F5F" font-size="9" font-family="Sarabun">ซ.เอกมัย</text><circle cx="160" cy="100" r="6" fill="#D9772B"/><circle cx="160" cy="100" r="14" fill="none" stroke="#D9772B" stroke-opacity=".4"/><text x="176" y="96" fill="#EFE6D8" font-size="10" font-family="Cinzel" letter-spacing="1.5">FUENTHONG</text></svg></div>
+      </div>
+      <div><h4>CONTACT</h4><a href="tel:08x-xxx-xxxx">โทร 08x-xxx-xxxx</a><a href="#reserve">LINE @fuenthong.grill</a><p style="margin-top:14px">ห้องส่วนตัวและงานเลี้ยง<br>ติดต่อคุณแนน 08x-xxx-xxxx</p></div>
+      <div><h4>HOURS</h4><p>อังคาร – พฤหัส 17:30 – 22:30<br>ศุกร์ – อาทิตย์ 17:00 – 23:00<br>จันทร์ ปิด</p><p style="margin-top:14px">ปิดปีใหม่ 1 ม.ค. 2570<br>เปิดวาเลนไทน์ 14 ก.พ. เมนูพิเศษ</p></div>
+    </div>
+    <div class="copy"><span>© 2570 ฟืนทอง Woodfire Steakhouse</span><span>ข้อมูลสมมติเพื่อการสาธิต</span></div>
+  </div>
+</footer>
+
+<a class="fab" href="#reserve" aria-label="จองโต๊ะ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></a>
+
+<div class="ok" id="ok" role="dialog" aria-modal="true" aria-labelledby="okt">
+  <div class="okb">
+    <h3 id="okt">ส่งแล้ว (ตัวอย่าง)</h3>
+    <p>ในเว็บจริง ข้อความนี้จะเข้า LINE ของร้านทันที</p>
+    <div class="lchat"><div class="lh"><i>F</i>LINE · ฟืนทอง Steakhouse</div><div class="bub" id="lm"></div></div>
+    <button class="bk fill" id="okx">ปิด</button>
+  </div>
+</div>
+
+<script>
+const $=s=>document.querySelector(s);
+const hd=$('#hd');addEventListener('scroll',()=>hd.classList.toggle('solid',scrollY>80),{passive:true});
+const dr=$('#dr');const tog=o=>{dr.classList.toggle('open',o);dr.setAttribute('aria-hidden',!o)};
+$('#mb').onclick=()=>tog(true);$('#dx').onclick=()=>tog(false);dr.onclick=e=>{if(e.target.closest('a'))tog(false)};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+if(matchMedia('(prefers-reduced-motion:reduce)').matches){const v=document.querySelector('.hero video');v.removeAttribute('autoplay');v.pause()}
+
+// tabs
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('#tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));
+  document.querySelectorAll('.list').forEach(l=>l.classList.toggle('on',l.dataset.l===b.dataset.t));
+});
+
+// doneness
+const D=[['เรร์','49–52°C','5 นาที','#9E1B23','แดงสดเกือบทั้งชิ้น ผิวนอกเกรียม เหมาะกับฟิเลมิยองหรือคนชอบรสเนื้อแท้'],
+['มีเดียมแรร์','54–57°C','7 นาที','#C0393B','ชมพูอมแดงตรงกลาง ไขมันละลายพอดี ระดับที่เชฟแนะนำสำหรับเนื้อที่มีไขมันแทรก'],
+['มีเดียม','60–63°C','9 นาที','#D2696A','ชมพูอ่อนตรงกลาง เนื้อแน่นขึ้นเล็กน้อย ยังฉ่ำ เหมาะกับคนทานร่วมโต๊ะหลายคน'],
+['มีเดียมเวล','65–68°C','11 นาที','#B98A78','สีชมพูจางเหลือเส้นบางๆ เนื้อแน่น เหมาะกับสันคอที่มีไขมันมาก'],
+['เวลดัน','71°C ขึ้นไป','13 นาที','#8A6D5E','สุกทั้งชิ้น เราแนะนำสันคอหรือริบอาย เพราะยังชุ่มกว่าส่วนอื่น']];
+const dn=$('#dn');function dset(){const d=D[+dn.value];$('#dname').textContent=d[0];$('#dtemp').textContent=d[1];$('#dtime').textContent=d[2];$('#dnote').textContent=d[4];
+  $('#core').style.background=`radial-gradient(ellipse at 50% 50%,${d[3]} 0%,${d[3]} 45%,#8E5A3C 88%,#6A3B22 100%)`}
+dn.oninput=dset;dset();
+
+// zones
+const zs=document.querySelectorAll('#zones button');let zone='ห้องอาหารหลัก';
+zs.forEach(b=>b.onclick=()=>{zone=b.dataset.z;zs.forEach(x=>x.setAttribute('aria-pressed',x===b))});
+document.querySelector('[data-zone="counter"]').addEventListener('click',()=>document.querySelector('#zones [data-k="counter"]').click());
+
+// modal + form
+const ok=$('#ok');const show=t=>{$('#lm').textContent=t;ok.classList.add('show');$('#okx').focus()};
+$('#okx').onclick=()=>ok.classList.remove('show');ok.onclick=e=>{if(e.target===ok)ok.classList.remove('show')};
+addEventListener('keydown',e=>{if(e.key==='Escape'){ok.classList.remove('show');tog(false)}});
+const rf=$('#rf');
+rf.onsubmit=e=>{e.preventDefault();
+  for(const k of ['n','c']){if(!rf[k].value.trim()){rf[k].focus();rf[k].style.borderColor='#E25B4B';return}}
+  const d=new Date(rf.d.value+'T00:00:00');const th=d.toLocaleDateString('th-TH',{weekday:'short',day:'numeric',month:'short',year:'numeric'});
+  show(`จองโต๊ะใหม่\nชื่อ: ${rf.n.value}\nวัน: ${th} เวลา ${rf.t.value} น.\nจำนวน: ${rf.g.value}\nโซน: ${zone}${rf.o.value?'\nโอกาสพิเศษ: '+rf.o.value:''}\nติดต่อ: ${rf.c.value}`);
+};
+['n','c'].forEach(k=>rf[k].addEventListener('input',()=>rf[k].style.borderColor=''));
+</script>
+</body>
+</html>

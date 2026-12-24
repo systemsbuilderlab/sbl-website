@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="claude:search" content="dental clinic website demo 5 pages orthodontics">
+<title>Northleaf Dental Clinic</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Noto+Sans+Thai+Looped:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --sage:#6d8c7a; --sage-d:#4e6b5b; --sage-l:#e6eee9; --mint:#f3f7f4;
+  --oak:#d8c2a3; --ink:#24302a; --muted:#5f6b65; --line:#dde5df; --bg:#fbfcfb; --white:#fff;
+  --r:22px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Noto Sans Thai Looped",sans-serif;color:var(--ink);background:var(--bg);font-size:17px;line-height:1.75}
+h1,h2,h3,h4{font-family:"Bricolage Grotesque","Noto Sans Thai Looped",sans-serif;line-height:1.28;font-weight:600;letter-spacing:-.2px}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+
+/* top bar */
+.topbar{background:var(--sage-d);color:#e9f1ec;font-size:14px}
+.topbar .wrap{display:flex;justify-content:space-between;gap:16px;padding-block:8px;flex-wrap:wrap}
+.topbar a{text-decoration:none}
+
+/* nav */
+header{position:sticky;top:0;z-index:50;background:rgba(251,252,251,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:76px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo svg{width:40px;height:40px}
+.logo b{font-family:"Bricolage Grotesque","Noto Sans Thai Looped";font-size:21px;font-weight:700;letter-spacing:.2px;display:block;line-height:1.1}
+.logo small{font-size:12.5px;color:var(--muted);letter-spacing:2.5px;text-transform:uppercase}
+.menu{display:flex;gap:6px;align-items:center;list-style:none}
+.menu a{text-decoration:none;padding:9px 14px;border-radius:99px;font-size:16px;color:var(--muted);transition:.2s}
+.menu a:hover{color:var(--ink);background:var(--sage-l)}
+.menu a.on{color:var(--sage-d);background:var(--sage-l);font-weight:600}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--sage-d);color:#fff;text-decoration:none;border:0;cursor:pointer;
+  font:600 16px "Bricolage Grotesque","Noto Sans Thai Looped";padding:13px 24px;border-radius:99px;transition:.2s}
+.btn:hover{background:#3e5849;transform:translateY(-1px)}
+.btn.ghost{background:transparent;color:var(--sage-d);box-shadow:inset 0 0 0 1.5px var(--sage)}
+.btn.ghost:hover{background:var(--sage-l)}
+.burger{display:none;background:none;border:0;width:44px;height:44px;cursor:pointer}
+.burger span{display:block;width:22px;height:2px;background:var(--ink);margin:5px auto;border-radius:2px}
+
+/* pages */
+.page{display:none;animation:fade .45s ease}
+.page.show{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+section{padding:88px 0}
+.eyebrow{display:inline-block;font:600 13px "Bricolage Grotesque","Noto Sans Thai Looped";letter-spacing:2.5px;text-transform:uppercase;color:var(--sage);margin-bottom:14px}
+.h2{font-size:clamp(30px,3.6vw,44px);margin-bottom:16px}
+.lead{color:var(--muted);font-size:18px;max-width:640px}
+.center{text-align:center}.center .lead{margin-inline:auto}
+
+/* page header */
+.phead{background:var(--mint);padding:72px 0 64px;border-bottom:1px solid var(--line)}
+.phead h1{font-size:clamp(34px,4.4vw,54px);margin-bottom:12px}
+.crumb{font-size:14px;color:var(--muted);margin-bottom:18px}
+.crumb a{text-decoration:none;color:var(--sage-d)}
+
+/* home hero */
+.hero{padding:64px 0 88px}
+.hero .wrap{display:grid;grid-template-columns:1.02fr 1fr;gap:56px;align-items:center}
+.hero h1{font-size:clamp(40px,5.4vw,66px);margin-bottom:20px;letter-spacing:-.3px}
+.hero h1 em{font-style:normal;color:var(--sage)}
+.hero p{font-size:19px;color:var(--muted);margin-bottom:32px;max-width:520px}
+.hero .acts{display:flex;gap:12px;flex-wrap:wrap}
+.hero .pic{position:relative}
+.hero .pic img{border-radius:220px 220px var(--r) var(--r);aspect-ratio:4/4.4;object-fit:cover;width:100%}
+.badge{position:absolute;left:-28px;bottom:36px;background:#fff;border-radius:18px;padding:16px 20px;box-shadow:0 18px 40px rgba(36,48,42,.12);display:flex;gap:14px;align-items:center}
+.badge i{width:46px;height:46px;border-radius:50%;background:var(--sage-l);display:grid;place-items:center;font-style:normal}
+.badge b{font-family:"Bricolage Grotesque","Noto Sans Thai Looped";display:block;font-size:16.5px}
+.badge span{font-size:14px;color:var(--muted)}
+.facts{display:flex;gap:28px;margin-top:40px;flex-wrap:wrap}
+.facts div{font-size:15px;color:var(--muted);display:flex;gap:8px;align-items:center}
+.facts svg{color:var(--sage);flex:none}
+
+/* service cards */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.svc{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:30px;transition:.25s;text-decoration:none;display:block}
+.svc:hover{transform:translateY(-4px);box-shadow:0 20px 40px rgba(36,48,42,.08);border-color:#c9d8ce}
+.svc .ico{width:54px;height:54px;border-radius:16px;background:var(--sage-l);display:grid;place-items:center;margin-bottom:20px;color:var(--sage-d)}
+.svc h3{font-size:21px;margin-bottom:6px}
+.svc p{color:var(--muted);font-size:15.5px;margin-bottom:16px}
+.svc .pr{font:600 15px "Bricolage Grotesque","Noto Sans Thai Looped";color:var(--sage-d)}
+
+/* ortho band */
+.band{background:var(--sage-d);color:#fff;border-radius:32px;overflow:hidden;display:grid;grid-template-columns:1fr 1fr}
+.band .txt{padding:60px 56px}
+.band .eyebrow{color:#cfe0d5}
+.band h2{font-size:clamp(28px,3.2vw,40px);margin-bottom:16px}
+.band p{color:#dbe7df;margin-bottom:26px}
+.band ul{list-style:none;margin-bottom:32px;display:grid;gap:10px}
+.band li{display:flex;gap:10px;align-items:center}
+.band li:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--oak)}
+.band img{width:100%;height:100%;object-fit:cover;min-height:360px}
+.btn.light{background:#fff;color:var(--sage-d)}
+.btn.light:hover{background:var(--sage-l)}
+
+/* gallery */
+.gal{display:grid;grid-template-columns:1.4fr 1fr;gap:22px}
+.gal img{border-radius:var(--r);width:100%;height:100%;object-fit:cover}
+.gal .col{display:grid;gap:22px}
+.gal .note{background:var(--mint);border-radius:var(--r);padding:30px}
+.gal .note h3{font-size:22px;margin-bottom:8px}
+.gal .note p{color:var(--muted);font-size:15.5px}
+
+/* cta */
+.cta{background:var(--mint);border-radius:32px;padding:56px;display:flex;justify-content:space-between;align-items:center;gap:28px;flex-wrap:wrap}
+.cta h2{font-size:clamp(26px,3vw,36px)}
+.cta p{color:var(--muted)}
+
+/* price tables */
+.ptabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:36px}
+.ptabs button{font:500 15.5px "Bricolage Grotesque","Noto Sans Thai Looped";background:#fff;border:1px solid var(--line);color:var(--muted);padding:10px 20px;border-radius:99px;cursor:pointer;transition:.2s}
+.ptabs button.on{background:var(--sage-d);border-color:var(--sage-d);color:#fff}
+.pcat{display:grid;grid-template-columns:300px 1fr;gap:48px;padding:40px 0;border-top:1px solid var(--line)}
+.pcat h3{font-size:24px;margin-bottom:8px}
+.pcat .side p{color:var(--muted);font-size:15.5px}
+.prow{display:flex;justify-content:space-between;gap:20px;padding:16px 0;border-bottom:1px dashed var(--line)}
+.prow:last-child{border-bottom:0}
+.prow b{font-weight:500}
+.prow small{display:block;color:var(--muted);font-size:14px}
+.prow span{font:600 17px "Bricolage Grotesque","Noto Sans Thai Looped";color:var(--sage-d);white-space:nowrap}
+.notice{background:#fff;border:1px solid var(--line);border-left:4px solid var(--oak);border-radius:14px;padding:20px 24px;color:var(--muted);font-size:15.5px;margin-top:20px}
+.sso{display:grid;grid-template-columns:auto 1fr auto;gap:24px;align-items:center;background:var(--sage-l);border-radius:var(--r);padding:28px 32px;margin-top:48px}
+.sso .n{font:700 40px "Bricolage Grotesque","Noto Sans Thai Looped";color:var(--sage-d)}
+.sso h3{font-size:20px}
+.sso p{color:var(--muted);font-size:15.5px}
+
+/* ortho page */
+.types{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.type{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
+.type .im{aspect-ratio:4/3;overflow:hidden;background:var(--sage-l)}
+.type .im img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.type:hover .im img{transform:scale(1.04)}
+.type .im svg{width:100%;height:100%}
+.type .bd{padding:28px;display:flex;flex-direction:column;flex:1}
+.type h3{font-size:23px;margin-bottom:4px}
+.type .tag{font-size:14px;color:var(--sage);font-weight:600;margin-bottom:14px}
+.type ul{list-style:none;display:grid;gap:8px;margin-bottom:22px;font-size:15.5px;color:var(--muted)}
+.type li{display:flex;gap:10px}
+.type li:before{content:"✓";color:var(--sage);font-weight:700}
+.type .meta{margin-top:auto;border-top:1px solid var(--line);padding-top:18px;display:flex;justify-content:space-between;align-items:end}
+.type .meta small{color:var(--muted);font-size:13.5px;display:block}
+.type .meta b{font:700 22px "Bricolage Grotesque","Noto Sans Thai Looped";color:var(--sage-d)}
+
+.cmp{width:100%;border-collapse:collapse;background:#fff;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);font-size:15.5px}
+.cmp th,.cmp td{padding:16px 20px;text-align:left;border-bottom:1px solid var(--line)}
+.cmp thead th{background:var(--mint);font:600 16px "Bricolage Grotesque","Noto Sans Thai Looped"}
+.cmp tbody th{font-weight:500;color:var(--muted);width:24%}
+.cmp tr:last-child td,.cmp tr:last-child th{border-bottom:0}
+.tblwrap{overflow-x:auto;border-radius:var(--r)}
+
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;counter-reset:s}
+.step{position:relative;padding-top:64px}
+.step:before{counter-increment:s;content:counter(s);position:absolute;top:0;left:0;width:46px;height:46px;border-radius:50%;background:var(--sage-d);color:#fff;font:600 18px "Bricolage Grotesque","Noto Sans Thai Looped";display:grid;place-items:center}
+.step:after{content:"";position:absolute;top:23px;left:58px;right:-4px;height:2px;background:repeating-linear-gradient(90deg,var(--oak) 0 6px,transparent 6px 12px)}
+.step:last-child:after{display:none}
+.step h4{font-size:18px;margin-bottom:6px}
+.step p{font-size:15px;color:var(--muted)}
+
+.split{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.split img{border-radius:var(--r);width:100%;aspect-ratio:4/3;object-fit:cover}
+
+.calc{background:#fff;border:1px solid var(--line);border-radius:28px;padding:40px;display:grid;grid-template-columns:1.1fr 1fr;gap:40px}
+.calc label{font:600 15px "Bricolage Grotesque","Noto Sans Thai Looped";display:block;margin:0 0 10px}
+.seg{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px}
+.seg button{flex:1;min-width:90px;font:500 15px "Bricolage Grotesque","Noto Sans Thai Looped";background:var(--mint);border:1px solid var(--line);padding:12px 10px;border-radius:14px;cursor:pointer;color:var(--ink)}
+.seg button.on{background:var(--sage-d);color:#fff;border-color:var(--sage-d)}
+.out{background:var(--mint);border-radius:22px;padding:32px;display:flex;flex-direction:column;justify-content:center}
+.out small{color:var(--muted);font-size:15px}
+.out .big{font:700 46px "Bricolage Grotesque","Noto Sans Thai Looped";color:var(--sage-d);line-height:1.2;margin:4px 0 14px}
+.out .row{display:flex;justify-content:space-between;font-size:15px;color:var(--muted);padding:6px 0;border-top:1px dashed var(--line)}
+.out .row b{color:var(--ink);font-weight:600}
+
+.faq details{background:#fff;border:1px solid var(--line);border-radius:18px;margin-bottom:12px;padding:0 24px;transition:.2s}
+.faq details[open]{border-color:#c4d5ca;box-shadow:0 10px 24px rgba(36,48,42,.05)}
+.faq summary{cursor:pointer;list-style:none;padding:20px 0;font:600 17.5px "Bricolage Grotesque","Noto Sans Thai Looped";display:flex;justify-content:space-between;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"+";font-size:24px;color:var(--sage);line-height:1;transition:.2s}
+.faq details[open] summary:after{transform:rotate(45deg)}
+.faq details p{padding:0 0 22px;color:var(--muted)}
+
+/* promos */
+.promos{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.promo{border-radius:var(--r);padding:32px;background:#fff;border:1px solid var(--line);position:relative;display:flex;flex-direction:column}
+.promo.hl{background:var(--sage-d);color:#fff;border-color:var(--sage-d)}
+.promo .lbl{font:600 13px "Bricolage Grotesque","Noto Sans Thai Looped";letter-spacing:1.5px;color:var(--sage);margin-bottom:12px}
+.promo.hl .lbl{color:#cfe0d5}
+.promo h3{font-size:23px;margin-bottom:10px}
+.promo p{font-size:15.5px;color:var(--muted);margin-bottom:22px}
+.promo.hl p{color:#dbe7df}
+.promo .price{margin-top:auto;display:flex;align-items:baseline;gap:10px}
+.promo .price b{font:700 32px "Bricolage Grotesque","Noto Sans Thai Looped"}
+.promo .price s{color:var(--muted);font-size:16px}
+.promo.hl .price s{color:#b9cdc0}
+.promo .until{font-size:13.5px;color:var(--muted);margin-top:8px}
+.promo.hl .until{color:#cfe0d5}
+.arts{display:grid;grid-template-columns:repeat(2,1fr);gap:26px}
+.art{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:grid;grid-template-columns:220px 1fr}
+.art img{width:100%;height:100%;object-fit:cover;min-height:200px}
+.art .bd{padding:24px 26px}
+.art .cat{font-size:13px;color:var(--sage);font-weight:600;letter-spacing:1px}
+.art h3{font-size:19.5px;margin:6px 0 8px}
+.art p{font-size:15px;color:var(--muted)}
+.art details summary{cursor:pointer;list-style:none;font:600 14.5px "Bricolage Grotesque","Noto Sans Thai Looped";color:var(--sage-d);margin-top:12px}
+.art details summary::-webkit-details-marker{display:none}
+.art details[open] summary{display:none}
+.art details div{font-size:15px;color:var(--muted);margin-top:10px;display:grid;gap:8px}
+
+/* contact */
+.cgrid{display:grid;grid-template-columns:1.15fr 1fr;gap:40px;align-items:start}
+.form{background:#fff;border:1px solid var(--line);border-radius:28px;padding:40px}
+.form h2{font-size:28px;margin-bottom:6px}
+.form>p{color:var(--muted);margin-bottom:26px;font-size:15.5px}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.fld{margin-bottom:16px}
+.fld label{display:block;font:600 14.5px "Bricolage Grotesque","Noto Sans Thai Looped";margin-bottom:7px}
+.fld input,.fld select,.fld textarea{width:100%;font:16px "Noto Sans Thai Looped";padding:13px 16px;border:1px solid #cfdad3;border-radius:14px;background:var(--bg);color:var(--ink);transition:.2s}
+.fld input:focus,.fld select:focus,.fld textarea:focus{outline:0;border-color:var(--sage);box-shadow:0 0 0 4px var(--sage-l);background:#fff}
+.slots{display:flex;gap:8px;flex-wrap:wrap}
+.slots label{font:500 15px "Noto Sans Thai Looped";margin:0}
+.slots input{display:none}
+.slots span{display:block;padding:10px 16px;border:1px solid #cfdad3;border-radius:12px;cursor:pointer;background:var(--bg)}
+.slots input:checked+span{background:var(--sage-d);color:#fff;border-color:var(--sage-d)}
+.ok{display:none;background:var(--sage-l);border-radius:18px;padding:24px;margin-top:16px}
+.ok b{font-family:"Bricolage Grotesque","Noto Sans Thai Looped";font-size:18px;color:var(--sage-d);display:block;margin-bottom:4px}
+.ok p{font-size:15px;color:var(--muted)}
+.info{display:grid;gap:16px}
+.icard{background:var(--mint);border-radius:22px;padding:26px 28px;display:flex;gap:18px}
+.icard .ico{width:46px;height:46px;border-radius:14px;background:#fff;display:grid;place-items:center;color:var(--sage-d);flex:none}
+.icard h3{font-size:18px;margin-bottom:2px}
+.icard p,.icard a{color:var(--muted);font-size:15.5px;text-decoration:none}
+.hours{width:100%;font-size:15.5px;color:var(--muted)}
+.hours td{padding:3px 0}.hours td:last-child{text-align:right;color:var(--ink)}
+.map{border-radius:22px;overflow:hidden;position:relative;height:230px;background:
+  linear-gradient(90deg,transparent 48%,#fff 48% 52%,transparent 52%),
+  linear-gradient(0deg,transparent 30%,#fff 30% 34%,transparent 34%),
+  linear-gradient(0deg,transparent 70%,#fff 70% 72%,transparent 72%),
+  linear-gradient(90deg,transparent 18%,#fff 18% 20%,transparent 20%),
+  #dfe8e2}
+.map .pin{position:absolute;left:54%;top:40%;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center}
+.map .pin b{background:var(--sage-d);color:#fff;font:600 13px "Bricolage Grotesque","Noto Sans Thai Looped";padding:6px 12px;border-radius:99px;white-space:nowrap}
+.map .pin i{width:14px;height:14px;background:var(--sage-d);transform:rotate(45deg);margin-top:-8px}
+.map a{position:absolute;right:14px;bottom:14px;background:#fff;font:600 14px "Bricolage Grotesque","Noto Sans Thai Looped";text-decoration:none;padding:9px 16px;border-radius:99px;color:var(--sage-d)}
+
+/* footer */
+footer{background:#1f2a24;color:#b8c6bd;padding:64px 0 28px;margin-top:40px;font-size:15px}
+.fgrid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:36px;margin-bottom:40px}
+footer h4{color:#fff;font-size:16px;margin-bottom:14px}
+footer ul{list-style:none;display:grid;gap:8px}
+footer a{text-decoration:none}
+footer a:hover{color:#fff}
+footer .logo b{color:#fff}
+footer .logo small{color:#8ea597}
+.fbot{border-top:1px solid #34413a;padding-top:22px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13.5px;color:#8ea597}
+
+
+/* trust */
+.trust{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:var(--r);background:#fff}
+.trust div{padding:26px 24px;border-right:1px solid var(--line)}
+.trust div:last-child{border-right:0}
+.trust svg{color:var(--sage-d);margin-bottom:12px}
+.trust b{font:600 17px "Bricolage Grotesque","Noto Sans Thai Looped";display:block;margin-bottom:4px}
+.trust span{font-size:14.5px;color:var(--muted);line-height:1.6;display:block}
+.team{display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:center}
+.spec{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.spec div{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px 22px}
+.spec b{font:600 17px "Bricolage Grotesque","Noto Sans Thai Looped";display:block}
+.spec span{font-size:14.5px;color:var(--muted)}
+.lic{display:flex;gap:10px;align-items:center;font-size:14px;color:var(--muted);margin-top:22px}
+@media (max-width:980px){.trust{grid-template-columns:1fr 1fr}.trust div:nth-child(2){border-right:0}.trust div:nth-child(-n+2){border-bottom:1px solid var(--line)}.team{grid-template-columns:1fr}}
+@media (max-width:640px){.spec{grid-template-columns:1fr}.trust{grid-template-columns:1fr}.trust div{border-right:0!important;border-bottom:1px solid var(--line)}.trust div:last-child{border-bottom:0}.cmp{min-width:580px}}
+.mbar{display:none}
+
+@media (max-width:980px){
+  .menu{display:none;position:absolute;top:76px;left:0;right:0;background:#fff;flex-direction:column;align-items:stretch;padding:12px 16px 20px;border-bottom:1px solid var(--line);box-shadow:0 20px 30px rgba(0,0,0,.06)}
+  .menu.open{display:flex}
+  .menu a{padding:13px 16px;font-size:17px}
+  .burger{display:block}
+  .nav .btn{display:none}
+  .hero .wrap,.band,.split,.calc,.cgrid,.gal{grid-template-columns:1fr}
+  .grid3,.types,.promos{grid-template-columns:1fr 1fr}
+  .steps{grid-template-columns:1fr;gap:22px}
+  .step{padding:0 0 0 66px;min-height:46px}
+  .step:after{top:52px;left:22px;right:auto;width:2px;height:calc(100% - 40px);background:repeating-linear-gradient(180deg,var(--oak) 0 6px,transparent 6px 12px)}
+  .pcat{grid-template-columns:1fr;gap:16px}
+  .arts{grid-template-columns:1fr}
+  .fgrid{grid-template-columns:1fr 1fr}
+  .badge{left:12px}
+}
+@media (max-width:640px){
+  body{font-size:16.5px}
+  section{padding:64px 0}
+  .wrap{padding:0 20px}
+  .topbar .hide-m{display:none}
+  .hero{padding:36px 0 64px}
+  .hero .wrap{gap:36px}
+  .grid3,.types,.promos{grid-template-columns:1fr}
+  .band .txt{padding:40px 28px}
+  .band img{min-height:240px}
+  .cta{padding:36px 28px}
+  .calc,.form{padding:26px 22px}
+  .f2{grid-template-columns:1fr;gap:0}
+  .art{grid-template-columns:1fr}
+  .art img{aspect-ratio:16/9;min-height:0}
+  .sso{grid-template-columns:1fr;gap:10px}
+  .fgrid{grid-template-columns:1fr}
+  .phead{padding:48px 0 44px}
+  .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:60;background:#fff;border-top:1px solid var(--line);padding:10px 14px;gap:10px}
+  .mbar a{flex:1;justify-content:center}
+  footer{padding-bottom:96px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="topbar"><div class="wrap">
+  <span>เปิดทุกวัน 10:00–20:00 น. <span class="hide-m">· มีที่จอดรถหน้าคลินิก</span></span>
+  <span><a href="tel:025550148">โทร 02-555-0148</a> · <a href="https://line.me/R/ti/p/@northleafdental">LINE @northleafdental</a></span>
+</div></div>
+
+<header><div class="wrap nav">
+  <a class="logo" href="#home">
+    <svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="20" fill="#e6eee9"/><path d="M20 9c6 4 9 9 9 14a9 9 0 0 1-18 0c0-5 3-10 9-14Z" fill="#6d8c7a"/><path d="M20 13v19M20 21l-4-3M20 26l4-3" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>
+    <span><b>Northleaf Dental</b><small>Clinic</small></span>
+  </a>
+  <ul class="menu" id="menu">
+    <li><a href="#home" data-l="home">หน้าแรก</a></li>
+    <li><a href="#services" data-l="services">บริการและราคา</a></li>
+    <li><a href="#ortho" data-l="ortho">จัดฟัน</a></li>
+    <li><a href="#promo" data-l="promo">โปรโมชั่นและบทความ</a></li>
+    <li><a href="#contact" data-l="contact">ติดต่อ / นัดหมาย</a></li>
+  </ul>
+  <a class="btn" href="#contact">นัดหมายออนไลน์</a>
+  <button class="burger" id="burger" aria-label="เมนู"><span></span><span></span><span></span></button>
+</div></header>
+
+<main>
+<!-- ============ HOME ============ -->
+<div class="page" data-page="home">
+  <section class="hero"><div class="wrap">
+    <div>
+      <span class="eyebrow">คลินิกทันตกรรม · พระราม 9</span>
+      <h1>ดูแลรอยยิ้มของคุณ<br><em>อย่างอ่อนโยน</em></h1>
+      <p>ในบรรยากาศที่ผ่อนคลาย ตรวจฟัน ขูดหินปูน อุดฟัน จัดฟัน และฟอกสีฟัน โดยทันตแพทย์ที่อธิบายแผนการรักษาและแจ้งราคาให้รู้ก่อนเริ่มทุกครั้ง</p>
+      <div class="acts">
+        <a class="btn" href="#contact">นัดหมายออนไลน์</a>
+        <a class="btn ghost" href="#services">ดูบริการและราคา</a>
+      </div>
+      <div class="facts">
+        <div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>ใช้สิทธิ์ประกันสังคมได้</div>
+        <div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>ผ่อน 0% สูงสุด 24 เดือน</div>
+        <div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>เครื่องมือปลอดเชื้อทุกเคส</div>
+      </div>
+    </div>
+    <div class="pic">
+      <img src="img/d-hero.jpg" alt="เคาน์เตอร์ต้อนรับของคลินิก โทนขาวและเขียวอ่อน">
+      <div class="badge"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4e6b5b" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></i><div><b>นัดได้ภายในวันเดียวกัน</b><span>จองผ่านเว็บหรือ LINE</span></div></div>
+    </div>
+  </div></section>
+
+  <section style="padding:0 0 88px"><div class="wrap">
+    <div class="trust">
+      <div><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 2 4 5v6c0 5 3.5 9.5 8 11 4.5-1.5 8-6 8-11V5l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg><b>สถานพยาบาลได้รับอนุญาต</b><span>ขึ้นทะเบียนกับกรมสนับสนุนบริการสุขภาพ กระทรวงสาธารณสุข</span></div>
+      <div><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg><b>ทันตแพทย์มีใบประกอบวิชาชีพ</b><span>ทุกท่านขึ้นทะเบียนกับทันตแพทยสภา รวมทันตแพทย์เฉพาะทาง</span></div>
+      <div><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12h8M12 8v8"/></svg><b>ปลอดเชื้อทุกเคส</b><span>อบฆ่าเชื้อด้วยเครื่อง Autoclave และใช้อุปกรณ์แบบใช้ครั้งเดียว</span></div>
+      <div><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg><b>แจ้งราคาก่อนรักษา</b><span>อธิบายแผนและค่าใช้จ่าย ให้คุณตัดสินใจก่อนเริ่มทุกครั้ง</span></div>
+    </div>
+  </div></section>
+
+  <section style="padding-top:0"><div class="wrap">
+    <div class="center" style="margin-bottom:44px">
+      <span class="eyebrow">บริการของเรา</span>
+      <h2 class="h2">ครบทุกการดูแลช่องปาก</h2>
+      <p class="lead">ตั้งแต่ตรวจสุขภาพฟันประจำปี ไปจนถึงการจัดฟันและทันตกรรมเพื่อความสวยงาม</p>
+    </div>
+    <div class="grid3">
+      <a class="svc" href="#services"><div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></div><h3>ตรวจฟันและเอกซเรย์</h3><p>ตรวจละเอียดทุกซี่ พร้อมแผนดูแลที่เหมาะกับคุณ</p><span class="pr">เริ่มต้น 500 บาท</span></a>
+      <a class="svc" href="#services"><div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3c4 0 7 2 7 6 0 5-2 12-4 12s-2-5-3-5-1 5-3 5-4-7-4-12c0-4 3-6 7-6Z"/></svg></div><h3>ขูดหินปูน ขัดฟัน</h3><p>ลดกลิ่นปาก ป้องกันเหงือกอักเสบ แนะนำทุก 6 เดือน</p><span class="pr">เริ่มต้น 800 บาท</span></a>
+      <a class="svc" href="#services"><div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12h16M12 4v16"/><circle cx="12" cy="12" r="9"/></svg></div><h3>อุดฟันสีเหมือนฟัน</h3><p>วัสดุคอมโพสิต กลมกลืนกับฟันธรรมชาติ</p><span class="pr">เริ่มต้น 800 บาท</span></a>
+      <a class="svc" href="#ortho"><div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="9" width="4" height="6" rx="1"/><rect x="10" y="9" width="4" height="6" rx="1"/><rect x="17" y="9" width="4" height="6" rx="1"/><path d="M1 12h22"/></svg></div><h3>จัดฟัน</h3><p>เหล็ก เซรามิก และจัดฟันใส ปรึกษาและสแกนฟันฟรี</p><span class="pr">เริ่มต้น 39,000 บาท</span></a>
+      <a class="svc" href="#services"><div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/><circle cx="12" cy="12" r="4"/></svg></div><h3>ฟอกสีฟัน</h3><p>ขาวขึ้นใน 1 ชั่วโมง หรือชุดฟอกสีฟันที่บ้าน</p><span class="pr">เริ่มต้น 4,500 บาท</span></a>
+      <a class="svc" href="#services"><div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 3h8l-1 7H9L8 3Z"/><path d="M10 10v11M14 10v11"/></svg></div><h3>รักษารากฟัน · ฟันคุด</h3><p>ทำโดยทันตแพทย์เฉพาะทาง ดูแลหลังทำต่อเนื่อง</p><span class="pr">เริ่มต้น 3,000 บาท</span></a>
+    </div>
+  </div></section>
+
+  <section style="padding-top:0"><div class="wrap">
+    <div class="band">
+      <div class="txt">
+        <span class="eyebrow">จัดฟัน</span>
+        <h2>อยากจัดฟัน<br>แต่ยังไม่รู้ว่าแบบไหนเหมาะ?</h2>
+        <p>นัดปรึกษาพร้อมสแกนฟันแบบ 3 มิติ ทันตแพทย์จะแสดงแผนและผลลัพธ์ให้ดูก่อนตัดสินใจ</p>
+        <ul><li>ปรึกษาและสแกนฟันฟรี</li><li>เทียบ 3 แบบ เหล็ก · เซรามิก · ใส</li><li>ผ่อน 0% สูงสุด 24 เดือน</li></ul>
+        <a class="btn light" href="#ortho">ดูรายละเอียดจัดฟัน</a>
+      </div>
+      <img src="img/d-metal.jpg" alt="รอยยิ้มของผู้หญิงที่จัดฟันเหล็กยางสีพาสเทล">
+    </div>
+  </div></section>
+
+  <section style="padding-top:0"><div class="wrap">
+    <div style="margin-bottom:40px">
+      <span class="eyebrow">บรรยากาศคลินิก</span>
+      <h2 class="h2">สบายใจตั้งแต่ก้าวแรกที่เข้ามา</h2>
+    </div>
+    <div class="gal">
+      <img src="img/d-room.jpg" alt="ห้องทำฟันวิวสวน">
+      <div class="col">
+        <img src="img/d-care.jpg" alt="ทันตแพทย์ตรวจฟันคนไข้" style="aspect-ratio:4/3">
+        <div class="note"><h3>ห้องทำฟันส่วนตัวทุกห้อง</h3><p>ห้องแยกเป็นสัดส่วน มองเห็นสวน แสงธรรมชาติ ช่วยให้คนที่กลัวการทำฟันรู้สึกผ่อนคลายขึ้น</p></div>
+      </div>
+    </div>
+  </div></section>
+
+
+  <section style="padding-top:0"><div class="wrap team">
+    <div>
+      <span class="eyebrow">ทีมทันตแพทย์</span>
+      <h2 class="h2">ดูแลโดยทันตแพทย์<br>เฉพาะทางแต่ละสาขา</h2>
+      <p class="lead">แต่ละเคสได้รับการดูแลจากทันตแพทย์ที่ตรงสาขา ถ้าต้องรักษาหลายอย่าง ทีมจะวางแผนร่วมกัน เพื่อให้ได้ผลดีและไม่ต้องรักษาซ้ำ</p>
+      <div class="lic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6d8c7a" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>ตรวจสอบใบประกอบวิชาชีพได้ที่เว็บไซต์ทันตแพทยสภา</div>
+    </div>
+    <div class="spec">
+      <div><b>ทันตกรรมทั่วไป</b><span>ตรวจ ขูดหินปูน อุดฟัน</span></div>
+      <div><b>ทันตกรรมจัดฟัน</b><span>เหล็ก เซรามิก จัดฟันใส</span></div>
+      <div><b>เวชศาสตร์ช่องปาก · ศัลยกรรม</b><span>ถอนฟัน ผ่าฟันคุด</span></div>
+      <div><b>รักษารากฟัน</b><span>รักษาโพรงประสาทฟัน</span></div>
+      <div><b>ทันตกรรมประดิษฐ์</b><span>ครอบฟัน ฟันปลอม รากเทียม</span></div>
+      <div><b>ทันตกรรมสำหรับเด็ก</b><span>ดูแลฟันน้ำนมอย่างอ่อนโยน</span></div>
+    </div>
+  </div></section>
+
+  <section style="padding-top:0"><div class="wrap">
+    <div class="cta">
+      <div><h2>ถึงเวลาตรวจฟันประจำปีแล้วหรือยัง?</h2><p>จองคิวออนไลน์ เลือกวันและช่วงเวลาที่สะดวก เจ้าหน้าที่ยืนยันกลับทาง LINE</p></div>
+      <a class="btn" href="#contact">นัดหมายเลย</a>
+    </div>
+  </div></section>
+</div>
+
+<!-- ============ SERVICES ============ -->
+<div class="page" data-page="services">
+  <div class="phead"><div class="wrap">
+    <div class="crumb"><a href="#home">หน้าแรก</a> / บริการและราคา</div>
+    <h1>บริการและราคา</h1>
+    <p class="lead">ราคาเริ่มต้นของแต่ละบริการ ทันตแพทย์จะตรวจและแจ้งค่าใช้จ่ายจริงก่อนเริ่มรักษาทุกครั้ง</p>
+  </div></div>
+  <section style="padding-top:48px"><div class="wrap">
+    <div class="ptabs" id="ptabs">
+      <button class="on" data-c="all">ทั้งหมด</button>
+      <button data-c="c1">ตรวจและป้องกัน</button>
+      <button data-c="c2">รักษาฟัน</button>
+      <button data-c="c3">ความสวยงาม</button>
+      <button data-c="c4">ทันตกรรมประดิษฐ์</button>
+    </div>
+
+    <div class="pcat" data-c="c1"><div class="side"><h3>ตรวจและป้องกัน</h3><p>พื้นฐานของฟันที่แข็งแรง แนะนำให้ตรวจทุก 6 เดือน</p></div><div>
+      <div class="prow"><div><b>ตรวจฟันและวางแผนการรักษา</b><small>รวมคำแนะนำการดูแลเฉพาะบุคคล</small></div><span>300</span></div>
+      <div class="prow"><div><b>เอกซเรย์ฟัน</b><small>ฟิล์มเล็ก / พาโนรามิก</small></div><span>200 – 900</span></div>
+      <div class="prow"><div><b>ขูดหินปูนและขัดฟัน</b><small>ขึ้นกับปริมาณหินปูน</small></div><span>800 – 1,200</span></div>
+      <div class="prow"><div><b>เคลือบฟลูออไรด์</b><small>เหมาะสำหรับเด็กและคนที่ฟันผุง่าย</small></div><span>500</span></div>
+      <div class="prow"><div><b>เคลือบหลุมร่องฟัน (เด็ก)</b><small>ต่อซี่</small></div><span>500</span></div>
+    </div></div>
+
+    <div class="pcat" data-c="c2"><div class="side"><h3>รักษาฟัน</h3><p>รักษาตามอาการ ทันตแพทย์อธิบายทางเลือกให้ก่อนเริ่ม</p></div><div>
+      <div class="prow"><div><b>อุดฟันสีเหมือนฟัน</b><small>ต่อด้าน ขึ้นกับขนาดรอยผุ</small></div><span>800 – 1,500</span></div>
+      <div class="prow"><div><b>ถอนฟัน</b><small>ฟันแท้ / ฟันน้ำนม</small></div><span>800 – 1,500</span></div>
+      <div class="prow"><div><b>ผ่าฟันคุด</b><small>ขึ้นกับตำแหน่งและความยาก</small></div><span>3,000 – 6,000</span></div>
+      <div class="prow"><div><b>รักษารากฟัน</b><small>ฟันหน้า / ฟันกรามน้อย / ฟันกราม</small></div><span>6,000 – 12,000</span></div>
+    </div></div>
+
+    <div class="pcat" data-c="c3"><div class="side"><h3>ความสวยงาม</h3><p>เพิ่มความมั่นใจให้รอยยิ้ม</p></div><div>
+      <div class="prow"><div><b>ฟอกสีฟันที่คลินิก</b><small>ใช้เวลาประมาณ 1 ชั่วโมง</small></div><span>6,500</span></div>
+      <div class="prow"><div><b>ชุดฟอกสีฟันที่บ้าน</b><small>รวมถาดฟอกสีฟันเฉพาะบุคคล</small></div><span>4,500</span></div>
+      <div class="prow"><div><b>วีเนียร์เรซิน</b><small>ต่อซี่</small></div><span>4,000 – 6,000</span></div>
+      <div class="prow"><div><b>จัดฟัน</b><small>เหล็ก / เซรามิก / ใส · <a href="#ortho" style="color:var(--sage-d)">ดูรายละเอียด</a></small></div><span>39,000+</span></div>
+    </div></div>
+
+    <div class="pcat" data-c="c4"><div class="side"><h3>ทันตกรรมประดิษฐ์</h3><p>ทดแทนฟันที่สูญเสียไป ให้กลับมาเคี้ยวได้ดีอีกครั้ง</p></div><div>
+      <div class="prow"><div><b>ครอบฟัน</b><small>โลหะเคลือบกระเบื้อง / เซรามิกล้วน</small></div><span>12,000 – 18,000</span></div>
+      <div class="prow"><div><b>ฟันปลอมถอดได้</b><small>ฐานพลาสติก / ฐานโลหะ</small></div><span>5,000 – 25,000</span></div>
+      <div class="prow"><div><b>รากฟันเทียม</b><small>รวมครอบฟัน ต่อซี่</small></div><span>45,000+</span></div>
+    </div></div>
+
+    <div class="notice">ราคาเป็นหน่วยบาท ค่าใช้จ่ายจริงขึ้นกับสภาพฟันของแต่ละคน ทันตแพทย์จะแจ้งแผนและราคาให้ทราบและยินยอมก่อนเริ่มรักษาทุกครั้ง</div>
+
+    <div class="sso">
+      <div class="n">900฿</div>
+      <div><h3>ใช้สิทธิ์ทันตกรรมประกันสังคมได้</h3><p>ขูดหินปูน อุดฟัน ถอนฟัน ผ่าฟันคุด ไม่ต้องสำรองจ่ายภายในวงเงิน 900 บาทต่อปี แสดงบัตรประชาชนที่เคาน์เตอร์</p></div>
+      <a class="btn" href="#contact">นัดหมาย</a>
+    </div>
+  </div></section>
+</div>
+
+<!-- ============ ORTHO ============ -->
+<div class="page" data-page="ortho">
+  <div class="phead"><div class="wrap">
+    <div class="crumb"><a href="#home">หน้าแรก</a> / จัดฟัน</div>
+    <h1>จัดฟัน</h1>
+    <p class="lead">เลือกแบบที่เหมาะกับไลฟ์สไตล์และงบของคุณ เริ่มจากการปรึกษาและสแกนฟัน 3 มิติฟรี</p>
+  </div></div>
+
+  <section style="padding-top:56px"><div class="wrap">
+    <div class="types">
+      <div class="type">
+        <div class="im"><img src="img/d-metal.jpg" alt="จัดฟันเหล็ก"></div>
+        <div class="bd"><h3>จัดฟันเหล็ก</h3><div class="tag">คุ้มค่า เห็นผลดี</div>
+          <ul><li>เหมาะกับทุกเคส แม้ฟันซ้อนมาก</li><li>เลือกสียางได้ทุกครั้งที่ปรับ</li><li>ค่าใช้จ่ายต่ำที่สุด</li></ul>
+          <div class="meta"><div><small>ระยะเวลาโดยประมาณ</small>1.5 – 2.5 ปี</div><div style="text-align:right"><small>เริ่มต้น</small><b>39,000</b></div></div></div>
+      </div>
+      <div class="type">
+        <div class="im"><svg viewBox="0 0 400 300" role="img" aria-label="ภาพประกอบจัดฟันเซรามิกสีเหมือนฟัน">
+          <rect width="400" height="300" fill="#e6eee9"/>
+          <path d="M40 150 Q200 70 360 150 Q200 240 40 150Z" fill="#c98f8f" opacity=".35"/>
+          <g fill="#fbfaf6" stroke="#e3ddd2" stroke-width="2">
+            <rect x="72" y="118" width="36" height="58" rx="12"/><rect x="112" y="108" width="40" height="66" rx="13"/><rect x="156" y="102" width="42" height="72" rx="14"/>
+            <rect x="202" y="102" width="42" height="72" rx="14"/><rect x="248" y="108" width="40" height="66" rx="13"/><rect x="292" y="118" width="36" height="58" rx="12"/>
+          </g>
+          <path d="M80 146 Q200 128 320 146" stroke="#b9c2bd" stroke-width="2.5" fill="none"/>
+          <g fill="#f1ede4" stroke="#d9d2c4" stroke-width="1.5">
+            <rect x="82" y="138" width="16" height="14" rx="3"/><rect x="124" y="133" width="16" height="14" rx="3"/><rect x="169" y="130" width="16" height="14" rx="3"/>
+            <rect x="215" y="130" width="16" height="14" rx="3"/><rect x="260" y="133" width="16" height="14" rx="3"/><rect x="302" y="138" width="16" height="14" rx="3"/>
+          </g>
+          <text x="200" y="250" text-anchor="middle" font-family="Bricolage Grotesque","Noto Sans Thai Looped" font-size="17" fill="#4e6b5b">เครื่องมือสีเหมือนฟัน มองแทบไม่เห็น</text>
+        </svg></div>
+        <div class="bd"><h3>จัดฟันเซรามิก</h3><div class="tag">สีเหมือนฟัน ดูเป็นธรรมชาติ</div>
+          <ul><li>แบร็กเก็ตสีกลืนกับฟัน</li><li>เหมาะกับวัยทำงาน</li><li>ประสิทธิภาพใกล้เคียงแบบเหล็ก</li></ul>
+          <div class="meta"><div><small>ระยะเวลาโดยประมาณ</small>1.5 – 2.5 ปี</div><div style="text-align:right"><small>เริ่มต้น</small><b>55,000</b></div></div></div>
+      </div>
+      <div class="type">
+        <div class="im"><img src="img/d-aligner.jpg" alt="ถาดจัดฟันใสในกล่องเก็บ"></div>
+        <div class="bd"><h3>จัดฟันใส</h3><div class="tag">ถอดได้ ไม่มีเหล็ก</div>
+          <ul><li>ถอดออกตอนกินอาหารได้</li><li>แปรงฟันง่าย ไม่มีลวดบาดปาก</li><li>นัดน้อยกว่า ประมาณทุก 6–8 สัปดาห์</li></ul>
+          <div class="meta"><div><small>ระยะเวลาโดยประมาณ</small>1 – 2 ปี</div><div style="text-align:right"><small>เริ่มต้น</small><b>89,000</b></div></div></div>
+      </div>
+    </div>
+  </div></section>
+
+  <section style="padding-top:0"><div class="wrap">
+    <div style="margin-bottom:32px"><span class="eyebrow">เปรียบเทียบ</span><h2 class="h2">3 แบบต่างกันอย่างไร</h2></div>
+    <div class="tblwrap"><table class="cmp">
+      <thead><tr><th></th><th>เหล็ก</th><th>เซรามิก</th><th>ใส</th></tr></thead>
+      <tbody>
+        <tr><th>ความเห็นชัด</th><td>เห็นชัด</td><td>เห็นน้อย</td><td>แทบมองไม่เห็น</td></tr>
+        <tr><th>ถอดได้</th><td>ไม่ได้</td><td>ไม่ได้</td><td>ได้</td></tr>
+        <tr><th>นัดปรับ</th><td>ทุก 4–6 สัปดาห์</td><td>ทุก 4–6 สัปดาห์</td><td>ทุก 6–8 สัปดาห์</td></tr>
+        <tr><th>ค่าปรับรายเดือน</th><td>800 บาท</td><td>1,000 บาท</td><td>รวมในราคาแล้ว</td></tr>
+        <tr><th>ราคาเริ่มต้น</th><td>39,000</td><td>55,000</td><td>89,000</td></tr>
+      </tbody>
+    </table></div>
+  </div></section>
+
+  <section style="padding-top:0"><div class="wrap">
+    <div style="margin-bottom:44px"><span class="eyebrow">ขั้นตอน</span><h2 class="h2">จัดฟันกับเรา 5 ขั้นตอน</h2></div>
+    <div class="steps">
+      <div class="step"><h4>ปรึกษาและสแกนฟัน</h4><p>ตรวจช่องปาก เอกซเรย์ และสแกนฟัน 3 มิติ</p></div>
+      <div class="step"><h4>วางแผนการรักษา</h4><p>ดูผลลัพธ์จำลองบนจอ แจ้งราคาและระยะเวลา</p></div>
+      <div class="step"><h4>ติดเครื่องมือ</h4><p>ใช้เวลาประมาณ 1–2 ชั่วโมง พร้อมสอนดูแล</p></div>
+      <div class="step"><h4>นัดปรับต่อเนื่อง</h4><p>ทุก 4–8 สัปดาห์ ตามแบบที่เลือก</p></div>
+      <div class="step"><h4>ถอดและใส่รีเทนเนอร์</h4><p>คงตำแหน่งฟันให้อยู่ตัวในระยะยาว</p></div>
+    </div>
+  </div></section>
+
+  <section style="padding-top:0"><div class="wrap split">
+    <img src="img/d-scan.jpg" alt="ทันตแพทย์อธิบายแบบจำลองฟัน 3 มิติให้คนไข้วัยรุ่น">
+    <div>
+      <span class="eyebrow">ปรึกษาฟรี</span>
+      <h2 class="h2">เห็นแผนการจัดฟัน<br>ก่อนตัดสินใจ</h2>
+      <p class="lead" style="margin-bottom:24px">สแกนฟันแบบดิจิทัล ไม่ต้องพิมพ์ปากด้วยวัสดุแบบเดิม ทันตแพทย์จะแสดงตำแหน่งฟันปัจจุบันและผลลัพธ์ที่คาดไว้ให้ดูบนจอ</p>
+      <a class="btn" href="#contact">นัดปรึกษาจัดฟันฟรี</a>
+    </div>
+  </div></section>
+
+  <section style="padding-top:0"><div class="wrap">
+    <div style="margin-bottom:32px"><span class="eyebrow">ผ่อนชำระ</span><h2 class="h2">ประมาณค่าผ่อนรายเดือน</h2><p class="lead">ผ่อน 0% ผ่านบัตรเครดิตที่ร่วมรายการ หรือผ่อนกับคลินิกโดยตรง</p></div>
+    <div class="calc">
+      <div>
+        <label>แบบจัดฟัน</label>
+        <div class="seg" id="ctype"><button class="on" data-v="39000">เหล็ก</button><button data-v="55000">เซรามิก</button><button data-v="89000">ใส</button></div>
+        <label>เงินดาวน์</label>
+        <div class="seg" id="cdown"><button data-v="5000">5,000</button><button class="on" data-v="10000">10,000</button><button data-v="20000">20,000</button></div>
+        <label>จำนวนเดือน</label>
+        <div class="seg" id="cmon"><button data-v="12">12 เดือน</button><button class="on" data-v="18">18 เดือน</button><button data-v="24">24 เดือน</button></div>
+      </div>
+      <div class="out">
+        <small>ผ่อนเดือนละประมาณ</small>
+        <div class="big" id="cres">1,612 บาท</div>
+        <div class="row"><span>ราคาเริ่มต้น</span><b id="cp">39,000 บาท</b></div>
+        <div class="row"><span>เงินดาวน์</span><b id="cd">10,000 บาท</b></div>
+        <div class="row"><span>ยอดผ่อน</span><b id="cr">29,000 บาท</b></div>
+        <small style="margin-top:14px;font-size:13.5px">ตัวเลขเป็นการประมาณจากราคาเริ่มต้น ยังไม่รวมค่าปรับรายเดือน ราคาจริงขึ้นกับแผนการรักษา</small>
+      </div>
+    </div>
+  </div></section>
+
+  <section style="padding-top:0"><div class="wrap" style="max-width:860px">
+    <div class="center" style="margin-bottom:32px"><span class="eyebrow">คำถามที่พบบ่อย</span><h2 class="h2">สงสัยเรื่องจัดฟัน</h2></div>
+    <div class="faq">
+      <details open><summary>จัดฟันเจ็บไหม?</summary><p>ช่วง 2–3 วันแรกหลังติดเครื่องมือหรือหลังปรับ อาจรู้สึกตึงหรือเจ็บเล็กน้อย กินอาหารอ่อนและทานยาแก้ปวดได้ อาการจะค่อย ๆ หายไปเอง</p></details>
+      <details><summary>ต้องใช้เวลากี่ปี?</summary><p>โดยทั่วไป 1.5–2.5 ปี ขึ้นกับความซับซ้อนของเคสและการมาตามนัดอย่างสม่ำเสมอ</p></details>
+      <details><summary>ต้องถอนฟันก่อนจัดไหม?</summary><p>ไม่ทุกเคส ทันตแพทย์จะดูจากเอกซเรย์และการสแกนฟัน หากฟันซ้อนมากหรือพื้นที่ไม่พอ อาจต้องถอนฟันบางซี่</p></details>
+      <details><summary>อายุเท่าไหร่ถึงจัดฟันได้?</summary><p>เด็กควรตรวจครั้งแรกประมาณอายุ 7 ปี ส่วนผู้ใหญ่จัดฟันได้ทุกวัย ขอให้เหงือกและกระดูกรองรับฟันแข็งแรง</p></details>
+      <details><summary>ถ้าไม่สะดวกมาตามนัด ทำอย่างไร?</summary><p>เลื่อนนัดผ่าน LINE ได้ล่วงหน้า 1 วัน ระบบจะส่งข้อความเตือนก่อนวันนัดทุกครั้ง</p></details>
+    </div>
+  </div></section>
+</div>
+
+<!-- ============ PROMO & ARTICLES ============ -->
+<div class="page" data-page="promo">
+  <div class="phead"><div class="wrap">
+    <div class="crumb"><a href="#home">หน้าแรก</a> / โปรโมชั่นและบทความ</div>
+    <h1>โปรโมชั่นและบทความ</h1>
+    <p class="lead">ข้อเสนอประจำเดือน และความรู้ดูแลฟันจากทีมทันตแพทย์ของเรา</p>
+  </div></div>
+  <section style="padding-top:56px"><div class="wrap">
+    <div class="promos">
+      <div class="promo"><div class="lbl">ตรวจประจำปี</div><h3>ตรวจฟัน + ขูดหินปูน + เอกซเรย์</h3><p>แพ็กเกจดูแลฟันครบในครั้งเดียว เหมาะกับการตรวจทุก 6 เดือน</p><div class="price"><b>1,290</b><s>1,700</s></div><div class="until">ถึง 31 ม.ค. 2570</div></div>
+      <div class="promo hl"><div class="lbl">จัดฟัน</div><h3>ปรึกษาและสแกนฟัน 3 มิติฟรี</h3><p>เริ่มจัดฟันเดือนนี้ รับชุดดูแลฟันสำหรับคนจัดฟัน และผ่อน 0% นาน 24 เดือน</p><div class="price"><b>ฟรี</b><s>1,500</s></div><div class="until">ถึง 31 ม.ค. 2570</div></div>
+      <div class="promo"><div class="lbl">ความสวยงาม</div><h3>ฟอกสีฟันที่คลินิก</h3><p>ขาวขึ้นในครั้งเดียว รับเจลฟอกสีฟันเติมที่บ้าน 1 หลอด</p><div class="price"><b>5,500</b><s>6,500</s></div><div class="until">ถึง 31 ม.ค. 2570</div></div>
+    </div>
+  </div></section>
+
+  <section style="padding-top:0"><div class="wrap">
+    <div style="margin-bottom:36px"><span class="eyebrow">บทความ</span><h2 class="h2">ความรู้ดูแลฟัน</h2></div>
+    <div class="arts">
+      <div class="art"><img src="img/d-aligner.jpg" alt=""><div class="bd"><div class="cat">จัดฟัน · อ่าน 4 นาที</div><h3>จัดฟันใสเหมาะกับใคร และต้องใส่วันละกี่ชั่วโมง</h3><p>จัดฟันใสสะดวกกว่า แต่ต้องมีวินัย เพราะผลลัพธ์ขึ้นกับเวลาที่ใส่</p>
+        <details><summary>อ่านต่อ →</summary><div><p>ควรใส่ถาดจัดฟันใสอย่างน้อยวันละ 20–22 ชั่วโมง ถอดออกเฉพาะตอนกินอาหารและแปรงฟัน</p><p>เหมาะกับคนที่ฟันซ้อนเล็กน้อยถึงปานกลาง และคนที่ต้องพบปะผู้คนบ่อย หากฟันซ้อนมาก ทันตแพทย์อาจแนะนำแบบติดแน่นแทน</p></div></details></div></div>
+      <div class="art"><img src="img/d-smile.jpg" alt=""><div class="bd"><div class="cat">ความสวยงาม · อ่าน 3 นาที</div><h3>ฟอกสีฟันอันตรายไหม? 5 เรื่องที่ควรรู้ก่อนทำ</h3><p>การฟอกสีฟันโดยทันตแพทย์ปลอดภัย หากตรวจฟันและรักษาฟันผุก่อน</p>
+        <details><summary>อ่านต่อ →</summary><div><p>อาการเสียวฟันหลังฟอกเป็นเรื่องปกติและหายได้ใน 1–2 วัน ควรเลี่ยงชา กาแฟ และอาหารสีเข้ม 48 ชั่วโมงแรก</p><p>วัสดุอุดหรือครอบฟันจะไม่เปลี่ยนสีตาม ทันตแพทย์จะวางแผนให้สีฟันกลมกลืนกัน</p></div></details></div></div>
+      <div class="art"><img src="img/d-care.jpg" alt=""><div class="bd"><div class="cat">ดูแลฟัน · อ่าน 3 นาที</div><h3>ทำไมต้องขูดหินปูนทุก 6 เดือน</h3><p>หินปูนแปรงออกเองไม่ได้ และเป็นต้นเหตุของกลิ่นปากและเหงือกอักเสบ</p>
+        <details><summary>อ่านต่อ →</summary><div><p>คราบจุลินทรีย์ที่สะสมจะแข็งตัวเป็นหินปูนภายในไม่กี่สัปดาห์ หากปล่อยไว้นาน เหงือกจะร่นและฟันโยกได้</p><p>ใช้สิทธิ์ประกันสังคมขูดหินปูนได้โดยไม่ต้องสำรองจ่ายภายในวงเงินที่กำหนด</p></div></details></div></div>
+      <div class="art"><img src="img/d-scan.jpg" alt=""><div class="bd"><div class="cat">จัดฟัน · อ่าน 5 นาที</div><h3>ลูกควรเริ่มจัดฟันตอนอายุเท่าไหร่</h3><p>การตรวจเร็วช่วยให้ทันตแพทย์วางแผนได้ตั้งแต่ขากรรไกรยังเจริญเติบโต</p>
+        <details><summary>อ่านต่อ →</summary><div><p>แนะนำให้พาเด็กมาตรวจการสบฟันครั้งแรกประมาณอายุ 7 ปี บางเคสใช้เครื่องมือช่วยขยายขากรรไกรก่อน ทำให้การจัดฟันในอนาคตง่ายขึ้น</p></div></details></div></div>
+    </div>
+  </div></section>
+</div>
+
+<!-- ============ CONTACT ============ -->
+<div class="page" data-page="contact">
+  <div class="phead"><div class="wrap">
+    <div class="crumb"><a href="#home">หน้าแรก</a> / ติดต่อ / นัดหมาย</div>
+    <h1>ติดต่อและนัดหมาย</h1>
+    <p class="lead">กรอกแบบฟอร์มด้านล่าง เจ้าหน้าที่จะยืนยันเวลานัดทาง LINE หรือโทรกลับภายใน 30 นาทีในเวลาทำการ</p>
+  </div></div>
+  <section style="padding-top:56px"><div class="wrap cgrid">
+    <form class="form" id="bookf">
+      <h2>นัดหมายออนไลน์</h2>
+      <p>เลือกบริการ วัน และช่วงเวลาที่สะดวก</p>
+      <div class="f2">
+        <div class="fld"><label for="n">ชื่อ-นามสกุล</label><input id="n" required placeholder="ชื่อของคุณ"></div>
+        <div class="fld"><label for="t">เบอร์โทรศัพท์</label><input id="t" type="tel" required placeholder="08x-xxx-xxxx"></div>
+      </div>
+      <div class="f2">
+        <div class="fld"><label for="s">บริการ</label><select id="s"><option>ตรวจฟัน / ขูดหินปูน</option><option>อุดฟัน</option><option>ปรึกษาจัดฟัน (ฟรี)</option><option>ฟอกสีฟัน</option><option>ถอนฟัน / ผ่าฟันคุด</option><option>อื่น ๆ</option></select></div>
+        <div class="fld"><label for="d">วันที่สะดวก</label><input id="d" type="date" required></div>
+      </div>
+      <div class="fld"><label>ช่วงเวลา</label>
+        <div class="slots">
+          <label><input type="radio" name="slot" checked><span>10:00–12:00</span></label>
+          <label><input type="radio" name="slot"><span>13:00–15:00</span></label>
+          <label><input type="radio" name="slot"><span>15:00–17:00</span></label>
+          <label><input type="radio" name="slot"><span>17:00–20:00</span></label>
+        </div>
+      </div>
+      <div class="fld"><label for="m">อาการหรือรายละเอียดเพิ่มเติม</label><textarea id="m" rows="3" placeholder="เช่น ปวดฟันกรามด้านขวา / ใช้สิทธิ์ประกันสังคม"></textarea></div>
+      <button class="btn" type="submit" style="width:100%;justify-content:center">ส่งคำขอนัดหมาย</button>
+      <div class="ok" id="ok"><b>ได้รับคำขอนัดหมายแล้ว</b><p>นี่คือตัวอย่างระบบ ในเว็บจริง ข้อมูลจะส่งเข้า LINE ของคลินิกและบันทึกในระบบหลังบ้านทันที</p></div>
+    </form>
+    <div class="info">
+      <div class="icard"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6-7-12a7 7 0 0 1 14 0c0 6-7 12-7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg></div><div><h3>ที่อยู่</h3><p>88/12 ถนนพระราม 9 แขวงห้วยขวาง เขตห้วยขวาง กรุงเทพฯ 10310<br>ใกล้ MRT พระราม 9 ทางออก 2</p></div></div>
+      <div class="icard"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg></div><div><h3>โทร / LINE</h3><a href="tel:025550148">02-555-0148</a><br><a href="https://line.me/R/ti/p/@northleafdental">LINE @northleafdental</a></div></div>
+      <div class="icard"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><div style="flex:1"><h3>เวลาทำการ</h3>
+        <table class="hours"><tr><td>จันทร์ – ศุกร์</td><td>10:00 – 20:00</td></tr><tr><td>เสาร์ – อาทิตย์</td><td>10:00 – 18:00</td></tr><tr><td>วันหยุดนักขัตฤกษ์</td><td>10:00 – 16:00</td></tr></table></div></div>
+      <div class="map"><div class="pin"><b>Northleaf Dental</b><i></i></div><a href="https://maps.google.com/?q=Rama+9+Bangkok">เปิดใน Google Maps</a></div>
+    </div>
+  </div></section>
+</div>
+</main>
+
+<footer><div class="wrap">
+  <div class="fgrid">
+    <div>
+      <a class="logo" href="#home" style="margin-bottom:16px"><svg viewBox="0 0 40 40" fill="none" width="40" height="40"><circle cx="20" cy="20" r="20" fill="#34413a"/><path d="M20 9c6 4 9 9 9 14a9 9 0 0 1-18 0c0-5 3-10 9-14Z" fill="#8fb09c"/><path d="M20 13v19M20 21l-4-3M20 26l4-3" stroke="#1f2a24" stroke-width="1.8" stroke-linecap="round"/></svg><span><b>Northleaf Dental</b><small>Clinic</small></span></a>
+      <p style="max-width:300px">คลินิกทันตกรรมย่านพระราม 9 ดูแลฟันทั้งครอบครัว ด้วยความอ่อนโยนและโปร่งใส</p>
+    </div>
+    <div><h4>เมนู</h4><ul><li><a href="#home">หน้าแรก</a></li><li><a href="#services">บริการและราคา</a></li><li><a href="#ortho">จัดฟัน</a></li><li><a href="#promo">โปรโมชั่นและบทความ</a></li></ul></div>
+    <div><h4>ติดต่อ</h4><ul><li><a href="tel:025550148">02-555-0148</a></li><li><a href="https://line.me/R/ti/p/@northleafdental">LINE @northleafdental</a></li><li><a href="#contact">นัดหมายออนไลน์</a></li></ul></div>
+    <div><h4>ติดตาม</h4><ul><li><a href="https://facebook.com">Facebook</a></li><li><a href="https://instagram.com">Instagram</a></li><li><a href="https://tiktok.com">TikTok</a></li></ul></div>
+  </div>
+  <div class="fbot"><span>© 2569 Northleaf Dental Clinic · สถานพยาบาลได้รับอนุญาตจากกระทรวงสาธารณสุข</span><span>เว็บไซต์โดย ทีม SBL</span></div>
+</div></footer>
+
+<div class="mbar"><a class="btn ghost" href="tel:025550148">โทร</a><a class="btn" href="#contact">นัดหมาย</a></div>
+
+<script>
+const pages=[...document.querySelectorAll('.page')],links=[...document.querySelectorAll('.menu a')];
+const titles={home:'Northleaf Dental Clinic',services:'บริการและราคา · Northleaf Dental',ortho:'จัดฟัน · Northleaf Dental',promo:'โปรโมชั่นและบทความ · Northleaf Dental',contact:'ติดต่อ / นัดหมาย · Northleaf Dental'};
+function route(){
+  let k=location.hash.slice(1);if(!titles[k])k='home';
+  pages.forEach(p=>p.classList.toggle('show',p.dataset.page===k));
+  links.forEach(a=>a.classList.toggle('on',a.dataset.l===k));
+  document.title=titles[k];document.getElementById('menu').classList.remove('open');
+  window.scrollTo({top:0,behavior:'instant'});
+}
+addEventListener('hashchange',route);route();
+document.getElementById('burger').onclick=()=>document.getElementById('menu').classList.toggle('open');
+
+// price tabs
+document.querySelectorAll('#ptabs button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('#ptabs button').forEach(x=>x.classList.toggle('on',x===b));
+  document.querySelectorAll('.pcat').forEach(c=>c.style.display=(b.dataset.c==='all'||c.dataset.c===b.dataset.c)?'':'none');
+});
+
+// installment calculator
+const fmt=n=>n.toLocaleString('th-TH');
+function val(id){return +document.querySelector('#'+id+' .on').dataset.v}
+function calc(){
+  const p=val('ctype'),d=val('cdown'),m=val('cmon'),r=p-d;
+  cres.textContent=fmt(Math.ceil(r/m))+' บาท';cp.textContent=fmt(p)+' บาท';cd.textContent=fmt(d)+' บาท';cr.textContent=fmt(r)+' บาท';
+}
+['ctype','cdown','cmon'].forEach(id=>document.querySelectorAll('#'+id+' button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('#'+id+' button').forEach(x=>x.classList.toggle('on',x===b));calc();
+}));calc();
+
+// booking form
+const dt=document.getElementById('d');dt.min=new Date().toISOString().slice(0,10);
+document.getElementById('bookf').onsubmit=e=>{e.preventDefault();const ok=document.getElementById('ok');ok.style.display='block';ok.scrollIntoView({behavior:'smooth',block:'center'})};
+</script>
+</body>
+</html>

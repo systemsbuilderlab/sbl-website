@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SIRA ศิรา พูลวิลล่า หัวหิน · จองคิวชมวิลล่าออนไลน์</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#2D3748;--dark:#0E2723;--dark2:#132F2A;--cu:#B8734A;--cu2:#D49B72;--cu3:#9A5B36;--cream:#FCFAF4;--grey:#EFEEEA;--line:#E4DFD4;--mut:#6B7280;--ease:cubic-bezier(.22,.8,.24,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Kanit,sans-serif;font-weight:300;font-size:15px;line-height:1.65;color:var(--ink);background:var(--cream);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+.serif{font-family:"Playfair Display",serif}
+.demo{position:relative;z-index:70;background:#000;color:#ccc;font-size:13px;text-align:center;height:32px;line-height:32px;padding:0 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.demo b{color:#fff;font-weight:500}
+.wrap{width:min(1160px,100% - 48px);margin:0 auto}
+.lab{display:inline-flex;align-items:center;gap:12px;font-size:12px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--cu)}
+.lab:before{content:"";width:40px;height:1px;background:var(--cu)}
+.pill{display:inline-block;border:1px solid var(--cu2);color:var(--cu2);border-radius:12px;padding:3px 14px;font-size:11px;font-weight:500;letter-spacing:.06em;text-transform:uppercase}
+.h2{font-family:"Playfair Display",serif;font-weight:600;font-size:48px;line-height:1.12;color:#141414}
+.h2 i{display:block;font-style:italic;color:var(--cu2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:1px solid #fff;color:#fff;background:transparent;padding:16px 34px 14px;font-size:12px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;transition:.3s var(--ease)}
+.btn:hover{background:#fff;color:var(--dark)}
+.btn.cu{background:var(--cu);border-color:var(--cu)}
+.btn.cu:hover{background:var(--cu3);border-color:var(--cu3);color:#fff}
+.btn.dk{border-color:var(--dark);color:var(--dark)}
+.btn.dk:hover{background:var(--dark);color:#fff}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rv.in{opacity:1;transform:none}
+
+/* header */
+.hd{position:absolute;left:0;right:0;top:32px;z-index:40;border-bottom:1px solid rgba(255,255,255,.12)}
+.hd .wrap{display:flex;align-items:center;justify-content:space-between;height:80px}
+.logo{display:flex;align-items:center;gap:10px;color:#fff}
+.logo svg{width:38px;height:46px}
+.logo b{display:block;font-family:"Playfair Display",serif;font-weight:500;font-size:19px;letter-spacing:.24em;line-height:1}
+.logo small{display:block;font-size:10px;letter-spacing:.18em;color:var(--cu2);margin-top:5px;text-transform:uppercase}
+.nav{display:flex;align-items:center;gap:30px}
+.nav a{color:#fff;font-size:14px;font-weight:400;padding:6px 0;position:relative}
+.nav a:after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;background:var(--cu2);transform:scaleX(0);transition:.3s}
+.nav a:hover:after,.nav a.on:after{transform:none}
+.nav a.on{color:var(--cu2)}
+.lang{display:flex;gap:6px;font-size:12px;color:rgba(255,255,255,.6)}
+.lang button{background:none;border:0;color:inherit;cursor:pointer;letter-spacing:.08em}
+.lang .on{color:#fff;font-weight:500}
+.nav .bk-n{border:1px solid var(--cu2);padding:9px 18px 7px;color:#fff}
+.nav .bk-n:after{display:none}
+.nav .bk-n:hover{background:var(--cu)}
+.burger{display:none;background:none;border:0;width:44px;height:44px;cursor:pointer;position:relative}
+.burger span{position:absolute;left:10px;right:10px;height:1.5px;background:#fff;transition:.3s}
+.burger span:nth-child(1){top:15px}.burger span:nth-child(2){top:21px}.burger span:nth-child(3){top:27px}
+.drawer{position:fixed;inset:0;z-index:80;background:var(--dark);color:#fff;padding:96px 32px 32px;display:flex;flex-direction:column;gap:6px;transform:translateX(100%);transition:.45s var(--ease);overflow:hidden}
+.drawer.open{transform:none}
+.drawer a{font-family:"Playfair Display",serif;font-size:28px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.drawer .x{position:absolute;top:28px;right:24px;width:44px;height:44px;background:none;border:1px solid rgba(255,255,255,.25);color:#fff;font-size:22px;cursor:pointer}
+.drawer .btn{margin-top:22px}
+
+/* social rail */
+.rail{position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:30;display:flex;flex-direction:column;gap:2px}
+.rail a{width:44px;height:44px;background:var(--dark);display:grid;place-items:center;color:#fff;transition:.25s}
+.rail a:hover{background:var(--cu);width:52px}
+.rail svg{width:19px;height:19px}
+.fab{position:fixed;right:24px;bottom:24px;z-index:30;display:flex;align-items:center;gap:10px}
+.fab span{background:#fff;color:var(--dark);font-size:13px;padding:6px 14px;border-radius:20px;box-shadow:0 6px 20px rgba(0,0,0,.15);font-weight:400}
+.fab a{width:56px;height:56px;border-radius:50%;background:var(--cu);display:grid;place-items:center;color:#fff;box-shadow:0 8px 24px rgba(184,115,74,.45)}
+.fab svg{width:24px;height:24px}
+
+/* hero */
+.hero{position:relative;height:calc(100vh - 32px);min-height:640px;max-height:920px;display:grid;place-items:center;text-align:center;color:#fff;overflow:hidden;background:var(--dark)}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.06);animation:kb 14s ease-out forwards}
+@keyframes kb{to{transform:scale(1)}}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,24,21,.72),rgba(8,24,21,.5) 45%,rgba(8,24,21,.82))}
+.hero .in{position:relative;z-index:2;padding:80px 24px 120px}
+.hero .k{font-size:12px;font-weight:500;letter-spacing:.32em;color:var(--cu2);text-transform:uppercase}
+.hero h1{font-family:"Playfair Display",serif;font-weight:600;font-size:clamp(64px,9vw,124px);letter-spacing:.06em;line-height:1;margin:18px 0 6px}
+.hero .sub{font-family:Kanit;font-style:italic;font-weight:300;font-size:clamp(26px,3vw,40px);line-height:1.2}
+.hero p{max-width:560px;margin:22px auto 34px;font-size:17px;color:rgba(255,255,255,.88)}
+.hero .bts{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.qbar{position:absolute;z-index:3;left:50%;bottom:0;transform:translateX(-50%);width:min(980px,100% - 48px);background:#fff;color:var(--ink);display:grid;grid-template-columns:1.2fr 1fr 1fr auto;text-align:left;box-shadow:0 -10px 40px rgba(0,0,0,.18)}
+.qbar label{display:block;padding:16px 22px;border-right:1px solid var(--line);min-width:0}
+.qbar small{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--cu);font-weight:500}
+.qbar select,.qbar input{width:100%;border:0;background:none;font-size:15px;padding:2px 0;outline:0;cursor:pointer;min-width:0}
+.qbar button{background:var(--dark);color:#fff;border:0;padding:0 30px;font-size:14px;cursor:pointer;letter-spacing:.04em}
+.qbar button:hover{background:var(--cu)}
+
+/* concept */
+.concept{background:linear-gradient(90deg,var(--cream) 70%,var(--grey) 70%);padding:120px 0 110px}
+.concept .wrap{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.concept .h2{margin:18px 0 26px}
+.concept p{font-size:15.5px;color:#4A5568;margin-bottom:16px}
+.concept p b{color:var(--ink);font-weight:500}
+.concept p em{color:var(--cu);font-style:normal}
+.two-it{display:flex;gap:40px;margin-top:30px}
+.two-it div{border-left:2px solid var(--cu2);padding-left:14px}
+.two-it b{display:block;font-family:"Playfair Display",serif;font-weight:400;font-size:20px;color:#141414}
+.two-it small{font-size:12.5px;color:var(--mut)}
+.card-sl{background:linear-gradient(180deg,#123a33,#0b201d);padding:26px 34px 22px;color:#fff;position:relative}
+.card-sl .t{text-align:center;font-family:"Playfair Display",serif;letter-spacing:.14em;line-height:1.1;margin-bottom:18px}
+.card-sl .t small{display:block;font-size:13px;letter-spacing:.3em;color:var(--cu2)}
+.card-sl .t b{font-weight:500;font-size:34px}
+.sl{position:relative;aspect-ratio:4/3;overflow:hidden}
+.sl img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s}
+.sl img.on{opacity:1}
+.card-sl .ar{position:absolute;top:56%;transform:translateY(-50%);background:none;border:0;color:#fff;cursor:pointer;width:34px;height:50px;display:grid;place-items:center}
+.card-sl .ar svg{width:22px;height:40px}
+.card-sl .ar.p{left:2px}.card-sl .ar.n{right:2px}
+.card-sl .cft{display:flex;justify-content:space-between;align-items:center;font-size:12px;margin-top:16px;letter-spacing:.06em}
+.card-sl .cft span{display:flex;gap:8px;align-items:center}
+.card-sl .cft svg{width:14px;height:14px}
+.card-sl .cnt{font-family:"Playfair Display",serif;font-size:13px;color:var(--cu2)}
+
+/* facilities */
+.fac{background:radial-gradient(120% 90% at 30% 0,#173a34 0,var(--dark) 55%,#091a17 100%);color:#fff;padding:96px 0 100px;text-align:center}
+.fac .h2{color:#fff;margin:14px 0 10px}
+.fac .d{color:rgba(255,255,255,.7);max-width:520px;margin:0 auto 52px;font-size:14.5px}
+.boxes{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:46px}
+.boxes div{border:1px solid rgba(212,155,114,.75);padding:28px 10px 24px;transition:.3s}
+.boxes div:hover{background:rgba(212,155,114,.08)}
+.boxes svg{width:30px;height:30px;color:var(--cu2);margin-bottom:14px}
+.boxes b{display:block;font-family:"Playfair Display",serif;font-weight:600;font-size:17px}
+.boxes small{color:var(--cu2);font-size:12px;font-weight:400}
+.tall{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;text-align:left}
+.tall figure{position:relative;aspect-ratio:3/4;overflow:hidden}
+.tall img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.tall figure:hover img{transform:scale(1.06)}
+.tall figure:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(6,18,16,.85))}
+.tall figcaption{position:absolute;left:22px;right:22px;bottom:24px;z-index:2}
+.tall h3{font-family:"Playfair Display",serif;font-weight:400;font-size:24px;margin-bottom:10px}
+.tall p{font-size:13.5px;color:rgba(255,255,255,.85);line-height:1.6}
+
+/* plans */
+.plans{background:linear-gradient(90deg,var(--grey) 25%,var(--cream) 25%);padding:100px 0 110px}
+.plans .hh{text-align:center;margin-bottom:46px}
+.plans .hh h2{font-family:"Playfair Display",serif;font-weight:400;font-size:52px;letter-spacing:.04em;color:#141414}
+.plans .hh h2:after{content:"";display:block;width:80px;height:3px;background:var(--cu);margin:18px auto 0}
+.ptabs{display:flex;gap:8px;justify-content:center;margin-bottom:32px;flex-wrap:wrap}
+.ptabs button{border:1px solid var(--line);background:#fff;padding:10px 22px 8px;cursor:pointer;font-size:14px;transition:.25s}
+.ptabs button b{font-family:"Playfair Display",serif;font-weight:600;margin-right:6px}
+.ptabs button.on{background:var(--dark);border-color:var(--dark);color:#fff}
+.pl{display:grid;grid-template-columns:1.1fr 1fr;gap:30px;align-items:start}
+.pl>img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:4px}
+.pl .tx p{font-size:14.5px;color:#4A5568;margin-bottom:16px}
+.spec{display:grid;grid-template-columns:1fr 1fr;gap:16px 24px;padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:18px}
+.spec div{display:flex;gap:12px;align-items:center}
+.spec i{width:36px;height:36px;border-radius:50%;background:#F1E6DA;display:grid;place-items:center;color:var(--cu);flex:none}
+.spec i svg{width:18px;height:18px}
+.spec b{display:block;font-family:"Playfair Display",serif;font-weight:500;font-size:15px;color:#141414;line-height:1.2}
+.spec small{font-size:12.5px;color:var(--mut)}
+.fps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.fps button{background:#fff;border:1px solid #D9D4C8;padding:6px;cursor:zoom-in;text-align:left}
+.fps svg{width:100%;height:auto;display:block}
+.fps span{display:block;font-size:11px;color:var(--mut);padding:4px 2px 0}
+.pprice{display:flex;justify-content:space-between;align-items:center;margin-top:18px;gap:16px;flex-wrap:wrap}
+.pprice b{font-size:26px;font-weight:500;color:var(--cu)}
+.pprice small{display:block;font-size:12px;color:var(--mut)}
+.gtabs{display:flex;gap:8px;justify-content:center;margin:70px 0 24px}
+.gtabs button{border:0;border-radius:12px;background:#EADCC9;color:var(--cu3);padding:12px 30px 11px;font-family:"Playfair Display",serif;font-size:15px;cursor:pointer;transition:.25s}
+.gtabs button.on{background:var(--cu);color:#fff}
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.gal button{border:0;padding:0;cursor:zoom-in;overflow:hidden;aspect-ratio:3/2;background:#ddd}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.gal button:hover img{transform:scale(1.05)}
+.gal .hide{display:none}
+
+/* value */
+.val{background:var(--grey);padding:110px 0}
+.val .wrap{display:grid;grid-template-columns:.85fr 1.4fr;gap:56px;align-items:start}
+.val .h2 i{color:var(--cu2)}
+.val p.d{font-size:14.5px;color:#4A5568;margin:22px 0 26px}
+.sp{background:var(--cream);border-left:4px solid var(--cu);padding:22px 28px;box-shadow:0 10px 30px rgba(0,0,0,.08);margin-bottom:26px}
+.sp small{font-family:"Playfair Display",serif;font-size:18px;color:#141414}
+.sp b{display:block;font-size:34px;font-weight:600;color:var(--cu);line-height:1.3;margin-top:8px}
+.sp em{font-style:normal;font-size:12px;color:var(--mut)}
+.mini{display:flex;gap:12px;align-items:flex-start;margin-bottom:14px}
+.mini i{width:30px;height:30px;border-radius:50%;background:#E6DCCF;display:grid;place-items:center;color:var(--cu);flex:none}
+.mini i svg{width:15px;height:15px}
+.mini b{display:block;font-weight:500;font-size:14px;color:#141414}
+.mini small{font-size:12.5px;color:var(--mut)}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;align-items:center;padding-top:30px}
+.op{background:#fff;padding:26px 22px;box-shadow:0 8px 24px rgba(0,0,0,.1);min-height:330px;display:flex;flex-direction:column}
+.op h3{font-family:"Playfair Display",serif;font-weight:400;font-size:24px;color:#141414;line-height:1.15}
+.op .s{font-size:12px;color:var(--cu);padding-bottom:12px;border-bottom:1px solid var(--line);margin-bottom:14px}
+.op .pr{font-size:28px;font-weight:500;color:#141414;line-height:1.1}
+.op .pr small{display:block;font-size:12px;color:var(--mut);font-weight:300;margin-top:4px}
+.op ul{list-style:none;font-size:13px;margin:14px 0 18px;flex:1}
+.op li{padding:4px 0 4px 18px;position:relative}
+.op li:before{content:"";position:absolute;left:0;top:12px;width:8px;height:1px;background:var(--cu)}
+.op .lk{font-size:12px;font-weight:500;letter-spacing:.08em;border:0;border-bottom:1px solid currentColor;background:none;align-self:flex-start;cursor:pointer;padding:0 0 2px;text-transform:uppercase}
+.op.hi{background:var(--dark);color:#fff;min-height:380px;border:1px solid var(--cu2)}
+.op.hi h3,.op.hi .pr{color:#fff}
+.op.hi .s{color:var(--cu2);border-color:rgba(255,255,255,.12)}
+.op.hi .tag{align-self:flex-start;background:var(--cu);font-size:10.5px;letter-spacing:.1em;padding:2px 10px;margin-bottom:10px;text-transform:uppercase}
+.op.hi .btn{padding:12px 18px 10px;font-size:11.5px}
+.opts .note{grid-column:1/-1;text-align:center;font-size:14px;font-weight:400;margin-top:18px;display:flex;justify-content:center;gap:8px;align-items:center}
+.opts .note svg{width:15px;height:15px;color:var(--cu)}
+
+/* booking */
+.book{background:var(--cream);padding:110px 0 120px;border-top:1px solid var(--line)}
+.book .hh{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:40px;flex-wrap:wrap}
+.book .hh .h2{margin-top:14px}
+.book .hh p{max-width:420px;font-size:14.5px;color:#4A5568}
+.steps{display:flex;gap:0;margin-bottom:26px;border-bottom:1px solid var(--line)}
+.steps div{flex:1;padding:0 0 14px;font-size:13px;color:var(--mut);display:flex;gap:10px;align-items:center;border-bottom:2px solid transparent;margin-bottom:-1px}
+.steps b{width:26px;height:26px;border-radius:50%;border:1px solid currentColor;display:grid;place-items:center;font-weight:500;font-size:12px;flex:none}
+.steps .on{color:var(--dark);border-color:var(--cu)}
+.steps .ok{color:var(--cu)}
+.steps .ok b{background:var(--cu);color:#fff;border-color:var(--cu)}
+.bgrid{display:grid;grid-template-columns:1fr 360px;gap:28px;align-items:start}
+.bpanel{background:#fff;border:1px solid var(--line);padding:30px}
+.bsec{padding-bottom:26px;margin-bottom:26px;border-bottom:1px dashed var(--line)}
+.bsec:last-child{border:0;margin:0;padding:0}
+.bsec h3{font-family:"Playfair Display",serif;font-weight:500;font-size:21px;color:#141414;margin-bottom:4px;display:flex;gap:10px;align-items:baseline}
+.bsec h3 span{font-family:Kanit;font-size:12px;color:var(--cu);letter-spacing:.1em}
+.bsec>p{font-size:13px;color:var(--mut);margin-bottom:16px}
+.vt{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.vt label{border:1px solid var(--line);padding:14px 16px;cursor:pointer;position:relative;transition:.2s;display:block;min-width:0}
+.vt input{position:absolute;opacity:0;pointer-events:none}
+.vt b{display:block;font-family:"Playfair Display",serif;font-weight:600;font-size:16px;color:#141414}
+.vt small{display:block;font-size:12.5px;color:var(--mut);line-height:1.5}
+.vt em{font-style:normal;font-size:13px;color:var(--cu);font-weight:400}
+.vt label:has(input:checked){border-color:var(--cu);background:#FBF3EC;box-shadow:inset 0 0 0 1px var(--cu)}
+.mode{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+.mode label{display:flex;gap:8px;align-items:center;border:1px solid var(--line);padding:9px 16px 8px;font-size:13.5px;cursor:pointer;position:relative}
+.mode input{position:absolute;opacity:0;pointer-events:none}
+.mode label:before{content:"";width:12px;height:12px;border-radius:50%;border:1px solid #bbb;flex:none}
+.mode label:has(input:checked){border-color:var(--dark)}
+.mode label:has(input:checked):before{border:4px solid var(--cu)}
+.calw{display:grid;grid-template-columns:1.15fr 1fr;gap:26px}
+.cal .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.cal .top b{font-family:"Playfair Display",serif;font-weight:500;font-size:18px;color:#141414}
+.cal .top button{width:34px;height:34px;border:1px solid var(--line);background:#fff;cursor:pointer;display:grid;place-items:center}
+.cal .top button:disabled{opacity:.35;cursor:default}
+.cal .top svg{width:14px;height:14px}
+.cal .g{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.cal .g .w{font-size:11.5px;color:var(--mut);padding:4px 0}
+.cal .g button{aspect-ratio:1;border:1px solid transparent;background:#F6F3EC;font-size:14px;cursor:pointer;position:relative;transition:.15s;min-width:0}
+.cal .g button:hover:not(:disabled){border-color:var(--cu)}
+.cal .g button:disabled{background:none;color:#C9C4BA;cursor:not-allowed}
+.cal .g button.full{text-decoration:line-through}
+.cal .g button.few:after{content:"";position:absolute;left:50%;bottom:5px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--cu)}
+.cal .g button.sel{background:var(--dark);color:#fff}
+.cal .g button.today{border-color:#cfc8ba}
+.cal .lg{display:flex;gap:16px;font-size:11.5px;color:var(--mut);margin-top:12px;flex-wrap:wrap}
+.cal .lg span{display:flex;gap:6px;align-items:center}
+.cal .lg i{width:10px;height:10px;background:#F6F3EC;display:inline-block}
+.cal .lg i.f{background:var(--cu);border-radius:50%;width:6px;height:6px}
+.cal .lg i.x{background:none;border:1px solid #d6d0c4}
+.slots h4{font-weight:400;font-size:14px;margin-bottom:10px;color:#141414}
+.slots h4 span{color:var(--cu)}
+.sgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sgrid button{border:1px solid var(--line);background:#fff;padding:10px 8px 9px;cursor:pointer;text-align:center;transition:.15s;min-width:0}
+.sgrid button b{display:block;font-weight:500;font-size:15px}
+.sgrid button small{font-size:11.5px;color:var(--mut)}
+.sgrid button.lo small{color:var(--cu)}
+.sgrid button:hover:not(:disabled){border-color:var(--cu)}
+.sgrid button.sel{background:var(--dark);border-color:var(--dark);color:#fff}
+.sgrid button.sel small{color:var(--cu2)}
+.sgrid button:disabled{background:#F6F4EF;color:#B9B3A7;cursor:not-allowed}
+.sgrid button:disabled small{color:#B9B3A7}
+.slots .emp{font-size:13px;color:var(--mut);border:1px dashed var(--line);padding:28px 16px;text-align:center}
+.ff{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ff label{display:block;font-size:12.5px;color:var(--mut);min-width:0}
+.ff label.full{grid-column:1/-1}
+.ff input,.ff select,.ff textarea{display:block;width:100%;margin-top:6px;border:1px solid var(--line);background:#fff;padding:11px 14px;font-size:14.5px;outline:0;border-radius:0;min-width:0}
+.ff input:focus,.ff select:focus,.ff textarea:focus{border-color:var(--cu)}
+.ff textarea{min-height:76px;resize:vertical}
+.ff .err{border-color:#C2410C}
+.chk{display:flex!important;gap:10px;align-items:flex-start;color:var(--ink)!important;font-size:13.5px!important;cursor:pointer}
+.chk input{width:16px!important;height:16px;margin-top:4px!important;accent-color:var(--cu);flex:none}
+.sum{position:sticky;top:24px;background:var(--dark);color:#fff;padding:28px 26px}
+.sum .k{font-size:11px;letter-spacing:.2em;color:var(--cu2);text-transform:uppercase}
+.sum h3{font-family:"Playfair Display",serif;font-weight:500;font-size:24px;margin:4px 0 18px}
+.sum dl{display:grid;grid-template-columns:auto 1fr;gap:10px 14px;font-size:13.5px;padding-bottom:18px;border-bottom:1px solid rgba(255,255,255,.12)}
+.sum dt{color:rgba(255,255,255,.55)}
+.sum dd{text-align:right;font-weight:400}
+.sum dd.no{color:rgba(255,255,255,.35)}
+.sum .inc{font-size:12.5px;color:rgba(255,255,255,.72);padding:16px 0;line-height:1.7}
+.sum .inc div{display:flex;gap:8px}
+.sum .inc svg{width:13px;height:13px;color:var(--cu2);flex:none;margin-top:5px}
+.sum .btn{width:100%}
+.sum .btn:disabled{opacity:.45;cursor:not-allowed}
+.sum .msg{font-size:12px;color:#F2B999;margin-top:10px;min-height:18px}
+.sum .ph{font-size:12px;color:rgba(255,255,255,.55);margin-top:14px;text-align:center}
+
+/* why */
+.why{background:linear-gradient(160deg,#173a34,var(--dark) 60%,#0a1c19);color:#fff;padding:80px 0 90px;text-align:center}
+.why .k{font-family:"Playfair Display",serif;font-weight:600;font-size:13px;color:var(--cu2);letter-spacing:.06em;text-transform:uppercase}
+.why h2{font-family:"Playfair Display",serif;font-weight:500;font-size:30px;margin:10px 0 30px}
+.wc{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;width:min(940px,100%);margin:0 auto;text-align:left}
+.wc div{border:1px solid rgba(212,155,114,.7);border-radius:8px;padding:22px 22px 26px;background:linear-gradient(180deg,rgba(255,255,255,.04),transparent)}
+.wc svg{width:42px;height:42px;color:var(--cu2);margin-bottom:16px}
+.wc h3{font-family:"Playfair Display",serif;font-weight:500;font-size:19px;margin-bottom:10px}
+.wc p{font-size:13.5px;color:rgba(255,255,255,.75)}
+
+/* contact */
+.ct{background:var(--cream);padding:110px 0}
+.ct .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center}
+.ct .k{font-size:12px;color:var(--cu);font-weight:400}
+.ct h2{font-family:"Playfair Display",serif;font-weight:600;font-size:44px;color:#141414;line-height:1.15;margin:4px 0 12px}
+.ct .d{font-size:16px;color:#4A5568;margin-bottom:28px}
+.cl{display:flex;flex-direction:column;gap:20px}
+.cl a,.cl div.it{display:flex;gap:14px;align-items:center}
+.cl i{width:46px;height:46px;border-radius:50%;border:1px solid #141414;display:grid;place-items:center;flex:none;transition:.25s}
+.cl a:hover i{background:var(--dark);color:#fff;border-color:var(--dark)}
+.cl i svg{width:17px;height:17px}
+.cl small{display:block;font-size:12.5px;color:var(--mut);font-weight:500}
+.cl b{font-weight:500;font-size:17px;color:#141414}
+.cl b.big{font-size:22px}
+.office{position:relative;min-height:460px;overflow:hidden}
+.office img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.office .box{position:absolute;left:24px;bottom:24px;background:#fff;padding:22px 24px;width:min(330px,100% - 48px);box-shadow:0 12px 36px rgba(0,0,0,.18)}
+.office h3{font-family:"Playfair Display",serif;font-weight:500;font-size:20px;color:#141414;margin-bottom:10px}
+.office table{width:100%;font-size:13.5px;border-collapse:collapse}
+.office td{padding:5px 0;border-bottom:1px solid var(--line)}
+.office td+td{text-align:right}
+.office .now{display:inline-flex;gap:6px;align-items:center;font-size:12px;margin-top:12px;color:#166534}
+.office .now:before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.office .now.cl0{color:#9A3412}
+
+/* footer */
+.ft{background:#0A0A0A;color:rgba(255,255,255,.8);padding:60px 0 26px}
+.ft .g{display:grid;grid-template-columns:1.3fr 1fr 1.1fr;gap:40px}
+.ft .logo{margin-bottom:16px}
+.ft p{font-size:13.5px;line-height:1.8}
+.ft h4{font-family:"Playfair Display",serif;font-weight:500;font-size:20px;color:#fff;margin-bottom:12px}
+.ft .mn{text-align:center}
+.ft .mn a{display:block;font-size:14px;padding:3px 0;text-transform:uppercase;letter-spacing:.04em}
+.ft .mn a:hover{color:var(--cu2)}
+.ft .ci div{display:flex;gap:10px;font-size:13.5px;margin-bottom:9px}
+.ft .ci svg{width:16px;height:16px;color:var(--cu2);flex:none;margin-top:4px}
+.ft .so{display:flex;gap:12px;margin-top:14px}
+.ft .so a{color:var(--cu2)}
+.ft .so svg{width:18px;height:18px}
+.ft .bt{border-top:1px solid rgba(255,255,255,.1);margin-top:40px;padding-top:18px;display:flex;justify-content:space-between;font-size:11.5px;letter-spacing:.04em;gap:16px;flex-wrap:wrap;color:rgba(255,255,255,.55)}
+
+/* modal / lightbox */
+.mb{position:fixed;inset:0;z-index:90;background:rgba(6,18,16,.78);display:none;align-items:center;justify-content:center;padding:20px}
+.mb.open{display:flex}
+.md{background:var(--cream);width:min(560px,100%);max-height:calc(100vh - 40px);overflow:auto;position:relative}
+.md .x{position:absolute;top:12px;right:12px;width:38px;height:38px;border:0;background:rgba(0,0,0,.06);font-size:20px;cursor:pointer;z-index:2}
+.okh{background:var(--dark);color:#fff;padding:30px 30px 24px}
+.okh .k{display:inline-flex;gap:8px;align-items:center;font-size:12px;color:#9AE6B4;letter-spacing:.06em}
+.okh .k svg{width:15px;height:15px}
+.okh h3{font-family:"Playfair Display",serif;font-weight:500;font-size:28px;margin:8px 0 4px}
+.okh .code{font-family:"Playfair Display",serif;font-size:15px;color:var(--cu2);letter-spacing:.1em}
+.okb{padding:24px 30px 30px}
+.okb dl{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;font-size:14px;margin-bottom:20px}
+.okb dt{color:var(--mut)}
+.okb dd{text-align:right}
+.line{background:#8CABD9;padding:14px;border-radius:12px}
+.line .hd2{display:flex;align-items:center;gap:8px;font-size:12px;color:#fff;margin-bottom:10px}
+.line .hd2 i{width:24px;height:24px;border-radius:50%;background:#fff;color:var(--dark);display:grid;place-items:center;font-style:normal;font-family:"Playfair Display",serif;font-weight:700;font-size:12px}
+.line .bub{background:#fff;border-radius:4px 14px 14px 14px;padding:12px 14px;font-size:13px;line-height:1.7;white-space:pre-line;color:#222}
+.line .tm{font-size:10.5px;color:#eef;margin-top:4px;text-align:right}
+.okb .note{font-size:12.5px;color:var(--mut);margin-top:14px}
+.okb .row{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.okb .row .btn{flex:1;padding:13px 16px 11px}
+#okModal .x,#lineModal .x{color:#fff;background:rgba(255,255,255,.14)}
+.lb .md{width:min(1100px,100%);background:#000}
+.lb img{width:100%;max-height:calc(100vh - 80px);object-fit:contain}
+.lb .x{background:rgba(255,255,255,.85)}
+.fpm .md{width:min(760px,100%);background:#fff;padding:24px}
+.fpm h3{font-family:"Playfair Display",serif;font-weight:500;font-size:22px;margin-bottom:12px}
+.fpm svg{width:100%;height:auto}
+.mbar{display:none}
+
+@media (max-width:1100px){
+  .nav{gap:20px}.nav a{font-size:13px}
+  .bgrid{grid-template-columns:1fr}
+  .sum{position:static}
+}
+@media (max-width:960px){
+  .nav,.rail{display:none}
+  .burger{display:block}
+  .h2{font-size:38px}
+  .concept{background:var(--cream);padding:90px 0}
+  .concept .wrap,.pl,.val .wrap,.ct .wrap{grid-template-columns:1fr;gap:44px}
+  .boxes{grid-template-columns:repeat(3,1fr)}
+  .tall{grid-template-columns:1fr 1fr}
+  .tall figure:last-child{grid-column:1/-1;aspect-ratio:16/10}
+  .plans{background:var(--cream)}
+  .calw{grid-template-columns:1fr}
+  .opts{grid-template-columns:1fr;padding-top:0}
+  .op,.op.hi{min-height:0}
+  .wc{grid-template-columns:1fr}
+  .ft .g{grid-template-columns:1fr}
+  .ft .mn{text-align:left}
+  .qbar{grid-template-columns:1fr 1fr}
+  .qbar label:nth-child(2){border-right:0}
+  .qbar label{border-bottom:1px solid var(--line)}
+  .qbar button{grid-column:1/-1;padding:15px}
+  .hero .in{padding-bottom:200px}
+}
+@media (max-width:640px){
+  body{padding-bottom:58px}
+  .wrap{width:calc(100% - 40px)}
+  .hd .wrap{height:68px}
+  .logo b{font-size:17px}
+  .hero{height:auto;min-height:760px}
+  .hero .in{padding:110px 20px 230px}
+  .hero p{font-size:15px}
+  .hero .bts .btn{width:100%}
+  .qbar{width:calc(100% - 32px)}
+  .qbar label{padding:12px 14px}
+  .h2{font-size:34px}
+  .plans .hh h2{font-size:36px}
+  .two-it{gap:22px;flex-wrap:wrap}
+  .card-sl{padding:20px 16px 16px}
+  .card-sl .t b{font-size:26px}
+  .boxes{grid-template-columns:1fr 1fr}
+  .boxes div:last-child{grid-column:1/-1}
+  .tall{grid-template-columns:1fr}
+  .tall figure,.tall figure:last-child{aspect-ratio:4/5}
+  .spec{grid-template-columns:1fr}
+  .gal{grid-template-columns:1fr 1fr}
+  .gal button:first-child:not(.hide){grid-column:auto}
+  .gtabs button{padding:10px 16px 9px;font-size:14px}
+  .vt{grid-template-columns:1fr}
+  .ff{grid-template-columns:1fr}
+  .bpanel{padding:20px 16px}
+  .steps div{font-size:0;gap:0;justify-content:center}
+  .steps b{font-size:12px}
+  .ct h2{font-size:36px}
+  .office{min-height:420px}
+  .fab{display:none}
+  .mbar{display:grid;grid-template-columns:1fr 1fr 1.3fr;position:fixed;left:0;right:0;bottom:0;z-index:50;height:58px;background:#fff;border-top:1px solid var(--line)}
+  .mbar a{display:flex;align-items:center;justify-content:center;gap:8px;font-size:14px;font-weight:400}
+  .mbar a svg{width:18px;height:18px}
+  .mbar a+a{border-left:1px solid var(--line)}
+  .mbar a.c{background:var(--cu);color:#fff;border:0}
+}
+</style>
+</head>
+<body>
+<div class="demo">เว็บไซต์ตัวอย่างโดย <b>ทีม SBL</b> · ข้อมูลสมมติ</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-line" viewBox="0 0 24 24"><path fill="currentColor" d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.6 1.1-.5 5.9-3.5 8.1-6C21.4 14.3 22 12.7 22 11c0-4.4-4.5-8-10-8Zm-3.6 10.4H6.4a.5.5 0 0 1-.5-.5V9a.5.5 0 0 1 1 0v3.4h1.5a.5.5 0 0 1 0 1Zm2-.5a.5.5 0 0 1-1 0V9a.5.5 0 0 1 1 0v3.9Zm4.8 0a.5.5 0 0 1-.9.3l-2-2.7v2.4a.5.5 0 0 1-1 0V9a.5.5 0 0 1 .9-.3l2 2.7V9a.5.5 0 0 1 1 0v3.9Zm3.2-2.5a.5.5 0 0 1 0 1h-1.5v.9h1.5a.5.5 0 0 1 0 1h-2a.5.5 0 0 1-.5-.5V9a.5.5 0 0 1 .5-.5h2a.5.5 0 0 1 0 1h-1.5v.9h1.5Z"/></symbol>
+  <symbol id="i-tel" viewBox="0 0 24 24"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2Z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></symbol>
+  <symbol id="i-fb" viewBox="0 0 24 24"><path fill="currentColor" d="M14 8V6.3c0-.8.2-1.3 1.4-1.3H17V2h-2.6C11.3 2 10 3.6 10 6.2V8H8v3h2v11h4V11h2.6l.4-3h-3Z"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M4 6.5h16V20H4zM4 10.5h16M8.5 3.5v5M15.5 3.5v5"/></symbol>
+  <symbol id="i-chk" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3.5 2" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+  <symbol id="i-bed" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M3 18V6M3 14h18v4M21 14v-2.5a2.5 2.5 0 0 0-2.5-2.5H11v5M6.5 12a1.8 1.8 0 1 0 0-3.6 1.8 1.8 0 0 0 0 3.6Z"/></symbol>
+  <symbol id="i-bath" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M3 12h18v2a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5v-2ZM6 12V5.5A2 2 0 0 1 8 3.5c1 0 1.7.6 2 1.4M7 19l-1 2M17 19l1 2"/></symbol>
+  <symbol id="i-pool" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M2 17c1.5 1.2 3 1.2 4.5 0s3-1.2 4.5 0 3 1.2 4.5 0 3-1.2 4.5 0M8 14V5.5a2 2 0 0 1 4 0M16 14V5.5a2 2 0 0 1 4 0M8 8.5h8M8 11.5h8"/></symbol>
+  <symbol id="i-area" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M5 5h14v14H5z"/><circle cx="5" cy="5" r="2" fill="currentColor"/><circle cx="19" cy="5" r="2" fill="currentColor"/><circle cx="5" cy="19" r="2" fill="currentColor"/><circle cx="19" cy="19" r="2" fill="currentColor"/></symbol>
+  <symbol id="i-kit" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M4 10h16v10H4zM4 14h16M9 6.5c0-1 1-1.5 1-2.5M13 6.5c0-1 1-1.5 1-2.5M10 17h4"/></symbol>
+  <symbol id="i-car" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M5 16h14v-4l-2-5H7l-2 5v4ZM5 12h14M5 16v2.5M19 16v2.5"/><circle cx="8" cy="14" r="1" fill="currentColor"/><circle cx="16" cy="14" r="1" fill="currentColor"/></symbol>
+  <symbol id="i-wave" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M2 9c2.5-2 5-2 7.5 0s5 2 7.5 0 3.5-1.6 5-.8M2 15c2.5-2 5-2 7.5 0s5 2 7.5 0 3.5-1.6 5-.8"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M12 3 4.5 6v5.5c0 4.6 3.2 8.2 7.5 9.5 4.3-1.3 7.5-4.9 7.5-9.5V6L12 3Z"/><path fill="none" stroke="currentColor" stroke-width="1.6" d="m8.5 12 2.5 2.5 4.5-5"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="14" r="4.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path fill="none" stroke="currentColor" stroke-width="1.6" d="m11.3 10.8 8.2-8.2M16.5 5.6l2.5 2.5M14.2 7.9l2 2"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M3 4v16h18M7 15l4-4 3 3 6-6M16 8h4v4"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" d="m12 2.5 2.9 6.2 6.6.7-5 4.5 1.4 6.6L12 17.2l-5.9 3.3 1.4-6.6-5-4.5 6.6-.7L12 2.5Z"/></symbol>
+</svg>
+
+<header class="hd">
+  <div class="wrap">
+    <a href="#top" class="logo" aria-label="SIRA Pool Villas">
+      <svg viewBox="0 0 38 46" fill="none" stroke="#D49B72" stroke-width="1.3"><path d="M3 45V19a16 16 0 0 1 32 0v26"/><path d="M8 45V20a11 11 0 0 1 22 0v25"/><path d="M24 22.5c-1-2-3-2.8-5-2.8-2.7 0-4.6 1.5-4.6 3.6 0 4.8 9.8 2.9 9.8 8.2 0 2.3-2.1 3.9-5 3.9-2.3 0-4.3-1-5.3-3"/><path d="M3 45h32"/></svg>
+      <span><b>SIRA</b><small>Pool Villas · Hua Hin</small></span>
+    </a>
+    <nav class="nav">
+      <a href="#top" class="on">หน้าแรก</a>
+      <a href="#concept">แนวคิด</a>
+      <a href="#villa">วิลล่า</a>
+      <a href="#plans">แบบบ้าน</a>
+      <a href="#price">ราคา</a>
+      <a href="#contact">ติดต่อ</a>
+      <div class="lang"><button class="on" type="button">TH</button>/<button type="button" data-en>EN</button></div>
+      <a href="#booking" class="bk-n">จองคิวชมวิลล่า</a>
+    </nav>
+    <button class="burger" type="button" aria-label="เมนู"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<div class="drawer" id="drawer">
+  <button class="x" type="button" aria-label="ปิด">×</button>
+  <a href="#top">หน้าแรก</a><a href="#concept">แนวคิด</a><a href="#villa">วิลล่า</a><a href="#plans">แบบบ้าน</a><a href="#price">ราคา</a><a href="#contact">ติดต่อ</a>
+  <a href="#booking" class="btn cu">จองคิวชมวิลล่า</a>
+</div>
+
+<div class="rail">
+  <a href="#contact" aria-label="Facebook"><svg><use href="#i-fb"/></svg></a>
+  <a href="#contact" aria-label="LINE"><svg><use href="#i-line"/></svg></a>
+  <a href="tel:0812345678" aria-label="โทร"><svg><use href="#i-tel"/></svg></a>
+  <a href="#contact" aria-label="แผนที่"><svg><use href="#i-pin"/></svg></a>
+</div>
+<div class="fab"><span>จองคิวชมบ้าน</span><a href="#booking" aria-label="จองคิว"><svg><use href="#i-cal"/></svg></a></div>
+
+<main id="top">
+<section class="hero">
+  <!-- pexels 36418268 -->
+  <img src="img/c1.jpg" alt="สระว่ายน้ำส่วนตัวในสวนเขตร้อนของวิลล่า">
+  <div class="in">
+    <div class="k">Welcome to slow living</div>
+    <h1>SIRA</h1>
+    <div class="sub">Private Pool Villas, Hua Hin</div>
+    <p>พูลวิลล่าส่วนตัว 22 หลัง บนที่ดินแปลงละ 100–160 ตร.วา ห่างชายหาดหัวหิน 2.4 กม. บ้านที่ใช้อยู่จริงได้ทุกสุดสัปดาห์ และปล่อยเช่าได้ในวันที่ไม่อยู่</p>
+    <div class="bts">
+      <a href="#plans" class="btn">ดูแบบวิลล่า</a>
+      <a href="#booking" class="btn cu">จองคิวชมบ้านจริง</a>
+    </div>
+  </div>
+  <form class="qbar" id="qbar">
+    <label><small>แบบวิลล่า</small>
+      <select id="qType"><option value="A">Type A · 3 ห้องนอน</option><option value="B" selected>Type B · 4 ห้องนอน</option><option value="C">Type C · 5 ห้องนอน</option></select></label>
+    <label><small>วันที่อยากเข้าชม</small><input type="date" id="qDate"></label>
+    <label><small>รูปแบบการชม</small>
+      <select id="qMode"><option value="site">ชมที่โครงการ</option><option value="video">วิดีโอคอล</option></select></label>
+    <button type="submit">เช็กคิวว่าง</button>
+  </form>
+</section>
+
+<section class="concept" id="concept">
+  <div class="wrap">
+    <div class="rv">
+      <span class="lab">The Concept</span>
+      <h2 class="h2">Slow Living<i>by the Sea</i></h2>
+      <p>หลายครอบครัวซื้อบ้านพักตากอากาศแล้วได้ไปปีละไม่กี่ครั้ง <b>SIRA</b> จึงออกแบบให้เป็นบ้านหลังที่สองที่ขับจากกรุงเทพฯ ราว 3 ชั่วโมง มาถึงก็พักได้ทันที และมีทีมดูแลบ้านให้ตลอดปี</p>
+      <p>ผังบ้านหันห้องนั่งเล่นออกหาสระ เปิดประตูบานเฟี้ยมได้กว้าง 8 เมตร ชายคายื่นยาวกันแดดบ่าย และใช้ผนังกันความร้อนทุกด้าน ให้บ้านเย็นแม้ช่วงเดือนเมษายน คือแนวคิด <em>“บ้านที่อยู่ได้ทั้งปี ไม่ใช่แค่สวยในรูป”</em></p>
+      <div class="two-it">
+        <div><b>22 หลังเท่านั้น</b><small>ที่ดินแปลงละ 100–160 ตร.วา</small></div>
+        <div><b>2.4 กม. ถึงทะเล</b><small>หัวหิน · ประจวบคีรีขันธ์</small></div>
+      </div>
+    </div>
+    <div class="card-sl rv">
+      <div class="t"><small>PRIVATE POOL VILLA</small><b>SIRA HUA HIN</b></div>
+      <div class="sl" id="sl">
+        <!-- pexels 28054875 -->
+        <img src="img/hero.jpg" alt="วิลล่าชั้นเดียวพร้อมสระว่ายน้ำและระเบียง" class="on">
+        <!-- pexels 2155202 -->
+        <img src="img/c2.jpg" alt="ระเบียงหน้าบ้านติดสระว่ายน้ำ" loading="lazy">
+        <!-- pexels 36710315 -->
+        <img src="img/f-living.jpg" alt="ห้องนั่งเล่นเพดานสูงเปิดออกสู่สวน" loading="lazy">
+      </div>
+      <button class="ar p" type="button" aria-label="ก่อนหน้า"><svg viewBox="0 0 22 40" fill="none" stroke="#fff" stroke-width="1.6"><path d="M20 2 2 20l18 18"/></svg></button>
+      <button class="ar n" type="button" aria-label="ถัดไป"><svg viewBox="0 0 22 40" fill="none" stroke="#fff" stroke-width="1.6"><path d="m2 2 18 18L2 38"/></svg></button>
+      <div class="cft"><span><svg><use href="#i-pin"/></svg>หัวหิน, ประจวบคีรีขันธ์</span><span class="cnt" id="slc">01 / 03</span><span>081-234-5678</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="fac" id="villa">
+  <div class="wrap">
+    <span class="pill">Private Residence</span>
+    <h2 class="h2">Villa Facilities</h2>
+    <p class="d">ทุกหลังเป็นบ้านเดี่ยวพร้อมสระส่วนตัว พื้นที่ใช้สอย 245–410 ตร.ม. ส่งมอบพร้อมเฟอร์นิเจอร์บิลต์อิน แอร์ และเครื่องใช้ไฟฟ้าในครัว</p>
+    <div class="boxes">
+      <div class="rv"><svg><use href="#i-bed"/></svg><b>3–5 Bedroom</b><small>ห้องนอนติดสวน</small></div>
+      <div class="rv"><svg><use href="#i-bath"/></svg><b>4–6 Bathroom</b><small>ห้องน้ำในตัวทุกห้อง</small></div>
+      <div class="rv"><svg><use href="#i-kit"/></svg><b>2 Kitchen</b><small>ครัวไทย + แพนทรี</small></div>
+      <div class="rv"><svg><use href="#i-pool"/></svg><b>Salt Pool</b><small>สระเกลือ 3.5 × 10 ม.</small></div>
+      <div class="rv"><svg><use href="#i-area"/></svg><b>245–410 sq.m.</b><small>พื้นที่ใช้สอย</small></div>
+    </div>
+    <div class="tall">
+      <figure class="rv">
+        <!-- pexels 13914283 -->
+        <img src="img/c3.jpg" alt="สระว่ายน้ำส่วนตัวยามเย็นพร้อมศาลาไม้" loading="lazy">
+        <figcaption><h3>สระส่วนตัวยามเย็น</h3><p>สระระบบเกลือ ไฟใต้น้ำ และศาลาริมสระ ผนังรั้วสูง 2.4 เมตร ไม่มีใครมองเห็นจากภายนอก</p></figcaption>
+      </figure>
+      <figure class="rv">
+        <!-- pexels 28054888 -->
+        <img src="img/f-bed.jpg" alt="ห้องนอนใหญ่ หน้าต่างบานสูงจากพื้นถึงฝ้า" loading="lazy">
+        <figcaption><h3>ห้องนอนใหญ่</h3><p>ขนาด 32 ตร.ม. หน้าต่างสูงจากพื้นถึงฝ้า กระจกกันความร้อน 2 ชั้น พร้อมห้องแต่งตัวแยก</p></figcaption>
+      </figure>
+      <figure class="rv">
+        <!-- pexels 28054890 -->
+        <img src="img/f-bath.jpg" alt="ห้องน้ำโทนอบอุ่น อ่างล้างหน้าคู่และฝักบัว" loading="lazy">
+        <figcaption><h3>ห้องน้ำแยกส่วน</h3><p>อ่างล้างหน้าคู่ ฝักบัว Rain Shower แยกโซนเปียก–แห้ง และช่องแสงธรรมชาติทุกห้อง</p></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="plans" id="plans">
+  <div class="wrap">
+    <div class="hh rv"><h2>SIRA PLANS</h2></div>
+    <div class="ptabs" id="ptabs">
+      <button type="button" data-t="A"><b>Type A</b>3 ห้องนอน</button>
+      <button type="button" data-t="B" class="on"><b>Type B</b>4 ห้องนอน</button>
+      <button type="button" data-t="C"><b>Type C</b>5 ห้องนอน</button>
+    </div>
+    <div class="pl rv">
+      <!-- pexels 26859026 -->
+      <img src="img/plan.jpg" alt="วิลล่าสองชั้นพร้อมสระว่ายน้ำหน้าบ้าน" loading="lazy">
+      <div class="tx">
+        <p id="pDesc"></p>
+        <div class="spec" id="pSpec"></div>
+        <div class="fps" id="fps"></div>
+        <div class="pprice"><div><small>ราคาเริ่มต้น</small><b id="pPrice"></b></div><a href="#booking" class="btn dk" id="pBook">นัดชมแบบนี้</a></div>
+      </div>
+    </div>
+    <div class="gtabs" id="gtabs">
+      <button type="button" data-g="bed" class="on">Bedroom</button>
+      <button type="button" data-g="liv">Living Room</button>
+      <button type="button" data-g="bath">Bathroom</button>
+    </div>
+    <div class="gal" id="gal">
+      <!-- pexels 27626174 --><button type="button" data-g="bed"><img src="img/g1.jpg" alt="ห้องนอนพร้อมอ่างอาบน้ำและวิวภูเขา" loading="lazy"></button>
+      <!-- pexels 26859070 --><button type="button" data-g="bed"><img src="img/g2.jpg" alt="ห้องนอนเตียงคู่ติดสระว่ายน้ำ" loading="lazy"></button>
+      <!-- pexels 5649731 --><button type="button" data-g="bed"><img src="img/g3.jpg" alt="ห้องนอนสไตล์ไทยร่วมสมัย พื้นไม้" loading="lazy"></button>
+      <!-- pexels 38289184 --><button type="button" data-g="liv" class="hide"><img src="img/g4.jpg" alt="ห้องนั่งเล่นและครัวเปิดโล่งกระจกรอบด้าน" loading="lazy"></button>
+      <!-- pexels 33709937 --><button type="button" data-g="liv" class="hide"><img src="img/g5.jpg" alt="ห้องนั่งเล่นโทนขาวพร้อมมุมทานข้าว" loading="lazy"></button>
+      <!-- pexels 7061426 --><button type="button" data-g="liv" class="hide"><img src="img/g6.jpg" alt="ห้องนั่งเล่นโซฟาเข้ามุม ประตูกระจกออกสวน" loading="lazy"></button>
+      <!-- pexels 16342171 --><button type="button" data-g="bath" class="hide"><img src="img/g7.jpg" alt="ห้องน้ำกระเบื้องลายและกระจกทรงกลม" loading="lazy"></button>
+      <!-- pexels 10825191 --><button type="button" data-g="bath" class="hide"><img src="img/g8.jpg" alt="อ่างอาบน้ำหินริมหน้าต่าง" loading="lazy"></button>
+      <!-- pexels 27626183 --><button type="button" data-g="bath" class="hide"><img src="img/g9.jpg" alt="ห้องน้ำอ่างล้างหน้าทรงเรือ ผนังกระจก" loading="lazy"></button>
+    </div>
+  </div>
+</section>
+
+<section class="val" id="price">
+  <div class="wrap">
+    <div class="rv">
+      <h2 class="h2">Price &amp;<i>Payment</i></h2>
+      <p class="d">ราคารวมที่ดิน บ้าน สระ และเฟอร์นิเจอร์บิลต์อิน ผ่อนดาวน์กับโครงการได้ 12 งวด แล้วยื่นกู้ธนาคารเมื่อบ้านเสร็จ หรือเลือกให้ทีมของเราดูแลการปล่อยเช่ารายคืนในวันที่ไม่ได้เข้าพัก</p>
+      <div class="sp"><small>Starting Price</small><b>8.9 ลบ.*</b><em>*Type A ที่ดิน 100 ตร.วา ราคา ณ ธันวาคม 2569</em></div>
+      <div class="mini"><i><svg><use href="#i-chart"/></svg></i><div><b>รายได้ปล่อยเช่ารายคืน</b><small>อัตราเข้าพักเฉลี่ยของบ้านตัวอย่าง 58% ต่อปี</small></div></div>
+      <div class="mini"><i><svg><use href="#i-key"/></svg></i><div><b>ส่งมอบพร้อมอยู่</b><small>เฟสแรก 8 หลัง โอนได้ไตรมาส 3 ปี 2570</small></div></div>
+    </div>
+    <div class="opts rv">
+      <div class="op">
+        <h3>Type A</h3><div class="s">3 ห้องนอน · ชั้นเดียว</div>
+        <div class="pr">8.9 ลบ.<small>พื้นที่ใช้สอย 245 ตร.ม.</small></div>
+        <ul><li>ที่ดิน 100–112 ตร.วา</li><li>สระ 3.5 × 8 ม.</li><li>จอดรถ 2 คัน</li><li>เหลือ 3 หลัง</li></ul>
+        <button class="lk" type="button" data-book="A">นัดชมแบบนี้</button>
+      </div>
+      <div class="op hi">
+        <span class="tag">เลือกมากที่สุด</span>
+        <h3>Type B</h3><div class="s">4 ห้องนอน · 2 ชั้น</div>
+        <div class="pr">12.5 ลบ.<small>พื้นที่ใช้สอย 320 ตร.ม.</small></div>
+        <ul><li>ที่ดิน 120–135 ตร.วา</li><li>สระ 3.5 × 10 ม. + ศาลา</li><li>ห้องนอนชั้นล่างสำหรับผู้สูงอายุ</li><li>เหลือ 5 หลัง</li></ul>
+        <button class="btn cu" type="button" data-book="B">จองคิวชมแบบนี้</button>
+      </div>
+      <div class="op">
+        <h3>Type C</h3><div class="s">5 ห้องนอน · 2 ชั้น</div>
+        <div class="pr">16.8 ลบ.<small>พื้นที่ใช้สอย 410 ตร.ม.</small></div>
+        <ul><li>ที่ดิน 150–160 ตร.วา</li><li>สระ 4 × 12 ม. + จากุซซี่</li><li>ห้องแม่บ้านพร้อมห้องน้ำ</li><li>เหลือ 2 หลัง</li></ul>
+        <button class="lk" type="button" data-book="C">นัดชมแบบนี้</button>
+      </div>
+      <div class="note"><svg><use href="#i-star"/></svg>ผ่อนดาวน์ 0% นาน 12 เดือน · ค่าจองเริ่ม 100,000 บาท</div>
+    </div>
+  </div>
+</section>
+
+<section class="book" id="booking">
+  <div class="wrap">
+    <div class="hh rv">
+      <div><span class="lab">Book a Visit</span><h2 class="h2">จองคิวชมวิลล่า</h2></div>
+      <p>เลือกแบบบ้าน วัน และเวลาที่สะดวก ระบบจะกันคิวให้ทันที เจ้าหน้าที่ 1 คนดูแลคุณตลอดการชม ใช้เวลาประมาณ 60–90 นาที รวมชมบ้านตัวอย่างและแปลงที่ดินจริง</p>
+    </div>
+    <div class="steps" id="steps">
+      <div class="on" data-s="1"><b>1</b>แบบวิลล่า</div>
+      <div data-s="2"><b>2</b>วันและเวลา</div>
+      <div data-s="3"><b>3</b>ข้อมูลผู้เข้าชม</div>
+      <div data-s="4"><b>4</b>ยืนยัน</div>
+    </div>
+    <div class="bgrid">
+      <form class="bpanel" id="bform" novalidate>
+        <div class="bsec">
+          <h3><span>01</span>เลือกแบบวิลล่าที่สนใจ</h3>
+          <p>ชมได้ทุกแบบในวันเดียว แต่เราจะเตรียมบ้านตัวอย่างและเอกสารราคาของแบบที่เลือกไว้ให้ก่อน</p>
+          <div class="vt">
+            <label><input type="radio" name="vt" value="A"><b>Type A</b><small>3 ห้องนอน · 245 ตร.ม.</small><em>8.9 ลบ.</em></label>
+            <label><input type="radio" name="vt" value="B" checked><b>Type B</b><small>4 ห้องนอน · 320 ตร.ม.</small><em>12.5 ลบ.</em></label>
+            <label><input type="radio" name="vt" value="C"><b>Type C</b><small>5 ห้องนอน · 410 ตร.ม.</small><em>16.8 ลบ.</em></label>
+          </div>
+          <div class="mode">
+            <label><input type="radio" name="mode" value="site" checked>ชมที่โครงการ (หัวหิน)</label>
+            <label><input type="radio" name="mode" value="video">วิดีโอคอลพาชมสด 30 นาที</label>
+          </div>
+        </div>
+        <div class="bsec">
+          <h3><span>02</span>เลือกวันและเวลา</h3>
+          <p>สำนักงานขายเปิด 09:00–17:30 น. ปิดทุกวันพุธ · จองล่วงหน้าได้ 60 วัน</p>
+          <div class="calw">
+            <div class="cal">
+              <div class="top"><button type="button" id="cPrev" aria-label="เดือนก่อน"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 2 4 7l5 5"/></svg></button><b id="cTitle"></b><button type="button" id="cNext" aria-label="เดือนถัดไป"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m5 2 5 5-5 5"/></svg></button></div>
+              <div class="g" id="cGrid"></div>
+              <div class="lg"><span><i></i>ว่าง</span><span><i class="f"></i>เหลือน้อย</span><span><i class="x"></i>ปิด / เต็ม</span></div>
+            </div>
+            <div class="slots" id="slots">
+              <h4>เวลาที่ว่าง <span id="sDay"></span></h4>
+              <div id="sBody"><div class="emp">เลือกวันที่จากปฏิทินก่อน แล้วเวลาที่ยังว่างจะแสดงที่นี่</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="bsec">
+          <h3><span>03</span>ข้อมูลผู้เข้าชม</h3>
+          <p>เราใช้เบอร์โทรเพื่อยืนยันคิวทาง LINE หรือ SMS ภายใน 30 นาทีในเวลาทำการ</p>
+          <div class="ff">
+            <label>ชื่อ–นามสกุล<input id="fName" autocomplete="name" placeholder="เช่น ณัฐวุฒิ ใจดี"></label>
+            <label>เบอร์โทร<input id="fTel" type="tel" inputmode="tel" autocomplete="tel" placeholder="08x-xxx-xxxx"></label>
+            <label>จำนวนผู้เข้าชม<select id="fPpl"><option>1 คน</option><option selected>2 คน</option><option>3 คน</option><option>4 คน</option><option>5 คนขึ้นไป</option></select></label>
+            <label>งบประมาณ<select id="fBudget"><option>ไม่เกิน 10 ลบ.</option><option selected>10–14 ลบ.</option><option>14–18 ลบ.</option><option>ยังไม่แน่ใจ</option></select></label>
+            <label class="full chk" id="pickWrap"><input type="checkbox" id="fPick">ให้รถรับจากสถานีรถไฟหัวหิน (ไม่มีค่าใช้จ่าย แจ้งล่วงหน้า 1 วัน)</label>
+            <label class="full">อยากให้เตรียมอะไรเพิ่ม (ไม่บังคับ)<textarea id="fNote" placeholder="เช่น อยากดูแปลงมุม อยากทราบตัวเลขรายได้ปล่อยเช่า"></textarea></label>
+          </div>
+        </div>
+      </form>
+      <aside class="sum" id="sum">
+        <div class="k">Your Visit</div>
+        <h3>สรุปการจอง</h3>
+        <dl>
+          <dt>แบบวิลล่า</dt><dd id="sVt">Type B · 4 ห้องนอน</dd>
+          <dt>รูปแบบ</dt><dd id="sMode">ชมที่โครงการ</dd>
+          <dt>วันที่</dt><dd id="sDate" class="no">ยังไม่เลือก</dd>
+          <dt>เวลา</dt><dd id="sTime" class="no">ยังไม่เลือก</dd>
+          <dt>ผู้เข้าชม</dt><dd id="sPpl">2 คน</dd>
+        </dl>
+        <div class="inc">
+          <div><svg><use href="#i-chk"/></svg>ชมบ้านตัวอย่าง Type B และแปลงที่ดินที่ยังว่าง</div>
+          <div><svg><use href="#i-chk"/></svg>ใบเสนอราคาและตารางผ่อนดาวน์ของแปลงที่สนใจ</div>
+          <div><svg><use href="#i-chk"/></svg>เลื่อนหรือยกเลิกคิวได้ฟรี ก่อนเวลานัด 3 ชั่วโมง</div>
+        </div>
+        <button class="btn cu" type="button" id="bSubmit">ยืนยันการจองคิว</button>
+        <div class="msg" id="bMsg"></div>
+        <div class="ph">หรือโทรจองที่ 081-234-5678</div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="why">
+  <div class="wrap">
+    <div class="k">Why SIRA</div>
+    <h2>ทำไมหลายครอบครัวเลือก SIRA</h2>
+    <div class="wc">
+      <div class="rv"><svg><use href="#i-wave"/></svg><h3>ใกล้ทะเล แต่เงียบ</h3><p>ห่างชายหาด 2.4 กม. ห่างถนนใหญ่ 900 เมตร โครงการปิดล้อมด้วยสวนมะพร้าวเดิมที่เก็บไว้ทั้งแนว</p></div>
+      <div class="rv"><svg><use href="#i-shield"/></svg><h3>ดูแลบ้านตลอดปี</h3><p>ทีมดูแลสระ สวน และงานซ่อมประจำโครงการ ค่าส่วนกลาง 45 บาท/ตร.วา/เดือน รับประกันโครงสร้าง 5 ปี</p></div>
+      <div class="rv"><svg><use href="#i-chart"/></svg><h3>ปล่อยเช่าได้จริง</h3><p>เลือกให้เราดูแลการปล่อยเช่ารายคืน แบ่งรายได้ 70/30 พร้อมรายงานยอดจองและค่าใช้จ่ายทุกเดือน</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="ct" id="contact">
+  <div class="wrap">
+    <div class="rv">
+      <div class="k">ติดต่อสำนักงานขาย</div>
+      <h2>Contact Us</h2>
+      <p class="d">อยากถามก่อนจองคิว ทักมาได้เลย<br>ทีมขายตอบทุกวันยกเว้นวันพุธ</p>
+      <div class="cl">
+        <a href="tel:0812345678"><i><svg><use href="#i-tel"/></svg></i><div><small>โทร</small><b class="big">081-234-5678</b></div></a>
+        <a href="#" data-line><i><svg><use href="#i-line"/></svg></i><div><small>LINE Official</small><b>@sira.huahin</b></div></a>
+        <a href="#" data-line><i><svg><use href="#i-fb"/></svg></i><div><small>Facebook</small><b>SIRA Pool Villas Hua Hin</b></div></a>
+        <div class="it"><i><svg><use href="#i-pin"/></svg></i><div><small>สำนักงานขาย</small><b>88/8 ถนนสายศิรา ต.ทะเลทอง อ.หัวหิน (สมมติ)</b></div></div>
+      </div>
+    </div>
+    <div class="office rv">
+      <!-- pexels 37460725 -->
+      <img src="img/contact.jpg" alt="บ้านตัวอย่างพร้อมสระว่ายน้ำและสนามหญ้า" loading="lazy">
+      <div class="box">
+        <h3>เวลาทำการ</h3>
+        <table>
+          <tr><td>จันทร์ – อังคาร</td><td>09:00–17:30</td></tr>
+          <tr><td>พุธ</td><td>ปิด</td></tr>
+          <tr><td>พฤหัส – ศุกร์</td><td>09:00–17:30</td></tr>
+          <tr><td>เสาร์ – อาทิตย์</td><td>09:00–18:00</td></tr>
+          <tr><td>วิดีโอคอล</td><td>ทุกวัน ถึง 20:00</td></tr>
+        </table>
+        <div class="now" id="openNow"></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="ft">
+  <div class="wrap">
+    <div class="g">
+      <div>
+        <a href="#top" class="logo">
+          <svg viewBox="0 0 38 46" fill="none" stroke="#D49B72" stroke-width="1.3"><path d="M3 45V19a16 16 0 0 1 32 0v26"/><path d="M8 45V20a11 11 0 0 1 22 0v25"/><path d="M24 22.5c-1-2-3-2.8-5-2.8-2.7 0-4.6 1.5-4.6 3.6 0 4.8 9.8 2.9 9.8 8.2 0 2.3-2.1 3.9-5 3.9-2.3 0-4.3-1-5.3-3"/><path d="M3 45h32"/></svg>
+          <span><b>SIRA</b><small>Pool Villas · Hua Hin</small></span>
+        </a>
+        <p>ศิรา พูลวิลล่า หัวหิน · พูลวิลล่าส่วนตัว 22 หลัง<br>โดย บริษัท ศิราเรสซิเดนซ์ จำกัด (สมมติ)</p>
+        <div class="so"><a href="#" data-line aria-label="Facebook"><svg><use href="#i-fb"/></svg></a><a href="#" data-line aria-label="LINE"><svg><use href="#i-line"/></svg></a></div>
+      </div>
+      <div class="mn">
+        <h4>Menu</h4>
+        <a href="#top">หน้าแรก</a><a href="#concept">แนวคิด</a><a href="#villa">วิลล่า</a><a href="#plans">แบบบ้าน</a><a href="#price">ราคา</a><a href="#booking">จองคิวชม</a>
+      </div>
+      <div class="ci">
+        <h4>Contact Info</h4>
+        <div><svg><use href="#i-pin"/></svg>88/8 หมู่ 5 ถนนสายศิรา ต.ทะเลทอง อ.หัวหิน จ.ประจวบคีรีขันธ์ (ที่อยู่สมมติ)</div>
+        <div><svg><use href="#i-tel"/></svg>081-234-5678</div>
+        <div><svg><use href="#i-clock"/></svg>09:00–17:30 น. ปิดทุกวันพุธ</div>
+      </div>
+    </div>
+    <div class="bt"><span>© 2569 SIRA POOL VILLAS HUA HIN · ข้อมูลและราคาในเว็บไซต์นี้เป็นข้อมูลสมมติ</span><span>ภาพจาก Pexels</span></div>
+  </div>
+</footer>
+
+<nav class="mbar">
+  <a href="tel:0812345678"><svg><use href="#i-tel"/></svg>โทร</a>
+  <a href="#" data-line><svg><use href="#i-line"/></svg>LINE</a>
+  <a href="#booking" class="c"><svg><use href="#i-cal"/></svg>จองคิวชม</a>
+</nav>
+
+<div class="mb" id="okModal" role="dialog" aria-modal="true">
+  <div class="md">
+    <button class="x" type="button" aria-label="ปิด" data-close>×</button>
+    <div class="okh">
+      <div class="k"><svg><use href="#i-chk"/></svg>ส่งแล้ว (ตัวอย่าง)</div>
+      <h3>กันคิวให้แล้ว</h3>
+      <div class="code" id="okCode"></div>
+    </div>
+    <div class="okb">
+      <dl id="okDl"></dl>
+      <div class="line">
+        <div class="hd2"><i>S</i>ข้อความที่ทีมขายจะได้รับทาง LINE</div>
+        <div class="bub" id="okLine"></div>
+        <div class="tm" id="okTm"></div>
+      </div>
+      <p class="note">นี่คือเว็บไซต์ตัวอย่าง ข้อมูลไม่ได้ถูกส่งไปที่ใด ในเว็บจริงลูกค้าจะได้รับข้อความยืนยันพร้อมแผนที่ทาง LINE</p>
+      <div class="row"><button class="btn dk" type="button" data-close>ปิด</button><button class="btn cu" type="button" id="okNew">จองอีกคิว</button></div>
+    </div>
+  </div>
+</div>
+<div class="mb" id="lineModal" role="dialog" aria-modal="true">
+  <div class="md">
+    <button class="x" type="button" aria-label="ปิด" data-close>×</button>
+    <div class="okh"><div class="k"><svg><use href="#i-line"/></svg>LINE Official (ตัวอย่าง)</div><h3>@sira.huahin</h3><div class="code">ในเว็บจริงปุ่มนี้จะเปิดแชต LINE ของโครงการ</div></div>
+    <div class="okb"><div class="line"><div class="hd2"><i>S</i>SIRA Pool Villas</div><div class="bub">สวัสดีค่ะ ขอบคุณที่สนใจ SIRA Pool Villas หัวหิน
+พิมพ์ “ราคา” เพื่อรับตารางราคาล่าสุด
+พิมพ์ “นัดชม” เพื่อจองคิวชมบ้านตัวอย่าง
+ทีมขายตอบกลับภายใน 30 นาทีในเวลาทำการค่ะ</div></div>
+    <div class="row"><a href="#booking" class="btn cu" data-close>จองคิวผ่านเว็บแทน</a></div></div>
+  </div>
+</div>
+<div class="mb lb" id="lb"><div class="md"><button class="x" type="button" aria-label="ปิด" data-close>×</button><img id="lbImg" alt=""></div></div>
+<div class="mb fpm" id="fpm"><div class="md"><button class="x" type="button" aria-label="ปิด" data-close>×</button><h3 id="fpT"></h3><div id="fpB"></div></div></div>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const TH_M=['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
+const TH_MS=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+const TH_D=['อาทิตย์','จันทร์','อังคาร','พุธ','พฤหัสบดี','ศุกร์','เสาร์'];
+const TH_DS=['อา','จ','อ','พ','พฤ','ศ','ส'];
+const fmt=d=>`${TH_D[d.getDay()]} ${d.getDate()} ${TH_MS[d.getMonth()]} ${d.getFullYear()+543}`;
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+
+/* villa data */
+const V={
+ A:{name:'Type A',bed:3,bath:4,area:245,land:'100–112',pool:'3.5 × 8 ม.',car:2,price:'8.9 ลบ.',left:3,floors:1,
+    desc:'บ้านชั้นเดียวสำหรับครอบครัวเล็ก หรือคนที่อยากได้บ้านดูแลง่าย ห้องนอนทั้ง 3 ห้องเปิดออกระเบียงริมสระ เพดานห้องนั่งเล่นสูง 4.2 เมตร'},
+ B:{name:'Type B',bed:4,bath:5,area:320,land:'120–135',pool:'3.5 × 10 ม.',car:2,price:'12.5 ลบ.',left:5,floors:2,
+    desc:'แบบที่ขายดีที่สุด ชั้นล่างมีห้องนอนสำหรับผู้สูงอายุพร้อมห้องน้ำราวจับ ชั้นบนเป็นห้องนอนใหญ่และห้องนอนเด็ก 2 ห้อง เหมาะกับครอบครัว 3 รุ่น'},
+ C:{name:'Type C',bed:5,bath:6,area:410,land:'150–160',pool:'4 × 12 ม.',car:3,price:'16.8 ลบ.',left:2,floors:2,
+    desc:'หลังใหญ่ที่สุดของโครงการ อยู่แปลงมุมทั้งหมด มีห้องแม่บ้าน ห้องทำงานแยก และสระยาว 12 เมตรพร้อมจากุซซี่ เหมาะกับการปล่อยเช่าแบบกลุ่มใหญ่'}
+};
+
+/* header nav active on scroll */
+const secs=['top','concept','villa','plans','price','contact'];
+addEventListener('scroll',()=>{let cur='top';secs.forEach(id=>{const el=document.getElementById(id);if(el&&el.getBoundingClientRect().top<160)cur=id});$$('.nav a[href^="#"]:not(.bk-n)').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+cur))},{passive:true});
+$('[data-en]').addEventListener('click',e=>{e.currentTarget.textContent='EN (เร็วๆ นี้)';setTimeout(()=>e.currentTarget.textContent='EN',1600)});
+
+/* drawer */
+const dr=$('#drawer');
+$('.burger').onclick=()=>dr.classList.add('open');
+dr.querySelector('.x').onclick=()=>dr.classList.remove('open');
+dr.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>dr.classList.remove('open')));
+
+/* reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+$$('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%5)*70+'ms';io.observe(el)});
+
+/* concept slider */
+const sl=$$('#sl img');let si=0,st;
+function go(n){sl[si].classList.remove('on');si=(n+sl.length)%sl.length;sl[si].classList.add('on');$('#slc').textContent=`0${si+1} / 0${sl.length}`}
+function auto(){clearInterval(st);st=setInterval(()=>go(si+1),5000)}
+$('.card-sl .p').onclick=()=>{go(si-1);auto()};$('.card-sl .n').onclick=()=>{go(si+1);auto()};auto();
+
+/* floor plan svg */
+function plan(t,fl){
+  const v=V[t];const R=[];
+  const box=(x,y,w,h,l,s,f)=>R.push(`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f||'#fff'}" stroke="#3a3a3a" stroke-width="2"/><text x="${x+w/2}" y="${y+h/2}" text-anchor="middle" font-size="${s||11}" font-family="Kanit" fill="#444">${l}</text>`);
+  if(fl==='site'){
+    R.push('<rect x="4" y="4" width="292" height="192" fill="#E7EEDC" stroke="#7a8b6a" stroke-dasharray="5 4"/>');
+    box(30,24,150,100,'ตัวบ้าน',12,'#F4EFE6');
+    R.push(`<rect x="196" y="28" width="${t==='C'?82:72}" height="${t==='C'?118:100}" fill="#BFE0E6" stroke="#5b9aa6" stroke-width="2"/><text x="${196+(t==='C'?41:36)}" y="80" text-anchor="middle" font-size="11" font-family="Kanit" fill="#2f6f7a">สระ ${v.pool}</text>`);
+    box(30,136,60,46,`จอดรถ ${v.car}`,10,'#eee');
+    R.push('<text x="150" y="188" text-anchor="middle" font-size="10" font-family="Kanit" fill="#666">ถนนในโครงการ กว้าง 8 ม.</text>');
+  } else if(fl==='1'){
+    box(6,6,120,90,'นั่งเล่น',12);box(126,6,80,56,'ทานข้าว');box(206,6,88,56,'ครัวไทย');box(126,62,60,34,'แพนทรี',10);box(186,62,108,34,'ห้องน้ำ',10);
+    if(v.floors===1){box(6,96,96,98,'ห้องนอนใหญ่');box(102,96,72,98,'ห้องนอน 2');box(174,96,70,98,'ห้องนอน 3');box(244,96,50,98,'น้ำ',10)}
+    else{box(6,96,110,98,'ห้องนอนชั้นล่าง');box(116,96,70,98,t==='C'?'ห้องทำงาน':'ห้องอเนกประสงค์',10);box(186,96,56,98,'บันได',10,'#f3f3f3');box(242,96,52,98,t==='C'?'แม่บ้าน':'ซักล้าง',10)}
+  } else {
+    if(v.floors===1){R.push('<rect x="6" y="6" width="288" height="188" fill="#F4EFE6" stroke="#3a3a3a" stroke-width="2"/><text x="150" y="96" text-anchor="middle" font-size="12" font-family="Kanit" fill="#444">หลังคาทรงจั่ว · ฉนวนกันความร้อน 75 มม.</text><text x="150" y="116" text-anchor="middle" font-size="11" font-family="Kanit" fill="#777">(Type A เป็นบ้านชั้นเดียว)</text>')}
+    else{box(6,6,130,110,'ห้องนอนใหญ่');box(136,6,60,60,'แต่งตัว',10);box(196,6,98,60,'น้ำ',10);box(136,66,58,50,'บันได',10,'#f3f3f3');box(194,66,100,50,'โถงนั่งเล่น',10);box(6,116,96,78,'ห้องนอน 3');box(102,116,92,78,'ห้องนอน 4');box(194,116,100,78,t==='C'?'ห้องนอน 5':'ระเบียง',11,t==='C'?'#fff':'#EFF5EA')}
+  }
+  return `<svg viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="200" fill="#fff"/>${R.join('')}</svg>`;
+}
+const FPN={'1':'ผังชั้น 1','2':'ผังชั้น 2','site':'ผังที่ดิน'};
+let curT='B';
+function setPlan(t){
+  curT=t;const v=V[t];
+  $$('#ptabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
+  $('#pDesc').textContent=v.desc;
+  $('#pSpec').innerHTML=[['i-bed','Bedroom',v.bed+' ห้องนอน'],['i-bath','Bathroom',v.bath+' ห้องน้ำ'],['i-car','Parking',`จอดรถได้ ${v.car} คัน`],['i-area','Living Area',`${v.area} ตร.ม. · ที่ดิน ${v.land} ตร.วา`]].map(s=>`<div><i><svg><use href="#${s[0]}"/></svg></i><div><b>${s[1]}</b><small>${s[2]}</small></div></div>`).join('');
+  $('#fps').innerHTML=['site','1','2'].map(f=>`<button type="button" data-f="${f}">${plan(t,f)}<span>${FPN[f]}</span></button>`).join('');
+  $('#pPrice').textContent=v.price;
+}
+$('#ptabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setPlan(b.dataset.t)});
+$('#fps').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('#fpT').textContent=`${V[curT].name} · ${FPN[b.dataset.f]}`;$('#fpB').innerHTML=plan(curT,b.dataset.f)+'<p style="font-size:12px;color:#6B7280;margin-top:8px">ผังประกอบการขายโดยสังเขป ขนาดจริงอาจต่างเล็กน้อย</p>';open('#fpm')});
+$('#pBook').addEventListener('click',()=>pickVilla(curT));
+setPlan('B');
+
+/* gallery */
+$('#gtabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$$('#gtabs button').forEach(x=>x.classList.toggle('on',x===b));$$('#gal button').forEach(x=>x.classList.toggle('hide',x.dataset.g!==b.dataset.g))});
+$('#gal').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const im=b.querySelector('img');$('#lbImg').src=im.src;$('#lbImg').alt=im.alt;open('#lb')});
+
+/* modals */
+function open(s){$(s).classList.add('open');document.body.style.overflow='hidden'}
+function close(m){m.classList.remove('open');if(!$$('.mb.open').length)document.body.style.overflow=''}
+$$('.mb').forEach(m=>{m.addEventListener('click',e=>{if(e.target===m||e.target.closest('[data-close]'))close(m)})});
+addEventListener('keydown',e=>{if(e.key==='Escape')$$('.mb.open').forEach(close)});
+$$('[data-line]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();open('#lineModal')}));
+
+/* ---------- booking ---------- */
+const today=new Date();today.setHours(0,0,0,0);
+const maxD=new Date(today);maxD.setDate(maxD.getDate()+60);
+const S={vt:'B',mode:'site',date:null,time:null};
+let view=new Date(today.getFullYear(),today.getMonth(),1);
+const hash=(d,k)=>{let x=d.getFullYear()*372+d.getMonth()*31+d.getDate()+k*17;x=(x*2654435761)>>>0;return x%1000};
+const SITE=['09:30','11:00','13:00','14:30','16:00'],VID=['10:00','13:30','17:00','19:00','20:00'];
+function slotsFor(d){
+  const we=d.getDay()===0||d.getDay()===6;const list=S.mode==='site'?SITE:VID;
+  return list.map((t,k)=>{let cap=S.mode==='site'?3:2;let used=hash(d,k)%(cap+ (we?2:1));if(used>cap)used=cap;
+    if(iso(d)===iso(today)){const [h,m]=t.split(':').map(Number);const n=new Date();if(h*60+m<n.getHours()*60+n.getMinutes()+120)used=cap}
+    return{t,left:cap-used}});
+}
+function dayState(d){
+  if(d<today||d>maxD)return'off';
+  if(S.mode==='site'&&d.getDay()===3)return'off';
+  const s=slotsFor(d);const tot=s.reduce((a,b)=>a+b.left,0);
+  if(tot===0)return'full';
+  return tot<=3?'few':'ok';
+}
+function renderCal(){
+  $('#cTitle').textContent=`${TH_M[view.getMonth()]} ${view.getFullYear()+543}`;
+  $('#cPrev').disabled=view<=new Date(today.getFullYear(),today.getMonth(),1);
+  $('#cNext').disabled=new Date(view.getFullYear(),view.getMonth()+1,1)>maxD;
+  let h=TH_DS.map(x=>`<div class="w">${x}</div>`).join('');
+  const first=view.getDay(),n=new Date(view.getFullYear(),view.getMonth()+1,0).getDate();
+  for(let i=0;i<first;i++)h+='<span></span>';
+  for(let d=1;d<=n;d++){
+    const dt=new Date(view.getFullYear(),view.getMonth(),d);const s=dayState(dt);
+    const cls=[s==='few'?'few':'',s==='full'?'full':'',S.date&&iso(S.date)===iso(dt)?'sel':'',iso(dt)===iso(today)?'today':''].join(' ');
+    const title=s==='off'?(dt.getDay()===3&&S.mode==='site'&&dt>=today?'ปิดทุกวันพุธ':'จองไม่ได้'):s==='full'?'คิวเต็ม':'';
+    h+=`<button type="button" data-d="${iso(dt)}" class="${cls}" ${s==='off'||s==='full'?'disabled':''} title="${title}" aria-label="${fmt(dt)}${title?' '+title:''}">${d}</button>`;
+  }
+  $('#cGrid').innerHTML=h;
+}
+function renderSlots(){
+  if(!S.date){$('#sDay').textContent='';$('#sBody').innerHTML='<div class="emp">เลือกวันที่จากปฏิทินก่อน แล้วเวลาที่ยังว่างจะแสดงที่นี่</div>';return}
+  $('#sDay').textContent='· '+fmt(S.date);
+  const s=slotsFor(S.date);
+  $('#sBody').innerHTML='<div class="sgrid">'+s.map(x=>`<button type="button" data-t="${x.t}" class="${x.left===1?'lo':''} ${S.time===x.t?'sel':''}" ${x.left===0?'disabled':''}><b>${x.t} น.</b><small>${x.left===0?'เต็ม':'ว่าง '+x.left+' คิว'}</small></button>`).join('')+'</div>'+
+   `<p style="font-size:12px;color:var(--mut);margin-top:12px">${S.mode==='site'?'1 คิว = 1 ครอบครัว พร้อมเจ้าหน้าที่ดูแล 1 คน':'วิดีโอคอลผ่าน LINE ใช้เวลาประมาณ 30 นาที'}</p>`;
+}
+function pickVilla(t){S.vt=t;const r=$(`.vt input[value="${t}"]`);if(r)r.checked=true;$('#qType').value=t;upd()}
+function upd(){
+  const v=V[S.vt];
+  $('#sVt').textContent=`${v.name} · ${v.bed} ห้องนอน`;
+  $('#sMode').textContent=S.mode==='site'?'ชมที่โครงการ':'วิดีโอคอล';
+  $('#sDate').textContent=S.date?fmt(S.date):'ยังไม่เลือก';$('#sDate').classList.toggle('no',!S.date);
+  $('#sTime').textContent=S.time?S.time+' น.':'ยังไม่เลือก';$('#sTime').classList.toggle('no',!S.time);
+  $('#sPpl').textContent=$('#fPpl').value;
+  $('.inc div').firstChild.nextSibling.textContent=S.mode==='site'?`ชมบ้านตัวอย่าง ${v.name} และแปลงที่ดินที่ยังว่าง`:`เจ้าหน้าที่ถือกล้องพาชมบ้านตัวอย่าง ${v.name} สด`;
+  $('#pickWrap').style.display=S.mode==='site'?'':'none';
+  const st=[true,!!(S.date&&S.time),!!($('#fName').value.trim()&&telOk()),false];
+  $$('#steps div').forEach((el,i)=>{el.classList.toggle('ok',st[i]);el.classList.toggle('on',!st[i]&&st.slice(0,i).every(Boolean))});
+}
+const telOk=()=>/^0\d{8,9}$/.test($('#fTel').value.replace(/[\s-]/g,''));
+$('#cGrid').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const [y,m,d]=b.dataset.d.split('-').map(Number);S.date=new Date(y,m-1,d);S.time=null;renderCal();renderSlots();upd();$('#bMsg').textContent=''});
+$('#sBody').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;S.time=b.dataset.t;renderSlots();upd();$('#bMsg').textContent=''});
+$('#cPrev').onclick=()=>{view=new Date(view.getFullYear(),view.getMonth()-1,1);renderCal()};
+$('#cNext').onclick=()=>{view=new Date(view.getFullYear(),view.getMonth()+1,1);renderCal()};
+$$('.vt input').forEach(r=>r.addEventListener('change',()=>{S.vt=r.value;upd()}));
+$$('.mode input').forEach(r=>r.addEventListener('change',()=>{S.mode=r.value;$('#qMode').value=r.value;if(S.date&&dayState(S.date)!=='ok'&&dayState(S.date)!=='few'){S.date=null}S.time=null;renderCal();renderSlots();upd()}));
+['#fName','#fTel','#fPpl','#fBudget'].forEach(s=>$(s).addEventListener('input',()=>{$(s).classList.remove('err');upd()}));
+$$('[data-book]').forEach(b=>b.addEventListener('click',()=>{pickVilla(b.dataset.book);$('#booking').scrollIntoView({behavior:'smooth'})}));
+
+/* quick bar in hero */
+const qd=$('#qDate');qd.min=iso(today);qd.max=iso(maxD);
+$('#qbar').addEventListener('submit',e=>{
+  e.preventDefault();pickVilla($('#qType').value);
+  const m=$('#qMode').value;S.mode=m;$(`.mode input[value="${m}"]`).checked=true;S.time=null;S.date=null;
+  if(qd.value){const [y,mo,d]=qd.value.split('-').map(Number);const dt=new Date(y,mo-1,d);const s=dayState(dt);view=new Date(y,mo-1,1);
+    if(s==='ok'||s==='few'){S.date=dt;$('#bMsg').textContent=''}else{$('#bMsg').textContent=s==='full'?'วันที่เลือกคิวเต็มแล้ว ลองเลือกวันอื่นในปฏิทิน':'วันที่เลือกสำนักงานขายปิด (ทุกวันพุธ) หรือเกินช่วงที่จองได้'}}
+  renderCal();renderSlots();upd();
+  $('#booking').scrollIntoView({behavior:'smooth'});
+});
+
+/* submit */
+$('#bSubmit').addEventListener('click',()=>{
+  const msg=$('#bMsg');let bad=[];
+  if(!S.date)bad.push('วันที่');else if(!S.time)bad.push('เวลา');
+  if(!$('#fName').value.trim()){bad.push('ชื่อ');$('#fName').classList.add('err')}
+  if(!telOk()){bad.push('เบอร์โทร 10 หลัก');$('#fTel').classList.add('err')}
+  if(bad.length){msg.textContent='กรุณาเลือก/กรอก: '+bad.join(', ');if(!S.date||!S.time)$('#cGrid').scrollIntoView({behavior:'smooth',block:'center'});else $('#fName').focus();return}
+  msg.textContent='';
+  const v=V[S.vt];const d=S.date;
+  const code='SR-'+String(d.getFullYear()+543).slice(2)+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')+'-'+String(100+Math.floor(Math.random()*900));
+  const pick=S.mode==='site'&&$('#fPick').checked;
+  const rows=[['แบบวิลล่า',`${v.name} · ${v.bed} ห้องนอน`],['รูปแบบ',S.mode==='site'?'ชมที่โครงการ':'วิดีโอคอลทาง LINE'],['วันที่',fmt(d)],['เวลา',S.time+' น.'],['ผู้เข้าชม',$('#fPpl').value]];
+  if(pick)rows.push(['รถรับ','สถานีรถไฟหัวหิน']);
+  $('#okCode').textContent='หมายเลขการจอง '+code;
+  $('#okDl').innerHTML=rows.map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('');
+  const tel=$('#fTel').value.replace(/[\s-]/g,'');const telF=tel.replace(/^(\d{3})(\d{3})(\d+)$/,'$1-$2-$3');
+  $('#okLine').textContent=`[คิวชมวิลล่าใหม่] ${code}
+${fmt(d)} เวลา ${S.time} น.
+${S.mode==='site'?'ชมที่โครงการ':'วิดีโอคอล'} · ${v.name} (${v.price})
+คุณ${$('#fName').value.trim()} โทร ${telF}
+ผู้เข้าชม ${$('#fPpl').value} · งบ ${$('#fBudget').value}${pick?'\nขอรถรับที่สถานีรถไฟหัวหิน':''}${$('#fNote').value.trim()?'\nหมายเหตุ: '+$('#fNote').value.trim():''}`;
+  const n=new Date();$('#okTm').textContent=`${String(n.getHours()).padStart(2,'0')}:${String(n.getMinutes()).padStart(2,'0')} น.`;
+  $$('#steps div').forEach(el=>{el.classList.add('ok');el.classList.remove('on')});
+  open('#okModal');
+});
+$('#okNew').addEventListener('click',()=>{S.date=null;S.time=null;['#fName','#fTel','#fNote'].forEach(s=>$(s).value='');$('#fPick').checked=false;renderCal();renderSlots();upd();close($('#okModal'));$('#booking').scrollIntoView({behavior:'smooth'})});
+
+/* open now */
+(function(){const n=new Date(),d=n.getDay(),m=n.getHours()*60+n.getMinutes();const end=(d===0||d===6)?18*60:17*60+30;const on=d!==3&&m>=540&&m<end;const el=$('#openNow');el.textContent=on?'สำนักงานขายเปิดอยู่ตอนนี้':'ตอนนี้นอกเวลาทำการ · จองคิวออนไลน์ได้ตลอด 24 ชม.';el.classList.toggle('cl0',!on)})();
+
+renderCal();renderSlots();upd();
+})();
+</script>
+</body>
+</html>

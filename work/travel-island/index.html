@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>เกาะกลุ่ม KOKLUM · ทริปเกาะวันเดียว ภูเก็ต กระบี่ ดำน้ำตื้น คายัค ซันเซ็ต</title>
+<meta name="description" content="เกาะกลุ่ม ทริปเกาะวันเดียวจากภูเก็ตและกระบี่ พีพี 4 เกาะ ดำน้ำตื้นเกาะราชา พายคายัคอ่าวพังงา ซันเซ็ต และเรือส่วนตัว จองออนไลน์ มัดจำพร้อมเพย์ 30%">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Mitr:wght@400;500;600&family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#10253A;--ink2:#3A4E60;--muted:#62707C;
+  --sea:#0AA5A0;--sea-d:#07807C;--sea-l:#CFF2EC;
+  --coral:#FF6B57;--coral-d:#E8513D;--coral-l:#FFE1DB;
+  --sun:#FFD23F;--sun-l:#FFF2BF;
+  --pink:#FF9EB0;--pink-l:#FFE4EA;
+  --mint:#9BE3C4;
+  --sand:#FFF7E8;--line:#EADFC9;--white:#fff;
+  --r:22px;--ease:cubic-bezier(.22,.8,.24,1);
+}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{font-family:"Prompt",sans-serif;font-weight:400;color:var(--ink);background:var(--sand);font-size:16px;line-height:1.65;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img,video{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+h1,h2,h3,h4{font-family:"Mitr",sans-serif;font-weight:500;line-height:1.2;letter-spacing:-.005em}
+.nw{white-space:nowrap}
+.en{font-family:"Bricolage Grotesque",sans-serif}
+.num{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;letter-spacing:-.01em}
+.wrap{max-width:1240px;margin:0 auto;padding:0 32px}
+:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+
+.demo{position:relative;z-index:90;background:#0B1824;color:#b9c2ca;font-size:13px;text-align:center;height:32px;line-height:32px;padding:0 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.demo b{color:#fff;font-weight:600}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-family:"Mitr",sans-serif;font-weight:500;font-size:16px;padding:13px 24px;border-radius:999px;line-height:1.1;white-space:nowrap;border:2px solid var(--ink);transition:transform .2s var(--ease),box-shadow .2s var(--ease),background .2s}
+.btn-coral{background:var(--coral);color:#fff;box-shadow:4px 4px 0 var(--ink)}
+.btn-coral:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+.btn-ink{background:var(--ink);color:#fff}
+.btn-ink:hover{background:var(--sea-d);border-color:var(--sea-d)}
+.btn-white{background:#fff;color:var(--ink)}
+.btn-white:hover{background:var(--sun)}
+.btn-line{background:#06C755;border-color:#06C755;color:#fff}
+.btn-sm{font-size:14px;padding:9px 16px}
+
+/* header */
+header{position:sticky;top:0;z-index:80;background:var(--sand);border-bottom:2px solid var(--ink)}
+.nav{display:flex;align-items:center;height:68px;gap:28px}
+.logo{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.logo svg{width:42px;height:42px}
+.logo .wm{display:flex;flex-direction:column;line-height:1}
+.logo .wm b{font-family:"Mitr";font-weight:600;font-size:21px}
+.logo .wm small{font-family:"Bricolage Grotesque";font-weight:800;font-size:10.5px;letter-spacing:.26em;color:var(--sea-d);margin-top:3px}
+.menu{display:flex;gap:26px;list-style:none;font-size:15px;font-weight:500}
+.menu a{position:relative;padding:4px 0}
+.menu a:after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:3px;border-radius:3px;background:var(--coral);transform:scaleX(0);transition:transform .25s var(--ease)}
+.menu a:hover:after{transform:scaleX(1)}
+.nav-r{margin-left:auto;display:flex;gap:10px;align-items:center}
+.nav-tel{font-size:14px;font-weight:500;display:flex;align-items:center;gap:6px;margin-right:6px}
+.burger{display:none;width:44px;height:44px;border:2px solid var(--ink);border-radius:50%;align-items:center;justify-content:center;background:#fff}
+.mnav{display:none}
+
+/* hero */
+.hero{background:var(--sun);border-bottom:2px solid var(--ink);position:relative;overflow:hidden}
+.hero-g{display:grid;grid-template-columns:1.02fr 1fr;gap:48px;align-items:center;padding-top:56px;padding-bottom:64px}
+.hero .kicker{display:inline-flex;align-items:center;gap:8px;background:#fff;border:2px solid var(--ink);border-radius:999px;padding:6px 14px 6px 8px;font-size:14px;font-weight:500}
+.hero .kicker i{width:10px;height:10px;border-radius:50%;background:#1FB35A;box-shadow:0 0 0 4px rgba(31,179,90,.2)}
+.hero h1{font-size:clamp(40px,5.4vw,74px);font-weight:600;margin:22px 0 18px;line-height:1.08}
+.hero h1 .hl{background:var(--coral);color:#fff;padding:0 .18em;border-radius:14px;display:inline-block;transform:rotate(-2deg)}
+.hero h1 .hl2{color:var(--sea-d)}
+.hero .lead{font-size:18px;color:var(--ink2);max-width:520px}
+.qs{margin-top:30px;background:#fff;border:2px solid var(--ink);border-radius:24px;box-shadow:6px 6px 0 var(--ink);display:grid;grid-template-columns:1.4fr 1fr .8fr auto;align-items:stretch;overflow:hidden}
+.qs label{display:flex;flex-direction:column;padding:12px 18px;border-right:1.5px solid #E6E1D6;font-size:12px;font-weight:500;color:var(--muted)}
+.qs select,.qs input{border:0;background:none;font-size:15px;font-weight:500;color:var(--ink);padding:2px 0;outline:none;width:100%}
+.qs button{margin:8px;border-radius:18px;padding:0 22px;box-shadow:none}
+.hero-stats{display:flex;gap:30px;margin-top:30px;flex-wrap:wrap}
+.hero-stats div{font-size:13px;color:var(--ink2);line-height:1.3}
+.hero-stats b{display:block;font-size:30px;color:var(--ink)}
+.hv{position:relative;aspect-ratio:1/1.02;max-width:560px;margin-left:auto;width:100%}
+.hv-frame{position:absolute;inset:0;border-radius:48% 52% 46% 54% / 40% 42% 58% 60%;overflow:hidden;border:3px solid var(--ink);box-shadow:10px 10px 0 var(--ink);background:var(--sea)}
+.hv-frame video{width:100%;height:100%;object-fit:cover}
+.sticker{position:absolute;background:#fff;border:2px solid var(--ink);border-radius:18px;padding:10px 14px;font-size:13px;line-height:1.3;box-shadow:4px 4px 0 var(--ink);z-index:2}
+.sticker b{font-family:"Mitr";font-weight:500;font-size:15px;display:block}
+.st1{left:-26px;top:14%;transform:rotate(-5deg);background:var(--pink-l)}
+.st2{right:-10px;bottom:12%;transform:rotate(4deg);background:var(--sea-l)}
+.st-round{position:absolute;right:6%;top:-14px;width:118px;height:118px;border-radius:50%;background:var(--coral);color:#fff;border:2px solid var(--ink);display:flex;align-items:center;justify-content:center;text-align:center;font-family:"Mitr";font-size:14px;line-height:1.2;transform:rotate(10deg);z-index:2;animation:spin 14s linear infinite}
+.st-round b{font-family:"Bricolage Grotesque";font-size:30px;font-weight:800;display:block}
+@keyframes spin{0%,100%{transform:rotate(10deg)}50%{transform:rotate(-6deg)}}
+.stars{display:flex;gap:2px;color:#F5A300}
+.stars svg{width:14px;height:14px;fill:currentColor}
+
+/* marquee */
+.marq{background:var(--coral);color:#fff;border-bottom:2px solid var(--ink);overflow:hidden;white-space:nowrap}
+.marq .tr{display:inline-flex;gap:28px;padding:14px 0;animation:mq 38s linear infinite;font-family:"Mitr";font-size:20px}
+.marq .tr span{display:inline-flex;align-items:center;gap:28px}
+.marq .tr span:after{content:"";width:14px;height:14px;background:var(--sun);border:2px solid var(--ink);border-radius:50%}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* section heads */
+section{position:relative}
+.sec{padding:96px 0}
+.sh{display:flex;align-items:flex-end;justify-content:space-between;gap:30px;margin-bottom:36px;flex-wrap:wrap}
+.eyebrow{display:inline-block;font-family:"Bricolage Grotesque";font-weight:800;font-size:13px;letter-spacing:.2em;text-transform:uppercase;background:var(--ink);color:var(--sun);padding:5px 12px;border-radius:8px;margin-bottom:14px}
+.sh h2{font-size:clamp(32px,3.8vw,50px);max-width:680px}
+.sh p{max-width:420px;color:var(--ink2)}
+
+/* filters */
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:30px}
+.chip{border:2px solid var(--ink);border-radius:999px;padding:8px 16px;font-size:15px;font-weight:500;background:#fff;display:inline-flex;gap:8px;align-items:center;transition:background .2s}
+.chip small{font-family:"Bricolage Grotesque";font-weight:700;font-size:12px;background:var(--sand);border-radius:999px;padding:1px 7px}
+.chip:hover{background:var(--sun-l)}
+.chip[aria-pressed=true]{background:var(--ink);color:#fff}
+.chip[aria-pressed=true] small{background:var(--sun);color:var(--ink)}
+.chips .sep{flex:1}
+.chips select{border:2px solid var(--ink);border-radius:999px;padding:8px 14px;background:#fff;font-weight:500}
+
+/* trip cards */
+.trips{display:grid;grid-template-columns:repeat(12,1fr);gap:22px}
+.trip{grid-column:span 4;border:2px solid var(--ink);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;background:var(--bg,#fff);transition:transform .25s var(--ease),box-shadow .25s var(--ease)}
+.trip:hover{transform:translate(-3px,-3px);box-shadow:7px 7px 0 var(--ink)}
+.trip.big{grid-column:span 8;flex-direction:row}
+.trip.big .tp{flex:1.1}
+.trip.big .tb{flex:1}
+.trip .tp{position:relative;aspect-ratio:4/3;overflow:hidden;border-bottom:2px solid var(--ink)}
+.trip.big .tp{aspect-ratio:auto;border-bottom:0;border-right:2px solid var(--ink)}
+.trip .tp img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+.trip:hover .tp img{transform:scale(1.05)}
+.tag{position:absolute;left:14px;top:14px;background:#fff;border:2px solid var(--ink);border-radius:999px;padding:3px 12px;font-size:13px;font-weight:500}
+.tag.r{left:auto;right:14px;background:var(--ink);color:#fff!important}
+.tb{padding:22px 22px 22px;display:flex;flex-direction:column;flex:1}
+.tb .pier{font-size:13px;font-weight:500;display:flex;gap:6px;align-items:center;opacity:.8}
+.tb .pier svg{width:15px;height:15px}
+.tb h3{font-size:23px;margin:6px 0 10px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;margin-bottom:12px}
+.meta span{display:inline-flex;align-items:center;gap:5px}
+.meta svg{width:16px;height:16px}
+.inc{list-style:none;font-size:14px;display:grid;gap:4px;margin-bottom:16px}
+.inc li{display:flex;gap:8px;align-items:flex-start}
+.inc li svg{width:16px;height:16px;margin-top:4px}
+.price{margin-top:auto;display:flex;align-items:flex-end;justify-content:space-between;gap:10px;padding-top:14px;border-top:2px dashed rgba(16,37,58,.25)}
+.price small{display:block;font-size:12px;opacity:.8}
+.price b{font-size:30px;line-height:1}
+.price .kid{font-size:13px;opacity:.85}
+.c-sea{--bg:var(--sea);color:#fff}.c-sea .tag{color:var(--ink)}
+.c-sun{--bg:var(--sun)}
+.c-coral{--bg:var(--coral);color:#fff}.c-coral .tag{color:var(--ink)}
+.c-pink{--bg:var(--pink-l)}
+.c-mint{--bg:var(--mint)}
+.c-ink{--bg:var(--ink);color:#fff}.c-ink .tag{color:var(--ink)}
+.c-white{--bg:#fff}
+.c-sea .btn-ink,.c-coral .btn-ink,.c-ink .btn-ink{background:#fff;color:var(--ink);border-color:#fff}
+.c-ink .btn-ink:hover,.c-sea .btn-ink:hover,.c-coral .btn-ink:hover{background:var(--sun);border-color:var(--sun)}
+.trip.hide{display:none}
+.empty{display:none;grid-column:1/-1;text-align:center;padding:40px;border:2px dashed var(--ink);border-radius:var(--r)}
+
+/* day timeline */
+.day{background:var(--sea);color:#fff;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+.day .eyebrow{background:var(--sun);color:var(--ink)}
+.day-g{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center}
+.day-ph{position:relative}
+.day-ph .p1{border-radius:var(--r);border:2px solid var(--ink);overflow:hidden;aspect-ratio:4/5;box-shadow:8px 8px 0 var(--ink)}
+.day-ph .p1 img{width:100%;height:100%;object-fit:cover}
+.day-ph .p2{position:absolute;right:-28px;bottom:-30px;width:46%;aspect-ratio:1;border-radius:50%;border:3px solid var(--ink);overflow:hidden;background:#fff}
+.day-ph .p2 img{width:100%;height:100%;object-fit:cover}
+.tl{list-style:none;margin-top:28px;position:relative}
+.tl:before{content:"";position:absolute;left:58px;top:12px;bottom:12px;width:2px;background:rgba(255,255,255,.4)}
+.tl li{display:grid;grid-template-columns:48px 22px 1fr;gap:14px;align-items:start;padding:10px 0}
+.tl time{font-family:"Bricolage Grotesque";font-weight:700;font-size:16px;padding-top:2px}
+.tl .dot{width:18px;height:18px;border-radius:50%;border:2px solid var(--ink);background:var(--sun);margin-top:4px;position:relative;z-index:1}
+.tl li:nth-child(3n+2) .dot{background:var(--coral)}
+.tl li:nth-child(3n) .dot{background:#fff}
+.tl b{font-family:"Mitr";font-weight:500;font-size:17px;display:block}
+.tl p{font-size:14px;opacity:.88}
+
+/* booking */
+.book{background:var(--sand)}
+.bk{display:grid;grid-template-columns:1.35fr .9fr;gap:28px;align-items:start}
+.panel{background:#fff;border:2px solid var(--ink);border-radius:var(--r);padding:28px}
+.step{padding:22px 0;border-bottom:2px dashed #E3DCCB}
+.step:first-child{padding-top:0}
+.step:last-child{border-bottom:0;padding-bottom:0}
+.step h4{font-size:19px;display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.step h4 i{font-style:normal;font-family:"Bricolage Grotesque";font-weight:800;width:30px;height:30px;border-radius:50%;background:var(--sun);border:2px solid var(--ink);display:inline-flex;align-items:center;justify-content:center;font-size:14px}
+.tpick{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
+@media (max-width:640px){.tpick{grid-template-columns:1fr 1fr}.tpick button{padding:8px 10px;font-size:13px;gap:8px}.tpick button .sw{width:10px}}
+.tpick button{text-align:left;border:2px solid #DCD4C2;border-radius:16px;padding:10px 12px;font-size:14px;line-height:1.35;display:flex;gap:10px;align-items:center;transition:border-color .2s}
+.tpick button .sw{width:14px;height:40px;border-radius:6px;border:1.5px solid var(--ink);flex-shrink:0}
+.tpick button small{display:block;color:var(--muted);font-size:12px}
+.tpick button[aria-pressed=true]{border-color:var(--ink);background:var(--sun-l);box-shadow:3px 3px 0 var(--ink)}
+.cal-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.cal-h b{font-family:"Mitr";font-weight:500;font-size:17px}
+.cal-h button{width:36px;height:36px;border-radius:50%;border:2px solid var(--ink);display:inline-flex;align-items:center;justify-content:center}
+.cal-h button:disabled{opacity:.3;cursor:default}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center}
+.cal .dw{font-size:12px;color:var(--muted);font-weight:500}
+.cal button{aspect-ratio:1/.86;border-radius:12px;border:1.5px solid #E3DCCB;font-family:"Bricolage Grotesque";font-weight:700;font-size:15px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.cal button small{font-family:"Prompt";font-weight:400;font-size:9.5px;margin-top:3px;color:var(--muted)}
+.cal button.low small{color:var(--coral-d)}
+.cal button:disabled{background:#F4F1EA;color:#B8B2A4;cursor:not-allowed;text-decoration:line-through}
+.cal button:disabled small{text-decoration:none;color:#B8B2A4}
+.cal button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.cal button[aria-pressed=true] small{color:var(--sun)}
+.legend{display:flex;gap:16px;font-size:12px;color:var(--muted);margin-top:10px;flex-wrap:wrap}
+.slots{display:flex;flex-wrap:wrap;gap:10px}
+.slots button{border:2px solid #DCD4C2;border-radius:14px;padding:9px 16px;font-size:14px;text-align:left;line-height:1.3}
+.slots button b{font-family:"Bricolage Grotesque";font-size:17px;display:block}
+.slots button[aria-pressed=true]{border-color:var(--ink);background:var(--sea-l)}
+.pax{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pax>div{border:2px solid #E3DCCB;border-radius:16px;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.pax b{font-family:"Mitr";font-weight:500;display:block}
+.pax small{color:var(--muted);font-size:12px}
+.stp{display:flex;align-items:center;gap:10px}
+.stp button{width:34px;height:34px;border-radius:50%;border:2px solid var(--ink);font-size:18px;line-height:1;display:inline-flex;align-items:center;justify-content:center}
+.stp output{font-family:"Bricolage Grotesque";font-weight:700;font-size:20px;min-width:22px;text-align:center}
+.fld{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500}
+.fld input,.fld select,.fld textarea{border:2px solid #DCD4C2;border-radius:14px;padding:11px 14px;background:#fff;font-weight:400;font-size:15px;outline:none}
+.fld input:focus,.fld select:focus,.fld textarea:focus{border-color:var(--ink)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.adds{display:grid;gap:8px}
+.adds label{display:flex;align-items:center;gap:12px;border:2px solid #E3DCCB;border-radius:14px;padding:10px 14px;font-size:14px;cursor:pointer}
+.adds label span{margin-left:auto;white-space:nowrap;font-family:"Bricolage Grotesque";font-weight:700}
+.adds input{width:18px;height:18px;accent-color:var(--coral)}
+.note{font-size:13px;color:var(--muted);margin-top:8px}
+.sum{position:sticky;top:90px;background:var(--ink);color:#fff;border-color:var(--ink)}
+.sum h4{font-size:21px;margin-bottom:4px}
+.sum .sub{font-size:13px;opacity:.7;margin-bottom:16px}
+.sum-pic{border-radius:14px;overflow:hidden;aspect-ratio:16/8;margin-bottom:16px;border:2px solid rgba(255,255,255,.15)}
+.sum-pic img{width:100%;height:100%;object-fit:cover}
+.rows{display:grid;gap:8px;font-size:14px}
+.rows div{display:flex;justify-content:space-between;gap:12px}
+.rows div span:first-child{opacity:.75}
+.rows .tt{border-top:1.5px dashed rgba(255,255,255,.3);padding-top:12px;margin-top:6px;font-size:16px}
+.rows .tt span:first-child{opacity:1}
+.rows .tt b{font-family:"Bricolage Grotesque";font-size:28px;color:var(--sun)}
+.dep{margin-top:16px;background:var(--coral);color:#fff;border:2px solid #fff;border-radius:16px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.dep b{font-family:"Bricolage Grotesque";font-size:26px}
+.pp{margin-top:14px;display:flex;gap:14px;align-items:center;background:#fff;color:var(--ink);border-radius:16px;padding:14px}
+.pp svg{width:92px;height:92px;flex-shrink:0}
+.pp p{font-size:13px;line-height:1.45}
+.pp p b{font-family:"Mitr";font-weight:500;font-size:15px;display:block}
+.sum .btn{width:100%;margin-top:16px}
+.err{color:var(--coral-d);font-size:13px;margin-top:8px;display:none}
+.sum .err{color:var(--pink)}
+
+/* sea / season */
+.sea{background:var(--pink-l);border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+.sea-g{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.today{background:#fff;border:2px solid var(--ink);border-radius:var(--r);padding:26px}
+.today-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;gap:10px;flex-wrap:wrap}
+.today-h h3{font-size:22px}
+.today-h small{font-size:12px;color:var(--muted)}
+.tabs2{display:inline-flex;border:2px solid var(--ink);border-radius:999px;overflow:hidden}
+.tabs2 button{padding:6px 14px;font-size:14px;font-weight:500}
+.tabs2 button[aria-pressed=true]{background:var(--ink);color:#fff}
+.kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:18px}
+.kpi div{border-radius:16px;padding:12px;background:var(--sea-l);font-size:12px;line-height:1.3}
+.kpi div:nth-child(2){background:var(--sun-l)}
+.kpi div:nth-child(3){background:var(--coral-l)}
+.kpi div:nth-child(4){background:#E5F7EE}
+.kpi b{display:block;font-family:"Bricolage Grotesque";font-size:22px;margin-top:4px}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.week div{border:1.5px solid #E3DCCB;border-radius:12px;padding:8px 4px;text-align:center;font-size:12px;line-height:1.35}
+.week b{display:block;font-family:"Bricolage Grotesque";font-size:15px}
+.flag{display:inline-block;width:12px;height:12px;border-radius:50%;margin:4px auto 2px;border:1.5px solid var(--ink)}
+.f-g{background:#2BC06C}.f-y{background:var(--sun)}.f-r{background:var(--coral)}
+.todayrun{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:16px;font-size:13px}
+.todayrun b{font-family:"Mitr";font-weight:500;font-size:14px;margin-right:4px}
+.todayrun span{border:1.5px solid var(--ink);border-radius:999px;padding:3px 10px;background:#E5F7EE}
+.todayrun span.f-y{background:var(--sun-l)}
+.season{background:var(--ink);color:#fff;border:2px solid var(--ink);border-radius:var(--r);padding:26px}
+.season h3{font-size:22px;margin-bottom:4px}
+.season>p{font-size:14px;opacity:.75;margin-bottom:20px}
+.bars{display:grid;grid-template-columns:repeat(12,1fr);gap:6px;align-items:end;height:170px}
+.bars div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:6px;font-size:11px}
+.bars i{width:100%;border-radius:8px 8px 4px 4px;border:1.5px solid rgba(255,255,255,.7)}
+.slegend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;margin-top:16px}
+.slegend span{display:inline-flex;gap:6px;align-items:center}
+.slegend i{width:12px;height:12px;border-radius:4px}
+.season ul{list-style:none;margin-top:18px;display:grid;gap:8px;font-size:14px}
+.season li{display:flex;gap:10px}
+.season li b{font-family:"Mitr";font-weight:500;color:var(--sun);min-width:96px}
+
+/* safety */
+.safe-g{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.safe{border:2px solid var(--ink);border-radius:var(--r);padding:24px;background:#fff}
+.safe:nth-child(1){background:var(--sun)}
+.safe:nth-child(2){background:var(--sea-l)}
+.safe:nth-child(3){background:var(--coral-l)}
+.safe:nth-child(4){background:var(--mint)}
+.safe .ic{width:52px;height:52px;border-radius:16px;background:#fff;border:2px solid var(--ink);display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+.safe .ic svg{width:26px;height:26px}
+.safe b.num{font-size:36px;display:block;line-height:1}
+.safe h4{font-size:18px;margin:6px 0 6px}
+.safe p{font-size:14px;color:var(--ink2)}
+
+/* reviews */
+.rev{background:var(--sea-l);border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+.score{display:flex;align-items:center;gap:16px}
+.score b{font-size:58px;line-height:1}
+.score p{font-size:14px;color:var(--ink2)}
+.rv-g{columns:3;column-gap:20px}
+.rv{break-inside:avoid;margin-bottom:20px;background:#fff;border:2px solid var(--ink);border-radius:var(--r);padding:22px}
+.rv:nth-child(4n+2){background:var(--sun-l)}
+.rv:nth-child(4n+3){background:var(--pink-l)}
+.rv q{display:block;font-size:15px;margin:12px 0 16px;quotes:none}
+.who{display:flex;align-items:center;gap:12px}
+.av{width:46px;height:46px;border-radius:50%;border:2px solid var(--ink);display:flex;align-items:center;justify-content:center;font-family:"Mitr";font-weight:500;font-size:17px;flex-shrink:0}
+.who b{font-family:"Mitr";font-weight:500;display:block;line-height:1.2}
+.who small{font-size:12.5px;color:var(--muted)}
+
+/* faq */
+.faq-g{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:start}
+.faq-side{position:sticky;top:100px}
+.faq-side .ph{margin-top:24px;border-radius:var(--r);overflow:hidden;border:2px solid var(--ink);aspect-ratio:4/3}
+.faq-side .ph img{width:100%;height:100%;object-fit:cover}
+.qa{border:2px solid var(--ink);border-radius:18px;background:#fff;margin-bottom:12px;overflow:hidden}
+.qa button{width:100%;text-align:left;padding:18px 20px;display:flex;justify-content:space-between;gap:16px;font-family:"Mitr";font-weight:500;font-size:17px;align-items:center}
+.qa button .pl{width:30px;height:30px;border-radius:50%;background:var(--sun);border:2px solid var(--ink);display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;transition:transform .3s var(--ease)}
+.qa button[aria-expanded=true] .pl{transform:rotate(45deg);background:var(--coral);color:#fff}
+.qa .ans{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s var(--ease)}
+.qa .ans>div{overflow:hidden}
+.qa .ans p{padding:0 20px 18px;color:var(--ink2);font-size:15px}
+.qa button[aria-expanded=true]+.ans{grid-template-rows:1fr}
+
+/* cta + footer */
+.cta{background:var(--coral);color:#fff;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);overflow:hidden}
+.cta-g{display:flex;align-items:center;justify-content:space-between;gap:30px;padding-top:64px;padding-bottom:64px;flex-wrap:wrap}
+.cta h2{font-size:clamp(30px,3.6vw,48px);max-width:700px}
+.cta .btns{display:flex;gap:12px;flex-wrap:wrap}
+footer{background:var(--ink);color:#C9D3DB;padding:64px 0 30px;font-size:14px}
+.ft{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:36px}
+footer h5{font-family:"Mitr";font-weight:500;color:#fff;font-size:16px;margin-bottom:12px}
+footer ul{list-style:none;display:grid;gap:7px}
+footer a:hover{color:var(--sun)}
+footer .logo .wm b{color:#fff}
+footer .logo .wm small{color:var(--mint)}
+.ft-b{margin-top:44px;padding-top:22px;border-top:1px solid rgba(255,255,255,.12);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:13px;opacity:.75}
+.lic{display:inline-block;margin-top:14px;font-size:12.5px;border:1px solid rgba(255,255,255,.25);border-radius:10px;padding:6px 10px}
+
+/* float + modal */
+.fab{position:fixed;right:20px;bottom:20px;z-index:70;width:58px;height:58px;border-radius:50%;background:#06C755;color:#fff;display:flex;align-items:center;justify-content:center;border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink)}
+.fab svg{width:30px;height:30px}
+.mbar{display:none}
+.modal{position:fixed;inset:0;z-index:100;background:rgba(11,24,36,.6);display:none;align-items:center;justify-content:center;padding:20px}
+.modal.open{display:flex}
+.mbox{background:var(--sand);border:2px solid var(--ink);border-radius:26px;max-width:560px;width:100%;max-height:calc(100vh - 40px);overflow:auto;padding:28px;position:relative;box-shadow:8px 8px 0 var(--ink)}
+.mbox .x{position:absolute;right:16px;top:16px;width:38px;height:38px;border-radius:50%;border:2px solid var(--ink);background:#fff;display:flex;align-items:center;justify-content:center}
+.ok{display:inline-flex;align-items:center;gap:8px;background:#E2F7EA;color:#127A3D;border-radius:999px;padding:5px 12px;font-size:13px;font-weight:600}
+.mbox h3{font-size:25px;margin:12px 0 6px}
+.mbox>p{color:var(--ink2);font-size:14px}
+.lchat{margin-top:18px;background:#8CABD9;border-radius:18px;padding:16px;border:2px solid var(--ink)}
+.lchat .lh{display:flex;align-items:center;gap:8px;color:#fff;font-size:13px;font-weight:500;margin-bottom:10px}
+.lchat .lh i{width:26px;height:26px;border-radius:50%;background:#06C755;display:inline-flex;align-items:center;justify-content:center}
+.lchat .lh i svg{width:16px;height:16px}
+.bub{background:#fff;border-radius:4px 16px 16px 16px;padding:12px 14px;font-size:13.5px;line-height:1.6;white-space:pre-line;max-width:94%}
+.lchat time{display:block;font-size:11px;color:#eef3fb;margin-top:6px}
+
+.rv-in{opacity:0;transform:translateY(24px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.rv-in.on{opacity:1;transform:none}
+
+@media (max-width:1080px){
+  .menu{display:none}.burger{display:inline-flex}
+  .nav-tel{display:none}
+  .mnav.open{display:block;border-top:2px solid var(--ink);padding:10px 0 18px}
+  .mnav a{display:block;padding:10px 0;font-family:"Mitr";font-size:18px}
+  .hero-g{grid-template-columns:1fr;gap:56px}
+  .hv{margin:0 auto;max-width:520px}
+  .trip,.trip.big{grid-column:span 6}
+  .trip.big{flex-direction:column}
+  .trip.big .tp{aspect-ratio:4/3;border-right:0;border-bottom:2px solid var(--ink)}
+  .day-g,.bk,.sea-g,.faq-g{grid-template-columns:1fr}
+  .day-ph{max-width:520px}
+  .sum,.faq-side{position:static}
+  .safe-g{grid-template-columns:1fr 1fr}
+  .rv-g{columns:2}
+  .ft{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+  .wrap{padding:0 18px}
+  .demo{font-size:12px}
+  .nav{height:62px;gap:10px}
+  .nav-r .btn-coral{display:none}
+  .logo svg{width:36px;height:36px}
+  .logo .wm b{font-size:19px}
+  .hero-g{padding-top:34px;padding-bottom:48px}
+  .hero .lead{font-size:16px}
+  .qs{grid-template-columns:1fr 1fr;border-radius:20px}
+  .qs label:first-child{grid-column:1/-1;border-right:0;border-bottom:1.5px solid #E6E1D6}
+  .qs label:nth-child(3){border-right:0}
+  .qs button{grid-column:1/-1;padding:13px}
+  .hero-stats{gap:18px}
+  .hero-stats b{font-size:24px}
+  .st1{left:-6px}.st2{right:-4px}
+  .st-round{width:96px;height:96px;font-size:12px;right:2%}
+  .st-round b{font-size:24px}
+  .hv-frame{box-shadow:6px 6px 0 var(--ink)}
+  .sec{padding:68px 0}
+  .marq .tr{font-size:17px}
+  .chips{flex-wrap:nowrap;overflow-x:auto;margin:0 -18px 26px;padding:0 18px 6px;scrollbar-width:none}
+  .chip{flex-shrink:0}
+  .chips .sep{display:none}
+  .chips select{flex-shrink:0}
+  .trip,.trip.big{grid-column:1/-1}
+  .day-ph .p2{right:-8px;bottom:-20px}
+  .tl:before{left:52px}
+  .tl li{grid-template-columns:44px 20px 1fr;gap:10px}
+  .panel{padding:20px;border-radius:18px}
+  .pax,.g2{grid-template-columns:1fr}
+  .cal{gap:4px}
+  .cal button{border-radius:9px;font-size:14px}
+  .cal button small{font-size:8.5px}
+  .kpi{grid-template-columns:1fr 1fr}
+  .week{gap:4px}
+  .week div{padding:6px 2px;font-size:10.5px}
+  .bars{height:140px;gap:3px}
+  .bars div{font-size:9.5px}
+  .safe-g{grid-template-columns:1fr}
+  .rv-g{columns:1}
+  .ft{grid-template-columns:1fr}
+  .fab{bottom:84px;right:14px;width:52px;height:52px}
+  .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:70;background:#fff;border-top:2px solid var(--ink);padding:10px 14px;gap:10px;align-items:center}
+  .mbar div{font-size:12px;line-height:1.2;color:var(--muted)}
+  .mbar b{font-family:"Bricolage Grotesque";font-size:20px;color:var(--ink);display:block}
+  .mbar .btn{margin-left:auto;box-shadow:none}
+  footer{padding-bottom:96px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv-in{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="demo">เว็บไซต์ตัวอย่างโดย <b>ทีม SBL</b> · ข้อมูลสมมติ</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M16 4.8a3.3 3.3 0 0 1 0 6.4M18 14.8c2 .6 3.2 2.3 3.5 5.2"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M4.5 12.5l4.5 4.5L19.5 6.5"/></symbol>
+    <symbol id="i-boat" viewBox="0 0 24 24"><path d="M3 15h18l-2.5 4.5h-13z"/><path d="M12 15V4l6 8H12"/><path d="M2 21.5c1.5 0 1.5-1 3-1s1.5 1 3 1 1.5-1 3-1 1.5 1 3 1 1.5-1 3-1 1.5 1 3 1"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 3.5h3.5l1.8 4.5-2.3 1.4a11 11 0 0 0 6.6 6.6l1.4-2.3 4.5 1.8V19a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 3 5.7 2 2 0 0 1 5 3.5z"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-vest" viewBox="0 0 24 24"><path d="M8 3h2.5l1.5 3 1.5-3H16l3 4v13h-5v-6h-4v6H5V7z"/><path d="M8 10h2M14 10h2"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.6-3.3 8.2-8 9-4.7-.8-8-4.4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></symbol>
+    <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18a4.5 4.5 0 0 1-.6-9A6 6 0 0 1 18 9.5a4.3 4.3 0 0 1-.5 8.5z"/><path d="M9 21l1-2M13 21l1-2"/></symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19c0-8 5-13 15-14-1 10-6 15-14 15"/><path d="M5 19c3-4 6-7 10-9"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.8 6.4.9-4.6 4.5 1.1 6.3L12 17.3l-5.7 3 1.1-6.3-4.6-4.5 6.4-.9z"/></symbol>
+    <symbol id="i-line" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5s6-3.5 8.2-6.1c1.5-1.6 2.3-3.2 2.3-4.9C22.5 6.6 17.5 3 12 3zM8.4 13.4H6.3c-.3 0-.5-.2-.5-.5V8.8c0-.3.2-.5.5-.5s.5.2.5.5v3.6h1.6c.3 0 .5.2.5.5s-.2.5-.5.5zm2.1-.5c0 .3-.2.5-.5.5s-.5-.2-.5-.5V8.8c0-.3.2-.5.5-.5s.5.2.5.5zm5 0c0 .2-.1.4-.3.5h-.2c-.2 0-.3-.1-.4-.2l-2.1-2.9v2.6c0 .3-.2.5-.5.5s-.5-.2-.5-.5V8.8c0-.2.1-.4.3-.5h.2c.2 0 .3.1.4.2l2.1 2.9V8.8c0-.3.2-.5.5-.5s.5.2.5.5zm3.4-2.6c.3 0 .5.2.5.5s-.2.5-.5.5h-1.6v1.1h1.6c.3 0 .5.2.5.5s-.2.5-.5.5h-2.1c-.3 0-.5-.2-.5-.5V8.8c0-.3.2-.5.5-.5h2.1c.3 0 .5.2.5.5s-.2.5-.5.5h-1.6v1z"/></symbol>
+  </defs>
+</svg>
+
+<header>
+  <div class="wrap nav">
+    <a href="#top" class="logo" aria-label="เกาะกลุ่ม หน้าแรก">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#FFD23F" stroke="#10253A" stroke-width="2.5"/><path d="M8 29c4 0 4-3 8-3s4 3 8 3 4-3 8-3 4 3 8 3" fill="none" stroke="#0AA5A0" stroke-width="3" stroke-linecap="round"/><path d="M10 35c4 0 4-3 7-3s3 3 7 3 4-3 7-3 3 3 7 3" fill="none" stroke="#10253A" stroke-width="2.5" stroke-linecap="round"/><path d="M17 25c1-6 4-10 7-11 3 1 6 5 7 11" fill="#FF6B57" stroke="#10253A" stroke-width="2.2" stroke-linejoin="round"/></svg>
+      <span class="wm"><b>เกาะกลุ่ม</b><small>KOKLUM TRIPS</small></span>
+    </a>
+    <ul class="menu">
+      <li><a href="#trips">ทริปทั้งหมด</a></li>
+      <li><a href="#day">หนึ่งวันบนเรือ</a></li>
+      <li><a href="#sea">สภาพทะเล</a></li>
+      <li><a href="#reviews">รีวิว</a></li>
+      <li><a href="#faq">คำถาม</a></li>
+    </ul>
+    <div class="nav-r">
+      <a class="nav-tel" href="tel:080000000"><svg class="i"><use href="#i-phone"/></svg>08x-xxx-xxxx</a>
+      <a class="btn btn-coral btn-sm" href="#book">จองทริป</a>
+      <button class="burger" aria-label="เปิดเมนู" aria-expanded="false" id="burger"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+  <nav class="mnav wrap" id="mnav">
+    <a href="#trips">ทริปทั้งหมด</a><a href="#day">หนึ่งวันบนเรือ</a><a href="#book">จองทริป</a><a href="#sea">สภาพทะเล</a><a href="#reviews">รีวิว</a><a href="#faq">คำถาม</a>
+  </nav>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap hero-g">
+    <div>
+      <span class="kicker"><i></i>ฤดูทะเลเปิดแล้ว เรือออกทุกวัน ถึง เม.ย. 2570</span>
+      <h1>ทะเลอันดามัน<br><span class="hl">วันเดียว</span> ก็<span class="hl2">เต็มอิ่ม</span></h1>
+      <p class="lead">ทริปเกาะจากภูเก็ตและกระบี่ กรุ๊ปไม่เกิน 30 คนต่อลำ ไกด์พูดไทย รถรับ-ส่งถึงโรงแรม จองออนไลน์แล้วมัดจำแค่ 30% ผ่านพร้อมเพย์</p>
+      <form class="qs" id="qs">
+        <label>อยากไปทริปไหน
+          <select id="qsTrip" aria-label="เลือกทริป"></select>
+        </label>
+        <label>วันที่
+          <select id="qsDate" aria-label="เลือกวันที่"></select>
+        </label>
+        <label>ผู้ใหญ่
+          <select id="qsAdult" aria-label="จำนวนผู้ใหญ่"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select>
+        </label>
+        <button class="btn btn-coral" type="submit">ดูราคา <svg class="i"><use href="#i-arrow"/></svg></button>
+      </form>
+      <div class="hero-stats">
+        <div><b class="num">18,400+</b>นักท่องเที่ยวที่ไปกับเรา</div>
+        <div><b class="num">7</b>ทริป 2 ท่าเรือ</div>
+        <div><b class="num">4.9</b>จาก 2,380 รีวิว</div>
+      </div>
+    </div>
+    <div class="hv">
+      <div class="hv-frame">
+        <!-- pexels video 34301789 -->
+        <video autoplay muted loop playsinline poster="img/hero-poster.jpg" aria-label="ภาพมุมสูงเกาะกลางทะเลอันดามัน"><source src="img/hero.mp4" type="video/mp4"></video>
+      </div>
+      <div class="st-round"><div><b>30%</b>มัดจำ<br>เท่านั้น</div></div>
+      <div class="sticker st1"><b>รถรับ 07:00</b>ป่าตอง กะตะ กะรน ฟรี</div>
+      <div class="sticker st2"><div class="stars"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></div><b>"น้ำใสจนเห็นปลาจากบนเรือ"</b>ฝน · ทริปพีพี</div>
+    </div>
+  </div>
+</section>
+
+<div class="marq" aria-hidden="true"><div class="tr" id="mq"></div></div>
+
+<section class="sec" id="trips">
+  <div class="wrap">
+    <div class="sh">
+      <div><span class="eyebrow">Trips 2570</span><h2>เลือกทริปตามสไตล์ <span class="nw">ทุกทริปรวม</span>อาหารกลางวัน ชูชีพ และประกัน</h2></div>
+      <p>ราคาต่อคน เด็กอายุ 4–11 ปี ราคาเด็ก ต่ำกว่า 4 ปีฟรี ค่าธรรมเนียมอุทยานชำระหน้างานตามประกาศกรมอุทยานฯ</p>
+    </div>
+    <div class="chips" role="group" aria-label="กรองตามประเภททริป" id="chips">
+      <button class="chip" data-f="all" aria-pressed="true">ทั้งหมด <small>7</small></button>
+      <button class="chip" data-f="island" aria-pressed="false">ทริปเกาะ <small>2</small></button>
+      <button class="chip" data-f="snorkel" aria-pressed="false">ดำน้ำตื้น <small>3</small></button>
+      <button class="chip" data-f="kayak" aria-pressed="false">พายคายัค <small>1</small></button>
+      <button class="chip" data-f="sunset" aria-pressed="false">ซันเซ็ต <small>1</small></button>
+      <button class="chip" data-f="private" aria-pressed="false">เรือส่วนตัว <small>2</small></button>
+      <span class="sep"></span>
+      <select id="pierF" aria-label="กรองตามท่าเรือ"><option value="all">ทุกท่าเรือ</option><option value="phuket">ออกจากภูเก็ต</option><option value="krabi">ออกจากกระบี่</option></select>
+    </div>
+    <div class="trips" id="tripGrid"></div>
+  </div>
+</section>
+
+<section class="day sec" id="day">
+  <div class="wrap day-g">
+    <div class="day-ph rv-in">
+      <!-- pexels 14573824 -->
+      <div class="p1"><img src="img/aerial-phiphi.jpg" alt="อ่าวต้นไทร เกาะพีพีดอน มุมสูง" loading="lazy"></div>
+      <!-- pexels 7903014 -->
+      <div class="p2"><img src="img/turtle.jpg" alt="เต่าทะเลว่ายเหนือแนวปะการัง" loading="lazy"></div>
+    </div>
+    <div class="rv-in">
+      <span class="eyebrow">A day on board</span>
+      <h2 style="font-size:clamp(30px,3.4vw,46px)">หนึ่งวันกับทริปขายดี<br>พีพี–มาหยา–เกาะไข่</h2>
+      <ol class="tl">
+        <li><time>07:00</time><span class="dot"></span><div><b>รถตู้รับที่โรงแรม</b><p>ป่าตอง กะตะ กะรน ฟรี โซนอื่นเพิ่มเล็กน้อย</p></div></li>
+        <li><time>08:15</time><span class="dot"></span><div><b>ท่าเรือรัษฎา ชาและขนม</b><p>รับชูชีพ บรีฟความปลอดภัย ไกด์แนะนำตัว</p></div></li>
+        <li><time>09:30</time><span class="dot"></span><div><b>อ่าวมาหยา</b><p>เดินชมอ่าว 60 นาที ตามรอบที่อุทยานจัด (ห้ามลงเล่นน้ำ)</p></div></li>
+        <li><time>11:00</time><span class="dot"></span><div><b>อ่าวปิเละ + ดำน้ำตื้นอ่าวโล๊ะซามะ</b><p>มีหน้ากากและท่อหายใจให้ ไกด์ลงน้ำด้วย 1 ต่อ 10 คน</p></div></li>
+        <li><time>12:30</time><span class="dot"></span><div><b>มื้อกลางวันบุฟเฟต์ที่พีพีดอน</b><p>ข้าว แกงเขียวหวาน ไก่ทอด ผลไม้ มีเมนูมังสวิรัติ</p></div></li>
+        <li><time>14:00</time><span class="dot"></span><div><b>เกาะไข่ เล่นน้ำ นอนชายหาด</b><p>อิสระ 75 นาที มีน้ำแข็งใสและมะพร้าวขาย</p></div></li>
+        <li><time>16:30</time><span class="dot"></span><div><b>ถึงท่าเรือ ส่งกลับโรงแรม</b><p>มีห้องอาบน้ำจืดที่ท่าเรือ</p></div></li>
+      </ol>
+      <a href="#book" class="btn btn-white" style="margin-top:22px" data-book="phiphi">จองทริปนี้ <svg class="i"><use href="#i-arrow"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<section class="book sec" id="book">
+  <div class="wrap">
+    <div class="sh">
+      <div><span class="eyebrow">Book online</span><h2>จองทริป เห็นราคาทันที ไม่มีค่าธรรมเนียมแอบแฝง</h2></div>
+      <p>ทีมงานยืนยันใน LINE ภายใน 30 นาที (07:00–21:00) ยกเลิกฟรีก่อนเดินทาง 72 ชม.</p>
+    </div>
+    <form class="bk" id="bkForm" novalidate>
+      <div class="panel">
+        <div class="step">
+          <h4><i>1</i>เลือกทริป</h4>
+          <div class="tpick" id="tpick"></div>
+        </div>
+        <div class="step">
+          <h4><i>2</i>เลือกวันเดินทาง</h4>
+          <div class="cal-h"><button type="button" id="calPrev" aria-label="เดือนก่อน"><svg class="i" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><b id="calTitle"></b><button type="button" id="calNext" aria-label="เดือนถัดไป"><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button></div>
+          <div class="cal" id="cal"></div>
+          <div class="legend"><span>ตัวเลขใต้วันที่ = ที่นั่งว่าง</span><span style="color:var(--coral-d)">สีส้ม = ใกล้เต็ม</span><span>ขีดฆ่า = เต็ม / งดเรือ</span></div>
+        </div>
+        <div class="step">
+          <h4><i>3</i>รอบเวลา</h4>
+          <div class="slots" id="slots"></div>
+        </div>
+        <div class="step">
+          <h4><i>4</i>จำนวนผู้เดินทาง</h4>
+          <div class="pax">
+            <div><span><b>ผู้ใหญ่</b><small id="pAdultL">12 ปีขึ้นไป</small></span><span class="stp"><button type="button" data-s="ad" data-d="-1" aria-label="ลดผู้ใหญ่">−</button><output id="ad">2</output><button type="button" data-s="ad" data-d="1" aria-label="เพิ่มผู้ใหญ่">+</button></span></div>
+            <div><span><b>เด็ก</b><small id="pKidL">4–11 ปี</small></span><span class="stp"><button type="button" data-s="kd" data-d="-1" aria-label="ลดเด็ก">−</button><output id="kd">0</output><button type="button" data-s="kd" data-d="1" aria-label="เพิ่มเด็ก">+</button></span></div>
+          </div>
+          <p class="note" id="paxNote"></p>
+        </div>
+        <div class="step">
+          <h4><i>5</i>จุดรับและบริการเสริม</h4>
+          <label class="fld">จุดรับ (รถตู้ไป-กลับ)
+            <select id="pick"></select>
+          </label>
+          <div class="adds" style="margin-top:12px">
+            <label><input type="checkbox" id="adGo" value="350">เช่ากล้อง GoPro + เมมโมรี่ 64GB <span>350 ฿</span></label>
+            <label><input type="checkbox" id="adFin" value="150">ตีนกบ (ต่อคน) <span>150 ฿</span></label>
+            <label><input type="checkbox" id="adPhoto" value="900">ช่างภาพตามทริป ส่งรูปใน LINE วันเดียวกัน <span>900 ฿</span></label>
+          </div>
+        </div>
+        <div class="step">
+          <h4><i>6</i>ข้อมูลผู้จอง</h4>
+          <div class="g2">
+            <label class="fld">ชื่อ-นามสกุล<input id="nm" autocomplete="name" placeholder="เช่น สุดา ใจดี"></label>
+            <label class="fld">เบอร์โทร<input id="tel" type="tel" inputmode="tel" placeholder="08x-xxx-xxxx"></label>
+            <label class="fld">LINE ID (ไม่บังคับ)<input id="lid" placeholder="ไว้ส่งใบยืนยัน"></label>
+            <label class="fld">ชื่อโรงแรม/ที่พัก<input id="htl" placeholder="เพื่อจัดรถรับ"></label>
+          </div>
+          <label class="fld" style="margin-top:12px">แพ้อาหาร / หมายเหตุ<textarea id="rem" rows="2" placeholder="เช่น ทานมังสวิรัติ 1 ท่าน, เด็กเมาเรือง่าย"></textarea></label>
+          <p class="err" id="err1">กรุณากรอกชื่อและเบอร์โทร (10 หลัก) ก่อนยืนยัน</p>
+        </div>
+      </div>
+
+      <aside class="panel sum" aria-live="polite">
+        <h4 id="sTitle">—</h4>
+        <p class="sub" id="sSub">—</p>
+        <div class="sum-pic"><img id="sPic" src="img/trip-phiphi.jpg" alt=""></div>
+        <div class="rows" id="sRows"></div>
+        <div class="dep"><span>มัดจำ 30% วันนี้<br><small style="opacity:.85">ที่เหลือจ่ายกับไกด์วันเดินทาง</small></span><b id="sDep">0 ฿</b></div>
+        <div class="pp">
+          <svg id="qr" viewBox="0 0 29 29" aria-label="QR พร้อมเพย์ตัวอย่าง" role="img"></svg>
+          <p><b>สแกนจ่ายพร้อมเพย์</b>บจก. เกาะกลุ่ม ทราเวล (ตัวอย่าง)<br>สแกนหลังกดยืนยัน แล้วส่งสลิปใน LINE</p>
+        </div>
+        <button class="btn btn-coral" type="submit">ยืนยันการจอง <svg class="i"><use href="#i-arrow"/></svg></button>
+        <p class="err" id="err2">กรุณาเลือกวันเดินทางและรอบเวลา</p>
+      </aside>
+    </form>
+  </div>
+</section>
+
+<section class="sea sec" id="sea">
+  <div class="wrap">
+    <div class="sh">
+      <div><span class="eyebrow">Sea report</span><h2>เช็คทะเลก่อนจอง ไปช่วงไหนน้ำใสที่สุด</h2></div>
+      <p>ถ้ากรมอุตุฯ ประกาศคลื่นสูงจนเรือออกไม่ได้ เราคืนเงินเต็มจำนวน หรือเลื่อนวันฟรี</p>
+    </div>
+    <div class="sea-g">
+      <div class="today rv-in">
+        <div class="today-h">
+          <div><h3>สภาพทะเลสัปดาห์นี้</h3><small>อัปเดตทุกเช้า 06:00 · ตัวอย่างข้อมูล</small></div>
+          <div class="tabs2" role="group" aria-label="เลือกพื้นที่"><button type="button" aria-pressed="true" data-z="phuket">ภูเก็ต</button><button type="button" aria-pressed="false" data-z="krabi">กระบี่</button></div>
+        </div>
+        <div class="kpi" id="kpi"></div>
+        <div class="week" id="week"></div>
+        <div class="todayrun"><b>เรือออกวันนี้</b><span class="f-g">พีพี 07:00</span><span class="f-g">ราชา 08:00</span><span class="f-g">4 เกาะ 08:30</span><span class="f-g">พังงา 08:00</span><span class="f-y">ซันเซ็ต 12:30 ปรับเส้นทาง</span></div>
+        <p class="note" style="margin-top:14px">ธงเขียว = เรือออกตามปกติ · ธงเหลือง = ออกได้ อาจปรับเส้นทาง · ธงแดง = งดเรือ คืนเงิน/เลื่อนฟรี</p>
+      </div>
+      <div class="season rv-in">
+        <h3>ปฏิทินทะเลอันดามัน</h3>
+        <p>ความใสของน้ำ (เมตร) โดยเฉลี่ยรายเดือน</p>
+        <div class="bars" id="bars"></div>
+        <div class="slegend"><span><i style="background:var(--sun)"></i>ไฮซีซั่น ทะเลเรียบ</span><span><i style="background:var(--mint)"></i>ไหล่ฤดู</span><span><i style="background:var(--coral)"></i>มรสุม คลื่นแรง</span></div>
+        <ul>
+          <li><b>พ.ย. – เม.ย.</b><span>ดีที่สุด น้ำใส 10–20 ม. เหมาะดำน้ำตื้นและพีพี</span></li>
+          <li><b>พ.ค. – ต.ค.</b><span>ยังเที่ยวได้ เน้นอ่าวพังงา คายัค เกาะใกล้ฝั่ง</span></li>
+          <li><b>1 มิ.ย. – 30 ก.ย.</b><span>อ่าวมาหยาปิดฟื้นฟูธรรมชาติ ตามประกาศอุทยานฯ</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="sh">
+      <div><span class="eyebrow">Safety first</span><h2>สนุกได้เต็มที่ เพราะเรื่องความปลอดภัยเราไม่ลดต้นทุน</h2></div>
+    </div>
+    <div class="safe-g">
+      <div class="safe rv-in"><div class="ic"><svg class="i"><use href="#i-vest"/></svg></div><b class="num">100%</b><h4>ชูชีพครบทุกที่นั่ง</h4><p>ไซซ์เด็กเล็กถึงผู้ใหญ่ ตรวจสภาพทุกสัปดาห์ บังคับสวมตอนเรือวิ่ง</p></div>
+      <div class="safe rv-in"><div class="ic"><svg class="i"><use href="#i-users"/></svg></div><b class="num">1 : 10</b><h4>ไกด์ต่อลูกทริป</h4><p>ไกด์ทุกคนผ่านหลักสูตรกู้ภัยทางน้ำและ CPR ลงน้ำพร้อมลูกทริป</p></div>
+      <div class="safe rv-in"><div class="ic"><svg class="i"><use href="#i-shield"/></svg></div><b class="num">1 ล้าน</b><h4>ประกันอุบัติเหตุต่อคน</h4><p>รวมในราคาทุกทริป ครอบคลุมตั้งแต่ขึ้นรถจนส่งถึงโรงแรม</p></div>
+      <div class="safe rv-in"><div class="ic"><svg class="i"><use href="#i-leaf"/></svg></div><b class="num">0</b><h4>ขวดพลาสติกบนเรือ</h4><p>มีถังน้ำดื่มให้เติม แจกครีมกันแดดแบบไม่ทำร้ายปะการัง</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="rev sec" id="reviews">
+  <div class="wrap">
+    <div class="sh">
+      <div><span class="eyebrow">Reviews</span><h2>เสียงจากคนที่ไปมาแล้ว</h2></div>
+      <div class="score"><b class="num">4.9</b><div><div class="stars"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></div><p>จาก 2,380 รีวิวหลังจบทริป</p></div></div>
+    </div>
+    <div class="rv-g" id="revs"></div>
+  </div>
+</section>
+
+<section class="sec" id="faq">
+  <div class="wrap faq-g">
+    <div class="faq-side">
+      <span class="eyebrow">FAQ</span>
+      <h2 style="font-size:clamp(30px,3.4vw,46px)">ถามบ่อยก่อนลงเรือ</h2>
+      <p style="color:var(--ink2);margin-top:12px">ไม่เจอคำตอบ ทักทีมงานใน LINE ได้ทุกวัน 07:00–21:00</p>
+      <a href="#" class="btn btn-line" style="margin-top:18px" data-line><svg class="i"><use href="#i-line"/></svg>แชทกับทีมงาน</a>
+      <!-- pexels 29292286 -->
+      <div class="ph"><img src="img/kayaks-beach.jpg" alt="เรือคายัคสีสดจอดบนหาดทราย" loading="lazy"></div>
+    </div>
+    <div id="faqs"></div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap cta-g">
+    <h2>มากันเป็นแก๊ง 8 คนขึ้นไป? เหมาเรือส่วนตัว ถูกกว่าซื้อตั๋วรายคน</h2>
+    <div class="btns"><a href="#book" class="btn btn-white" data-book="speedboat">ดูราคาเหมาลำ</a><a href="#" class="btn btn-line" data-line><svg class="i"><use href="#i-line"/></svg>ขอใบเสนอราคา</a></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="ft">
+      <div>
+        <a href="#top" class="logo"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#FFD23F" stroke="#fff" stroke-width="2"/><path d="M8 29c4 0 4-3 8-3s4 3 8 3 4-3 8-3 4 3 8 3" fill="none" stroke="#0AA5A0" stroke-width="3" stroke-linecap="round"/><path d="M10 35c4 0 4-3 7-3s3 3 7 3 4-3 7-3 3 3 7 3" fill="none" stroke="#10253A" stroke-width="2.5" stroke-linecap="round"/><path d="M17 25c1-6 4-10 7-11 3 1 6 5 7 11" fill="#FF6B57" stroke="#10253A" stroke-width="2.2" stroke-linejoin="round"/></svg><span class="wm"><b>เกาะกลุ่ม</b><small>KOKLUM TRIPS</small></span></a>
+        <p style="margin-top:14px;max-width:300px">ทริปเกาะวันเดียวจากภูเก็ตและกระบี่ ทีมงานคนอันดามัน ทำทริปมาตั้งแต่ปี 2561</p>
+        <span class="lic">ใบอนุญาตธุรกิจนำเที่ยว เลขที่ 3x/xxxxx (ตัวอย่าง)</span>
+      </div>
+      <div><h5>ทริป</h5><ul><li><a href="#trips" data-fl="island">ทริปเกาะ</a></li><li><a href="#trips" data-fl="snorkel">ดำน้ำตื้น</a></li><li><a href="#trips" data-fl="kayak">พายคายัค</a></li><li><a href="#trips" data-fl="sunset">ซันเซ็ต</a></li><li><a href="#trips" data-fl="private">เรือส่วนตัว</a></li></ul></div>
+      <div><h5>จุดนัดพบ</h5><ul><li>ท่าเรือรัษฎา ภูเก็ต</li><li>ท่าเรือนพรัตน์ธารา กระบี่</li><li>หาดอ่าวนาง (เรือหางยาว)</li></ul></div>
+      <div><h5>ติดต่อ</h5><ul><li><a href="tel:080000000">08x-xxx-xxxx</a></li><li><a href="#" data-line>LINE: @koklum-demo</a></li><li>ทุกวัน 07:00–21:00</li></ul></div>
+    </div>
+    <div class="ft-b"><span>© 2570 เกาะกลุ่ม ทราเวล · ข้อมูลในเว็บนี้เป็นตัวอย่าง</span><span>ราคามีผลถึง 30 เม.ย. 2570</span></div>
+  </div>
+</footer>
+
+<a href="#" class="fab" aria-label="แชท LINE" data-line><svg><use href="#i-line"/></svg></a>
+<div class="mbar"><div>เริ่มต้น<b>1,190 ฿</b>ต่อคน</div><a href="#book" class="btn btn-coral btn-sm">จองทริป</a></div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="mbox">
+    <button class="x" type="button" aria-label="ปิด" id="mClose"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <span class="ok"><svg class="i" style="width:16px;height:16px"><use href="#i-check"/></svg>ส่งแล้ว (ตัวอย่าง)</span>
+    <h3 id="mTitle">รับคำขอจองแล้ว</h3>
+    <p id="mText">ในเว็บจริง ข้อความด้านล่างจะเด้งเข้า LINE ของทีมงานทันที แล้วทีมงานส่งใบยืนยันกลับให้ลูกค้า (ตัวอย่างนี้ไม่ได้ส่งข้อมูลไปไหน)</p>
+    <div class="lchat">
+      <div class="lh"><i><svg><use href="#i-line"/></svg></i>LINE OA · เกาะกลุ่ม (แจ้งเตือนทีมงาน)</div>
+      <div class="bub" id="lmsg"></div>
+      <time id="ltime"></time>
+    </div>
+  </div>
+</div>
+
+<!-- trip card photos (Pexels): pexels 35126795 · pexels 35993701 · pexels 2404370 · pexels 33425749 · pexels 895549 · pexels 32004714 · pexels 39361454 -->
+<script>
+const TRIPS=[
+ {id:'phiphi',cat:['island','snorkel'],pier:'phuket',pierN:'ท่าเรือรัษฎา ภูเก็ต',name:'พีพี–มาหยา–เกาะไข่',boat:'สปีดโบ๊ต',time:'07:00–17:30',dur:'เต็มวัน',ad:2290,kd:1590,max:30,slots:[['07:00','รอบเช้า (รถรับ)'],['08:15','มาเองที่ท่าเรือ']],inc:['รถรับ-ส่งโรงแรม','อาหารกลางวันบุฟเฟต์','อุปกรณ์ดำน้ำตื้น','ประกันอุบัติเหตุ'],img:'trip-phiphi.jpg',px:35126795,c:'c-sea',tag:'ขายดีที่สุด',big:true,alt:'หน้าผาหินปูนกับน้ำทะเลสีเทอร์ควอยซ์ที่เกาะพีพี'},
+ {id:'four',cat:['island'],pier:'krabi',pierN:'หาดอ่าวนาง กระบี่',name:'4 เกาะ ทะเลแหวก',boat:'เรือหางยาว',time:'08:30–15:30',dur:'7 ชม.',ad:1190,kd:850,max:12,slots:[['08:30','รอบเช้า'],['10:00','รอบสาย']],inc:['รถรับ-ส่งโซนอ่าวนาง','ข้าวกล่อง + ผลไม้','หน้ากากดำน้ำ'],img:'trip-4islands.jpg',px:35993701,c:'c-sun',tag:'คุ้มสุด',alt:'เรือหางยาวลอยลำในน้ำใส ใกล้เกาะ'},
+ {id:'racha',cat:['snorkel'],pier:'phuket',pierN:'ท่าเรือฉลอง ภูเก็ต',name:'ดำน้ำตื้นเกาะราชาใหญ่',boat:'สปีดโบ๊ต',time:'08:00–16:00',dur:'เต็มวัน',ad:1890,kd:1290,max:30,slots:[['08:00','รอบเช้า']],inc:['ดำน้ำ 3 จุด','อาหารกลางวันริมหาด','ไกด์ลงน้ำ 1:10','ประกันอุบัติเหตุ'],img:'trip-snorkel.jpg',px:2404370,c:'c-coral',tag:'น้ำใสที่สุด',alt:'นักท่องเที่ยวดำน้ำตื้นท่ามกลางฝูงปลา'},
+ {id:'kayak',cat:['kayak'],pier:'phuket',pierN:'ท่าเรืออ่าวปอ ภูเก็ต',name:'พายคายัคถ้ำ อ่าวพังงา',boat:'เรือใหญ่ + คายัค',time:'08:00–17:00',dur:'เต็มวัน',ad:2490,kd:1790,max:24,slots:[['08:00','รอบเช้า']],inc:['คายัคพร้อมฝีพาย','เกาะห้อง ถ้ำลอด','อาหารกลางวันบนเรือ'],img:'trip-kayak.jpg',px:33425749,c:'c-pink',tag:'ทะเลเรียบทั้งปี',alt:'นักท่องเที่ยวพายคายัคลอดถ้ำหินปูน'},
+ {id:'sunset',cat:['sunset','snorkel'],pier:'krabi',pierN:'ท่าเรือนพรัตน์ธารา กระบี่',name:'ซันเซ็ต 7 เกาะ + แพลงก์ตอนเรืองแสง',boat:'เรือหางยาวใหญ่',time:'12:30–20:00',dur:'ครึ่งวันบ่าย',ad:1390,kd:990,max:20,slots:[['12:30','รอบบ่าย']],inc:['บาร์บีคิวมื้อเย็นบนหาด','ดำน้ำตื้น 1 จุด','ว่ายน้ำดูแพลงก์ตอนตอนค่ำ'],img:'trip-sunset.jpg',px:895549,c:'c-ink',tag:'ทริปเย็น',alt:'พระอาทิตย์ตกหลังเรือหางยาวริมหาด'},
+ {id:'longtail',cat:['private'],pier:'krabi',pierN:'หาดอ่าวนาง กระบี่',name:'เหมาหางยาว ไร่เลย์–ถ้ำพระนาง',boat:'หางยาวส่วนตัว',time:'เลือกเวลาได้',dur:'4 ชม.',boatP:3500,maxB:6,slots:[['08:00','รอบเช้า'],['13:00','รอบบ่าย'],['15:00','รอบซันเซ็ต']],inc:['คนขับ + ไกด์ส่วนตัว','น้ำดื่ม ผลไม้','ปรับเส้นทางเองได้'],img:'trip-longtail.jpg',px:32004714,c:'c-mint',tag:'ราคาต่อลำ',alt:'เรือหางยาววิ่งในทะเลหน้าเกาะหินปูน'},
+ {id:'speedboat',cat:['private','snorkel'],pier:'phuket',pierN:'ท่าเรือรัษฎา ภูเก็ต',name:'เหมาสปีดโบ๊ตพีพี ส่วนตัว',boat:'สปีดโบ๊ต 2 เครื่อง',time:'08:00–16:00',dur:'เต็มวัน',boatP:18900,maxB:10,slots:[['08:00','รอบเช้า'],['09:30','รอบสาย']],inc:['เลือกเกาะเองได้','อาหารกลางวันซีฟู้ด','รถรับ-ส่ง','ประกันอุบัติเหตุ'],img:'trip-speedboat.jpg',px:39361454,c:'c-white',tag:'ราคาต่อลำ',big:true,alt:'สปีดโบ๊ตจอดใต้หน้าผาหินปูนสูง'}
+];
+const PICK={phuket:[['ป่าตอง / กะตะ / กะรน',0],['ในยาง / สนามบิน / บางเทา',200],['เมืองภูเก็ต / ฉลอง',100],['มาเองที่ท่าเรือ',0]],krabi:[['อ่าวนาง / หาดนพรัตน์',0],['เมืองกระบี่',100],['คลองม่วง / ทับแขก',200],['มาเองที่ท่าเรือ',0]]};
+const TH_M=['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
+const TH_MS=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+const TH_D=['อา','จ','อ','พ','พฤ','ศ','ส'];
+const fmt=n=>n.toLocaleString('en-US');
+const $=s=>document.querySelector(s);
+const ico=(id,c='i')=>`<svg class="${c}"><use href="#i-${id}"/></svg>`;
+const isP=t=>!!t.boatP;
+
+/* marquee */
+const isl=['เกาะพีพีดอน','อ่าวมาหยา','เกาะไข่','เกาะราชาใหญ่','ทะเลแหวก','เกาะปอดะ','เกาะห้อง','ถ้ำลอด','ไร่เลย์','ถ้ำพระนาง','เกาะไก่','อ่าวปิเละ'];
+$('#mq').innerHTML=[...isl,...isl].map(x=>`<span>${x}</span>`).join('');
+
+/* trip cards */
+$('#tripGrid').innerHTML=TRIPS.map(t=>`
+<article class="trip ${t.c}${t.big?' big':''}" data-cat="${t.cat.join(' ')}" data-pier="${t.pier}">
+  <div class="tp"><!-- pexels ${t.px} --><img src="img/${t.img}" alt="${t.alt}" loading="lazy"><span class="tag">${t.tag}</span><span class="tag r">${t.pier=='phuket'?'ภูเก็ต':'กระบี่'}</span></div>
+  <div class="tb">
+    <span class="pier">${ico('pin')}${t.pierN}</span>
+    <h3>${t.name}</h3>
+    <div class="meta"><span>${ico('clock')}${t.time}</span><span>${ico('boat')}${t.boat}</span><span>${ico('users')}${isP(t)?'สูงสุด '+t.maxB+' คน/ลำ':'ไม่เกิน '+t.max+' คน'}</span></div>
+    <ul class="inc">${t.inc.map(i=>`<li>${ico('check')}${i}</li>`).join('')}</ul>
+    <div class="price">
+      <div>${isP(t)?`<small>เหมาลำ ${t.dur}</small><b class="num">${fmt(t.boatP)} ฿</b><div class="kid">ต่อลำ ไม่คิดรายหัว</div>`:`<small>ผู้ใหญ่ · ${t.dur}</small><b class="num">${fmt(t.ad)} ฿</b><div class="kid">เด็ก ${fmt(t.kd)} ฿</div>`}</div>
+      <a href="#book" class="btn btn-ink btn-sm" data-book="${t.id}">จองเลย</a>
+    </div>
+  </div>
+</article>`).join('')+'<p class="empty" id="empty">ยังไม่มีทริปประเภทนี้จากท่าเรือที่เลือก ลองเปลี่ยนท่าเรือดูนะ</p>';
+
+let fCat='all',fPier='all';
+function applyF(){let n=0;document.querySelectorAll('.trip').forEach(el=>{const ok=(fCat=='all'||el.dataset.cat.split(' ').includes(fCat))&&(fPier=='all'||el.dataset.pier==fPier);el.classList.toggle('hide',!ok);if(ok)n++});$('#empty').style.display=n?'none':'block'}
+document.querySelectorAll('#chips .chip').forEach(b=>b.onclick=()=>{fCat=b.dataset.f;document.querySelectorAll('#chips .chip').forEach(x=>x.setAttribute('aria-pressed',x===b));applyF()});
+$('#pierF').onchange=e=>{fPier=e.target.value;applyF()};
+document.querySelectorAll('[data-fl]').forEach(a=>a.addEventListener('click',()=>{document.querySelector(`#chips .chip[data-f="${a.dataset.fl}"]`).click()}));
+
+/* booking state */
+const S={trip:TRIPS[0],y:2027,m:0,date:null,slot:null,ad:2,kd:0};
+function seats(t,d){ // deterministic availability
+  const k=(d.getDate()*7+d.getMonth()*13+t.id.length*5)%17;
+  if(d.getDay()===3&&d.getDate()%3===0) return 0;
+  const cap=isP(t)?3:t.max;
+  return isP(t)?(k%4==0?0:Math.min(cap,1+k%3)):(k<2?0:k<5?2+k:Math.min(cap,6+k));
+}
+function tpick(){
+  const sw={'c-sea':'#0AA5A0','c-sun':'#FFD23F','c-coral':'#FF6B57','c-pink':'#FFE4EA','c-ink':'#10253A','c-mint':'#9BE3C4','c-white':'#fff'};
+  $('#tpick').innerHTML=TRIPS.map(t=>`<button type="button" data-id="${t.id}" aria-pressed="${t===S.trip}"><span class="sw" style="background:${sw[t.c]}"></span><span>${t.name}<small>${isP(t)?fmt(t.boatP)+' ฿/ลำ':fmt(t.ad)+' ฿/คน'} · ${t.pier=='phuket'?'ภูเก็ต':'กระบี่'}</small></span></button>`).join('');
+  $('#tpick').querySelectorAll('button').forEach(b=>b.onclick=()=>setTrip(b.dataset.id));
+}
+function setTrip(id){
+  S.trip=TRIPS.find(t=>t.id===id);S.slot=null;
+  if(S.date&&!seats(S.trip,S.date))S.date=null;
+  const pk=PICK[S.trip.pier];$('#pick').innerHTML=pk.map((p,i)=>`<option value="${i}">${p[0]} ${p[1]?'(+'+p[1]+' ฿/คน)':'(ฟรี)'}</option>`).join('');
+  if(isP(S.trip)){$('#pAdultL').textContent='ทุกช่วงอายุ';$('#pKidL').textContent='ต่ำกว่า 12 ปี'}else{$('#pAdultL').textContent='12 ปีขึ้นไป';$('#pKidL').textContent='4–11 ปี'}
+  tpick();cal();slots();calc();
+}
+function cal(){
+  const {y,m}=S;$('#calTitle').textContent=TH_M[m]+' '+(y+543);
+  $('#calPrev').disabled=(y===2027&&m===0);$('#calNext').disabled=(y===2027&&m===3);
+  const first=new Date(y,m,1).getDay(),days=new Date(y,m+1,0).getDate();
+  let h=TH_D.map(d=>`<span class="dw">${d}</span>`).join('');
+  for(let i=0;i<first;i++)h+='<span></span>';
+  for(let d=1;d<=days;d++){const dt=new Date(y,m,d),s=seats(S.trip,dt),sel=S.date&&+S.date===+dt;
+    h+=`<button type="button" data-d="${d}" ${s?'':'disabled'} aria-pressed="${!!sel}" class="${s&&s<=(isP(S.trip)?1:6)?'low':''}" aria-label="${d} ${TH_M[m]} ${y+543} ${s?'ว่าง '+s+(isP(S.trip)?' ลำ':' ที่'):'เต็ม'}">${d}<small>${s?(isP(S.trip)?s+' ลำ':'ว่าง '+s):'เต็ม'}</small></button>`}
+  $('#cal').innerHTML=h;
+  $('#cal').querySelectorAll('button').forEach(b=>b.onclick=()=>{S.date=new Date(S.y,S.m,+b.dataset.d);cal();calc()});
+}
+$('#calPrev').onclick=()=>{S.m--;cal()};$('#calNext').onclick=()=>{S.m++;cal()};
+function slots(){
+  $('#slots').innerHTML=S.trip.slots.map((s,i)=>`<button type="button" data-i="${i}" aria-pressed="${S.slot===i}"><b>${s[0]}</b>${s[1]}</button>`).join('');
+  $('#slots').querySelectorAll('button').forEach(b=>b.onclick=()=>{S.slot=+b.dataset.i;slots();calc()});
+}
+document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{const k=b.dataset.s;S[k]=Math.max(k==='ad'?1:0,Math.min(isP(S.trip)?S.trip.maxB:20,S[k]+ +b.dataset.d));calc()});
+['pick','adGo','adFin','adPhoto'].forEach(id=>$('#'+id).onchange=calc);
+let TOTAL=0,DEP=0,ROWS=[];
+function calc(){
+  const t=S.trip;
+  if(isP(t)&&S.ad+S.kd>t.maxB){S.kd=Math.max(0,t.maxB-S.ad)}
+  $('#ad').textContent=S.ad;$('#kd').textContent=S.kd;
+  const pax=S.ad+S.kd,pk=PICK[t.pier][+$('#pick').value||0];
+  ROWS=[];
+  if(isP(t)){ROWS.push(['เหมาลำ '+t.boat,t.boatP]);$('#paxNote').textContent=`ลำนี้นั่งได้สูงสุด ${t.maxB} คน ตอนนี้ ${pax} คน · เฉลี่ย ${fmt(Math.round(t.boatP/pax))} ฿/คน`}
+  else{ROWS.push([`ผู้ใหญ่ ${S.ad} × ${fmt(t.ad)}`,S.ad*t.ad]);if(S.kd)ROWS.push([`เด็ก ${S.kd} × ${fmt(t.kd)}`,S.kd*t.kd]);$('#paxNote').textContent='เด็กต่ำกว่า 4 ปีไม่ต้องจอง แจ้งในหมายเหตุได้เลย'}
+  if(pk[1])ROWS.push([`รถรับ ${pk[0].split(' /')[0]} ${pax} × ${pk[1]}`,pk[1]*pax]);
+  if($('#adGo').checked)ROWS.push(['GoPro',350]);
+  if($('#adFin').checked)ROWS.push([`ตีนกบ ${pax} × 150`,150*pax]);
+  if($('#adPhoto').checked)ROWS.push(['ช่างภาพตามทริป',900]);
+  TOTAL=ROWS.reduce((a,r)=>a+r[1],0);DEP=Math.ceil(TOTAL*.3/10)*10;
+  $('#sTitle').textContent=t.name;
+  $('#sSub').textContent=(S.date?`${S.date.getDate()} ${TH_MS[S.date.getMonth()]} ${S.date.getFullYear()+543}`:'ยังไม่เลือกวัน')+' · '+(S.slot!=null?'รอบ '+t.slots[S.slot][0]:'ยังไม่เลือกรอบ')+' · '+t.pierN;
+  $('#sPic').src='img/'+t.img;$('#sPic').alt=t.alt;
+  $('#sRows').innerHTML=ROWS.map(r=>`<div><span>${r[0]}</span><span>${fmt(r[1])} ฿</span></div>`).join('')+`<div class="tt"><span>รวมทั้งหมด</span><b>${fmt(TOTAL)} ฿</b></div>`;
+  $('#sDep').textContent=fmt(DEP)+' ฿';
+  $('.mbar div').innerHTML=`ยอดรวม<b>${fmt(TOTAL)} ฿</b>มัดจำ ${fmt(DEP)} ฿`;
+}
+/* pseudo QR */
+(function(){let h='<rect width="29" height="29" fill="#fff"/>';let seed=7;const r=()=>(seed=(seed*9301+49297)%233280)/233280;
+ const fin=(x,y)=>`<rect x="${x}" y="${y}" width="7" height="7" fill="#10253A"/><rect x="${x+1}" y="${y+1}" width="5" height="5" fill="#fff"/><rect x="${x+2}" y="${y+2}" width="3" height="3" fill="#10253A"/>`;
+ for(let y=1;y<28;y++)for(let x=1;x<28;x++){if((x<9&&y<9)||(x>19&&y<9)||(x<9&&y>19))continue;if(r()>.52)h+=`<rect x="${x}" y="${y}" width="1" height="1" fill="#10253A"/>`}
+ h+=fin(1,1)+fin(21,1)+fin(1,21);$('#qr').innerHTML=h})();
+
+/* entry points */
+document.addEventListener('click',e=>{const a=e.target.closest('[data-book]');if(a)setTrip(a.dataset.book)});
+const qsT=$('#qsTrip');qsT.innerHTML=TRIPS.map(t=>`<option value="${t.id}">${t.name}</option>`).join('');
+const qsD=$('#qsDate');for(let i=0;i<20;i++){const d=new Date(2027,0,3+i);qsD.innerHTML+=`<option value="${+d}">${['อา.','จ.','อ.','พ.','พฤ.','ศ.','ส.'][d.getDay()]} ${d.getDate()} ${TH_MS[d.getMonth()]}</option>`}
+$('#qs').onsubmit=e=>{e.preventDefault();S.ad=+$('#qsAdult').value;S.kd=0;setTrip(qsT.value);const d=new Date(+qsD.value);S.y=d.getFullYear();S.m=d.getMonth();if(seats(S.trip,d))S.date=d;cal();calc();$('#book').scrollIntoView({behavior:'smooth'})};
+
+$('#bkForm').onsubmit=e=>{e.preventDefault();
+  const nm=$('#nm').value.trim(),tel=$('#tel').value.replace(/\D/g,'');
+  const e1=!nm||tel.length<9,e2=!S.date||S.slot==null;
+  $('#err1').style.display=e1?'block':'none';$('#err2').style.display=e2?'block':'none';
+  if(e2){$('#cal').scrollIntoView({behavior:'smooth',block:'center'});return}
+  if(e1){$('#nm').focus();return}
+  const t=S.trip,pk=PICK[t.pier][+$('#pick').value],ref='KL-'+(2700+Math.floor(Math.random()*900));
+  const adds=[$('#adGo').checked&&'GoPro',$('#adFin').checked&&'ตีนกบ',$('#adPhoto').checked&&'ช่างภาพ'].filter(Boolean);
+  $('#lmsg').textContent=`[จองใหม่] ${ref}
+ทริป: ${t.name}
+วันที่: ${S.date.getDate()} ${TH_MS[S.date.getMonth()]} ${S.date.getFullYear()+543} รอบ ${t.slots[S.slot][0]}
+ผู้ใหญ่ ${S.ad} / เด็ก ${S.kd}
+รับที่: ${pk[0]}${$('#htl').value?' · '+$('#htl').value:''}
+เสริม: ${adds.join(', ')||'-'}
+ลูกค้า: ${nm} ${$('#tel').value}${$('#lid').value?' (LINE '+$('#lid').value+')':''}
+หมายเหตุ: ${$('#rem').value||'-'}
+ยอดรวม ${fmt(TOTAL)} ฿ · รอมัดจำพร้อมเพย์ ${fmt(DEP)} ฿`;
+  const n=new Date();$('#ltime').textContent='ส่งเมื่อ '+String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0');
+  $('#mTitle').textContent='รับคำขอจองแล้ว เลขที่ '+ref;
+  $('#modal').classList.add('open');$('#mClose').focus();
+};
+$('#mClose').onclick=()=>$('#modal').classList.remove('open');
+$('#modal').onclick=e=>{if(e.target.id==='modal')$('#modal').classList.remove('open')};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#modal').classList.remove('open')});
+document.querySelectorAll('[data-line]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();
+  $('#lmsg').textContent='สวัสดีค่ะ สนใจทริปเกาะ อยากสอบถามรายละเอียดค่ะ\n\n(ตัวอย่าง: ในเว็บจริงปุ่มนี้จะเปิดแชท LINE OA ของร้าน พร้อมข้อความนี้ให้ลูกค้ากดส่ง)';
+  $('#mTitle').textContent='เปิดแชท LINE (ตัวอย่าง)';$('#ltime').textContent='';$('#modal').classList.add('open')}));
+
+/* sea report */
+const SEA={phuket:{k:[['คลื่น','0.5–1 ม.'],['ลม','12 กม./ชม.'],['น้ำทะเล','29°C'],['ความใส','12–18 ม.']],w:[['g','0.5'],['g','0.6'],['g','0.8'],['y','1.2'],['g','0.7'],['g','0.5'],['g','0.6']]},
+         krabi:{k:[['คลื่น','0.3–0.8 ม.'],['ลม','9 กม./ชม.'],['น้ำทะเล','29°C'],['ความใส','8–12 ม.']],w:[['g','0.4'],['g','0.5'],['g','0.6'],['g','0.9'],['g','0.6'],['y','1.1'],['g','0.5']]}};
+function sea(z){const d=SEA[z];$('#kpi').innerHTML=d.k.map(k=>`<div>${k[0]}<b>${k[1]}</b></div>`).join('');
+  $('#week').innerHTML=d.w.map((w,i)=>{const dt=new Date(2027,0,4+i);return `<div>${['อา','จ','อ','พ','พฤ','ศ','ส'][dt.getDay()]}<b>${dt.getDate()}</b><span class="flag f-${w[0]}"></span><br>${w[1]} ม.</div>`}).join('')}
+document.querySelectorAll('.tabs2 button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs2 button').forEach(x=>x.setAttribute('aria-pressed',x===b));sea(b.dataset.z)});sea('phuket');
+const VIS=[18,20,20,16,9,6,5,5,6,7,12,16],SC=['s','s','s','s','m','r','r','r','r','m','m','s'],COL={s:'var(--sun)',m:'var(--mint)',r:'var(--coral)'};
+$('#bars').innerHTML=VIS.map((v,i)=>`<div title="${TH_MS[i]} ความใส ~${v} ม."><span class="num" style="font-size:11px">${v}</span><i style="height:${v/20*100}%;background:${COL[SC[i]]}"></i>${TH_MS[i].replace('.','').slice(0,3)}</div>`).join('');
+
+/* reviews */
+const RV=[['ฝน','พีพี–มาหยา–เกาะไข่','#FF6B57','น้ำใสจนเห็นปลาจากบนเรือ ไกด์พี่บอลคอยนับคนทุกจุด ลูกสาว 7 ขวบเมาเรือนิดหน่อย มียาดมยาแก้เมาให้ตลอด'],
+['บอส','ดำน้ำตื้นเกาะราชาใหญ่','#0AA5A0','ไปมาหลายเจ้า อันนี้คนไม่แน่นเรือ จุดดำน้ำจุดที่สองปลาเยอะมาก ข้าวกลางวันอร่อยเกินคาด'],
+['เมย์','ซันเซ็ต 7 เกาะ','#FFD23F','แพลงก์ตอนเรืองแสงตอนค่ำคือไฮไลต์ ถ่ายรูปไม่ติดแต่จำไปตลอด บาร์บีคิวบนหาดได้บรรยากาศมาก'],
+['พี่ต้น','เหมาสปีดโบ๊ตส่วนตัว','#10253A','มากัน 9 คน เหมาลำเฉลี่ยแล้วถูกกว่าซื้อรายคน ขอให้ไปเกาะไข่ก่อนคนเยอะก็จัดให้ ยืดหยุ่นมาก'],
+['แพร','พายคายัคถ้ำ อ่าวพังงา','#FF9EB0','ไม่ต้องพายเองเลย มีฝีพายพาลอดถ้ำ เด็กๆ ชอบมาก ไปช่วงกรกฎาก็ทะเลเรียบดี'],
+['จูน','4 เกาะ ทะเลแหวก','#9BE3C4','ราคาน่ารัก จองในเว็บเห็นราคาครบ มัดจำพร้อมเพย์แล้วได้ใบยืนยันใน LINE ไม่ถึง 20 นาที'],
+['โอ๊ต','เหมาหางยาว ไร่เลย์','#0AA5A0','รอบซันเซ็ตสวยมาก คนขับรู้จุดถ่ายรูปที่ไม่มีคน ได้รูปไปลงไอจีเพียบ'],
+['นุ่น','พีพี–มาหยา–เกาะไข่','#FFD23F','วันนั้นคลื่นแรง ทีมงานทักมาตอนเช้าให้เลือกเลื่อนวันฟรี เลื่อนไปอีกสองวันทะเลเรียบกริบ ประทับใจการดูแล']];
+const st='<div class="stars">'+'<svg><use href="#i-star"/></svg>'.repeat(5)+'</div>';
+$('#revs').innerHTML=RV.map(r=>`<div class="rv rv-in">${st}<q>${r[3]}</q><div class="who"><span class="av" style="background:${r[2]};color:${['#10253A','#0AA5A0','#FF6B57'].includes(r[2])?'#fff':'#10253A'}">${r[0].replace('พี่','').charAt(0)}</span><span><b>${r[0]}</b><small>${r[1]}</small></span></div></div>`).join('');
+
+/* faq */
+const FQ=[['ถ้าวันเดินทางคลื่นแรง เรือไม่ออก ทำยังไง?','ถ้ากรมอุตุฯ หรือกรมเจ้าท่าประกาศห้ามเรือออก เราแจ้งใน LINE ก่อน 06:00 ของวันเดินทาง เลือกได้ว่าจะเลื่อนวันฟรี หรือรับเงินคืนเต็มจำนวนภายใน 7 วันทำการ'],
+['ยกเลิกเองได้ไหม คืนมัดจำเท่าไหร่?','ยกเลิกก่อนเดินทาง 72 ชั่วโมง คืนมัดจำเต็มจำนวน ภายใน 24–72 ชั่วโมง คืน 50% น้อยกว่า 24 ชั่วโมงขอสงวนสิทธิ์ไม่คืน แต่เลื่อนวันได้ 1 ครั้ง'],
+['ว่ายน้ำไม่เป็น ไปดำน้ำตื้นได้ไหม?','ได้ ทุกคนใส่ชูชีพตอนลงน้ำ และมีห่วงยางให้เกาะ ไกด์ลงน้ำด้วยในอัตรา 1 ต่อ 10 คน ถ้าไม่สะดวกลงน้ำ นั่งชมจากบนเรือได้'],
+['ค่าอุทยานรวมในราคาหรือยัง?','ยังไม่รวม ชำระหน้างานตามประกาศกรมอุทยานแห่งชาติฯ คนไทยผู้ใหญ่ประมาณ 40–80 บาท เด็กประมาณ 20–40 บาท แล้วแต่อุทยาน'],
+['พาเด็กเล็กหรือคนท้องไปได้ไหม?','เด็กต่ำกว่า 4 ปีไปได้ฟรี มีชูชีพไซซ์เด็ก แนะนำทริปเรือหางยาวหรือคายัคที่คลื่นน้อยกว่า ส่วนคุณแม่ตั้งครรภ์และผู้มีโรคหัวใจไม่แนะนำสปีดโบ๊ตค่ะ'],
+['ต้องเตรียมอะไรไปบ้าง?','ชุดว่ายน้ำ ผ้าเช็ดตัว ครีมกันแดดแบบ reef-safe เงินสดสำหรับค่าอุทยาน และถุงกันน้ำสำหรับมือถือ (มีขายบนเรือ 80 บาท)']];
+$('#faqs').innerHTML=FQ.map((f,i)=>`<div class="qa"><button type="button" aria-expanded="${i===0}" aria-controls="a${i}">${f[0]}<span class="pl"><svg class="i" viewBox="0 0 24 24" style="width:16px;height:16px"><path d="M12 5v14M5 12h14"/></svg></span></button><div class="ans" id="a${i}"><div><p>${f[1]}</p></div></div></div>`).join('');
+document.querySelectorAll('.qa button').forEach(b=>b.onclick=()=>b.setAttribute('aria-expanded',b.getAttribute('aria-expanded')!=='true'));
+
+/* nav */
+$('#burger').onclick=()=>{const o=$('#mnav').classList.toggle('open');$('#burger').setAttribute('aria-expanded',o)};
+document.querySelectorAll('#mnav a').forEach(a=>a.onclick=()=>{$('#mnav').classList.remove('open');$('#burger').setAttribute('aria-expanded',false)});
+
+/* reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv-in').forEach(el=>io.observe(el));
+
+setTrip('phiphi');
+</script>
+</body>
+</html>

@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DAORUNG Artist Academy · สถาบันฝึกศิลปิน ร้อง เต้น แร็ป</title>
+<meta name="description" content="สถาบันฝึกศิลปิน คอร์สร้องเพลง เต้น แร็ป และออดิชั่นเด็กฝึก (เว็บไซต์ตัวอย่าง ข้อมูลสมมติ)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;400;500;600;700;800&family=Kanit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--g:#bfbfbf;--ease:cubic-bezier(.2,.75,.25,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font-family:"Montserrat","Kanit",sans-serif;font-weight:300;line-height:1.9;color:#fff;background:#000;font-size:16px;overflow-x:clip}
+img,video{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+ul{list-style:none}
+.wrap{max-width:1320px;margin:0 auto;padding:0 72px}
+.th{font-family:"Kanit",sans-serif}
+:focus-visible{outline:2px solid #fff;outline-offset:3px}
+
+.demo{position:relative;z-index:90;background:#1b1b1b;color:#a9a9a9;font-family:"Kanit",sans-serif;font-size:13px;text-align:center;height:32px;line-height:32px;padding:0 14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-bottom:1px solid #262626}
+.demo b{color:#fff;font-weight:500}
+
+/* header */
+header{position:fixed;left:0;right:0;top:32px;z-index:60;transition:background .45s,top .3s}
+header.solid{top:0;background:rgba(0,0,0,.94);backdrop-filter:blur(8px)}
+.nav{display:flex;align-items:center;height:88px;gap:40px;transition:height .3s}
+header.solid .nav{height:70px}
+.logo{display:flex;align-items:center;gap:10px;line-height:1}
+.logo svg{width:42px;height:42px}
+.logo span{display:flex;flex-direction:column;font-weight:800;font-size:15px;letter-spacing:.14em}
+.logo small{font-weight:500;font-size:8.5px;letter-spacing:.32em;color:var(--g);margin-top:4px}
+.menu{display:flex;gap:28px;font-size:13.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;flex:1}
+.menu>li{position:relative}
+.menu a{display:block;padding:8px 0;position:relative}
+.menu>li>a::after{content:"";position:absolute;left:0;right:100%;bottom:2px;height:1.5px;background:#fff;transition:right .35s var(--ease)}
+.menu>li>a:hover::after{right:0}
+.menu .dd>a{padding-right:16px}
+.menu .dd>a::before{content:"";position:absolute;right:0;top:50%;width:6px;height:6px;border-right:1.5px solid #fff;border-bottom:1.5px solid #fff;transform:translateY(-70%) rotate(45deg)}
+.menu .sub{position:absolute;left:-18px;top:100%;min-width:230px;background:#111;border:1px solid #2a2a2a;padding:10px 0;opacity:0;visibility:hidden;transform:translateY(8px);transition:.3s}
+.menu .dd:hover .sub,.menu .dd:focus-within .sub{opacity:1;visibility:visible;transform:none}
+.menu .sub a{padding:8px 18px;text-transform:none;font-weight:500;letter-spacing:0}
+.menu .sub a:hover{background:#1f1f1f}
+.soc{display:flex;gap:8px}
+.soc a{width:30px;height:30px;border:1px solid rgba(255,255,255,.8);border-radius:50%;display:grid;place-items:center;transition:.3s}
+.soc a:hover{background:#fff;color:#000}
+.soc svg{width:14px;height:14px}
+.burger{display:none;width:40px;height:40px;position:relative;margin-left:auto}
+.burger i{position:absolute;left:8px;right:8px;height:1.5px;background:#fff}
+.burger i:nth-child(1){top:13px}.burger i:nth-child(2){top:19px;left:16px}.burger i:nth-child(3){top:25px}
+
+.oc{position:fixed;inset:0;z-index:95;background:rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:opacity .35s}
+.oc.open{opacity:1;pointer-events:auto}
+.oc aside{position:absolute;right:0;top:0;bottom:0;width:min(380px,86vw);background:#0d0d0d;border-left:1px solid #222;padding:28px 30px;transform:translateX(100%);transition:transform .45s var(--ease);display:flex;flex-direction:column;overflow-y:auto}
+.oc.open aside{transform:none}
+.oc .x{align-self:flex-end;width:40px;height:40px;font-size:30px;line-height:1}
+.oc nav a{display:block;font-weight:700;font-size:20px;letter-spacing:.04em;text-transform:uppercase;padding:13px 0;border-bottom:1px solid #222}
+.oc nav a.s{font-size:15px;font-weight:500;text-transform:none;padding:8px 0 8px 16px;color:var(--g);border:0}
+.oc .soc{margin-top:28px}
+
+/* hero slider */
+.hero{position:relative;height:100svh;min-height:620px;max-height:1000px;overflow:hidden;background:#000}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity 1.2s ease;pointer-events:none}
+.slide.on{opacity:1;pointer-events:auto}
+.slide video,.slide>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05)}
+.slide.on>img{animation:kb 9s linear forwards}
+@keyframes kb{from{transform:scale(1.08)}to{transform:scale(1)}}
+.slide::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.6) 0%,rgba(0,0,0,.15) 35%,rgba(0,0,0,.3) 60%,rgba(0,0,0,.88) 100%)}
+.cap{position:absolute;left:0;right:0;bottom:14%;z-index:3}
+.cap .k{font-size:14px;font-weight:600;letter-spacing:.3em;color:#eee;text-shadow:0 1px 12px rgba(0,0,0,.6)}
+.cap h1,.cap h2{font-size:clamp(46px,7vw,100px);font-weight:700;line-height:1.02;letter-spacing:-.01em;text-transform:uppercase;margin:10px 0 18px}
+.cap p{font-family:"Kanit";font-weight:300;font-size:19px;max-width:600px;color:#e6e6e6}
+.cap .k,.cap h1,.cap h2,.cap p,.cap .btns{opacity:0;transform:translateY(30px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.slide.on .cap .k{opacity:1;transform:none;transition-delay:.35s}
+.slide.on .cap h1,.slide.on .cap h2{opacity:1;transform:none;transition-delay:.5s}
+.slide.on .cap p{opacity:1;transform:none;transition-delay:.7s}
+.slide.on .cap .btns{opacity:1;transform:none;transition-delay:.85s}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{min-width:170px;height:46px;padding:0 32px;border-radius:50px;display:inline-flex;align-items:center;justify-content:center;gap:10px;font-weight:700;font-size:13.5px;letter-spacing:.06em;transition:.4s;white-space:nowrap;font-family:"Montserrat","Kanit"}
+.btn.w{background:#fff;color:#000}.btn.w:hover{background:var(--g)}
+.btn.o{border:1.5px solid #fff;color:#fff}.btn.o:hover{background:#fff;color:#000}
+.btn.k{background:#000;color:#fff}.btn.k:hover{background:#333}
+.btn.gy{background:#e4e4e4;color:#000}.btn.gy:hover{background:#000;color:#fff}
+.dots{position:absolute;right:72px;bottom:14%;z-index:4;display:flex;flex-direction:column;gap:14px;align-items:flex-end}
+.dots button{display:flex;align-items:center;gap:12px;font-size:12px;font-weight:600;letter-spacing:.14em;color:rgba(255,255,255,.5);height:24px}
+.dots button i{width:28px;height:1.5px;background:currentColor;transition:width .4s}
+.dots button.on{color:#fff}.dots button.on i{width:64px}
+.scrl{position:absolute;left:50%;bottom:26px;z-index:4;transform:translateX(-50%);font-size:10px;font-weight:600;letter-spacing:.3em;display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--g)}
+.scrl i{width:1px;height:40px;background:linear-gradient(#fff,transparent);animation:sl 2s infinite}
+@keyframes sl{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(40px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.d1{transition-delay:.12s}.d2{transition-delay:.24s}.d3{transition-delay:.36s}
+
+.th-h{font-size:2.1rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;line-height:1.25}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.3em;color:var(--g);text-transform:uppercase}
+
+/* ticker */
+.tick{border-top:1px solid #222;border-bottom:1px solid #222;overflow:hidden;background:#000;padding:16px 0}
+.tick div{display:flex;gap:50px;width:max-content;animation:mq 38s linear infinite}
+.tick span{font-size:22px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;display:flex;align-items:center;gap:50px}
+.tick span::after{content:"";width:10px;height:10px;background:#fff;transform:rotate(45deg)}
+.tick span:nth-child(even){color:transparent;-webkit-text-stroke:1px #fff}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* about */
+.about{position:relative;background:#000;overflow:hidden}
+.about .side{position:absolute;top:0;bottom:0;width:34%;background:url(img/about.jpg) center/cover;filter:grayscale(1) brightness(.5)} /* pexels 13008610 */
+.about .side.l{left:0;background-position:22% center;-webkit-mask:linear-gradient(90deg,#000 10%,transparent);mask:linear-gradient(90deg,#000 10%,transparent)}
+.about .side.r{right:0;background-position:88% center;-webkit-mask:linear-gradient(270deg,#000 10%,transparent);mask:linear-gradient(270deg,#000 10%,transparent)}
+.about .box{position:relative;z-index:2;max-width:840px;margin:0 auto;padding:110px 24px 120px}
+.about h2{font-size:2.1rem;font-weight:700;letter-spacing:1px;margin-bottom:22px;text-transform:uppercase;line-height:1.25}
+.about p{font-family:"Kanit";font-size:18px;color:#e9e9e9;margin-bottom:10px}
+.div2{display:grid;grid-template-columns:1fr 1fr;gap:36px;margin:30px 0 26px;padding:30px 0;border-top:1px solid #333;border-bottom:1px solid #333}
+.div2 h3{font-size:15px;font-weight:700;letter-spacing:.24em;margin-bottom:10px}
+.div2 li{font-family:"Kanit";font-size:16px;color:#d7d7d7;padding-left:20px;position:relative;margin-bottom:6px;line-height:1.7}
+.div2 li::before{content:"";position:absolute;left:0;top:11px;width:6px;height:6px;border-radius:50%;background:#fff}
+.stats{display:flex;gap:46px;flex-wrap:wrap;margin-top:34px}
+.stats b{display:block;font-size:44px;font-weight:700;line-height:1}
+.stats span{font-family:"Kanit";font-size:14px;color:var(--g)}
+
+/* 4 points */
+.pts{background:#000;padding:100px 0 120px}
+.phd{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:34px}
+.phd .t{font-size:clamp(30px,3.4vw,46px);font-weight:700;line-height:1.2;text-transform:uppercase}
+.phd p{font-family:"Kanit";color:var(--g);font-size:17px}
+.pg{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.pc{border:1px solid #9a9a9a;padding:16px 18px 26px;position:relative;transition:background .4s,border-color .4s;overflow:hidden}
+.pc:hover{background:#111;border-color:#fff}
+.pc .n{font-size:120px;font-weight:200;line-height:1;color:transparent;-webkit-text-stroke:1.5px #fff;margin:-4px 0 0 -30px;letter-spacing:-.04em}
+.pc .ar{position:absolute;right:18px;top:18px;width:28px;height:28px;transition:transform .4s}
+.pc:hover .ar{transform:translate(4px,-4px)}
+.pc h3{font-size:1.15rem;font-weight:700;text-transform:uppercase;line-height:1.3;margin-top:18px}
+.pc h3 small{display:block;font-family:"Kanit";font-weight:400;font-size:14px;color:var(--g);text-transform:none;margin-top:4px}
+.pc hr{border:0;border-top:1px solid #333;margin:14px 0}
+.pc p{font-family:"Kanit";font-size:14.5px;line-height:1.75;color:#d5d5d5}
+
+/* courses (white) */
+.courses{background:#fff;color:#000}
+.chd{background:#4a4a4a url(img/s1.jpg) center 70%/cover;position:relative;padding:110px 0 0;color:#fff} /* pexels 33625502 */
+.chd::before{content:"";position:absolute;inset:0;background:rgba(30,30,30,.74)}
+.chd .wrap{position:relative}
+.chd h2{font-size:clamp(40px,4.6vw,64px);font-weight:500;line-height:1.05;text-transform:uppercase}
+.chd p{font-family:"Kanit";font-size:17px;color:#ddd;margin-top:10px}
+.ctabs{display:flex;margin-top:34px;border-bottom:1px solid rgba(255,255,255,.3);overflow-x:auto;scrollbar-width:none}
+.ctabs::-webkit-scrollbar{display:none}
+.ctabs button{padding:14px 26px;font-weight:700;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.6);border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap}
+.ctabs button.on{color:#fff;border-color:#fff}
+.cp{display:none;grid-template-columns:1fr 1fr;min-height:620px}
+.cp.on{display:grid;animation:fi .6s}
+@keyframes fi{from{opacity:0}to{opacity:1}}
+.cp .tx{padding:70px 72px 70px max(72px,calc((100vw - 1320px)/2 + 72px))}
+.cp h3{font-size:clamp(46px,5vw,76px);font-weight:500;line-height:1;text-transform:uppercase}
+.cp .lead{font-family:"Kanit";font-weight:500;font-size:18px;margin:16px 0 6px}
+.cp .tx>p{font-family:"Kanit";font-size:16.5px;color:#333;line-height:1.85}
+.cp dl{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #000;margin:28px 0}
+.cp dl div{padding:14px 0;border-bottom:1px solid #ddd}
+.cp dl div:nth-child(odd){padding-right:16px}
+.cp dt{font-size:11.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#777}
+.cp dd{font-family:"Kanit";font-size:16px;font-weight:500}
+.cp dd b{font-family:"Montserrat";font-size:22px;font-weight:700}
+.cp .im{position:relative;overflow:hidden;background:#ddd}
+.cp .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1);transition:filter .8s,transform 1.4s var(--ease)}
+.cp .im:hover img{filter:grayscale(0);transform:scale(1.03)}
+.cp .im figcaption{position:absolute;left:24px;bottom:22px;background:#000;color:#fff;font-size:12px;font-weight:600;letter-spacing:.14em;padding:6px 14px;text-transform:uppercase}
+.tech{background:#000 url(img/stage.jpg) center/cover;position:relative;color:#fff;text-align:center;padding:90px 0} /* pexels 36439651 */
+.tech::before{content:"";position:absolute;inset:0;background:rgba(0,0,0,.8)}
+.tech .wrap{position:relative;max-width:1060px}
+.tech h3{font-size:clamp(30px,3.6vw,52px);font-weight:800;line-height:1.1;text-transform:uppercase}
+.tech p{font-family:"Kanit";font-size:17px;color:#ddd;margin-top:16px}
+.lvls{display:grid;grid-template-columns:repeat(4,1fr);margin-top:44px;border:1px solid #444}
+.lvls div{padding:22px 18px;border-right:1px solid #444;text-align:left}
+.lvls div:last-child{border-right:0}
+.lvls b{font-size:12px;font-weight:700;letter-spacing:.2em;color:var(--g)}
+.lvls h4{font-size:19px;font-weight:700;text-transform:uppercase;margin:4px 0}
+.lvls p{font-size:14px;margin:0;color:#bbb}
+
+/* audition */
+.aud{position:relative;padding:120px 0;background:#050505;overflow:hidden}
+.aud .bg{position:absolute;right:0;top:0;bottom:0;width:46%;background:url(img/aud.jpg) center 30%/cover;filter:grayscale(1) brightness(.75);-webkit-mask:linear-gradient(90deg,transparent,#000 45%);mask:linear-gradient(90deg,transparent,#000 45%)} /* pexels 4039987 */
+.aud .wrap{position:relative}
+.aud h2{font-size:clamp(44px,6vw,92px);font-weight:800;line-height:1;text-transform:uppercase;margin:12px 0 20px}
+.aud h2 em{font-style:normal;color:transparent;-webkit-text-stroke:1.5px #fff}
+.aud .in{max-width:640px}
+.aud .in>p{font-family:"Kanit";font-size:18px;color:#ddd}
+.tl{margin:40px 0 34px;border-left:1px solid #444}
+.tl li{position:relative;padding:0 0 22px 30px}
+.tl li::before{content:"";position:absolute;left:-5px;top:9px;width:9px;height:9px;border-radius:50%;background:#000;border:1.5px solid #fff}
+.tl li.now::before{background:#fff;box-shadow:0 0 0 6px rgba(255,255,255,.15)}
+.tl b{font-family:"Kanit";font-size:16px;font-weight:500}
+.tl span{display:block;font-family:"Kanit";font-size:16px;color:#cfcfcf}
+.req{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:30px}
+.req span{font-family:"Kanit";font-size:14px;border:1px solid #555;border-radius:50px;padding:4px 14px;color:#ddd}
+.faq{display:none;margin-top:22px;font-family:"Kanit";font-size:15px;color:#cfcfcf;border-left:2px solid #fff;padding-left:16px}
+.faq.on{display:block;animation:fi .5s}
+
+/* instructors */
+.ins{background:#000;padding:120px 0}
+.ihd{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:40px}
+.ihd p{font-family:"Kanit";color:var(--g);max-width:440px;font-size:16px}
+.ig{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.ic{position:relative;cursor:pointer}
+.ic .ph{aspect-ratio:3/4;overflow:hidden;background:#111}
+.ic img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05);transition:filter .7s,transform 1.2s var(--ease)}
+.ic:hover img,.ic.open img{filter:grayscale(0);transform:scale(1.04)}
+.ic .role{font-size:11.5px;font-weight:700;letter-spacing:.2em;color:var(--g);text-transform:uppercase;margin-top:16px}
+.ic h3{font-family:"Kanit";font-size:22px;font-weight:500;line-height:1.3}
+.ic h3 span{font-family:"Montserrat";font-weight:400;font-size:14px;color:var(--g);margin-left:8px;letter-spacing:.1em}
+.ic .bio{font-family:"Kanit";font-size:14.5px;color:#cfcfcf;line-height:1.7;max-height:0;overflow:hidden;transition:max-height .5s var(--ease)}
+.ic.open .bio{max-height:220px}
+.ic .tg{display:inline-flex;align-items:center;gap:8px;font-family:"Kanit";font-size:14px;margin-top:4px}
+.ic .tg i{width:16px;height:16px;border:1px solid #fff;border-radius:50%;position:relative}
+.ic .tg i::before,.ic .tg i::after{content:"";position:absolute;left:3px;right:3px;top:7px;height:1px;background:#fff}
+.ic .tg i::after{transform:rotate(90deg);transition:transform .3s}
+.ic.open .tg i::after{transform:rotate(0)}
+
+/* name story */
+.icon{background:#000;padding:20px 0 110px}
+.icon .row{display:grid;grid-template-columns:300px 1fr;gap:50px;align-items:start}
+.icon .ti{font-size:2.4rem;font-weight:800;line-height:1.05;text-transform:uppercase}
+.icon .row p{font-family:"Kanit";font-size:17px;color:#dcdcdc}
+.wm{margin-top:70px;display:flex;justify-content:center;align-items:center;gap:clamp(10px,2vw,30px);position:relative}
+.wm::before{content:"";position:absolute;left:50%;top:50%;width:60%;height:140%;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(255,255,255,.16),transparent);pointer-events:none}
+.wm b{font-size:clamp(64px,13vw,200px);font-weight:800;line-height:.9;letter-spacing:-.04em;position:relative}
+.wm b.o{color:transparent;-webkit-text-stroke:2px #fff}
+.wm svg{width:clamp(60px,11vw,170px);height:auto;position:relative;animation:spin 18s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* showcase */
+.show{background:#000;padding:0 0 110px}
+.sg{display:grid;grid-template-columns:1.4fr 1fr 1fr;grid-template-rows:280px 280px;gap:14px;margin-top:36px}
+.sg figure{position:relative;overflow:hidden;background:#111}
+.sg figure:first-child{grid-row:span 2}
+.sg img{width:100%;height:100%;object-fit:cover;filter:grayscale(1);transition:filter .7s,transform 1.2s var(--ease)}
+.sg figure:hover img{filter:grayscale(0);transform:scale(1.04)}
+.sg figcaption{position:absolute;left:0;right:0;bottom:0;padding:50px 20px 16px;background:linear-gradient(transparent,rgba(0,0,0,.85))}
+.sg figcaption b{display:block;font-size:15px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.sg figcaption span{font-family:"Kanit";font-size:14px;color:#ccc}
+.nx{display:flex;align-items:center;gap:22px;margin-top:22px;padding:20px 26px;border:1px solid #444}
+.nx .dt{font-size:34px;font-weight:800;line-height:1;text-align:center}
+.nx .dt small{display:block;font-size:12px;font-weight:600;letter-spacing:.2em;color:var(--g)}
+.nx p{font-family:"Kanit";flex:1;font-size:16px;color:#ddd}
+.nx p b{font-family:"Montserrat";font-weight:700;color:#fff;letter-spacing:.04em}
+
+/* partners */
+.part{background:#000;padding:10px 0 110px;text-align:center}
+.part .eyebrow{color:#fff;font-weight:500}
+.part .note2{font-family:"Kanit";color:var(--g);font-size:15px;margin:6px 0 46px}
+.pl{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid #262626;border-left:1px solid #262626}
+.pl li{display:grid;place-items:center;height:120px;border-right:1px solid #262626;border-bottom:1px solid #262626;opacity:.8;transition:opacity .3s,background .3s;line-height:1.05}
+.pl li:hover{opacity:1;background:#0f0f0f}
+.p1{font-weight:800;font-size:20px;letter-spacing:.14em}
+.p2{font-family:Georgia,serif;font-style:italic;font-size:28px;font-weight:700}
+.p3{font-weight:300;font-size:19px;letter-spacing:.4em}
+.p4{font-weight:800;font-size:21px;border:2px solid #fff;border-radius:10px;padding:2px 10px}
+.p5{font-weight:700;font-size:17px;letter-spacing:.06em}
+.p5 small{display:block;font-weight:400;font-size:10px;letter-spacing:.5em}
+.p6{font-family:"Kanit";font-weight:600;font-size:25px}
+.p7{font-weight:200;font-size:28px}
+.p7 b{font-weight:800}
+
+/* stages */
+.bridge{background:#000;overflow:hidden}
+.bridge .th-h{font-weight:400;letter-spacing:.2em}
+.bw{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:40px;margin-top:30px}
+.bw .ph{position:relative;height:520px;overflow:hidden}
+.bw .ph img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) brightness(.9);-webkit-mask:linear-gradient(90deg,#000 60%,transparent);mask:linear-gradient(90deg,#000 60%,transparent)}
+.cities{padding-right:72px}
+.cities li{display:flex;align-items:center;gap:22px;padding:8px 0}
+.cities .cd{width:100px;height:62px;border:1.5px solid #fff;display:grid;place-items:center;font-size:20px;font-weight:700;letter-spacing:.1em;flex:none}
+.cities li:first-child .cd{background:#fff;color:#000}
+.cities h4{font-size:clamp(32px,3.4vw,52px);font-weight:800;line-height:1;text-transform:uppercase}
+.cities h4 small{display:block;font-family:"Kanit";font-size:14px;font-weight:400;color:var(--g);text-transform:none;margin-top:6px}
+
+/* contact */
+.ct{background:#fff;color:#000;padding:110px 0}
+.cg{display:grid;grid-template-columns:.9fr 1.1fr;gap:70px}
+.ct h2{font-size:clamp(40px,4.4vw,64px);font-weight:500;line-height:1;text-transform:uppercase}
+.ct .ld{font-family:"Kanit";font-size:17px;color:#444;margin:16px 0 30px}
+.ci li{display:flex;gap:16px;padding:16px 0;border-top:1px solid #ddd}
+.ci li:last-child{border-bottom:1px solid #ddd}
+.ci svg{width:22px;height:22px;flex:none;margin-top:3px}
+.ci b{display:block;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#777}
+.ci span{font-family:"Kanit";font-size:16px}
+form{background:#f3f3f3;padding:40px}
+.ft{display:flex;gap:6px;margin-bottom:24px;background:#e3e3e3;border-radius:50px;padding:4px}
+.ft button{flex:1;min-height:40px;border-radius:50px;font-family:"Kanit";font-weight:500;font-size:15px;padding:0 10px}
+.ft button.on{background:#000;color:#fff}
+.fr{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.f{margin-bottom:16px}
+.f>label,.f .lb{display:block;font-family:"Kanit";font-size:14px;font-weight:500;margin-bottom:6px}
+.f input,.f select,.f textarea{width:100%;height:48px;border:1px solid #c9c9c9;background:#fff;padding:0 14px;font-family:"Kanit";font-size:16px;border-radius:0;outline:0;transition:border-color .3s}
+.f textarea{height:96px;padding:12px 14px;resize:vertical}
+.f input:focus,.f select:focus,.f textarea:focus{border-color:#000}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{position:relative}
+.chips input{position:absolute;opacity:0;width:1px;height:1px}
+.chips span{display:inline-block;font-family:"Kanit";font-size:15px;border:1px solid #bbb;padding:6px 16px;border-radius:50px;cursor:pointer;background:#fff;transition:.25s}
+.chips input:checked+span{background:#000;color:#fff;border-color:#000}
+.chips input:focus-visible+span{outline:2px solid #000;outline-offset:2px}
+.aonly{display:none}
+form.ad .aonly{display:block}
+form.ad .conly{display:none}
+.note{font-family:"Kanit";font-size:13px;color:#777;margin-top:12px}
+.err{font-family:"Kanit";font-size:14px;color:#b00020;min-height:20px;margin-top:6px}
+
+/* modal */
+.md{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.75);display:grid;place-items:center;padding:20px;opacity:0;pointer-events:none;transition:opacity .3s}
+.md.open{opacity:1;pointer-events:auto}
+.md .bx{background:#fff;color:#000;width:min(520px,100%);max-height:90vh;overflow:auto;padding:36px 32px 30px;position:relative;transform:translateY(20px);transition:transform .4s var(--ease)}
+.md.open .bx{transform:none}
+.md .mx{position:absolute;right:14px;top:10px;font-size:30px;width:40px;height:40px}
+.md .ok{width:56px;height:56px;border-radius:50%;background:#000;display:grid;place-items:center;margin-bottom:16px}
+.md h3{font-family:"Kanit";font-size:24px;font-weight:600}
+.md .sub{font-family:"Kanit";color:#555;font-size:15px;margin:4px 0 18px}
+.ln{background:#8CABD9;border-radius:14px;padding:14px}
+.ln .hd{display:flex;align-items:center;gap:8px;font-family:"Kanit";font-size:13px;color:#24364f;margin-bottom:10px}
+.ln .hd i{width:24px;height:24px;border-radius:50%;background:#000;display:grid;place-items:center;color:#fff;font-style:normal;font-size:10px;font-weight:800}
+.ln .bb{background:#fff;border-radius:4px 16px 16px 16px;padding:12px 14px;font-family:"Kanit";font-size:14.5px;line-height:1.65;white-space:pre-line}
+.ln .tm{font-family:"Kanit";font-size:11px;color:#2d3f5a;text-align:right;margin-top:4px}
+
+/* footer */
+footer{background:#fff;color:#000;padding:40px 0 30px;border-top:1px solid #e5e5e5}
+.fs{display:flex;align-items:center;gap:24px}
+.fs .soc a{width:44px;height:44px;background:#000;color:#fff;border:0}
+.fs .soc a:hover{background:#444;color:#fff}
+.fs .soc svg{width:19px;height:19px}
+.fs hr{flex:1;border:0;border-top:1px solid #555}
+.fb{display:grid;grid-template-columns:auto 1fr auto;gap:40px;align-items:center;margin-top:30px;font-size:14px}
+.fb .logo small{color:#666}
+.fb .ad{font-family:"Kanit";text-align:center;color:#333}
+.fb ul li{display:flex;gap:8px;align-items:center;line-height:1.9}
+.fb ul svg{width:15px;height:15px}
+
+.fab{position:fixed;right:20px;bottom:20px;z-index:50;height:50px;padding:0 22px;border-radius:50px;background:#fff;color:#000;display:flex;align-items:center;gap:8px;font-family:"Kanit";font-weight:500;font-size:15px;box-shadow:0 8px 30px rgba(0,0,0,.4);transform:translateY(90px);transition:transform .4s var(--ease)}
+.fab.sh{transform:none}
+.fab svg{width:20px;height:20px}
+
+@media (max-width:1180px){
+ .wrap{padding:0 40px}
+ .menu{gap:18px;font-size:12.5px}
+ .nav{gap:24px}
+ .pc .n{font-size:96px}
+ .cp .tx{padding:60px 40px}
+ .dots{right:40px}
+ .cities{padding-right:40px}
+}
+@media (max-width:980px){
+ .menu,.nav>.soc{display:none}
+ .burger{display:block}
+ .pg{grid-template-columns:1fr 1fr}
+ .phd{grid-template-columns:1fr;gap:12px}
+ .ig{grid-template-columns:1fr 1fr}
+ .cp.on{grid-template-columns:1fr}
+ .cp .im{height:420px;order:-1}
+ .lvls{grid-template-columns:1fr 1fr}
+ .lvls div:nth-child(2){border-right:0}
+ .lvls div:nth-child(-n+2){border-bottom:1px solid #444}
+ .icon .row{grid-template-columns:1fr;gap:16px}
+ .sg{grid-template-columns:1fr 1fr;grid-template-rows:auto}
+ .sg figure{height:260px}
+ .sg figure:first-child{grid-column:span 2;grid-row:auto;height:340px}
+ .pl{grid-template-columns:repeat(3,1fr)}
+ .bw{grid-template-columns:1fr}
+ .bw .ph{height:360px}
+ .bridge{padding-bottom:40px}
+ .cities{padding:0 40px}
+ .cg{grid-template-columns:1fr;gap:40px}
+ .aud .bg{width:100%;opacity:.35;-webkit-mask:none;mask:none}
+ .fb{grid-template-columns:1fr;gap:16px}
+ .fb .ad{text-align:left}
+}
+@media (max-width:640px){
+ body{font-size:15px}
+ .wrap{padding:0 22px}
+ .demo{font-size:12px}
+ .nav,header.solid .nav{height:66px}
+ .logo svg{width:36px;height:36px}
+ .cap{bottom:16%}
+ .cap h1,.cap h2{font-size:44px}
+ .cap p{font-size:16px}
+ .btn{min-width:0;padding:0 22px;height:44px;font-size:13px}
+ .dots{right:auto;left:22px;bottom:6%;flex-direction:row}
+ .dots button span{display:none}
+ .dots button i{width:22px}.dots button.on i{width:44px}
+ .scrl{display:none}
+ .tick span{font-size:16px;gap:30px}.tick div{gap:30px}
+ .about .side{width:60%;opacity:.5}
+ .about .box{padding:80px 22px}
+ .about h2,.th-h{font-size:1.7rem}
+ .about p{font-size:16px}
+ .div2{grid-template-columns:1fr;gap:20px}
+ .stats{gap:26px}.stats b{font-size:34px}
+ .pts{padding:80px 0}
+ .pg{grid-template-columns:1fr}
+ .chd{padding:80px 0 0}
+ .ctabs button{padding:12px 16px;font-size:12.5px}
+ .cp .tx{padding:44px 22px}
+ .cp .im{height:300px}
+ .cp dl{grid-template-columns:1fr}
+ .cp dl div:nth-child(odd){padding-right:0}
+ .lvls{grid-template-columns:1fr}
+ .lvls div{border-right:0!important;border-bottom:1px solid #444}
+ .lvls div:last-child{border-bottom:0}
+ .aud,.ins,.ct{padding:80px 0}
+ .ihd{flex-direction:column;align-items:flex-start}
+ .ig{gap:22px 12px}
+ .ic h3{font-size:18px}
+ .ic h3 span{display:block;margin:0}
+ .icon .ti{font-size:2rem}
+ .sg{grid-template-columns:1fr}
+ .sg figure,.sg figure:first-child{grid-column:auto;height:240px}
+ .nx{flex-wrap:wrap;padding:18px}
+ .nx .btn{width:100%}
+ .pl{grid-template-columns:1fr 1fr}
+ .pl li{height:96px}
+ .p2{font-size:22px}.p7{font-size:22px}.p3{font-size:15px}.p1{font-size:16px}
+ .bw .ph{height:260px}
+ .cities{padding:0 22px}
+ .cities .cd{width:72px;height:46px;font-size:15px}
+ .cities li{gap:16px}
+ form{padding:24px 18px}
+ .fr{grid-template-columns:1fr;gap:0}
+ .fs{gap:14px}
+ .fs .soc{flex-wrap:wrap}
+ .fs .soc a{width:38px;height:38px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="demo">เว็บไซต์ตัวอย่างโดย <b>ทีม SBL</b> · ข้อมูลสมมติ</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-fb" viewBox="0 0 24 24"><path d="M14 8h3V4h-3c-2.8 0-4.5 1.8-4.5 4.6V11H7v4h2.5v7h4v-7H17l.6-4h-4.1V9c0-.6.4-1 1-1z" fill="currentColor"/></symbol>
+ <symbol id="i-yt" viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 9.2v5.6l5-2.8z" fill="currentColor"/></symbol>
+ <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor"/></symbol>
+ <symbol id="i-tt" viewBox="0 0 24 24"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5M14 3c.4 2.6 2.2 4.3 5 4.6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+ <symbol id="i-ln" viewBox="0 0 24 24"><path d="M12 3.5c-5 0-9 3.2-9 7.2 0 3.6 3.2 6.6 7.5 7.1.3.1.7.2.8.5.1.3 0 .7 0 1l-.1.8c0 .3-.2 1 .8.6 1-.4 5.6-3.3 7.6-5.6 1.4-1.5 2.4-3 2.4-4.4 0-4-4-7.2-9-7.2z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M7.5 9v3.4h2M11.3 9v3.4M13.4 12.4V9l2.6 3.4V9M18.4 9h-1.8v3.4h1.8M16.6 10.7h1.6" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+ <symbol id="i-arr" viewBox="0 0 28 28"><path d="M6 22L22 6M10 6h12v12" fill="none" stroke="currentColor" stroke-width="2.6"/></symbol>
+ <symbol id="i-mark" viewBox="0 0 48 48"><path d="M6 6h14c10 0 18 8 18 18s-8 18-18 18H6z" fill="none" stroke="currentColor" stroke-width="3.2"/><path d="M22 14.5l2.4 6.3 6.6.3-5.2 4.1 1.8 6.4L22 27.9l-5.6 3.7 1.8-6.4-5.2-4.1 6.6-.3z" fill="currentColor"/></symbol>
+ <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.6 3.5h3l1.5 4.2-2 1.4a12 12 0 0 0 5.8 5.8l1.4-2 4.2 1.5v3c0 1.1-.9 2-2 2A16.5 16.5 0 0 1 4.6 5.5c0-1.1.9-2 2-2z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+ <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="9.5" r="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+ <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+ <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+</svg>
+
+<header id="hdr">
+ <div class="wrap nav">
+  <a href="#top" class="logo" aria-label="DAORUNG Artist Academy"><svg><use href="#i-mark"/></svg><span>DAORUNG<small>ARTIST ACADEMY</small></span></a>
+  <ul class="menu">
+   <li class="dd"><a href="#courses">Courses</a>
+    <ul class="sub"><li><a href="#courses" data-c="0">Vocal Course</a></li><li><a href="#courses" data-c="1">Dance Performance</a></li><li><a href="#courses" data-c="2">Rap &amp; Songwriting</a></li></ul></li>
+   <li><a href="#audition">Audition 2027</a></li>
+   <li><a href="#instructors">Instructors</a></li>
+   <li><a href="#showcase">Showcase</a></li>
+   <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="soc">
+   <a href="#contact" aria-label="Facebook"><svg><use href="#i-fb"/></svg></a>
+   <a href="#contact" aria-label="YouTube"><svg><use href="#i-yt"/></svg></a>
+   <a href="#contact" aria-label="Instagram"><svg><use href="#i-ig"/></svg></a>
+   <a href="#contact" aria-label="TikTok"><svg><use href="#i-tt"/></svg></a>
+   <a href="#contact" aria-label="LINE"><svg><use href="#i-ln"/></svg></a>
+  </div>
+  <button class="burger" id="bg" aria-label="เปิดเมนู"><i></i><i></i><i></i></button>
+ </div>
+</header>
+
+<div class="oc" id="oc">
+ <aside aria-label="เมนู">
+  <button class="x" aria-label="ปิดเมนู">×</button>
+  <nav>
+   <a href="#courses">Courses</a>
+   <a href="#courses" class="s" data-c="0">Vocal Course</a><a href="#courses" class="s" data-c="1">Dance Performance</a><a href="#courses" class="s" data-c="2">Rap &amp; Songwriting</a>
+   <a href="#audition">Audition 2027</a><a href="#instructors">Instructors</a><a href="#showcase">Showcase</a><a href="#contact">Contact</a>
+  </nav>
+  <div class="soc">
+   <a href="#contact" aria-label="Facebook"><svg><use href="#i-fb"/></svg></a><a href="#contact" aria-label="YouTube"><svg><use href="#i-yt"/></svg></a><a href="#contact" aria-label="Instagram"><svg><use href="#i-ig"/></svg></a><a href="#contact" aria-label="TikTok"><svg><use href="#i-tt"/></svg></a><a href="#contact" aria-label="LINE"><svg><use href="#i-ln"/></svg></a>
+  </div>
+ </aside>
+</div>
+
+<main id="top">
+<section class="hero" aria-label="ไฮไลต์">
+ <div class="slide on">
+  <!-- pexels video 13648585 -->
+  <video autoplay muted loop playsinline preload="auto" poster="img/hero.jpg"><source src="img/hero.mp4" type="video/mp4"></video>
+  <div class="cap"><div class="wrap">
+   <div class="k">TRAIN · STAGE · DEBUT</div>
+   <h1>The Stage<br>Starts Here</h1>
+   <p>สถาบันฝึกศิลปิน ร้อง เต้น แร็ป สอนโดยทีมครูที่ทำงานเบื้องหลังวงไอดอลไทยมากว่า 12 ปี</p>
+   <div class="btns"><a href="#courses" class="btn w">ดูคอร์สเรียน</a><a href="#contact" class="btn o" data-trial="">นัดทดลองเรียนฟรี</a></div>
+  </div></div>
+ </div>
+ <div class="slide">
+  <img src="img/s1.jpg" alt="นักแสดงยืนกลางเวทีใต้แสงสปอตไลต์"><!-- pexels 33625502 -->
+  <div class="cap"><div class="wrap">
+   <div class="k">TRAINEE AUDITION · รุ่นที่ 6</div>
+   <h2>Audition<br>2027</h2>
+   <p>เปิดรับคลิปออดิชั่น 5 ม.ค. – 15 ก.พ. 2570 รอบสด 6–7 มี.ค. 2570 อายุ 13–22 ปี ไม่มีค่าสมัคร</p>
+   <div class="btns"><a href="#audition" class="btn w">ดูรายละเอียด</a><a href="#contact" class="btn o" data-aud>สมัครออดิชั่น</a></div>
+  </div></div>
+ </div>
+ <div class="dots" id="dots">
+  <button class="on" aria-label="สไลด์ 1"><span>01</span><i></i></button>
+  <button aria-label="สไลด์ 2"><span>02</span><i></i></button>
+ </div>
+ <div class="scrl">SCROLL<i></i></div>
+</section>
+
+<div class="tick" aria-hidden="true"><div>
+ <span>Vocal</span><span>Dance</span><span>Rap</span><span>Audition 2027</span><span>Showcase Vol.6</span><span>Vocal</span><span>Dance</span><span>Rap</span><span>Audition 2027</span><span>Showcase Vol.6</span>
+</div></div>
+
+<section class="about" id="about">
+ <div class="side l"></div><div class="side r"></div>
+ <div class="box rv">
+  <div class="eyebrow">About Daorung</div>
+  <h2>ที่ซ้อมจริงจัง<br>สำหรับคนที่อยากขึ้นเวที</h2>
+  <p>DAORUNG ก่อตั้งเมื่อปี 2562 โดยครูเต้นและโปรดิวเซอร์กลุ่มหนึ่งที่เคยทำงานเบื้องหลังวงไอดอลและศิลปินเดี่ยวไทยมาด้วยกัน เราเห็นว่าเด็กไทยเก่งไม่แพ้ใคร แต่ขาดที่ฝึกแบบเป็นระบบ จึงเปิดสตูดิโอ 3 ชั้นย่านลาดพร้าว ให้ทั้งคนที่อยากเป็นศิลปินและคนที่อยากเรียนเป็นงานอดิเรกได้ฝึกกับครูที่ทำงานจริง</p>
+  <div class="div2">
+   <div><h3>ARTIST</h3><ul><li>ออดิชั่นเด็กฝึกปีละ 1 รุ่น รับรุ่นละไม่เกิน 16 คน</li><li>ฝึกเด็กฝึก 12 เดือน สัปดาห์ละ 4 วัน</li><li>ทำโปรไฟล์และคลิปส่งค่ายเพลงพาร์ทเนอร์</li></ul></div>
+   <div><h3>EDUCATION</h3><ul><li>คอร์สร้อง เต้น แร็ป สำหรับอายุ 8 ปีขึ้นไป</li><li>เรียนตัวต่อตัวหรือกลุ่มเล็กไม่เกิน 12 คน</li><li>ขึ้นโชว์จริงบนเวทีทุก 3 เดือน</li></ul></div>
+  </div>
+  <div class="stats">
+   <div><b data-n="1240">0</b><span>ผู้เรียนที่ผ่านคอร์ส</span></div>
+   <div><b data-n="24">0</b><span>ครูประจำ</span></div>
+   <div><b data-n="38">0</b><span>ศิษย์เก่าที่ได้เซ็นสัญญาค่าย</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="pts">
+ <div class="wrap">
+  <div class="phd rv"><div class="t">4 เหตุผล<br>ที่ผู้ปกครองเลือกเรา</div><p>เรียนกับเราไม่ใช่แค่มาเต้นตามคลิป ทุกคอร์สมีเกณฑ์วัดผล มีเวทีให้ขึ้น และมีครูที่ยังทำงานในวงการ</p></div>
+  <div class="pg">
+   <div class="pc rv"><div class="n">01</div><svg class="ar"><use href="#i-arr"/></svg><h3>Trainers<small>ครูจากวงการจริง</small></h3><hr><p>ครูประจำ 24 คน สอนและฝึกศิลปินรวมกว่า 60,000 ชั่วโมง ทุกคนยังรับงานคิวเต้นและคุมร้องให้ค่ายเพลงอยู่</p></div>
+   <div class="pc rv d1"><div class="n">02</div><svg class="ar"><use href="#i-arr"/></svg><h3>Levels<small>หลักสูตรแบ่งเลเวลชัด</small></h3><hr><p>หลักสูตร 4 เลเวล วัดผลทุก 8 ครั้ง ผู้ปกครองได้รับรายงานพัฒนาการพร้อมคลิปทาง LINE</p></div>
+   <div class="pc rv d2"><div class="n">03</div><svg class="ar"><use href="#i-arr"/></svg><h3>Studio<small>สตูดิโอซ้อมครบ</small></h3><hr><p>ห้องซ้อมเต้น 3 ห้อง ห้องละ 120 ตร.ม. พื้นสปริง กระจกเต็มผนัง ห้องอัดเสียง 2 ห้อง และห้องถ่ายคลิปไฟพร้อม</p></div>
+   <div class="pc rv d3"><div class="n">04</div><svg class="ar"><use href="#i-arr"/></svg><h3>Stage<small>เวทีและพาร์ทเนอร์</small></h3><hr><p>พาร์ทเนอร์ค่ายเพลง ผู้จัดงาน และสื่อ 10 ราย นักเรียนที่ผ่านเกณฑ์ได้ขึ้นเวทีจริงและส่งโปรไฟล์ให้ค่ายพิจารณา</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="courses" id="courses">
+ <div class="chd">
+  <div class="wrap">
+   <div class="eyebrow" style="color:#ddd">Courses</div>
+   <h2>Our Courses</h2>
+   <p>เลือกเรียนแยกวิชา หรือรวมเป็นแพ็กเกจ ทุกคอร์สเริ่มด้วยการประเมินระดับฟรี 30 นาที</p>
+   <div class="ctabs" role="tablist">
+    <button class="on" role="tab" data-t="0">Vocal Course</button>
+    <button role="tab" data-t="1">Dance Performance</button>
+    <button role="tab" data-t="2">Rap &amp; Songwriting</button>
+   </div>
+  </div>
+ </div>
+ <div class="cp on" data-p="0">
+  <div class="tx">
+   <h3>Vocal<br>Course</h3>
+   <div class="lead">ร้องให้ถูกเทคนิค ก่อนร้องให้เพราะ</div>
+   <p>เริ่มจากตรวจช่วงเสียงและปัญหาของแต่ละคน แล้ววางแผนเรียนเฉพาะตัว ฝึกการหายใจ การวางเสียง ร้องเสียงสูงโดยไม่เจ็บคอ ไปจนถึงการร้องพร้อมเต้นแบบไอดอล จบแต่ละเลเวลได้อัดเพลงในห้องอัดจริง 1 เพลง</p>
+   <dl>
+    <div><dt>รูปแบบ</dt><dd>ตัวต่อตัว · 60 นาที</dd></div>
+    <div><dt>อายุ</dt><dd>8 ปีขึ้นไป</dd></div>
+    <div><dt>เวลาเรียน</dt><dd>จ.–ศ. 15:00–20:00 · ส.–อา. 10:00–18:00</dd></div>
+    <div><dt>ค่าเรียน</dt><dd><b>6,400</b> บาท / 8 ครั้ง</dd></div>
+   </dl>
+   <div class="btns"><a href="#contact" class="btn k" data-trial="Vocal Course">จองทดลองเรียน</a><a href="#contact" class="btn gy" data-trial="Vocal Course">สอบถามรอบเรียน</a></div>
+  </div>
+  <figure class="im"><img src="img/c-vocal.jpg" alt="นักร้องชายยืนหน้าไมโครโฟนในห้องอัดเสียง" loading="lazy"><!-- pexels 5104961 --><figcaption>Recording Room B</figcaption></figure>
+ </div>
+ <div class="cp" data-p="1">
+  <div class="tx">
+   <h3>Dance<br>Performance</h3>
+   <div class="lead">พื้นฐานแน่น เต้นคัฟเวอร์ได้ เต้นโชว์เป็น</div>
+   <p>คลาสกลุ่มเล็กไม่เกิน 12 คน เริ่มจากพื้นฐานฮิปฮอปและแจ๊สฟังก์ ฝึกจังหวะ การเกาะเพลง และการแสดงสีหน้าต่อกล้อง เดือนละ 1 เพลงคัฟเวอร์ ถ่ายคลิปทีมในห้องถ่ายทำทุกสิ้นเดือน</p>
+   <dl>
+    <div><dt>รูปแบบ</dt><dd>กลุ่ม ≤ 12 คน · 90 นาที</dd></div>
+    <div><dt>อายุ</dt><dd>รุ่นเล็ก 8–12 · รุ่นใหญ่ 13+</dd></div>
+    <div><dt>เวลาเรียน</dt><dd>อ. พฤ. 18:00 · ส. อา. 13:00</dd></div>
+    <div><dt>ค่าเรียน</dt><dd><b>3,200</b> บาท / 8 ครั้ง</dd></div>
+   </dl>
+   <div class="btns"><a href="#contact" class="btn k" data-trial="Dance Performance">จองทดลองเรียน</a><a href="#contact" class="btn gy" data-trial="Dance Performance">สอบถามรอบเรียน</a></div>
+  </div>
+  <figure class="im"><img src="img/c-dance.jpg" alt="นักเต้นฮิปฮอปหญิงในสตูดิโอไฟนีออน" loading="lazy"><!-- pexels 8112636 --><figcaption>Studio 2 · 120 sq.m.</figcaption></figure>
+ </div>
+ <div class="cp" data-p="2">
+  <div class="tx">
+   <h3>Rap &amp;<br>Songwriting</h3>
+   <div class="lead">เขียนเอง แร็ปเอง อัดเอง</div>
+   <p>ฝึกโฟลว์ การนับจังหวะ และการเขียนสัมผัสภาษาไทยให้ฟังลื่น เรียนเขียนท่อนฮุกและโครงเพลง ใช้โปรแกรมทำบีตเบื้องต้น ปลายคอร์สได้อัดเพลงของตัวเอง 1 เพลง พร้อมไฟล์มาสเตอร์ไปใช้ต่อ</p>
+   <dl>
+    <div><dt>รูปแบบ</dt><dd>กลุ่ม ≤ 6 คน · 2 ชั่วโมง</dd></div>
+    <div><dt>อายุ</dt><dd>13 ปีขึ้นไป</dd></div>
+    <div><dt>เวลาเรียน</dt><dd>พ. 18:30 · ส. 16:00</dd></div>
+    <div><dt>ค่าเรียน</dt><dd><b>5,600</b> บาท / 8 ครั้ง</dd></div>
+   </dl>
+   <div class="btns"><a href="#contact" class="btn k" data-trial="Rap &amp; Songwriting">จองทดลองเรียน</a><a href="#contact" class="btn gy" data-trial="Rap &amp; Songwriting">สอบถามรอบเรียน</a></div>
+  </div>
+  <figure class="im"><img src="img/c-rap.jpg" alt="แร็ปเปอร์ปรับไมโครโฟนในห้องอัด" loading="lazy"><!-- pexels 8132790 --><figcaption>Recording Room A</figcaption></figure>
+ </div>
+ <div class="tech">
+  <div class="wrap rv">
+   <h3>4 Levels to the Stage</h3>
+   <p>ทุกวิชาแบ่งเป็น 4 เลเวล เลเวลละ 8 ครั้ง สอบวัดผลกับครูนอกห้องก่อนขึ้นเลเวลถัดไป ผู้ปกครองดูคะแนนและคลิปได้ทุกครั้ง</p>
+   <div class="lvls">
+    <div><b>LV.1</b><h4>Starter</h4><p>จับจังหวะ หายใจ ท่าพื้นฐาน</p></div>
+    <div><b>LV.2</b><h4>Builder</h4><p>คัฟเวอร์เพลงเต็ม ร้องเข้าคีย์</p></div>
+    <div><b>LV.3</b><h4>Performer</h4><p>ร้องพร้อมเต้น แสดงต่อกล้อง</p></div>
+    <div><b>LV.4</b><h4>Pre-Debut</h4><p>โชว์เดี่ยว ทำโปรไฟล์ส่งค่าย</p></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="aud" id="audition">
+ <div class="bg" role="img" aria-label="เงาคนยืนบนเวทีใต้แสงไฟ"></div>
+ <div class="wrap">
+  <div class="in rv">
+   <div class="eyebrow">Recruit &amp; Audition</div>
+   <h2>Trainee<br><em>Audition</em> 2027</h2>
+   <p>ออดิชั่นเด็กฝึกรุ่นที่ 6 รับไม่เกิน 16 คน คนที่ผ่านได้ทุนฝึกเต็มจำนวน 12 เดือน (มูลค่า 96,000 บาท) และได้ส่งโปรไฟล์ให้ค่ายเพลงพาร์ทเนอร์</p>
+   <ul class="tl">
+    <li class="now"><b>5 ม.ค. – 15 ก.พ. 2570</b><span>ส่งคลิปร้องหรือเต้น 1 นาที ผ่านฟอร์มด้านล่าง</span></li>
+    <li><b>22 ก.พ. 2570</b><span>ประกาศรายชื่อผู้ผ่านเข้ารอบสด</span></li>
+    <li><b>6 – 7 มี.ค. 2570</b><span>ออดิชั่นสดที่สตูดิโอ ร้อง เต้น และสัมภาษณ์</span></li>
+    <li><b>1 เม.ย. 2570</b><span>เริ่มฝึก สัปดาห์ละ 4 วัน หลังเลิกเรียน</span></li>
+   </ul>
+   <div class="req"><span>อายุ 13–22 ปี</span><span>ไม่จำกัดเพศ</span><span>ไม่มีค่าสมัคร</span><span>อายุต่ำกว่า 18 ปีต้องมีผู้ปกครองยินยอม</span></div>
+   <div class="btns"><a href="#contact" class="btn w" data-aud>สมัครออดิชั่น</a><button class="btn o" id="audq" aria-expanded="false" aria-controls="faqaud">เตรียมคลิปยังไง</button></div>
+   <p id="faqaud" class="faq">ถ่ายแนวตั้งหรือแนวนอนก็ได้ เห็นทั้งตัว ไม่ต้องแต่งหน้าหรือตัดต่อ ร้องเพลงที่ถนัด 1 ท่อน หรือเต้นเพลงใดก็ได้ 1 นาที แนะนำตัวสั้นๆ ตอนต้นคลิป แล้วแนบลิงก์ YouTube (ไม่เป็นสาธารณะ) หรือ Google Drive ในฟอร์ม</p>
+  </div>
+ </div>
+</section>
+
+<section class="ins" id="instructors">
+ <div class="wrap">
+  <div class="ihd rv"><div><div class="eyebrow">Instructors</div><div class="th-h" style="margin-top:6px">Meet the Trainers</div></div><p>ครูหัวหน้าแต่ละวิชา กดที่รูปเพื่อดูประวัติ ครูทุกคนผ่านการอบรมการสอนเด็กและเยาวชนของสถาบัน</p></div>
+  <div class="ig">
+   <div class="ic rv" tabindex="0" role="button" aria-expanded="false"><div class="ph"><img src="img/t1.jpg" alt="ครูสอนร้องเพลงสวมหูฟังในห้องอัด" loading="lazy"><!-- pexels 8412315 --></div><div class="role">Vocal Director</div><h3>ครูแพรว<span>PRAEW</span></h3><div class="tg"><i></i>ประวัติ</div><div class="bio">คุมร้องให้ศิลปินกว่า 30 อัลบั้ม จบดนตรีขับร้องร่วมสมัย สอนร้องมา 11 ปี ถนัดเสียงสูงและการร้องประสาน</div></div>
+   <div class="ic rv d1" tabindex="0" role="button" aria-expanded="false"><div class="ph"><img src="img/t2.jpg" alt="ครูสอนเต้นชายกำลังเต้นกลางแจ้ง" loading="lazy"><!-- pexels 5368931 --></div><div class="role">Dance Head</div><h3>ครูภูมิ<span>PHUM</span></h3><div class="tg"><i></i>ประวัติ</div><div class="bio">แชมป์แข่งเต้นทีมระดับประเทศ 2 สมัย ออกแบบท่าเต้นให้คอนเสิร์ตและมิวสิกวิดีโอกว่า 40 งาน</div></div>
+   <div class="ic rv d2" tabindex="0" role="button" aria-expanded="false"><div class="ph"><img src="img/t3.jpg" alt="ครูสอนแร็ปร้องในห้องอัด" loading="lazy"><!-- pexels 8132775 --></div><div class="role">Rap &amp; Songwriting</div><h3>ครูโอ๊ต<span>OAT</span></h3><div class="tg"><i></i>ประวัติ</div><div class="bio">แร็ปเปอร์และนักแต่งเพลง มีเพลงในสตรีมมิงรวมกว่า 20 ล้านครั้ง เขียนเนื้อเพลงให้ศิลปินอื่น 15 เพลง</div></div>
+   <div class="ic rv d3" tabindex="0" role="button" aria-expanded="false"><div class="ph"><img src="img/t4.jpg" alt="ครูกำกับการแสดงยืนในห้องซ้อม" loading="lazy"><!-- pexels 6322593 --></div><div class="role">Performance Director</div><h3>ครูเจ<span>JAY</span></h3><div class="tg"><i></i>ประวัติ</div><div class="bio">กำกับโชว์และการแสดงบนเวทีให้วงไอดอล 6 วง ดูแลการฝึกเด็กฝึกและเตรียมโปรไฟล์ส่งค่าย</div></div>
+  </div>
+ </div>
+</section>
+
+<section class="icon">
+ <div class="wrap">
+  <div class="row rv">
+   <div class="ti">Why<br>“Daorung”</div>
+   <p>“ดาวรุ่ง” คือดาวที่ขึ้นก่อนฟ้าสาง ส่องแสงตอนที่ทุกคนยังหลับ เหมือนเด็กฝึกที่ซ้อมตอนเย็นหลังเลิกเรียนและวันหยุด ก่อนจะมีใครรู้จักชื่อ โลโก้ของเราจึงเป็นดาวหนึ่งดวงอยู่ในตัว D เตือนว่าทุกคนที่เดินเข้าสตูดิโอนี้กำลังจะเป็นดาวในแบบของตัวเอง</p>
+  </div>
+  <div class="wm rv" aria-hidden="true"><b>DAO</b><svg viewBox="0 0 48 48"><path d="M24 6l5 12.6 13.4.7-10.4 8.4 3.6 13L24 33.3l-11.6 7.4 3.6-13L5.6 19.3 19 18.6z" fill="#fff"/></svg><b class="o">RUNG</b></div>
+ </div>
+</section>
+
+<section class="show" id="showcase">
+ <div class="wrap">
+  <div class="rv"><div class="eyebrow">Special Project</div><div class="th-h" style="margin-top:6px">Showcase &amp; Projects</div></div>
+  <div class="sg">
+   <figure class="rv"><img src="img/p2.jpg" alt="ทีมนักเรียนเต้นโชว์บนเวที" loading="lazy"><!-- pexels 39722187 --><figcaption><b>Daorung Showcase Vol.5</b><span>โชว์ปลายเทอม นักเรียน 86 คน 22 การแสดง</span></figcaption></figure>
+   <figure class="rv d1"><img src="img/p1.jpg" alt="นักเต้นชายสองคนเต้นเบรกแดนซ์" loading="lazy"><!-- pexels 5368956 --><figcaption><b>Street Session</b><span>แบตเทิลเต้นสตรีท 2 ต่อ 2</span></figcaption></figure>
+   <figure class="rv d2"><img src="img/p3.jpg" alt="นักเต้นชายโพสท่าในโถงอาคาร" loading="lazy"><!-- pexels 10274727 --><figcaption><b>Dance Film Project</b><span>ถ่ายคลิปเต้นนอกสถานที่</span></figcaption></figure>
+   <figure class="rv d1"><img src="img/c-vocal.jpg" alt="นักร้องอัดเสียงในห้องมืด" loading="lazy"><!-- pexels 5104961 --><figcaption><b>Cover Single</b><span>นักเรียนอัดเพลงคัฟเวอร์ลงสตรีมมิง</span></figcaption></figure>
+   <figure class="rv d2"><img src="img/p4.jpg" alt="ศิลปินบนเวทีใต้ไฟเวที" loading="lazy"><!-- pexels 7715612 --><figcaption><b>Pre-Debut Stage</b><span>เด็กฝึกขึ้นเปิดคอนเสิร์ตพาร์ทเนอร์</span></figcaption></figure>
+  </div>
+  <div class="nx rv">
+   <div class="dt">23<small>JAN 2027</small></div>
+   <p><b>NEXT: DAORUNG SHOWCASE VOL.6</b><br>เสาร์ 23 ม.ค. 2570 · 14:00 น. · ฮอลล์ชั้น 3 ของสตูดิโอ · 180 ที่นั่ง ผู้ปกครองรับบัตรฟรีครอบครัวละ 3 ใบ</p>
+   <a href="#contact" class="btn w" data-trial="จองบัตรโชว์ Vol.6">จองที่นั่ง</a>
+  </div>
+ </div>
+</section>
+
+<section class="part">
+ <div class="wrap">
+  <div class="eyebrow rv">Partners</div>
+  <p class="note2 rv">ค่ายเพลง ผู้จัดงาน และสื่อที่เปิดเวทีให้นักเรียนของเรา (ชื่อสมมติ)</p>
+  <ul class="pl rv">
+   <li><span class="p1">SOI 9 RECORDS</span></li>
+   <li><span class="p2">Blue Hour</span></li>
+   <li><span class="p3">MOONLIT</span></li>
+   <li><span class="p4">WAVE 108</span></li>
+   <li><span class="p5">CHAOPRAYA<small>BEAT TV</small></span></li>
+   <li><span class="p6">ลานเสียง</span></li>
+   <li><span class="p7"><b>TOP</b>STEP</span></li>
+   <li><span class="p1" style="letter-spacing:.3em">KRAAN</span></li>
+   <li><span class="p1" style="font-weight:800;letter-spacing:0;text-transform:lowercase">neon/temple</span></li>
+   <li><span class="p5">PRAKAN<small>SOUND LAB</small></span></li>
+  </ul>
+ </div>
+</section>
+
+<section class="bridge">
+ <div class="wrap"><div class="th-h rv">Stages We’ve Played.</div></div>
+ <div class="bw">
+  <div class="ph rv"><img src="img/stage.jpg" alt="นักแสดงยืนบนเวทีมืดมีไฟส่องหลัง" loading="lazy"><!-- pexels 36439651 --></div>
+  <ul class="cities rv">
+   <li><span class="cd">BKK</span><h4>Bangkok<small>โชว์ประจำ 4 ครั้งต่อปี</small></h4></li>
+   <li><span class="cd">TYO</span><h4>Tokyo<small>แคมป์แลกเปลี่ยนการเต้น 10 วัน</small></h4></li>
+   <li><span class="cd">SEL</span><h4>Seoul<small>เวิร์กช็อปกับครูออกแบบท่าเต้น</small></h4></li>
+   <li><span class="cd">TPE</span><h4>Taipei<small>เวทีเยาวชนเอเชีย</small></h4></li>
+  </ul>
+ </div>
+</section>
+
+<section class="ct" id="contact">
+ <div class="wrap cg">
+  <div class="rv">
+   <div class="eyebrow" style="color:#777">Contact</div>
+   <h2 style="margin-top:8px">Start<br>Training</h2>
+   <p class="ld">กรอกฟอร์มเพื่อนัดทดลองเรียนฟรี 30 นาที หรือส่งใบสมัครออดิชั่น ทีมงานตอบกลับทาง LINE ภายใน 1 วันทำการ</p>
+   <ul class="ci">
+    <li><svg><use href="#i-pin"/></svg><div><b>Studio</b><span>ย่านลาดพร้าว กรุงเทพฯ เดิน 5 นาทีจากสถานี MRT (ที่อยู่สมมติ)</span></div></li>
+    <li><svg><use href="#i-clock"/></svg><div><b>Hours</b><span>จ.–ศ. 14:00–21:00 · ส.–อา. 09:30–19:00</span></div></li>
+    <li><svg><use href="#i-phone"/></svg><div><b>Phone</b><span>08x-xxx-xxxx</span></div></li>
+    <li><svg><use href="#i-ln"/></svg><div><b>LINE Official</b><span>แอดไลน์จากปุ่มในหน้านี้ (ตัวอย่าง)</span></div></li>
+   </ul>
+  </div>
+  <form id="fm" class="rv d1" novalidate>
+   <div class="ft"><button type="button" class="on" data-m="c">ทดลองเรียน / สอบถาม</button><button type="button" data-m="a">สมัครออดิชั่น</button></div>
+   <div class="fr">
+    <div class="f"><label for="fn">ชื่อ-นามสกุล</label><input id="fn" required autocomplete="name"></div>
+    <div class="f"><label for="fk">ชื่อเล่น</label><input id="fk"></div>
+   </div>
+   <div class="fr">
+    <div class="f"><label for="fa">อายุผู้เรียน</label><input id="fa" type="number" min="6" max="60" inputmode="numeric" required></div>
+    <div class="f"><label for="fp">เบอร์โทร</label><input id="fp" type="tel" required placeholder="08x-xxx-xxxx" autocomplete="tel"></div>
+   </div>
+   <div class="f conly"><span class="lb">สนใจ</span>
+    <div class="chips" id="fc">
+     <label><input type="checkbox" value="Vocal Course"><span>Vocal</span></label>
+     <label><input type="checkbox" value="Dance Performance"><span>Dance</span></label>
+     <label><input type="checkbox" value="Rap &amp; Songwriting"><span>Rap</span></label>
+     <label><input type="checkbox" value="จองบัตรโชว์ Vol.6"><span>บัตรโชว์ Vol.6</span></label>
+    </div>
+   </div>
+   <div class="f conly"><label for="ft">วันเวลาที่สะดวกทดลองเรียน</label>
+    <select id="ft"><option>เสาร์ 9 ม.ค. 2570 · 10:00</option><option>เสาร์ 9 ม.ค. 2570 · 14:00</option><option>อาทิตย์ 10 ม.ค. 2570 · 11:00</option><option>อังคาร 12 ม.ค. 2570 · 18:00</option><option>พฤหัสบดี 14 ม.ค. 2570 · 18:00</option></select></div>
+   <div class="f aonly"><span class="lb">ออดิชั่นสาย</span>
+    <div class="chips">
+     <label><input type="radio" name="as" value="ร้อง" checked><span>ร้อง</span></label>
+     <label><input type="radio" name="as" value="เต้น"><span>เต้น</span></label>
+     <label><input type="radio" name="as" value="แร็ป"><span>แร็ป</span></label>
+     <label><input type="radio" name="as" value="ร้องและเต้น"><span>ร้องและเต้น</span></label>
+    </div>
+   </div>
+   <div class="f aonly"><label for="fl">ลิงก์คลิปออดิชั่น</label><input id="fl" type="url" placeholder="https://"></div>
+   <div class="f"><label for="fmg">ข้อความเพิ่มเติม</label><textarea id="fmg" placeholder="เช่น เคยเรียนร้องมา 1 ปี อยากเน้นเสียงสูง"></textarea></div>
+   <button class="btn k" type="submit" style="width:100%">ส่งข้อมูล</button>
+   <div class="err" id="fe" role="alert"></div>
+   <p class="note">เว็บไซต์ตัวอย่าง ข้อมูลที่กรอกจะไม่ถูกส่งไปที่ใด</p>
+  </form>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <div class="fs">
+   <div class="soc"><a href="#contact" aria-label="Facebook"><svg><use href="#i-fb"/></svg></a><a href="#contact" aria-label="YouTube"><svg><use href="#i-yt"/></svg></a><a href="#contact" aria-label="Instagram"><svg><use href="#i-ig"/></svg></a><a href="#contact" aria-label="TikTok"><svg><use href="#i-tt"/></svg></a><a href="#contact" aria-label="LINE"><svg><use href="#i-ln"/></svg></a></div>
+   <hr>
+  </div>
+  <div class="fb">
+   <a href="#top" class="logo"><svg><use href="#i-mark"/></svg><span>DAORUNG<small>ARTIST ACADEMY</small></span></a>
+   <div class="ad">ดาวรุ่ง อาร์ทิสต์ อะคาเดมี · ย่านลาดพร้าว กรุงเทพฯ (ที่อยู่สมมติ)</div>
+   <ul><li><svg><use href="#i-phone"/></svg>08x-xxx-xxxx</li><li><svg><use href="#i-mail"/></svg>hello@daorung.example</li><li>© 2026 DAORUNG. All Rights Reserved.</li></ul>
+  </div>
+ </div>
+</footer>
+
+<a href="#contact" class="fab" id="fab" data-trial=""><svg><use href="#i-ln"/></svg>ทดลองเรียนฟรี</a>
+
+<div class="md" id="md" role="dialog" aria-modal="true" aria-labelledby="mdt">
+ <div class="bx">
+  <button class="mx" aria-label="ปิด">×</button>
+  <div class="ok"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="2.4"/></svg></div>
+  <h3 id="mdt">ส่งแล้ว (ตัวอย่าง)</h3>
+  <p class="sub">นี่คือตัวอย่างข้อความที่ฝ่ายรับสมัครจะได้รับทาง LINE</p>
+  <div class="ln"><div class="hd"><i>DR</i>DAORUNG · แจ้งเตือนจากเว็บไซต์</div><div class="bb" id="lnb"></div><div class="tm" id="lnt"></div></div>
+ </div>
+</div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const hdr=$('#hdr'),fab=$('#fab');
+const onS=()=>{hdr.classList.toggle('solid',scrollY>40);fab.classList.toggle('sh',scrollY>900)};
+addEventListener('scroll',onS,{passive:true});onS();
+const oc=$('#oc');$('#bg').onclick=()=>oc.classList.add('open');
+oc.onclick=e=>{if(e.target===oc||e.target.closest('.x')||e.target.closest('a'))oc.classList.remove('open')};
+/* hero slider */
+const slides=$$('.slide'),dots=$$('#dots button');let si=0,st;
+function go(i){si=(i+slides.length)%slides.length;slides.forEach((s,j)=>s.classList.toggle('on',j===si));dots.forEach((d,j)=>d.classList.toggle('on',j===si));
+ const v=slides[si].querySelector('video');if(v){v.currentTime=0;v.play().catch(()=>{})}clearTimeout(st);st=setTimeout(()=>go(si+1),si===0?12000:7000)}
+dots.forEach((d,i)=>d.onclick=()=>go(i));go(0);
+/* reveal + counters */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+$$('.rv').forEach(el=>io.observe(el));
+const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target,n=+el.dataset.n,t0=performance.now();
+ const step=t=>{const p=Math.min(1,(t-t0)/1500);el.textContent=Math.round(n*(1-Math.pow(1-p,3))).toLocaleString('en-US')+(p>=1&&n>100?'+':'');if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step);cio.unobserve(el)}),{threshold:.6});
+$$('[data-n]').forEach(el=>cio.observe(el));
+/* course tabs */
+function tab(i){$$('.ctabs button').forEach(b=>b.classList.toggle('on',b.dataset.t==i));$$('.cp').forEach(p=>p.classList.toggle('on',p.dataset.p==i))}
+$$('.ctabs button').forEach(b=>b.onclick=()=>tab(b.dataset.t));
+$$('[data-c]').forEach(a=>a.addEventListener('click',()=>tab(a.dataset.c)));
+/* instructors */
+$$('.ic').forEach(c=>{const t=()=>{c.classList.toggle('open');c.setAttribute('aria-expanded',c.classList.contains('open'))};c.onclick=t;c.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();t()}}});
+/* audition faq */
+$('#audq').onclick=()=>{const p=$('#faqaud'),o=p.classList.toggle('on');$('#audq').setAttribute('aria-expanded',o)};
+/* form mode + prefill */
+const fm=$('#fm');let mode='c';
+function setMode(m){mode=m;fm.classList.toggle('ad',m==='a');$$('.ft button').forEach(b=>b.classList.toggle('on',b.dataset.m===m))}
+$$('.ft button').forEach(b=>b.onclick=()=>setMode(b.dataset.m));
+document.addEventListener('click',e=>{const a=e.target.closest('[data-aud],[data-trial]');if(!a)return;
+ if(a.hasAttribute('data-aud')){setMode('a');return}
+ setMode('c');const v=a.dataset.trial;if(v)$$('#fc input').forEach(i=>{if(i.value===v)i.checked=true})});
+/* submit */
+const md=$('#md');
+fm.onsubmit=e=>{e.preventDefault();const n=$('#fn').value.trim(),ag=$('#fa').value.trim(),ph=$('#fp').value.trim(),err=$('#fe');
+ if(!n||!ag||!ph){err.textContent='กรุณากรอกชื่อ อายุ และเบอร์โทรให้ครบ';return}
+ if(!/^0\d[\d-]{7,11}$/.test(ph.replace(/\s/g,''))){err.textContent='รูปแบบเบอร์โทรไม่ถูกต้อง (เช่น 0812345678)';return}
+ err.textContent='';const nk=$('#fk').value.trim(),msg=$('#fmg').value.trim();let t;
+ if(mode==='a'){const s=(fm.querySelector('input[name=as]:checked')||{}).value||'-';const l=$('#fl').value.trim();
+  t=`ใบสมัครออดิชั่นรุ่นที่ 6\nชื่อ: ${n}${nk?' ('+nk+')':''}\nอายุ: ${ag} ปี${+ag<18?' · ต้องขอใบยินยอมผู้ปกครอง':''}\nสาย: ${s}\nคลิป: ${l||'ยังไม่แนบลิงก์'}\nโทร: ${ph}${msg?'\nหมายเหตุ: '+msg:''}\n\nกดเพื่อส่งเข้าบอร์ดคัดเลือก`}
+ else{const c=$$('#fc input:checked').map(i=>i.value);
+  t=`ขอทดลองเรียน\nชื่อ: ${n}${nk?' ('+nk+')':''} · อายุ ${ag} ปี\nสนใจ: ${c.length?c.join(', '):'ยังไม่ระบุ'}\nวันที่สะดวก: ${$('#ft').value}\nโทร: ${ph}${msg?'\nหมายเหตุ: '+msg:''}\n\nกดเพื่อยืนยันรอบและส่งแผนที่สตูดิโอ`}
+ $('#lnb').textContent=t;$('#lnt').textContent=new Date().toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'});
+ md.classList.add('open');fm.reset();setMode(mode)};
+md.onclick=e=>{if(e.target===md||e.target.closest('.mx'))md.classList.remove('open')};
+addEventListener('keydown',e=>{if(e.key==='Escape'){md.classList.remove('open');oc.classList.remove('open')}});
+</script>
+</body>
+</html>

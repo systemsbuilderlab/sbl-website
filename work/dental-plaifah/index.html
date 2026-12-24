@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Plai Fah Dental Studio · ปลายฟ้า เดนทัล สตูดิโอ ราชพฤกษ์ | จัดฟัน ทำฟัน ใช้สิทธิประกันสังคม</title>
+<meta name="description" content="คลินิกทันตกรรมย่านราชพฤกษ์ นนทบุรี จัดฟันเหล็ก จัดฟันใส ผ่อนรายเดือน ขูดหินปูน อุดฟัน ใช้สิทธิประกันสังคม 900 บาท จองคิวเลือกหมอ วัน เวลาได้ทันที">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Bai+Jamjuree:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#ffffff;--mist:#f2f7f8;--blush:#e2f2f4;--blush2:#cde7ea;--rose:#2fb3bf;--wine:#0e7c86;--deep:#0d3b44;--ink:#16282c;--mute:#54868b;--line:#ddeaec;--gold:#e0a63a}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Bai Jamjuree",system-ui,sans-serif;color:var(--ink);background:var(--bg);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+.demo{height:32px;background:#0e1d21;color:#d8e6e8;font-size:12.5px;display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden;padding:0 12px}
+.demo b{color:#ffffff;font-weight:600;margin:0 3px}
+.wrap{width:min(1200px,100% - 48px);margin:0 auto}
+.num{font-family:"DM Serif Display",serif;font-weight:400}
+h1,h2,h3{font-weight:600;line-height:1.25;letter-spacing:-.01em}
+h2{font-size:clamp(28px,3.2vw,40px)}
+.kick{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;letter-spacing:.08em;color:var(--rose);text-transform:uppercase;margin-bottom:10px}
+.kick::before{content:"";width:18px;height:2px;background:var(--rose)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;padding:13px 22px;font-weight:600;font-size:15px;cursor:pointer;text-decoration:none;transition:.2s;white-space:nowrap}
+.btn-w{background:var(--wine);color:#ffffff}.btn-w:hover{background:var(--deep)}
+.btn-l{background:#ffffff;color:var(--wine);box-shadow:inset 0 0 0 1.5px var(--blush2)}.btn-l:hover{box-shadow:inset 0 0 0 1.5px var(--wine)}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+header{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:26px;height:72px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo svg{width:36px;height:36px}
+.logo b{display:block;font-family:"DM Serif Display",serif;font-weight:400;font-size:22px;color:var(--wine);line-height:1}
+.logo small{font-size:11.5px;color:var(--mute);letter-spacing:.04em}
+header nav{display:flex;gap:24px;margin-left:auto;font-size:15px;font-weight:500}
+header nav a{text-decoration:none;color:#4b3d40}
+header nav a:hover{color:var(--wine)}
+.hphone{font-size:14px;color:var(--mute);display:flex;align-items:center;gap:6px}
+.burger{display:none;margin-left:auto;background:none;border:0;width:42px;height:42px}
+
+/* hero: bento grid */
+.bento{padding:22px 0 40px;background:var(--mist)}
+.bg{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:minmax(150px,auto);gap:14px}
+.tile{border-radius:26px;overflow:hidden;position:relative;background:#fff;border:1px solid var(--line)}
+.t-head{grid-column:1/6;grid-row:1/3;background:var(--deep);border:0;color:#d9eef0;padding:40px 38px;display:flex;flex-direction:column}
+.t-head .kick{color:#7fd6de}.t-head .kick::before{background:#7fd6de}
+.t-head h1{font-size:clamp(32px,3.3vw,46px);color:#fff;line-height:1.18}
+.t-head h1 .num{color:#7fd6de}
+.t-head p{margin:16px 0 26px;font-size:16.5px;color:#b5d7da}
+.t-head .cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto}
+.t-head .btn-w{background:#2fb3bf;color:#06292e}.t-head .btn-w:hover{background:#5fcbd4}
+.t-head .btn-g{background:rgba(255,255,255,.08);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
+.t-room{grid-column:6/13;grid-row:1/3;min-height:420px}
+.t-room img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:45% 60%}
+.t-room .cap{position:absolute;left:18px;bottom:18px;display:flex;gap:8px;flex-wrap:wrap}
+.t-room .cap span{background:rgba(255,255,255,.9);backdrop-filter:blur(8px);border-radius:999px;padding:7px 14px;font-size:13px;font-weight:600;color:var(--deep);display:flex;gap:6px;align-items:center}
+.t-room .cap svg{width:16px;height:16px;color:var(--wine)}
+.t-room .live{position:absolute;right:18px;top:18px;background:var(--deep);color:#fff;border-radius:16px;padding:12px 16px;font-size:13px;line-height:1.4}
+.t-room .live b{font-family:"DM Serif Display";font-weight:400;font-size:28px;display:block;color:#7fd6de}
+.t-find{grid-column:1/8;padding:26px 28px}
+.t-find h3{font-size:18px;display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+.t-find h3 small{font-weight:400;font-size:13px;color:var(--mute)}
+.sym{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 16px}
+.sym button{border:1px solid var(--line);background:var(--mist);border-radius:999px;padding:8px 14px;font-size:14px;cursor:pointer;font-weight:500;display:flex;gap:6px;align-items:center}
+.sym button svg{width:16px;height:16px;color:var(--wine)}
+.sym button.on{background:var(--wine);color:#fff;border-color:var(--wine)}.sym button.on svg{color:#fff}
+.res{display:grid;grid-template-columns:1fr auto;gap:6px 18px;align-items:center;background:var(--blush);border-radius:18px;padding:16px 18px;font-size:14px}
+.res b{font-size:16px;font-weight:600;color:var(--deep)}
+.res .meta{color:var(--mute);font-size:13.5px}
+.res .pr{grid-row:1/3;grid-column:2;text-align:right}
+.res .pr .num{font-size:28px;color:var(--wine);display:block;line-height:1.1}
+.res .btn{grid-column:1/-1;justify-self:start;margin-top:6px;padding:10px 18px}
+.t-eq{grid-column:8/10}
+.t-eq img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.t-eq span{position:absolute;left:12px;right:12px;bottom:12px;background:rgba(13,59,68,.82);color:#fff;border-radius:12px;padding:8px 12px;font-size:12.5px;line-height:1.4}
+.t-rate{grid-column:10/13;padding:24px;display:flex;flex-direction:column;gap:6px;background:#fff}
+.t-rate .num{font-size:52px;color:var(--deep);line-height:1}
+.t-rate .st{color:var(--gold);letter-spacing:2px}
+.t-rate p{font-size:13.5px;color:var(--mute)}
+.t-rate .bars{display:grid;gap:5px;margin-top:auto}
+.t-rate .bars div{display:grid;grid-template-columns:22px 1fr;gap:8px;align-items:center;font-size:12px;color:var(--mute)}
+.t-rate .bars i{height:6px;border-radius:3px;background:var(--blush);position:relative;overflow:hidden}
+.t-rate .bars i::after{content:"";position:absolute;inset:0;width:var(--w);background:var(--rose);border-radius:3px}
+
+/* service icons */
+.svc-row{border-bottom:1px solid var(--line)}
+.svc-row .wrap{display:grid;grid-template-columns:repeat(8,1fr)}
+.svc-row a{display:flex;flex-direction:column;align-items:center;gap:8px;padding:22px 6px;text-decoration:none;font-size:14px;font-weight:500;text-align:center;border-left:1px solid var(--line);line-height:1.35}
+.svc-row a:last-child{border-right:1px solid var(--line)}
+.svc-row a:hover{background:var(--mist);color:var(--wine)}
+.svc-row svg{width:30px;height:30px;color:var(--rose)}
+
+section{padding:92px 0}
+.sh{display:flex;justify-content:space-between;align-items:flex-end;gap:28px;margin-bottom:36px;flex-wrap:wrap}
+.sh p{max-width:460px;color:var(--mute)}
+
+/* price table */
+.ptabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.ptabs button{border:1px solid var(--line);background:#ffffff;border-radius:10px;padding:8px 16px;font-weight:500;cursor:pointer;font-size:14.5px}
+.ptabs button.on{background:var(--deep);color:#ffffff;border-color:var(--deep)}
+.ptable{width:100%;border-collapse:collapse;font-size:15px}
+.ptable th{font-size:13px;font-weight:600;color:var(--mute);text-align:left;padding:12px 16px;border-bottom:2px solid var(--deep);white-space:nowrap}
+.ptable th:nth-child(n+2),.ptable td:nth-child(n+2){text-align:right}
+.ptable td{padding:15px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+.ptable td b{font-weight:600;display:block}
+.ptable td small{color:var(--mute);font-size:13px}
+.ptable td .num{font-size:20px;color:var(--deep)}
+.ptable .sso-y{display:inline-block;font-size:12px;font-weight:600;color:#2f7d55;background:#e7f4ec;border-radius:6px;padding:2px 8px;white-space:nowrap}
+.ptable .sso-n{font-size:12.5px;color:#97bdc1}
+.ptable tr:hover td{background:var(--mist)}
+.pnote{display:flex;gap:10px;align-items:flex-start;margin-top:18px;font-size:13.5px;color:var(--mute)}
+
+/* braces */
+.br-sec{background:var(--mist)}
+.br-types{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:28px}
+.bt{background:#ffffff;border:1.5px solid var(--line);border-radius:20px;padding:24px;cursor:pointer;text-align:left;display:flex;flex-direction:column;gap:6px;transition:.2s}
+.bt:hover{border-color:var(--blush2)}
+.bt.on{border-color:var(--wine);box-shadow:0 14px 30px -22px rgba(46,114,122,.8)}
+.bt .ty{font-size:13px;color:var(--rose);font-weight:600}
+.bt h3{font-size:21px}
+.bt dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:14px;margin-top:8px}
+.bt dt{color:var(--mute)}
+.bt dd{text-align:right;font-weight:500}
+.bt .pr{margin-top:10px;font-size:14px;color:var(--mute)}
+.bt .pr .num{font-size:30px;color:var(--wine);margin-right:4px}
+.inst{display:grid;grid-template-columns:1fr 1fr;gap:0;background:#ffffff;border-radius:24px;overflow:hidden;border:1px solid var(--line)}
+.inst-l{padding:32px}
+.inst-r{background:var(--deep);color:#ddeff1;padding:32px;display:flex;flex-direction:column}
+.inst h3{font-size:20px;margin-bottom:16px}
+.rng{margin-bottom:22px}
+.rng label{display:flex;justify-content:space-between;font-size:14.5px;margin-bottom:8px;font-weight:500}
+.rng label span{color:var(--wine);font-weight:600}
+.rng input[type=range]{width:100%;accent-color:var(--wine)}
+.mseg{display:flex;gap:8px;flex-wrap:wrap}
+.mseg button{border:1px solid var(--line);background:#ffffff;border-radius:10px;padding:8px 14px;cursor:pointer;font-weight:500}
+.mseg button.on{background:var(--wine);border-color:var(--wine);color:#ffffff}
+.inst-r .lab{font-size:14px;color:#b9d5d8}
+.inst-r .mo{font-size:54px;color:#ffffff;line-height:1.05;margin:6px 0 4px}
+.inst-r .mo small{font-family:"Bai Jamjuree";font-size:16px;color:#b9d5d8}
+.inst-r dl{display:grid;grid-template-columns:1fr auto;gap:6px;font-size:14px;margin:18px 0 22px;padding-top:16px;border-top:1px solid rgba(255,255,255,.14)}
+.inst-r dd{text-align:right;color:#ffffff}
+.inst-r .btn{background:#ffffff;color:var(--wine);margin-top:auto}
+.inst-r .fine{font-size:12.5px;color:#93babe;margin-top:10px}
+.br-ph{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:28px}
+.br-ph figure{border-radius:20px;overflow:hidden;position:relative}
+.br-ph img{aspect-ratio:16/9;object-fit:cover;width:100%}
+.br-ph figcaption{position:absolute;left:14px;bottom:14px;background:#ffffff;border-radius:10px;padding:6px 12px;font-size:13px;font-weight:500}
+
+/* sso checker */
+.sso-g{display:grid;grid-template-columns:.95fr 1.05fr;gap:56px;align-items:center}
+.sso-card{background:var(--blush);border-radius:24px;padding:32px}
+.sso-card h3{font-size:20px;margin-bottom:4px}
+.sso-card>p{color:#487377;font-size:14.5px;margin-bottom:20px}
+.fl{display:flex;flex-direction:column;gap:6px;margin-bottom:16px;font-size:14px;font-weight:500}
+.fl input,.fl select,.fl textarea{border:1px solid var(--blush2);border-radius:10px;padding:11px 14px;background:#ffffff;width:100%;font-weight:400}
+.fl input:focus,.fl select:focus,.fl textarea:focus{outline:2px solid var(--blush2);border-color:var(--rose)}
+.sso-out{background:#ffffff;border-radius:16px;padding:18px 20px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;text-align:center}
+.sso-out div{font-size:13px;color:var(--mute)}
+.sso-out b{display:block;font-family:"DM Serif Display";font-weight:400;font-size:28px;color:var(--deep);line-height:1.2}
+.sso-out div:last-child b{color:var(--wine)}
+.ticks{list-style:none;display:grid;gap:12px;margin-top:20px}
+.ticks li{display:flex;gap:12px;align-items:flex-start}
+.ticks svg{color:var(--rose);margin-top:2px}
+
+/* team + kids */
+.team-sec{background:var(--mist)}
+.team{display:grid;grid-template-columns:1fr 1.25fr;gap:40px;align-items:start}
+.lead-d{background:#ffffff;border-radius:24px;overflow:hidden;border:1px solid var(--line)}
+.lead-d img{aspect-ratio:4/3.4;object-fit:cover;width:100%;object-position:center 30%}
+.lead-d div{padding:22px 24px}
+.lead-d h3{font-size:21px}
+.lead-d .sp{color:var(--rose);font-weight:500;font-size:14.5px}
+.lead-d p{color:var(--mute);font-size:14.5px;margin-top:8px}
+.dlist{display:grid;gap:12px}
+.dc{display:grid;grid-template-columns:56px 1fr auto;gap:16px;align-items:center;background:#ffffff;border:1px solid var(--line);border-radius:18px;padding:16px 18px}
+.dc i{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-style:normal;color:#ffffff;font-size:20px;font-weight:600}
+.dc b{display:block;font-weight:600}
+.dc small{color:var(--mute);font-size:13.5px}
+.dc .days{display:flex;gap:4px}
+.dc .days span{width:26px;height:26px;border-radius:7px;font-size:11.5px;display:grid;place-items:center;background:var(--mist);color:#9ec1c5}
+.dc .days span.y{background:var(--blush);color:var(--wine);font-weight:600}
+.kids{display:grid;grid-template-columns:1fr 1fr;gap:0;background:#ffffff;border-radius:24px;overflow:hidden;border:1px solid var(--line);margin-top:40px}
+.kids img{height:100%;object-fit:cover;width:100%}
+.kids div{padding:36px}
+.kids h3{font-size:24px;margin-bottom:8px}
+.kids p{color:var(--mute);margin-bottom:14px}
+
+/* booking */
+.bk{display:grid;grid-template-columns:1.35fr .85fr;gap:28px;align-items:start}
+.bk>*{min-width:0}
+.bk-main{border:1px solid var(--line);border-radius:24px;padding:32px}
+.bstep{margin-bottom:28px}
+.bstep h3{font-size:16px;display:flex;gap:10px;align-items:center;margin-bottom:12px}
+.bstep h3 i{width:26px;height:26px;border-radius:50%;background:var(--wine);color:#ffffff;font-style:normal;font-size:13px;display:grid;place-items:center}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.opts button,.drs button{border:1px solid var(--line);background:#ffffff;border-radius:12px;padding:11px 12px;cursor:pointer;text-align:left;font-size:14px;line-height:1.4}
+.opts button small,.drs button small{display:block;color:var(--mute);font-size:12.5px}
+.opts button.on,.drs button.on{border-color:var(--wine);background:#f3fafb;box-shadow:inset 0 0 0 1px var(--wine)}
+.drs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.drs button{display:flex;gap:10px;align-items:center}
+.drs button i{width:32px;height:32px;border-radius:50%;flex:none;display:grid;place-items:center;font-style:normal;color:#ffffff;font-size:13px;font-weight:600}
+.drs button:disabled{opacity:.4;cursor:not-allowed}
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
+.daysel button{flex:none;width:64px;border:1px solid var(--line);background:#ffffff;border-radius:12px;padding:8px 0;cursor:pointer;text-align:center;line-height:1.25}
+.daysel button small{display:block;font-size:12px;color:var(--mute)}
+.daysel button b{font-family:"DM Serif Display";font-weight:400;font-size:22px}
+.daysel button.on{background:var(--wine);color:#ffffff;border-color:var(--wine)}
+.daysel button.on small{color:#c9ecf0}
+.daysel button:disabled{opacity:.35;cursor:not-allowed}
+.slots{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.slots button{border:1px solid var(--line);background:#ffffff;border-radius:10px;padding:9px 0;cursor:pointer;font-weight:500;font-size:14px}
+.slots button.on{background:var(--wine);color:#ffffff;border-color:var(--wine)}
+.slots button:disabled{background:var(--mist);color:#b2ced1;text-decoration:line-through;cursor:not-allowed;border-color:transparent}
+.slothint{font-size:13px;color:var(--mute);margin-top:8px}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:14px;margin:4px 0 4px;cursor:pointer}
+.chk input{accent-color:var(--wine);margin-top:4px;width:auto}
+.sum{position:sticky;top:96px;background:var(--deep);color:#d5eaec;border-radius:24px;padding:28px}
+.sum h3{color:#ffffff;font-size:19px;margin-bottom:14px}
+.sum dl{display:grid;grid-template-columns:auto 1fr;gap:9px 14px;font-size:14px}
+.sum dt{color:#9bbfc3}
+.sum dd{text-align:right;color:#ffffff}
+.sum .tot{border-top:1px solid rgba(255,255,255,.14);margin-top:16px;padding-top:14px;display:flex;justify-content:space-between;align-items:baseline}
+.sum .tot .num{font-size:30px;color:#ffffff}
+.sum .btn{width:100%;background:#ffffff;color:var(--wine);margin-top:18px}
+.sum .btn:disabled{opacity:.5;cursor:not-allowed}
+.sum .fine{font-size:12.5px;color:#7fadb2;margin-top:10px}
+.sum:has(.ok.show){position:static}
+.ok{display:none;margin-top:16px}
+.ok.show{display:block}
+.ok h4{color:#ffffff;font-size:18px}
+.line-pv{margin-top:12px;background:#e7eeef;border-radius:16px;padding:14px;color:var(--ink)}
+.line-pv .lh{font-size:12.5px;color:#4b777c;margin-bottom:8px;display:flex;gap:8px;align-items:center}
+.line-pv .lh i{width:24px;height:24px;border-radius:50%;background:var(--wine);color:#ffffff;font-style:normal;display:grid;place-items:center;font-size:11px}
+.line-pv pre{white-space:pre-wrap;font-family:"Bai Jamjuree";font-size:13.5px;background:#ffffff;border-radius:4px 14px 14px 14px;padding:12px}
+
+/* reviews faq */
+.rv-sec{background:var(--mist)}
+.revs{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:18px}
+.rev{background:#ffffff;border-radius:20px;padding:26px;display:flex;flex-direction:column;gap:14px;border:1px solid var(--line)}
+.rev:first-child{background:var(--wine);color:#eefafb;border:0}
+.rev:first-child p{font-size:19px;line-height:1.55}
+.rev .st{color:var(--gold);letter-spacing:2px;font-size:14px}
+.rev .who{margin-top:auto;display:flex;gap:10px;align-items:center;font-size:14px}
+.rev .who i{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:#ffffff;font-style:normal;font-weight:600}
+.rev .who small{display:block;opacity:.7;font-size:12.5px}
+.faq{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px}
+details{border-bottom:1px solid var(--line);padding:18px 0}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:14px;font-weight:600;font-size:16.5px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";width:10px;height:10px;border-right:2px solid var(--rose);border-bottom:2px solid var(--rose);transform:rotate(45deg);flex:none;margin-top:5px;transition:.2s}
+details[open] summary::after{transform:rotate(-135deg);margin-top:10px}
+details p{color:var(--mute);margin-top:10px;font-size:15px}
+
+.visit{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.hours div{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--line)}
+.hours .x span:last-child{color:var(--rose)}
+.map{border-radius:24px;overflow:hidden;aspect-ratio:5/4;background:#eaf2f3}
+.map svg{width:100%;height:100%}
+
+footer{background:#0e1d21;color:#9fc1c5;font-size:14px;padding:50px 0 90px}
+footer .wrap{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:36px}
+footer .logo b{color:#d7f0f3}
+footer h4{color:#ffffff;font-weight:600;margin-bottom:10px}
+footer a{display:block;text-decoration:none;padding:2px 0}
+footer .fb{grid-column:1/-1;border-top:1px solid #36272a;padding-top:18px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:12.5px}
+/* promos */
+.promo{padding:40px 0 0}
+.pr-g{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:16px}
+.pc{border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:6px;min-height:190px;text-decoration:none;position:relative;overflow:hidden}
+.pc .k{font-size:12.5px;font-weight:600;letter-spacing:.06em}
+.pc h3{font-size:22px}
+.pc p{font-size:14px;opacity:.85}
+.pc .go{margin-top:auto;font-weight:600;font-size:14px}
+.pc.a{background:var(--wine);color:#ffffff}.pc.a .k{color:#c9ecf0}
+.pc.a .big{position:absolute;right:22px;top:18px;font-family:"DM Serif Display";font-size:64px;line-height:1;color:#c9ecf0}
+.pc.b{background:var(--blush);color:var(--deep)}.pc.b .k{color:var(--rose)}
+.pc.c{background:var(--mist);color:var(--deep);border:1px solid var(--line)}.pc.c .k{color:var(--gold)}
+/* warranty + tech */
+.wt-sec{background:var(--deep);color:#d5eaec}
+.wt-sec h2{color:#ffffff}
+.wt-sec .kick{color:#aae1e7}.wt-sec .kick::before{background:#aae1e7}
+.wt{display:grid;grid-template-columns:1fr 1.1fr;gap:48px;align-items:start}
+.warr{border:1px solid rgba(255,255,255,.14);border-radius:22px;overflow:hidden}
+.warr div{display:grid;grid-template-columns:1fr auto;gap:2px 16px;padding:16px 22px;border-top:1px solid rgba(255,255,255,.1)}
+.warr div:first-child{border-top:0}
+.warr b{color:#ffffff;font-weight:600}
+.warr small{color:#9bbfc3;font-size:13px;grid-column:1}
+.warr .num{grid-row:1/3;grid-column:2;align-self:center;font-size:30px;color:#c9ecf0;white-space:nowrap}
+.warr .num small{font-family:"Bai Jamjuree";font-size:14px;color:#9bbfc3;margin-left:4px}
+.tech{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.tc{background:rgba(255,255,255,.05);border-radius:20px;overflow:hidden}
+.tc img{aspect-ratio:4/3;object-fit:cover;width:100%}
+.tc div{padding:16px 18px}
+.tc b{color:#ffffff;font-weight:600;display:block}
+.tc p{font-size:13.5px;color:#accacd}
+.clean{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid rgba(255,255,255,.12);margin-top:12px;padding-top:28px}
+.clean div{display:flex;gap:12px;font-size:14px;padding-right:18px}
+.clean svg{color:#aae1e7;width:26px;height:26px}
+.clean b{display:block;color:#ffffff;font-weight:600}
+/* articles */
+.arts{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.art{text-decoration:none;display:flex;flex-direction:column;gap:10px}
+.art img{border-radius:18px;aspect-ratio:16/10;object-fit:cover;width:100%}
+.art .d{font-size:13px;color:var(--rose);font-weight:600}
+.art h3{font-size:18px;line-height:1.4}
+.art:hover h3{color:var(--wine)}
+.howto{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:-8px 0 28px}
+.howto div{display:flex;gap:10px;align-items:flex-start;font-size:14px;background:var(--mist);border-radius:14px;padding:14px}
+.howto i{font-style:normal;font-family:"DM Serif Display";font-size:24px;color:var(--rose);line-height:1}
+.howto b{display:block;font-weight:600}
+
+.mbar{display:none}
+
+@media (max-width:1080px){
+ header nav,.hphone{display:none}.burger{display:block}
+ header .btn{display:none}
+ header nav.open{display:flex;flex-direction:column;position:absolute;top:72px;left:0;right:0;background:#ffffff;padding:18px 24px;gap:14px;border-bottom:1px solid var(--line)}
+ .bg{grid-template-columns:repeat(6,1fr)}
+ .t-head{grid-column:1/-1;grid-row:auto}
+ .t-room{grid-column:1/-1;grid-row:auto;min-height:340px}
+ .t-find{grid-column:1/-1}
+ .t-eq{grid-column:1/4;min-height:220px}
+ .t-rate{grid-column:4/7}
+ .svc-row .wrap{grid-template-columns:repeat(4,1fr)}
+ .svc-row a{border-bottom:1px solid var(--line)}
+ .br-types{grid-template-columns:1fr}
+ .inst,.sso-g,.team,.kids,.bk,.faq,.visit{grid-template-columns:1fr}
+ .sum{position:static}
+ .revs{grid-template-columns:1fr}
+ footer .wrap{grid-template-columns:1fr 1fr}footer .wrap>div:first-child{grid-column:1/-1}
+ .pr-g{grid-template-columns:1fr 1fr}.pc.a{grid-column:1/-1}
+ .wt{grid-template-columns:1fr}
+ .clean{grid-template-columns:1fr 1fr;gap:18px}
+ .howto{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+ .wrap{width:calc(100% - 32px)}
+ section{padding:60px 0}
+ .bento{padding:12px 0 28px}
+ .bg{gap:10px}
+ .t-head{padding:28px 22px}
+ .t-head h1{font-size:30px}
+ .t-room{min-height:260px}
+ .t-room .live{padding:9px 12px}.t-room .live b{font-size:22px}
+ .t-find{padding:20px 18px}
+ .t-eq,.t-rate{grid-column:1/-1}
+ .t-eq{min-height:240px}
+ .svc-row a{font-size:13px;padding:16px 4px}.svc-row svg{width:26px;height:26px}
+ .ptable thead{display:none}
+ .ptable,.ptable tbody,.ptable tr,.ptable td{display:block;width:100%}
+ .ptable tr{border-bottom:1px solid var(--line);padding:12px 0;display:grid;grid-template-columns:1fr auto;gap:4px 12px}
+ .ptable td{border:0;padding:0;text-align:left!important}
+ .ptable td:nth-child(2){grid-column:2;grid-row:1;text-align:right!important}
+ .ptable td:nth-child(3){grid-column:1/-1}
+ .ptable tr:hover td{background:none}
+ .inst-l,.inst-r{padding:24px 20px}
+ .inst-r .mo{font-size:44px}
+ .br-ph{grid-template-columns:1fr}
+ .sso-card{padding:22px}
+ .sso-out b{font-size:22px}
+ .dc{grid-template-columns:48px 1fr;gap:12px}.dc i{width:48px;height:48px}
+ .dc .days{grid-column:1/-1}
+ .kids div{padding:24px}
+ .bk-main{padding:20px}
+ .opts{grid-template-columns:1fr 1fr}
+ .drs{grid-template-columns:1fr 1fr}
+ .slots{grid-template-columns:repeat(4,1fr)}
+ .f2{grid-template-columns:1fr}
+ footer .wrap{grid-template-columns:1fr}
+ .pr-g{grid-template-columns:1fr}
+ .pc.a .big{font-size:48px}
+ .tech{grid-template-columns:1fr}
+ .clean{grid-template-columns:1fr}
+ .arts{grid-template-columns:1fr}
+ .howto{grid-template-columns:1fr}
+ .mbar{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:8px;position:fixed;bottom:0;left:0;right:0;z-index:50;background:#ffffff;border-top:1px solid var(--line);padding:10px 12px}
+ .mbar a{display:flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);border-radius:12px;padding:11px 4px;font-size:14px;font-weight:600;text-decoration:none}
+ .mbar a:last-child{background:var(--wine);color:#ffffff;border-color:var(--wine)}
+ .mbar svg{width:18px;height:18px}
+}
+</style>
+</head>
+<body>
+<div class="demo">เว็บไซต์ตัวอย่างโดย <b>ทีม SBL</b> · ข้อมูลสมมติ</div>
+
+<header><div class="wrap">
+ <a class="logo" href="#top"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#0e7c86"/><path d="M13 13c2-2 5-1.5 7 0 2-1.5 5-2 7 0 2.2 2.2 1.6 6-.2 9-1 1.8-1.2 6-2.6 6-1.6 0-1.4-5-4.2-5s-2.6 5-4.2 5c-1.4 0-1.6-4.2-2.6-6-1.8-3-2.4-6.8-.2-9z" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linejoin="round"/></svg><span><b>Plai Fah</b><small>ปลายฟ้า เดนทัล สตูดิโอ</small></span></a>
+ <nav id="mnav"><a href="#price">ราคา</a><a href="#warranty">รับประกัน</a><a href="#braces">จัดฟัน</a><a href="#sso">ประกันสังคม</a><a href="#team">ทันตแพทย์</a><a href="#book">จองคิว</a><a href="#visit">ติดต่อ</a></nav>
+ <span class="hphone"><svg class="i" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z"/></svg>08x-xxx-xxxx</span>
+ <a class="btn btn-w" href="#book">จองคิวออนไลน์</a>
+ <button class="burger" aria-label="เมนู" onclick="document.getElementById('mnav').classList.toggle('open')"><svg class="i" viewBox="0 0 24 24" style="width:26px;height:26px"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</div></header>
+
+<main id="top">
+<section class="bento"><div class="wrap bg">
+ <div class="tile t-head">
+  <span class="kick">คลินิกทันตกรรม · ราชพฤกษ์ นนทบุรี</span>
+  <h1>ห้องทำฟันใหม่<br>เครื่องมือครบ<br>จัดฟันผ่อน <span style="white-space:nowrap"><span class="num">1,500</span>/เดือน</span></h1>
+  <p>ทันตแพทย์ 4 ท่าน เอกซเรย์ 3 มิติและสแกนฟันดิจิทัลในคลินิก ใช้สิทธิประกันสังคม 900 บาทได้ทันที ไม่ต้องสำรองจ่าย</p>
+  <div class="cta"><a class="btn btn-w" href="#book">จองคิวออนไลน์</a><a class="btn btn-g" href="#price">ดูราคาทั้งหมด</a></div>
+ </div>
+ <div class="tile t-room">
+  <!-- pexels 6812453 -->
+  <img src="img/clinic-wide.jpg" alt="ห้องทำฟันพร้อมเก้าอี้ทำฟัน โคมไฟ และชุดเครื่องมือ" width="2000" height="1025">
+  <div class="live"><b id="hxFree">8</b>ช่วงเวลาว่าง<br>พรุ่งนี้</div>
+  <div class="cap">
+   <span><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M8 9h8M8 13h5"/></svg>ห้องทำฟันแยก 4 ห้อง</span>
+   <span><svg class="i" viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg>เครื่องมือนึ่งฆ่าเชื้อทุกเคส</span>
+  </div>
+ </div>
+ <div class="tile t-find">
+  <h3>มีอาการแบบไหน? <small>กดเลือก แล้วดูว่าควรทำอะไร ราคาเท่าไหร่</small></h3>
+  <div class="sym" id="sym">
+   <button type="button" data-s="pain"><svg class="i" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>ปวดฟัน / เสียวฟัน</button>
+   <button type="button" data-s="tartar" class="on"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M8 12h8"/></svg>หินปูน / เหงือกบวม</button>
+   <button type="button" data-s="crooked"><svg class="i" viewBox="0 0 24 24"><path d="M3 12h18"/><rect x="5" y="9" width="4" height="6" rx="1"/><rect x="15" y="9" width="4" height="6" rx="1"/></svg>ฟันเก / อยากจัดฟัน</button>
+   <button type="button" data-s="wisdom"><svg class="i" viewBox="0 0 24 24"><path d="M8 3h8l-1 6H9z"/><path d="M9 9c-1 4-1 8 1 12M15 9c1 4 1 8-1 12"/></svg>ฟันคุด</button>
+   <button type="button" data-s="yellow"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>ฟันเหลือง</button>
+  </div>
+  <div class="res" id="res"></div>
+ </div>
+ <div class="tile t-eq">
+  <!-- pexels 305567 -->
+  <img src="img/equip.jpg" alt="ชุดเครื่องมือทำฟันและโคมไฟส่องปาก" loading="lazy" width="800" height="1000">
+  <span>ชุดเครื่องมือแยกต่อคนไข้ 1 คน เปิดซองต่อหน้า</span>
+ </div>
+ <div class="tile t-rate">
+  <span class="num">4.9</span><span class="st">★★★★★</span><p>จาก 860 รีวิวบน Google</p>
+  <div class="bars"><div>5★<i style="--w:91%"></i></div><div>4★<i style="--w:7%"></i></div><div>3★<i style="--w:2%"></i></div></div>
+ </div>
+</div></section>
+
+<div class="svc-row"><div class="wrap">
+ <a href="#price" data-cat="basic"><svg class="i" viewBox="0 0 24 24"><path d="M7 4c2-1 3.5 0 5 1 1.5-1 3-2 5-1 2.5 1.3 2 5 .8 8-.8 2-1 7-2.6 7-1.5 0-1.5-5-3.2-5s-1.7 5-3.2 5C7.2 19 7 14 6.2 12 5 9 4.5 5.3 7 4z"/></svg>ตรวจ / ขูดหินปูน</a>
+ <a href="#price" data-cat="basic"><svg class="i" viewBox="0 0 24 24"><path d="M7 4c2-1 3.5 0 5 1 1.5-1 3-2 5-1 2.5 1.3 2 5 .8 8-.8 2-1 7-2.6 7-1.5 0-1.5-5-3.2-5s-1.7 5-3.2 5C7.2 19 7 14 6.2 12 5 9 4.5 5.3 7 4z"/><circle cx="12" cy="9" r="2"/></svg>อุดฟัน</a>
+ <a href="#price" data-cat="surg"><svg class="i" viewBox="0 0 24 24"><path d="M8 3h8l-1 6H9z"/><path d="M9 9c-1 4-1 8 1 12M15 9c1 4 1 8-1 12"/></svg>ถอน / ผ่าฟันคุด</a>
+ <a href="#price" data-cat="surg"><svg class="i" viewBox="0 0 24 24"><path d="M7 4c2-1 3.5 0 5 1 1.5-1 3-2 5-1 2.5 1.3 2 5 .8 8-.8 2-1 7-2.6 7-1.5 0-1.5-5-3.2-5s-1.7 5-3.2 5C7.2 19 7 14 6.2 12 5 9 4.5 5.3 7 4z"/><path d="M10 9v6M14 9v6"/></svg>รักษารากฟัน</a>
+ <a href="#price" data-cat="cos"><svg class="i" viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/><circle cx="12" cy="12" r="3"/></svg>ฟอกสีฟัน</a>
+ <a href="#braces"><svg class="i" viewBox="0 0 24 24"><path d="M3 12h18"/><rect x="4" y="9" width="4" height="6" rx="1"/><rect x="10" y="9" width="4" height="6" rx="1"/><rect x="16" y="9" width="4" height="6" rx="1"/></svg>จัดฟัน</a>
+ <a href="#price" data-cat="cos"><svg class="i" viewBox="0 0 24 24"><path d="M8 3h8c0 3-1 5-4 5S8 6 8 3z"/><path d="M12 8v13M9 12h6M9.5 16h5"/></svg>รากฟันเทียม</a>
+ <a href="#kids"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="9" r="5"/><path d="M10 8h0M14 8h0M10 11c1 1 3 1 4 0M6 21c1-3 3-5 6-5s5 2 6 5"/></svg>ทันตกรรมเด็ก</a>
+</div></div>
+
+
+<div class="promo"><div class="wrap pr-g">
+ <a class="pc a" href="#braces" data-pick="ortho"><span class="k">โปรเดือน ม.ค. 2570</span><span class="big">0 ฿</span><h3>จัดฟันเหล็ก ดาวน์ 0 บาท</h3><p>ผ่อน 30 เดือน เดือนละ 1,500 บาท รวมรีเทนเนอร์ · 20 ท่านแรกของเดือน</p><span class="go">ดูยอดผ่อน →</span></a>
+ <a class="pc b" href="#sso"><span class="k">ประกันสังคม</span><h3>ขูดหินปูน ไม่ต้องสำรองจ่าย</h3><p>ใช้บัตรประชาชนใบเดียว เช็คสิทธิคงเหลือให้ก่อนทำ</p><span class="go">เช็คสิทธิ →</span></a>
+ <a class="pc c" href="#book" data-pick="white"><span class="k">คู่รัก · วาเลนไทน์</span><h3>ฟอกสีฟัน 2 ท่าน 13,900</h3><p>จากปกติท่านละ 7,900 บาท นัดได้ถึง 28 ก.พ. 2570</p><span class="go">จองคิว →</span></a>
+</div></div>
+
+<section id="price"><div class="wrap">
+ <div class="sh"><div><span class="kick">Price list</span><h2>ราคาทำฟัน บอกครบก่อนนั่งเก้าอี้</h2></div><p>ราคาเริ่มต้นรวมค่าทันตแพทย์และค่าวัสดุแล้ว ถ้าต้องเอกซเรย์หรือทำเพิ่ม ทันตแพทย์จะแจ้งราคาก่อนทุกครั้ง</p></div>
+ <div class="ptabs" id="ptabs">
+  <button type="button" class="on" data-c="all">ทั้งหมด</button><button type="button" data-c="basic">ทั่วไป</button><button type="button" data-c="surg">ถอน · ผ่า · รากฟัน</button><button type="button" data-c="cos">ความงามและฟันปลอม</button>
+ </div>
+ <table class="ptable">
+  <thead><tr><th>บริการ</th><th>ราคาเริ่มต้น (บาท)</th><th>ประกันสังคม</th></tr></thead>
+  <tbody id="pbody"></tbody>
+ </table>
+ <p class="pnote"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8h0M11 12h1v5h1"/></svg>ตรวจฟันและปรึกษาครั้งแรกฟรีเมื่อทำการรักษาในวันเดียวกัน · รับบัตรเครดิต โอน และพร้อมเพย์</p>
+</div></section>
+
+<section class="br-sec" id="braces"><div class="wrap">
+ <div class="sh"><div><span class="kick">Orthodontics</span><h2>เลือกแบบจัดฟัน แล้วดูยอดผ่อนต่อเดือน</h2></div><p>ทุกแบบรวมพิมพ์ปาก เอกซเรย์ วางแผนการรักษา และรีเทนเนอร์ 1 ชุดหลังถอดเครื่องมือแล้ว</p></div>
+ <div class="br-types" id="btypes"></div>
+ <div class="inst">
+  <div class="inst-l">
+   <h3>ตั้งค่าการผ่อน</h3>
+   <div class="rng"><label>เงินดาวน์ <span id="dnv">5,000 บาท</span></label><input type="range" id="dn" min="0" max="20000" step="1000" value="5000"></div>
+   <div class="rng"><label>จำนวนเดือนที่ผ่อน</label><div class="mseg" id="mseg"><button type="button" data-m="12">12 เดือน</button><button type="button" data-m="18">18 เดือน</button><button type="button" class="on" data-m="24">24 เดือน</button><button type="button" data-m="30">30 เดือน</button></div></div>
+   <p style="font-size:14px;color:var(--mute)">ผ่อนกับคลินิกโดยตรง ไม่มีดอกเบี้ย ไม่ต้องใช้บัตรเครดิต จ่ายค่าปรับเครื่องมือรายเดือนรวมอยู่ในยอดผ่อนแล้ว</p>
+  </div>
+  <div class="inst-r">
+   <span class="lab" id="iname">จัดฟันเหล็ก</span>
+   <div class="mo num" id="imo">0</div>
+   <span class="lab">บาทต่อเดือน</span>
+   <dl><dt>ราคารวม</dt><dd id="itot"></dd><dt>เงินดาวน์</dt><dd id="idn"></dd><dt>ระยะเวลาการรักษาโดยเฉลี่ย</dt><dd id="idur"></dd><dt>นัดปรับเครื่องมือ</dt><dd id="ivis"></dd></dl>
+   <a class="btn" href="#book" id="ibook">นัดปรึกษาจัดฟันฟรี</a>
+   <p class="fine">ราคาจริงขึ้นกับความยากของเคส ทันตแพทย์จะสรุปแผนและราคาให้หลังตรวจและเอกซเรย์</p>
+  </div>
+ </div>
+ <div class="br-ph">
+  <figure><!-- pexels 11887613 --><img src="img/aligner.jpg" alt="ถือเครื่องมือจัดฟันใส" loading="lazy" width="1100" height="825"><figcaption>จัดฟันใส ถอดได้ตอนกินข้าว</figcaption></figure>
+  <figure><!-- pexels 6502301 --><img src="img/models.jpg" alt="โมเดลฟันจัดฟันแบบต่างๆ" loading="lazy" width="1200" height="675"><figcaption>ดูโมเดลจริงได้ที่คลินิก</figcaption></figure>
+ </div>
+</div></section>
+
+<section id="sso"><div class="wrap sso-g">
+ <div>
+  <span class="kick">Social security</span>
+  <h2>ผู้ประกันตนทำฟันได้ปีละ 900 บาท ไม่ต้องสำรองจ่าย</h2>
+  <p style="color:var(--mute);margin-top:14px">คลินิกเป็นสถานพยาบาลที่ร่วมโครงการ ใช้สิทธิได้กับ ขูดหินปูน อุดฟัน ถอนฟัน และผ่าฟันคุด ส่วนที่เกิน 900 บาทจ่ายเพิ่มเฉพาะส่วนต่าง</p>
+  <ul class="ticks">
+   <li><svg class="i" viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg><span>ใช้แค่บัตรประชาชน ไม่ต้องกรอกเอกสาร</span></li>
+   <li><svg class="i" viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg><span>เจ้าหน้าที่เช็คสิทธิคงเหลือให้ก่อนเริ่มทำ</span></li>
+   <li><svg class="i" viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg><span>สิทธิเริ่มใหม่ทุกวันที่ 1 มกราคม ใช้ไม่หมดไม่สะสม</span></li>
+  </ul>
+ </div>
+ <div class="sso-card">
+  <h3>เช็คว่าต้องจ่ายเพิ่มเท่าไหร่</h3>
+  <p>ลองเลือกบริการ แล้วใส่ยอดที่ใช้สิทธิไปแล้วในปีนี้</p>
+  <label class="fl">บริการที่จะทำ<select id="sT"></select></label>
+  <label class="fl">ปีนี้ใช้สิทธิไปแล้ว (บาท)<input type="number" id="sU" min="0" max="900" step="50" value="0" inputmode="numeric"></label>
+  <div class="sso-out"><div><b id="sP">0</b>ค่าบริการ</div><div><b id="sR">0</b>ใช้สิทธิได้</div><div><b id="sY">0</b>จ่ายเพิ่ม</div></div>
+ </div>
+</div></section>
+
+
+<section class="wt-sec" id="warranty"><div class="wrap wt">
+ <div>
+  <span class="kick">Smile warranty</span>
+  <h2>รับประกันงานทุกชิ้น เป็นกระดาษ</h2>
+  <p style="margin:12px 0 24px;color:#accacd">ถ้าวัสดุหลุด แตก หรือหลวมภายในระยะประกัน และมาตรวจตามนัด แก้ไขให้ฟรีไม่มีค่าใช้จ่าย</p>
+  <div class="warr">
+   <div><b>อุดฟันสีเหมือนฟัน</b><small>หลุดหรือแตกจากการใช้งานปกติ</small><span class="num">1<small>ปี</small></span></div>
+   <div><b>รักษารากฟัน</b><small>ทำใหม่ฟรีถ้ามีการติดเชื้อซ้ำ</small><span class="num">2<small>ปี</small></span></div>
+   <div><b>ครอบฟัน · วีเนียร์</b><small>เปลี่ยนชิ้นใหม่ให้ถ้าแตก</small><span class="num">5<small>ปี</small></span></div>
+   <div><b>รากฟันเทียม</b><small>ตัวรากเทียมจากผู้ผลิต</small><span class="num">10<small>ปี</small></span></div>
+  </div>
+ </div>
+ <div class="tech">
+  <div class="tc"><!-- pexels 4270368 --><img src="img/consult.jpg" alt="ทันตแพทย์อธิบายภาพเอกซเรย์ให้คนไข้ดูบนแท็บเล็ต" loading="lazy" width="1100" height="825"><div><b>เอกซเรย์ 3 มิติในคลินิก</b><p>วางแผนผ่าฟันคุดและรากฟันเทียมได้แม่นขึ้น ไม่ต้องไปถ่ายที่อื่น</p></div></div>
+  <div class="tc"><!-- pexels 5355899 --><img src="img/shade.jpg" alt="ทันตแพทย์ถือแผงเทียบสีฟัน" loading="lazy" width="1000" height="750"><div><b>สแกนฟันดิจิทัล</b><p>ไม่ต้องพิมพ์ปากด้วยแป้ง เห็นภาพจำลองฟันก่อนเริ่มจัดฟันใส</p></div></div>
+  <div class="clean">
+   <div><svg class="i" viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg><span><b>นึ่งฆ่าเชื้อทุกชิ้น</b>ซองเครื่องมือเปิดต่อหน้าคนไข้</span></div>
+   <div><svg class="i" viewBox="0 0 24 24"><path d="M4 8h16M6 8l1 12h10l1-12M9 8V5h6v3"/></svg><span><b>ของใช้ครั้งเดียว</b>แก้วน้ำ ผ้ากันเปื้อน หัวดูด</span></div>
+   <div><svg class="i" viewBox="0 0 24 24"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg><span><b>ฆ่าเชื้อสายน้ำยูนิต</b>ทุกเช้าก่อนเปิดคลินิก</span></div>
+   <div><svg class="i" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12h8M12 8v8"/></svg><span><b>ห้องละ 1 คนไข้</b>ประตูปิด คุยกับหมอได้สบายใจ</span></div>
+  </div>
+ </div>
+</div></section>
+
+<section class="team-sec" id="team"><div class="wrap">
+ <div class="sh"><div><span class="kick">Our dentists</span><h2>ทันตแพทย์ 4 ท่าน แยกตามความถนัด</h2></div><p>เลือกหมอประจำได้ ประวัติการรักษาอยู่ในระบบเดียวกัน มาหาหมอคนไหนก็เห็นข้อมูลเดิม</p></div>
+ <div class="team">
+  <div class="lead-d"><!-- pexels 4687252 --><img src="img/dentist.jpg" alt="ทันตแพทย์หญิงกำลังตรวจฟันคนไข้" loading="lazy" width="800" height="1000"><div><h3>ทพญ.ปลายฟ้า วงศ์สวัสดิ์</h3><div class="sp">ผู้ก่อตั้ง · ทันตกรรมจัดฟัน</div><p>จัดฟันมาแล้วกว่า 1,400 เคส เน้นวางแผนให้ใบหน้าด้านข้างดูสมดุล ไม่ใช่แค่ฟันเรียง</p></div></div>
+  <div>
+   <div class="dlist" id="dlist"></div>
+   <div class="kids" id="kids">
+    <!-- pexels 7800568 -->
+    <img src="img/kids.jpg" alt="ทันตแพทย์ตรวจฟันเด็กผู้หญิง" loading="lazy" width="1100" height="825">
+    <div><span class="kick">Kids</span><h3>ทันตกรรมเด็ก ทุกวันเสาร์</h3><p>ทพญ.น้ำฝน ดูแลเด็กอายุ 2–12 ปี เคลือบฟลูออไรด์ เคลือบหลุมร่องฟัน และพาเด็กทำความรู้จักเครื่องมือก่อนเริ่มจริง</p><a class="btn btn-l" href="#book" data-pick="kids">จองคิวทันตกรรมเด็ก</a></div>
+   </div>
+  </div>
+ </div>
+</div></section>
+
+<section id="book"><div class="wrap">
+ <div class="sh"><div><span class="kick">Book online</span><h2>จองคิว เลือกหมอ วัน และเวลาเอง</h2></div><p>ยืนยันคิวทาง LINE ภายใน 30 นาทีในเวลาทำการ เลื่อนนัดได้ฟรีก่อนวันนัด 1 วัน</p></div>
+ <div class="howto">
+  <div><i>1</i><span><b>จองคิวในเว็บ</b>เลือกหมอ วัน เวลา</span></div>
+  <div><i>2</i><span><b>ยืนยันทาง LINE</b>ภายใน 30 นาที</span></div>
+  <div><i>3</i><span><b>ตรวจและฟังแผน</b>รู้ราคาก่อนเริ่มทำ</span></div>
+  <div><i>4</i><span><b>ตัดสินใจเอง</b>ทำวันนี้หรือนัดใหม่ก็ได้</span></div>
+ </div>
+ <div class="bk">
+  <div class="bk-main">
+   <div class="bstep"><h3><i>1</i>เรื่องที่จะมาทำ</h3><div class="opts" id="bT"></div></div>
+   <div class="bstep"><h3><i>2</i>ทันตแพทย์</h3><div class="drs" id="bD"></div></div>
+   <div class="bstep"><h3><i>3</i>วันที่</h3><div class="days daysel" id="bDay"></div></div>
+   <div class="bstep"><h3><i>4</i>เวลา</h3><div class="slots" id="bS"></div><p class="slothint" id="bHint"></p></div>
+   <div class="bstep" style="margin-bottom:0"><h3><i>5</i>ข้อมูลผู้ป่วย</h3>
+    <div class="f2"><label class="fl">ชื่อ-นามสกุล *<input id="bN" placeholder="ชื่อ นามสกุล"></label><label class="fl">เบอร์โทร *<input id="bP" inputmode="tel" placeholder="08x-xxx-xxxx"></label></div>
+    <label class="chk"><input type="checkbox" id="bSSO">ใช้สิทธิประกันสังคม (นำบัตรประชาชนมาด้วย)</label>
+    <label class="chk"><input type="checkbox" id="bNew" checked>มาครั้งแรก</label>
+    <label class="fl" style="margin-top:10px">อาการหรือสิ่งที่อยากบอกหมอ<textarea id="bM" rows="2" placeholder="เช่น เสียวฟันซี่ล่างขวาเวลาดื่มน้ำเย็น"></textarea></label>
+   </div>
+  </div>
+  <aside class="sum" id="sum">
+   <h3>สรุปการจอง</h3>
+   <dl><dt>บริการ</dt><dd id="sv1">-</dd><dt>ทันตแพทย์</dt><dd id="sv2">-</dd><dt>วัน</dt><dd id="sv3">-</dd><dt>เวลา</dt><dd id="sv4">-</dd><dt>ใช้เวลา</dt><dd id="sv5">-</dd></dl>
+   <div class="tot"><span>ราคาประเมิน</span><span class="num" id="sv6">-</span></div>
+   <button class="btn" id="bGo" type="button">ยืนยันการจอง</button>
+   <p class="fine" id="bErr">กรอกชื่อและเบอร์โทร แล้วเลือกเวลา</p>
+   <div class="ok" id="bOk"><h4>ส่งแล้ว (ตัวอย่าง)</h4><p style="font-size:13.5px;color:#b2cdd0">ในเว็บจริง คิวนี้จะเข้า LINE ของคลินิก แล้วเจ้าหน้าที่ยืนยันกลับ</p><div class="line-pv"><div class="lh"><i>PF</i>LINE · Plai Fah Dental คิวใหม่</div><pre id="bPv"></pre></div></div>
+  </aside>
+ </div>
+</div></section>
+
+<section class="rv-sec"><div class="wrap">
+ <div class="sh"><div><span class="kick">Reviews</span><h2>คนไข้เล่าให้ฟัง</h2></div><p>คะแนนเฉลี่ย 4.9 จาก 860 รีวิวบน Google</p></div>
+ <div class="revs">
+  <div class="rev"><div class="st">★★★★★</div><p>"ไม่มีเงินก้อนแต่อยากจัดฟันมานาน หมอปลายฟ้าให้ผ่อนกับคลินิก 24 เดือน ตอนนี้ถอดเหล็กแล้ว ได้รีเทนเนอร์ใสฟรีด้วย"</p><div class="who"><i style="background:#2fb3bf">อ</i><span><b>เอิร์น</b><small>จัดฟันเหล็ก 22 เดือน</small></span></div></div>
+  <div class="rev"><div class="st">★★★★★</div><p>"ใช้ประกันสังคมขูดหินปูน จ่ายเพิ่ม 0 บาท จองผ่านเว็บแล้วไม่ต้องรอเลย"</p><div class="who"><i style="background:#0e7c86">บ</i><span><b>บอม</b><small>พนักงานโรงงาน · บางบัวทอง</small></span></div></div>
+  <div class="rev"><div class="st">★★★★★</div><p>"ลูกกลัวหมอฟันมาก หมอน้ำฝนให้ลองจับเครื่องมือก่อน รอบสองลูกขอมาเอง"</p><div class="who"><i style="background:#e0a63a">ก</i><span><b>แม่กิ่ง</b><small>ทันตกรรมเด็ก</small></span></div></div>
+ </div>
+</div></section>
+
+
+<section id="articles"><div class="wrap">
+ <div class="sh"><div><span class="kick">Articles</span><h2>บทความน่ารู้</h2></div><p>เขียนโดยทันตแพทย์ของคลินิก อัปเดตทุกเดือน</p></div>
+ <div class="arts">
+  <a class="art" href="#articles"><!-- pexels 6502301 --><img src="img/models.jpg" alt="โมเดลฟันจัดฟัน" loading="lazy" width="1200" height="675"><span class="d">จัดฟัน · 12 ม.ค. 2570</span><h3>จัดฟันอยู่แต่ขาดนัดบ่อย ฟันจะเป็นอะไรไหม และควรทำอย่างไร</h3></a>
+  <a class="art" href="#articles"><!-- pexels 4562895 --><img src="img/room.jpg" alt="ห้องทำฟัน" loading="lazy" width="1400" height="875"><span class="d">ประกันสังคม · 5 ม.ค. 2570</span><h3>สิทธิทำฟัน 900 บาทเริ่มใหม่แล้ว ใช้กับอะไรได้บ้าง</h3></a>
+  <a class="art" href="#articles"><!-- pexels 11887613 --><img src="img/aligner.jpg" alt="เครื่องมือจัดฟันใส" loading="lazy" width="1100" height="825"><span class="d">จัดฟันใส · 28 ธ.ค. 2569</span><h3>จัดฟันใสต้องใส่วันละกี่ชั่วโมง กินข้าวแล้วต้องทำอะไรบ้าง</h3></a>
+ </div>
+</div></section>
+
+<section><div class="wrap faq">
+ <div><span class="kick">FAQ</span><h2>คำถามที่พบบ่อย</h2><p style="color:var(--mute);margin-top:12px">ถามเพิ่มทาง LINE ได้ทุกวัน 09:00–20:00</p></div>
+ <div>
+  <details open><summary>ผ่อนจัดฟันกับคลินิกต้องใช้เอกสารอะไร</summary><p>ใช้บัตรประชาชนอย่างเดียว ไม่ต้องมีบัตรเครดิต ถ้าอายุต่ำกว่า 20 ปีให้ผู้ปกครองเซ็นสัญญาผ่อนแทน</p></details>
+  <details><summary>จัดฟันใสกับจัดฟันเหล็ก ต่างกันอย่างไร</summary><p>จัดฟันใสถอดได้ แปรงฟันง่าย มองแทบไม่เห็น แต่ต้องใส่วันละ 20–22 ชั่วโมง เหมาะกับคนที่มีวินัย ส่วนจัดฟันเหล็กใช้ได้กับเคสที่ซับซ้อนกว่าและราคาถูกกว่า</p></details>
+  <details><summary>ใช้สิทธิประกันสังคมกับจัดฟันได้ไหม</summary><p>สิทธิทันตกรรมประกันสังคมครอบคลุมขูดหินปูน อุด ถอน และผ่าฟันคุด ใช้กับจัดฟันไม่ได้ แต่ใช้ขูดหินปูนก่อนติดเครื่องมือได้</p></details>
+  <details><summary>ผ่าฟันคุดเจ็บไหม ต้องพักกี่วัน</summary><p>ระหว่างผ่าจะฉีดยาชาจึงไม่เจ็บ หลังผ่าบวมได้ 2–3 วัน คลินิกออกใบรับรองแพทย์ให้ลางานได้</p></details>
+  <details><summary>เลื่อนนัดได้ไหม</summary><p>เลื่อนได้ฟรีก่อนวันนัด 1 วัน ทาง LINE หรือโทร ถ้าไม่มาตามนัด 2 ครั้งติดกัน ต้องจองผ่านโทรศัพท์แทน</p></details>
+ </div>
+</div></section>
+
+<section class="rv-sec" id="visit"><div class="wrap visit">
+ <div>
+  <span class="kick">Visit</span><h2>เวลาเปิดและการเดินทาง</h2>
+  <p style="color:var(--mute);margin:10px 0 18px">ถนนราชพฤกษ์ นนทบุรี (ที่อยู่สมมติ) อาคารพาณิชย์ชั้น 1 มีที่จอดรถหน้าคลินิก 6 คัน</p>
+  <div class="hours">
+   <div><span>จันทร์ – ศุกร์</span><span>10:00 – 20:00</span></div>
+   <div><span>เสาร์ (มีทันตกรรมเด็ก)</span><span>09:00 – 18:00</span></div>
+   <div class="x"><span>อาทิตย์</span><span>ปิด</span></div>
+  </div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:22px"><a class="btn btn-w" href="#book">จองคิว</a><a class="btn btn-l" href="#visit">Google Maps</a></div>
+ </div>
+ <div class="map"><svg viewBox="0 0 500 400" role="img" aria-label="แผนที่ตัวอย่าง"><rect width="500" height="400" fill="#eaf2f3"/>
+  <path d="M0 200H500" stroke="#ffffff" stroke-width="46"/><path d="M160 0V400M380 0V400" stroke="#ffffff" stroke-width="22"/>
+  <g fill="#d6e6e8"><rect x="20" y="20" width="120" height="150" rx="8"/><rect x="180" y="20" width="180" height="150" rx="8"/><rect x="400" y="20" width="80" height="150" rx="8"/><rect x="20" y="236" width="120" height="144" rx="8"/><rect x="400" y="236" width="80" height="144" rx="8"/></g>
+  <rect x="180" y="236" width="180" height="144" rx="8" fill="#cde9ec"/>
+  <text x="80" y="206" font-size="13" fill="#79a9af" font-family="Bai Jamjuree">ถ.ราชพฤกษ์</text>
+  <g transform="translate(270 290)"><path d="M0 -40c-12 0-22 9-22 22 0 16 22 36 22 36s22-20 22-36c0-13-10-22-22-22z" fill="#0e7c86"/><circle cy="-18" r="7" fill="#ffffff"/></g>
+  <rect x="210" y="336" width="120" height="30" rx="15" fill="#ffffff"/><text x="270" y="356" font-size="13" fill="#0e7c86" text-anchor="middle" font-family="Bai Jamjuree" font-weight="600">Plai Fah Dental</text>
+ </svg></div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+ <div><a class="logo" href="#top"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#0e7c86"/><path d="M13 13c2-2 5-1.5 7 0 2-1.5 5-2 7 0 2.2 2.2 1.6 6-.2 9-1 1.8-1.2 6-2.6 6-1.6 0-1.4-5-4.2-5s-2.6 5-4.2 5c-1.4 0-1.6-4.2-2.6-6-1.8-3-2.4-6.8-.2-9z" fill="none" stroke="#ffffff" stroke-width="1.6"/></svg><span><b>Plai Fah</b><small style="color:#79a9af">ปลายฟ้า เดนทัล สตูดิโอ</small></span></a><p style="margin-top:14px;max-width:360px">คลินิกทันตกรรม ใบอนุญาตประกอบกิจการสถานพยาบาล เลขที่ xx-xxxxx (ตัวอย่าง)</p></div>
+ <div><h4>บริการ</h4><a href="#price">ราคาทำฟัน</a><a href="#braces">จัดฟันและผ่อนรายเดือน</a><a href="#sso">ประกันสังคม</a><a href="#kids">ทันตกรรมเด็ก</a></div>
+ <div><h4>ติดต่อ</h4><a href="#book">โทร 08x-xxx-xxxx</a><a href="#book">LINE @plaifahdental (ตัวอย่าง)</a><a href="#visit">จ.–ศ. 10:00–20:00 · ส. 09:00–18:00</a></div>
+ <div class="fb"><span>© 2570 Plai Fah Dental Studio (ชื่อสมมติ)</span><span>เว็บไซต์ตัวอย่างโดย ทีม SBL</span></div>
+</div></footer>
+
+<div class="mbar">
+ <a href="#visit"><svg class="i" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z"/></svg>โทร</a>
+ <a href="#price"><svg class="i" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>ราคา</a>
+ <a href="#book">จองคิว</a>
+</div>
+
+<script>
+const $=id=>document.getElementById(id),fmt=n=>n.toLocaleString('th-TH');
+/* ---------- price table ---------- */
+const P=[
+ ['basic','ตรวจฟันและวางแผนการรักษา','รวมคำแนะนำการแปรงฟัน',300,'y'],
+ ['basic','ขูดหินปูนและขัดฟัน','ทั้งปาก · 30–45 นาที',800,'y'],
+ ['basic','อุดฟันสีเหมือนฟัน','ต่อด้าน',900,'y'],
+ ['basic','เอกซเรย์ฟันทั้งปาก (พาโนรามิก)','',800,'n'],
+ ['basic','เคลือบฟลูออไรด์เด็ก','อายุ 2–12 ปี',500,'n'],
+ ['surg','ถอนฟัน','ต่อซี่',800,'y'],
+ ['surg','ผ่าฟันคุด','ต่อซี่ · ขึ้นกับความยาก',3500,'y'],
+ ['surg','รักษารากฟันหน้า','ต่อซี่ · 2–3 ครั้ง',6500,'n'],
+ ['surg','รักษารากฟันกราม','ต่อซี่ · 3–4 ครั้ง',9500,'n'],
+ ['cos','ฟอกสีฟันในคลินิก','1 ชั่วโมง · รวมเจลกลับบ้าน',7900,'n'],
+ ['cos','วีเนียร์เซรามิก','ต่อซี่',14000,'n'],
+ ['cos','ครอบฟันเซรามิก','ต่อซี่',12000,'n'],
+ ['cos','รากฟันเทียม พร้อมครอบฟัน','ต่อซี่ · 3–6 เดือน',45000,'n']
+];
+function drawP(c){$('pbody').innerHTML=P.filter(r=>c==='all'||r[0]===c).map(r=>`<tr><td><b>${r[1]}</b>${r[2]?`<small>${r[2]}</small>`:''}</td><td><span class="num">${fmt(r[3])}</span></td><td>${r[4]==='y'?'<span class="sso-y">ใช้สิทธิได้</span>':'<span class="sso-n">ไม่ครอบคลุม</span>'}</td></tr>`).join('')}
+$('ptabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{$('ptabs').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));drawP(b.dataset.c)});
+document.querySelectorAll('.svc-row a[data-cat]').forEach(a=>a.addEventListener('click',()=>$('ptabs').querySelector(`[data-c="${a.dataset.cat}"]`).click()));
+drawP('all');
+
+/* ---------- braces + installment ---------- */
+const BR=[
+ {k:'metal',ty:'ราคาประหยัด',n:'จัดฟันเหล็ก',p:45000,dur:'18–24 เดือน',vis:'ทุก 4–6 สัปดาห์',look:'เห็นชัด เลือกสียางได้'},
+ {k:'ceramic',ty:'สีกลืนกับฟัน',n:'จัดฟันเซรามิก',p:65000,dur:'18–24 เดือน',vis:'ทุก 4–6 สัปดาห์',look:'เห็นน้อย ใกล้สีฟัน'},
+ {k:'clear',ty:'ถอดได้',n:'จัดฟันใส',p:120000,dur:'12–18 เดือน',vis:'ทุก 8–10 สัปดาห์',look:'แทบมองไม่เห็น'}
+];
+let bi=0,mo=24;
+$('btypes').innerHTML=BR.map((b,i)=>`<button type="button" class="bt ${i===0?'on':''}" data-i="${i}"><span class="ty">${b.ty}</span><h3>${b.n}</h3><dl><dt>ระยะเวลา</dt><dd>${b.dur}</dd><dt>นัดปรับ</dt><dd>${b.vis}</dd><dt>ความชัด</dt><dd>${b.look}</dd></dl><div class="pr"><span class="num">${fmt(b.p)}</span>บาท เหมาจ่าย</div></button>`).join('');
+$('btypes').querySelectorAll('.bt').forEach(b=>b.onclick=()=>{bi=+b.dataset.i;$('btypes').querySelectorAll('.bt').forEach(x=>x.classList.toggle('on',x===b));calc()});
+$('mseg').querySelectorAll('button').forEach(b=>b.onclick=()=>{mo=+b.dataset.m;$('mseg').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));calc()});
+$('dn').oninput=calc;
+function calc(){const b=BR[bi],d=+$('dn').value,m=Math.ceil((b.p-d)/mo/10)*10;
+ $('dnv').textContent=fmt(d)+' บาท';$('iname').textContent=b.n+' · ผ่อน '+mo+' เดือน';$('imo').innerHTML=fmt(m);
+ $('itot').textContent=fmt(b.p)+' บาท';$('idn').textContent=fmt(d)+' บาท';$('idur').textContent=b.dur;$('ivis').textContent=b.vis}
+calc();
+$('ibook').addEventListener('click',()=>pickT('ortho'));
+
+/* ---------- social security ---------- */
+const SS=P.filter(r=>r[4]==='y');
+$('sT').innerHTML=SS.map((r,i)=>`<option value="${i}">${r[1]} · ${fmt(r[3])} บาท</option>`).join('');
+$('sT').value=1;
+function sso(){const p=SS[+$('sT').value][3];let u=Math.min(900,Math.max(0,+$('sU').value||0));const r=Math.min(p,900-u);$('sP').textContent=fmt(p);$('sR').textContent=fmt(r);$('sY').textContent=fmt(p-r)}
+$('sT').onchange=sso;$('sU').oninput=sso;sso();
+
+/* ---------- dentists ---------- */
+const DR=[
+ {k:'pf',n:'ทพญ.ปลายฟ้า',full:'ทพญ.ปลายฟ้า วงศ์สวัสดิ์',sp:'ทันตกรรมจัดฟัน',c:'#0e7c86',d:[1,2,4,6],t:['ortho','check']},
+ {k:'tn',n:'ทพ.ธนกร',full:'ทพ.ธนกร ศรีสุข',sp:'ศัลยกรรมช่องปาก ผ่าฟันคุด รากฟันเทียม',c:'#e0a63a',d:[1,3,5],t:['surg','check','clean']},
+ {k:'ps',n:'ทพญ.พิมพ์ใจ',full:'ทพญ.พิมพ์ใจ อินทร์แก้ว',sp:'ทันตกรรมทั่วไป ความงาม ฟอกสีฟัน',c:'#2fb3bf',d:[1,2,3,4,5],t:['clean','check','white','ortho']},
+ {k:'nf',n:'ทพญ.น้ำฝน',full:'ทพญ.น้ำฝน ใจดี',sp:'ทันตกรรมเด็ก',c:'#487378',d:[6],t:['kids','clean','check']}
+];
+const DN=['อา','จ','อ','พ','พฤ','ศ','ส'];
+$('dlist').innerHTML=DR.map(d=>`<div class="dc"><i style="background:${d.c}">${d.n.replace(/^ทพญ?\./,'')[0]}</i><span><b>${d.full}</b><small>${d.sp}</small></span><span class="days">${[1,2,3,4,5,6].map(x=>`<span class="${d.d.includes(x)?'y':''}">${DN[x]}</span>`).join('')}</span></div>`).join('');
+
+/* ---------- booking ---------- */
+const TR=[
+ {k:'check',n:'ตรวจฟัน / ปรึกษา',m:30,p:'ฟรี*'},{k:'clean',n:'ขูดหินปูน',m:45,p:'800'},{k:'surg',n:'ถอน / ผ่าฟันคุด',m:60,p:'800–3,500'},
+ {k:'ortho',n:'ปรึกษาจัดฟัน',m:45,p:'ฟรี'},{k:'white',n:'ฟอกสีฟัน',m:60,p:'7,900'},{k:'kids',n:'ทันตกรรมเด็ก',m:30,p:'500'}
+];
+const MON=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+const today=new Date(2026,11,23);
+const DAYS=[];for(let i=1;DAYS.length<12;i++){const d=new Date(today);d.setDate(today.getDate()+i);DAYS.push(d)}
+let B={t:'check',d:null,day:null,slot:null};
+$('bT').innerHTML=TR.map(t=>`<button type="button" data-k="${t.k}"><b>${t.n}</b><small>${t.m} นาที · ${t.p} บาท</small></button>`).join('');
+$('bT').querySelectorAll('button').forEach(b=>b.onclick=()=>pickT(b.dataset.k,true));
+function pickT(k,stay){B.t=k;$('bT').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.k===k));
+ const ok=DR.filter(d=>d.t.includes(k));if(!ok.find(d=>d.k===B.d))B.d=ok[0].k;drawD();}
+function drawD(){$('bD').innerHTML=DR.map(d=>`<button type="button" data-k="${d.k}" ${d.t.includes(B.t)?'':'disabled'} class="${d.k===B.d?'on':''}"><i style="background:${d.c}">${d.n.replace(/^ทพญ?\./,'')[0]}</i><span>${d.n}<small>${d.sp.split(' ')[0]}</small></span></button>`).join('');
+ $('bD').querySelectorAll('button').forEach(b=>b.onclick=()=>{B.d=b.dataset.k;drawD()});drawDays()}
+function drawDays(){const dr=DR.find(d=>d.k===B.d);
+ if(B.day!==null&&!dr.d.includes(DAYS[B.day].getDay()))B.day=null;
+ if(B.day===null)B.day=DAYS.findIndex(d=>dr.d.includes(d.getDay()));
+ $('bDay').innerHTML=DAYS.map((d,i)=>`<button type="button" data-i="${i}" ${dr.d.includes(d.getDay())?'':'disabled'} class="${i===B.day?'on':''}"><small>${DN[d.getDay()]}.</small><b>${d.getDate()}</b><small>${MON[d.getMonth()]}</small></button>`).join('');
+ $('bDay').querySelectorAll('button').forEach(b=>b.onclick=()=>{B.day=+b.dataset.i;B.slot=null;drawDays()});drawS()}
+function seed(s){let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return h}
+function drawS(){const d=DAYS[B.day],sat=d.getDay()===6,end=sat?17.5:19.5,st=sat?9:10,arr=[];
+ for(let t=st;t<=end;t+=.5){if(t>=12&&t<13)continue;arr.push(t)}
+ const lab=t=>`${String(Math.floor(t)).padStart(2,'0')}:${t%1?'30':'00'}`;
+ $('bS').innerHTML=arr.map(t=>{const busy=seed(B.d+B.day+lab(t))%10<4;return `<button type="button" data-t="${lab(t)}" ${busy?'disabled':''} class="${B.slot===lab(t)?'on':''}">${lab(t)}</button>`}).join('');
+ $('bS').querySelectorAll('button').forEach(b=>b.onclick=()=>{B.slot=b.dataset.t;drawS()});
+ const free=$('bS').querySelectorAll('button:not(:disabled)').length;$('bHint').textContent=`ว่าง ${free} ช่วงเวลา · พักเที่ยง 12:00–13:00`;sumUp()}
+function sumUp(){const t=TR.find(x=>x.k===B.t),dr=DR.find(x=>x.k===B.d),d=DAYS[B.day];
+ $('sv1').textContent=t.n;$('sv2').textContent=dr.n;$('sv3').textContent=`${DN[d.getDay()]}. ${d.getDate()} ${MON[d.getMonth()]} ${(d.getFullYear()+543)%100}`;$('sv4').textContent=B.slot||'ยังไม่เลือก';$('sv5').textContent=t.m+' นาที';
+ const sso=$('bSSO').checked&&['clean','surg','check'].includes(t.k);$('sv6').textContent=t.p+(t.p.startsWith('ฟรี')?'':' ฿')+(sso?' (หักสิทธิ 900)':'')}
+$('bSSO').onchange=sumUp;
+$('bGo').onclick=()=>{const n=$('bN').value.trim(),p=$('bP').value.trim();let m=[];
+ if(!B.slot)m.push('เลือกเวลา');if(!n)m.push('กรอกชื่อ');if(p.replace(/\D/g,'').length<9)m.push('กรอกเบอร์โทร');
+ $('bN').style.borderColor=n?'':'#2db0be';$('bP').style.borderColor=p.replace(/\D/g,'').length>=9?'':'#2db0be';
+ if(m.length){$('bErr').textContent='ยังขาด: '+m.join(', ');$('bErr').style.color='#b5e8ee';return}
+ const t=TR.find(x=>x.k===B.t),dr=DR.find(x=>x.k===B.d);
+ $('bPv').textContent=`คิวใหม่จากเว็บไซต์\n${t.n} (${t.m} นาที)\nหมอ: ${dr.full}\nวัน: ${$('sv3').textContent} เวลา ${B.slot}\nชื่อ: ${n} · ${p}\n${$('bNew').checked?'คนไข้ใหม่':'คนไข้เดิม'}${$('bSSO').checked?' · ใช้สิทธิประกันสังคม':''}${$('bM').value.trim()?'\nอาการ: '+$('bM').value.trim():''}`;
+ $('bErr').style.display='none';$('bGo').disabled=true;$('bGo').textContent='จองแล้ว';$('bOk').classList.add('show')};
+document.querySelectorAll('[data-pick]').forEach(a=>a.addEventListener('click',()=>pickT(a.dataset.pick)));
+pickT('check');
+/* hero symptom finder */
+const SYM={pain:{t:'check',n:'ตรวจฟัน + เอกซเรย์เฉพาะจุด',m:'หมอหาสาเหตุก่อน อาจเป็นฟันผุหรือเหงือกร่น',p:'300',sso:1},
+ tartar:{t:'clean',n:'ขูดหินปูนและขัดฟัน',m:'30–45 นาที · ทำได้ทุก 6 เดือน',p:'800',sso:1},
+ crooked:{t:'ortho',n:'ปรึกษาจัดฟัน + พิมพ์ปากดิจิทัล',m:'ดูแบบจัดฟันที่เหมาะ และยอดผ่อนต่อเดือน',p:'ฟรี',sso:0},
+ wisdom:{t:'surg',n:'เอกซเรย์ + ผ่าฟันคุด',m:'ออกใบรับรองแพทย์ให้ลางาน 2 วัน',p:'3,500',sso:1},
+ yellow:{t:'white',n:'ฟอกสีฟันในคลินิก',m:'1 ชั่วโมง ขาวขึ้นทันทีหลังทำ',p:'7,900',sso:0}};
+function showSym(k){const r=SYM[k];document.querySelectorAll('#sym button').forEach(b=>b.classList.toggle('on',b.dataset.s===k));
+ $('res').innerHTML=`<b>แนะนำ: ${r.n}</b><span class="pr"><span class="num">${r.p}</span>${r.p==='ฟรี'?'':'บาท เริ่มต้น'}</span><span class="meta">${r.m}${r.sso?' · ใช้สิทธิประกันสังคมได้':''}</span><a class="btn btn-w" href="#book" data-t="${r.t}">จองคิวเรื่องนี้</a>`;
+ $('res').querySelector('a').onclick=()=>pickT(r.t);}
+document.querySelectorAll('#sym button').forEach(b=>b.onclick=()=>showSym(b.dataset.s));
+showSym('tartar');
+$('hxFree').textContent=$('bS').querySelectorAll('button:not(:disabled)').length;
+document.querySelectorAll('#mnav a').forEach(a=>a.addEventListener('click',()=>$('mnav').classList.remove('open')));
+</script>
+</body>
+</html>

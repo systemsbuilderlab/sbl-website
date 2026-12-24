@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Giftory Premium · กิฟท์ทอรี่ โรงงานผลิตของพรีเมียม สกรีนโลโก้</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&family=Prompt:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--g:#52B435;--g2:#3F9A25;--dk:#2B2B2B;--ink:#222;--mut:#8A8A8A;--line:#E8E8E8;--bg:#F4F4F4;--ease:cubic-bezier(.22,.8,.24,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{font-family:"Kanit",sans-serif;color:var(--ink);background:#fff;font-size:16px;line-height:1.6;overflow-x:clip}
+img,video{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.wrap{max-width:1280px;margin:0 auto;padding:0 40px}
+:focus-visible{outline:2px solid var(--g);outline-offset:2px}
+svg{flex:none}
+
+.demo{background:#111;color:#ccc;font-size:13px;text-align:center;padding:6px 16px;height:32px;line-height:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.demo b{color:#fff;font-weight:500}
+.tb{background:var(--dk);color:#fff;font-size:13px}
+.tb .wrap{display:flex;justify-content:flex-end;gap:26px;height:38px;align-items:center}
+.tb span{display:flex;align-items:center;gap:8px}
+.tb svg{width:18px;height:18px;color:var(--g)}
+
+/* header */
+header{background:#fff;border-bottom:1px solid var(--line);position:relative;z-index:30}
+.h1{display:grid;grid-template-columns:300px 1fr auto;gap:40px;align-items:center;padding:14px 0 10px}
+.logo{display:flex;align-items:center;gap:10px}
+.logo svg{width:52px;height:52px}
+.logo b{display:block;font-size:25px;font-weight:500;color:var(--g);letter-spacing:.02em;line-height:1}
+.logo b i{font-style:normal;color:#9CCB3B}
+.logo small{display:block;font-size:9.5px;color:#777;letter-spacing:.06em;margin-top:4px}
+.search{display:flex;border:1px solid #ddd;border-radius:99px;padding:4px 4px 4px 18px;align-items:center}
+.search input{flex:1;border:0;outline:0;font:inherit;font-size:14px;min-width:0;background:none}
+.search button{background:var(--g);color:#fff;border-radius:99px;padding:6px 20px;font-size:14px;font-weight:500}
+.hr{display:flex;gap:12px;align-items:center;padding-right:6px}
+.lineb{display:flex;align-items:center;gap:8px;border:1.5px solid #06C755;color:#06C755;border-radius:99px;padding:7px 14px;font-size:14px;font-weight:500;white-space:nowrap}
+.lineb svg{width:18px;height:18px}
+.cartb{position:relative;width:46px;height:46px;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center;transition:transform .3s}
+.cartb svg{width:22px;height:22px}
+.cartb em{position:absolute;top:-4px;right:-4px;background:#E53935;color:#fff;font-style:normal;font-size:11px;min-width:20px;height:20px;border-radius:99px;display:grid;place-items:center;padding:0 5px;font-weight:600}
+.cartb.bump{animation:bump .5s}
+@keyframes bump{40%{transform:scale(1.18)}}
+.h2{display:flex;align-items:center;gap:60px;padding:0 0 12px}
+.browse{position:relative}
+.browse>button{display:flex;align-items:center;gap:12px;background:var(--g);color:#fff;border-radius:99px;padding:12px 26px;font-weight:600;font-size:16px;box-shadow:0 6px 16px rgba(82,180,53,.3);width:250px}
+.browse>button svg{width:20px;height:20px}
+.browse>button .ch{margin-left:auto;width:14px;height:14px;transition:transform .3s}
+.browse.open>button .ch{transform:rotate(180deg)}
+.dd{position:absolute;left:0;top:calc(100% + 8px);width:250px;background:#fff;border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.14);padding:8px;display:none}
+.browse.open .dd{display:block}
+.dd button{display:block;width:100%;text-align:left;padding:9px 14px;border-radius:8px;font-size:15px}
+.dd button:hover{background:#F0F8EC;color:var(--g2)}
+.menu{display:flex;gap:34px;font-size:15px;font-weight:500;color:var(--g2)}
+.menu a:hover{color:var(--dk)}
+.burger{display:none}
+
+/* slider */
+.hero{position:relative;height:600px;overflow:hidden;background:#cfe9f6}
+.sl{position:absolute;inset:0;opacity:0;transition:opacity .9s;display:grid;grid-template-columns:1fr 1fr;align-items:center}
+.sl.on{opacity:1;z-index:1}
+.sl .ph{position:absolute;inset:0}
+.sl .ph img{width:100%;height:100%;object-fit:cover}
+.sl .tx{position:relative;z-index:2;padding-left:max(40px,calc((100vw - 1280px)/2 + 40px))}
+.sl h2{font-size:clamp(44px,4.6vw,70px);font-weight:700;line-height:1.08;color:#D81B60;letter-spacing:-.01em}
+.sl .hl{display:inline-block;white-space:nowrap;background:#FFD400;color:#111;padding:0 20px 4px;border-radius:0 40px 40px 0;margin:10px 0 0 -20px;font-size:clamp(28px,2.9vw,44px);font-weight:600}
+.sl p{font-size:19px;margin:18px 0 22px;max-width:470px;color:#1d1d1d}
+.badges{display:flex;gap:14px}
+.badge{background:#111;color:#fff;border-radius:12px;padding:6px 16px 8px;text-align:center;line-height:1.05;font-weight:700;border-bottom:5px solid #E53935}
+.badge b{display:block;font-size:30px}
+.badge small{font-size:18px;font-weight:600}
+.sl.s2 h2{color:#14365E}.sl.s3 h2{color:#1F5E2E}
+.sl.s1 .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,240,245,.95) 0,rgba(255,240,245,.88) 38%,rgba(255,240,245,0) 62%)}
+.sl.s2 .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,231,214,.96) 0,rgba(255,231,214,.75) 40%,rgba(255,231,214,0) 62%)}
+.sl.s3 .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(233,244,229,.97) 0,rgba(233,244,229,.85) 40%,rgba(233,244,229,0) 62%)}
+.sl .tx>*{opacity:0;transform:translateY(24px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.sl.on .tx>*{opacity:1;transform:none}
+.sl.on .tx>*:nth-child(2){transition-delay:.12s}.sl.on .tx>*:nth-child(3){transition-delay:.24s}.sl.on .tx>*:nth-child(4){transition-delay:.36s}
+.shop{position:absolute;right:0;top:60px;z-index:3;background:var(--g);color:#fff;font-weight:700;font-size:34px;padding:8px 40px 10px 34px;border-radius:30px 0 0 30px;box-shadow:0 8px 0 #2f7d18;letter-spacing:.02em}
+.dots{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);z-index:3;display:flex;gap:10px}
+.dots button{width:9px;height:9px;border-radius:50%;background:rgba(0,0,0,.25)}
+.dots button.on{background:#111}
+
+/* features */
+.feat{display:grid;grid-template-columns:repeat(4,1fr);gap:30px;text-align:center;padding:56px 0 50px}
+.feat svg{width:66px;height:66px;color:var(--g);margin:0 auto 12px}
+.feat h3{font-size:24px;font-weight:600;line-height:1.3}
+.feat p{color:var(--mut);font-size:14px;font-weight:300;margin-top:8px}
+
+/* promos */
+.promo{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+.pb{position:relative;height:250px;border-radius:6px;overflow:hidden;display:block}
+.pb img{position:absolute;right:0;top:0;width:62%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.pb::before{content:"";position:absolute;inset:0;z-index:1}
+.pb .t{position:relative;z-index:2;padding:22px 22px}
+.pb h3{font-size:38px;font-weight:700;line-height:1;letter-spacing:-.01em}
+.pb .k{display:inline-block;margin-top:8px;font-size:22px;font-weight:600;color:#fff;padding:0 10px 2px;border-radius:4px}
+.pb .go{position:absolute;left:22px;bottom:22px;z-index:2;background:var(--g);color:#fff;border-radius:99px;padding:5px 18px;font-size:14px;font-weight:500}
+.pb:hover img{transform:scale(1.05)}
+.pb.a{background:#E2DCF3}.pb.a::before{background:linear-gradient(90deg,#E2DCF3 38%,rgba(226,220,243,0) 60%)}.pb.a h3{color:#5B3FA8}.pb.a .k{background:#2BB673}
+.pb.b{background:#FFE9DC}.pb.b::before{background:linear-gradient(90deg,#FFE9DC 38%,rgba(255,233,220,0) 60%)}.pb.b h3{color:#E53935}.pb.b .k{background:#E53935}
+.pb.c{background:#DDF1EE}.pb.c::before{background:linear-gradient(90deg,#DDF1EE 38%,rgba(221,241,238,0) 60%)}.pb.c h3{color:#14907A}.pb.c .k{background:#6B4FBB}
+
+/* products */
+.sh{display:flex;justify-content:space-between;align-items:center;margin:70px 0 18px;gap:16px}
+.sh>a{white-space:nowrap}
+.sh h2{font-size:28px;font-weight:600}
+.sh .ar{display:flex;gap:6px}
+.sh .ar button{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:background .2s}
+.sh .ar button:hover{background:var(--bg)}
+.sh .ar svg{width:14px;height:14px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.chips button{border:1px solid var(--line);border-radius:99px;padding:4px 14px;font-size:14px}
+.chips button.on{background:var(--dk);color:#fff;border-color:var(--dk)}
+.pr{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border:1px solid var(--line)}
+.pr::-webkit-scrollbar{display:none}
+.card{flex:0 0 20%;scroll-snap-align:start;padding:16px 16px 18px;border-right:1px solid var(--line);display:flex;flex-direction:column;min-width:220px}
+.card .im{aspect-ratio:1;overflow:hidden;background:#f6f6f6}
+.card img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+.card:hover img{transform:scale(1.05)}
+.card .c{font-size:12px;color:var(--mut);margin-top:14px}
+.card h3{font-size:15px;font-weight:600;line-height:1.4;margin:2px 0 6px;flex:1}
+.card .p{font-size:14px;color:var(--mut)}
+.card .p b{font-size:20px;color:var(--g2);font-weight:600}
+.add{margin-top:10px;display:flex;align-items:center;justify-content:center;gap:8px;border:1.5px solid var(--g);color:var(--g2);border-radius:99px;padding:6px;font-size:14px;font-weight:500;transition:background .25s,color .25s}
+.add:hover,.add.done{background:var(--g);color:#fff}
+.add svg{width:16px;height:16px}
+.empty{padding:40px;color:var(--mut)}
+
+.mq{background:var(--g);color:#fff;overflow:hidden;margin-top:56px}
+.mq div{display:flex;gap:40px;width:max-content;padding:9px 0;animation:mq 45s linear infinite;font-size:17px;font-weight:500;white-space:nowrap}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* categories */
+.cats{display:grid;grid-template-columns:repeat(4,1fr);gap:30px}
+.ct{position:relative;height:200px;border-radius:6px;overflow:hidden;text-align:left;display:block;width:100%}
+.ct img{position:absolute;right:0;top:0;width:52%;height:100%;object-fit:cover;mask-image:linear-gradient(90deg,transparent,#000 30%);transition:transform .7s var(--ease)}
+.ct:hover img{transform:scale(1.07)}
+.ct .t{position:relative;z-index:2;padding:30px 0 0 30px}
+.ct small{display:block;font-size:11px;font-weight:600;color:var(--g2);letter-spacing:.03em;text-transform:uppercase}
+.ct b{display:block;font-size:22px;font-weight:500;line-height:1.15;margin-top:6px;max-width:130px}
+.ct span{display:inline-block;margin-top:14px;background:var(--dk);color:#fff;border-radius:99px;padding:3px 16px;font-size:12px}
+
+/* about */
+.ab{margin-top:100px;background:#3E3E3E;color:#fff;display:grid;grid-template-columns:1.25fr 1fr;align-items:center;overflow:hidden;min-height:540px}
+.ab .tx{padding:50px 44px}
+.ab small{color:var(--g);font-weight:600;font-size:15px}
+.ab h2{font-size:30px;font-weight:600;letter-spacing:.01em;line-height:1.2;margin:4px 0 8px}
+.ab p{font-size:17px;max-width:480px;color:#e2e2e2}
+.ab .nums{display:grid;grid-template-columns:repeat(3,auto);gap:30px;margin-top:30px;justify-content:start}
+.ab .nums b{display:block;font-size:34px;font-weight:600;color:var(--g);line-height:1}
+.ab .nums span{font-size:13px;color:#bbb}
+.ab .vid{height:100%;display:flex;justify-content:center;align-items:center;padding:30px;gap:16px;background:#353535}
+.ab video{height:480px;width:270px;object-fit:cover;border-radius:16px;box-shadow:0 20px 40px rgba(0,0,0,.35)}
+.ab .ws{height:380px;width:240px;object-fit:cover;border-radius:16px;opacity:.95}
+
+/* team */
+.team{background:var(--bg);padding:80px 0 70px;margin-top:60px;text-align:center}
+.team h2{font-size:36px;font-weight:500;margin-bottom:40px}
+.tg{display:grid;grid-template-columns:repeat(3,1fr);gap:60px}
+.tm{background:#fff;padding:36px 20px 28px}
+.tm .av{width:120px;height:120px;border-radius:50%;margin:0 auto 18px;display:grid;place-items:center;font-size:46px;font-weight:600;color:#fff}
+.tm h3{font-size:28px;font-weight:700;letter-spacing:.02em;line-height:1.1}
+.tm p{font-size:14px;color:#666;font-weight:500}
+.tm .r{color:var(--g2);font-size:13px;margin:4px 0 8px}
+
+/* news */
+.ng{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;align-items:start}
+.nc{border:1px solid var(--line);border-radius:4px;overflow:hidden;background:#fff;transition:box-shadow .3s}
+.nc:hover{box-shadow:0 12px 30px rgba(0,0,0,.08)}
+.nc .im{position:relative;aspect-ratio:370/245;overflow:hidden}
+.nc .im img{width:100%;height:100%;object-fit:cover}
+.nc .im em{position:absolute;left:30px;bottom:14px;background:var(--g);color:#fff;font-style:normal;font-size:13px;padding:2px 14px;border-radius:99px}
+.nc .b{padding:24px 30px}
+.nc h3{font-size:19px;font-weight:600;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nc p{font-size:14.5px;color:#666;font-weight:300;margin:10px 0 16px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;border-bottom:1px solid var(--line);padding-bottom:14px}
+.nc .f{display:flex;justify-content:space-between;font-size:13px}
+.nc .f a{font-weight:500;border-bottom:1.5px solid currentColor}
+
+.cl{display:grid;grid-template-columns:repeat(6,1fr);gap:30px;margin:60px auto 70px}
+.cl span{border:1px solid var(--line);height:120px;display:grid;place-items:center;font-weight:600;font-size:17px;letter-spacing:.04em;text-align:center;line-height:1.15;padding:10px}
+
+/* subscribe */
+.sub{background:var(--g);color:#fff;padding:24px 0}
+.sub .wrap{display:grid;grid-template-columns:auto 1fr;gap:40px;align-items:center}
+.sub .l{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;align-items:center}
+.sub .l svg{width:44px;height:44px;grid-row:span 2}
+.sub h4{font-size:21px;font-weight:600;line-height:1.1}
+.sub .l p{font-size:13px}
+.sub .row{display:grid;grid-template-columns:1.2fr repeat(4,1fr);gap:12px}
+.sub .em{display:flex;background:#fff;border-radius:99px;overflow:hidden}
+.sub .em input{flex:1;border:0;outline:0;padding:0 16px;font:inherit;font-size:14px;min-width:0}
+.sub .em button{background:#777;color:#fff;padding:0 18px;font-size:14px;font-weight:500}
+.sub .row>a{border:2px solid #fff;border-radius:99px;display:flex;align-items:center;justify-content:center;gap:8px;padding:6px 10px;font-size:14px;font-weight:500;white-space:nowrap;transition:background .2s,color .2s}
+.sub .row>a:hover{background:#fff;color:var(--g2)}
+.sub .row svg{width:16px;height:16px}
+.subok{grid-column:1/-1;font-size:14px;display:none}
+
+footer{background:var(--dk);color:#ddd;padding:56px 0 0;font-size:14px}
+.fg{display:grid;grid-template-columns:1.4fr 1.1fr 1fr;gap:50px}
+footer h5{color:#fff;font-size:17px;font-weight:500;margin-bottom:14px}
+footer .big{font-size:22px;color:#fff;font-weight:600;margin:6px 0 10px}
+.fn a{display:grid;grid-template-columns:60px 1fr;gap:14px;align-items:center;padding:10px 0;border-bottom:1px solid #444}
+.fn img{width:60px;height:46px;object-fit:cover}
+.fn span{font-size:13px;color:#fff;border-bottom:1px solid var(--g);padding-bottom:8px}
+.cp{border-top:1px solid #3d3d3d;margin-top:44px;padding:16px 0;text-align:center;color:#bbb;font-size:13px}
+
+/* cart drawer */
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:90;opacity:0;pointer-events:none;transition:opacity .35s}
+.ov.open{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,100vw);background:#fff;z-index:91;transform:translateX(100%);transition:transform .45s var(--ease);display:flex;flex-direction:column}
+.drawer.open{transform:none}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:18px 22px;border-bottom:1px solid var(--line)}
+.dh h3{font-size:20px;font-weight:600}
+.dh button{font-size:28px;line-height:1}
+.di{flex:1;overflow-y:auto;padding:10px 22px}
+.it{display:grid;grid-template-columns:64px 1fr auto;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);align-items:center}
+.it img{width:64px;height:64px;object-fit:cover;border-radius:6px}
+.it b{font-size:14px;font-weight:500;display:block;line-height:1.35}
+.it small{color:var(--mut);font-size:12.5px}
+.qty{display:flex;align-items:center;border:1px solid var(--line);border-radius:99px;margin-top:6px;width:max-content}
+.qty button{width:28px;height:26px;font-size:16px}
+.qty span{min-width:42px;text-align:center;font-size:13.5px}
+.it .rm{color:#999;font-size:12px;align-self:start;text-decoration:underline}
+.it .sum{font-weight:600;font-size:14px;color:var(--g2);text-align:right}
+.df{border-top:1px solid var(--line);padding:16px 22px 20px;display:grid;gap:10px;background:#FAFAFA}
+.df label{display:flex;gap:8px;align-items:center;font-size:14px}
+.df .tot{display:flex;justify-content:space-between;font-size:15px}
+.df .tot b{font-size:22px;color:var(--g2)}
+.df input{font:inherit;font-size:14px;border:1px solid #ddd;border-radius:8px;padding:9px 12px;width:100%}
+.df .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.df .go{background:var(--g);color:#fff;border-radius:99px;padding:11px;font-weight:600;font-size:16px}
+.df .go:disabled{background:#bbb;cursor:not-allowed}
+.df .note{font-size:12px;color:var(--mut)}
+.ok{display:none;background:#F0FAF0;border:1px solid #CDEBC5;border-radius:10px;padding:12px 14px;font-size:14px}
+.ok.show{display:block}
+.ok .lm{margin-top:8px;background:#fff;border-left:4px solid #06C755;padding:10px 12px;white-space:pre-line;font-size:13px;line-height:1.55}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,30px);background:var(--dk);color:#fff;padding:10px 20px;border-radius:99px;font-size:14px;opacity:0;transition:.35s;z-index:95;pointer-events:none;white-space:nowrap}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+.rv{opacity:0;transform:translateY(30px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+
+@media (max-width:1100px){
+  .h1{grid-template-columns:auto 1fr auto;gap:20px}
+  .lineb span{display:none}
+  .h2{gap:30px}.menu{gap:20px;font-size:14px}
+  .cats{grid-template-columns:repeat(3,1fr);gap:16px}
+  .cl{grid-template-columns:repeat(3,1fr)}
+  .sub .row{grid-template-columns:1fr 1fr}
+}
+@media (max-width:860px){
+  .wrap{padding:0 20px}
+  .tb .wrap{justify-content:center;gap:16px}
+  .h1{grid-template-columns:1fr auto;padding:10px 0}
+  .search{grid-column:1/-1;grid-row:2}
+  .h2{padding-bottom:10px}.menu{display:none}
+  .browse>button{width:auto;padding:9px 18px;font-size:15px}
+  .hero{height:auto}
+  .sl{position:absolute;grid-template-columns:1fr}
+  .sl.on{position:relative}
+  .sl .ph{position:relative;height:230px;order:2}
+  .sl .ph::after{display:none}
+  .sl .tx{padding:28px 20px 20px}
+  .sl.s1{background:#FFF0F5}.sl.s2{background:#FFE7D6}.sl.s3{background:#E9F4E5}
+  .sl p{font-size:16px;margin:12px 0 16px}
+  .badge b{font-size:22px}.badge small{font-size:14px}
+  .shop{display:none}
+  .dots{bottom:244px}
+  .feat{grid-template-columns:1fr 1fr;gap:30px 16px;padding:40px 0}
+  .feat h3{font-size:19px}
+  .promo{grid-template-columns:1fr;gap:14px}
+  .pb{height:180px}.pb h3{font-size:30px}
+  .card{flex-basis:46%;min-width:0;padding:12px 12px 14px}
+  .q1{display:none}
+  .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-20px;padding-right:20px}.chips button{flex:none}
+  .sh h2{font-size:23px}
+  .cats{grid-template-columns:1fr 1fr;gap:12px}
+  .ct{height:150px}.ct .t{padding:16px 0 0 14px}.ct b{font-size:17px;max-width:92px}.ct small{font-size:9.5px;max-width:90px}.ct img{width:50%;mask-image:linear-gradient(90deg,transparent,#000 55%)}
+  .ab{grid-template-columns:1fr;margin-top:70px}
+  .ab .tx{padding:44px 20px 10px}
+  .ab .vid{background:none;padding:20px 20px 44px}
+  .ab video{height:360px;width:auto;aspect-ratio:9/16}
+  .ab .ws{display:none}
+  .ab .nums{gap:18px}
+  .tg{grid-template-columns:1fr;gap:16px}
+  .tm{display:grid;grid-template-columns:90px 1fr;text-align:left;gap:0 18px;align-items:center;padding:20px}
+  .tm .av{width:90px;height:90px;font-size:34px;margin:0;grid-row:span 4}
+  .tm h3{font-size:24px}.tm .r{margin:0}
+  .ng{grid-template-columns:1fr}
+  .cl{grid-template-columns:1fr 1fr;gap:12px}.cl span{height:80px;font-size:15px}
+  .sub .wrap{grid-template-columns:1fr;gap:16px}
+  .sub .row{grid-template-columns:1fr}
+  .sub .em{height:42px}
+  .fg{grid-template-columns:1fr;gap:30px}
+}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.mq div{animation:none}}
+</style>
+</head>
+<body>
+<div class="demo">เว็บไซต์ตัวอย่างโดย <b>ทีม SBL</b> · ข้อมูลสมมติ</div>
+<div class="tb"><div class="wrap">
+  <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>08x-xxx-xxxx</span>
+  <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>sales@giftory-demo.th</span>
+</div></div>
+
+<header>
+  <div class="wrap h1">
+    <a class="logo" href="#top" aria-label="Giftory Premium หน้าแรก">
+      <svg viewBox="0 0 52 52" aria-hidden="true"><rect x="4" y="18" width="44" height="30" rx="5" fill="#52B435"/><rect x="2" y="12" width="48" height="10" rx="4" fill="#9CCB3B"/><rect x="22" y="12" width="8" height="36" fill="#fff" opacity=".9"/><path d="M26 12c-4-9-14-9-12-3 1 3 7 3 12 3zm0 0c4-9 14-9 12-3-1 3-7 3-12 3z" fill="#3F9A25"/></svg>
+      <span><b>GIFTORY <i>PREMIUM</i></b><small>โรงงานผลิตของพรีเมียม · สกรีนโลโก้ฟรี</small></span>
+    </a>
+    <form class="search" id="sf" role="search"><input id="q" placeholder="ค้นหาสินค้า เช่น กระบอกน้ำ ร่ม สมุด" aria-label="ค้นหาสินค้า"><button>ค้นหา</button></form>
+    <div class="hr">
+      <a class="lineb" href="#contact"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5s5.9-3.5 8-6c1.4-1.6 2-3.2 2-4.8C22 6.6 17.5 3 12 3z"/></svg><span>@giftory</span></a>
+      <button class="cartb" id="cartb" aria-label="ตะกร้าสินค้า"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 4h2.5l2.2 11h10.6L21 7H6.4"/><circle cx="9" cy="19.5" r="1.5"/><circle cx="17" cy="19.5" r="1.5"/></svg><em id="cc">0</em></button>
+    </div>
+  </div>
+  <div class="wrap h2">
+    <div class="browse" id="br">
+      <button type="button" aria-expanded="false" id="brb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>หมวดสินค้าทั้งหมด<svg class="ch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m6 9 6 6 6-6"/></svg></button>
+      <div class="dd" id="dd"></div>
+    </div>
+    <nav class="menu" aria-label="เมนูหลัก"><a href="#top">หน้าแรก</a><a href="#about">เกี่ยวกับเรา</a><a href="#products">สินค้า</a><a href="#news">โปรโมชั่น&amp;ข่าวสาร</a><a href="#steps">ขั้นตอนการสั่งซื้อ</a><a href="#clients">ผลงาน</a><a href="#contact">ติดต่อเรา</a></nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" aria-label="โปรโมชั่น">
+    <div class="sl s1 on">
+      <div class="ph"><img src="img/p-giftbox.jpg" alt="กล่องของขวัญผูกโบว์สีดำวางเรียงบนโต๊ะ"></div>
+      <div class="tx"><h2>กิ๊ฟเซ็ทพรีเมียม</h2><p class="hl">ของขวัญปีใหม่ 2570</p><p>จัดเซ็ตกระบอกน้ำ สมุด ปากกา ใส่กล่องผูกโบว์ พร้อมการ์ดสกรีนชื่อบริษัท เริ่มต้น 390 บาท/ชุด</p><div class="badges"><span class="badge"><b>MOQ</b><small>100 ชิ้น</small></span><span class="badge"><b>FREE</b><small>สกรีนโลโก้</small></span></div></div>
+    </div>
+    <div class="sl s2">
+      <div class="ph"><img src="img/p-navy.jpg" alt="กระบอกน้ำสแตนเลสสีน้ำเงินสองใบ" loading="lazy"></div>
+      <div class="tx"><h2>กระบอกน้ำเก็บอุณหภูมิ</h2><p class="hl">เย็น 24 ชม. ร้อน 12 ชม.</p><p>สแตนเลส 304 เลเซอร์โลโก้ได้ทั้งรอบ มีให้เลือก 9 สี ส่งงานภายใน 10 วันทำการ</p><div class="badges"><span class="badge"><b>219.-</b><small>ต่อชิ้น</small></span><span class="badge"><b>10 วัน</b><small>ได้ของ</small></span></div></div>
+    </div>
+    <div class="sl s3">
+      <div class="ph"><img src="img/p-notebook.jpg" alt="สมุดโน้ตปกสีเขียวมิ้นต์และปากกา" loading="lazy"></div>
+      <div class="tx"><h2>สมุดและเครื่องเขียน</h2><p class="hl">ปั๊มโลโก้ฟรีบนปก</p><p>สมุด A5 ปกหนัง PU ยางรัด ที่คั่นผ้า พร้อมปากกาโลหะเลเซอร์ชื่อบริษัท เหมาะแจกงานสัมมนา</p><div class="badges"><span class="badge"><b>89.-</b><small>ต่อเล่ม</small></span><span class="badge"><b>MOQ</b><small>100 ชิ้น</small></span></div></div>
+    </div>
+    <a class="shop" href="#products">SHOP NOW</a>
+    <div class="dots" id="dots"></div>
+  </section>
+
+  <section class="wrap feat" id="steps">
+    <div class="rv"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M30 8H12a4 4 0 0 0-4 4v18l26 26 26-26L34 8z" transform="rotate(-10 32 32)"/><circle cx="21" cy="21" r="4"/><path d="M45 6c4 0 7 3 7 7" /></svg><h3>ผลิตของพรีเมียม</h3><p>ผลิตและนำเข้าของพรีเมียมมากกว่า 1,200 รายการ มีสต็อกพร้อมส่งกว่า 300 รายการ</p></div>
+    <div class="rv d1"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="8" y="14" width="48" height="32" rx="4"/><path d="M8 24h48M20 54h24M32 46v8"/><path d="m24 36 5 4 10-10"/></svg><h3>สกรีนโลโก้ฟรี</h3><p>สกรีน เลเซอร์ ปั๊มนูน หรือพิมพ์ UV ฟรี 1 ตำแหน่ง ส่งแบบให้ดูก่อนผลิตจริง</p></div>
+    <div class="rv d2"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="32" cy="28" r="18"/><path d="m24 28 6 6 11-12"/><path d="m22 44-6 14 8-3 4 7 4-12M42 44l6 14-8-3-4 7-4-12"/></svg><h3>คุณภาพ</h3><p>สุ่มตรวจทุกล็อตก่อนแพ็ก รับเปลี่ยนสินค้าที่เสียหายภายใน 7 วันหลังได้รับ</p></div>
+    <div class="rv d3"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 16h34v28H4zM38 24h12l10 11v9H38z"/><circle cx="15" cy="47" r="5"/><circle cx="49" cy="47" r="5"/><path d="m14 30 5 5 9-9"/></svg><h3>จัดส่งฟรี</h3><p>ส่งฟรีในกรุงเทพฯ และปริมณฑล ด้วยรถและพนักงานของบริษัท ต่างจังหวัดส่งขนส่งเอกชน</p></div>
+  </section>
+
+  <section class="wrap promo">
+    <a class="pb a rv" href="#products" data-f="it"><img src="img/p-powerbank.jpg" alt="พาวเวอร์แบงก์หลายสีวางบนชั้นไม้" loading="lazy"><div class="t"><h3>NEW<br>ARRIVAL!</h3><span class="k">สินค้ามาใหม่</span></div><span class="go">ดูเพิ่มเติม</span></a>
+    <a class="pb b rv d1" href="#products" data-f="bottle"><img src="img/p-bamboo.jpg" alt="กระบอกน้ำสแตนเลสฝาไม้ไผ่" loading="lazy"><div class="t"><h3>HOT SALE!</h3><span class="k">สินค้ายอดนิยม</span></div><span class="go">ดูเพิ่มเติม</span></a>
+    <a class="pb c rv d2" href="#products" data-f="bag"><img src="img/p-jute.jpg" alt="ถุงผ้ากระสอบหูเชือก" loading="lazy"><div class="t"><h3>PROMO</h3><span class="k">ถุงผ้า ฟรีออกแบบ</span></div><span class="go">ดูเพิ่มเติม</span></a>
+  </section>
+
+  <section class="wrap" id="products">
+    <div class="sh"><h2 id="ptitle">สินค้าขายดี</h2><div class="ar"><button aria-label="เลื่อนซ้าย" id="pl"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="m10 3-5 5 5 5"/></svg></button><button aria-label="เลื่อนขวา" id="pn"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 3 5 5-5 5"/></svg></button></div></div>
+    <div class="chips" id="chips"></div>
+    <div class="pr" id="pr"></div>
+  </section>
+
+  <div class="mq" aria-hidden="true"><div><span>ของพรีเมียม · โรงงานผู้ผลิต · สินค้าพรีเมียม · ของที่ระลึก · ของขวัญปีใหม่ · ของชำร่วย · สินค้าโปรโมชั่น · ของแจก ของแถม · สกรีนโลโก้ฟรี ·</span><span>ของพรีเมียม · โรงงานผู้ผลิต · สินค้าพรีเมียม · ของที่ระลึก · ของขวัญปีใหม่ · ของชำร่วย · สินค้าโปรโมชั่น · ของแจก ของแถม · สกรีนโลโก้ฟรี ·</span></div></div>
+
+  <section class="wrap">
+    <div class="sh"><h2>หมวดสินค้า</h2><a href="#products" style="font-size:14px" data-f="all">ดูทั้งหมด</a></div>
+    <div class="cats" id="cats"></div>
+  </section>
+
+  <section class="wrap" id="about">
+    <div class="ab rv">
+      <div class="tx">
+        <small>กิฟท์ทอรี่ พรีเมียม</small>
+        <h2>GIFTORY PREMIUM</h2>
+        <p>โรงงานผลิตและนำเข้าของพรีเมียมสำหรับองค์กร ตั้งแต่ปี 2556 มีไลน์สกรีน เลเซอร์ และแพ็กกิ้งของตัวเอง จึงคุมคุณภาพและวันส่งได้เอง ลูกค้าส่งโลโก้มา ได้แบบจำลองภายใน 1 วัน</p>
+        <div class="nums"><div><b>13</b><span>ปีที่ผลิตของพรีเมียม</span></div><div><b>2,800+</b><span>องค์กรที่สั่งกับเรา</span></div><div><b>10 วัน</b><span>ผลิตเสร็จโดยเฉลี่ย</span></div></div>
+      </div>
+      <div class="vid">
+        <img class="ws" src="img/workshop.jpg" alt="ช่างสกรีนลายลงบนผ้าในโรงงาน" loading="lazy">
+        <video autoplay muted loop playsinline poster="img/about.jpg" aria-label="วิดีโอการแพ็กกล่องสินค้า"><source src="img/about.mp4" type="video/mp4"></video>
+      </div>
+    </div>
+  </section>
+
+  <section class="team" id="contact">
+    <div class="wrap">
+      <h2 class="rv">ฝ่ายบริการลูกค้า</h2>
+      <div class="tg">
+        <div class="tm rv"><span class="av" style="background:#7FB069">ม</span><h3>MAY</h3><p class="r">งานองค์กร ธนาคาร ประกัน</p><p>08x-xxx-xxxx ต่อ 21</p><p>LINE @giftory-may</p></div>
+        <div class="tm rv d1"><span class="av" style="background:#E89A6B">บ</span><h3>BAM</h3><p class="r">ของชำร่วย งานแต่ง งานบวช</p><p>08x-xxx-xxxx ต่อ 22</p><p>LINE @giftory-bam</p></div>
+        <div class="tm rv d2"><span class="av" style="background:#6C8EBF">จ</span><h3>JOY</h3><p class="r">โรงเรียน หน่วยงานรัฐ</p><p>08x-xxx-xxxx ต่อ 23</p><p>LINE @giftory-joy</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" id="news">
+    <div class="sh"><h2>ข่าวสาร และ โปรโมชั่นล่าสุด</h2><a href="#news" style="font-size:14px">ดูทั้งหมด</a></div>
+    <div class="ng">
+      <article class="nc rv"><div class="im"><img src="img/workshop.jpg" alt="ช่างสกรีนลายบนผ้าในโรงงาน" loading="lazy"><em>Blog</em></div><div class="b"><h3>สกรีน เลเซอร์ หรือพิมพ์ UV เลือกแบบไหนดี</h3><p>สรุปวิธีทำโลโก้ 4 แบบที่ใช้บ่อย ข้อดี ราคา และวัสดุที่เหมาะ เช่น ถุงผ้าใช้สกรีน กระบอกน้ำสแตนเลสใช้เลเซอร์จะติดทนที่สุด</p><div class="f"><a href="#news">อ่านต่อ »</a><span>12/12/2569</span></div></div></article>
+      <article class="nc rv d1"><div class="im"><img src="img/p-giftbox.jpg" alt="กล่องของขวัญผูกโบว์" loading="lazy"><em>โปรโมชั่น</em></div><div class="b"><h3>ของขวัญปีใหม่ตามงบ 100 / 300 / 500 บาท</h3><p>รวมเซ็ตของขวัญปีใหม่ที่จัดเสร็จในงบที่ตั้งไว้ สั่งก่อน 26 ธ.ค. ได้ของทันแจกก่อนหยุดยาว พร้อมการ์ดอวยพรพิมพ์ชื่อบริษัท</p><div class="f"><a href="#news">อ่านต่อ »</a><span>05/12/2569</span></div></div></article>
+      <article class="nc rv d2"><div class="im"><img src="img/p-bamboo.jpg" alt="กระบอกน้ำสแตนเลสฝาไม้ไผ่" loading="lazy"><em>Blog</em></div><div class="b"><h3>สแตนเลส 304 กับ 201 ต่างกันอย่างไร</h3><p>วิธีดูเกรดสแตนเลสของกระบอกน้ำก่อนสั่งผลิต ทำไมงานแจกลูกค้าควรเลือก 304 ที่ไม่เป็นสนิมและปลอดภัยกับเครื่องดื่ม</p><div class="f"><a href="#news">อ่านต่อ »</a><span>28/11/2569</span></div></div></article>
+    </div>
+  </section>
+
+  <section class="wrap cl" id="clients" aria-label="ลูกค้าของเรา (ชื่อสมมติ)">
+    <span style="color:#2E7D32">SIAM HARVEST<br><small style="font-weight:400;font-size:11px">BANK</small></span><span style="color:#5E35B1">NORTHSTAR<br><small style="font-weight:400;font-size:11px">INSURANCE</small></span><span style="color:#C62828">KORAT MOTOR</span><span style="color:#1565C0">BLUEWAVE<br><small style="font-weight:400;font-size:11px">ELECTRONICS</small></span><span style="color:#00838F">LANNA<br>MEDICAL</span><span style="color:#EF6C00">PRIMA SCHOOL</span>
+  </section>
+
+  <section class="sub">
+    <div class="wrap">
+      <div class="l"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 20 24 8l18 12v20H6z"/><path d="m6 20 18 13 18-13"/><circle cx="24" cy="19" r="5"/></svg><h4>ติดตามและอัปเดต</h4><p>รับโปรโมชั่นรายเดือนและสินค้าใหม่ก่อนใคร</p></div>
+      <div class="row">
+        <form class="em" id="nf" style="display:flex"><input type="email" required value="hr@yourcompany.co.th" aria-label="อีเมล"><button>ส่ง</button></form>
+        <a href="#contact"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5s5.9-3.5 8-6c1.4-1.6 2-3.2 2-4.8C22 6.6 17.5 3 12 3z"/></svg>@giftory</a>
+        <a href="#contact"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.4 2 2 6.1 2 11.6c0 2.9 1.2 5.4 3.2 7.1V22l3-1.6c1.2.3 2.5.5 3.8.5 5.6 0 10-4.1 10-9.4S17.6 2 12 2zm1 12.6-2.6-2.7-5 2.7 5.5-5.8 2.6 2.7 4.9-2.7z"/></svg>Messenger</a>
+        <a href="#contact"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>08x-xxx-xxxx</a>
+        <a href="#contact"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5h18v14H3zM3 7l9 6 9-6" stroke="#52B435" stroke-width="1.6"/></svg>ส่งอีเมล</a>
+      </div>
+      <p class="subok" id="subok">สมัครรับข่าวสารแล้ว (ตัวอย่าง) · ไม่มีการส่งข้อมูลจริง</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap fg">
+    <div><h5>ติดต่อเรา</h5><p style="text-decoration:underline">sales@giftory-demo.th</p><p class="big">08x-xxx-xxxx</p><p>บริษัท กิฟท์ทอรี่ พรีเมียม จำกัด (ชื่อสมมติ)</p><p>สำนักงานและโรงงาน กรุงเทพฯ (ที่อยู่สมมติ)</p><p style="margin-top:10px">จันทร์–เสาร์ 08:30–17:30</p></div>
+    <div class="fn"><h5>บทความล่าสุด</h5><a href="#news"><img src="img/workshop.jpg" alt="" loading="lazy"><span>สกรีน เลเซอร์ หรือพิมพ์ UV เลือกแบบไหนดี</span></a><a href="#news"><img src="img/p-giftbox.jpg" alt="" loading="lazy"><span>ของขวัญปีใหม่ตามงบ 100 / 300 / 500 บาท</span></a><a href="#news"><img src="img/p-bamboo.jpg" alt="" loading="lazy"><span>สแตนเลส 304 กับ 201 ต่างกันอย่างไร</span></a></div>
+    <div><h5>ขั้นตอนการสั่งซื้อ</h5><p>1. เลือกสินค้าใส่ตะกร้า<br>2. ส่งโลโก้ทาง LINE หรืออีเมล<br>3. ได้แบบจำลองและใบเสนอราคาใน 1 วัน<br>4. มัดจำ 50% เริ่มผลิต<br>5. ได้ของภายใน 7–15 วันทำการ</p></div>
+  </div>
+  <p class="cp">© 2569 Giftory Premium (ชื่อสมมติ) · เว็บไซต์ตัวอย่างโดยทีม SBL · ภาพจาก Pexels และวิดีโอจาก Mixkit</p>
+</footer>
+
+<div class="ov" id="ov"></div>
+<aside class="drawer" id="drawer" aria-label="ตะกร้าสินค้า" aria-hidden="true">
+  <div class="dh"><h3>ตะกร้าสินค้า</h3><button id="dx" aria-label="ปิดตะกร้า">×</button></div>
+  <div class="di" id="di"></div>
+  <form class="df" id="cf">
+    <label><input type="checkbox" id="logo" checked style="width:auto"> สกรีนโลโก้ 1 สี 1 ตำแหน่ง (ฟรี)</label>
+    <div class="tot"><span>ยอดรวมโดยประมาณ</span><b id="tot">0 ฿</b></div>
+    <div class="two"><input name="co" required value="บริษัท สยามวัน จำกัด" aria-label="ชื่อบริษัท"><input name="who" required value="คุณแนน" aria-label="ผู้ติดต่อ"></div>
+    <div class="two"><input name="tel" required value="08x-xxx-xxxx" aria-label="เบอร์โทร"><input name="d" type="date" required aria-label="วันที่ต้องการรับของ"></div>
+    <button class="go" id="go">ส่งคำสั่งซื้อ / ขอใบเสนอราคา</button>
+    <p class="note">ราคายังไม่รวม VAT 7% · สั่งขั้นต่ำ 100 ชิ้นต่อรายการ</p>
+    <div class="ok" id="ok" role="status"><b>ส่งคำสั่งซื้อแล้ว (ตัวอย่าง)</b> ฝ่ายขายได้รับข้อความนี้ทาง LINE:<div class="lm" id="lm"></div></div>
+  </form>
+</aside>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const $=s=>document.querySelector(s);
+const CAT={bottle:'แก้วน้ำ กระบอกน้ำ',mug:'แก้วมัค',note:'สมุด ไดอารี่',pen:'ปากกา',it:'สินค้าไอที',bag:'กระเป๋า ถุงผ้า',umb:'ร่ม',gift:'กิ๊ฟเซ็ท'};
+const P=[
+['GT-B500','กระบอกน้ำสแตนเลส ฝาไม้ไผ่ 500 ml','bottle',159,'p-bamboo'],
+['GT-V750','กระบอกน้ำเก็บอุณหภูมิ 750 ml','bottle',219,'p-navy'],
+['GT-GS1','กิ๊ฟเซ็ทกล่องผูกโบว์ พร้อมการ์ด','gift',390,'p-giftbox'],
+['GT-P10','พาวเวอร์แบงก์ 10,000 mAh','it',329,'p-powerbank'],
+['GT-N5','สมุดโน้ตปก PU ขนาด A5','note',89,'p-notebook'],
+['GT-F600','กระติกสแตนเลส หูหิ้ว 600 ml','bottle',189,'p-flask'],
+['GT-M11','แก้วมัคเซรามิก 11 ออนซ์','mug',69,'p-mug'],
+['GT-J30','ถุงผ้ากระสอบ หูเชือก','bag',79,'p-jute'],
+['GT-C12','ถุงผ้าแคนวาส 12 ออนซ์','bag',49,'p-canvas'],
+['GT-U32','แฟลชไดรฟ์ไม้ 32 GB','it',145,'p-usb'],
+['GT-R3','ร่มพับ 3 ตอน กัน UV','umb',159,'p-umbrella'],
+['GT-PN2','ปากกาโลหะ หัวสไตลัส','pen',25,'p-pen']];
+const fmt=n=>n.toLocaleString('th-TH');
+const pr=$('#pr'),chips=$('#chips');let filter='all',query='';
+function render(){
+  const list=P.filter(p=>(filter==='all'||p[2]===filter)&&(!query||(p[1]+CAT[p[2]]).includes(query)));
+  pr.innerHTML=list.length?list.map(p=>`<article class="card"><div class="im"><img src="img/${p[4]}.jpg" alt="${p[1]}" loading="lazy"></div><p class="c">${CAT[p[2]]} · ${p[0]}</p><h3>${p[1]}</h3><p class="p">เริ่ม <b>${fmt(p[3])}</b> บาท/ชิ้น</p><button class="add" data-id="${p[0]}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h2.5l2.2 11h10.6L21 7H6.4"/><circle cx="9" cy="19.5" r="1.5"/><circle cx="17" cy="19.5" r="1.5"/></svg><span>ใส่ตะกร้า</span><span class="q1"> 100 ชิ้น</span></button></article>`).join(''):`<p class="empty">ไม่พบสินค้า "${query}" ลองค้นคำอื่น หรือทัก LINE ให้ฝ่ายขายหาให้</p>`;
+  $('#ptitle').textContent=query?`ผลการค้นหา "${query}"`:filter==='all'?'สินค้าขายดี':CAT[filter];
+  chips.innerHTML=['all',...Object.keys(CAT)].map(k=>`<button class="${k===filter?'on':''}" data-f="${k}">${k==='all'?'ทั้งหมด':CAT[k]}</button>`).join('');
+  pr.scrollLeft=0;
+}
+document.addEventListener('click',e=>{const f=e.target.closest('[data-f]');if(f){filter=f.dataset.f;query='';$('#q').value='';render();$('#br').classList.remove('open');if(!f.closest('#chips'))document.getElementById('products').scrollIntoView()}});
+$('#sf').onsubmit=e=>{e.preventDefault();query=$('#q').value.trim();filter='all';render();document.getElementById('products').scrollIntoView()};
+$('#pl').onclick=()=>pr.scrollBy({left:-pr.clientWidth*.8,behavior:'smooth'});
+$('#pn').onclick=()=>pr.scrollBy({left:pr.clientWidth*.8,behavior:'smooth'});
+
+// categories tiles + dropdown
+const TL=[['bottle','MUG & BOTTLE','แก้วน้ำ กระบอกน้ำ','p-navy','#E6D3C4'],['gift','GIFT SET','กิ๊ฟเซ็ท','p-giftbox','#CFE6F5'],['note','DIARY NOTEBOOK','สมุด ไดอารี่','p-notebook','#CFDCD2'],['pen','PEN & PENCIL','ปากกา ดินสอ','p-pen','#E1DDF2'],
+['it','POWER BANK','พาวเวอร์แบงก์','p-powerbank','#DADADA'],['it','USB FLASH DRIVE','แฟลชไดรฟ์','p-usb','#D7CFC4'],['bag','BAG','กระเป๋า ถุงผ้า','p-canvas','#FFF1BF'],['umb','UMBRELLA','ร่ม','p-umbrella','#F6D2BE']];
+$('#cats').innerHTML=TL.map((t,i)=>`<button class="ct rv${i%4?' d'+(i%4):''}" style="background:${t[4]}" data-f="${t[0]}"><img src="img/${t[3]}.jpg" alt="" loading="lazy"><div class="t"><small>${t[1]}</small><b>${t[2]}</b><span>ดูเพิ่มเติม</span></div></button>`).join('');
+$('#dd').innerHTML=Object.entries(CAT).map(([k,v])=>`<button data-f="${k}">${v}</button>`).join('');
+$('#brb').onclick=()=>{const o=$('#br').classList.toggle('open');$('#brb').setAttribute('aria-expanded',o)};
+document.addEventListener('click',e=>{if(!e.target.closest('#br'))$('#br').classList.remove('open')});
+
+// slider
+const sl=[...document.querySelectorAll('.sl')],dots=$('#dots');let si=0,st;
+sl.forEach((_,i)=>{const b=document.createElement('button');b.setAttribute('aria-label','สไลด์ '+(i+1));b.onclick=()=>{go(i);auto()};dots.appendChild(b)});
+function go(i){si=(i+sl.length)%sl.length;sl.forEach((s,j)=>s.classList.toggle('on',j===si));[...dots.children].forEach((d,j)=>d.classList.toggle('on',j===si))}
+function auto(){clearInterval(st);st=setInterval(()=>go(si+1),5000)}go(0);auto();
+
+// cart
+const cart=new Map();
+function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('show');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('show'),1800)}
+function upd(){
+  let n=0,sum=0;cart.forEach((q,id)=>{const p=P.find(x=>x[0]===id);n++;sum+=q*p[3]});
+  $('#cc').textContent=n;$('#tot').textContent=fmt(sum)+' ฿';$('#go').disabled=!n;
+  $('#di').innerHTML=n?[...cart].map(([id,q])=>{const p=P.find(x=>x[0]===id);return `<div class="it"><img src="img/${p[4]}.jpg" alt=""><div><b>${p[1]}</b><small>${p[0]} · ${p[3]} ฿/ชิ้น</small><div class="qty"><button data-q="-" data-id="${id}" aria-label="ลดจำนวน">−</button><span>${fmt(q)}</span><button data-q="+" data-id="${id}" aria-label="เพิ่มจำนวน">+</button></div></div><div><p class="sum">${fmt(q*p[3])} ฿</p><button class="rm" data-rm="${id}">ลบ</button></div></div>`}).join(''):'<p class="empty" style="padding:30px 0">ยังไม่มีสินค้าในตะกร้า</p>';
+}
+pr.addEventListener('click',e=>{const b=e.target.closest('.add');if(!b)return;const id=b.dataset.id;cart.set(id,(cart.get(id)||0)+100);upd();
+  b.classList.add('done');setTimeout(()=>b.classList.remove('done'),900);const c=$('#cartb');c.classList.remove('bump');void c.offsetWidth;c.classList.add('bump');toast('เพิ่มลงตะกร้าแล้ว 100 ชิ้น')});
+$('#di').addEventListener('click',e=>{const q=e.target.closest('[data-q]'),r=e.target.closest('[data-rm]');
+  if(q){const id=q.dataset.id;let v=cart.get(id)+(q.dataset.q==='+'?50:-50);if(v<100){toast('สั่งขั้นต่ำ 100 ชิ้น');v=100}cart.set(id,v);upd()}
+  if(r){cart.delete(r.dataset.rm);upd()}});
+const ov=$('#ov'),dr=$('#drawer');
+function open(o){ov.classList.toggle('open',o);dr.classList.toggle('open',o);dr.setAttribute('aria-hidden',!o)}
+$('#cartb').onclick=()=>open(true);$('#dx').onclick=()=>open(false);ov.onclick=()=>open(false);
+const cf=$('#cf');cf.d.value=new Date(Date.now()+18*864e5).toISOString().slice(0,10);
+cf.onsubmit=e=>{e.preventDefault();if(!cart.size)return;let sum=0;
+  const lines=[...cart].map(([id,q])=>{const p=P.find(x=>x[0]===id);sum+=q*p[3];return `- ${p[1]} (${id}) x ${fmt(q)} ชิ้น`}).join('\n');
+  $('#lm').textContent=`คำสั่งซื้อใหม่ จากเว็บไซต์\n${cf.co.value} · ${cf.who.value} · ${cf.tel.value}\n${lines}\nสกรีนโลโก้: ${$('#logo').checked?'ต้องการ (ฟรี 1 สี)':'ไม่ต้องการ'}\nรับของภายใน: ${cf.d.value}\nยอดประมาณ: ${fmt(sum)} บาท (ก่อน VAT)`;
+  $('#ok').classList.add('show');};
+$('#nf').onsubmit=e=>{e.preventDefault();$('#subok').style.display='block'};
+
+render();upd();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

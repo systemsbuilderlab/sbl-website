@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>อบอุ่น เบคเฮาส์ · Ob-Oon Bakehouse ขนมปังและเค้กอบสดทุกเช้า</title>
+<meta name="description" content="เบเกอรี่เล็กๆ ย่านพระราม 5 นนทบุรี อบสดทุกเช้า ครัวซองต์ ซาวร์โดว์ ชินนามอนโรล สั่งเค้กวันเกิดล่วงหน้า 3 วัน จองขนมรับพรุ่งนี้ผ่าน LINE">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Itim&family=Krub:wght@400;500;600;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--peach:#F9DCC8;--cream:#FFF8F0;--cocoa:#5A3424;--berry:#D9506A;--butter:#F2C14E;--mint:#BFDCCB;--mute:#8A6A5C;--line:#EBD3C2}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Krub',sans-serif;background:var(--cream);color:var(--cocoa);font-size:16.5px;line-height:1.7;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.demo{position:relative;z-index:70;background:#3A2016;color:#E6CDBF;font-size:13px;text-align:center;padding:6px 16px;height:32px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.demo b{color:#fff}
+.wrap{max-width:1220px;margin:0 auto;padding:0 32px}
+.cp{font-family:'Caprasimo',serif;font-weight:400}
+.it{font-family:'Itim',cursive}
+.hand{font-family:'Caveat',cursive;font-weight:600}
+h2{font-family:'Itim';font-weight:400;font-size:clamp(34px,4.2vw,54px);line-height:1.2;margin:8px 0 14px}
+h2 .cp{display:block;font-size:.62em;color:var(--berry);letter-spacing:.01em;line-height:1.2}
+.lead{color:var(--mute);max-width:560px}
+.btn{display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 26px;border-radius:999px;font-weight:700;font-size:15.5px;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-2px) rotate(-1deg)}
+.btn svg{width:20px;height:20px}
+.bb{background:var(--berry);color:#fff}.bb:hover{background:#C33F59}
+.bc{background:var(--cocoa);color:var(--cream)}
+.bo{border:2px solid var(--cocoa)}
+.rv{opacity:0;transform:translateY(24px) scale(.98);transition:opacity .8s,transform .8s}
+.rv.in{opacity:1;transform:none}
+.doodle{position:absolute;pointer-events:none;color:var(--cocoa)}
+
+/* header */
+header{position:sticky;top:0;z-index:60;background:rgba(255,248,240,.92);backdrop-filter:blur(8px);transition:box-shadow .3s}
+header.sh{box-shadow:0 6px 24px -16px rgba(90,52,36,.5)}
+.hb{display:flex;align-items:center;justify-content:space-between;height:78px;gap:20px}
+.logo{display:flex;align-items:center;gap:10px}
+.logo svg{width:50px;height:50px}
+.logo b{font-family:'Caprasimo';font-weight:400;font-size:23px;line-height:1;display:block}
+.logo small{font-family:'Itim';font-size:14px;color:var(--berry);display:block;line-height:1.3}
+nav{display:flex;gap:6px}
+nav a{padding:8px 14px;border-radius:999px;font-weight:600;font-size:15px}
+nav a:hover{background:var(--peach)}
+.hr{display:flex;align-items:center;gap:10px}
+.boxbtn{position:relative;height:46px;padding:0 16px;border-radius:999px;background:var(--peach);display:flex;align-items:center;gap:8px;font-weight:700;font-size:14.5px}
+.boxbtn svg{width:20px;height:20px}
+.boxbtn i{font-style:normal;min-width:22px;height:22px;border-radius:11px;background:var(--berry);color:#fff;font-size:12px;display:flex;align-items:center;justify-content:center;padding:0 5px}
+.mb{display:none;width:46px;height:46px;border-radius:50%;background:var(--cocoa);color:var(--cream);align-items:center;justify-content:center}
+.mb svg{width:20px}
+.dr{position:fixed;inset:0;z-index:80;background:var(--peach);padding:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;clip-path:circle(0% at calc(100% - 46px) 46px);transition:clip-path .5s;visibility:hidden}
+.dr.show{clip-path:circle(150% at calc(100% - 46px) 46px);visibility:visible}
+.dr .dx{position:absolute;right:20px;top:22px;width:46px;height:46px;border-radius:50%;background:var(--cocoa);color:var(--cream);display:flex;align-items:center;justify-content:center}
+.dr .dx svg{width:20px}
+.dr a{font-family:'Itim';font-size:34px}
+
+/* hero */
+.hero{position:relative;padding:70px 0 110px;overflow:hidden;background:radial-gradient(ellipse at 50% 0%,var(--peach) 0%,var(--cream) 70%)}
+.hc{text-align:center;position:relative;z-index:2;max-width:760px;margin:0 auto}
+.badge{display:inline-flex;align-items:center;gap:8px;background:#fff;border-radius:999px;padding:6px 16px;font-weight:600;font-size:14px;box-shadow:0 6px 18px -10px rgba(90,52,36,.35)}
+.badge i{width:9px;height:9px;border-radius:50%;background:#58B37A}
+.hero h1{font-family:'Itim';font-weight:400;font-size:clamp(48px,7vw,96px);line-height:1.08;margin:22px 0 18px}
+.hero h1 .cp{display:block;color:var(--berry);font-size:.55em;line-height:1.1;margin-bottom:8px}
+.hero h1 mark{background:none;color:inherit;position:relative;white-space:nowrap}
+.hero h1 mark svg{position:absolute;left:-4%;bottom:-6px;width:108%;height:20px;color:var(--butter)}
+.hero p{font-size:18px;color:var(--mute);max-width:560px;margin:0 auto}
+.hbtns{display:flex;gap:12px;justify-content:center;margin-top:30px;flex-wrap:wrap}
+.orb{position:absolute;border-radius:50%;overflow:hidden;box-shadow:0 22px 44px -22px rgba(90,52,36,.55);border:6px solid #fff}
+.orb img{width:100%;height:100%;object-fit:cover}
+.o1{width:250px;height:250px;left:3%;top:70px;animation:bob 6s ease-in-out infinite}
+.o2{width:170px;height:170px;left:12%;bottom:40px;animation:bob 7s ease-in-out infinite reverse}
+.o3{width:230px;height:230px;right:4%;top:60px;animation:bob 6.5s ease-in-out infinite .5s}
+.o4{width:180px;height:180px;right:13%;bottom:30px;animation:bob 7.5s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-12px) rotate(2deg)}}
+.tagnote{position:absolute;font-family:'Caveat';font-size:24px;color:var(--cocoa);transform:rotate(-8deg)}
+.tn1{left:calc(3% + 150px);top:30px}
+.tn2{right:calc(4% + 30px);top:300px;transform:rotate(6deg)}
+
+/* oven */
+.oven{background:var(--cocoa);color:var(--cream);border-radius:40px;margin:0 24px;padding:80px 0;position:relative;overflow:hidden}
+.oven h2{color:var(--cream)}
+.oven h2 .cp{color:var(--butter)}
+.oven .lead{color:#E3C9BA}
+.otop{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap}
+.clock{font-family:'Caprasimo';font-size:54px;line-height:1;color:var(--butter)}
+.clock small{display:block;font-family:'Krub';font-size:14px;color:#E3C9BA;margin-top:6px}
+.tl{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;margin-top:50px;position:relative}
+.tl::before{content:'';position:absolute;left:0;right:0;top:34px;border-top:2px dashed rgba(255,248,240,.3)}
+.slot{position:relative;text-align:center}
+.slot .dot{width:68px;height:68px;border-radius:50%;margin:0 auto;background:#6E4433;border:3px solid #6E4433;display:flex;align-items:center;justify-content:center;position:relative;z-index:1;transition:.3s}
+.slot .dot svg{width:34px;height:34px;color:#E3C9BA}
+.slot.done .dot{background:var(--butter);border-color:var(--butter)}
+.slot.done .dot svg{color:var(--cocoa)}
+.slot.next .dot{border-color:var(--berry);box-shadow:0 0 0 8px rgba(217,80,106,.25);animation:glow 1.6s infinite}
+@keyframes glow{50%{box-shadow:0 0 0 14px rgba(217,80,106,.08)}}
+.slot b{display:block;font-family:'Caprasimo';font-weight:400;font-size:24px;margin-top:14px}
+.slot span{display:block;font-family:'Itim';font-size:19px}
+.slot em{display:inline-block;font-style:normal;font-size:12.5px;margin-top:8px;padding:2px 10px;border-radius:999px;background:rgba(255,248,240,.12)}
+.slot.done em{background:var(--butter);color:var(--cocoa)}
+.slot.next em{background:var(--berry);color:#fff}
+
+/* shelf */
+.sec{padding:120px 0}
+.stop{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips button{height:42px;padding:0 18px;border-radius:999px;background:#fff;border:2px solid var(--line);font-weight:600;font-size:14.5px}
+.chips button[aria-pressed=true]{background:var(--cocoa);border-color:var(--cocoa);color:var(--cream)}
+.shelf{display:grid;grid-template-columns:repeat(4,1fr);gap:30px 24px;margin-top:50px}
+.pd{position:relative}
+.pd.hide{display:none}
+.pd .pi{position:relative;aspect-ratio:1/1;border-radius:46% 54% 50% 50%/52% 48% 52% 48%;overflow:hidden;background:var(--peach)}
+.pd:nth-child(even) .pi{border-radius:54% 46% 52% 48%/46% 54% 46% 54%}
+.pd .pi img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.pd:hover .pi img{transform:scale(1.07) rotate(-2deg)}
+.pd .lbl{position:absolute;top:8px;right:4px;background:var(--butter);font-family:'Caveat';font-size:20px;padding:0 12px;border-radius:999px;transform:rotate(8deg)}
+.pd .lbl.so{background:#E6D6CC;color:var(--mute)}
+.pd h3{font-family:'Itim';font-weight:400;font-size:22px;margin-top:14px;line-height:1.3}
+.pd p{font-size:14px;color:var(--mute);min-height:44px}
+.prow{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+.prow b{font-family:'Caprasimo';font-weight:400;font-size:24px;color:var(--berry)}
+.add{width:44px;height:44px;border-radius:50%;background:var(--cocoa);color:var(--cream);display:flex;align-items:center;justify-content:center;transition:.2s}
+.add svg{width:20px;height:20px}
+.add:hover{background:var(--berry);transform:rotate(90deg)}
+.add.pop{animation:pop .4s}
+@keyframes pop{50%{transform:scale(1.25)}}
+.add:disabled{background:#D9C8BD;cursor:not-allowed;transform:none}
+
+/* cake */
+.cake{background:var(--peach);position:relative;overflow:hidden}
+.cg{display:grid;grid-template-columns:1fr 1.05fr;gap:60px;align-items:center;margin-top:40px}
+.stage{position:relative;background:var(--cream);border-radius:40px;padding:30px;min-height:520px;display:flex;align-items:center;justify-content:center}
+.stage svg{width:100%;max-width:430px;height:auto}
+.stage .note{position:absolute;left:24px;top:22px;font-family:'Caveat';font-size:24px;transform:rotate(-4deg)}
+.stage .price{position:absolute;right:22px;top:22px;background:var(--berry);color:#fff;border-radius:22px;padding:10px 18px;text-align:right}
+.stage .price small{display:block;font-size:12.5px;opacity:.9}
+.stage .price b{font-family:'Caprasimo';font-weight:400;font-size:30px;line-height:1.1}
+.opt{margin-bottom:20px}
+.opt>label,.fl{display:block;font-weight:700;font-size:14.5px;margin-bottom:8px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg button{min-height:46px;padding:6px 16px;border-radius:16px;background:#fff;border:2px solid transparent;font-weight:600;font-size:14.5px;line-height:1.25;text-align:left}
+.seg button small{display:block;font-weight:400;font-size:12px;color:var(--mute)}
+.seg button[aria-pressed=true]{border-color:var(--cocoa);background:var(--cream)}
+.sw{width:22px;height:22px;border-radius:50%;display:inline-block;vertical-align:-5px;margin-right:6px;border:2px solid rgba(0,0,0,.08)}
+input,select{width:100%;height:50px;border:2px solid #fff;background:#fff;border-radius:14px;padding:0 14px;font:inherit;font-size:15.5px;color:var(--cocoa)}
+input:focus,select:focus{outline:none;border-color:var(--berry)}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cnt{font-size:12.5px;color:var(--mute);text-align:right;margin-top:4px}
+.cakef .btn{width:100%;justify-content:center;margin-top:8px}
+
+/* snack box */
+.snack{display:grid;grid-template-columns:.9fr 1.1fr;gap:70px;align-items:center}
+.simg{position:relative}
+.simg img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:200px 200px 30px 30px}
+.simg .hand{position:absolute;right:-10px;top:40px;background:#fff;padding:6px 16px;border-radius:16px;font-size:24px;transform:rotate(6deg);box-shadow:0 10px 24px -12px rgba(90,52,36,.4)}
+.tiers{margin-top:30px;display:grid;gap:12px}
+.tier{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:18px 22px;background:#fff;border-radius:20px;border:2px solid var(--line)}
+.tier b{font-family:'Itim';font-weight:400;font-size:21px;display:block}
+.tier small{color:var(--mute);font-size:14px}
+.tier .p{font-family:'Caprasimo';font-size:26px;color:var(--berry);text-align:right;line-height:1.1}
+.tier .p small{display:block;font-family:'Krub';font-size:12px}
+.tier.hot{border-color:var(--berry);position:relative}
+.tier.hot::after{content:'ขายดี';position:absolute;top:-12px;left:20px;background:var(--berry);color:#fff;font-size:12px;font-weight:700;padding:1px 10px;border-radius:999px}
+
+/* reviews + visit */
+.revs{background:var(--cream)}
+.rg{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:46px}
+.rc{background:#fff;border-radius:28px;padding:30px;position:relative}
+.rc:nth-child(2){background:var(--mint)}
+.rc:nth-child(3){background:#FCE6A8}
+.rc .st{display:flex;gap:3px;color:var(--berry);margin-bottom:12px}
+.rc .st svg{width:18px;height:18px}
+.who{display:flex;align-items:center;gap:12px;margin-top:18px;font-size:14px}
+.who i{width:42px;height:42px;border-radius:50%;background:var(--cocoa);color:var(--cream);display:flex;align-items:center;justify-content:center;font-style:normal;font-family:'Itim';font-size:19px}
+.who span{display:block;color:var(--mute);font-size:13px}
+.visit{display:grid;grid-template-columns:1fr 1fr;gap:0;background:#fff;border-radius:40px;overflow:hidden;margin-top:90px}
+.vi{padding:56px}
+.hrs{margin:18px 0 24px}
+.hrs div{display:flex;justify-content:space-between;padding:10px 0;border-bottom:2px dotted var(--line)}
+.vmap{background:var(--peach);position:relative;min-height:380px}
+.vmap svg{position:absolute;inset:0;width:100%;height:100%}
+footer{padding:50px 0 40px;text-align:center;color:var(--mute);font-size:14px}
+footer .cp{font-size:30px;color:var(--cocoa)}
+
+/* box drawer */
+.bw{position:fixed;inset:0;z-index:85;background:rgba(58,32,22,.45);opacity:0;visibility:hidden;transition:.3s}
+.bw.on{opacity:1;visibility:visible}
+.bp{position:absolute;right:16px;top:16px;bottom:16px;width:min(400px,calc(100% - 32px));background:var(--cream);border-radius:30px;display:flex;flex-direction:column;transform:translateX(110%);transition:transform .4s cubic-bezier(.3,1.2,.5,1)}
+.bw.on .bp{transform:none}
+.bph{display:flex;justify-content:space-between;align-items:center;padding:22px 24px 12px}
+.bph h3{font-family:'Itim';font-weight:400;font-size:26px}
+.bph button{width:42px;height:42px;border-radius:50%;background:var(--peach);display:flex;align-items:center;justify-content:center}
+.bph button svg{width:18px}
+.bpl{flex:1;overflow:auto;padding:0 24px}
+.bi{display:grid;grid-template-columns:54px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:2px dotted var(--line)}
+.bi img{width:54px;height:54px;border-radius:50%;object-fit:cover}
+.bi b{display:block;font-weight:600;line-height:1.3}
+.bi small{color:var(--mute)}
+.q{display:flex;align-items:center;gap:8px}
+.q button{width:30px;height:30px;border-radius:50%;background:var(--peach);font-weight:700}
+.emp{text-align:center;color:var(--mute);padding:40px 0}
+.bpf{padding:18px 24px 24px}
+.bpf .tot{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}
+.bpf .tot b{font-family:'Caprasimo';font-weight:400;font-size:30px;color:var(--berry)}
+.bpf .btn{width:100%;justify-content:center}
+.bpf select{margin-bottom:10px;border-color:var(--line)}
+
+.ok{position:fixed;inset:0;z-index:95;background:rgba(58,32,22,.55);display:none;align-items:center;justify-content:center;padding:20px}
+.ok.show{display:flex}
+.okb{background:var(--cream);border-radius:30px;max-width:420px;width:100%;padding:30px;text-align:center}
+.okb .tk{width:58px;height:58px;border-radius:50%;background:#58B37A;color:#fff;display:flex;align-items:center;justify-content:center;margin:0 auto 12px}
+.okb .tk svg{width:28px}
+.okb h3{font-family:'Itim';font-weight:400;font-size:26px}
+.okb>p{font-size:14px;color:var(--mute);margin:4px 0 16px}
+.lchat{background:#8CABD9;border-radius:18px;padding:12px;text-align:left}
+.lh{display:flex;align-items:center;gap:8px;font-size:12.5px;color:#fff;font-weight:700;margin-bottom:10px}
+.lh i{width:26px;height:26px;border-radius:50%;background:var(--berry);display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12px}
+.bub{background:#fff;border-radius:4px 16px 16px 16px;padding:12px 14px;font-size:14px;white-space:pre-line;line-height:1.6;max-height:46vh;overflow:auto}
+.okb .btn{margin-top:18px;width:100%;justify-content:center}
+
+@media(max-width:1060px){
+  nav{display:none}.mb{display:flex}
+  .o1,.o3{width:170px;height:170px}.o2,.o4{width:120px;height:120px}
+  .tl{grid-template-columns:repeat(5,minmax(120px,1fr));overflow-x:auto;padding-bottom:10px}
+  .shelf{grid-template-columns:repeat(2,1fr)}
+  .cg,.snack{grid-template-columns:1fr}
+  .rg{grid-template-columns:1fr}
+  .visit{grid-template-columns:1fr}
+}
+@media(max-width:640px){
+  .demo{font-size:12px}
+  .wrap{padding:0 18px}
+  .hb{height:68px}
+  .logo svg{width:42px;height:42px}.logo b{font-size:19px}.logo small{font-size:12.5px}
+  .boxbtn span{display:none}
+  .hero{padding:24px 0 230px}
+  .o1{width:130px;height:130px;left:-20px;top:auto;bottom:60px}
+  .o2{width:100px;height:100px;left:110px;bottom:14px}
+  .o3{width:130px;height:130px;right:-16px;top:auto;bottom:70px}
+  .o4{display:none}
+  .tagnote,.doodle{display:none}
+  .hero p{font-size:16px}
+  .oven{margin:0 10px;border-radius:28px;padding:60px 0}
+  .clock{font-size:42px}
+  .tl{display:flex;flex-direction:column;gap:0;overflow:visible}
+  .tl::before{left:33px;right:auto;top:0;bottom:0;border-top:0;border-left:2px dashed rgba(255,248,240,.3)}
+  .slot{display:grid;grid-template-columns:68px 1fr;gap:16px;text-align:left;align-items:center;padding:10px 0}
+  .slot b{margin-top:0;font-size:20px}
+  .slot .dot{margin:0}
+  .sec{padding:80px 0}
+  .shelf{gap:26px 14px}
+  .pd h3{font-size:18px}
+  .pd p{font-size:13px;min-height:0}
+  .prow b{font-size:20px}
+  .add{width:38px;height:38px}
+  .stage{min-height:360px;padding:20px;border-radius:28px}
+  .stage .note{font-size:19px}
+  .f2{grid-template-columns:1fr}
+  .vi{padding:36px 22px}
+  .visit{border-radius:28px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="demo">เว็บไซต์ตัวอย่างโดย <b>ทีม SBL</b> · ข้อมูลสมมติ</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="croi" viewBox="0 0 48 48"><path d="M6 30c4-9 10-14 18-14s14 5 18 14c-3 2-6 2-8 0-2 3-5 4-10 4s-8-1-10-4c-2 2-5 2-8 0Z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M17 19l3 13M24 16v18M31 19l-3 13" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="loaf" viewBox="0 0 48 48"><ellipse cx="24" cy="27" rx="17" ry="12" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15 22l5 5m2-8 6 6m1-7 6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="roll" viewBox="0 0 48 48"><circle cx="24" cy="26" r="15" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M24 26c0-2 3-2 3 0 0 4-6 4-6 0 0-6 9-6 9 0 0 8-12 8-12 0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="cookie" viewBox="0 0 48 48"><path d="M24 9a15 15 0 1 0 15 15c-4 0-6-3-6-6-3 0-6-2-6-6 0-1 0-2-3-3Z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><circle cx="18" cy="22" r="1.8" fill="currentColor"/><circle cx="24" cy="31" r="1.8" fill="currentColor"/><circle cx="31" cy="27" r="1.8" fill="currentColor"/></symbol>
+  <symbol id="cakei" viewBox="0 0 48 48"><path d="M10 38V24h28v14ZM10 30c4 3 8 3 10 0 3 3 7 3 10 0 3 3 6 3 8 0M24 24v-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M24 11c2 2 2 4 0 5-2-1-2-3 0-5Z" fill="currentColor"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
+  <symbol id="boxi" viewBox="0 0 24 24"><path d="M3 9h18v11H3ZM2 6h20v3H2Zm10 0v14M12 6c-2-4-6-3-5 0m5 0c2-4 6-3 5 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="star" viewBox="0 0 24 24"><path d="m12 2.5 2.9 6 6.6.8-4.9 4.5 1.3 6.5L12 17l-5.9 3.3 1.3-6.5L2.5 9.3l6.6-.8Z" fill="currentColor"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+  <symbol id="line" viewBox="0 0 24 24"><path fill="currentColor" d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5s5.9-3.5 8-6C21.4 14.2 22 12.7 22 11c0-4.4-4.5-8-10-8Z"/></symbol>
+  <symbol id="squig" viewBox="0 0 200 20" preserveAspectRatio="none"><path d="M2 12c20-10 30 8 50 0s30-10 50 0 30 8 50 0 30-8 46 0" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/></symbol>
+  <symbol id="wheat" viewBox="0 0 40 80"><path d="M20 78V10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><g fill="none" stroke="currentColor" stroke-width="2"><path d="M20 20c-8-2-10-8-10-12 6 0 10 4 10 12Zm0 0c8-2 10-8 10-12-6 0-10 4-10 12Zm0 14c-8-2-10-8-10-12 6 0 10 4 10 12Zm0 0c8-2 10-8 10-12-6 0-10 4-10 12Zm0 14c-8-2-10-8-10-12 6 0 10 4 10 12Zm0 0c8-2 10-8 10-12-6 0-10 4-10 12Z"/></g></symbol>
+</svg>
+
+<header id="hd">
+  <div class="wrap hb">
+    <a href="#top" class="logo" aria-label="อบอุ่น เบคเฮาส์">
+      <svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="27" fill="#F9DCC8"/><path d="M9 34c5-11 11-16 19-16s14 5 19 16c-3 2-6 2-9 0-2 3-5 4-10 4s-8-1-10-4c-3 2-6 2-9 0Z" fill="#F2C14E" stroke="#5A3424" stroke-width="2.4" stroke-linejoin="round"/><path d="M21 21l3 13M28 18v19M35 21l-3 13" stroke="#5A3424" stroke-width="2.2" stroke-linecap="round"/><path d="M22 11c0-3 3-3 3-6m6 6c0-3 3-3 3-6" stroke="#D9506A" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+      <span><b>Ob-Oon</b><small>อบอุ่น เบคเฮาส์</small></span>
+    </a>
+    <nav aria-label="เมนูหลัก"><a href="#oven">ออกเตาวันนี้</a><a href="#shelf">ขนมบนชั้น</a><a href="#cake">สั่งเค้ก</a><a href="#snack">สแน็กบ็อกซ์</a><a href="#visit">ที่ร้าน</a></nav>
+    <div class="hr">
+      <button class="boxbtn" id="boxbtn"><svg><use href="#boxi"/></svg><span>กล่องของฉัน</span><i id="bn">0</i></button>
+      <button class="mb" id="mb" aria-label="เปิดเมนู"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+    </div>
+  </div>
+</header>
+<div class="dr" id="dr" aria-hidden="true">
+  <button class="dx" id="dx" aria-label="ปิดเมนู"><svg><use href="#x"/></svg></button>
+  <a href="#oven">ออกเตาวันนี้</a><a href="#shelf">ขนมบนชั้น</a><a href="#cake">สั่งเค้ก</a><a href="#snack">สแน็กบ็อกซ์</a><a href="#visit">ที่ร้าน</a>
+</div>
+
+<main id="top">
+<section class="hero">
+  <div class="orb o1"><!-- pexels 11675765 --><img src="img/croissant.jpg" alt="ครัวซองต์เนยสดอบใหม่"></div>
+  <div class="orb o2"><!-- pexels 5662362 --><img src="img/cinnamon.jpg" alt="ชินนามอนโรล"></div>
+  <div class="orb o3"><!-- pexels 41073909 --><img src="img/strawberry.jpg" alt="เค้กสตรอว์เบอร์รีครีมสด"></div>
+  <div class="orb o4"><!-- pexels 40292914 --><img src="img/cookies.jpg" alt="คุกกี้ช็อกโกแลตชิป"></div>
+  <span class="tagnote tn1">เนยฝรั่งเศสแท้ ♡</span>
+  <span class="tagnote tn2">ครีมสด ไม่ใช้วิปปิ้ง</span>
+  <div class="wrap">
+    <div class="hc rv">
+      <span class="badge"><i></i><span id="bstat">เปิดแล้ว · ครัวซองต์รอบเช้าออกเตาแล้ว</span></span>
+      <h1><span class="cp">Baked before you wake</span>ขนมอบ<mark>หอมเนย<svg><use href="#squig"/></svg></mark><br>ออกจากเตาทุกเช้า</h1>
+      <p>เบเกอรี่ห้องแถวเล็กๆ ย่านพระราม 5 อบวันละ 5 รอบ ไม่มีขนมค้างคืน จองไว้วันนี้ มารับพรุ่งนี้ ได้ของร้อนๆ แน่นอน</p>
+      <div class="hbtns"><a class="btn bb" href="#shelf"><svg><use href="#boxi"/></svg>จองขนมรับพรุ่งนี้</a><a class="btn bo" href="#cake">ออกแบบเค้กวันเกิด</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="oven" id="oven">
+  <svg class="doodle" style="right:40px;top:30px;width:40px;color:#7A4E3C" aria-hidden="true"><use href="#wheat"/></svg>
+  <div class="wrap">
+    <div class="otop rv">
+      <div><h2><span class="cp">Fresh out of the oven</span>วันนี้อะไรออกเตาแล้วบ้าง</h2><p class="lead">ตารางอบเหมือนกันทุกวัน อังคาร–อาทิตย์ มาตรงเวลาจะได้ของอุ่นๆ จากถาด</p></div>
+      <div class="clock" id="clock">--:--<small id="cday">เวลาตอนนี้</small></div>
+    </div>
+    <div class="tl" id="tl"></div>
+  </div>
+</section>
+
+<section class="sec" id="shelf">
+  <div class="wrap">
+    <div class="stop rv">
+      <div><h2><span class="cp">On the shelf</span>ขนมบนชั้นวันนี้</h2><p class="lead">กด + ใส่กล่อง แล้วเลือกเวลามารับพรุ่งนี้ ของที่ขายหมดวันนี้ยังจองของพรุ่งนี้ได้</p></div>
+      <div class="chips" id="chips"><button aria-pressed="true" data-f="all">ทั้งหมด</button><button aria-pressed="false" data-f="bread">ขนมปัง</button><button aria-pressed="false" data-f="pastry">ครัวซองต์</button><button aria-pressed="false" data-f="sweet">ของหวาน</button></div>
+    </div>
+    <div class="shelf" id="sh">
+      <article class="pd rv" data-c="pastry"><div class="pi"><!-- pexels 11675765 --><img src="img/croissant.jpg" alt="ครัวซองต์เนยสด" loading="lazy"></div><span class="lbl">ขายดี</span><h3>ครัวซองต์เนยสด</h3><p>เนยฝรั่งเศส 27 ชั้น พับ 3 วัน</p><div class="prow"><b>75.-</b><button class="add" data-n="ครัวซองต์เนยสด" data-p="75" data-i="croissant" aria-label="เพิ่มครัวซองต์"><svg><use href="#plus"/></svg></button></div></article>
+      <article class="pd rv" data-c="pastry"><div class="pi"><!-- pexels 17939260 --><img src="img/box.jpg" alt="เดนิชและครัวซองต์หลายรส" loading="lazy" style="object-position:50% 70%"></div><h3>เดนิชรวม 4 รส</h3><p>อัลมอนด์ พีแคน ราสเบอร์รี พิสตาชิโอ</p><div class="prow"><b>95.-</b><button class="add" data-n="เดนิชรวม" data-p="95" data-i="box" aria-label="เพิ่มเดนิช"><svg><use href="#plus"/></svg></button></div></article>
+      <article class="pd rv" data-c="bread"><div class="pi"><!-- pexels 39524867 --><img src="img/sourdough.jpg" alt="ขนมปังซาวร์โดว์ก้อนกลม" loading="lazy"></div><h3>ซาวร์โดว์ก้อนกลม</h3><p>หมัก 36 ชม. 750 กรัม ตัดสไลซ์ให้ได้</p><div class="prow"><b>180.-</b><button class="add" data-n="ซาวร์โดว์" data-p="180" data-i="sourdough" aria-label="เพิ่มซาวร์โดว์"><svg><use href="#plus"/></svg></button></div></article>
+      <article class="pd rv" data-c="sweet"><div class="pi"><!-- pexels 5662362 --><img src="img/cinnamon.jpg" alt="ชินนามอนโรลถาด" loading="lazy"></div><span class="lbl so">หมดแล้ววันนี้</span><h3>ชินนามอนโรล</h3><p>อบเช้า 11:00 ครีมชีสราดเอง</p><div class="prow"><b>69.-</b><button class="add" data-n="ชินนามอนโรล" data-p="69" data-i="cinnamon" aria-label="เพิ่มชินนามอนโรล"><svg><use href="#plus"/></svg></button></div></article>
+      <article class="pd rv" data-c="sweet"><div class="pi"><!-- pexels 40292914 --><img src="img/cookies.jpg" alt="คุกกี้ช็อกโกแลตชิป" loading="lazy"></div><h3>คุกกี้ช็อกชิป (3 ชิ้น)</h3><p>ช็อกโกแลต 64% ขอบกรอบ ตรงกลางนุ่ม</p><div class="prow"><b>99.-</b><button class="add" data-n="คุกกี้ช็อกชิป 3 ชิ้น" data-p="99" data-i="cookies" aria-label="เพิ่มคุกกี้"><svg><use href="#plus"/></svg></button></div></article>
+      <article class="pd rv" data-c="sweet"><div class="pi"><!-- pexels 11842159 --><img src="img/loafcake.jpg" alt="ปอนด์เค้กสตรอว์เบอร์รี" loading="lazy"></div><h3>ปอนด์เค้กสตรอว์เบอร์รี</h3><p>สตรอว์เบอร์รีเชียงใหม่ ทั้งแท่ง 8 ชิ้น</p><div class="prow"><b>320.-</b><button class="add" data-n="ปอนด์เค้กสตรอว์เบอร์รี" data-p="320" data-i="loafcake" aria-label="เพิ่มปอนด์เค้ก"><svg><use href="#plus"/></svg></button></div></article>
+      <article class="pd rv" data-c="sweet"><div class="pi"><!-- pexels 41073909 --><img src="img/strawberry.jpg" alt="ช็อตเค้กสตรอว์เบอร์รี" loading="lazy"></div><span class="lbl">ถึง ก.พ.</span><h3>ช็อตเค้กสตรอว์เบอร์รี</h3><p>ครีมสดไม่หวาน เนื้อเค้กฟองน้ำ</p><div class="prow"><b>125.-</b><button class="add" data-n="ช็อตเค้กสตรอว์เบอร์รี" data-p="125" data-i="strawberry" aria-label="เพิ่มช็อตเค้ก"><svg><use href="#plus"/></svg></button></div></article>
+      <article class="pd rv" data-c="bread"><div class="pi"><!-- pexels 8093359 --><img src="img/dough.jpg" alt="ปั้นแป้งขนมปังบนโต๊ะ" loading="lazy"></div><h3>ขนมปังนมฮอกไกโด</h3><p>แผ่นหนา นุ่มฉีกเป็นเส้น 450 กรัม</p><div class="prow"><b>120.-</b><button class="add" data-n="ขนมปังนมฮอกไกโด" data-p="120" data-i="dough" aria-label="เพิ่มขนมปังนม"><svg><use href="#plus"/></svg></button></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="sec cake" id="cake">
+  <svg class="doodle" style="left:30px;top:40px;width:36px;opacity:.5" aria-hidden="true"><use href="#wheat"/></svg>
+  <div class="wrap">
+    <div class="rv"><h2><span class="cp">Make it yours</span>ออกแบบเค้กวันเกิด</h2><p class="lead">เลือกขนาด รส สีครีม และพิมพ์ข้อความ เห็นหน้าตาเค้กก่อนสั่ง สั่งล่วงหน้าอย่างน้อย 3 วัน</p></div>
+    <div class="cg">
+      <div class="stage rv">
+        <span class="note">หน้าตาประมาณนี้นะ ↓</span>
+        <svg viewBox="0 0 400 400" id="cakesvg" role="img" aria-label="ตัวอย่างหน้าตาเค้ก">
+          <ellipse cx="200" cy="350" rx="170" ry="22" fill="#EBD3C2"/>
+          <rect x="70" y="342" width="260" height="10" rx="5" fill="#C9A78F"/>
+          <g id="layers"></g>
+          <g id="berries"></g>
+          <text id="ctext" x="200" y="0" text-anchor="middle" font-family="Caveat, Itim" font-weight="600" font-size="30" fill="#5A3424">Happy Birthday</text>
+          <g id="candles"></g>
+        </svg>
+        <div class="price"><small id="psize">1 ปอนด์ · 6–8 ที่</small><b id="pcake">650.-</b></div>
+      </div>
+      <form class="cakef rv" id="cf" novalidate>
+        <div class="opt"><span class="fl">ขนาด</span><div class="seg" id="ssize">
+          <button type="button" aria-pressed="true" data-v="1">1 ปอนด์<small>6–8 ที่ · 650</small></button>
+          <button type="button" aria-pressed="false" data-v="2">2 ปอนด์<small>12–15 ที่ · 1,150</small></button>
+          <button type="button" aria-pressed="false" data-v="3">3 ปอนด์ 2 ชั้น<small>20–25 ที่ · 1,850</small></button>
+        </div></div>
+        <div class="opt"><span class="fl">รสเค้ก</span><div class="seg" id="sflav">
+          <button type="button" aria-pressed="true" data-v="วานิลลาสตรอว์เบอร์รี">วานิลลาสตรอว์เบอร์รี</button>
+          <button type="button" aria-pressed="false" data-v="ช็อกโกแลตเข้ม" data-x="0">ช็อกโกแลตเข้ม</button>
+          <button type="button" aria-pressed="false" data-v="ใบเตยมะพร้าวอ่อน">ใบเตยมะพร้าวอ่อน</button>
+          <button type="button" aria-pressed="false" data-v="ชาไทย">ชาไทย</button>
+        </div></div>
+        <div class="opt"><span class="fl">สีครีม</span><div class="seg" id="scol">
+          <button type="button" aria-pressed="true" data-v="#FFFDF8" data-n="ขาวนม"><span class="sw" style="background:#FFFDF8"></span>ขาวนม</button>
+          <button type="button" aria-pressed="false" data-v="#F7C6CF" data-n="ชมพูพีช"><span class="sw" style="background:#F7C6CF"></span>ชมพู</button>
+          <button type="button" aria-pressed="false" data-v="#CFE6D7" data-n="เขียวมิ้นต์"><span class="sw" style="background:#CFE6D7"></span>มิ้นต์</button>
+          <button type="button" aria-pressed="false" data-v="#FBE3A6" data-n="เหลืองเนย"><span class="sw" style="background:#FBE3A6"></span>เนย</button>
+        </div></div>
+        <div class="opt"><label for="msg">ข้อความบนเค้ก</label><input id="msg" maxlength="24" value="Happy Birthday แม่" autocomplete="off"><div class="cnt"><span id="mc">17</span>/24 ตัวอักษร</div></div>
+        <div class="f2">
+          <div class="opt"><label for="cd">วันรับเค้ก</label><input type="date" id="cd" min="2027-01-04" max="2027-12-31" value="2027-01-16"></div>
+          <div class="opt"><label for="cn">เทียน</label><select id="cn"><option value="0">ไม่ใส่</option><option value="1" selected>เทียนเล็ก 1 เล่ม</option><option value="3">เทียนเล็ก 3 เล่ม</option><option value="5">เทียนเล็ก 5 เล่ม</option></select></div>
+        </div>
+        <div class="f2">
+          <div class="opt"><label for="nn">ชื่อผู้สั่ง</label><input id="nn" placeholder="เช่น คุณแพร"></div>
+          <div class="opt"><label for="nc">เบอร์โทรหรือ LINE</label><input id="nc" placeholder="08x-xxx-xxxx"></div>
+        </div>
+        <button class="btn bb" type="submit"><svg><use href="#line"/></svg>ส่งแบบเค้กให้ร้าน</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="snack">
+  <div class="wrap snack">
+    <div class="simg rv"><!-- pexels 10891147 --><img src="img/whitecake.jpg" alt="เค้กครีมขาวบนขาตั้งสีทอง" loading="lazy"><span class="hand">ส่งฟรีในนนทบุรี!</span></div>
+    <div class="rv">
+      <h2><span class="cp">Snack box</span>สแน็กบ็อกซ์ประชุม งานบุญ งานสัมมนา</h2>
+      <p class="lead">สั่งขั้นต่ำ 30 กล่อง ล่วงหน้า 2 วัน ใส่สติกเกอร์โลโก้บริษัทให้ฟรี ออกใบกำกับภาษีได้ ส่งฟรีในนนทบุรีและบางซื่อ</p>
+      <div class="tiers">
+        <div class="tier"><div><b>กล่องเล็ก</b><small>ครัวซองต์ + คุกกี้ + น้ำผลไม้</small></div><div class="p">65.-<small>ต่อกล่อง</small></div></div>
+        <div class="tier hot"><div><b>กล่องประชุม</b><small>ครัวซองต์แฮมชีส + ปอนด์เค้ก + กาแฟเย็น</small></div><div class="p">99.-<small>ต่อกล่อง</small></div></div>
+        <div class="tier"><div><b>กล่องพรีเมียม</b><small>แซนด์วิชซาวร์โดว์ + เดนิช + ช็อตเค้ก</small></div><div class="p">149.-<small>ต่อกล่อง</small></div></div>
+      </div>
+      <a class="btn bc" href="#visit" style="margin-top:26px">ขอใบเสนอราคา</a>
+    </div>
+  </div>
+</section>
+
+<section class="sec revs" style="padding-top:0">
+  <div class="wrap">
+    <div class="rv"><h2><span class="cp">Sweet words</span>ลูกค้าเล่าให้ฟัง</h2></div>
+    <div class="rg">
+      <div class="rc rv"><div class="st"><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg></div><p>สั่งเค้กวันเกิดแม่ผ่านเว็บ เลือกสีครีมเองได้ ได้ตรงตามรูปที่เห็นเลย ครีมสดไม่เลี่ยน แม่ชอบมาก</p><div class="who"><i>พ</i><div><b>แพร</b><span>สั่งเค้ก 2 ปอนด์ · ธ.ค. 2569</span></div></div></div>
+      <div class="rc rv"><div class="st"><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg></div><p>จองครัวซองต์ไว้ตอนกลางคืน เช้ามารับ 7 โมงยังอุ่นอยู่ ไม่ต้องกลัวหมดแล้ว</p><div class="who"><i>บ</i><div><b>บีม</b><span>ลูกค้าประจำทุกเสาร์</span></div></div></div>
+      <div class="rc rv"><div class="st"><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg></div><p>สั่งสแน็กบ็อกซ์ 80 กล่องให้งานสัมมนา ส่งตรงเวลา แพ็กสวย ใส่โลโก้บริษัทให้ด้วย</p><div class="who"><i>อ</i><div><b>คุณออย</b><span>ฝ่ายจัดซื้อ · พ.ย. 2569</span></div></div></div>
+    </div>
+    <div class="visit rv" id="visit">
+      <div class="vi">
+        <h2><span class="cp">Come say hi</span>แวะมาที่ร้าน</h2>
+        <p class="lead">ซอยเล็กๆ ถนนราชพฤกษ์ ฝั่งพระราม 5 นนทบุรี มีที่จอดรถหน้าร้าน 4 คัน</p>
+        <div class="hrs"><div><span>อังคาร–ศุกร์</span><b>07:00–18:00</b></div><div><span>เสาร์–อาทิตย์</span><b>07:00–19:00</b></div><div><span>จันทร์</span><b>หยุดพักเตา</b></div></div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn bb" href="#shelf"><svg><use href="#line"/></svg>LINE @oboon.bake</a><a class="btn bo" href="tel:08x-xxx-xxxx">08x-xxx-xxxx</a></div>
+      </div>
+      <div class="vmap"><svg viewBox="0 0 500 380" preserveAspectRatio="xMidYMid slice" role="img" aria-label="แผนที่จำลองที่ตั้งร้าน">
+        <rect width="500" height="380" fill="#F9DCC8"/>
+        <path d="M-20 250C100 230 180 280 300 240S460 170 520 180" stroke="#fff" stroke-width="34" fill="none" stroke-linecap="round"/>
+        <path d="M150 -20C160 100 170 200 190 400" stroke="#fff" stroke-width="22" fill="none"/>
+        <path d="M330 -20 340 400" stroke="#fff" stroke-width="14" fill="none"/>
+        <circle cx="80" cy="90" r="30" fill="#BFDCCB"/><circle cx="420" cy="320" r="40" fill="#BFDCCB"/><circle cx="440" cy="60" r="22" fill="#BFDCCB"/>
+        <g transform="translate(262 168)"><path d="M0 0c-14-18-22-28-22-40a22 22 0 0 1 44 0c0 12-8 22-22 40Z" fill="#D9506A"/><circle cy="-40" r="9" fill="#fff"/></g>
+        <text x="262" y="198" text-anchor="middle" font-family="Itim" font-size="20" fill="#5A3424">อบอุ่น</text>
+        <text x="110" y="232" font-family="Krub" font-size="13" fill="#8A6A5C">ถ.ราชพฤกษ์</text>
+        <text x="200" y="30" font-family="Krub" font-size="13" fill="#8A6A5C">ไปพระราม 5</text>
+      </svg></div>
+    </div>
+  </div>
+</section>
+</main>
+<footer><div class="cp">Ob-Oon Bakehouse</div><p>© 2570 อบอุ่น เบคเฮาส์ · อบสดทุกวัน ไม่มีขนมค้างคืน</p></footer>
+
+<div class="bw" id="bw" aria-hidden="true">
+  <div class="bp" role="dialog" aria-label="กล่องขนมของฉัน">
+    <div class="bph"><h3>กล่องของฉัน</h3><button id="bx" aria-label="ปิด"><svg><use href="#x"/></svg></button></div>
+    <div class="bpl" id="bl"></div>
+    <div class="bpf">
+      <div class="tot"><span id="bcount">0 ชิ้น</span><b id="btot">0.-</b></div>
+      <select id="pick" aria-label="เวลามารับ"><option>รับพรุ่งนี้ 07:00–08:00</option><option>รับพรุ่งนี้ 08:00–10:00</option><option selected>รับพรุ่งนี้ 10:00–12:00</option><option>รับพรุ่งนี้ 14:00–16:00</option><option>ส่ง Grab (คิดค่าส่งตามจริง)</option></select>
+      <button class="btn bb" id="send"><svg><use href="#line"/></svg>ส่งรายการจองทาง LINE</button>
+    </div>
+  </div>
+</div>
+
+<div class="ok" id="ok" role="dialog" aria-modal="true" aria-labelledby="okt">
+  <div class="okb">
+    <div class="tk"><svg><use href="#check"/></svg></div>
+    <h3 id="okt">ส่งแล้ว (ตัวอย่าง)</h3>
+    <p>ข้อความนี้จะเข้า LINE ของร้าน ร้านจะยืนยันและส่งยอดให้โอน</p>
+    <div class="lchat"><div class="lh"><i>อ</i>LINE · อบอุ่น เบคเฮาส์</div><div class="bub" id="lm"></div></div>
+    <button class="btn bc" id="okx">ปิด</button>
+  </div>
+</div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);const fmt=n=>n.toLocaleString('th-TH');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08});
+$$('.rv').forEach(el=>io.observe(el));
+addEventListener('scroll',()=>$('#hd').classList.toggle('sh',scrollY>20),{passive:true});
+const dr=$('#dr');const tog=o=>{dr.classList.toggle('show',o);dr.setAttribute('aria-hidden',!o)};
+$('#mb').onclick=()=>tog(true);$('#dx').onclick=()=>tog(false);dr.onclick=e=>{if(e.target.closest('a'))tog(false)};
+
+// oven timeline (uses the real clock)
+const O=[['07:00','ครัวซองต์ · เดนิช','croi'],['09:00','ซาวร์โดว์ · ขนมปังนม','loaf'],['11:00','ชินนามอนโรล','roll'],['14:00','คุกกี้ · ปอนด์เค้ก','cookie'],['16:00','ครัวซองต์รอบบ่าย','croi']];
+const tl=$('#tl');O.forEach(o=>{const d=document.createElement('div');d.className='slot';d.innerHTML=`<div class="dot"><svg><use href="#${o[2]}"/></svg></div><div><b>${o[0]}</b><span>${o[1]}</span><em></em></div>`;tl.appendChild(d)});
+function oven(){const now=new Date();const m=now.getHours()*60+now.getMinutes();const day=now.getDay();
+ $('#clock').firstChild.textContent=String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');
+ const closed=day===1;$('#cday').textContent=closed?'วันจันทร์ร้านหยุด · ตารางของวันอังคาร':'เวลาตอนนี้';
+ let nextSet=false;[...tl.children].forEach((s,i)=>{const [h,mm]=O[i][0].split(':').map(Number);const t=h*60+mm;const em=s.querySelector('em');s.classList.remove('done','next');
+  if(!closed&&m>=t){s.classList.add('done');em.textContent='ออกเตาแล้ว'}
+  else if(!nextSet&&!closed){nextSet=true;s.classList.add('next');const left=t-m;em.textContent=left>=60?`อีก ${Math.floor(left/60)} ชม. ${left%60} นาที`:`อีก ${left} นาที`}
+  else em.textContent='รอเข้าเตา'});
+ const open=!closed&&m>=420&&m<1080;const last=[...tl.children].filter(s=>s.classList.contains('done')).length;
+ $('#bstat').textContent=closed?'วันนี้ร้านหยุด · จองขนมของวันอังคารได้':open?(last?`เปิดแล้ว · ${O[last-1][1]} ออกเตาแล้ว`:'เปิดแล้ว · รอบแรกกำลังอบ'):'ตอนนี้ร้านปิด · จองไว้รับพรุ่งนี้เช้าได้';}
+oven();setInterval(oven,30000);
+
+// shelf filter + box
+$$('#chips button').forEach(b=>b.onclick=()=>{$$('#chips button').forEach(x=>x.setAttribute('aria-pressed',x===b));const f=b.dataset.f;$$('#sh .pd').forEach(p=>{const s=f==='all'||p.dataset.c===f;p.classList.toggle('hide',!s);if(s)p.classList.add('in')})});
+const box={};
+$$('.add').forEach(b=>b.onclick=()=>{const n=b.dataset.n;box[n]=box[n]||{p:+b.dataset.p,q:0,i:b.dataset.i};box[n].q++;b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');draw()});
+function draw(){const el=$('#bl');const ks=Object.keys(box).filter(k=>box[k].q);let n=0,t=0;el.innerHTML=ks.length?'':'<p class="emp">กล่องยังว่างอยู่<br>กด + ที่ขนมเพื่อจอง</p>';
+ ks.forEach(k=>{const c=box[k];n+=c.q;t+=c.q*c.p;const r=document.createElement('div');r.className='bi';r.innerHTML=`<img src="img/${c.i}.jpg" alt=""><div><b>${k}</b><small>${c.p} บาท</small></div><div class="q"><button aria-label="ลด">−</button><span>${c.q}</span><button aria-label="เพิ่ม">+</button></div>`;
+  const [a,z]=r.querySelectorAll('button');a.onclick=()=>{c.q--;draw()};z.onclick=()=>{c.q++;draw()};el.appendChild(r)});
+ $('#bn').textContent=n;$('#bcount').textContent=n+' ชิ้น';$('#btot').textContent=fmt(t)+'.-';return {n,t,ks}}
+draw();
+const bw=$('#bw');const ob=o=>{bw.classList.toggle('on',o);bw.setAttribute('aria-hidden',!o)};
+$('#boxbtn').onclick=()=>ob(true);$('#bx').onclick=()=>ob(false);bw.onclick=e=>{if(e.target===bw)ob(false)};
+$('#send').onclick=()=>{const r=draw();if(!r.n){$('#bl').querySelector('.emp').textContent='เลือกขนมก่อนนะ แล้วค่อยส่ง';return}
+ show(`จองขนม #OB-${String(Date.now()).slice(-4)}\n`+r.ks.map(k=>`${box[k].q} × ${k}  ${fmt(box[k].q*box[k].p)}`).join('\n')+`\n\nรวม ${fmt(r.t)} บาท\n${$('#pick').value}\nชำระตอนรับของ`);ob(false)};
+
+// cake designer
+const CK={size:1,flav:'วานิลลาสตรอว์เบอร์รี',col:'#FFFDF8',coln:'ขาวนม'};const PR={1:650,2:1150,3:1850};const PS={1:'1 ปอนด์ · 6–8 ที่',2:'2 ปอนด์ · 12–15 ที่',3:'3 ปอนด์ 2 ชั้น · 20–25 ที่'};
+const sponge={'วานิลลาสตรอว์เบอร์รี':'#F3D9A4','ช็อกโกแลตเข้ม':'#6B3F2A','ใบเตยมะพร้าวอ่อน':'#B9D98C','ชาไทย':'#E59A55'};
+function shade(hex,a){const n=parseInt(hex.slice(1),16);let r=(n>>16)+a,g=(n>>8&255)+a,b=(n&255)+a;const c=v=>Math.max(0,Math.min(255,v));return `rgb(${c(r)},${c(g)},${c(b)})`}
+function cake(){const L=$('#layers'),B=$('#berries'),C=$('#candles');L.innerHTML='';B.innerHTML='';C.innerHTML='';
+ const tiers=CK.size===3?[[340,120],[240,96]]:[[CK.size===2?340:290,CK.size===2?150:136]];let base=342;let topY,topW;
+ tiers.forEach(([w,h])=>{const x=200-w/2,y=base-h;const ns='http://www.w3.org/2000/svg';
+  const body=document.createElementNS(ns,'rect');Object.entries({x,y,width:w,height:h,rx:14,fill:CK.col,stroke:shade(CK.col,-28),'stroke-width':2}).forEach(([k,v])=>body.setAttribute(k,v));L.appendChild(body);
+  const cut=document.createElementNS(ns,'rect');Object.entries({x:x+w-40,y:y+h*.7,width:24,height:h*.22,rx:5,fill:sponge[CK.flav]}).forEach(([k,v])=>cut.setAttribute(k,v));L.appendChild(cut);
+  const drip=document.createElementNS(ns,'path');let d=`M${x} ${y+14}`;for(let i=0;i<w-1;i+=w/8){d+=` Q${x+i+w/16} ${y+34+((i/(w/8))%2?12:0)} ${x+i+w/8} ${y+14}`}drip.setAttribute('d',d+` L${x+w} ${y} L${x} ${y}Z`);drip.setAttribute('fill',shade(CK.col,-12));L.appendChild(drip);
+  topY=y;topW=w;base=y});
+ const ns='http://www.w3.org/2000/svg';
+ for(let i=0;i<7;i++){const cx=200-topW/2+24+i*(topW-48)/6;const g=document.createElementNS(ns,'g');
+  g.innerHTML=CK.flav==='ช็อกโกแลตเข้ม'?`<circle cx="${cx}" cy="${topY-4}" r="9" fill="#4A2A1C"/>`:CK.flav==='ใบเตยมะพร้าวอ่อน'?`<ellipse cx="${cx}" cy="${topY-4}" rx="10" ry="6" fill="#FFF"/>`:CK.flav==='ชาไทย'?`<circle cx="${cx}" cy="${topY-5}" r="8" fill="#F6E7D1" stroke="#E59A55" stroke-width="3"/>`:`<path d="M${cx-9} ${topY-10}q9-6 18 0q-2 14-9 18q-7-4-9-18Z" fill="#D9506A"/><path d="M${cx-4} ${topY-12}l4 3 4-3" stroke="#58B37A" stroke-width="3" fill="none"/>`;B.appendChild(g)}
+ const n=+$('#cn').value;for(let i=0;i<n;i++){const cx=200+(i-(n-1)/2)*26;const g=document.createElementNS(ns,'g');g.innerHTML=`<rect x="${cx-4}" y="${topY-62}" width="8" height="42" rx="3" fill="${['#D9506A','#F2C14E','#8FC3D9','#58B37A','#C39BD3'][i%5]}"/><path d="M${cx} ${topY-80}c6 6 6 12 0 14c-6-2-6-8 0-14Z" fill="#F2A33A"><animate attributeName="opacity" values="1;.7;1" dur="1s" repeatCount="indefinite"/></path>`;C.appendChild(g)}
+ const t=$('#ctext');t.textContent=$('#msg').value||' ';t.setAttribute('y',topY+(CK.size===3?60:68));t.setAttribute('font-size',$('#msg').value.length>16?28:34);t.setAttribute('fill',CK.flav==='ช็อกโกแลตเข้ม'&&CK.col==='#FFFDF8'?'#4A2A1C':'#5A3424');
+ $('#pcake').textContent=fmt(PR[CK.size])+'.-';$('#psize').textContent=PS[CK.size];$('#mc').textContent=$('#msg').value.length}
+const seg=(id,fn)=>$$(`#${id} button`).forEach(b=>b.onclick=()=>{$$(`#${id} button`).forEach(x=>x.setAttribute('aria-pressed',x===b));fn(b);cake()});
+seg('ssize',b=>CK.size=+b.dataset.v);seg('sflav',b=>CK.flav=b.dataset.v);seg('scol',b=>{CK.col=b.dataset.v;CK.coln=b.dataset.n});
+$('#msg').oninput=cake;$('#cn').onchange=cake;cake();
+$('#cf').onsubmit=e=>{e.preventDefault();for(const id of ['nn','nc']){const f=$('#'+id);if(!f.value.trim()){f.focus();f.style.borderColor='#D9506A';return}}
+ const d=new Date($('#cd').value+'T00:00:00');const th=isNaN(d)?'-':d.toLocaleDateString('th-TH',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+ show(`สั่งเค้กวันเกิด\nขนาด: ${PS[CK.size]}\nรส: ${CK.flav}\nสีครีม: ${CK.coln}\nข้อความ: "${$('#msg').value}"\nเทียน: ${$('#cn').selectedOptions[0].text}\nวันรับ: ${th}\nราคา: ${fmt(PR[CK.size])} บาท (มัดจำ 50%)\nผู้สั่ง: ${$('#nn').value} · ${$('#nc').value}`)};
+['nn','nc'].forEach(id=>$('#'+id).addEventListener('input',e=>e.target.style.borderColor=''));
+
+const ok=$('#ok');function show(t){$('#lm').textContent=t;ok.classList.add('show');$('#okx').focus()}
+const close=()=>ok.classList.remove('show');$('#okx').onclick=close;ok.onclick=e=>{if(e.target===ok)close()};
+addEventListener('keydown',e=>{if(e.key==='Escape'){close();tog(false);ob(false)}});
+</script>
+</body>
+</html>

@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>ลดหย่อน สตูดิโอ · จองคิวปรึกษาและยื่นภาษี</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&family=Sarabun:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#F5F0E6;--paper2:#EDE5D6;--ink:#23201C;--ink2:#4A443D;--muted:#7A7166;--line:#D9CFBE;--terra:#C2502A;--terra2:#A8401E;--sage:#6F8C76;--sage2:#E3EADF;--butter:#F9CDB4;--white:#FFFDF8}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Sarabun",sans-serif;background:var(--paper);color:var(--ink);font-size:16.5px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3,h4,.num{font-family:"Anuphan",sans-serif;line-height:1.25;font-weight:600}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+input,select,textarea{font:inherit;color:inherit}
+img{display:block;max-width:100%}
+.wrap{max-width:1200px;margin:0 auto;padding:0 28px}
+svg.i{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+.demo{height:32px;background:#14120F;color:#CFC6B8;font-size:13px;display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden;padding:0 10px}
+.demo b{color:#fff;font-weight:600;margin:0 4px}
+
+header{position:sticky;top:0;z-index:50;background:rgba(245,240,230,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:28px;height:70px}
+.logo{display:flex;align-items:center;gap:10px;white-space:nowrap}
+.logo .mk{width:38px;height:38px;border-radius:50%;background:var(--terra);color:#fff;display:grid;place-items:center;font-family:"Sarabun";font-weight:600;font-size:20px;line-height:1}
+.logo b{font-family:"Anuphan";font-weight:700;font-size:19px;display:block;line-height:1.1}
+.logo small{font-size:11px;letter-spacing:.14em;color:var(--muted);display:block}
+.nav ul{display:flex;gap:24px;list-style:none;margin-left:auto;font-size:15.5px}
+.nav ul a:hover{color:var(--terra)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 22px;border-radius:999px;font-weight:600;font-size:15.5px;transition:.2s;white-space:nowrap}
+.btn-t{background:var(--terra);color:#fff}.btn-t:hover{background:var(--terra2)}
+.btn-o{border:1.5px solid var(--ink);}.btn-o:hover{background:var(--ink);color:var(--paper)}
+.nav .btn{height:42px;padding:0 18px}
+.burger{display:none;width:42px;height:42px;border:1px solid var(--line);border-radius:50%;place-items:center}
+.drawer{position:fixed;inset:0;z-index:80;background:var(--paper);padding:110px 28px 28px;transform:translateX(100%);transition:.3s;display:flex;flex-direction:column;gap:6px}
+.drawer.on{transform:none}
+.drawer a{font-family:"Anuphan";font-size:24px;padding:10px 0;border-bottom:1px solid var(--line)}
+.drawer .x{position:absolute;top:44px;right:24px;width:42px;height:42px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center}
+
+/* hero */
+.hero{padding:56px 0 70px}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center}
+.season{display:inline-flex;align-items:center;gap:10px;background:var(--white);border:1px solid var(--line);border-radius:999px;padding:6px 14px 6px 6px;font-size:14px}
+.season b{background:var(--ink);color:var(--paper);border-radius:999px;padding:2px 10px;font-weight:500;font-size:13px}
+.hero h1{font-size:clamp(36px,5vw,62px);margin:22px 0 18px;letter-spacing:-.01em}
+.hero h1 em{font-style:normal;color:var(--terra)}
+.nw{white-space:nowrap}
+.hero p.lead{font-size:18.5px;color:var(--ink2);max-width:520px}
+.hero .cta{display:flex;gap:12px;margin:28px 0 30px;flex-wrap:wrap}
+.cd{display:flex;gap:0;border-top:1px solid var(--line);padding-top:20px;max-width:520px}
+.cd div{flex:1;border-right:1px solid var(--line);padding-right:12px;margin-right:12px}
+.cd div:last-child{border:0;margin:0}
+.cd .num{font-size:34px;font-weight:600;display:block}
+.cd span{font-size:13px;color:var(--muted)}
+.cd-t{font-size:13.5px;color:var(--muted);margin-bottom:8px}
+.hv{position:relative}
+.hv .ph{border-radius:220px 220px 18px 18px;overflow:hidden;aspect-ratio:4/4.6}
+.hv .ph img{width:100%;height:100%;object-fit:cover;object-position:40% center}
+.slots{position:absolute;left:-40px;bottom:30px;background:var(--white);border:1px solid var(--line);border-radius:16px;padding:16px 16px 12px;width:280px;box-shadow:0 18px 40px -18px rgba(35,32,28,.35)}
+.slots h4{font-size:15px;display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.slots h4 i{width:8px;height:8px;border-radius:50%;background:#3E9B5C;box-shadow:0 0 0 4px #DCEFD9;animation:pl 1.8s infinite}
+@keyframes pl{50%{box-shadow:0 0 0 7px rgba(220,239,217,.3)}}
+.slots button{display:flex;justify-content:space-between;width:100%;padding:9px 0;border-top:1px dashed var(--line);font-size:14.5px;text-align:left}
+.slots button:hover{color:var(--terra)}
+.slots button b{font-weight:600}
+.stamp{position:absolute;top:20px;right:-14px;width:118px;height:118px;border-radius:50%;background:var(--butter);display:grid;place-items:center;text-align:center;font-family:"Anuphan";font-weight:600;font-size:13px;line-height:1.2;transform:rotate(8deg);border:1.5px dashed var(--ink)}
+.stamp b{display:block;font-size:30px}
+
+/* strip */
+.strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--white)}
+.strip .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.strip div{padding:24px 20px;border-right:1px solid var(--line)}
+.strip div:last-child{border:0}
+.strip .num{font-size:30px;color:var(--terra)}
+.strip p{font-size:14px;color:var(--muted)}
+
+section{padding:96px 0}
+.kick{font-size:14px;color:var(--terra);font-weight:600;text-transform:uppercase;display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.kick:before{content:"";width:26px;height:1.5px;background:var(--terra)}
+h2{font-size:clamp(30px,3.6vw,44px);letter-spacing:-.01em}
+.sub{color:var(--ink2);max-width:560px;margin-top:12px}
+.hd{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:44px;flex-wrap:wrap}
+
+/* services as menu */
+.menu{border-top:1.5px solid var(--ink)}
+.row{display:grid;grid-template-columns:70px 1.4fr 1.6fr 130px 150px;gap:24px;align-items:center;padding:24px 0;border-bottom:1px solid var(--line);transition:.2s}
+.row:hover{background:var(--white)}
+.row .n{font-family:"Anuphan";font-size:14px;color:var(--muted)}
+.row h3{font-size:21px}
+.row h3 small{display:block;font-family:"Sarabun";font-weight:400;font-size:13.5px;color:var(--sage);margin-top:2px}
+.row p{font-size:15px;color:var(--ink2)}
+.row .pr{font-family:"Anuphan";font-size:22px;font-weight:600;white-space:nowrap}
+.row .pr small{display:block;font-size:12.5px;color:var(--muted);font-weight:400;font-family:"Sarabun"}
+.row .btn{height:40px;font-size:14.5px;padding:0 16px}
+.tag{display:inline-block;background:var(--butter);font-size:12px;padding:1px 8px;border-radius:4px;margin-left:6px;vertical-align:3px;font-family:"Sarabun";font-weight:600}
+.note{font-size:14px;color:var(--muted);margin-top:18px;display:flex;gap:8px;align-items:flex-start}
+
+/* estimator */
+.est{background:var(--ink);color:var(--paper)}
+.est .kick{color:var(--butter)}.est .kick:before{background:var(--butter)}
+.est .sub{color:#BDB3A4}
+.eg{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;margin-top:40px}
+.ef{background:#2E2A25;border-radius:18px;padding:30px}
+.fl{margin-bottom:22px}
+.fl>label,.fl>.lb{display:flex;justify-content:space-between;font-size:15px;margin-bottom:8px;color:#E8E0D2}
+.fl>label output,.fl>.lb output{font-family:"Anuphan";font-weight:600;color:var(--butter)}
+.seg{display:flex;background:#23201C;border-radius:12px;padding:4px;gap:4px}
+.seg button{flex:1;padding:9px 6px;border-radius:9px;font-size:14px;color:#BDB3A4}
+.seg button.on{background:var(--paper);color:var(--ink);font-weight:600}
+input[type=range]{width:100%;accent-color:var(--terra);height:24px}
+.stp{display:flex;align-items:center;gap:10px}
+.stp button{width:34px;height:34px;border-radius:50%;border:1px solid #5A534A;font-size:18px;line-height:1}
+.stp b{min-width:22px;text-align:center;font-family:"Anuphan"}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.er{border-radius:18px;padding:30px;background:var(--paper);color:var(--ink);display:flex;flex-direction:column}
+.er .lab{font-size:14px;color:var(--muted)}
+.er .big{font-family:"Anuphan";font-size:54px;font-weight:700;line-height:1.1;margin:4px 0 2px}
+.er .big small{font-size:20px;font-weight:500}
+.lines{margin:20px 0;border-top:1px solid var(--line)}
+.lines div{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px dashed var(--line);font-size:15px}
+.lines div b{font-weight:600}
+.bars{display:flex;gap:3px;height:12px;margin:6px 0 6px}
+.bars i{flex:1;background:var(--paper2);border-radius:2px}
+.bars i.on{background:var(--terra)}
+.bars i.cur{background:var(--ink)}
+.bl{display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted)}
+.tip{background:var(--sage2);border-radius:12px;padding:14px 16px;font-size:14.5px;margin:18px 0;display:flex;gap:10px}
+.tip svg{color:var(--sage);margin-top:2px}
+.er .btn{margin-top:auto}
+
+/* booking */
+.bk{display:grid;grid-template-columns:1fr 360px;gap:36px;align-items:start}
+.step{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:26px 28px;margin-bottom:16px}
+.step h3{font-size:19px;display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.step h3 i{font-style:normal;width:30px;height:30px;border-radius:50%;border:1.5px solid var(--ink);display:grid;place-items:center;font-size:14px}
+.step.done h3 i{background:var(--ink);color:var(--paper)}
+.svs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sv{border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;text-align:left;display:flex;justify-content:space-between;gap:12px;align-items:flex-start;transition:.15s}
+.sv:hover{border-color:var(--ink2)}
+.sv.on{border-color:var(--terra);background:#FBEDE6}
+.sv b{display:block;font-weight:600;font-size:15px;line-height:1.35}
+.sv small{color:var(--muted);font-size:13px}
+.sv em{font-style:normal;font-family:"Anuphan";font-weight:600;white-space:nowrap;font-size:15px}
+.modes{display:flex;gap:10px;flex-wrap:wrap}
+.chip{border:1.5px solid var(--line);border-radius:999px;padding:8px 16px;font-size:14.5px;display:inline-flex;gap:8px;align-items:center;transition:.15s}
+.chip:hover{border-color:var(--ink2)}
+.chip.on{border-color:var(--ink);background:var(--ink);color:var(--paper)}
+.chip:disabled{opacity:.35;cursor:not-allowed;text-decoration:line-through}
+.who{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.who .chip{padding:5px 14px 5px 5px}
+.av{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-family:"Anuphan";font-weight:600;font-size:13px;flex:none}
+.cal{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.calh{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.calh b{font-family:"Anuphan";font-size:17px}
+.calh button{width:34px;height:34px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center}
+.calh button:disabled{opacity:.3;cursor:default}
+.grid7{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.grid7 .w{font-size:12px;color:var(--muted);padding:4px 0}
+.d{aspect-ratio:1;border-radius:10px;font-size:14.5px;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;line-height:1}
+.d:not(:disabled):hover{background:var(--paper2)}
+.d:disabled{color:#C3B9A9;cursor:default}
+.d i{width:5px;height:5px;border-radius:50%;margin-top:4px;background:var(--sage)}
+.d.few i{background:#D9962B}
+.d.full i{background:#C3B9A9}
+.d.on{background:var(--ink);color:var(--paper)}
+.d.dl{outline:1.5px dashed var(--terra);outline-offset:-2px}
+.leg{display:flex;gap:14px;font-size:12.5px;color:var(--muted);margin-top:12px;flex-wrap:wrap}
+.leg span{display:flex;align-items:center;gap:6px}
+.leg i{width:7px;height:7px;border-radius:50%;display:inline-block}
+.times h4{font-size:15px;margin-bottom:10px}
+.times .tg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.times .chip{justify-content:center;padding:9px 6px}
+.times .emp{font-size:14.5px;color:var(--muted);padding:18px;border:1px dashed var(--line);border-radius:12px;text-align:center}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fg .full{grid-column:1/-1}
+.fg label{display:block;font-size:14px;margin-bottom:6px;color:var(--ink2)}
+.fg input,.fg textarea,.fg select{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:11px 14px;background:var(--paper);outline:none}
+.fg input:focus,.fg textarea:focus{border-color:var(--ink)}
+.fg .err{border-color:var(--terra)!important}
+.ck{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;margin-top:4px}
+.ck input{width:18px;height:18px;margin-top:3px;accent-color:var(--terra)}
+
+.tk{position:sticky;top:96px;background:var(--white);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.tk .top{background:var(--terra);color:#fff;padding:20px 24px}
+.tk .top small{opacity:.8;font-size:13px;letter-spacing:.1em}
+.tk .top b{font-family:"Anuphan";font-size:21px;display:block;margin-top:2px}
+.tk .bd{padding:18px 24px 22px;position:relative}
+.tk .bd:before{content:"";position:absolute;top:-8px;left:0;right:0;height:16px;background:radial-gradient(circle at 8px 8px,var(--white) 6px,transparent 6.5px) -2px 0/22px 16px repeat-x}
+.tk dl div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:14.5px}
+.tk dt{color:var(--muted);flex:none}
+.tk dd{text-align:right;font-weight:500}
+.tk dd.ph{color:#B8AE9F;font-weight:400}
+.tk .tot{display:flex;justify-content:space-between;align-items:baseline;margin:14px 0 4px}
+.tk .tot b{font-family:"Anuphan";font-size:30px}
+.tk .fine{font-size:13px;color:var(--muted);margin-bottom:16px}
+.tk .btn{width:100%}
+.tk .btn:disabled{background:#CDBFAE;cursor:not-allowed}
+.tk .miss{font-size:13px;color:var(--terra);margin-top:10px;text-align:center;min-height:20px}
+
+.ok{display:none}
+.ok.on{display:block}
+.okc{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:34px;display:grid;grid-template-columns:1.1fr 1fr;gap:34px}
+.okc .badge{display:inline-flex;gap:8px;align-items:center;background:#DCEFD9;color:#2C6B3F;padding:5px 12px;border-radius:999px;font-size:14px;font-weight:600}
+.okc h3{font-size:28px;margin:14px 0 6px}
+.okc .code{font-family:"Anuphan";font-size:15px;color:var(--muted)}
+.bring{margin-top:18px}
+.bring h4{font-size:16px;margin-bottom:8px}
+.bring li{list-style:none;display:flex;gap:8px;font-size:15px;padding:4px 0}
+.bring li svg{color:var(--sage);margin-top:3px;width:18px;height:18px}
+.okc .acts{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+.okc .acts .btn{height:44px;font-size:14.5px}
+.line{background:#8CABD8;border-radius:16px;padding:16px;font-size:14px}
+.line .lh{display:flex;align-items:center;gap:8px;color:#fff;font-weight:600;margin-bottom:12px;font-size:13.5px}
+.line .lh i{width:26px;height:26px;border-radius:50%;background:#06C755;display:grid;place-items:center;font-style:normal;font-size:10px;font-weight:700}
+.bub{background:#fff;border-radius:4px 16px 16px 16px;padding:12px 14px;white-space:pre-line;line-height:1.55;max-width:96%}
+.line .t{font-size:11px;color:#EAF0FA;margin-top:6px}
+
+/* how / bring */
+.how{background:var(--white);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.hw{display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:center}
+.hw .ph{border-radius:18px;overflow:hidden;aspect-ratio:5/4}
+.hw .ph img{width:100%;height:100%;object-fit:cover}
+.flow{counter-reset:s;margin-top:28px}
+.flow li{list-style:none;display:grid;grid-template-columns:54px 1fr;gap:16px;padding:18px 0;border-top:1px solid var(--line)}
+.flow li:before{counter-increment:s;content:"0" counter(s);font-family:"Anuphan";font-size:28px;font-weight:600;color:var(--terra);line-height:1}
+.flow h4{font-size:18px;margin-bottom:3px}
+.flow p{font-size:15px;color:var(--ink2)}
+
+/* team */
+.tm{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1.5px solid var(--ink)}
+.tm article{padding:28px 28px 28px 0;border-right:1px solid var(--line)}
+.tm article+article{padding-left:28px}
+.tm article:last-child{border:0}
+.tm .av{width:64px;height:64px;font-size:24px;margin-bottom:16px}
+.tm h3{font-size:22px}
+.tm .rl{color:var(--terra);font-size:14.5px;margin-bottom:10px}
+.tm p{font-size:15px;color:var(--ink2)}
+.tm ul{margin-top:14px;display:flex;flex-wrap:wrap;gap:6px}
+.tm li{list-style:none;font-size:12.5px;border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+.tm .nx{margin-top:16px;font-size:14px;display:flex;gap:8px;align-items:center;color:var(--sage)}
+.tm .nx button{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+
+/* reviews */
+.rv{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:20px}
+.rv blockquote{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:26px;display:flex;flex-direction:column;gap:16px}
+.rv blockquote:first-child{background:var(--butter);border-color:var(--butter)}
+.rv blockquote:first-child p{font-family:"Anuphan";font-size:23px;font-weight:500;line-height:1.45}
+.rv p{font-size:15.5px}
+.rv .by{display:flex;gap:12px;align-items:center;margin-top:auto;font-size:14px}
+.rv .by div b{display:block}
+.rv .by div span{color:var(--ink2);font-size:13px}
+.rv .refund{font-family:"Anuphan";font-weight:600;color:var(--sage);font-size:14px}
+
+/* faq + contact */
+.fc{display:grid;grid-template-columns:1.2fr 1fr;gap:56px}
+details{border-bottom:1px solid var(--line)}
+details:first-of-type{border-top:1.5px solid var(--ink)}
+summary{list-style:none;display:flex;justify-content:space-between;gap:16px;padding:20px 0;font-family:"Anuphan";font-size:18px;font-weight:500;cursor:pointer}
+summary::-webkit-details-marker{display:none}
+summary span{flex:none;width:24px;height:24px;text-align:center;transition:.2s;color:var(--terra);font-size:22px;line-height:24px}
+details[open] summary span{transform:rotate(45deg)}
+details p{padding:0 40px 20px 0;color:var(--ink2);font-size:15.5px}
+.ct{background:var(--white);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.ct .ph{aspect-ratio:16/9}
+.ct .ph img{width:100%;height:100%;object-fit:cover}
+.ct .in{padding:24px}
+.ct h3{font-size:22px;margin-bottom:12px}
+.ct li{list-style:none;display:flex;gap:10px;padding:7px 0;font-size:15px;border-bottom:1px dashed var(--line)}
+.ct li svg{color:var(--terra);margin-top:3px;width:18px;height:18px}
+.ct .bt{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.btn-l{background:#06C755;color:#fff}
+.ct .bt .btn{height:44px;font-size:14.5px}
+
+footer{background:var(--ink);color:#BDB3A4;padding:56px 0 28px;font-size:14.5px}
+.ft{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;padding-bottom:36px;border-bottom:1px solid #3A352F}
+footer .logo b{color:var(--paper)}
+footer h4{color:var(--paper);font-size:15px;margin-bottom:10px}
+footer li{list-style:none;padding:3px 0}
+footer a:hover{color:var(--paper)}
+.fb{display:flex;justify-content:space-between;padding-top:20px;font-size:13px;flex-wrap:wrap;gap:10px}
+
+.mbar{display:none}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);background:var(--ink);color:var(--paper);padding:12px 20px;border-radius:12px;font-size:14.5px;z-index:90;transition:.3s;max-width:90vw;opacity:0;visibility:hidden}
+.toast.on{transform:translate(-50%,0);opacity:1;visibility:visible}
+
+.rev{opacity:0;transform:translateY(18px);transition:.7s cubic-bezier(.2,.7,.2,1)}
+.rev.in{opacity:1;transform:none}
+
+@media (max-width:1080px){
+  .row{grid-template-columns:50px 1fr 120px;grid-template-areas:"n h pr" "n p p" "n b b"}
+  .row .n{grid-area:n;align-self:start}.row h3{grid-area:h}.row p{grid-area:p}.row .pr{grid-area:pr;text-align:right}.row .btn{grid-area:b;justify-self:start}
+  .bk{grid-template-columns:1fr}
+  .tk{position:static}
+  .cal{grid-template-columns:1fr}
+}
+@media (max-width:860px){
+  .nav ul,.nav>.btn{display:none}
+  .burger{display:grid;margin-left:auto}
+  .hero .wrap,.eg,.hw,.fc,.okc{grid-template-columns:1fr}
+  .hv{max-width:460px;margin:0 auto;width:100%}
+  .slots{left:0}
+  .strip .wrap{grid-template-columns:1fr 1fr}
+  .strip div:nth-child(2){border-right:0}
+  .strip div:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .tm{grid-template-columns:1fr}
+  .tm article,.tm article+article{padding:24px 0;border-right:0;border-bottom:1px solid var(--line)}
+  .rv{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  body{font-size:16px}
+  .wrap{padding:0 18px}
+  section{padding:68px 0}
+  .hero{padding:34px 0 50px}
+  .hero .wrap{gap:36px}
+  .hero h1{font-size:34px}
+  .hero p.lead{font-size:16.5px}
+  .hero .cta .btn{flex:1}
+  .cd .num{font-size:28px}
+  .stamp{width:96px;height:96px;font-size:11.5px;right:-4px}
+  .stamp b{font-size:24px}
+  .slots{width:250px;bottom:14px;left:-6px}
+  .strip div{padding:18px 14px}
+  .strip .num{font-size:25px}
+  .row{grid-template-columns:1fr auto;grid-template-areas:"h pr" "p p" "b b";gap:10px 16px;padding:20px 0}
+  .row .n{display:none}
+  .row h3{font-size:19px}
+  .ef,.er,.step,.okc{padding:22px 18px}
+  .two,.fg,.svs{grid-template-columns:1fr}
+  .er .big{font-size:44px}
+  .seg button{font-size:13px;padding:8px 4px}
+  .times .tg{grid-template-columns:repeat(3,1fr)}
+  .tk .bd,.tk .top{padding-left:18px;padding-right:18px}
+  .ct .bt{grid-template-columns:1fr}
+  .ft{grid-template-columns:1fr}
+  .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--white);border-top:1px solid var(--line);padding:10px 14px;gap:10px;transform:translateY(100%);transition:.3s}
+  .mbar.on{transform:none}
+  .mbar .btn{flex:1;height:46px;font-size:15px}
+  .mbar .btn-l{flex:none;width:52px;padding:0}
+  footer{padding-bottom:90px}
+}
+
+/* hero v2: booking-first */
+.hero{background:var(--terra);color:var(--paper);padding:64px 0 76px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;right:-180px;top:-220px;width:620px;height:620px;border-radius:50%;border:1.5px solid rgba(255,253,248,.18)}
+.hero::after{content:"";position:absolute;right:-60px;top:-100px;width:380px;height:380px;border-radius:50%;border:1.5px solid rgba(255,253,248,.14)}
+.hero .wrap{position:relative;z-index:1;grid-template-columns:1fr 440px}
+.hero .season{background:rgba(255,253,248,.12);border-color:rgba(255,253,248,.25);color:var(--paper)}
+.hero .season b{background:var(--butter);color:var(--ink)}
+.hero h1 em{color:var(--butter)}
+.hero p.lead{color:rgba(255,253,248,.86)}
+.hero .btn-t{background:var(--ink)}.hero .btn-t:hover{background:#000}
+.hero .btn-o{border-color:rgba(255,253,248,.7);color:var(--paper)}.hero .btn-o:hover{background:var(--paper);color:var(--ink)}
+.hero .cd{border-color:rgba(255,253,248,.3)}.hero .cd div{border-color:rgba(255,253,248,.3)}
+.hero .cd span,.hero .cd-t{color:rgba(255,253,248,.75)}
+.qb{background:var(--white);color:var(--ink);border-radius:20px;padding:24px;box-shadow:0 30px 60px -20px rgba(60,20,8,.5)}
+.qb-h{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:6px}
+.qb-h b{font-family:"Anuphan";font-size:21px;display:block;line-height:1.2}
+.qb-h span{font-size:13px;color:var(--muted)}
+.live{display:inline-flex;align-items:center;gap:7px;font-size:12.5px!important;color:#2C6B3F!important;background:#DCEFD9;padding:3px 10px;border-radius:999px;white-space:nowrap;font-weight:600}
+.live i{width:7px;height:7px;border-radius:50%;background:#3E9B5C;animation:blink 1.8s infinite}
+@keyframes blink{50%{opacity:.35}}
+.qb-l{font-size:13px;font-weight:600;color:var(--ink2);margin:14px 0 8px;display:flex;justify-content:space-between}
+.qb-l small{font-weight:400;color:var(--muted)}
+.qs{display:grid;gap:6px}
+.qs button{display:flex;justify-content:space-between;align-items:center;border:1.5px solid var(--line);border-radius:10px;padding:9px 12px;font-size:14.5px;text-align:left;transition:.15s}
+.qs button em{font-style:normal;font-family:"Anuphan";font-weight:600}
+.qs button small{color:var(--muted);font-size:12.5px;margin-left:6px}
+.qs button:hover{border-color:var(--ink2)}
+.qs button.on{border-color:var(--terra);background:#FBEDE6}
+.qd{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.qd button{border:1.5px solid var(--line);border-radius:10px;padding:6px 0;text-align:center;line-height:1.25;transition:.15s}
+.qd button small{display:block;font-size:11.5px;color:var(--muted)}
+.qd button b{font-family:"Anuphan";font-size:18px;font-weight:600}
+.qd button:hover{border-color:var(--ink2)}
+.qd button.on{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.qd button.on small{color:#CFC6B8}
+.qt{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.qt button{border:1.5px solid var(--line);border-radius:8px;padding:7px 0;font-size:14px;transition:.15s}
+.qt button:hover:not(:disabled){border-color:var(--ink2)}
+.qt button.on{background:var(--terra);border-color:var(--terra);color:#fff}
+.qt button:disabled{opacity:.35;text-decoration:line-through;cursor:not-allowed}
+.qgo{width:100%;margin-top:16px}
+.qgo:disabled{background:#CDBFAE!important;cursor:not-allowed}
+.qb-f{display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--muted);margin-top:14px}
+.avs{display:flex}.avs .av{width:26px;height:26px;font-size:11.5px;border:2px solid var(--white);margin-left:-6px;color:var(--ink)}.avs .av:first-child{margin-left:0}
+@media (max-width:860px){.hero .wrap{grid-template-columns:1fr}.qb{max-width:520px;width:100%}}
+@media (max-width:560px){.hero{padding:36px 0 48px}.qb{padding:18px}.qd{grid-template-columns:repeat(3,1fr)}.qt{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<div class="demo">เว็บไซต์ตัวอย่างโดย <b>ทีม SBL</b> · ข้อมูลสมมติ</div>
+
+<header>
+  <div class="wrap nav">
+    <a href="#top" class="logo"><span class="mk">ล</span><span><b>ลดหย่อน สตูดิโอ</b><small>LODYON TAX STUDIO</small></span></a>
+    <ul>
+      <li><a href="#services">บริการและราคา</a></li>
+      <li><a href="#estimate">ประเมินภาษี</a></li>
+      <li><a href="#team">ทีมที่ปรึกษา</a></li>
+      <li><a href="#faq">คำถามที่พบบ่อย</a></li>
+    </ul>
+    <a href="#book" class="btn btn-t">จองคิวปรึกษา</a>
+    <button class="burger" id="burger" aria-label="เมนู"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</header>
+<nav class="drawer" id="drawer">
+  <button class="x" id="dx" aria-label="ปิด"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <a href="#services">บริการและราคา</a><a href="#estimate">ประเมินภาษี</a><a href="#book">จองคิวปรึกษา</a><a href="#team">ทีมที่ปรึกษา</a><a href="#faq">คำถามที่พบบ่อย</a>
+</nav>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="season"><b>ฤดูยื่นภาษี</b> รับคิวเงินได้ปี 2569 ตั้งแต่ 4 ม.ค. 2570</span>
+      <h1>ยื่นภาษีให้จบ<br><span class="nw">ในนัดเดียว</span> <em class="nw">ไม่ต้องเดา</em><br><span class="nw">ว่าลดหย่อนครบไหม</span></h1>
+      <p class="lead">สำนักงานบัญชีที่รับเฉพาะงานภาษีบุคคล มนุษย์เงินเดือน ฟรีแลนซ์ และแม่ค้าออนไลน์ นั่งคุยกับผู้สอบบัญชีภาษีอากร 45–60 นาที แล้วยื่นแบบให้เสร็จก่อนกลับบ้าน</p>
+      <div class="cta">
+        <a href="#book" class="btn btn-t">เลือกวันและเวลา <svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a href="#estimate" class="btn btn-o">ลองคำนวณภาษีก่อน</a>
+      </div>
+      <p class="cd-t">เหลือเวลายื่นแบบกระดาษ ภ.ง.ด.90/91 (ครบกำหนด 31 มี.ค. 2570)</p>
+      <div class="cd" id="cd">
+        <div><b class="num" data-k="d">0</b><span>วัน</span></div>
+        <div><b class="num" data-k="h">0</b><span>ชั่วโมง</span></div>
+        <div><b class="num" data-k="m">0</b><span>นาที</span></div>
+      </div>
+    </div>
+    <div class="qb" id="qb" aria-label="จองคิวด่วน">
+      <div class="qb-h"><div><b>จองคิวด่วน</b><span>คิวว่างจริง อัปเดตทุก 5 นาที</span></div><span class="live"><i></i>เปิดรับคิว</span></div>
+      <p class="qb-l">1 · เรื่องที่ปรึกษา</p>
+      <div class="qs" id="qSv"></div>
+      <p class="qb-l">2 · วันที่ <small id="qMon"></small></p>
+      <div class="qd" id="qDays"></div>
+      <p class="qb-l">3 · เวลา</p>
+      <div class="qt" id="qTimes"></div>
+      <button type="button" class="btn btn-t qgo" id="qGo">เลือกเวลาก่อน</button>
+      <div class="qb-f"><span class="avs"><span class="av" style="background:#F6DCCF">ม</span><span class="av" style="background:#E3EADF">บ</span><span class="av" style="background:#F4DDE0">ฝ</span></span>ที่ปรึกษา 3 คน · ใบอนุญาต TA / CPA · จ่ายหลังนัด</div>
+    </div>
+  </div>
+</section>
+
+<div class="strip">
+  <div class="wrap">
+    <div><b class="num">1,860</b><p>รายที่ยื่นกับเราในฤดูภาษีที่แล้ว</p></div>
+    <div><b class="num">45 นาที</b><p>เวลานัดเฉลี่ย ยื่นเสร็จในนัด</p></div>
+    <div><b class="num">ภายใน 2 ชม.</b><p>ตอบแชต LINE ในเวลาทำการ</p></div>
+    <div><b class="num">12 ปี</b><p>เปิดสำนักงานมาตั้งแต่ พ.ศ. 2558</p></div>
+  </div>
+</div>
+
+<section id="services">
+  <div class="wrap">
+    <div class="hd rev">
+      <div><p class="kick">บริการและราคา</p><h2>เลือกนัดตามเรื่องที่คุณมี</h2></div>
+      <p class="sub">ราคานี้รวมค่ายื่นแบบออนไลน์ให้ในนัด ถ้าเอกสารครบ ไม่มีค่าใช้จ่ายเพิ่มภายหลัง</p>
+    </div>
+    <div class="menu rev" id="menu"></div>
+    <p class="note"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>มาเป็นคู่สามีภรรยาหรือพ่อแม่ลูก ลดคนละ 20% · เลื่อนนัดฟรีถ้าแจ้งก่อน 24 ชั่วโมง</p>
+  </div>
+</section>
+
+<section class="est" id="estimate">
+  <div class="wrap">
+    <p class="kick">ประเมินภาษีเบื้องต้น</p>
+    <h2>ปีนี้ต้องจ่ายภาษีประมาณเท่าไหร่</h2>
+    <p class="sub">ใส่ตัวเลขคร่าวๆ ระบบคำนวณตามอัตราขั้นบันไดของภาษีเงินได้บุคคลธรรมดา เป็นตัวเลขประมาณการเท่านั้น ตัวเลขจริงขึ้นกับเอกสารของคุณ</p>
+    <div class="eg">
+      <div class="ef">
+        <div class="fl"><div class="lb">รายได้หลักของคุณ</div>
+          <div class="seg" id="itype"><button class="on" data-v="sal">เงินเดือน</button><button data-v="free">ฟรีแลนซ์</button><button data-v="shop">ขายของออนไลน์</button></div>
+        </div>
+        <div class="fl"><label for="inc">รายได้ทั้งปี 2569 <output id="incO"></output></label><input type="range" id="inc" min="120000" max="3000000" step="10000" value="720000"></div>
+        <div class="two">
+          <div class="fl"><label for="ins">ประกันชีวิต/สุขภาพ <output id="insO"></output></label><input type="range" id="ins" min="0" max="100000" step="1000" value="18000"></div>
+          <div class="fl"><label for="fund">SSF / RMF / ThaiESG <output id="fundO"></output></label><input type="range" id="fund" min="0" max="300000" step="5000" value="0"></div>
+        </div>
+        <div class="two">
+          <div class="fl"><div class="lb">บุตร</div><div class="stp" data-t="kid"><button type="button" data-d="-1">−</button><b>0</b><button type="button" data-d="1">+</button><span style="font-size:13px;color:#9C9284">คนละ 30,000</span></div></div>
+          <div class="fl"><div class="lb">พ่อแม่อายุ 60+ ที่ดูแล</div><div class="stp" data-t="par"><button type="button" data-d="-1">−</button><b>0</b><button type="button" data-d="1">+</button><span style="font-size:13px;color:#9C9284">คนละ 30,000</span></div></div>
+        </div>
+        <p style="font-size:13px;color:#9C9284">คิดค่าลดหย่อนส่วนตัว 60,000 บาท และประกันสังคม (เฉพาะเงินเดือน) สูงสุด 9,000 บาทให้อัตโนมัติ</p>
+      </div>
+      <div class="er">
+        <span class="lab">ภาษีที่ต้องจ่ายทั้งปี (ประมาณ)</span>
+        <div class="big" id="tax">0 <small>บาท</small></div>
+        <span class="lab" id="eff">อัตราภาษีเฉลี่ย 0%</span>
+        <div class="lines">
+          <div><span>รายได้ทั้งปี</span><b id="l1"></b></div>
+          <div><span>หักค่าใช้จ่าย</span><b id="l2"></b></div>
+          <div><span>หักค่าลดหย่อนรวม</span><b id="l3"></b></div>
+          <div><span>เงินได้สุทธิ</span><b id="l4"></b></div>
+        </div>
+        <span class="lab">ขั้นภาษีของคุณ</span>
+        <div class="bars" id="bars"></div>
+        <div class="bl"><span>0%</span><span>5</span><span>10</span><span>15</span><span>20</span><span>25</span><span>30</span><span>35%</span></div>
+        <div class="tip"><svg class="i" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg><span id="tipT"></span></div>
+        <a href="#book" class="btn btn-t" id="toPlan">จองนัดวางแผนลดหย่อน 45 นาที</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="book">
+  <div class="wrap">
+    <div class="hd rev">
+      <div><p class="kick">จองคิวปรึกษา</p><h2>เลือกวันที่สะดวก จองเสร็จใน 1 นาที</h2></div>
+      <p class="sub">ยังไม่ต้องจ่ายเงินตอนจอง จ่ายหลังนัดผ่านพร้อมเพย์หรือบัตร ได้ใบเสร็จรับเงินทุกครั้ง</p>
+    </div>
+    <div class="bk" id="bkForm">
+      <div>
+        <div class="step" id="s1">
+          <h3><i>1</i>ต้องการปรึกษาเรื่องอะไร</h3>
+          <div class="svs" id="svs"></div>
+        </div>
+        <div class="step" id="s2">
+          <h3><i>2</i>นัดแบบไหน และกับใคร</h3>
+          <div class="modes" id="modes">
+            <button type="button" class="chip on" data-v="office"><svg class="i" viewBox="0 0 24 24"><path d="M4 21V8l8-5 8 5v13M9 21v-6h6v6"/></svg>ที่สำนักงาน</button>
+            <button type="button" class="chip" data-v="online"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg>วิดีโอคอล</button>
+            <button type="button" class="chip" data-v="call"><svg class="i" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>ให้โทรกลับ</button>
+          </div>
+          <div class="who" id="who"></div>
+        </div>
+        <div class="step" id="s3">
+          <h3><i>3</i>เลือกวันและเวลา</h3>
+          <div class="cal">
+            <div>
+              <div class="calh"><button type="button" id="pm" aria-label="เดือนก่อน"><svg class="i" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><b id="mlab"></b><button type="button" id="nm" aria-label="เดือนถัดไป"><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button></div>
+              <div class="grid7" id="days"></div>
+              <div class="leg"><span><i style="background:var(--sage)"></i>ว่าง</span><span><i style="background:#D9962B"></i>เหลือน้อย</span><span><i style="background:#C3B9A9"></i>เต็ม</span><span><i style="outline:1.5px dashed var(--terra);width:9px;height:9px;border-radius:3px"></i>วันครบกำหนดยื่น</span></div>
+            </div>
+            <div class="times" id="times"></div>
+          </div>
+        </div>
+        <div class="step" id="s4">
+          <h3><i>4</i>ข้อมูลติดต่อ</h3>
+          <div class="fg">
+            <div><label for="fn">ชื่อ-นามสกุล</label><input id="fn" autocomplete="off" placeholder="เช่น ณัฐชา ใจดี"></div>
+            <div><label for="fp">เบอร์โทร</label><input id="fp" inputmode="tel" autocomplete="off" placeholder="08x-xxx-xxxx"></div>
+            <div><label for="fl">LINE ID (ไม่บังคับ)</label><input id="fl" autocomplete="off" placeholder="ส่งเอกสารเตรียมตัวทาง LINE"></div>
+            <div><label for="fx">มากี่คน</label><select id="fx"><option value="1">1 คน</option><option value="2">2 คน (ลด 20% คนที่ 2)</option><option value="3">3 คน (ลด 20% คนที่ 2–3)</option></select></div>
+            <div class="full"><label for="fm">เล่าเรื่องสั้นๆ (ไม่บังคับ)</label><textarea id="fm" rows="3" placeholder="เช่น ปีนี้เปลี่ยนงานกลางปี มีรายได้ฟรีแลนซ์เพิ่ม ได้ 50 ทวิ จาก 3 ที่"></textarea></div>
+            <label class="ck full"><input type="checkbox" id="fc"> ยินยอมให้สำนักงานเก็บข้อมูลเพื่อใช้ยื่นภาษีตามนโยบายความเป็นส่วนตัว</label>
+          </div>
+        </div>
+      </div>
+
+      <aside class="tk" id="tk">
+        <div class="top"><small>ใบนัดของคุณ</small><b id="tkS">ยังไม่ได้เลือกบริการ</b></div>
+        <div class="bd">
+          <dl>
+            <div><dt>รูปแบบ</dt><dd id="tkM"></dd></div>
+            <div><dt>ที่ปรึกษา</dt><dd id="tkW"></dd></div>
+            <div><dt>วันที่</dt><dd id="tkD" class="ph">เลือกในปฏิทิน</dd></div>
+            <div><dt>เวลา</dt><dd id="tkT" class="ph">—</dd></div>
+            <div><dt>ระยะเวลา</dt><dd id="tkL">—</dd></div>
+          </dl>
+          <div class="tot"><span>ค่าบริการ</span><b id="tkP">0 ฿</b></div>
+          <p class="fine" id="tkF">จ่ายหลังนัด ไม่ต้องมัดจำ</p>
+          <button class="btn btn-t" id="confirm" disabled>ยืนยันการจอง</button>
+          <p class="miss" id="miss"></p>
+        </div>
+      </aside>
+    </div>
+
+    <div class="ok" id="ok">
+      <div class="okc">
+        <div>
+          <span class="badge"><svg class="i" viewBox="0 0 24 24" style="width:16px;height:16px"><path d="M5 12l5 5L20 7"/></svg>ส่งแล้ว (ตัวอย่าง)</span>
+          <h3 id="okH"></h3>
+          <p class="code" id="okC"></p>
+          <div class="bring"><h4>สิ่งที่ต้องเตรียมมาในวันนัด</h4><ul id="okB"></ul></div>
+          <div class="acts">
+            <button class="btn btn-o" id="ics"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>เพิ่มลงปฏิทิน</button>
+            <button class="btn btn-o" id="again">จองให้อีกคน</button>
+          </div>
+        </div>
+        <div>
+          <p style="font-size:14px;color:var(--muted);margin-bottom:10px">ข้อความที่สำนักงานจะได้รับทาง LINE (ตัวอย่าง ไม่ได้ส่งจริง)</p>
+          <div class="line">
+            <div class="lh"><i>LINE</i>ลดหย่อน สตูดิโอ · ระบบจองคิว</div>
+            <div class="bub" id="lineMsg"></div>
+            <div class="t" id="lineT"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="how">
+  <div class="wrap hw">
+    <div class="ph rev"><!-- pexels 7680751 --><img src="img/docs.jpg" alt="จัดเรียงใบเสร็จและเอกสารลดหย่อนบนโต๊ะ" loading="lazy" width="1600" height="1067"></div>
+    <div class="rev">
+      <p class="kick">วันนัดเป็นอย่างไร</p>
+      <h2>มามือเปล่าก็ได้ ขอแค่มีเอกสารในมือถือ</h2>
+      <ol class="flow">
+        <li><div><h4>ก่อนนัด 2 วัน</h4><p>ส่งรายการเอกสารที่ต้องใช้ตามเรื่องของคุณทาง LINE ถ่ายรูปส่งมาก่อนได้ ที่ปรึกษาจะอ่านล่วงหน้า</p></div></li>
+        <li><div><h4>ในนัด 45–60 นาที</h4><p>ไล่เงินได้ทุกประเภท เช็คค่าลดหย่อนที่ยังไม่ได้ใช้ แล้วเทียบให้ดูว่าหักแบบไหนเสียภาษีน้อยกว่า</p></div></li>
+        <li><div><h4>ยื่นแบบในนัด</h4><p>ยื่นออนไลน์ผ่านระบบของกรมสรรพากรต่อหน้าคุณ ได้หลักฐานการยื่นเป็น PDF ทันที</p></div></li>
+        <li><div><h4>หลังยื่น 30 วัน</h4><p>ถ้าสรรพากรขอเอกสารเพิ่มเพื่อคืนภาษี เราช่วยตอบให้โดยไม่คิดเงินเพิ่ม</p></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section id="team">
+  <div class="wrap">
+    <div class="hd rev">
+      <div><p class="kick">ทีมที่ปรึกษา</p><h2>คุยกับคนที่ทำภาษีจริงทุกวัน</h2></div>
+      <p class="sub">ที่ปรึกษาทุกคนมีใบอนุญาตผู้สอบบัญชีภาษีอากร (TA) หรือผู้สอบบัญชีรับอนุญาต (CPA)</p>
+    </div>
+    <div class="tm rev" id="tm"></div>
+  </div>
+</section>
+
+<section style="background:var(--paper2)">
+  <div class="wrap">
+    <div class="hd rev"><div><p class="kick">เสียงจากลูกค้า</p><h2>คะแนน 4.9 จาก 1,204 นัดที่ผ่านมา</h2></div></div>
+    <div class="rv rev">
+      <blockquote><p>"ยื่นเองมา 5 ปี ไม่เคยรู้ว่าดอกเบี้ยบ้านกับประกันสุขภาพพ่อแม่หักได้ ปีนี้ได้คืนเกือบหมื่น"</p><div class="by"><span class="av" style="background:#fff">ก</span><div><b>คุณแก้ว</b><span>พนักงานบริษัท · นัดเงินเดือน</span></div><span class="refund" style="margin-left:auto">คืน 9,860 ฿</span></div></blockquote>
+      <blockquote><p>รับงานกราฟิกจาก 6 ลูกค้า ทวิ 50 กระจัดกระจาย คุณบีมไล่ให้ครบในนัดเดียว แล้วอธิบายว่าปีหน้าควรเก็บเอกสารยังไง</p><div class="by"><span class="av" style="background:var(--sage2)">ต</span><div><b>คุณต้น</b><span>ฟรีแลนซ์กราฟิก</span></div></div></blockquote>
+      <blockquote><p>ขายเสื้อผ้าในแอปปีละเกือบ 2 ล้าน กลัวโดนเรียก ได้รู้ว่าต้องจด VAT เมื่อไหร่และควรเปิดบริษัทไหม ชัดเจนมาก</p><div class="by"><span class="av" style="background:#F6DCCF">ป</span><div><b>คุณปุ้ย</b><span>แม่ค้าออนไลน์</span></div></div></blockquote>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap fc">
+    <div class="rev">
+      <p class="kick">คำถามที่พบบ่อย</p>
+      <h2 style="margin-bottom:26px">ก่อนจองคิว</h2>
+      <details open><summary>ต้องยื่นภาษีเงินได้ปี 2569 ภายในวันไหน<span>+</span></summary><p>แบบกระดาษยื่นได้ถึง 31 มี.ค. 2570 ส่วนยื่นออนไลน์มักขยายถึงต้นเดือนเมษายน (ปีที่แล้วถึง 8 เม.ย.) เราจะแจ้งวันที่ประกาศจริงในหน้านี้และทาง LINE</p></details>
+      <details><summary>ถ้าเอกสารไม่ครบในวันนัดทำอย่างไร<span>+</span></summary><p>ที่ปรึกษาจะทำร่างแบบไว้ให้ก่อน เมื่อส่งเอกสารที่ขาดทาง LINE เราจะยื่นให้ภายใน 2 วันทำการ ไม่คิดค่านัดเพิ่ม</p></details>
+      <details><summary>นัดออนไลน์ใช้โปรแกรมอะไร<span>+</span></summary><p>ใช้ Google Meet หรือ LINE วิดีโอคอลก็ได้ ส่งลิงก์ให้ก่อนนัด 1 ชั่วโมง แชร์หน้าจอให้ดูตอนยื่นแบบทุกขั้นตอน</p></details>
+      <details><summary>เลื่อนหรือยกเลิกนัดได้ไหม<span>+</span></summary><p>เลื่อนได้ฟรี 1 ครั้งถ้าแจ้งก่อน 24 ชั่วโมง กดลิงก์ในข้อความยืนยันหรือทักแชตได้เลย</p></details>
+      <details><summary>รับทำบัญชีบริษัทด้วยไหม<span>+</span></summary><p>สำนักงานเน้นภาษีบุคคล แต่ถ้าคุณกำลังจะเปิดบริษัท นัดปรึกษา 30 นาทีฟรี เราช่วยดูว่าคุ้มหรือยัง และแนะนำสำนักงานบัญชีพาร์ทเนอร์ให้</p></details>
+    </div>
+    <div class="ct rev">
+      <div class="ph"><!-- pexels 8297073 --><img src="img/phone.jpg" alt="เจ้าหน้าที่ตอบคำถามลูกค้าทางโทรศัพท์" loading="lazy" width="1600" height="1067"></div>
+      <div class="in">
+        <h3>สำนักงานย่านอารีย์</h3>
+        <ul>
+          <li><svg class="i" viewBox="0 0 24 24"><path d="M12 21s7-6 7-12a7 7 0 0 0-14 0c0 6 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>เดิน 4 นาทีจากรถไฟฟ้า มีที่จอดรถ 6 คัน (ที่อยู่สมมติ)</li>
+          <li><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>จันทร์–เสาร์ 09:00–18:00 · ช่วง ม.ค.–มี.ค. อังคาร/พฤหัส เปิดถึง 20:00</li>
+          <li><svg class="i" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>08x-xxx-xxxx</li>
+        </ul>
+        <div class="bt">
+          <a href="#" class="btn btn-l" data-toast="เปิด LINE @lodyon-demo (ตัวอย่าง)"><svg class="i" viewBox="0 0 24 24"><path d="M21 11c0-4.4-4-8-9-8s-9 3.6-9 8c0 4 3.2 7.3 7.6 7.9l-.6 2.6 4-2.7c4-1 7-4.1 7-7.8z"/></svg>ทัก LINE</a>
+          <a href="#" class="btn btn-o" data-toast="เปิดแผนที่ (ตัวอย่าง)"><svg class="i" viewBox="0 0 24 24"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></svg>ดูแผนที่</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="ft">
+      <div><a href="#top" class="logo"><span class="mk">ล</span><span><b>ลดหย่อน สตูดิโอ</b><small>LODYON TAX STUDIO</small></span></a><p style="margin-top:16px;max-width:340px">สำนักงานที่ปรึกษาภาษีบุคคลธรรมดา รับยื่นภาษี วางแผนลดหย่อน และตอบหนังสือจากสรรพากร</p></div>
+      <div><h4>บริการ</h4><ul><li><a href="#services">ยื่นภาษีเงินเดือน</a></li><li><a href="#services">ภาษีฟรีแลนซ์</a></li><li><a href="#services">แม่ค้าออนไลน์</a></li><li><a href="#services">ตอบหมายเรียก</a></li></ul></div>
+      <div><h4>ติดต่อ</h4><ul><li>08x-xxx-xxxx</li><li>LINE @lodyon-demo</li><li>จันทร์–เสาร์ 09:00–18:00</li></ul></div>
+    </div>
+    <div class="fb"><span>© 2570 ลดหย่อน สตูดิโอ · ข้อมูลในเว็บนี้เป็นตัวอย่าง</span><span>นโยบายความเป็นส่วนตัว</span></div>
+  </div>
+</footer>
+
+<div class="mbar" id="mbar"><a href="#" class="btn btn-l" data-toast="เปิด LINE @lodyon-demo (ตัวอย่าง)" aria-label="LINE"><svg class="i" viewBox="0 0 24 24"><path d="M21 11c0-4.4-4-8-9-8s-9 3.6-9 8c0 4 3.2 7.3 7.6 7.9l-.6 2.6 4-2.7c4-1 7-4.1 7-7.8z"/></svg></a><a href="#book" class="btn btn-t">จองคิวปรึกษา</a></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const fmt=n=>Math.round(n).toLocaleString('th-TH');
+const TM=['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
+const TMs=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+const TD=['อา.','จ.','อ.','พ.','พฤ.','ศ.','ส.'];
+const TDl=['อาทิตย์','จันทร์','อังคาร','พุธ','พฤหัสบดี','ศุกร์','เสาร์'];
+const thDate=(d,long)=>(long?'วัน'+TDl[d.getDay()]+'ที่ ':'')+d.getDate()+' '+TMs[d.getMonth()]+' '+(d.getFullYear()+543);
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2600)}
+$$('[data-toast]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();toast(a.dataset.toast)}));
+
+/* menu */
+const burger=$('#burger'),drawer=$('#drawer');
+burger.onclick=()=>drawer.classList.add('on');$('#dx').onclick=()=>drawer.classList.remove('on');
+$$('#drawer a').forEach(a=>a.onclick=()=>drawer.classList.remove('on'));
+
+/* data */
+const SV=[
+ {id:'s91',n:'ยื่นภาษีเงินเดือน',f:'ภ.ง.ด.91',d:'มีรายได้จากงานประจำที่เดียวหรือหลายที่ ต้องการเช็คค่าลดหย่อนให้ครบก่อนยื่น',min:45,p:690,bring:['หนังสือรับรองการหักภาษี ณ ที่จ่าย (50 ทวิ) จากนายจ้างทุกแห่ง','ใบเสร็จเบี้ยประกันชีวิต/สุขภาพ และหนังสือรับรองดอกเบี้ยบ้าน','หลักฐานซื้อกองทุน SSF/RMF/ThaiESG และใบอนุโมทนาบัตรเงินบริจาค']},
+ {id:'s90',n:'ยื่นภาษีฟรีแลนซ์ / หลายเงินได้',f:'ภ.ง.ด.90',d:'รับจ้างอิสระ มีทั้งเงินเดือนและงานเสริม หรือมีค่าเช่า ดอกเบี้ย เงินปันผล',min:60,p:1290,tag:'จองมากสุด',bring:['50 ทวิ จากผู้ว่าจ้างทุกราย (ถ่ายรูปส่งก่อนได้)','สรุปรายรับรายเดือน หรือ statement บัญชีที่รับเงิน','สัญญาเช่า/หลักฐานรายได้อื่น ถ้ามี','เอกสารลดหย่อนเหมือนนัดเงินเดือน']},
+ {id:'s408',n:'แม่ค้าออนไลน์ เงินได้ 40(8)',f:'ภ.ง.ด.90 + เช็ค VAT',d:'ขายของในแพลตฟอร์มหรือโซเชียล เช็คว่าควรหักเหมาหรือหักจริง และต้องจด VAT เมื่อไหร่',min:60,p:1490,bring:['ยอดขายรายเดือนจากหลังร้านแต่ละแพลตฟอร์ม (ไฟล์หรือภาพหน้าจอ)','statement บัญชีที่รับเงินขายของ','ใบเสร็จต้นทุนสินค้า ถ้าจะหักค่าใช้จ่ายจริง']},
+ {id:'plan',n:'วางแผนลดหย่อน',f:'ก่อนยื่นหรือวางแผนปี 2570',d:'ดูว่าควรซื้อกองทุนหรือประกันเพิ่มเท่าไหร่ถึงคุ้ม เทียบให้เห็นเป็นตัวเลข',min:45,p:900,bring:['สลิปเงินเดือนล่าสุด หรือรายได้คร่าวๆ ทั้งปี','รายการประกันและกองทุนที่มีอยู่แล้ว']},
+ {id:'letter',n:'ได้รับหมายเรียก / จดหมายสรรพากร',f:'ตรวจสอบและร่างหนังสือตอบ',d:'ได้จดหมายขอเอกสารเพิ่ม แจ้งประเมิน หรือภาษีค้าง ให้เราอ่านและวางแนวทางตอบ',min:60,p:1900,bring:['หนังสือหรือหมายเรียกฉบับจริง (หรือรูปถ่ายชัดๆ)','แบบภาษีปีที่ถูกเรียกตรวจ และเอกสารประกอบที่มี']},
+ {id:'co',n:'ปรึกษาเปิดบริษัท',f:'คุ้มหรือยังที่จะจดบริษัท',d:'รายได้เกิน 1–2 ล้านต่อปี อยากรู้ว่าเปิดบริษัทแล้วภาษีลดลงจริงไหม',min:30,p:0,bring:['รายได้และค่าใช้จ่ายคร่าวๆ ในปีที่ผ่านมา','แผนธุรกิจปีหน้า ถ้ามี']}
+];
+const PP=[
+ {id:'any',n:'ใครก็ได้ที่ว่างก่อน',ini:'',c:''},
+ {id:'mook',n:'คุณมุก',ini:'ม',c:'#F6DCCF',r:'ผู้สอบบัญชีภาษีอากร (TA) · หัวหน้าสำนักงาน',p:'ทำภาษีบุคคลมา 14 ปี ดูแลเคสหมายเรียกและการคืนภาษีที่ถูกตรวจ ชอบอธิบายเป็นตารางให้เห็นชัด',tags:['หมายเรียก','ดอกเบี้ยบ้าน','มรดก/ขายที่ดิน'],sv:['s91','s90','letter','plan','co'],off:[3]},
+ {id:'beam',n:'คุณบีม',ini:'บ',c:'#E3EADF',r:'ผู้สอบบัญชีภาษีอากร (TA)',p:'เคยเป็นฟรีแลนซ์เองมาก่อน เข้าใจเงินได้หลายทาง เคสต่างประเทศและรายได้จากแพลตฟอร์มก็คุยได้',tags:['ฟรีแลนซ์','แม่ค้าออนไลน์','VAT'],sv:['s90','s408','plan','co'],off:[1]},
+ {id:'fon',n:'คุณฝน',ini:'ฝ',c:'#F4DDE0',r:'ผู้สอบบัญชีรับอนุญาต (CPA)',p:'ดูแลมนุษย์เงินเดือนและครอบครัว วางแผนลดหย่อนทั้งบ้าน รับนัดภาษาอังกฤษสำหรับคนต่างชาติที่ทำงานในไทย',tags:['เงินเดือน','วางแผนครอบครัว','English'],sv:['s91','plan','s90'],off:[5]}
+];
+const MODE={office:'ที่สำนักงาน',online:'วิดีโอคอล',call:'โทรกลับ'};
+const BASE=['09:00','10:00','11:00','13:00','14:00','15:00','16:00'];
+const EVE=['18:00','19:00'];
+const OPEN=new Date(2027,0,4),DEAD=new Date(2027,2,31),LASTD=new Date(2027,3,9);
+const CLOSED=['2027-1-1','2027-1-2','2027-4-6'];
+const key=d=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
+function hsh(s){let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return (h>>>0)%1000}
+const booked=new Set(); // demo bookings in session
+function slotsFor(d,pid){
+  if(d.getDay()===0||CLOSED.includes(key(d))||d<OPEN||d>LASTD)return [];
+  let t=[...BASE];if(d.getDay()===6)t=t.slice(0,5);
+  if((d.getDay()===2||d.getDay()===4)&&d.getMonth()<3)t=t.concat(EVE);
+  const hd=hsh('day'+key(d));const pr=(d.getMonth()===2?60:d.getMonth()===1?45:d.getMonth()===3?52:30)+(hd<220?34:hd<480?18:0)+(key(d)==='2027-3-31'?40:0);
+  const ids=pid==='any'?['mook','beam','fon']:[pid];
+  return t.map(x=>{
+    const free=ids.filter(p=>{const P=PP.find(q=>q.id===p);if(P.off.includes(d.getDay()))return false;return hsh(key(d)+x+p)>pr*10 && !booked.has(key(d)+x+p)});
+    return {t:x,free};
+  });
+}
+const today=new Date();today.setHours(0,0,0,0);
+const minDay=today>OPEN?today:OPEN;
+
+/* state */
+const S={sv:null,mode:'office',who:'any',date:null,time:null,staff:null};
+
+/* services menu */
+$('#menu').innerHTML=SV.map((s,i)=>`<div class="row"><span class="n">0${i+1}</span><h3>${s.n}${s.tag?`<span class="tag">${s.tag}</span>`:''}<small>${s.f}</small></h3><p>${s.d}</p><span class="pr">${s.p?fmt(s.p)+' ฿':'ฟรี'}<small>นัด ${s.min} นาที</small></span><a href="#book" class="btn btn-o" data-pick="${s.id}">จองเรื่องนี้</a></div>`).join('');
+$('#svs').innerHTML=SV.map(s=>`<button type="button" class="sv" data-id="${s.id}"><span><b>${s.n}</b><small>${s.f} · ${s.min} นาที</small></span><em>${s.p?fmt(s.p)+' ฿':'ฟรี'}</em></button>`).join('');
+$$('[data-pick]').forEach(a=>a.addEventListener('click',()=>pickSv(a.dataset.pick)));
+$$('.sv').forEach(b=>b.onclick=()=>pickSv(b.dataset.id));
+function pickSv(id){S.sv=id;$$('.sv').forEach(b=>b.classList.toggle('on',b.dataset.id===id));
+  if(S.who!=='any'){const P=PP.find(p=>p.id===S.who);if(!P.sv.includes(id)){S.who='any';toast('เปลี่ยนเป็น "ใครก็ได้" เพราะ'+P.n+'ไม่รับเรื่องนี้')}}
+  renderWho();renderCal();renderTimes();upd()}
+
+/* mode + who */
+$$('#modes .chip').forEach(b=>b.onclick=()=>{S.mode=b.dataset.v;$$('#modes .chip').forEach(x=>x.classList.toggle('on',x===b));upd()});
+function renderWho(){
+  $('#who').innerHTML=PP.map(p=>{const dis=S.sv&&p.sv&&!p.sv.includes(S.sv);return `<button type="button" class="chip${S.who===p.id?' on':''}" data-id="${p.id}" ${dis?'disabled title="ไม่รับเรื่องนี้"':''}>${p.ini?`<span class="av" style="background:${p.c};color:var(--ink)">${p.ini}</span>`:`<span class="av" style="background:var(--paper2);color:var(--ink)"><svg class="i" viewBox="0 0 24 24" style="width:16px;height:16px"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 14.5c3 0 6 1.8 6 5"/></svg></span>`}${p.n}</button>`}).join('');
+  $$('#who .chip').forEach(b=>b.onclick=()=>{S.who=b.dataset.id;renderWho();renderCal();renderTimes();upd()});
+}
+
+/* calendar */
+let vm=new Date(minDay.getFullYear(),minDay.getMonth(),1);
+$('#pm').onclick=()=>{vm.setMonth(vm.getMonth()-1);renderCal()};
+$('#nm').onclick=()=>{vm.setMonth(vm.getMonth()+1);renderCal()};
+function dayState(d){const s=slotsFor(d,S.who);if(!s.length)return 'closed';const n=s.filter(x=>x.free.length).length;return n===0?'full':n<=2?'few':'open'}
+function renderCal(){
+  const y=vm.getFullYear(),m=vm.getMonth();
+  $('#mlab').textContent=TM[m]+' '+(y+543);
+  $('#pm').disabled=(y===minDay.getFullYear()&&m<=minDay.getMonth());
+  $('#nm').disabled=(y===LASTD.getFullYear()&&m>=LASTD.getMonth());
+  let h=TD.map(x=>`<span class="w">${x}</span>`).join('');
+  const first=new Date(y,m,1).getDay(),n=new Date(y,m+1,0).getDate();
+  for(let i=0;i<first;i++)h+='<span></span>';
+  for(let i=1;i<=n;i++){const d=new Date(y,m,i);const past=d<minDay;const st=past?'closed':dayState(d);
+    const dis=st==='closed'||st==='full';const on=S.date&&key(S.date)===key(d);
+    h+=`<button type="button" class="d ${st}${on?' on':''}${key(d)===key(DEAD)?' dl':''}" data-k="${y}-${m}-${i}" ${dis?'disabled':''} aria-label="${thDate(d)}">${i}${st!=='closed'?'<i></i>':''}</button>`}
+  $('#days').innerHTML=h;
+  $$('#days .d:not(:disabled)').forEach(b=>b.onclick=()=>{const [yy,mm,dd]=b.dataset.k.split('-').map(Number);S.date=new Date(yy,mm,dd);S.time=null;renderCal();renderTimes();upd()});
+}
+function renderTimes(){
+  const el=$('#times');
+  if(!S.date){el.innerHTML='<h4>เวลาที่ว่าง</h4><div class="emp">เลือกวันในปฏิทินก่อน<br>จุดเขียว = ยังมีคิวว่าง</div>';return}
+  const s=slotsFor(S.date,S.who);
+  if(S.date&&dayState(S.date)!=='open'&&dayState(S.date)!=='few'){S.date=null;S.time=null;renderTimes();return}
+  el.innerHTML=`<h4>${thDate(S.date,true)}</h4><div class="tg">${s.map(x=>`<button type="button" class="chip${S.time===x.t?' on':''}" data-t="${x.t}" ${x.free.length?'':'disabled'}>${x.t}</button>`).join('')}</div><p style="font-size:13px;color:var(--muted);margin-top:12px">${S.date.getDay()===2||S.date.getDay()===4?'อังคาร/พฤหัส มีรอบเย็น 18:00–19:00 ถึงสิ้นเดือนมี.ค.':'เวลาที่ขีดฆ่าคือคิวเต็มแล้ว'}</p>`;
+  $$('#times .chip:not(:disabled)').forEach(b=>b.onclick=()=>{S.time=b.dataset.t;const sl=s.find(x=>x.t===S.time);S.staff=sl.free[0];renderTimes();upd()});
+}
+function nextFree(n){const out=[];let d=new Date(minDay);for(let i=0;i<60&&out.length<n;i++){const s=slotsFor(d,'any').filter(x=>x.free.length);if(s.length)out.push({d:new Date(d),t:s[0].t,f:s[0].free[0]});d.setDate(d.getDate()+1)}return out}
+const Q={sv:'s91',d:null,t:null};
+function renderNext(){
+  $('#qSv').innerHTML=SV.slice(0,3).map(x=>`<button type="button" data-id="${x.id}" class="${Q.sv===x.id?'on':''}"><span>${x.n}<small>${x.min} นาที</small></span><em>${fmt(x.p)} ฿</em></button>`).join('');
+  $$('#qSv button').forEach(b=>b.onclick=()=>{Q.sv=b.dataset.id;renderNext()});
+  const days=[];let d=new Date(minDay);for(let i=0;i<60&&days.length<6;i++){if(slotsFor(d,'any').some(x=>x.free.length))days.push(new Date(d));d.setDate(d.getDate()+1)}
+  if(!Q.d||!days.some(x=>key(x)===key(Q.d)))Q.d=days[0];
+  $('#qMon').textContent=TM[Q.d.getMonth()]+' '+(Q.d.getFullYear()+543);
+  $('#qDays').innerHTML=days.map(x=>`<button type="button" data-k="${key(x)}" class="${key(x)===key(Q.d)?'on':''}"><small>${TD[x.getDay()]}</small><b>${x.getDate()}</b><small>${TMs[x.getMonth()]}</small></button>`).join('');
+  $$('#qDays button').forEach(b=>b.onclick=()=>{const [y,m,dd]=b.dataset.k.split('-').map(Number);Q.d=new Date(y,m-1,dd);Q.t=null;renderNext()});
+  const sl=slotsFor(Q.d,'any');if(Q.t&&!sl.find(x=>x.t===Q.t&&x.free.length))Q.t=null;
+  $('#qTimes').innerHTML=sl.map(x=>`<button type="button" data-t="${x.t}" class="${Q.t===x.t?'on':''}" ${x.free.length?'':'disabled'}>${x.t}</button>`).join('');
+  $$('#qTimes button:not(:disabled)').forEach(b=>b.onclick=()=>{Q.t=b.dataset.t;renderNext()});
+  const g=$('#qGo');g.disabled=!Q.t;g.textContent=Q.t?`จองคิว ${TD[Q.d.getDay()]} ${Q.d.getDate()} ${TMs[Q.d.getMonth()]} · ${Q.t} น.`:'เลือกเวลาก่อน';
+}
+$('#qGo').onclick=()=>{if(!Q.t)return;S.who='any';S.date=new Date(Q.d);S.time=Q.t;S.staff=slotsFor(S.date,'any').find(x=>x.t===S.time).free[0];vm=new Date(S.date.getFullYear(),S.date.getMonth(),1);pickSv(Q.sv);renderWho();renderCal();renderTimes();upd();$('#s4').scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>$('#fn').focus({preventScroll:true}),700);toast('เลือกคิวให้แล้ว กรอกชื่อและเบอร์เพื่อยืนยัน')};
+
+/* ticket */
+const nm=()=>{const v=$('#fn').value.trim();return v.length>=4};
+const ph=()=>/^0\d{1,2}-?\d{3}-?\d{4}$/.test($('#fp').value.trim());
+function price(){const s=SV.find(x=>x.id===S.sv);if(!s)return 0;const k=+$('#fx').value;return s.p+(k-1)*s.p*.8}
+function upd(){
+  const s=SV.find(x=>x.id===S.sv);
+  $('#tkS').textContent=s?s.n:'ยังไม่ได้เลือกบริการ';
+  $('#tkM').textContent=MODE[S.mode];
+  const w=S.who==='any'?(S.staff&&S.time?PP.find(p=>p.id===S.staff).n+' (จัดให้อัตโนมัติ)':'ใครก็ได้ที่ว่างก่อน'):PP.find(p=>p.id===S.who).n;
+  $('#tkW').textContent=w;
+  const dd=$('#tkD'),tt=$('#tkT');
+  dd.textContent=S.date?thDate(S.date,true):'เลือกในปฏิทิน';dd.classList.toggle('ph',!S.date);
+  tt.textContent=S.time?S.time+' น.':'—';tt.classList.toggle('ph',!S.time);
+  $('#tkL').textContent=s?s.min+' นาที':'—';
+  $('#tkP').textContent=s?(s.p?fmt(price())+' ฿':'ฟรี'):'0 ฿';
+  $('#tkF').textContent=+$('#fx').value>1&&s&&s.p?`${$('#fx').value} คน ลดคนที่ 2 เป็นต้นไป 20% · จ่ายหลังนัด`:'จ่ายหลังนัด ไม่ต้องมัดจำ';
+  const miss=[];if(!s)miss.push('บริการ');if(!S.date||!S.time)miss.push('วันเวลา');if(!nm())miss.push('ชื่อ');if(!ph())miss.push('เบอร์โทร');if(!$('#fc').checked)miss.push('ความยินยอม');
+  $('#confirm').disabled=miss.length>0;
+  $('#miss').textContent=miss.length?'ยังขาด: '+miss.join(' · '):'';
+  ['#s1','#s2','#s3','#s4'].forEach((id,i)=>$(id).classList.toggle('done',[!!s,true,!!(S.date&&S.time),nm()&&ph()&&$('#fc').checked][i]));
+}
+['#fn','#fp','#fl','#fm'].forEach(i=>$(i).addEventListener('input',upd));$('#fx').onchange=upd;$('#fc').onchange=upd;
+$('#fp').addEventListener('blur',()=>$('#fp').classList.toggle('err',$('#fp').value&&!ph()));
+
+let last=null;
+$('#confirm').onclick=()=>{
+  const s=SV.find(x=>x.id===S.sv);const staff=S.who==='any'?S.staff:S.who;const P=PP.find(p=>p.id===staff);
+  booked.add(key(S.date)+S.time+staff);
+  const code='LDY-2570-'+String(1000+Math.floor(Math.random()*9000));
+  last={s,P,date:new Date(S.date),time:S.time,code,mode:S.mode};
+  $('#okH').textContent=`นัด${s.n} ${thDate(S.date,true)} ${S.time} น.`;
+  $('#okC').textContent=`รหัสนัด ${code} · ${MODE[S.mode]} · กับ${P.n}`;
+  $('#okB').innerHTML=s.bring.map(b=>`<li><svg class="i" viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>${b}</li>`).join('');
+  const n=$('#fn').value.trim(),k=$('#fx').value,note=$('#fm').value.trim(),line=$('#fl').value.trim();
+  $('#lineMsg').textContent=`[นัดใหม่] ${code}\n${s.n} (${s.f})\n${thDate(S.date,true)} ${S.time} น. · ${s.min} นาที\nรูปแบบ: ${MODE[S.mode]}\nที่ปรึกษา: ${P.n}\nลูกค้า: ${n} · ${$('#fp').value.trim()}${line?'\nLINE: '+line:''}\nจำนวน: ${k} คน · ค่าบริการ ${s.p?fmt(price())+' บาท':'ฟรี'}${note?'\nหมายเหตุ: '+note:''}`;
+  const t=new Date();$('#lineT').textContent='ส่งเมื่อ '+t.toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'})+' น.';
+  $('#bkForm').style.display='none';$('#ok').classList.add('on');$('#ok').scrollIntoView({behavior:'smooth',block:'start'});
+  renderNext();
+};
+$('#again').onclick=()=>{S.date=null;S.time=null;S.staff=null;['#fn','#fp','#fl','#fm'].forEach(i=>$(i).value='');$('#fc').checked=false;$('#ok').classList.remove('on');$('#bkForm').style.display='';renderCal();renderTimes();upd();$('#book').scrollIntoView({behavior:'smooth'})};
+$('#ics').onclick=()=>{if(!last)return;const d=last.date,[hh,mm]=last.time.split(':').map(Number);const p=n=>String(n).padStart(2,'0');
+  const st=`${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}T${p(hh)}${p(mm)}00`;const e=new Date(d);e.setHours(hh,mm+last.s.min);
+  const en=`${e.getFullYear()}${p(e.getMonth()+1)}${p(e.getDate())}T${p(e.getHours())}${p(e.getMinutes())}00`;
+  const ics=`BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//demo//th\r\nBEGIN:VEVENT\r\nUID:${last.code}@demo\r\nDTSTART:${st}\r\nDTEND:${en}\r\nSUMMARY:นัด${last.s.n} (ตัวอย่าง)\r\nDESCRIPTION:รหัสนัด ${last.code}\r\nEND:VEVENT\r\nEND:VCALENDAR`;
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download=last.code+'.ics';a.click();toast('ดาวน์โหลดไฟล์นัดลงปฏิทินแล้ว')};
+
+/* team */
+$('#tm').innerHTML=PP.slice(1).map(p=>{const nf=(()=>{let d=new Date(minDay);for(let i=0;i<40;i++){const s=slotsFor(d,p.id).filter(x=>x.free.length);if(s.length)return {d:new Date(d),t:s[0].t};d.setDate(d.getDate()+1)}})();
+  return `<article><span class="av" style="background:${p.c}">${p.ini}</span><h3>${p.n}</h3><p class="rl">${p.r}</p><p>${p.p}</p><ul>${p.tags.map(t=>`<li>${t}</li>`).join('')}</ul><p class="nx"><svg class="i" viewBox="0 0 24 24" style="width:16px;height:16px"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>ว่างถัดไป ${thDate(nf.d)} ${nf.t} · <button type="button" data-who="${p.id}">จองกับ${p.n}</button></p></article>`}).join('');
+$$('[data-who]').forEach(b=>b.onclick=()=>{S.who=b.dataset.who;const P=PP.find(p=>p.id===S.who);if(S.sv&&!P.sv.includes(S.sv))S.sv=null;$$('.sv').forEach(x=>x.classList.toggle('on',x.dataset.id===S.sv));S.date=null;S.time=null;renderWho();renderCal();renderTimes();upd();$('#book').scrollIntoView({behavior:'smooth'})});
+
+/* estimator */
+const E={type:'sal',kid:0,par:0};
+const BR=[[150000,0],[300000,.05],[500000,.10],[750000,.15],[1000000,.20],[2000000,.25],[5000000,.30],[Infinity,.35]];
+function calcTax(n){let t=0,prev=0,idx=0;for(let i=0;i<BR.length;i++){const [cap,r]=BR[i];if(n>prev){t+=(Math.min(n,cap)-prev)*r;idx=i}prev=cap}return {t,idx}}
+$$('#itype button').forEach(b=>b.onclick=()=>{E.type=b.dataset.v;$$('#itype button').forEach(x=>x.classList.toggle('on',x===b));est()});
+$$('.stp').forEach(s=>s.querySelectorAll('button').forEach(b=>b.onclick=()=>{const k=s.dataset.t;E[k]=Math.max(0,Math.min(k==='par'?4:3,E[k]+ +b.dataset.d));s.querySelector('b').textContent=E[k];est()}));
+['#inc','#ins','#fund'].forEach(i=>$(i).addEventListener('input',est));
+function est(){
+  const inc=+$('#inc').value,ins=+$('#ins').value,fund=+$('#fund').value;
+  $('#incO').textContent=fmt(inc)+' ฿';$('#insO').textContent=fmt(ins)+' ฿';$('#fundO').textContent=fmt(fund)+' ฿';
+  const exp=E.type==='shop'?inc*.6:Math.min(inc*.5,100000);
+  const fundOk=Math.min(fund,inc*.3,300000);
+  const ded=60000+(E.type==='sal'?9000:0)+ins+fundOk+E.kid*30000+E.par*30000;
+  const net=Math.max(0,inc-exp-ded);
+  const {t,idx}=calcTax(net);
+  $('#tax').innerHTML=fmt(t)+' <small>บาท</small>';
+  $('#eff').textContent=`อัตราภาษีเฉลี่ย ${(inc?t/inc*100:0).toFixed(1)}% ของรายได้ · อยู่ขั้น ${BR[idx][1]*100}%`;
+  $('#l1').textContent=fmt(inc)+' ฿';$('#l2').textContent='−'+fmt(exp)+' ฿';$('#l3').textContent='−'+fmt(ded)+' ฿';$('#l4').textContent=fmt(net)+' ฿';
+  $('#bars').innerHTML=BR.map((b,i)=>`<i class="${i<idx?'on':i===idx?'cur':''}"></i>`).join('');
+  let tip;
+  if(t===0)tip='เงินได้สุทธิอยู่ในขั้นยกเว้น แต่ถ้ามีหัก ณ ที่จ่ายไว้ ยื่นแบบแล้วขอคืนได้ทั้งหมด';
+  else{const room=Math.min(inc*.3,300000)-fundOk;const r=BR[idx][1];
+    tip=room>0?`ถ้าซื้อกองทุนลดหย่อนเพิ่มอีก ${fmt(Math.min(room,50000))} บาท ประหยัดภาษีได้ราว ${fmt(Math.min(room,50000)*r)} บาท`:`ใช้สิทธิกองทุนเต็มแล้ว ลองเช็คดอกเบี้ยบ้าน ประกันสุขภาพพ่อแม่ และเงินบริจาคที่ยังไม่ได้ใส่`;}
+  $('#tipT').textContent=tip;
+}
+$('#toPlan').addEventListener('click',()=>{pickSv('plan');$('#fm').value=`ลองคำนวณในเว็บ: รายได้ ${fmt(+$('#inc').value)} บาท ภาษีประมาณ ${$('#tax').textContent.replace(/\s*บาท/,'')} บาท อยากวางแผนลดหย่อน`;upd()});
+
+/* countdown */
+function cd(){const ms=new Date(2027,2,31,23,59,59)-new Date();const v=Math.max(0,ms);const d=Math.floor(v/864e5),h=Math.floor(v%864e5/36e5),m=Math.floor(v%36e5/6e4);
+  $('#cd [data-k=d]').textContent=d;$('#cd [data-k=h]').textContent=h;$('#cd [data-k=m]').textContent=m}
+cd();setInterval(cd,30000);
+
+/* reveal + mobile bar */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+$$('.rev').forEach(e=>io.observe(e));
+const mb=$('#mbar');addEventListener('scroll',()=>{const b=$('#book').getBoundingClientRect();mb.classList.toggle('on',scrollY>600&&!(b.top<innerHeight&&b.bottom>0))},{passive:true});
+
+renderWho();renderCal();renderTimes();renderNext();est();upd();
+</script>
+</body>
+</html>

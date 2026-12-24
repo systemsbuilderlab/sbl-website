@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GRAENG Gym &amp; Studio · แกร่ง ยิม แอนด์ สตูดิโอ</title>
+<meta name="claude:search" content="เว็บไซต์ยิมและสตูดิโอออกกำลังกาย 2 สาขา โทนดำตัดเขียวมะนาว วิดีโอเต็มจอ ตัวหนังสือกว้างหนา โมเสกคลาส ตารางคลาสรายวันแยกสาขาพร้อมจองที่นั่ง แพ็กเกจสมาชิก โค้ช และฟอร์มทดลองฟรี">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#121212;--ink2:#1d1d1d;--paper:#f3f2ee;--white:#ffffff;--lime:#ffd21f;--lime2:#e6b800;--mute:#6b6f69;--line:#e1dfd8;--dl:#2e2e2e}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.7 "Prompt",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.15;font-weight:600}
+p{margin:0 0 12px}
+a{color:inherit}
+img,video{display:block;max-width:100%;height:auto}
+button,input,select{font:inherit;color:inherit}
+.in{max-width:1240px;margin:0 auto}
+.band{padding:clamp(64px,8vw,112px) max(4vw,16px)}
+.wide{font-family:"Archivo",sans-serif;font-stretch:125%;font-weight:900;text-transform:uppercase;letter-spacing:-.01em}
+.eb{display:inline-flex;align-items:center;gap:10px;font-family:"Archivo",sans-serif;font-stretch:112%;font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:14px}
+.eb::before{content:"";width:22px;height:3px;background:currentColor}
+h2{font-size:clamp(30px,4vw,50px)}
+h2 .wide{display:block;font-size:.62em;color:var(--mute);margin-bottom:8px;letter-spacing:0}
+.sub{color:var(--mute);max-width:36em;font-size:18px}
+
+.demo{position:relative;z-index:70;background:#000000;color:#bfc2bb;font-size:13px;text-align:center;padding:6px 16px;height:32px;line-height:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.demo b{color:#ffffff;font-weight:500}
+
+nav{position:sticky;top:0;z-index:50;background:var(--ink);color:#ffffff;padding:0 max(4vw,16px)}
+nav .in{display:flex;align-items:center;gap:36px;height:72px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;line-height:1}
+.logo i{width:34px;height:34px;background:var(--lime);display:grid;place-items:center;color:var(--ink);transform:skewX(-10deg)}
+.logo i svg{width:20px;height:20px;transform:skewX(10deg)}
+.logo b{font-family:"Archivo",sans-serif;font-stretch:125%;font-weight:900;font-size:22px;letter-spacing:.02em}
+.logo small{display:block;font-size:11px;color:#a5a9a2;letter-spacing:.06em;margin-top:3px}
+nav .links{display:flex;gap:26px;font-size:15px;margin-left:auto}
+nav .links a{text-decoration:none;color:#dad9d4}
+nav .links a:hover{color:var(--lime)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:10px 24px;font-weight:600;font-size:16px;text-decoration:none;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;transition:background .2s,color .2s,transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--lime2);outline-offset:3px}
+.btn.lime{background:var(--lime);border-color:var(--lime);color:var(--ink)}
+.btn.dark{background:var(--ink);color:#ffffff}
+.btn.ghost{border-color:rgba(255,255,255,.6);color:#ffffff}
+.btn.ghost:hover{background:#ffffff;color:var(--ink)}
+.btn svg{width:18px;height:18px}
+.btn.sm{min-height:40px;padding:6px 16px;font-size:15px}
+
+/* hero */
+.hero{position:relative;min-height:min(88vh,820px);display:grid;align-content:end;color:#ffffff;isolation:isolate;padding:120px max(4vw,16px) 0;background:#000000}
+.hero video,.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;opacity:.62}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(0,0,0,.88),rgba(0,0,0,.15) 60%),linear-gradient(90deg,rgba(0,0,0,.6),transparent 60%)}
+.hero .eb{color:var(--lime)}
+.hero h1{font-size:clamp(46px,8.6vw,128px);line-height:.92;margin-bottom:22px}
+.hero h1 span{display:block;color:var(--lime)}
+.hero .th{font-size:clamp(20px,2.2vw,28px);font-weight:500;max-width:30em;margin-bottom:8px}
+.hero p.sub{color:#d6d1bb;margin-bottom:28px}
+.hero .btns{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:56px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid rgba(255,255,255,.2)}
+.stats div{padding:20px 18px 24px 0}
+.stats div+div{padding-left:22px;border-left:1px solid rgba(255,255,255,.2)}
+.stats b{display:block;font-family:"Archivo",sans-serif;font-stretch:125%;font-weight:800;font-size:clamp(26px,3vw,38px);line-height:1.1}
+.stats span{font-size:14px;color:#b3b7af}
+
+.marq{background:var(--lime);overflow:hidden;white-space:nowrap;border-block:2px solid var(--ink)}
+.marq div{display:inline-flex;gap:40px;padding:14px 0;animation:mq 28s linear infinite;font-family:"Archivo",sans-serif;font-stretch:125%;font-weight:900;font-size:22px}
+.marq span::after{content:"✕";margin-left:40px;font-size:14px;vertical-align:middle}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* programs mosaic */
+.mos{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:250px;gap:14px;margin-top:44px}
+.tile{text-decoration:none;position:relative;overflow:hidden;background:var(--ink);color:#ffffff;display:flex;flex-direction:column;justify-content:flex-end;padding:22px;isolation:isolate}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .6s}
+.tile:hover img{transform:scale(1.05)}
+.tile::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(0,0,0,.82),rgba(0,0,0,0) 62%)}
+.tile.t1{grid-column:span 2;grid-row:span 2}
+.tile.t2{grid-column:span 2}
+.tile h3{font-size:24px;font-family:"Archivo",sans-serif;font-stretch:118%;font-weight:800;text-transform:uppercase}
+.tile.t1 h3{font-size:38px}
+.tile p{margin:4px 0 0;font-size:15px;color:#d8d7d1;max-width:30em}
+.tile .kv{display:flex;gap:14px;margin-top:10px;font-size:13px;color:#eae9e4;flex-wrap:wrap}
+.int{display:inline-flex;gap:3px;align-items:center}
+.int i{width:14px;height:6px;background:rgba(255,255,255,.3);transform:skewX(-15deg)}
+.int i.on{background:var(--lime)}
+.tile.txt{background:var(--lime);color:var(--ink);justify-content:space-between}
+.tile.txt::after{display:none}
+.tile.txt b{font-family:"Archivo",sans-serif;font-stretch:125%;font-weight:900;font-size:64px;line-height:1}
+.tile.txt p{color:var(--ink)}
+
+/* schedule */
+.sched{background:var(--white);border-block:1px solid var(--line)}
+.sch-top{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.seg{display:inline-flex;border:2px solid var(--ink);padding:3px;background:var(--paper)}
+.seg button{border:0;background:transparent;padding:8px 20px;cursor:pointer;font-weight:500;font-size:15px}
+.seg button[aria-pressed=true]{background:var(--ink);color:#ffffff}
+.dayt{display:grid;grid-template-columns:repeat(7,1fr);margin-top:34px;border:1px solid var(--line)}
+.dayt button{border:0;border-right:1px solid var(--line);background:var(--paper);padding:12px 6px;cursor:pointer;line-height:1.25}
+.dayt button:last-child{border-right:0}
+.dayt button small{display:block;font-size:13px;color:var(--mute)}
+.dayt button b{font-family:"Archivo",sans-serif;font-stretch:118%;font-weight:800;font-size:22px}
+.dayt button[aria-pressed=true]{background:var(--ink);color:#ffffff}
+.dayt button[aria-pressed=true] small{color:var(--lime)}
+.fil{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 8px}
+.fil button{border:1px solid var(--line);background:#ffffff;padding:5px 14px;cursor:pointer;font-size:14px;border-radius:99px}
+.fil button[aria-pressed=true]{background:var(--lime);border-color:var(--ink)}
+.cl{display:grid;grid-template-columns:110px 1.5fr 1fr 1fr 150px 132px;align-items:center;gap:16px;padding:16px 4px;border-bottom:1px solid var(--line)}
+.cl .tm{font-family:"Archivo",sans-serif;font-stretch:112%;font-weight:800;font-size:22px;line-height:1.1}
+.cl .tm small{display:block;font-family:"Prompt";font-weight:400;font-size:13px;color:var(--mute)}
+.cl h3{font-size:18px;font-weight:600}
+.tag{display:inline-block;font-size:12px;padding:1px 9px;border-radius:99px;margin-left:6px;vertical-align:2px;font-weight:500}
+.tg-s{background:#ebeae4}.tg-h{background:#efede4}.tg-y{background:#ece9df}.tg-m{background:#f5efd7}.tg-r{background:#dde7f0}
+.cl .co{font-size:15px;display:flex;align-items:center;gap:10px}
+.av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#ffffff;font-size:14px;font-weight:600;flex:none}
+.cl .lv{font-size:14px;color:var(--mute)}
+.cap small{display:block;font-size:13px;color:var(--mute)}
+.bar{height:6px;background:#ebeae4;margin-top:4px}
+.bar i{display:block;height:100%;background:var(--ink)}
+.bar i.hot{background:#e2bd2b}
+.cl .btn{width:100%}
+.cl .btn[disabled]{opacity:.45;cursor:not-allowed;transform:none}
+.cl .btn.done{background:var(--lime);border-color:var(--lime)}
+.empty{padding:30px 0;color:var(--mute)}
+
+/* membership */
+.mem-top{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
+.plans{display:grid;grid-template-columns:1fr 1.12fr 1fr;margin-top:44px;align-items:stretch}
+.plan{background:#ffffff;border:2px solid var(--ink);padding:30px 28px;display:flex;flex-direction:column}
+.plan+.plan{border-left:0}
+.plan.hl{background:var(--ink);color:#ffffff;transform:translateY(-14px);border-color:var(--ink);box-shadow:0 14px 0 var(--lime)}
+.plan .nm{font-family:"Archivo",sans-serif;font-stretch:125%;font-weight:900;font-size:22px;text-transform:uppercase}
+.plan .badge{align-self:flex-start;background:var(--lime);color:var(--ink);font-size:12px;font-weight:600;padding:2px 10px;margin-bottom:12px}
+.plan .pr{font-family:"Archivo",sans-serif;font-stretch:118%;font-weight:800;font-size:50px;line-height:1;margin:16px 0 4px}
+.plan .pr small{font-family:"Prompt";font-weight:400;font-size:16px;color:var(--mute);margin-left:6px}
+.plan.hl .pr small,.plan.hl .was{color:#a5a9a2}
+.plan .was{font-size:14px;color:var(--mute);min-height:1.5em}
+.plan ul{list-style:none;padding:0;margin:20px 0 26px;flex:1}
+.plan li{display:grid;grid-template-columns:22px 1fr;gap:10px;padding:7px 0;font-size:15px;border-bottom:1px dashed var(--line)}
+.plan.hl li{border-color:var(--dl)}
+.plan li svg{width:18px;height:18px;margin-top:4px;color:var(--lime2)}
+.plan li.no{color:#a5a9a2}
+.plan li.no svg{color:#d0c9b0}
+.plan.hl .btn{border-color:var(--lime)}
+.extra{display:flex;flex-wrap:wrap;gap:12px 36px;margin-top:34px;padding:18px 22px;border:1px dashed #a5a9a2;font-size:15px}
+.extra b{font-weight:600}
+
+/* coaches */
+.coach{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:40px;border-top:2px solid var(--ink)}
+.cc{padding:24px 24px 24px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:58px 1fr;gap:4px 16px}
+.cc:not(:nth-child(3n+1)){padding-left:24px;border-left:1px solid var(--line)}
+.cc .av{width:58px;height:58px;font-size:20px;grid-row:span 3}
+.cc h3{font-size:19px}
+.cc .rl{font-size:14px;color:var(--mute)}
+.cc .sk{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.cc .sk span{font-size:12px;border:1px solid var(--line);padding:1px 8px}
+
+/* branches */
+.br{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:40px}
+.bc{background:#ffffff;border:1px solid var(--line)}
+.bc img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.bc .tx{padding:26px 26px 28px}
+.bc h3{font-size:26px;display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap}
+.bc h3 small{font-size:14px;font-weight:400;color:var(--mute)}
+.bc dl{display:grid;grid-template-columns:110px 1fr;gap:6px 14px;font-size:15px;margin:16px 0 18px}
+.bc dt{color:var(--mute)}
+.bc dd{margin:0}
+.fac{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.fac span{display:inline-flex;align-items:center;gap:6px;font-size:13px;background:var(--paper);padding:4px 10px}
+.fac svg{width:15px;height:15px}
+
+/* reviews + faq */
+.rf .in{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,6vw,90px)}
+.rv{border-left:4px solid var(--lime);padding:6px 0 6px 20px;margin-top:26px}
+.rv p{font-size:17px;margin-bottom:10px}
+.rv .who{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--mute)}
+.rv .who b{color:var(--ink);font-weight:600}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;padding:18px 36px 18px 0;font-weight:500;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:4px;top:12px;font-family:"Archivo";font-weight:800;font-size:26px}
+details[open] summary::after{content:"–"}
+details p{color:var(--mute);font-size:16px;padding-bottom:12px}
+
+/* trial */
+.trial{background:var(--lime)}
+.trial .in{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,80px);align-items:center}
+.trial h2{font-size:clamp(36px,5vw,64px)}
+.tf{background:var(--ink);color:#ffffff;padding:30px}
+.tf .g{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fld{display:block;margin-bottom:12px}
+.fld span{display:block;font-size:13px;color:#a5a9a2;margin-bottom:4px}
+.fld input,.fld select{width:100%;background:var(--ink2);border:1px solid #3a3f3b;color:#ffffff;padding:12px;font-size:16px;border-radius:0}
+.tf .btn{width:100%;margin-top:6px}
+.err{color:#fce27d;font-size:14px;min-height:1.2em;margin-top:8px}
+.okbox{display:none;margin-top:14px;background:#ffffff;color:var(--ink);padding:16px;font-size:15px}
+.okbox.show{display:block}
+.okbox b{color:#c99700}
+.lm{margin-top:8px;background:#f6f3e9;border-left:3px solid #e6d8a1;padding:10px 12px;white-space:pre-line;font-size:14px;line-height:1.65}
+
+/* modal */
+dialog{border:0;padding:0;width:min(520px,calc(100vw - 24px));max-height:calc(100dvh - 24px);background:#ffffff;color:var(--ink)}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+.md-h{background:var(--ink);color:#ffffff;padding:22px 26px;position:relative}
+.md-h small{color:var(--lime);font-size:13px;letter-spacing:.06em}
+.md-h h3{font-size:24px;margin-top:4px}
+.md-h p{margin:6px 0 0;color:#d6d1bb;font-size:15px}
+.md-x{position:absolute;right:12px;top:12px;width:40px;height:40px;border:0;background:transparent;color:#ffffff;cursor:pointer;font-size:26px;line-height:1}
+.md-b{padding:22px 26px 26px}
+.md-b .fld span{color:var(--mute)}
+.md-b .fld input,.md-b .fld select{background:var(--paper);border-color:var(--line);color:var(--ink)}
+.opt{display:grid;gap:8px;margin-bottom:14px}
+.opt label{display:grid;grid-template-columns:22px 1fr auto;gap:10px;align-items:center;border:1px solid var(--line);padding:10px 14px;cursor:pointer;font-size:15px}
+.opt label:has(input:checked){border-color:var(--ink);background:#fff8d6}
+.opt input{accent-color:var(--ink)}
+.opt em{font-style:normal;font-weight:600}
+.md-b .okbox{border:1px solid var(--line)}
+
+footer{background:var(--ink);color:#a5a9a2;padding:46px max(4vw,16px);font-size:14px}
+footer .in{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+footer .logo{color:#ffffff}
+.mbar{display:none}
+
+@media(max-width:1060px){
+  nav .links{display:none}
+  nav .in{justify-content:space-between}
+  .mos{grid-template-columns:1fr 1fr;grid-auto-rows:220px}
+  .cl{grid-template-columns:90px 1fr 120px;grid-template-areas:"t n b" "t c b"}
+  .cl .tm{grid-area:t}.cl .nm{grid-area:n}.cl .co{grid-area:c}.cl .lv{display:none}.cl .cap{display:none}.cl .act{grid-area:b}
+  .coach{grid-template-columns:1fr 1fr}
+  .cc,.cc:not(:nth-child(3n+1)){padding:22px 18px 22px 0;border-left:0}
+  .cc:nth-child(2n){padding-left:18px;border-left:1px solid var(--line)}
+}
+@media(max-width:760px){
+  body{font-size:16px}
+  .demo{font-size:12px}
+  nav .in{height:62px}
+  nav .btn{min-height:40px;padding:6px 14px;font-size:14px}
+  .logo b{font-size:18px}.logo small{display:none}
+  .hero{padding-top:200px}
+  .stats{grid-template-columns:1fr 1fr}
+  .stats div:nth-child(3){padding-left:0;border-left:0}
+  .stats div:nth-child(n+3){border-top:1px solid rgba(255,255,255,.2)}
+  .marq div{font-size:17px}
+  .mos{grid-template-columns:1fr;grid-auto-rows:auto}
+  .tile{min-height:220px}
+  .tile.t1,.tile.t2{grid-column:auto;grid-row:auto}
+  .tile.t1{min-height:320px}
+  .tile.t1 h3{font-size:28px}
+  .tile.txt b{font-size:48px}
+  .dayt{grid-template-columns:repeat(7,64px);overflow-x:auto}
+  .cl{grid-template-columns:70px 1fr;grid-template-areas:"t n" "t c" "b b";gap:6px 14px}
+  .cl .tm{font-size:19px}
+  .plans{grid-template-columns:1fr;gap:16px}
+  .plan+.plan{border-left:2px solid var(--ink)}
+  .plan.hl{transform:none;box-shadow:8px 8px 0 var(--lime)}
+  .coach{grid-template-columns:1fr}
+  .cc:nth-child(2n){padding-left:0;border-left:0}
+  .br,.rf .in,.trial .in{grid-template-columns:1fr}
+  .bc dl{grid-template-columns:96px 1fr}
+  .tf{padding:22px}
+  .tf .g{grid-template-columns:1fr}
+  footer{padding-bottom:96px}
+  .mbar{display:grid;grid-template-columns:1fr 1fr;position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--ink)}
+  .mbar a{display:flex;align-items:center;justify-content:center;height:58px;text-decoration:none;color:#ffffff;font-weight:600}
+  .mbar a.l{background:var(--lime);color:var(--ink)}
+}
+</style>
+</head>
+<body>
+<div class="demo">เว็บไซต์ตัวอย่างโดย <b>ทีม SBL</b> · ข้อมูลสมมติ · จองคลาสทดลองกดได้ แต่ไม่มีการส่งจริง</div>
+
+<nav aria-label="เมนูหลัก"><div class="in">
+  <a class="logo" href="#top" aria-label="GRAENG Gym and Studio หน้าแรก"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"><path d="M3 9v6M7 6v12M17 6v12M21 9v6M7 12h10"/></svg></i><span><b>GRAENG</b><small>แกร่ง ยิม แอนด์ สตูดิโอ</small></span></a>
+  <div class="links"><a href="#programs">คลาส</a><a href="#schedule">ตารางคลาส</a><a href="#membership">สมาชิก</a><a href="#coaches">โค้ช</a><a href="#branches">2 สาขา</a></div>
+  <a class="btn lime sm" href="#trial">ทดลองฟรี 1 วัน</a>
+</div></nav>
+
+<header class="hero" id="top">
+  <!-- pexels video 5319998 -->
+  <video autoplay muted loop playsinline poster="img/hero-poster.jpg" aria-hidden="true"><source src="img/hero.mp4" type="video/mp4"></video>
+  <div class="in" style="width:100%">
+    <span class="eb">สามย่าน · อ่อนนุช · เปิด 06:00–23:00</span>
+    <h1 class="wide">Lift. Sweat.<span>Repeat.</span></h1>
+    <p class="th">ยิมที่มีโค้ชคุมทุกคลาส ทั้งเวท มวยไทย โยคะ และ HIIT</p>
+    <p class="sub">สมาชิก All Access ใช้ได้ทั้ง 2 สาขา จองที่นั่งคลาสล่วงหน้า 7 วันจากในเว็บ ไม่ต้องแย่งกันหน้าห้อง</p>
+    <div class="btns"><a class="btn lime" href="#schedule">ดูตารางคลาสวันนี้</a><a class="btn ghost" href="#membership">ดูราคาสมาชิก</a></div>
+    <div class="stats">
+      <div><b>2</b><span>สาขา รวม 1,850 ตร.ม.</span></div>
+      <div><b>59</b><span>คลาสต่อสัปดาห์</span></div>
+      <div><b>12</b><span>โค้ชประจำ มีใบรับรอง</span></div>
+      <div><b>3,400+</b><span>สมาชิกที่ยังเล่นอยู่</span></div>
+    </div>
+  </div>
+</header>
+
+<div class="marq" aria-hidden="true"><div><span>Strength</span><span>Muay Thai</span><span>HIIT</span><span>Yoga Flow</span><span>Mobility</span><span>Kettlebell</span><span>Strength</span><span>Muay Thai</span><span>HIIT</span><span>Yoga Flow</span><span>Mobility</span><span>Kettlebell</span></div></div>
+
+<section class="band" id="programs"><div class="in">
+  <span class="eb">Programs</span>
+  <h2>เลือกแบบที่ใช่ แล้วเริ่มวันนี้</h2>
+  <div class="mos">
+    <a class="tile t1" href="#schedule" data-type="s">
+      <!-- pexels 6550844 --><img src="img/strength.jpg" alt="ผู้ชายยกดัมเบลหน้ากระจกในโซนเวท" width="1200" height="800" loading="lazy">
+      <h3>Strength Zone</h3>
+      <p>แร็กสควอท 8 ตัว แพลตฟอร์มเดดลิฟต์ 4 จุด ดัมเบลถึง 50 กก. โค้ชเดินตรวจฟอร์มทุกชั่วโมง</p>
+      <div class="kv"><span class="int"><i class="on"></i><i class="on"></i><i class="on"></i></span><span>คลาส Barbell 101 สำหรับมือใหม่ทุกวันเสาร์</span></div>
+    </a>
+    <a class="tile t2" href="#schedule" data-type="m">
+      <!-- pexels 40608839 --><img src="img/muaythai.jpg" alt="ซ้อมมวยไทย เตะและรับลูกเตะบนเบาะ" width="1200" height="960" loading="lazy" style="object-position:50% 35%">
+      <h3>Muay Thai</h3>
+      <p>ครูมวยอดีตนักชก สอนจากพื้นฐาน มีนวมและผ้าพันมือให้ยืม</p>
+      <div class="kv"><span class="int"><i class="on"></i><i class="on"></i><i class="on"></i></span><span>60 นาที</span></div>
+    </a>
+    <a class="tile" href="#schedule" data-type="y">
+      <!-- pexels 18087427 --><img src="img/yoga.jpg" alt="คลาสโยคะ ท่าสุนัขก้มหน้าบนเสื่อ" width="1200" height="800" loading="lazy">
+      <h3>Yoga Flow</h3>
+      <div class="kv"><span class="int"><i class="on"></i><i></i><i></i></span><span>60 นาที</span></div>
+    </a>
+    <a class="tile" href="#schedule" data-type="h">
+      <!-- pexels 3768696 --><img src="img/hiit.jpg" alt="คลาส HIIT ยกดัมเบลเป็นกลุ่ม" width="1200" height="800" loading="lazy" style="object-position:70% 40%">
+      <h3>HIIT 45</h3>
+      <div class="kv"><span class="int"><i class="on"></i><i class="on"></i><i class="on"></i></span><span>45 นาที</span></div>
+    </a>
+    <div class="tile txt">
+      <b>59</b>
+      <p><strong>คลาสต่อสัปดาห์ รวมในค่าสมาชิก All Access</strong><br>จองได้ล่วงหน้า 7 วัน ยกเลิกก่อน 2 ชม. ไม่เสียสิทธิ์</p>
+    </div>
+    <a class="tile" href="#schedule" data-type="s">
+      <!-- pexels 3775606 --><img src="img/kettlebell.jpg" alt="ผู้หญิงย่อตัวจับเคตเทิลเบลสองลูก" width="1200" height="800" loading="lazy">
+      <h3>Kettlebell</h3>
+      <div class="kv"><span class="int"><i class="on"></i><i class="on"></i><i></i></span><span>45 นาที</span></div>
+    </a>
+    <a class="tile t2" href="#branches" data-type="r">
+      <!-- pexels 25084818 --><img src="img/sauna.jpg" alt="ห้องซาวน่าไม้" width="1200" height="800" loading="lazy">
+      <h3>Recovery</h3>
+      <p>ซาวน่า อ่างน้ำเย็น 10 องศา และโซนยืดเหยียด (สาขาสามย่าน)</p>
+    </a>
+  </div>
+</div></section>
+
+<section class="band sched" id="schedule"><div class="in">
+  <div class="sch-top">
+    <div><span class="eb">Class Schedule</span><h2>ตารางคลาสและจองที่นั่ง</h2></div>
+    <div class="seg" role="group" aria-label="เลือกสาขา" id="brSeg"><button type="button" data-b="sy" aria-pressed="true">สาขาสามย่าน</button><button type="button" data-b="on" aria-pressed="false">สาขาอ่อนนุช</button></div>
+  </div>
+  <div class="dayt" id="dayt" role="group" aria-label="เลือกวัน"></div>
+  <div class="fil" id="fil" role="group" aria-label="กรองประเภทคลาส"></div>
+  <div id="list" aria-live="polite"></div>
+  <p style="font-size:14px;color:var(--mute);margin-top:16px">ที่นั่งในตารางเป็นตัวอย่าง · มาก่อนเริ่มคลาส 10 นาที · ถ้าไม่มาโดยไม่ยกเลิก 2 ครั้งใน 1 เดือน จะจองล่วงหน้าได้ 2 วันแทน 7 วัน</p>
+</div></section>
+
+<section class="band" id="membership"><div class="in">
+  <div class="mem-top">
+    <div><span class="eb">Membership</span><h2>ราคาสมาชิก</h2><p class="sub" style="margin-top:10px">ไม่มีค่าแรกเข้าถึง 31 ม.ค. 2570 · พักสมาชิกได้ปีละ 2 เดือนไม่เสียเงิน</p></div>
+    <div class="seg" role="group" aria-label="ระยะสัญญา" id="termSeg"><button type="button" data-t="m" aria-pressed="false">รายเดือน</button><button type="button" data-t="y" aria-pressed="true">สัญญา 12 เดือน</button></div>
+  </div>
+  <div class="plans" id="plans"></div>
+  <div class="extra"><span><b>Day Pass</b> 350 บาท / วัน</span><span><b>บัตร 10 คลาส</b> 2,900 บาท ใช้ได้ 3 เดือน</span><span><b>นักศึกษา</b> ลด 20% แสดงบัตรนักศึกษา</span><span><b>เทรนเนอร์ส่วนตัว</b> เริ่ม 900 บาท / ชม.</span></div>
+</div></section>
+
+<section class="band" id="coaches" style="background:#ffffff;border-top:1px solid var(--line)"><div class="in">
+  <span class="eb">Coaches</span>
+  <h2>โค้ชของเรา</h2>
+  <div class="coach" id="coachList"></div>
+</div></section>
+
+<section class="band" id="branches"><div class="in">
+  <span class="eb">2 Locations</span>
+  <h2>2 สาขา ใช้ได้ทั้งคู่กับ All Access</h2>
+  <div class="br">
+    <article class="bc">
+      <!-- pexels 40371837 --><img src="img/floor.jpg" alt="โซนม้านั่งและดัมเบลเรียงยาวหน้ากระจก" width="1200" height="801" loading="lazy">
+      <div class="tx">
+        <h3>สาขาสามย่าน <small>สาขาแรก · เปิดปี 2563</small></h3>
+        <dl><dt>ที่ตั้ง</dt><dd>ชั้น 3 อาคารสำนักงานย่านสามย่าน (ที่อยู่สมมติ) เดินจาก MRT 3 นาที</dd><dt>พื้นที่</dt><dd>1,100 ตร.ม. · สตูดิโอ 2 ห้อง · เวทีมวย 1</dd><dt>เวลา</dt><dd>จ.-ศ. 06:00–23:00 · ส.-อา. 08:00–21:00</dd></dl>
+        <div class="fac"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 20V8l7-4 7 4v12"/><path d="M9 20v-6h6v6"/></svg>ซาวน่า + อ่างน้ำเย็น</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M12 8v8M9 11h6"/></svg>ล็อกเกอร์ 220 ตู้</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M8 14v-4h3a2 2 0 0 1 0 4H8"/></svg>จอดรถฟรี 2 ชม.</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12h16M12 4v16"/></svg>ผ้าเช็ดตัวฟรี</span></div>
+        <a class="btn sm" href="https://maps.google.com/" target="_blank" rel="noopener">ดูแผนที่</a>
+      </div>
+    </article>
+    <article class="bc">
+      <!-- pexels 40371848 --><img src="img/floor2.jpg" alt="โซนเครื่องเวทและแร็กดัมเบลหน้ากระจก" width="1200" height="801" loading="lazy">
+      <div class="tx">
+        <h3>สาขาอ่อนนุช <small>เปิดปี 2568</small></h3>
+        <dl><dt>ที่ตั้ง</dt><dd>คอมมูนิตี้มอลล์ย่านอ่อนนุช ชั้น 2 (ที่อยู่สมมติ) ใกล้ BTS</dd><dt>พื้นที่</dt><dd>750 ตร.ม. · สตูดิโอ 1 ห้อง · โซนฟังก์ชันนอล</dd><dt>เวลา</dt><dd>ทุกวัน 07:00–22:00</dd></dl>
+        <div class="fac"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M12 8v8M9 11h6"/></svg>ล็อกเกอร์ 140 ตู้</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M8 14v-4h3a2 2 0 0 1 0 4H8"/></svg>จอดรถห้าง 3 ชม.</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 4v16M17 4v16M3 8h4M17 8h4M3 16h4M17 16h4"/></svg>แร็กสควอท 6 ตัว</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><path d="M9 12l2 2 4-4"/></svg>มุมนั่งทำงาน + Wi-Fi</span></div>
+        <a class="btn sm" href="https://maps.google.com/" target="_blank" rel="noopener">ดูแผนที่</a>
+      </div>
+    </article>
+  </div>
+</div></section>
+
+<section class="band rf" style="background:#ffffff;border-top:1px solid var(--line)"><div class="in">
+  <div>
+    <span class="eb">Members</span>
+    <h2>สมาชิกพูดถึงเรา</h2>
+    <div class="rv"><p>เพิ่งเริ่มเล่นเวทครั้งแรก กลัวมาก แต่โค้ชสอนท่าสควอทจนมั่นใจ 4 เดือนลดไป 7 กิโล ยังมาทุกเช้า 6 โมง</p><div class="who"><span class="av" style="background:#c99700">ม</span><span><b>มิ้นท์</b> · สมาชิก All Access สาขาสามย่าน</span></div></div>
+    <div class="rv"><p>ชอบที่จองคลาสมวยไทยในเว็บได้ ไม่ต้องไปรอหน้าห้อง เลิกงานแวะสาขาอ่อนนุชใกล้บ้าน วันหยุดไปสามย่าน</p><div class="who"><span class="av" style="background:#e2bd2b">บ</span><span><b>บอส</b> · สมาชิก 2 ปี</span></div></div>
+    <div class="rv"><p>ซาวน่ากับอ่างน้ำเย็นหลังเล่นคือดีมาก ผ้าเช็ดตัวมีให้ ไม่ต้องหอบของมาเยอะ</p><div class="who"><span class="av" style="background:#786e48">ก</span><span><b>แก้ม</b> · คลาสโยคะเช้าวันเสาร์</span></div></div>
+  </div>
+  <div>
+    <span class="eb">FAQ</span>
+    <h2>คำถามที่พบบ่อย</h2>
+    <div style="margin-top:20px">
+      <details open><summary>ไม่เคยเข้ายิมเลย เริ่มยังไงดี</summary><p>จองทดลองฟรี 1 วัน โค้ชจะพาเดินดูเครื่อง วัดองค์ประกอบร่างกาย และแนะนำคลาสที่เหมาะ ใช้เวลาประมาณ 45 นาที</p></details>
+      <details><summary>สัญญา 12 เดือน ยกเลิกกลางทางได้ไหม</summary><p>ได้ แจ้งล่วงหน้า 30 วัน มีค่ายกเลิกเท่ากับส่วนต่างราคารายเดือนของเดือนที่ใช้ไปแล้ว ถ้าย้ายบ้าน/ย้ายงานไกลเกิน 20 กม. ยกเลิกได้ไม่มีค่าปรับ</p></details>
+      <details><summary>พักสมาชิกได้กี่ครั้ง</summary><p>ปีละไม่เกิน 2 เดือน แบ่งพักได้ครั้งละอย่างน้อย 2 สัปดาห์ แจ้งผ่าน LINE ได้เลย</p></details>
+      <details><summary>มีเทรนเนอร์ผู้หญิงไหม</summary><p>มี 5 คนจาก 12 คน เลือกได้ตอนจองเทรนเนอร์ส่วนตัว</p></details>
+      <details><summary>จ่ายค่าสมาชิกได้ทางไหน</summary><p>ตัดบัตรเครดิตรายเดือน พร้อมเพย์ หรือจ่ายรายปีครั้งเดียว (ผ่อน 0% 10 เดือนกับบัตรที่ร่วมรายการ)</p></details>
+    </div>
+  </div>
+</div></section>
+
+<section class="band trial" id="trial"><div class="in">
+  <div>
+    <span class="eb">Free Trial</span>
+    <h2>ทดลองฟรี 1 วัน<br>ไม่ต้องสมัครก่อน</h2>
+    <p class="sub" style="color:#2e2e2e;margin-top:16px">เล่นได้ทั้งยิมและคลาส 1 คลาส พร้อมวัด InBody ฟรี 1 ครั้ง (ใช้ได้ 1 ครั้งต่อคน อายุ 16 ปีขึ้นไป)</p>
+  </div>
+  <form class="tf" id="trialForm" novalidate>
+    <div class="g">
+      <label class="fld"><span>ชื่อเล่น *</span><input id="tName" autocomplete="nickname" placeholder="เช่น ฝน"></label>
+      <label class="fld"><span>เบอร์โทร *</span><input id="tTel" type="tel" autocomplete="tel" placeholder="08x-xxx-xxxx"></label>
+      <label class="fld"><span>สาขา</span><select id="tBr"><option value="sy">สามย่าน</option><option value="on">อ่อนนุช</option></select></label>
+      <label class="fld"><span>วันที่อยากมา</span><select id="tDay"></select></label>
+    </div>
+    <label class="fld"><span>เป้าหมาย</span><select id="tGoal"><option>ลดน้ำหนัก</option><option>เพิ่มกล้ามเนื้อ</option><option>อยากลองมวยไทย</option><option>ยืดหยุ่น / ปวดหลัง</option><option>ยังไม่แน่ใจ ให้โค้ชแนะนำ</option></select></label>
+    <button class="btn lime" type="submit">จองทดลองฟรี</button>
+    <div class="err" id="tErr" role="alert"></div>
+    <div class="okbox" id="tOk" role="status"><b>ส่งแล้ว (ตัวอย่าง)</b> · ยิมได้รับข้อความนี้ทาง LINE:<div class="lm" id="tLm"></div></div>
+  </form>
+</div></section>
+
+<footer><div class="in">
+  <a class="logo" href="#top"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"><path d="M3 9v6M7 6v12M17 6v12M21 9v6M7 12h10"/></svg></i><span><b>GRAENG</b><small>แกร่ง ยิม แอนด์ สตูดิโอ</small></span></a>
+  <span>โทร 08x-xxx-xxxx · LINE ของยิม · © 2570 GRAENG Gym &amp; Studio (ชื่อสมมติ) · เว็บไซต์ตัวอย่างโดยทีม SBL</span>
+</div></footer>
+
+<div class="mbar"><a href="#schedule">ตารางคลาส</a><a class="l" href="#trial">ทดลองฟรี</a></div>
+
+<dialog id="md" aria-labelledby="mdTitle">
+  <div class="md-h"><small id="mdKind">จองคลาส</small><h3 id="mdTitle"></h3><p id="mdSub"></p><button class="md-x" type="button" id="mdX" aria-label="ปิด">×</button></div>
+  <form class="md-b" id="mdForm" novalidate>
+    <div class="opt" id="mdOpt"></div>
+    <label class="fld"><span>ชื่อ-นามสกุล *</span><input id="mName" autocomplete="name"></label>
+    <label class="fld"><span>เบอร์โทร *</span><input id="mTel" type="tel" autocomplete="tel" placeholder="08x-xxx-xxxx"></label>
+    <div id="mdExtra"></div>
+    <button class="btn dark" type="submit" style="width:100%" id="mdSend">ยืนยัน</button>
+    <div class="err" id="mErr" role="alert"></div>
+    <div class="okbox" id="mOk" role="status"><b>ส่งแล้ว (ตัวอย่าง)</b> · ยิมได้รับข้อความนี้ทาง LINE:<div class="lm" id="mLm"></div></div>
+  </form>
+</dialog>
+
+<script>
+const $=s=>document.querySelector(s);
+const DN=['อา.','จ.','อ.','พ.','พฤ.','ศ.','ส.'],MN=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+const days=[...Array(7)].map((_,i)=>{const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()+i);return d});
+const dl=d=>`${DN[d.getDay()]} ${d.getDate()} ${MN[d.getMonth()]}`;
+const TYPES={s:['เวท','tg-s'],h:['HIIT','tg-h'],y:['โยคะ','tg-y'],m:['มวยไทย','tg-m'],r:['ยืดเหยียด','tg-r']};
+const CO={
+ pond:['โค้ชป้อง','ป','#121212','หัวหน้าโค้ช · Strength','sy',['Powerlifting','Barbell 101','ปรับฟอร์ม']],
+ ying:['โค้ชหญิง','ห','#c99700','Strength & Conditioning','sy',['Kettlebell','HIIT','ลดไขมัน']],
+ kru:['ครูเอก','อ','#b5971d','ครูมวยไทย · อดีตนักชก 80 ไฟต์','sy',['มวยไทย','Pad work','Cardio boxing']],
+ fah:['ครูฟ้า','ฟ','#7a714a','ครูโยคะ RYT-500','on',['Vinyasa','Yin','Mobility']],
+ nut:['โค้ชนัท','น','#786e48','Functional Training','on',['HIIT','Kettlebell','Core']],
+ bow:['โค้ชโบว์','บ','#8a5a2b','โค้ชผู้หญิง · Pre/Postnatal','on',['Strength','Mobility','ปวดหลัง']]
+};
+/* class templates: [time, name, type, coach, level, mins, cap, days(0-6)] */
+const CL={
+ sy:[['06:30','Barbell 101','s','pond','มือใหม่',60,12,[1,3,5]],['07:00','HIIT 45','h','ying','ทุกระดับ',45,20,[2,4,6]],['09:00','Yoga Flow','y','fah','ทุกระดับ',60,18,[0,6]],['10:00','Barbell 101','s','pond','มือใหม่',60,12,[6]],['12:15','Lunch HIIT 30','h','ying','ทุกระดับ',30,20,[1,2,3,4,5]],['17:30','Muay Thai Basic','m','kru','มือใหม่',60,16,[1,2,3,4,5]],['18:30','Kettlebell Strong','s','ying','กลาง',45,14,[1,3,5]],['18:45','Muay Thai Pad Work','m','kru','กลาง',60,12,[2,4]],['19:30','Mobility & Stretch','r','bow','ทุกระดับ',45,18,[0,1,2,3,4,5,6]],['20:00','Powerlifting Club','s','pond','สูง',90,10,[2,4]]],
+ on:[['07:30','Yoga Flow','y','fah','ทุกระดับ',60,16,[1,3,5,0]],['08:00','HIIT 45','h','nut','ทุกระดับ',45,18,[2,4,6]],['10:00','Strong Mom','s','bow','มือใหม่',45,10,[2,4]],['12:00','Core 30','h','nut','ทุกระดับ',30,18,[1,3,5]],['17:45','Cardio Boxing','m','kru','ทุกระดับ',45,16,[1,3]],['18:15','Kettlebell Strong','s','nut','กลาง',45,14,[2,4,6]],['19:00','Yin Yoga','y','fah','ทุกระดับ',60,16,[1,2,3,4]],['19:15','HIIT 45','h','nut','ทุกระดับ',45,18,[5,0]],['20:00','Back Care Mobility','r','bow','มือใหม่',45,12,[1,3,5]]]
+};
+const S={br:'sy',day:0,type:'all',booked:{}};
+function seat(k,cap){let s=7;for(const c of k)s=(s*33+c.charCodeAt(0))%1009;return Math.min(cap,Math.round(cap*(.35+(s%70)/100)))}
+const BRN={sy:'สามย่าน',on:'อ่อนนุช'};
+
+/* day tabs + filters */
+function renderDays(){$('#dayt').innerHTML=days.map((d,i)=>`<button type="button" data-i="${i}" aria-pressed="${S.day===i}"><small>${i===0?'วันนี้':DN[d.getDay()]}</small><b>${d.getDate()}</b><small>${MN[d.getMonth()]}</small></button>`).join('')}
+$('#fil').innerHTML=`<button type="button" data-t="all" aria-pressed="true">ทั้งหมด</button>`+Object.entries(TYPES).map(([k,v])=>`<button type="button" data-t="${k}" aria-pressed="false">${v[0]}</button>`).join('');
+function rows(){
+  const d=days[S.day],wd=d.getDay(),now=new Date();
+  return CL[S.br].filter(c=>c[7].includes(wd)&&(S.type==='all'||c[2]===S.type)).map(c=>{
+    const key=S.br+S.day+c[0]+c[1];const [h,m]=c[0].split(':').map(Number);const st=new Date(d);st.setHours(h,m);
+    let taken=seat(key,c[6])+(S.booked[key]?1:0);const past=st<now;const full=taken>=c[6];const left=c[6]-taken;
+    return {c,key,taken,left,full,past};
+  });
+}
+function renderList(){
+  const r=rows();
+  $('#list').innerHTML=r.length?r.map(({c,key,taken,left,full,past})=>{const co=CO[c[3]];
+    const btn=S.booked[key]?`<button class="btn sm done" type="button" disabled>จองแล้ว ✓</button>`:past?`<button class="btn sm" type="button" disabled>ผ่านไปแล้ว</button>`:full?`<button class="btn sm" type="button" data-k="${key}" data-wait="1">ต่อคิวสำรอง</button>`:`<button class="btn sm dark" type="button" data-k="${key}">จองที่นั่ง</button>`;
+    return `<div class="cl"><div class="tm">${c[0]}<small>${c[5]} นาที</small></div><div class="nm"><h3>${c[1]}<span class="tag ${TYPES[c[2]][1]}">${TYPES[c[2]][0]}</span></h3></div><div class="co"><span class="av" style="background:${co[2]}">${co[1]}</span>${co[0]}</div><div class="lv">${c[4]}</div><div class="cap"><small>${full?'เต็มแล้ว':'เหลือ '+left+' ที่'} · ${taken}/${c[6]}</small><div class="bar"><i class="${left<=3?'hot':''}" style="width:${taken/c[6]*100}%"></i></div></div><div class="act">${btn}</div></div>`}).join('')
+  :`<p class="empty">ไม่มีคลาสประเภทนี้ในวันที่เลือก ลองเปลี่ยนวันหรือสาขา</p>`;
+}
+renderDays();renderList();
+$('#dayt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.day=+b.dataset.i;renderDays();renderList()});
+$('#fil').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.type=b.dataset.t;$('#fil').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderList()});
+$('#brSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.br=b.dataset.b;$('#brSeg').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderList()});
+document.querySelectorAll('.mos [data-type]').forEach(a=>a.addEventListener('click',()=>{const t=a.dataset.type;if(t==='r')return;S.type=t;$('#fil').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.t===t));renderList()}));
+
+/* plans */
+const PL=[
+ ['Single Club',[1490,1290],'',['ยิม 1 สาขาที่เลือก','คลาสกลุ่ม 8 ครั้ง/เดือน','วัด InBody ทุก 3 เดือน',null,null],'สมัคร Single Club'],
+ ['All Access',[1990,1690],'คนเลือกมากที่สุด',['ใช้ได้ทั้ง 2 สาขา','คลาสกลุ่มไม่จำกัด','วัด InBody ทุกเดือน','ซาวน่า + อ่างน้ำเย็น + ผ้าเช็ดตัว','ชวนเพื่อนมาฟรีเดือนละ 1 ครั้ง'],'สมัคร All Access'],
+ ['Coach Plus',[4900,4500],'',['ทุกอย่างใน All Access','เทรนเนอร์ส่วนตัว 4 ครั้ง/เดือน','โปรแกรมกินและซ้อมรายสัปดาห์','จองคลาสล่วงหน้าได้ 10 วัน',null],'สมัคร Coach Plus']
+];
+let term='y';
+const ck='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M4 12l5 5L20 6"/></svg>',xx='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+function renderPlans(){$('#plans').innerHTML=PL.map((p,i)=>{const pr=p[1][term==='m'?0:1];return `<article class="plan ${i===1?'hl':''}">${p[2]?`<span class="badge">${p[2]}</span>`:''}<span class="nm">${p[0]}</span><div class="pr">${pr.toLocaleString()}<small>บาท / เดือน</small></div><div class="was">${term==='y'?`ปกติ ${p[1][0].toLocaleString()} · ประหยัด ${((p[1][0]-p[1][1])*12).toLocaleString()} บาท/ปี`:'ยกเลิกได้ทุกเดือน แจ้งล่วงหน้า 30 วัน'}</div><ul>${p[3].map((f,j)=>f?`<li>${ck}<span>${f}</span></li>`:`<li class="no">${xx}<span>${['','','','ไม่รวมซาวน่าและอ่างน้ำเย็น','ไม่มีสิทธิ์ชวนเพื่อน'][j]||'—'}</span></li>`).join('')}</ul><button type="button" class="btn ${i===1?'lime':'dark'}" data-plan="${i}">${p[4]}</button></article>`}).join('')}
+renderPlans();
+$('#termSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;term=b.dataset.t;$('#termSeg').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderPlans()});
+
+/* coaches */
+$('#coachList').innerHTML=Object.values(CO).map(c=>`<div class="cc"><span class="av" style="background:${c[2]}">${c[1]}</span><h3>${c[0]}</h3><span class="rl">${c[3]} · สาขา${BRN[c[4]]}</span><div class="sk">${c[5].map(s=>`<span>${s}</span>`).join('')}</div></div>`).join('');
+
+/* modal */
+const md=$('#md');let ctx=null;
+function openModal(c){ctx=c;$('#mOk').classList.remove('show');$('#mErr').textContent='';$('#mdSend').disabled=false;
+  if(c.kind==='class'){const cl=c.cl;$('#mdKind').textContent=c.wait?'ต่อคิวสำรอง':'จองที่นั่งคลาส';$('#mdTitle').textContent=cl[1];$('#mdSub').textContent=`${dl(days[S.day])} · ${cl[0]} น. · ${cl[5]} นาที · ${CO[cl[3]][0]} · สาขา${BRN[S.br]}`;
+    $('#mdOpt').innerHTML=[['member','เป็นสมาชิกแล้ว','ฟรี'],['trial','ทดลองครั้งแรก','ฟรี'],['drop','Drop-in จ่ายรายครั้ง','350 บาท']].map((o,i)=>`<label><input type="radio" name="who" value="${o[0]}" ${i===0?'checked':''}><span>${o[1]}</span><em>${o[2]}</em></label>`).join('');
+    $('#mdExtra').innerHTML='';$('#mdSend').textContent=c.wait?'ต่อคิวสำรอง':'ยืนยันจองที่นั่ง';}
+  else{const p=PL[c.plan];const pr=p[1][term==='m'?0:1];$('#mdKind').textContent='สมัครสมาชิก';$('#mdTitle').textContent=p[0];$('#mdSub').textContent=`${pr.toLocaleString()} บาท/เดือน · ${term==='m'?'รายเดือน':'สัญญา 12 เดือน'} · ไม่มีค่าแรกเข้า`;
+    $('#mdOpt').innerHTML=[['card','ตัดบัตรเครดิตรายเดือน',''],['pp','พร้อมเพย์ (ส่ง QR ทาง LINE)',''],['year','จ่ายรายปีครั้งเดียว',term==='y'?(pr*12).toLocaleString()+' บาท':'']].map((o,i)=>`<label><input type="radio" name="who" value="${o[0]}" ${i===0?'checked':''}><span>${o[1]}</span><em>${o[2]}</em></label>`).join('');
+    $('#mdExtra').innerHTML=`<label class="fld"><span>สาขาหลัก</span><select id="mBr"><option value="sy">สามย่าน</option><option value="on">อ่อนนุช</option></select></label><label class="fld"><span>เริ่มใช้วันที่</span><select id="mStart">${days.map((d,i)=>`<option>${dl(d)} ${d.getFullYear()+543}</option>`).join('')}</select></label>`;
+    $('#mdSend').textContent='ส่งใบสมัคร';}
+  md.showModal();setTimeout(()=>$('#mName').focus(),30);
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b){const r=rows().find(x=>x.key===b.dataset.k);openModal({kind:'class',cl:r.c,key:r.key,wait:!!b.dataset.wait})}
+  const p=e.target.closest('[data-plan]');if(p)openModal({kind:'plan',plan:+p.dataset.plan})});
+$('#mdX').addEventListener('click',()=>md.close());
+md.addEventListener('click',e=>{if(e.target===md)md.close()});
+const telOk=t=>t.replace(/\D/g,'').length>=9||/x/i.test(t);
+$('#mdForm').addEventListener('submit',e=>{e.preventDefault();const n=$('#mName').value.trim(),t=$('#mTel').value.trim();
+  if(!n||!telOk(t)){$('#mErr').textContent='กรุณากรอกชื่อและเบอร์โทรให้ครบ';return}
+  $('#mErr').textContent='';const who=document.querySelector('input[name=who]:checked');const wl=who.closest('label').querySelector('span').textContent;let msg;
+  if(ctx.kind==='class'){const c=ctx.cl;msg=`${ctx.wait?'คิวสำรอง':'จองคลาส'}จากเว็บไซต์\nคลาส: ${c[1]} (${CO[c[3]][0]})\nสาขา: ${BRN[S.br]}\nวัน: ${dl(days[S.day])} ${c[0]} น.\nชื่อ: ${n} โทร ${t}\nสถานะ: ${wl}${who.value==='drop'?' · ชำระ 350 บาทหน้าเคาน์เตอร์/พร้อมเพย์':''}`;
+    if(!ctx.wait){S.booked[ctx.key]=1;renderList()}}
+  else{const p=PL[ctx.plan];msg=`สมัครสมาชิกจากเว็บไซต์\nแพ็กเกจ: ${p[0]} · ${term==='m'?'รายเดือน':'สัญญา 12 เดือน'}\nราคา: ${p[1][term==='m'?0:1].toLocaleString()} บาท/เดือน\nสาขาหลัก: ${BRN[$('#mBr').value]}\nเริ่มใช้: ${$('#mStart').value}\nชื่อ: ${n} โทร ${t}\nชำระ: ${wl}`}
+  $('#mLm').textContent=msg;$('#mOk').classList.add('show');$('#mdSend').disabled=true;
+});
+
+/* trial */
+$('#tDay').innerHTML=days.slice(1).map(d=>`<option>${dl(d)}</option>`).join('');
+$('#trialForm').addEventListener('submit',e=>{e.preventDefault();const n=$('#tName').value.trim(),t=$('#tTel').value.trim();
+  if(!n||!telOk(t)){$('#tErr').textContent='กรุณากรอกชื่อเล่นและเบอร์โทร';return}
+  $('#tErr').textContent='';$('#tLm').textContent=`ขอทดลองฟรี 1 วัน\nชื่อ: ${n} โทร ${t}\nสาขา: ${BRN[$('#tBr').value]}\nวัน: ${$('#tDay').value}\nเป้าหมาย: ${$('#tGoal').value}\n→ ให้โค้ชโทรนัดเวลา InBody`;$('#tOk').classList.add('show')});
+</script>
+</body>
+</html>

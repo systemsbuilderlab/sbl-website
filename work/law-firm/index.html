@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>วรเนติ แอนด์ พาร์ทเนอร์ส · สำนักงานกฎหมายธุรกิจ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Thai:wght@400;500;600&family=IBM+Plex+Sans+Thai:wght@300;400;500;600&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0E1C36;--navy2:#16294A;--gold:#B4935A;--gold2:#D9C29A;--paper:#F5F2EC;--ink:#1D2330;--muted:#5E6573;--line:#E3DDD2;--ease:cubic-bezier(.22,.8,.24,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{font-family:"IBM Plex Sans Thai",sans-serif;color:var(--ink);background:#fff;font-size:16.5px;line-height:1.75;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+.wrap{max-width:1220px;margin:0 auto;padding:0 32px}
+.sf{font-family:"Noto Serif Thai",serif}
+.mo{font-family:"Montserrat",sans-serif}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+.demo{position:relative;z-index:70;background:#070E1C;color:#B9C0CC;font-size:13px;text-align:center;padding:6px 16px;height:32px;line-height:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.demo b{color:#fff;font-weight:500}
+
+/* notice */
+.notice{background:var(--gold2);color:var(--navy);font-size:14px}
+.notice .wrap{display:flex;align-items:center;gap:14px;min-height:44px;padding-top:6px;padding-bottom:6px}
+.notice svg{width:18px;height:18px;flex:none}
+.notice p{flex:1}
+.notice a{text-decoration:underline;text-underline-offset:3px;font-weight:500}
+.notice .nx{font-size:22px;line-height:1;padding:0 4px}
+.notice.hide{display:none}
+
+/* header */
+header{position:sticky;top:0;z-index:60;background:var(--navy);color:#fff;transition:box-shadow .3s}
+header.sh{box-shadow:0 8px 30px rgba(5,10,25,.25)}
+.nav{display:flex;align-items:center;gap:28px;height:78px}
+.logo{display:flex;align-items:center;gap:12px;line-height:1.1}
+.logo svg{width:40px;height:44px;flex:none}
+.logo b{display:block;white-space:nowrap;font-family:"Noto Serif Thai",serif;font-weight:500;font-size:20px;letter-spacing:.01em}
+.logo small{display:block;font-family:"Montserrat",sans-serif;font-size:9.5px;letter-spacing:.24em;color:var(--gold2);margin-top:3px}
+.menu{display:flex;gap:26px;margin-left:auto;font-size:15px}
+.menu a{opacity:.85;position:relative;padding:4px 0}
+.menu a:hover{opacity:1}
+.menu a::after{content:"";position:absolute;left:0;right:100%;bottom:-2px;height:1px;background:var(--gold);transition:right .35s var(--ease)}
+.menu a:hover::after{right:0}
+.lang{display:flex;border:1px solid rgba(255,255,255,.25);border-radius:4px;overflow:hidden;font-family:"Montserrat",sans-serif;font-size:12px;font-weight:500}
+.lang button{padding:6px 10px;opacity:.7}
+.lang button.on{background:var(--gold);color:var(--navy);opacity:1}
+.cta{display:inline-flex;align-items:center;gap:8px;background:var(--gold);color:var(--navy);font-weight:500;padding:11px 20px;border-radius:3px;white-space:nowrap;transition:background .3s}
+.cta:hover{background:var(--gold2)}
+.cta svg{width:16px;height:16px}
+.burger{display:none;width:26px;height:18px;position:relative}
+.burger i{position:absolute;left:0;right:0;height:1.5px;background:#fff}
+.burger i:nth-child(1){top:1px}.burger i:nth-child(2){top:8px}.burger i:nth-child(3){top:15px}
+.drawer{position:fixed;inset:0;z-index:80;background:rgba(5,10,25,.55);opacity:0;pointer-events:none;transition:opacity .35s}
+.drawer.open{opacity:1;pointer-events:auto}
+.drawer aside{position:absolute;right:0;top:0;bottom:0;width:min(360px,86vw);background:var(--navy);color:#fff;padding:34px 30px;transform:translateX(100%);transition:transform .45s var(--ease);display:flex;flex-direction:column}
+.drawer.open aside{transform:none}
+.drawer aside a{font-size:20px;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.12)}
+.drawer .x{align-self:flex-end;font-size:30px;line-height:1;margin-bottom:10px;color:#fff}
+.drawer .cta{margin-top:24px;justify-content:center;border:0}
+
+/* hero */
+.hero{background:var(--navy);color:#fff;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:0;align-items:stretch;min-height:620px}
+.htxt{padding:90px 64px 90px 0;display:flex;flex-direction:column;justify-content:center;position:relative;z-index:2}
+.eyebrow{font-family:"Montserrat",sans-serif;font-size:12px;letter-spacing:.28em;color:var(--gold2);display:flex;align-items:center;gap:14px;margin-bottom:22px;text-transform:uppercase}
+.eyebrow::before{content:"";width:36px;height:1px;background:var(--gold)}
+.hero h1{font-family:"Noto Serif Thai",serif;font-weight:500;font-size:clamp(34px,3.4vw,50px);line-height:1.4;letter-spacing:-.005em}
+.nw,.nw2{white-space:nowrap}
+.hero h1 em{font-style:normal;color:var(--gold2)}
+.hero .lead{margin-top:22px;font-size:18px;color:#C9CFDA;max-width:540px;font-weight:300}
+.hbtn{display:flex;gap:14px;margin-top:36px;flex-wrap:wrap}
+.ghost{display:inline-flex;align-items:center;gap:10px;border:1px solid rgba(255,255,255,.35);padding:11px 22px;border-radius:3px;transition:border-color .3s,background .3s}
+.ghost:hover{border-color:var(--gold);background:rgba(180,147,90,.1)}
+.ghost svg{width:16px;height:16px}
+.hmeta{display:flex;gap:28px;margin-top:48px;padding-top:26px;border-top:1px solid rgba(255,255,255,.14);font-size:14px;color:#AEB6C4;flex-wrap:wrap}
+.hmeta b{display:block;color:#fff;font-family:"Montserrat",sans-serif;font-weight:500;font-size:15px}
+.himg{position:relative;margin-right:calc(-1 * max(32px,(100vw - 1220px)/2 + 32px))}
+.himg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:30% center}
+.himg::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,var(--navy) 0%,rgba(14,28,54,.35) 28%,transparent 60%)}
+.hcard{position:absolute;z-index:2;left:40px;bottom:40px;background:rgba(255,255,255,.96);color:var(--ink);padding:18px 22px;border-radius:4px;display:flex;gap:14px;align-items:center;max-width:330px;box-shadow:0 20px 40px rgba(0,0,0,.25)}
+.hcard .dot{width:10px;height:10px;border-radius:50%;background:#2E9E5B;box-shadow:0 0 0 5px rgba(46,158,91,.18);flex:none}
+.hcard p{font-size:14px;line-height:1.5}
+.hcard b{display:block;font-weight:600}
+
+/* stats */
+.stats{border-bottom:1px solid var(--line)}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.stat{padding:38px 28px;border-left:1px solid var(--line)}
+.stat:first-child{border-left:0;padding-left:0}
+.stat b{font-family:"Montserrat",sans-serif;font-weight:500;font-size:44px;color:var(--navy);line-height:1;display:block}
+.stat b sup{font-size:20px;color:var(--gold);margin-left:2px}
+.stat span{display:block;margin-top:10px;color:var(--muted);font-size:15px}
+
+/* sections */
+.sec{padding:110px 0}
+.paper{background:var(--paper)}
+.dark{background:var(--navy);color:#fff}
+.head{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:56px;flex-wrap:wrap}
+.head h2{font-family:"Noto Serif Thai",serif;font-weight:500;font-size:clamp(30px,3.2vw,44px);line-height:1.35;max-width:680px}
+.head p{max-width:420px;color:var(--muted)}
+.dark .head p{color:#AEB6C4}
+.tag{font-family:"Montserrat",sans-serif;font-size:12px;letter-spacing:.26em;color:var(--gold);text-transform:uppercase;margin-bottom:14px;display:block}
+
+/* practice */
+.prac{display:grid;grid-template-columns:360px 1fr;gap:0;border:1px solid var(--line);background:#fff}
+.plist{border-right:1px solid var(--line)}
+.plist button{display:flex;width:100%;text-align:left;align-items:center;gap:16px;padding:22px 26px;border-bottom:1px solid var(--line);font-size:16.5px;transition:background .25s,color .25s;position:relative}
+.plist button:last-child{border-bottom:0}
+.plist button .n{font-family:"Montserrat",sans-serif;font-size:12px;color:var(--gold);width:22px}
+.plist button svg{width:16px;height:16px;margin-left:auto;opacity:0;transform:translateX(-6px);transition:.3s}
+.plist button.on{background:var(--navy);color:#fff}
+.plist button.on svg{opacity:1;transform:none}
+.plist button:not(.on):hover{background:var(--paper)}
+.ppanel{padding:44px 48px;display:none}
+.ppanel.on{display:grid;grid-template-columns:1fr 280px;gap:44px;animation:fd .5s var(--ease)}
+@keyframes fd{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.ppanel h3{font-family:"Noto Serif Thai",serif;font-weight:500;font-size:28px;line-height:1.4}
+.ppanel .en{font-family:"Montserrat",sans-serif;font-size:13px;color:var(--muted);letter-spacing:.06em;margin-top:4px}
+.ppanel p.d{margin-top:18px;color:var(--muted)}
+.ppanel ul{list-style:none;margin-top:22px;display:grid;gap:10px}
+.ppanel li{display:flex;gap:12px;align-items:flex-start}
+.ppanel li svg{width:18px;height:18px;flex:none;margin-top:5px;color:var(--gold)}
+.fee{background:var(--paper);padding:26px;border-top:3px solid var(--gold);align-self:start}
+.fee small{display:block;color:var(--muted);font-size:13.5px}
+.fee b{display:block;font-family:"Montserrat",sans-serif;font-weight:500;font-size:28px;color:var(--navy);margin:4px 0 14px}
+.fee hr{border:0;border-top:1px solid var(--line);margin:14px 0}
+.fee .who{font-size:14px;display:flex;align-items:center;gap:10px;line-height:1.5}
+.fee .who b{font-family:"IBM Plex Sans Thai",sans-serif;font-size:15.5px;font-weight:600;color:var(--ink);margin:0}
+.av{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-family:"Montserrat",sans-serif;font-weight:500;font-size:13px;color:#fff;background:var(--navy2);flex:none}
+.fee a{display:inline-flex;margin-top:16px;color:var(--navy);font-weight:500;border-bottom:1px solid var(--gold);font-size:15px}
+
+/* process */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;counter-reset:s;position:relative}
+.step{padding:0 26px 0 0;position:relative}
+.step::before{counter-increment:s;content:"0" counter(s);font-family:"Montserrat",sans-serif;font-size:13px;color:var(--gold);display:block;margin-bottom:18px}
+.step .bar{height:1px;background:rgba(255,255,255,.2);margin-bottom:26px;position:relative}
+.step .bar::after{content:"";position:absolute;left:0;top:-4px;width:9px;height:9px;border-radius:50%;background:var(--gold)}
+.step h4{font-family:"Noto Serif Thai",serif;font-weight:500;font-size:21px;margin-bottom:10px}
+.step p{color:#AEB6C4;font-size:15px}
+.step .t{display:inline-block;margin-top:14px;font-size:13px;color:var(--gold2);border:1px solid rgba(217,194,154,.35);padding:3px 10px;border-radius:30px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center;margin-top:90px;padding-top:70px;border-top:1px solid rgba(255,255,255,.12)}
+.split img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:3px}
+.split h3{font-family:"Noto Serif Thai",serif;font-weight:500;font-size:30px;line-height:1.4}
+.split p{color:#AEB6C4;margin-top:16px}
+.qa{margin-top:26px;border-top:1px solid rgba(255,255,255,.12)}
+.qa details{border-bottom:1px solid rgba(255,255,255,.12)}
+.qa summary{list-style:none;cursor:pointer;padding:18px 0;display:flex;justify-content:space-between;gap:20px;font-weight:500}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary i{font-style:normal;color:var(--gold);transition:transform .3s}
+.qa details[open] summary i{transform:rotate(45deg)}
+.qa details p{margin:0 0 18px;font-size:15px}
+
+/* history */
+.hist{display:grid;grid-template-columns:420px 1fr;gap:70px;align-items:start}
+.hist .ph{position:sticky;top:110px}
+.hist .ph img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:3px}
+.hist .ph p{margin-top:16px;font-size:14px;color:var(--muted)}
+.tl{list-style:none;border-left:1px solid var(--line);margin-left:8px}
+.tl li{padding:0 0 44px 40px;position:relative}
+.tl li::before{content:"";position:absolute;left:-6px;top:12px;width:11px;height:11px;border-radius:50%;background:#fff;border:2px solid var(--gold)}
+.tl li.now::before{background:var(--gold)}
+.tl .y{font-family:"Montserrat",sans-serif;font-weight:500;color:var(--gold);font-size:15px}
+.tl .y small{color:var(--muted);font-weight:400;margin-left:8px}
+.tl h4{font-family:"Noto Serif Thai",serif;font-weight:500;font-size:22px;margin:4px 0 6px}
+.tl p{color:var(--muted)}
+
+/* team */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:30px}
+.filters button{border:1px solid var(--line);padding:8px 16px;border-radius:30px;font-size:14.5px;background:#fff;transition:.25s}
+.filters button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.team{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.mem{background:#fff;padding:28px 26px;display:flex;flex-direction:column;gap:4px;transition:background .3s}
+.mem:hover{background:var(--paper)}
+.mem .mono{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-family:"Noto Serif Thai",serif;font-size:22px;color:var(--navy);background:var(--paper);border:1px solid var(--gold2);margin-bottom:16px}
+.mem:hover .mono{background:#fff}
+.mem b{font-weight:600;font-size:17px}
+.mem .r{color:var(--gold);font-size:14px;font-weight:500}
+.mem .m{color:var(--muted);font-size:14px;margin-top:8px}
+.mem .lg{display:flex;gap:6px;margin-top:12px}
+.mem .lg span{font-family:"Montserrat",sans-serif;font-size:11px;border:1px solid var(--line);padding:2px 7px;border-radius:3px;color:var(--muted)}
+.mem.hide{display:none}
+.tnote{margin-top:20px;font-size:14px;color:var(--muted)}
+
+/* offices */
+.offs{display:grid;grid-template-columns:1fr 1.15fr;gap:0;background:#fff;border:1px solid var(--line)}
+.otabs{display:flex;border-bottom:1px solid var(--line)}
+.otabs button{flex:1;padding:18px 10px;font-weight:500;border-right:1px solid var(--line);color:var(--muted);transition:.25s}
+.otabs button:last-child{border-right:0}
+.otabs button.on{color:var(--navy);box-shadow:inset 0 -3px 0 var(--gold)}
+.oinfo{padding:34px 38px;display:none}
+.oinfo.on{display:block;animation:fd .45s var(--ease)}
+.oinfo h3{font-family:"Noto Serif Thai",serif;font-weight:500;font-size:26px}
+.oinfo .since{font-size:14px;color:var(--gold);font-weight:500}
+.orow{display:grid;grid-template-columns:24px 1fr;gap:12px;margin-top:18px;font-size:15.5px}
+.orow svg{width:18px;height:18px;color:var(--gold);margin-top:5px}
+.orow span{color:var(--muted);display:block;font-size:14px}
+.ofocus{display:flex;flex-wrap:wrap;gap:6px;margin-top:22px}
+.ofocus span{background:var(--paper);font-size:13.5px;padding:4px 12px;border-radius:30px}
+.oimg{position:relative;min-height:440px}
+.oimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s}
+.oimg img.on{opacity:1}
+.oimg .pin{position:absolute;right:22px;bottom:22px;background:var(--navy);color:#fff;font-size:13.5px;padding:8px 14px;border-radius:3px;z-index:2}
+
+/* insights */
+.ins{display:grid;grid-template-columns:1.25fr 1fr;gap:28px}
+.feat{background:var(--navy);color:#fff;display:flex;flex-direction:column;border-radius:3px;overflow:hidden}
+.feat img{width:100%;aspect-ratio:16/8;object-fit:cover}
+.feat .in{padding:30px 32px 34px;display:flex;flex-direction:column;flex:1}
+.kat{font-size:13px;color:var(--gold2);font-weight:500}
+.feat h3{font-family:"Noto Serif Thai",serif;font-weight:500;font-size:26px;line-height:1.45;margin:8px 0 12px}
+.feat p{color:#AEB6C4;font-size:15px}
+.ev{display:flex;align-items:center;gap:18px;margin-top:auto;padding-top:24px;flex-wrap:wrap}
+.date{text-align:center;border:1px solid rgba(217,194,154,.45);padding:8px 14px;border-radius:3px;line-height:1.2}
+.date b{display:block;font-family:"Montserrat",sans-serif;font-size:26px;font-weight:500}
+.date small{font-size:12.5px;color:var(--gold2)}
+.ev .seat{font-size:14px;color:#AEB6C4;flex:1;min-width:160px}
+.ev .seat b{color:#fff;font-weight:500}
+.alist{display:flex;flex-direction:column}
+.art{display:grid;grid-template-columns:1fr auto;gap:18px;padding:22px 0;border-bottom:1px solid var(--line);align-items:start}
+.art:first-child{padding-top:0}
+.art .kat{color:var(--gold)}
+.art h4{font-family:"Noto Serif Thai",serif;font-weight:500;font-size:19px;line-height:1.5;margin:4px 0 6px;transition:color .25s}
+.art:hover h4{color:var(--gold)}
+.art small{color:var(--muted);font-size:13.5px}
+.art svg{width:20px;height:20px;color:var(--gold);margin-top:30px}
+.more{display:inline-flex;align-items:center;gap:10px;margin-top:24px;color:var(--navy);font-weight:500;border-bottom:1px solid var(--gold);align-self:flex-start}
+
+/* clients & quote */
+.clients{display:grid;grid-template-columns:repeat(6,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.clients span{padding:26px 10px;text-align:center;font-family:"Montserrat",sans-serif;font-weight:600;letter-spacing:.08em;font-size:14px;color:#8C919B;border-left:1px solid var(--line)}
+.clients span:first-child{border-left:0}
+.clients span i{font-style:normal;display:block;font-weight:400;font-size:11px;letter-spacing:.18em;margin-top:2px}
+.quotes{display:grid;grid-template-columns:repeat(2,1fr);gap:28px;margin-top:56px}
+.q{padding:36px 38px;background:var(--paper);border-radius:3px;position:relative}
+.q svg.qm{width:34px;height:34px;color:var(--gold);opacity:.7}
+.q p{font-family:"Noto Serif Thai",serif;font-size:19px;line-height:1.75;margin:14px 0 22px}
+.q .who{display:flex;gap:12px;align-items:center;font-size:14.5px}
+.q .who div span{color:var(--muted);display:block;font-size:13.5px}
+
+/* careers */
+.car{display:grid;grid-template-columns:1fr 1.2fr;gap:70px;align-items:start}
+.car h2{font-family:"Noto Serif Thai",serif;font-weight:500;font-size:clamp(28px,3vw,40px);line-height:1.4}
+.car p.l{color:#AEB6C4;margin-top:16px}
+.car .perk{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:30px}
+.car .perk div{border-top:1px solid rgba(255,255,255,.15);padding-top:12px;font-size:14.5px;color:#C9CFDA}
+.car .perk b{display:block;color:#fff;font-weight:500;font-size:15.5px}
+.jobs{border-top:1px solid rgba(255,255,255,.15)}
+.job{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center;padding:22px 0;border-bottom:1px solid rgba(255,255,255,.15)}
+.job b{font-weight:500;font-size:18px}
+.job small{display:block;color:#AEB6C4;font-size:14px;margin-top:2px}
+.job button{border:1px solid rgba(217,194,154,.5);color:var(--gold2);padding:8px 16px;border-radius:3px;font-size:14px;white-space:nowrap;transition:.25s}
+.job button:hover,.job button.done{background:var(--gold);color:var(--navy);border-color:var(--gold)}
+
+/* contact */
+.contact{display:grid;grid-template-columns:1fr 1.25fr;gap:70px}
+.contact h2{font-family:"Noto Serif Thai",serif;font-weight:500;font-size:clamp(30px,3.2vw,44px);line-height:1.35}
+.contact .l{color:var(--muted);margin-top:16px}
+.cinfo{margin-top:34px;display:grid;gap:18px}
+.cinfo>div{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:center}
+.cinfo .ic{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;color:var(--navy)}
+.cinfo .ic svg{width:18px;height:18px}
+.cinfo b{display:block;font-weight:500}
+.cinfo span{font-size:14px;color:var(--muted)}
+form{background:#fff;border:1px solid var(--line);padding:38px 40px;border-radius:3px;box-shadow:0 30px 60px rgba(14,28,54,.06)}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.f{display:flex;flex-direction:column;gap:6px}
+.f.full{grid-column:1/-1}
+.f label{font-size:14px;font-weight:500}
+.f label i{color:#B4413A;font-style:normal}
+.f input,.f select,.f textarea{border:1px solid var(--line);background:#FBFAF7;padding:12px 14px;border-radius:3px;width:100%;transition:border-color .25s,background .25s}
+.f input:focus,.f select:focus,.f textarea:focus{outline:0;border-color:var(--gold);background:#fff}
+.f textarea{min-height:110px;resize:vertical}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;color:var(--muted);margin-top:18px}
+.chk input{margin-top:5px;accent-color:var(--navy)}
+form .cta{margin-top:24px;width:100%;justify-content:center;padding:15px;font-size:16px}
+.err{color:#B4413A;font-size:13.5px;margin-top:10px;display:none}
+.sent{display:none;text-align:left}
+.sent.on{display:block;animation:fd .5s var(--ease)}
+.sent .ok{display:flex;align-items:center;gap:12px;font-family:"Noto Serif Thai",serif;font-size:24px}
+.sent .ok svg{width:34px;height:34px;color:#2E9E5B}
+.sent p{color:var(--muted);margin:8px 0 22px}
+.line{background:#E9EEF3;border-radius:14px;padding:16px}
+.line .lh{display:flex;align-items:center;gap:10px;font-size:13.5px;font-weight:600;margin-bottom:12px}
+.line .lh i{width:26px;height:26px;border-radius:7px;background:#06C755;display:grid;place-items:center}
+.line .lh i svg{width:16px;height:16px;color:#fff}
+.bub{background:#fff;border-radius:4px 16px 16px 16px;padding:14px 16px;font-size:14px;line-height:1.65;white-space:pre-line;max-width:440px}
+.line small{display:block;font-size:12px;color:var(--muted);margin-top:8px}
+.again{margin-top:18px;color:var(--navy);border-bottom:1px solid var(--gold);font-weight:500}
+
+/* footer */
+footer{background:#081226;color:#AEB6C4;padding:70px 0 30px;font-size:14.5px}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px}
+footer h5{color:#fff;font-weight:500;font-size:15px;margin-bottom:14px}
+footer ul{list-style:none;display:grid;gap:8px}
+footer a:hover{color:#fff}
+.fb{display:flex;justify-content:space-between;gap:20px;margin-top:56px;padding-top:24px;border-top:1px solid rgba(255,255,255,.1);font-size:13px;flex-wrap:wrap}
+
+/* modal */
+.modal{position:fixed;inset:0;z-index:90;background:rgba(5,10,25,.6);display:grid;place-items:center;padding:20px;opacity:0;pointer-events:none;transition:opacity .3s}
+.modal.open{opacity:1;pointer-events:auto}
+.mbox{background:#fff;max-width:460px;width:100%;padding:34px;border-radius:4px;position:relative}
+.mbox h3{font-family:"Noto Serif Thai",serif;font-weight:500;font-size:23px;line-height:1.4;padding-right:24px}
+.mbox .x{position:absolute;right:18px;top:14px;font-size:28px;line-height:1}
+.mbox .f{margin-top:14px}
+.mbox .cta{margin-top:20px;width:100%;justify-content:center}
+
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.rv.in{opacity:1;transform:none}
+
+@media (max-width:1100px){
+  .menu{display:none}
+  .burger{display:block}
+  .nav .cta{display:none}
+  .lang{margin-left:auto}
+  .team{grid-template-columns:repeat(3,1fr)}
+}
+@media (max-width:900px){
+  .wrap{padding:0 22px}
+  .sec{padding:80px 0}
+  .hero .wrap{grid-template-columns:1fr;min-height:0}
+  .htxt{padding:60px 0 44px}
+  .himg{margin:0 -22px;height:340px}
+  .himg::before{background:linear-gradient(180deg,var(--navy) 0%,transparent 35%)}
+  .hcard{left:22px;right:22px;bottom:22px;max-width:none}
+  .stats .wrap{grid-template-columns:1fr 1fr}
+  .stat{padding:26px 18px}
+  .stat:nth-child(3){border-left:0;padding-left:0}
+  .stat:nth-child(n+3){border-top:1px solid var(--line)}
+  .stat b{font-size:34px}
+  .prac{grid-template-columns:1fr}
+  .plist{border-right:0;display:flex;overflow-x:auto;border-bottom:1px solid var(--line);scrollbar-width:none}
+  .plist button{flex:none;width:auto;border-bottom:0;border-right:1px solid var(--line);padding:16px 18px;font-size:15px}
+  .plist button svg{display:none}
+  .ppanel{padding:28px 22px}
+  .ppanel.on{grid-template-columns:1fr;gap:26px}
+  .steps{grid-template-columns:1fr 1fr;gap:40px 20px}
+  .split,.hist,.car,.contact,.ins{grid-template-columns:1fr;gap:40px}
+  .hist .ph{position:static}
+  .hist .ph img{aspect-ratio:16/10}
+  .team{grid-template-columns:1fr 1fr}
+  .offs{grid-template-columns:1fr}
+  .oimg{min-height:260px;order:-1}
+  .oinfo{padding:26px 22px}
+  .clients{grid-template-columns:repeat(3,1fr)}
+  .clients span:nth-child(4){border-left:0}
+  .clients span:nth-child(n+4){border-top:1px solid var(--line)}
+  .quotes{grid-template-columns:1fr}
+  .fgrid{grid-template-columns:1fr 1fr}
+  form{padding:28px 22px}
+}
+@media (max-width:560px){
+  .logo b{font-size:15px}
+  .logo small{font-size:8.5px;letter-spacing:.16em}
+  .logo svg{width:34px;height:38px}
+  .nav{gap:14px;height:68px}
+  .notice{font-size:13px}
+  .hero h1{font-size:30px}
+  .hero h1 .nw{white-space:normal}
+  .hero .lead{font-size:16.5px}
+  .steps{grid-template-columns:1fr}
+  .team{grid-template-columns:1fr}
+  .mem{flex-direction:row;flex-wrap:wrap;gap:4px 16px;align-items:center}
+  .mem .mono{margin:0;width:54px;height:54px;font-size:19px}
+  .mem .tx{flex:1;min-width:0}
+  .fg{grid-template-columns:1fr}
+  .car .perk{grid-template-columns:1fr}
+  .q{padding:28px 24px}
+  .q p{font-size:17px}
+  .fgrid{grid-template-columns:1fr}
+  .art svg{display:none}
+  .art{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="demo">เว็บไซต์ตัวอย่างโดย <b>ทีม SBL</b> · ข้อมูลสมมติ</div>
+
+<div class="notice" id="notice">
+  <div class="wrap">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4M12 17v.5"/></svg>
+    <p data-en="Notice: scammers are using our name. We never ask for payment via personal LINE. <a href='#contact'>How to verify</a>">ประกาศ: มีผู้แอบอ้างชื่อสำนักงานส่งหนังสือทวงหนี้ปลอม สำนักงานไม่เรียกเก็บเงินผ่าน LINE ส่วนตัว <a href="#contact">วิธีตรวจสอบเอกสาร</a></p>
+    <button class="nx" aria-label="ปิดประกาศ" onclick="document.getElementById('notice').classList.add('hide')">×</button>
+  </div>
+</div>
+
+<header id="hdr">
+  <div class="wrap nav">
+    <a href="#top" class="logo" aria-label="วรเนติ แอนด์ พาร์ทเนอร์ส">
+      <svg viewBox="0 0 40 44" fill="none"><path d="M20 1.5 37.5 7v13.5C37.5 31 30 39 20 42.5 10 39 2.5 31 2.5 20.5V7L20 1.5z" stroke="#B4935A" stroke-width="1.5"/><path d="M11 13h18M20 13v19M14 32h12M12.5 13l-3 8h6l-3-8M27.5 13l-3 8h6l-3-8" stroke="#D9C29A" stroke-width="1.3" stroke-linejoin="round"/></svg>
+      <span><b>วรเนติ แอนด์ พาร์ทเนอร์ส</b><small>WORANETI &amp; PARTNERS</small></span>
+    </a>
+    <nav class="menu">
+      <a href="#practice" data-en="Practice">ความเชี่ยวชาญ</a>
+      <a href="#history" data-en="About">เกี่ยวกับเรา</a>
+      <a href="#team" data-en="Lawyers">ทีมทนายความ</a>
+      <a href="#offices" data-en="Offices">สำนักงาน</a>
+      <a href="#insights" data-en="Insights">บทความ</a>
+      <a href="#careers" data-en="Careers">ร่วมงาน</a>
+    </nav>
+    <div class="lang" role="group" aria-label="ภาษา"><button class="on" data-l="th">TH</button><button data-l="en">EN</button></div>
+    <a href="#contact" class="cta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="1"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span data-en="Book a consultation">นัดปรึกษา</span></a>
+    <button class="burger" aria-label="เมนู" onclick="drw(true)"><i></i><i></i><i></i></button>
+  </div>
+</header>
+
+<div class="drawer" id="drawer" onclick="if(event.target===this)drw(false)">
+  <aside>
+    <button class="x" aria-label="ปิด" onclick="drw(false)">×</button>
+    <a href="#practice" onclick="drw(false)">ความเชี่ยวชาญ</a>
+    <a href="#history" onclick="drw(false)">เกี่ยวกับเรา</a>
+    <a href="#team" onclick="drw(false)">ทีมทนายความ</a>
+    <a href="#offices" onclick="drw(false)">สำนักงาน 3 แห่ง</a>
+    <a href="#insights" onclick="drw(false)">บทความและสัมมนา</a>
+    <a href="#careers" onclick="drw(false)">ร่วมงานกับเรา</a>
+    <a href="#contact" class="cta" onclick="drw(false)">นัดปรึกษาทนาย</a>
+  </aside>
+</div>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <div class="htxt">
+      <span class="eyebrow mo">Business Law · Since 1998</span>
+      <h1 data-en="Business law advice for Thai and foreign companies, <em>since 1998</em>"><span class="nw">ที่ปรึกษากฎหมายธุรกิจ</span><br><span class="nw">สำหรับบริษัท<span class="nw2">ไทยและต่างชาติ</span></span><br><em class="nw">ตั้งแต่ พ.ศ. 2541</em></h1>
+      <p class="lead" data-en="34 lawyers across Bangkok, Chiang Mai and Phuket. Contracts, disputes, trademarks, labour and BOI — in Thai, English and Japanese.">ทนายความ 34 คน ใน 3 สำนักงาน กรุงเทพฯ เชียงใหม่ ภูเก็ต ดูแลตั้งแต่ร่างสัญญา จดเครื่องหมายการค้า ไปจนถึงว่าความในศาล ให้คำปรึกษาได้ทั้งภาษาไทย อังกฤษ และญี่ปุ่น</p>
+      <div class="hbtn">
+        <a href="#contact" class="cta"><span data-en="Book a first meeting">นัดปรึกษาครั้งแรก 45 นาที</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a href="#practice" class="ghost"><span data-en="Our practice areas">ดูความเชี่ยวชาญ 6 ด้าน</span></a>
+      </div>
+      <div class="hmeta">
+        <div><b>จ.–ศ. 08:30–18:00</b>เวลาทำการ</div>
+        <div><b>08x-xxx-xxxx</b>สายด่วนคดีเร่งด่วน</div>
+        <div><b>TH · EN · JP</b>ภาษาที่ให้บริการ</div>
+      </div>
+    </div>
+    <div class="himg">
+      <!-- pexels 5668773 -->
+      <img src="img/hero.jpg" alt="ทนายความกำลังพิจารณาเอกสารในห้องทำงาน">
+      <div class="hcard"><span class="dot"></span><p><b>ทนายเวรวันนี้ว่าง 3 คิว</b>ตอบกลับคำขอปรึกษาภายใน 4 ชั่วโมงทำการ</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="stats">
+  <div class="wrap">
+    <div class="stat rv"><b class="mo" data-c="28">0</b><span>ปีที่ให้บริการ</span></div>
+    <div class="stat rv"><b class="mo" data-c="34">0</b><span>ทนายความและที่ปรึกษา</span></div>
+    <div class="stat rv"><b class="mo" data-c="3">0</b><span>สำนักงาน กรุงเทพฯ · เชียงใหม่ · ภูเก็ต</span></div>
+    <div class="stat rv"><b class="mo" data-c="2400">0</b><b class="mo" style="display:none"></b><span>คดีและงานสัญญาที่ปิดแล้ว</span></div>
+  </div>
+</section>
+
+<section class="sec paper" id="practice">
+  <div class="wrap">
+    <div class="head rv">
+      <div><span class="tag">Practice Areas</span><h2 data-en="Six practice groups, one partner responsible for your matter">ความเชี่ยวชาญ 6 ด้าน<br>มีหุ้นส่วนรับผิดชอบทุกเรื่อง</h2></div>
+      <p>ทุกเรื่องที่รับมีหุ้นส่วนเป็นผู้รับผิดชอบหลักและทนายประจำเรื่องอีก 1–2 คน ลูกค้าจะรู้ตั้งแต่วันแรกว่าใครดูแลและค่าบริการประมาณเท่าไร</p>
+    </div>
+    <div class="prac rv">
+      <div class="plist" role="tablist">
+        <button class="on" data-p="0"><span class="n mo">01</span>ธุรกิจและบริษัท<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 6l6 6-6 6"/></svg></button>
+        <button data-p="1"><span class="n mo">02</span>ข้อพิพาทและคดีความ<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 6l6 6-6 6"/></svg></button>
+        <button data-p="2"><span class="n mo">03</span>ทรัพย์สินทางปัญญา<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 6l6 6-6 6"/></svg></button>
+        <button data-p="3"><span class="n mo">04</span>แรงงานและ HR<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 6l6 6-6 6"/></svg></button>
+        <button data-p="4"><span class="n mo">05</span>อสังหาริมทรัพย์และที่ดิน<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 6l6 6-6 6"/></svg></button>
+        <button data-p="5"><span class="n mo">06</span>BOI และนักลงทุนต่างชาติ<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 6l6 6-6 6"/></svg></button>
+      </div>
+      <div>
+        <div class="ppanel on">
+          <div>
+            <h3>กฎหมายธุรกิจและบริษัท</h3><div class="en">Corporate &amp; Commercial</div>
+            <p class="d">ตั้งแต่จดทะเบียนบริษัท ทำสัญญาผู้ถือหุ้น ไปจนถึงตรวจสอบกิจการก่อนซื้อขายหรือร่วมทุน เหมาะกับ SME ที่กำลังขยายและบริษัทครอบครัวที่ต้องการวางโครงสร้างใหม่</p>
+            <ul>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5 9-10"/></svg>จดทะเบียนบริษัท เพิ่มทุน แก้ไขกรรมการ</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5 9-10"/></svg>ร่างและตรวจสัญญาการค้า สัญญาจัดจำหน่าย แฟรนไชส์</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5 9-10"/></svg>Legal Due Diligence ก่อนซื้อหุ้นหรือรวมกิจการ</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5 9-10"/></svg>ที่ปรึกษากฎหมายรายเดือน (Retainer)</li>
+            </ul>
+          </div>
+          <div class="fee"><small>ร่างสัญญาภาษาไทย เริ่มต้น</small><b>8,500 ฿</b><small>ที่ปรึกษารายเดือน เริ่มต้น</small><b style="font-size:22px">18,000 ฿/เดือน</b><hr><div class="who"><span class="av">พว</span><div>หุ้นส่วนผู้รับผิดชอบ<br><b>พิมพ์วรา ธนสาร</b></div></div><a href="#contact" data-area="ธุรกิจและบริษัท">ส่งเรื่องให้ทีมนี้</a></div>
+        </div>
+        <div class="ppanel">
+          <div>
+            <h3>ระงับข้อพิพาทและคดีความ</h3><div class="en">Dispute Resolution &amp; Litigation</div>
+            <p class="d">ว่าความคดีแพ่งและอาญาที่เกี่ยวกับธุรกิจ ทั้งในศาลไทยและอนุญาโตตุลาการ ประเมินโอกาสชนะและค่าใช้จ่ายให้เห็นตัวเลขก่อนตัดสินใจฟ้อง</p>
+            <ul>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5 9-10"/></svg>ทวงถามหนี้การค้า ส่งหนังสือบอกกล่าว</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5 9-10"/></svg>คดีผิดสัญญา ละเมิด เช็ค</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5 9-10"/></svg>อนุญาโตตุลาการในประเทศและระหว่างประเทศ</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5 9-10"/></svg>ไกล่เกลี่ยก่อนฟ้อง</li>
+            </ul>
+          </div>
+          <div class="fee"><small>หนังสือบอกกล่าวทวงถาม</small><b>3,500 ฿</b><small>ค่าว่าความคดีแพ่ง</small><b style="font-size:22px">ประเมินรายคดี</b><hr><div class="who"><span class="av">ณก</span><div>หุ้นส่วนผู้รับผิดชอบ<br><b>ณัฐกร อินทรเวช</b></div></div><a href="#contact" data-area="ข้อพิพาทและคดีความ">ส่งเรื่องให้ทีมนี้</a></div>
+        </div>
+        <div class="ppanel">
+          <div>
+            <h3>ทรัพย์สินทางปัญญา</h3><div class="en">Intellectual Property</div>
+            <p class="d">จดเครื่องหมายการค้า ลิขสิทธิ์ และสิทธิบัตรทั้งในไทยและผ่านระบบมาดริด ติดตามคำขอจนได้ทะเบียน และดำเนินการเมื่อมีคนลอกแบรนด์</p>
+            <ul>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5 9-10"/></svg>ตรวจค้นและจดเครื่องหมายการค้า</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5 9-10"/></svg>จดทะเบียนในต่างประเทศ (มาดริด)</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5 9-10"/></svg>สัญญาอนุญาตให้ใช้สิทธิ (License)</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5 9-10"/></svg>แจ้งลบสินค้าละเมิดบนมาร์เก็ตเพลส</li>
+            </ul>
+          </div>
+          <div class="fee"><small>จดเครื่องหมายการค้า 1 จำพวก</small><b>6,900 ฿</b><small>ระยะเวลาโดยประมาณ</small><b style="font-size:22px">12–18 เดือน</b><hr><div class="who"><span class="av">ศม</span><div>หุ้นส่วนผู้รับผิดชอบ<br><b>ศิริมา มั่นคงเลิศ</b></div></div><a href="#contact" data-area="ทรัพย์สินทางปัญญา">ส่งเรื่องให้ทีมนี้</a></div>
+        </div>
+        <div class="ppanel">
+          <div>
+            <h3>แรงงานและ HR</h3><div class="en">Employment &amp; Labour</div>
+            <p class="d">ช่วยฝ่ายบุคคลวางข้อบังคับการทำงาน ทำสัญญาจ้าง เลิกจ้างให้ถูกขั้นตอน และว่าความในศาลแรงงานเมื่อมีข้อพิพาท</p>
+            <ul>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5 9-10"/></svg>ข้อบังคับเกี่ยวกับการทำงาน และสัญญาจ้าง</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5 9-10"/></svg>เลิกจ้าง ค่าชดเชย และการเจรจา</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5 9-10"/></svg>PDPA สำหรับข้อมูลพนักงาน</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5 9-10"/></svg>คดีศาลแรงงาน</li>
+            </ul>
+          </div>
+          <div class="fee"><small>ตรวจข้อบังคับการทำงาน</small><b>12,000 ฿</b><small>อบรมหัวหน้างานในองค์กร</small><b style="font-size:22px">15,000 ฿/ครึ่งวัน</b><hr><div class="who"><span class="av">อร</span><div>หุ้นส่วนผู้รับผิดชอบ<br><b>อรุณี รัตนพงศ์</b></div></div><a href="#contact" data-area="แรงงานและ HR">ส่งเรื่องให้ทีมนี้</a></div>
+        </div>
+        <div class="ppanel">
+          <div>
+            <h3>อสังหาริมทรัพย์และที่ดิน</h3><div class="en">Real Estate &amp; Property</div>
+            <p class="d">ตรวจโฉนดและภาระผูกพันก่อนซื้อ ร่างสัญญาเช่าระยะยาว ดูแลการโอนที่สำนักงานที่ดิน โดยเฉพาะทรัพย์ในภูเก็ตและเชียงใหม่</p>
+            <ul>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5 9-10"/></svg>ตรวจสอบโฉนดและการจำนอง</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5 9-10"/></svg>สัญญาจะซื้อจะขาย สัญญาเช่า 30 ปี</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5 9-10"/></svg>คอนโดสำหรับชาวต่างชาติ</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5 9-10"/></svg>ไปโอนกรรมสิทธิ์แทนลูกค้า</li>
+            </ul>
+          </div>
+          <div class="fee"><small>ตรวจสอบที่ดิน 1 แปลง</small><b>9,500 ฿</b><small>ดูแลการโอนจนจบ</small><b style="font-size:22px">เริ่ม 25,000 ฿</b><hr><div class="who"><span class="av">ธช</span><div>หุ้นส่วนผู้รับผิดชอบ<br><b>ธนชาติ วงศ์ไพบูลย์</b></div></div><a href="#contact" data-area="อสังหาริมทรัพย์และที่ดิน">ส่งเรื่องให้ทีมนี้</a></div>
+        </div>
+        <div class="ppanel">
+          <div>
+            <h3>BOI และนักลงทุนต่างชาติ</h3><div class="en">BOI &amp; Foreign Investment</div>
+            <p class="d">ขอบัตรส่งเสริมการลงทุน ใบอนุญาตประกอบธุรกิจคนต่างด้าว วีซ่าและใบอนุญาตทำงาน มีทีมพูดญี่ปุ่นสำหรับลูกค้าจากญี่ปุ่นโดยเฉพาะ</p>
+            <ul>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5 9-10"/></svg>ยื่นขอส่งเสริมการลงทุน BOI</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5 9-10"/></svg>Foreign Business License</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5 9-10"/></svg>วีซ่า Non-B และ Work Permit</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5 9-10"/></svg>ต่ออายุรายปีแบบมีคนเตือนล่วงหน้า</li>
+            </ul>
+          </div>
+          <div class="fee"><small>Work Permit + วีซ่า ต่อคน</small><b>18,500 ฿</b><small>ยื่นขอ BOI</small><b style="font-size:22px">เริ่ม 85,000 ฿</b><hr><div class="who"><span class="av">KT</span><div>หุ้นส่วนผู้รับผิดชอบ<br><b>เคนตะ ทาคาฮาชิ</b></div></div><a href="#contact" data-area="BOI และนักลงทุนต่างชาติ">ส่งเรื่องให้ทีมนี้</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec dark">
+  <div class="wrap">
+    <div class="head rv">
+      <div><span class="tag">How we work</span><h2>จากโทรครั้งแรก ถึงวันปิดเรื่อง</h2></div>
+      <p>ลูกค้าส่วนใหญ่ของเราไม่เคยจ้างทนายมาก่อน เราจึงแจ้งขั้นตอน ระยะเวลา และค่าใช้จ่ายเป็นลายลักษณ์อักษรตั้งแต่ต้น</p>
+    </div>
+    <div class="steps">
+      <div class="step rv"><div class="bar"></div><h4>ส่งเรื่องเบื้องต้น</h4><p>กรอกฟอร์มหรือโทรมา ทีมรับเรื่องตรวจว่าไม่มีผลประโยชน์ขัดกัน แล้วจับคู่กับทนายที่ตรงเรื่อง</p><span class="t">ภายใน 4 ชม.</span></div>
+      <div class="step rv"><div class="bar"></div><h4>ปรึกษาครั้งแรก</h4><p>คุยกับทนาย 45 นาที ที่สำนักงานหรือวิดีโอคอล นำเอกสารที่มีมาด้วย</p><span class="t">2,500 ฿ หักคืนเมื่อจ้างต่อ</span></div>
+      <div class="step rv"><div class="bar"></div><h4>ใบเสนอขอบเขตงาน</h4><p>ได้เอกสารสรุปแนวทาง ขั้นตอน ค่าบริการแบบเหมาหรือรายชั่วโมง และกำหนดเวลา</p><span class="t">ภายใน 2 วันทำการ</span></div>
+      <div class="step rv"><div class="bar"></div><h4>ดำเนินการและรายงาน</h4><p>ทนายประจำเรื่องอัปเดตความคืบหน้าทุกวันศุกร์ ดูเอกสารทั้งหมดได้ในพอร์ทัลลูกค้า</p><span class="t">อัปเดตทุกสัปดาห์</span></div>
+    </div>
+    <div class="split">
+      <div class="rv">
+        <!-- pexels 7643723 -->
+        <img src="img/meet1.jpg" alt="ทนายความประชุมกับลูกค้าในห้องประชุม" loading="lazy">
+      </div>
+      <div class="rv">
+        <h3>คำถามที่ลูกค้าถามบ่อยก่อนนัดครั้งแรก</h3>
+        <div class="qa">
+          <details open><summary>ต้องเตรียมเอกสารอะไรไปบ้าง<i>+</i></summary><p>สำเนาสัญญาหรือเอกสารที่เกี่ยวข้อง ลำดับเหตุการณ์คร่าวๆ และหนังสือรับรองบริษัท (ถ้าเป็นนิติบุคคล) ถ้ายังไม่ครบก็นัดได้ ทนายจะบอกว่าขาดอะไร</p></details>
+          <details><summary>คิดค่าบริการแบบไหน<i>+</i></summary><p>งานที่ขอบเขตชัด เช่น จดทะเบียนหรือร่างสัญญา คิดแบบเหมา งานคดีคิดเป็นช่วง (ยื่นฟ้อง สืบพยาน พิพากษา) งานที่ปรึกษาคิดรายชั่วโมง 3,500–6,500 บาทตามระดับทนาย</p></details>
+          <details><summary>ข้อมูลที่เล่าให้ทนายฟังจะเป็นความลับไหม<i>+</i></summary><p>เป็นความลับตามจรรยาบรรณทนายความตั้งแต่การปรึกษาครั้งแรก แม้สุดท้ายจะไม่ได้จ้างเราก็ตาม</p></details>
+          <details><summary>รับคดีต่างจังหวัดไหม<i>+</i></summary><p>รับทั่วประเทศ ภาคเหนือดูแลจากเชียงใหม่ ภาคใต้ฝั่งอันดามันดูแลจากภูเก็ต จังหวัดอื่นคิดค่าเดินทางตามจริง</p></details>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="history">
+  <div class="wrap hist">
+    <div class="ph rv">
+      <!-- pexels 6077091 -->
+      <img src="img/library.jpg" alt="ห้องสมุดกฎหมายของสำนักงาน" loading="lazy">
+      <p>ห้องสมุดกฎหมายที่สำนักงานสีลม เปิดให้ทนายฝึกหัดใช้ค้นคว้าทุกวัน</p>
+    </div>
+    <div>
+      <div class="head rv" style="margin-bottom:44px"><div><span class="tag">Our History</span><h2>28 ปี จากห้องเช่าเล็กๆ ย่านสีลม</h2></div></div>
+      <ol class="tl">
+        <li class="rv"><div class="y mo">1998<small>พ.ศ. 2541</small></div><h4>เริ่มต้นด้วยทนาย 3 คน</h4><p>คุณวรวิทย์ เนติธรรม ก่อตั้งสำนักงานหลังวิกฤตต้มยำกุ้ง ช่วยธุรกิจครอบครัวปรับโครงสร้างหนี้</p></li>
+        <li class="rv"><div class="y mo">2006<small>พ.ศ. 2549</small></div><h4>เปิดสำนักงานเชียงใหม่</h4><p>รองรับลูกค้าโรงแรมและธุรกิจท่องเที่ยวในภาคเหนือ</p></li>
+        <li class="rv"><div class="y mo">2012<small>พ.ศ. 2555</small></div><h4>ตั้งทีม Japan Desk</h4><p>ทนายที่พูดญี่ปุ่นได้ดูแลบริษัทญี่ปุ่นที่เข้ามาลงทุนในไทย ปัจจุบันมีลูกค้ากว่า 90 ราย</p></li>
+        <li class="rv"><div class="y mo">2019<small>พ.ศ. 2562</small></div><h4>เปิดสำนักงานภูเก็ต</h4><p>เน้นงานอสังหาริมทรัพย์และสัญญาเช่าสำหรับชาวต่างชาติฝั่งอันดามัน</p></li>
+        <li class="rv now"><div class="y mo">2027<small>พ.ศ. 2570</small></div><h4>เปิดพอร์ทัลลูกค้าออนไลน์</h4><p>ลูกค้าดูสถานะเรื่อง เอกสาร และใบแจ้งหนี้ได้เองตลอด 24 ชั่วโมง เริ่มใช้ มกราคม 2570</p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="sec paper" id="team">
+  <div class="wrap">
+    <div class="head rv">
+      <div><span class="tag">Our Lawyers</span><h2>หุ้นส่วนและทนายอาวุโส</h2></div>
+      <p>ทนายทุกคนมีใบอนุญาตว่าความจากสภาทนายความ หุ้นส่วนมีประสบการณ์เฉลี่ย 19 ปี</p>
+    </div>
+    <div class="filters rv" id="tf">
+      <button class="on" data-f="all">ทั้งหมด</button>
+      <button data-f="bkk">กรุงเทพฯ</button>
+      <button data-f="cnx">เชียงใหม่</button>
+      <button data-f="hkt">ภูเก็ต</button>
+    </div>
+    <div class="team rv">
+      <div class="mem" data-o="bkk"><span class="mono">วน</span><div class="tx"><b>วรวิทย์ เนติธรรม</b><div class="r">หุ้นส่วนผู้ก่อตั้ง</div><div class="m">ธุรกิจครอบครัว · ปรับโครงสร้างหนี้</div><div class="lg"><span>TH</span><span>EN</span></div></div></div>
+      <div class="mem" data-o="bkk"><span class="mono">พว</span><div class="tx"><b>พิมพ์วรา ธนสาร</b><div class="r">หุ้นส่วนอาวุโส</div><div class="m">ธุรกิจและบริษัท · M&amp;A</div><div class="lg"><span>TH</span><span>EN</span></div></div></div>
+      <div class="mem" data-o="bkk"><span class="mono">ณก</span><div class="tx"><b>ณัฐกร อินทรเวช</b><div class="r">หุ้นส่วน</div><div class="m">คดีความ · อนุญาโตตุลาการ</div><div class="lg"><span>TH</span><span>EN</span></div></div></div>
+      <div class="mem" data-o="bkk"><span class="mono">KT</span><div class="tx"><b>เคนตะ ทาคาฮาชิ</b><div class="r">หุ้นส่วน · Japan Desk</div><div class="m">BOI · นักลงทุนญี่ปุ่น</div><div class="lg"><span>JP</span><span>EN</span><span>TH</span></div></div></div>
+      <div class="mem" data-o="bkk"><span class="mono">ศม</span><div class="tx"><b>ศิริมา มั่นคงเลิศ</b><div class="r">หุ้นส่วน</div><div class="m">ทรัพย์สินทางปัญญา</div><div class="lg"><span>TH</span><span>EN</span></div></div></div>
+      <div class="mem" data-o="cnx"><span class="mono">อร</span><div class="tx"><b>อรุณี รัตนพงศ์</b><div class="r">หุ้นส่วน · หัวหน้าสำนักงานเชียงใหม่</div><div class="m">แรงงาน · โรงแรม</div><div class="lg"><span>TH</span><span>EN</span></div></div></div>
+      <div class="mem" data-o="cnx"><span class="mono">ภท</span><div class="tx"><b>ภัทรพล ทองคำ</b><div class="r">ทนายอาวุโส</div><div class="m">คดีแพ่ง · ที่ดินภาคเหนือ</div><div class="lg"><span>TH</span></div></div></div>
+      <div class="mem" data-o="hkt"><span class="mono">ธช</span><div class="tx"><b>ธนชาติ วงศ์ไพบูลย์</b><div class="r">หุ้นส่วน · หัวหน้าสำนักงานภูเก็ต</div><div class="m">อสังหาริมทรัพย์ · สัญญาเช่า</div><div class="lg"><span>TH</span><span>EN</span></div></div></div>
+    </div>
+    <p class="tnote">และทนายความ ที่ปรึกษา และเจ้าหน้าที่อีก 26 คน</p>
+  </div>
+</section>
+
+<section class="sec" id="offices">
+  <div class="wrap">
+    <div class="head rv">
+      <div><span class="tag">Offices</span><h2>3 สำนักงาน ดูแลทั่วประเทศ</h2></div>
+      <p>นัดที่สำนักงานไหนก็ได้ เอกสารและทีมเชื่อมกันทั้งหมด หรือเลือกปรึกษาผ่านวิดีโอคอล</p>
+    </div>
+    <div class="offs rv">
+      <div>
+        <div class="otabs"><button class="on" data-o="0">กรุงเทพฯ</button><button data-o="1">เชียงใหม่</button><button data-o="2">ภูเก็ต</button></div>
+        <div class="oinfo on">
+          <div class="since">สำนักงานใหญ่ · ตั้งแต่ 2541</div><h3>สำนักงานสีลม</h3>
+          <div class="orow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><div>อาคารตัวอย่าง ชั้น 18 ถนนสีลม เขตบางรัก<span>ใกล้ BTS ศาลาแดง 3 นาที · จอดรถอาคารฟรี 2 ชม.</span></div></div>
+          <div class="orow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div>จ.–ศ. 08:30–18:00 · ส. 09:00–12:00 (นัดล่วงหน้า)</div></div>
+          <div class="orow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><div>08x-xxx-xxxx</div></div>
+          <div class="ofocus"><span>หุ้นส่วน 5 คน</span><span>ทนาย 19 คน</span><span>Japan Desk</span><span>ห้องประชุม 6 ห้อง</span></div>
+        </div>
+        <div class="oinfo">
+          <div class="since">ตั้งแต่ 2549</div><h3>สำนักงานเชียงใหม่</h3>
+          <div class="orow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><div>อาคารตัวอย่าง ชั้น 4 ถนนนิมมานเหมินท์<span>มีที่จอดรถหน้าอาคาร 8 คัน</span></div></div>
+          <div class="orow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div>จ.–ศ. 08:30–17:30</div></div>
+          <div class="orow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><div>08x-xxx-xxxx</div></div>
+          <div class="ofocus"><span>ทนาย 8 คน</span><span>แรงงาน</span><span>ธุรกิจโรงแรม</span><span>ที่ดินภาคเหนือ</span></div>
+        </div>
+        <div class="oinfo">
+          <div class="since">ตั้งแต่ 2562</div><h3>สำนักงานภูเก็ต</h3>
+          <div class="orow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><div>อาคารตัวอย่าง ชั้น 2 ย่านเมืองเก่าภูเก็ต<span>ห่างสำนักงานที่ดินจังหวัด 10 นาที</span></div></div>
+          <div class="orow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div>จ.–ศ. 09:00–18:00</div></div>
+          <div class="orow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><div>08x-xxx-xxxx</div></div>
+          <div class="ofocus"><span>ทนาย 5 คน</span><span>อสังหาฯ ต่างชาติ</span><span>สัญญาเช่า 30 ปี</span><span>EN · RU</span></div>
+        </div>
+      </div>
+      <div class="oimg">
+        <!-- pexels 36538433 -->
+        <img src="img/bkk.jpg" class="on" alt="ย่านธุรกิจกรุงเทพฯ" loading="lazy">
+        <!-- pexels 2956618 -->
+        <img src="img/cnx.jpg" alt="เมืองเชียงใหม่" loading="lazy">
+        <!-- pexels 7286748 -->
+        <img src="img/hkt.jpg" alt="ย่านเมืองเก่าภูเก็ต" loading="lazy">
+        <span class="pin" id="opin">สีลม · กรุงเทพฯ</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec paper" id="insights">
+  <div class="wrap">
+    <div class="head rv">
+      <div><span class="tag">Insights &amp; Seminars</span><h2>บทความและสัมมนา</h2></div>
+      <p>ทนายของเราเขียนสรุปกฎหมายใหม่ที่กระทบธุรกิจทุกเดือน อ่านฟรี ไม่ต้องสมัครสมาชิก</p>
+    </div>
+    <div class="ins">
+      <article class="feat rv">
+        <!-- pexels 7643738 -->
+        <img src="img/deal.jpg" alt="ผู้บริหารจับมือหลังประชุม" loading="lazy">
+        <div class="in">
+          <span class="kat">สัมมนาฟรี · ที่นั่งจำกัด</span>
+          <h3>สัญญาจัดจำหน่ายกับคู่ค้าต่างประเทศ: 7 ข้อที่ SME ไทยมักพลาด</h3>
+          <p>บรรยายโดยคุณพิมพ์วรา ธนสาร และคุณเคนตะ ทาคาฮาชิ พร้อมตัวอย่างสัญญาจริงที่ลบชื่อแล้ว ถามตอบหลังบรรยาย 30 นาที</p>
+          <div class="ev">
+            <div class="date"><b>18</b><small>ก.พ. 2570</small></div>
+            <div class="seat"><b>13:30–16:30</b> · สำนักงานสีลม<br>เหลือ <b id="seats">14</b> ที่นั่ง จาก 40</div>
+            <button class="cta" onclick="openM()">ลงทะเบียน</button>
+          </div>
+        </div>
+      </article>
+      <div class="alist">
+        <a href="#insights" class="art rv"><div><span class="kat">แรงงาน · 6 ม.ค. 2570</span><h4>ค่าจ้างขั้นต่ำปี 2570 แต่ละจังหวัด และสิ่งที่ฝ่ายบุคคลต้องปรับ</h4><small>อรุณี รัตนพงศ์ · อ่าน 5 นาที</small></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        <a href="#insights" class="art rv"><div><span class="kat">ทรัพย์สินทางปัญญา · 20 ม.ค. 2570</span><h4>ร้านขายออนไลน์ถูกลอกชื่อแบรนด์ ต้องทำอะไรก่อนภายใน 7 วัน</h4><small>ศิริมา มั่นคงเลิศ · อ่าน 7 นาที</small></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        <a href="#insights" class="art rv"><div><span class="kat">อสังหาฯ · 3 ก.พ. 2570</span><h4>ชาวต่างชาติซื้อคอนโดในภูเก็ต: โควตา 49% และการโอนเงินเข้าประเทศ</h4><small>ธนชาติ วงศ์ไพบูลย์ · อ่าน 6 นาที</small></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        <a href="#insights" class="more">ดูบทความทั้งหมด 120 เรื่อง <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="head rv" style="margin-bottom:34px"><div><span class="tag">Clients</span><h2>ลูกค้าที่ไว้วางใจเรา</h2></div><p>ตัวอย่างลูกค้า (ชื่อสมมติ) จากธุรกิจโรงแรม อาหาร ค้าปลีก และบริษัทญี่ปุ่นในไทย</p></div>
+    <div class="clients rv">
+      <span>SIAMRICE<i>TRADING</i></span><span>KANTHA<i>HOTELS</i></span><span>NORTHWIND<i>FOODS</i></span><span>MORI THAI<i>SEIKI</i></span><span>BAAN SUAN<i>RESORT</i></span><span>PRASERT<i>GROUP</i></span>
+    </div>
+    <div class="quotes">
+      <div class="q rv"><svg class="qm" viewBox="0 0 24 24" fill="currentColor"><path d="M4 18v-5c0-4 2-7 6-8l1 2c-2 1-3 3-3 5h3v6H4zm9 0v-5c0-4 2-7 6-8l1 2c-2 1-3 3-3 5h3v6h-7z"/></svg><p>ทีมทนายอธิบายความเสี่ยงของสัญญาร่วมทุนให้กรรมการทั้ง 4 คนเข้าใจตรงกันในการประชุมครั้งเดียว ส่งร่างแก้ไขภายในสามวันตามที่บอกไว้</p><div class="who"><span class="av">ต้น</span><div><b>คุณต้น</b><span>กรรมการผู้จัดการ ธุรกิจโรงแรม เชียงใหม่</span></div></div></div>
+      <div class="q rv"><svg class="qm" viewBox="0 0 24 24" fill="currentColor"><path d="M4 18v-5c0-4 2-7 6-8l1 2c-2 1-3 3-3 5h3v6H4zm9 0v-5c0-4 2-7 6-8l1 2c-2 1-3 3-3 5h3v6h-7z"/></svg><p>เราเป็นบริษัทญี่ปุ่นที่เพิ่งตั้งในไทย Japan Desk ช่วยตั้งแต่ขอ BOI จนถึงวีซ่าพนักงาน 12 คน คุยภาษาญี่ปุ่นได้ทุกขั้นตอน สบายใจมาก</p><div class="who"><span class="av">YS</span><div><b>คุณยูกิ</b><span>ผู้จัดการฝ่ายบริหาร บริษัทชิ้นส่วน ชลบุรี</span></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec dark" id="careers">
+  <div class="wrap car">
+    <div class="rv">
+      <span class="tag">Careers</span>
+      <h2>ร่วมงานกับเรา</h2>
+      <p class="l">เรารับนักศึกษาฝึกงานปีละ 2 รุ่น และทนายความที่อยากทำงานธุรกิจจริงตั้งแต่ปีแรก มีพี่เลี้ยงเป็นทนายอาวุโสทุกคน</p>
+      <div class="perk">
+        <div><b>สนับสนุนสอบเนติบัณฑิต</b>ลาไปสอบได้ และให้ทุนค่าเรียน</div>
+        <div><b>ทำงานแบบไฮบริด</b>เข้าสำนักงาน 3 วันต่อสัปดาห์</div>
+        <div><b>ประกันสุขภาพกลุ่ม</b>รวมผู้ป่วยนอก 30,000 บาท/ปี</div>
+        <div><b>ย้ายสาขาได้</b>กรุงเทพฯ เชียงใหม่ ภูเก็ต</div>
+      </div>
+    </div>
+    <div class="jobs rv">
+      <div class="job"><div><b>ทนายความ (คดีแพ่ง)</b><small>กรุงเทพฯ · ประสบการณ์ 2–5 ปี · ปิดรับ 28 ก.พ. 2570</small></div><button data-job>สมัครงาน</button></div>
+      <div class="job"><div><b>ทนายความ ทรัพย์สินทางปัญญา</b><small>กรุงเทพฯ · ประสบการณ์ 1–3 ปี · ภาษาอังกฤษดี</small></div><button data-job>สมัครงาน</button></div>
+      <div class="job"><div><b>ล่ามและผู้ประสานงานภาษาญี่ปุ่น</b><small>กรุงเทพฯ · JLPT N2 ขึ้นไป</small></div><button data-job>สมัครงาน</button></div>
+      <div class="job"><div><b>นักศึกษาฝึกงาน รุ่นพฤษภาคม 2570</b><small>ทุกสาขา · นิติศาสตร์ปี 3–4 · 8 อัตรา</small></div><button data-job>สมัครงาน</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec paper" id="contact">
+  <div class="wrap contact">
+    <div class="rv">
+      <span class="tag">Contact</span>
+      <h2>เล่าเรื่องของคุณ<br>ให้ทนายฟัง</h2>
+      <p class="l">กรอกข้อมูลเบื้องต้น ทีมรับเรื่องจะโทรกลับภายใน 4 ชั่วโมงทำการเพื่อนัดเวลาปรึกษา ข้อมูลทั้งหมดถือเป็นความลับ</p>
+      <div class="cinfo">
+        <div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span><div><b>08x-xxx-xxxx</b><span>จ.–ศ. 08:30–18:00</span></div></div>
+        <div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="m3 7 9 6 9-6"/></svg></span><div><b>contact@woraneti-demo.co.th</b><span>ตอบภายใน 1 วันทำการ</span></div></div>
+        <div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3z"/><path d="m9 12 2 2 4-4"/></svg></span><div><b>ตรวจสอบเอกสารจากสำนักงาน</b><span>หนังสือจริงทุกฉบับมีเลขอ้างอิง WP- โทรเช็คได้ที่เบอร์ด้านบน</span></div></div>
+      </div>
+    </div>
+    <div class="rv">
+      <form id="cf" novalidate>
+        <div class="fg">
+          <div class="f"><label for="nm">ชื่อ-นามสกุล <i>*</i></label><input id="nm" required placeholder="เช่น สมชาย ใจดี"></div>
+          <div class="f"><label for="co">บริษัท</label><input id="co" placeholder="ไม่บังคับ"></div>
+          <div class="f"><label for="ph">เบอร์โทร <i>*</i></label><input id="ph" required inputmode="tel" placeholder="08x-xxx-xxxx"></div>
+          <div class="f"><label for="ar">เรื่องที่ต้องการปรึกษา <i>*</i></label>
+            <select id="ar" required><option value="">เลือกด้าน</option><option>ธุรกิจและบริษัท</option><option>ข้อพิพาทและคดีความ</option><option>ทรัพย์สินทางปัญญา</option><option>แรงงานและ HR</option><option>อสังหาริมทรัพย์และที่ดิน</option><option>BOI และนักลงทุนต่างชาติ</option><option>ยังไม่แน่ใจ</option></select></div>
+          <div class="f"><label for="of">สำนักงานที่สะดวก</label><select id="of"><option>สีลม กรุงเทพฯ</option><option>เชียงใหม่</option><option>ภูเก็ต</option><option>วิดีโอคอล</option></select></div>
+          <div class="f"><label for="lg">ภาษา</label><select id="lg"><option>ไทย</option><option>English</option><option>日本語</option></select></div>
+          <div class="f full"><label for="ms">เล่าเรื่องโดยย่อ</label><textarea id="ms" placeholder="เช่น คู่ค้าค้างชำระค่าสินค้า 480,000 บาท เกิน 90 วันแล้ว มีใบแจ้งหนี้และอีเมลตอบรับ"></textarea></div>
+        </div>
+        <label class="chk"><input type="checkbox" id="pd"> ยินยอมให้สำนักงานเก็บข้อมูลเพื่อติดต่อกลับตามนโยบายความเป็นส่วนตัว (ข้อมูลในหน้านี้เป็นตัวอย่าง ไม่ถูกส่งไปไหน)</label>
+        <p class="err" id="er">กรุณากรอกชื่อ เบอร์โทร เลือกเรื่องที่ต้องการปรึกษา และติ๊กยินยอม</p>
+        <button class="cta" type="submit">ส่งเรื่องให้ทีมรับเรื่อง</button>
+      </form>
+      <div class="sent" id="sent">
+        <div class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9.5"/><path d="m7.5 12.5 3 3 6-6.5"/></svg>ส่งแล้ว (ตัวอย่าง)</div>
+        <p>ในเว็บจริง ทีมรับเรื่องจะได้รับข้อความนี้ทาง LINE ทันที และโทรกลับภายใน 4 ชั่วโมงทำการ</p>
+        <div class="line">
+          <div class="lh"><i><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5s5.9-3.5 8-6c1.5-1.6 2-3.2 2-4.9C22 6.6 17.5 3 12 3z"/></svg></i>LINE OA · ทีมรับเรื่อง วรเนติ</div>
+          <div class="bub" id="lmsg"></div>
+          <small>ข้อความตัวอย่างที่สำนักงานจะได้รับ</small>
+        </div>
+        <button class="again" onclick="resetF()">ส่งเรื่องใหม่</button>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <a href="#top" class="logo" style="color:#fff"><svg viewBox="0 0 40 44" fill="none" width="40" height="44"><path d="M20 1.5 37.5 7v13.5C37.5 31 30 39 20 42.5 10 39 2.5 31 2.5 20.5V7L20 1.5z" stroke="#B4935A" stroke-width="1.5"/><path d="M11 13h18M20 13v19M14 32h12M12.5 13l-3 8h6l-3-8M27.5 13l-3 8h6l-3-8" stroke="#D9C29A" stroke-width="1.3" stroke-linejoin="round"/></svg><span><b>วรเนติ แอนด์ พาร์ทเนอร์ส</b><small>WORANETI &amp; PARTNERS</small></span></a>
+        <p style="margin-top:18px;max-width:320px">สำนักงานกฎหมายธุรกิจ ก่อตั้ง พ.ศ. 2541 สำนักงานกรุงเทพฯ เชียงใหม่ และภูเก็ต</p>
+      </div>
+      <div><h5>ความเชี่ยวชาญ</h5><ul><li><a href="#practice">ธุรกิจและบริษัท</a></li><li><a href="#practice">ข้อพิพาทและคดีความ</a></li><li><a href="#practice">ทรัพย์สินทางปัญญา</a></li><li><a href="#practice">BOI และต่างชาติ</a></li></ul></div>
+      <div><h5>สำนักงาน</h5><ul><li><a href="#offices">สีลม กรุงเทพฯ</a></li><li><a href="#offices">นิมมานเหมินท์ เชียงใหม่</a></li><li><a href="#offices">เมืองเก่า ภูเก็ต</a></li></ul></div>
+      <div><h5>ติดต่อ</h5><ul><li>08x-xxx-xxxx</li><li><a href="#careers">ร่วมงานกับเรา</a></li><li><a href="#contact">นัดปรึกษา</a></li></ul></div>
+    </div>
+    <div class="fb"><span>© 2570 วรเนติ แอนด์ พาร์ทเนอร์ส · ข้อมูลในเว็บไซต์นี้เป็นข้อมูลทั่วไป ไม่ใช่คำปรึกษาทางกฎหมาย</span><span>นโยบายความเป็นส่วนตัว · ข้อกำหนดการใช้งาน</span></div>
+  </div>
+</footer>
+
+<div class="modal" id="modal" onclick="if(event.target===this)closeM()">
+  <div class="mbox">
+    <button class="x" onclick="closeM()" aria-label="ปิด">×</button>
+    <div id="mform">
+      <h3>ลงทะเบียนสัมมนา 18 ก.พ. 2570</h3>
+      <div class="f"><label for="mn">ชื่อ-นามสกุล</label><input id="mn" placeholder="ชื่อผู้เข้าร่วม"></div>
+      <div class="f"><label for="mc">บริษัท</label><input id="mc" placeholder="ชื่อบริษัท"></div>
+      <div class="f"><label for="mp">เบอร์โทร</label><input id="mp" placeholder="08x-xxx-xxxx"></div>
+      <button class="cta" onclick="regM()">ยืนยันที่นั่ง</button>
+      <p class="err" id="mer">กรุณากรอกชื่อและเบอร์โทร</p>
+    </div>
+    <div id="mdone" style="display:none">
+      <h3>จองที่นั่งแล้ว (ตัวอย่าง)</h3>
+      <p style="color:var(--muted);margin:10px 0 18px">ในเว็บจริงจะส่งอีเมลยืนยันพร้อมแผนที่ และเตือนทาง LINE 1 วันก่อนงาน</p>
+      <div class="line"><div class="bub" id="mmsg"></div></div>
+      <button class="cta" onclick="closeM()">ปิด</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+function drw(o){$('#drawer').classList.toggle('open',o)}
+addEventListener('scroll',()=>$('#hdr').classList.toggle('sh',scrollY>40),{passive:true});
+
+// practice tabs
+$$('.plist button').forEach(b=>b.onclick=()=>{
+  $$('.plist button').forEach(x=>x.classList.toggle('on',x===b));
+  $$('.ppanel').forEach((p,i)=>p.classList.toggle('on',i==b.dataset.p));
+  b.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'});
+});
+$$('.fee a[data-area]').forEach(a=>a.addEventListener('click',()=>{$('#ar').value=a.dataset.area}));
+
+// team filter
+$$('#tf button').forEach(b=>b.onclick=()=>{
+  $$('#tf button').forEach(x=>x.classList.toggle('on',x===b));
+  $$('.mem').forEach(m=>m.classList.toggle('hide',b.dataset.f!=='all'&&m.dataset.o!==b.dataset.f));
+});
+
+// offices
+const pins=['สีลม · กรุงเทพฯ','นิมมานเหมินท์ · เชียงใหม่','เมืองเก่า · ภูเก็ต'];
+$$('.otabs button').forEach(b=>b.onclick=()=>{
+  const i=+b.dataset.o;
+  $$('.otabs button').forEach(x=>x.classList.toggle('on',x===b));
+  $$('.oinfo').forEach((p,k)=>p.classList.toggle('on',k===i));
+  $$('.oimg img').forEach((p,k)=>p.classList.toggle('on',k===i));
+  $('#opin').textContent=pins[i];
+});
+
+// language toggle (key headlines)
+$$('[data-en]').forEach(e=>e.dataset.th=e.innerHTML);
+$$('.lang button').forEach(b=>b.onclick=()=>{
+  $$('.lang button').forEach(x=>x.classList.toggle('on',x===b));
+  const en=b.dataset.l==='en';
+  document.documentElement.lang=en?'en':'th';
+  $$('[data-en]').forEach(e=>e.innerHTML=en?e.dataset.en:e.dataset.th);
+});
+
+// counters + reveal
+const fmt=n=>n.toLocaleString('en-US');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');
+  const c=e.target.querySelector('[data-c]');
+  if(c&&!c.done){c.done=1;const t=+c.dataset.c,s=performance.now();const plus=t>=1000;
+    (function f(now){const p=Math.min(1,(now-s)/1400),v=Math.round(t*(1-Math.pow(1-p,3)));c.innerHTML=fmt(v)+(plus?'<sup>+</sup>':'');if(p<1)requestAnimationFrame(f)})(s)}
+  io.unobserve(e.target)}),{threshold:.15});
+$$('.rv').forEach(e=>io.observe(e));
+
+// contact form
+$('#cf').onsubmit=e=>{
+  e.preventDefault();
+  const nm=$('#nm').value.trim(),ph=$('#ph').value.trim(),ar=$('#ar').value;
+  if(!nm||!ph||!ar||!$('#pd').checked){$('#er').style.display='block';return}
+  $('#er').style.display='none';
+  const co=$('#co').value.trim(),ms=$('#ms').value.trim();
+  $('#lmsg').textContent=`[คำขอปรึกษาใหม่ · เว็บไซต์]\nชื่อ: ${nm}${co?' ('+co+')':''}\nโทร: ${ph}\nเรื่อง: ${ar}\nสำนักงาน: ${$('#of').value} · ภาษา: ${$('#lg').value}\nรายละเอียด: ${ms||'-'}\nตรวจผลประโยชน์ขัดกัน แล้วโทรกลับภายใน 4 ชม.`;
+  $('#cf').style.display='none';$('#sent').classList.add('on');
+};
+function resetF(){$('#cf').reset();$('#cf').style.display='';$('#sent').classList.remove('on')}
+
+// careers
+$$('[data-job]').forEach(b=>b.onclick=()=>{b.textContent='ส่งใบสมัครแล้ว (ตัวอย่าง)';b.classList.add('done')});
+
+// seminar modal
+function openM(){$('#modal').classList.add('open');$('#mform').style.display='';$('#mdone').style.display='none'}
+function closeM(){$('#modal').classList.remove('open')}
+function regM(){
+  const n=$('#mn').value.trim(),p=$('#mp').value.trim();
+  if(!n||!p){$('#mer').style.display='block';return}
+  $('#mer').style.display='none';
+  const s=$('#seats');s.textContent=Math.max(0,+s.textContent-1);
+  $('#mmsg').textContent=`[ลงทะเบียนสัมมนา 18 ก.พ. 2570]\nชื่อ: ${n}\nบริษัท: ${$('#mc').value.trim()||'-'}\nโทร: ${p}\nที่นั่งคงเหลือ: ${s.textContent}`;
+  $('#mform').style.display='none';$('#mdone').style.display='';
+}
+addEventListener('keydown',e=>{if(e.key==='Escape'){closeM();drw(false)}});
+</script>
+</body>
+</html>

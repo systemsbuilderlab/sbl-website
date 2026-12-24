@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PRAEW. แพรว คอนโด · นายหน้าคอนโดใกล้ BTS/MRT ขาย–เช่า กรุงเทพฯ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#001A72;--navy2:#121275;--ink:#212121;--grey:#686868;--grey2:#787878;--bg:#F7F7F7;--line:#E2E2E2;--bts:#5BB031;--mrt:#1F5AA6;--ease:cubic-bezier(.22,.8,.24,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{font-family:"Montserrat","Prompt",sans-serif;color:var(--ink);background:#fff;font-size:16px;line-height:1.6;overflow-x:clip}
+img,video{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+.wrap{max-width:1280px;margin:0 auto;padding:0 40px}
+:focus-visible{outline:2px solid var(--navy);outline-offset:3px}
+h1,h2,h3{font-weight:800;letter-spacing:-.015em}
+
+.demo{position:relative;z-index:70;background:#000;color:#ccc;font-size:13px;text-align:center;height:32px;line-height:32px;padding:0 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.demo b{color:#fff;font-weight:600}
+
+/* header */
+header{position:fixed;left:0;right:0;top:32px;z-index:60;color:#fff;transition:background .35s,color .35s,top .3s,box-shadow .35s}
+header.solid{top:0;background:#fff;color:var(--navy);box-shadow:0 4px 20px rgba(0,0,0,.06)}
+.nav{height:106px;display:flex;align-items:center;gap:40px;max-width:1440px;margin:0 auto;padding:0 60px;transition:height .3s}
+header.solid .nav{height:78px}
+.logo{font-family:Montserrat;font-weight:800;font-size:30px;letter-spacing:-.03em;line-height:1}
+.logo small{display:block;font-size:10px;font-weight:600;letter-spacing:.18em;margin-top:3px;opacity:.8}
+.links{display:flex;gap:26px;font-size:15px;font-weight:500;opacity:.9}
+.links a:hover{opacity:1;text-decoration:underline;text-underline-offset:6px}
+.nr{margin-left:auto;display:flex;align-items:center;gap:12px}
+.spill{display:flex;align-items:center;gap:10px;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.12);backdrop-filter:blur(6px);border-radius:99px;padding:9px 18px;font-size:14px;font-weight:600}
+header.solid .spill{border-color:#d5d9e8;background:#fff}
+.spill svg{width:16px;height:16px}
+.mbtn{display:flex;align-items:center;gap:10px;border:1px solid rgba(255,255,255,.45);border-radius:99px;padding:9px 18px;font-size:14px;font-weight:600}
+header.solid .mbtn{border-color:#d5d9e8}
+.mbtn i{display:grid;gap:4px}.mbtn i b{display:block;width:16px;height:2px;background:currentColor}
+.line-pill{background:#06C755;color:#fff;border-radius:99px;padding:10px 18px;font-size:14px;font-weight:600;display:flex;align-items:center;gap:8px}
+.line-pill svg{width:17px;height:17px}
+.drawer{position:fixed;inset:0;z-index:90;overflow:hidden;background:rgba(0,10,40,.5);opacity:0;pointer-events:none;transition:.3s}
+.drawer.open{opacity:1;pointer-events:auto}
+.drawer aside{position:absolute;right:0;top:0;bottom:0;width:min(380px,88vw);background:#fff;padding:30px 34px;transform:translateX(100%);transition:transform .45s var(--ease);display:flex;flex-direction:column;gap:4px}
+.drawer.open aside{transform:none}
+.drawer aside a{font-size:24px;font-weight:800;color:var(--navy);padding:8px 0}
+.drawer .x{align-self:flex-end;font-size:32px;line-height:1;color:var(--navy);margin-bottom:10px}
+.drawer .sub{margin-top:auto;font-size:14px;color:var(--grey)}
+
+/* hero */
+.hero{position:relative;height:calc(100svh - 32px);min-height:640px;max-height:900px;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;overflow:hidden;padding-bottom:70px}
+.hero video,.hero .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.5),rgba(0,0,0,.35) 45%,rgba(0,8,40,.55))}
+.hin{position:relative;z-index:2;padding:0 24px;width:100%;max-width:900px}
+.hin h1{font-size:68px;line-height:1.12;letter-spacing:-1.5px}
+.hin h1 span{display:block}
+.hin .sub{font-size:17px;font-weight:600;margin-top:14px}
+.tabs{display:inline-flex;background:rgba(255,255,255,.85);border-radius:99px;padding:4px;margin-top:26px;gap:2px}
+.tabs button{border-radius:99px;padding:7px 20px;font-size:15px;font-weight:600;color:var(--navy);transition:.2s}
+.tabs button.on{background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.12);color:var(--ink)}
+.search{display:flex;align-items:center;background:#fff;border-radius:99px;margin:14px auto 0;max-width:660px;height:62px;padding:0 8px 0 24px;gap:12px;color:var(--ink);box-shadow:0 10px 30px rgba(0,0,0,.2)}
+.search svg{width:18px;height:18px;color:#999;flex:none}
+.search input{flex:1;border:0;outline:0;font-size:16px;min-width:0;background:transparent}
+.search button{background:var(--navy);color:#fff;border-radius:99px;padding:12px 24px;font-weight:700;font-size:15px;white-space:nowrap}
+.hin .quick{margin-top:16px;font-size:13px;opacity:.85}
+.hin .quick a{text-decoration:underline;text-underline-offset:3px;margin:0 6px}
+.hin>*{opacity:0;transform:translateY(24px);animation:up 1s var(--ease) forwards}
+.hin>*:nth-child(2){animation-delay:.15s}.hin>*:nth-child(3){animation-delay:.3s}.hin>*:nth-child(4){animation-delay:.42s}.hin>*:nth-child(5){animation-delay:.54s}
+@keyframes up{to{opacity:1;transform:none}}
+
+/* regions (stations) */
+.regions{position:relative;z-index:3;margin-top:-70px;background:var(--bg);border-radius:40px 40px 0 0;padding:72px 0 80px}
+.h2{font-size:48px;color:var(--navy);line-height:1.24}
+.lead{color:var(--grey);font-size:16px;max-width:560px;margin-top:10px}
+.st-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:36px}
+.st{background:#fff;border-radius:6px;padding:13px 12px;font-weight:700;font-size:15px;color:var(--navy);display:flex;align-items:center;justify-content:center;gap:8px;transition:.2s;border:1px solid transparent;text-align:center}
+.st:hover{border-color:var(--navy)}
+.st.on{background:var(--navy);color:#fff}
+.st i{width:9px;height:9px;border-radius:50%;flex:none}
+.st small{font-weight:500;color:var(--grey2);font-size:12px}
+.st.on small{color:#c9d0ea}
+.legend{display:flex;gap:20px;margin-top:18px;font-size:13px;color:var(--grey)}
+.legend span{display:flex;align-items:center;gap:8px}.legend i{width:9px;height:9px;border-radius:50%}
+
+/* listings */
+.sec{padding:100px 0}
+.lhead{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
+.seg{display:flex;gap:6px;background:var(--bg);padding:4px;border-radius:99px}
+.seg button{padding:8px 18px;border-radius:99px;font-weight:600;font-size:14px;color:var(--grey)}
+.seg button.on{background:var(--navy);color:#fff}
+.fnote{margin-top:22px;font-size:14px;color:var(--grey);display:flex;gap:10px;align-items:center;flex-wrap:wrap;min-height:30px}
+.fnote b{color:var(--navy)}
+.fnote button{font-size:13px;color:var(--navy);text-decoration:underline}
+.lgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:48px 22px;margin-top:26px}
+.card{cursor:pointer}
+.card .im{position:relative;aspect-ratio:396/266;overflow:hidden;border-radius:4px;background:#ddd}
+.card .im img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease)}
+.card:hover .im img{transform:scale(1.05)}
+.tag{position:absolute;left:12px;top:12px;background:#fff;color:var(--navy);font-size:11px;font-weight:800;letter-spacing:.04em;padding:4px 9px;border-radius:2px}
+.tag.rent{background:var(--navy);color:#fff}
+.sig{position:absolute;left:0;bottom:0;background:#000;color:#fff;font-size:14px;font-weight:600;padding:7px 34px 7px 14px;clip-path:polygon(0 0,calc(100% - 22px) 0,100% 100%,0 100%)}
+.card .pr{font-size:18px;font-weight:800;margin-top:14px}
+.card .pr small{font-size:13px;font-weight:600;color:var(--grey)}
+.card .ad{font-size:15px;font-weight:500;margin-top:2px}
+.meta{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:11.5px;font-weight:700;letter-spacing:.03em;margin-top:10px;text-transform:uppercase}
+.meta span+span::before{content:"•";margin-right:14px;color:#aaa}
+.near{display:inline-flex;align-items:center;gap:7px;margin-top:12px;font-size:13px;font-weight:600;background:#F1F4FB;color:var(--navy);padding:5px 11px;border-radius:99px}
+.near i{width:8px;height:8px;border-radius:50%}
+.empty{grid-column:1/-1;background:var(--bg);border-radius:8px;padding:40px;text-align:center;color:var(--grey)}
+.empty a{color:var(--navy);font-weight:700;text-decoration:underline}
+.btn{display:inline-flex;align-items:center;gap:12px;background:var(--navy);color:#fff;border-radius:99px;padding:13px 26px;font-weight:700;font-size:14px;transition:gap .3s,background .3s}
+.btn:hover{gap:18px;background:#0a2a95}
+.btn svg{width:14px;height:14px}
+.btn.wh{background:#fff;color:var(--navy)}
+.btn.wh:hover{background:#eef1fb}
+.btn.gh{background:#fff;color:var(--ink);box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.more{margin-top:44px}
+
+/* dark block */
+.dark{background:#000;color:#fff;padding:40px 0 90px}
+.bigcard{position:relative;border-radius:2px;overflow:hidden;height:420px;display:flex;align-items:flex-end}
+.bigcard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.bigcard::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.85),rgba(0,0,0,.1) 60%)}
+.bigcard .in{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:flex-end;width:100%;padding:40px;gap:24px}
+.bigcard .k{font-size:22px;font-weight:400;letter-spacing:.02em}
+.bigcard h3{font-size:44px;line-height:1.1;margin:6px 0 10px}
+.bigcard p{font-size:16px}
+.bigcard p b{color:#ff4d4d}
+.circ{display:flex;align-items:center;gap:20px;font-size:14px;font-weight:700;letter-spacing:.04em;white-space:nowrap}
+.circ i{width:84px;height:84px;border-radius:50%;border:1.5px solid #fff;display:grid;place-items:center;transition:.3s}
+.circ:hover i{background:#fff;color:#000}
+.circ svg{width:20px;height:20px}
+.fullimg{position:relative;height:600px;margin-top:80px;display:grid;place-items:center;text-align:center;overflow:hidden}
+.fullimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.08);transition:transform 2s var(--ease)}
+.fullimg.in img{transform:scale(1)}
+.fullimg::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.42)}
+.fullimg .in{position:relative;z-index:2;padding:0 24px}
+.fullimg .lg{font-size:64px;font-weight:800;letter-spacing:-.03em;line-height:1}
+.fullimg .lg small{display:block;font-size:20px;letter-spacing:-.01em;margin-top:2px}
+.fullimg p{max-width:620px;margin:20px auto 0;font-size:17px}
+.rgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:80px}
+.rc{position:relative;height:500px;border-radius:4px;overflow:hidden;cursor:pointer;display:flex;align-items:flex-end}
+.rc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease)}
+.rc:hover img{transform:scale(1.05)}
+.rc::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.9) 0,rgba(0,0,0,.2) 40%,transparent 60%)}
+.rc .tag{z-index:2}
+.rc .in{position:relative;z-index:2;padding:20px 18px}
+.rc .pr{font-size:22px;font-weight:800}
+.rc .pr small{font-size:13px;font-weight:600;opacity:.8}
+.rc .ad{font-size:14px;margin-top:2px}
+.rc .mt{font-size:12px;font-weight:600;opacity:.85;margin-top:4px;letter-spacing:.03em}
+.ctr{text-align:center}
+
+/* areas slider */
+.areas{padding:110px 0 90px;overflow:hidden}
+.track{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-top:44px;padding:0 40px;scroll-padding:0 40px}
+.track::-webkit-scrollbar{display:none}
+.ac{flex:0 0 240px;height:480px;border-radius:4px;overflow:hidden;position:relative;scroll-snap-align:start;color:#fff;display:flex;align-items:flex-end;cursor:pointer}
+.ac img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease)}
+.ac:hover img{transform:scale(1.06)}
+.ac::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.8),transparent 55%)}
+.ac .in{position:relative;z-index:2;padding:18px}
+.ac h3{font-size:24px;line-height:1.15}
+.ac .ln{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:700;letter-spacing:.08em;margin-top:6px}
+.ac .ln i{width:8px;height:8px;border-radius:50%}
+.ac .px{font-size:13px;margin-top:8px;opacity:.9;line-height:1.5}
+.sctl{display:flex;justify-content:space-between;align-items:center;margin-top:40px}
+.arrows{display:flex;gap:10px}
+.arrows button{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:.2s}
+.arrows button:hover{border-color:var(--navy);color:var(--navy)}
+.arrows svg{width:14px;height:14px}
+
+/* studio-style service */
+.svc{position:relative;height:560px;overflow:hidden;color:#fff}
+.svc>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.svc::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.35),rgba(0,0,0,.15))}
+.svc .wrap{position:relative;z-index:2;height:100%;display:flex;align-items:flex-end;gap:22px;padding-bottom:40px}
+.wcard{background:#F4F4F4;color:var(--ink);padding:22px 22px 24px;width:404px;flex:none;border-radius:2px}
+.wcard .k,.gcard .k{font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--grey2);text-transform:uppercase}
+.wcard h3{font-size:22px;line-height:1.3;margin:6px 0 12px;font-weight:700}
+.wcard p{font-size:14px;color:var(--grey);line-height:1.6}
+.wcard .btn{margin-top:20px}
+.gcard{border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.25);backdrop-filter:blur(4px);padding:20px;width:330px;border-radius:2px}
+.gcard .k{color:#ddd}
+.gcard h4{font-size:18px;font-weight:700;line-height:1.35;margin-top:6px}
+.gcard p{font-size:13px;margin-top:8px;opacity:.85}
+
+/* stats + map */
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--grey2);text-transform:uppercase}
+.h3{font-size:30px;color:var(--navy);line-height:1.25;margin-top:8px}
+.stats p.t{color:var(--grey);margin-top:16px;max-width:540px}
+.nums{display:grid;grid-template-columns:1fr 1fr;gap:30px 40px;margin-top:34px;max-width:440px}
+.nums b{display:block;font-size:42px;font-weight:800;color:var(--navy);line-height:1}
+.nums span{font-size:14px;font-weight:700;margin-top:8px;display:block}
+.map svg{width:100%;height:auto}
+.steps{margin-top:110px}
+.steps .top{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:20px}
+.sgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:34px;border-top:2px solid var(--navy)}
+.sp{padding:26px 22px 8px 0;position:relative}
+.sp .n{font-size:15px;font-weight:800;color:var(--navy)}
+.sp h4{font-size:19px;font-weight:700;margin:8px 0 8px;line-height:1.35}
+.sp p{font-size:14px;color:var(--grey)}
+.sp::before{content:"";position:absolute;top:-7px;left:0;width:12px;height:12px;border-radius:50%;background:var(--navy)}
+.sgrid.hide{display:none}
+
+/* LINE block (solid navy, no gradient) */
+.lineb{background:var(--navy);color:#fff;overflow:hidden}
+.lineb .wrap{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;min-height:560px}
+.phones{position:relative;height:560px}
+.phone{position:absolute;bottom:-60px;width:260px;height:520px;background:#111;border-radius:40px;padding:12px;box-shadow:0 30px 60px rgba(0,0,0,.35)}
+.phone .scr{background:#8CABD8;height:100%;border-radius:30px;overflow:hidden;display:flex;flex-direction:column}
+.phone .bar{background:#fff;color:#111;padding:26px 14px 10px;font-size:13px;font-weight:600;display:flex;align-items:center;gap:8px}
+.phone .bar i{width:26px;height:26px;border-radius:50%;background:var(--navy);color:#fff;font-style:normal;font-size:10px;font-weight:800;display:grid;place-items:center}
+.chat{padding:12px 10px;display:flex;flex-direction:column;gap:8px;font-size:12px;color:#111}
+.bub{background:#fff;border-radius:14px;padding:8px 10px;max-width:86%;line-height:1.5}
+.bub.me{align-self:flex-end;background:#A6E27A}
+.bub img{border-radius:8px;margin:-2px -4px 6px;width:calc(100% + 8px);aspect-ratio:16/10;object-fit:cover}
+.bub b{display:block}
+.p1{left:20px}.p2{left:250px;bottom:-110px;transform:rotate(4deg)}
+.lineb h2{font-size:44px;line-height:1.15}
+.lineb p{margin-top:16px;font-size:16px;opacity:.9;max-width:460px}
+.lineb .btn{margin-top:28px}
+.lineb small{display:block;margin-top:14px;font-size:13px;opacity:.7}
+
+/* about with letter mask */
+.about{background:var(--bg);padding:110px 0;overflow:hidden}
+.about .wrap{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.mask{position:relative;height:520px}
+.mask .let{position:absolute;left:-60px;top:-40px;font-family:Montserrat;font-weight:800;font-size:640px;line-height:.85;letter-spacing:-.05em;background:url(img/about.jpg) center/cover;-webkit-background-clip:text;background-clip:text;color:transparent}
+.mask .dot{position:absolute;left:280px;bottom:20px;width:150px;height:150px;border-radius:50%;background:url(img/l3.jpg) center/cover;box-shadow:0 10px 30px rgba(0,0,0,.15)}
+.about h2{font-size:44px;color:var(--navy);line-height:1.2}
+.about p{margin-top:18px;font-size:16px;line-height:1.75}
+.about ul{list-style:none;margin-top:18px;display:grid;gap:8px;font-size:15px}
+.about li{display:flex;gap:10px}
+.about li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--navy);margin-top:10px;flex:none}
+.about .bt{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.lic{margin-top:14px;font-size:12px;color:var(--grey)}
+
+/* partner text strip */
+.feat{border-bottom:1px solid var(--line);padding:46px 0;overflow:hidden}
+.feat .row{display:flex;align-items:center;gap:60px;width:max-content;animation:mq 40s linear infinite}
+.feat .lbl{font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--grey2)}
+.feat .nm{font-size:22px;font-weight:700;color:#9a9a9a;white-space:nowrap;letter-spacing:-.01em}
+.feat .nm.s{font-family:Prompt;font-weight:500}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* reviews (press style) */
+.rv3{display:flex;gap:22px;margin-top:40px;overflow:hidden}
+.rq{flex:0 0 calc((100% - 44px)/3);border-top:1px solid #cfcfcf;padding-top:24px;transition:transform .6s var(--ease)}
+.rq .k{font-size:12px;font-weight:700;letter-spacing:.04em;color:var(--grey2);text-transform:uppercase}
+.rq blockquote{font-size:20px;font-weight:700;line-height:1.4;margin:14px 0 18px}
+.rq .who{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:700;color:var(--navy)}
+.rq .who i{width:38px;height:38px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-style:normal;font-family:Prompt;font-size:15px}
+.rq .who span{display:block;font-weight:500;color:var(--grey);font-size:12px}
+.stars{color:#F2B01E;letter-spacing:2px;font-size:14px}
+
+/* contact */
+.contact{background:var(--navy);color:#fff;position:relative;overflow:hidden;padding:60px 0}
+.contact::before{content:"P.";position:absolute;left:-40px;bottom:-200px;font-family:Montserrat;font-weight:800;font-size:760px;line-height:1;color:rgba(255,255,255,.05);letter-spacing:-.06em}
+.contact .wrap{position:relative;display:grid;grid-template-columns:1fr 470px;gap:60px;align-items:center}
+.contact h2{font-size:72px;line-height:1.05}
+.contact .lead2{margin-top:18px;font-size:17px;opacity:.9;max-width:460px}
+.cl{display:grid;gap:12px;margin-top:30px;max-width:420px}
+.cl a{display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:14px 16px;font-weight:600;transition:background .2s}
+.cl a:hover{background:rgba(255,255,255,.15)}
+.cl a i{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;flex:none}
+.cl a i svg{width:18px;height:18px}
+.cl small{display:block;font-weight:400;opacity:.75;font-size:13px}
+.mapw{margin-top:16px;max-width:420px;border-radius:10px;overflow:hidden;height:170px;background:#0a2a8a}
+.mapw iframe{width:100%;height:100%;border:0;filter:grayscale(.3)}
+form.cf{background:#fff;color:var(--ink);border-radius:4px;padding:34px 28px;display:grid;gap:12px;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.cf .seg2{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.cf .seg2 label{position:relative}
+.cf .seg2 input{position:absolute;opacity:0;pointer-events:none}
+.cf .seg2 span{display:block;text-align:center;border:1px solid #cfcfcf;border-radius:4px;padding:9px 2px;font-size:13px;font-weight:700;cursor:pointer;transition:.2s}
+.cf .seg2 input:checked+span{background:var(--navy);border-color:var(--navy);color:#fff}
+.cf .seg2 input:focus-visible+span{outline:2px solid var(--navy);outline-offset:2px}
+.cf input[type=text],.cf input[type=tel],.cf select,.cf textarea{width:100%;border:1px solid #cfcfcf;border-radius:4px;padding:12px 14px;font-size:15px;background:#fff;min-width:0}
+.cf textarea{min-height:92px;resize:vertical}
+.cf .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cf .two>*{min-width:0}
+.cf .ck{display:flex;gap:10px;font-size:12px;color:var(--grey);line-height:1.5}
+.cf .ck input{margin-top:3px}
+.cf .btn{justify-self:start;margin-top:4px}
+.cf .hint{font-size:12px;color:var(--grey)}
+.ok{display:none;background:#F2F6FF;border-radius:6px;padding:16px}
+.ok.show{display:block}
+.ok b{color:var(--navy)}
+.lm{margin-top:10px;background:#fff;border-left:4px solid #06C755;padding:12px 14px;font-size:13.5px;white-space:pre-line;line-height:1.65;border-radius:0 6px 6px 0}
+.lm .h{font-weight:700;color:#06C755;margin-bottom:4px}
+.err{border-color:#d33!important}
+
+/* footer */
+footer{padding:70px 0 40px}
+.fgrid{display:grid;grid-template-columns:220px 1fr 1fr 1fr 1fr;gap:40px}
+.fbtns{display:grid;gap:14px;align-content:start}
+.fbtns .btn{justify-content:center}
+.fbig a{display:block;font-size:24px;font-weight:800;color:var(--navy);line-height:1.6}
+.fcol h5{font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--grey2);margin-bottom:14px;text-transform:uppercase}
+.fcol a,.fcol p{display:block;font-size:14px;font-weight:600;color:var(--navy);line-height:2}
+.fbot{display:flex;align-items:center;gap:40px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:26px 0;margin-top:56px;flex-wrap:wrap}
+.fbot .logo{color:var(--navy);font-size:24px}
+.fbot .cp{font-size:13px;color:var(--grey)}
+.soc{margin-left:auto;display:flex;gap:10px}
+.soc a{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:12px;font-weight:700;color:var(--ink);transition:.2s}
+.soc a:hover{border-color:var(--navy);color:var(--navy)}
+.disc{font-size:12px;color:var(--grey);margin-top:22px;font-style:italic;max-width:900px}
+
+/* modal */
+.modal{position:fixed;inset:0;z-index:95;background:rgba(0,10,40,.6);display:flex;align-items:center;justify-content:center;padding:30px 20px;opacity:0;pointer-events:none;transition:opacity .3s}
+.modal.open{opacity:1;pointer-events:auto}
+.mbox{background:#fff;width:min(920px,100%);max-height:calc(100svh - 60px);overflow:auto;border-radius:6px;display:grid;grid-template-columns:1.1fr 1fr;position:relative;transform:translateY(20px);transition:transform .4s var(--ease)}
+.modal.open .mbox{transform:none}
+.mbox .im{position:relative;min-height:420px}
+.mbox .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mbox .tx{padding:34px 30px}
+.mbox .pr{font-size:30px;font-weight:800;color:var(--navy)}
+.mbox h3{font-size:20px;margin-top:4px;font-weight:700}
+.mbox .zz{color:var(--grey);font-size:14px}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;margin-top:20px;font-size:14px}
+.kv div{border-top:1px solid var(--line);padding-top:6px}
+.kv span{display:block;font-size:11px;font-weight:700;letter-spacing:.05em;color:var(--grey2);text-transform:uppercase}
+.kv b{font-weight:700}
+.mbox .note{font-size:14px;margin-top:18px;color:var(--grey);line-height:1.7}
+.mbox .bt{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.mx{position:absolute;right:12px;top:12px;width:40px;height:40px;border-radius:50%;background:#fff;font-size:26px;line-height:1;z-index:3;box-shadow:0 3px 10px rgba(0,0,0,.15)}
+
+.mbar{display:none}
+.rv{opacity:0;transform:translateY(32px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}
+
+@media (max-width:1180px){.links{display:none}.fgrid{grid-template-columns:1fr 1fr 1fr}.fbtns{grid-column:1/-1;grid-template-columns:repeat(2,max-content)}}
+@media (max-width:900px){
+  .wrap{padding:0 20px}
+  .nav{padding:0 20px;height:72px;gap:12px}header.solid .nav{height:64px}
+  .logo{font-size:24px}.logo small{font-size:8.5px}
+  .spill,.line-pill{display:none}
+  .hero{min-height:600px;padding-bottom:60px}
+  .hin h1{font-size:40px;letter-spacing:-1px}
+  .hin .sub{font-size:15px}
+  .search{height:56px;padding-left:18px}
+  .search button{padding:11px 16px}
+  .regions{border-radius:28px 28px 0 0;padding:56px 0 60px}
+  .h2{font-size:34px}
+  .st-grid{grid-template-columns:repeat(2,1fr);gap:8px}
+  .sec{padding:70px 0}
+  .lgrid{grid-template-columns:1fr;gap:40px}
+  .bigcard{height:460px}.bigcard .in{flex-direction:column;align-items:flex-start;padding:26px}.bigcard h3{font-size:32px}
+  .circ i{width:60px;height:60px}
+  .fullimg{height:440px;margin-top:50px}.fullimg .lg{font-size:46px}
+  .rgrid{grid-template-columns:1fr;margin-top:50px}.rc{height:400px}
+  .track{padding:0 20px;scroll-padding:0 20px}
+  .ac{flex-basis:220px;height:420px}
+  .svc{height:auto}.svc>img{position:absolute}.svc .wrap{flex-direction:column;align-items:stretch;padding-top:260px;padding-bottom:24px}
+  .wcard,.gcard{width:auto}
+  .stats,.lineb .wrap,.about .wrap,.contact .wrap{grid-template-columns:1fr}
+  .h3{font-size:26px}.nums b{font-size:34px}
+  .sgrid{grid-template-columns:1fr 1fr;gap:10px 18px}
+  .phones{height:420px;order:2}.phone{width:210px;height:420px}.p1{left:0}.p2{left:150px;bottom:-90px}
+  .lineb .wrap{padding-top:60px;gap:30px}.lineb h2{font-size:34px}
+  .mask{height:380px}.mask .let{font-size:460px;left:-30px;top:-30px}.mask .dot{left:200px;width:110px;height:110px}
+  .about h2{font-size:34px}
+  .rq{flex-basis:100%}
+  .contact h2{font-size:52px}.contact::before{font-size:460px;bottom:-120px}
+  form.cf{padding:24px 18px}
+  .fgrid{grid-template-columns:1fr 1fr;gap:30px}.fgrid>*{min-width:0}.fbig{grid-column:1/-1}.fbtns{grid-template-columns:1fr}
+  .soc{margin-left:0}
+  .mbox{grid-template-columns:1fr;max-height:calc(100svh - 20px)}.mbox .im{min-height:60vw}.modal{padding:10px}
+  .mbar{display:grid;grid-template-columns:1fr 1fr 1.2fr;position:fixed;left:0;right:0;bottom:0;z-index:55;background:#fff;box-shadow:0 -4px 18px rgba(0,0,0,.08);padding:8px;gap:8px;padding-bottom:max(8px,env(safe-area-inset-bottom))}
+  .mbar a{display:flex;align-items:center;justify-content:center;gap:6px;border-radius:99px;padding:11px 6px;font-weight:700;font-size:14px}
+  .mbar svg{width:17px;height:17px}
+  .mbar .a1{background:#06C755;color:#fff}.mbar .a2{border:1px solid var(--navy);color:var(--navy)}.mbar .a3{background:var(--navy);color:#fff}
+  footer{padding-bottom:110px}
+}
+@media (max-width:420px){.cf .seg2{grid-template-columns:repeat(2,1fr)}.cf .two{grid-template-columns:1fr}.sgrid{grid-template-columns:1fr}.tabs button{padding:7px 14px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv,.hin>*{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="demo">เว็บไซต์ตัวอย่างโดย <b>ทีม SBL</b> · ข้อมูลสมมติ</div>
+
+<header id="hdr">
+  <div class="nav">
+    <a class="logo" href="#top" aria-label="PRAEW. แพรว คอนโด">PRAEW.<small>CONDO AGENT</small></a>
+    <nav class="links" aria-label="เมนูหลัก"><a href="#listings" data-mode="sale">ซื้อ</a><a href="#listings" data-mode="rent">เช่า</a><a href="#sell">ฝากขาย/เช่า</a><a href="#areas">ทำเล</a><a href="#reviews">รีวิว</a></nav>
+    <div class="nr">
+      <a class="spill" href="#listings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>ค้นหาห้องใกล้รถไฟฟ้า</a>
+      <a class="line-pill" href="#contact"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5s5.9-3.5 8-6c1.4-1.6 2-3.2 2-4.8C22 6.6 17.5 3 12 3z"/></svg>@praewcondo</a>
+      <button class="mbtn" id="menuBtn" aria-label="เปิดเมนู">เมนู <i><b></b><b></b><b></b></i></button>
+    </div>
+  </div>
+</header>
+<div class="drawer" id="drawer"><aside>
+  <button class="x" aria-label="ปิดเมนู">×</button>
+  <a href="#listings" data-mode="sale">ซื้อคอนโด</a><a href="#listings" data-mode="rent">เช่าคอนโด</a><a href="#sell">ฝากขาย / ฝากเช่า</a><a href="#areas">ทำเลที่ดูแล</a><a href="#steps">ขั้นตอน</a><a href="#reviews">รีวิว</a><a href="#contact">ติดต่อแพรว</a>
+  <p class="sub">LINE @praewcondo · 08x-xxx-xxxx<br>ตอบทุกวัน 09:00–21:00 น.</p>
+</aside></div>
+
+<main id="top">
+<section class="hero">
+  <!-- Mixkit video 21916 "Bangkok in the evening" -->
+  <video autoplay muted loop playsinline poster="img/hero.jpg" aria-hidden="true"><source src="img/hero.mp4" type="video/mp4"></video>
+  <div class="hin">
+    <h1><span>คอนโดใกล้รถไฟฟ้า</span><span>ที่ตรงงบ ในทีเดียว</span></h1>
+    <p class="sub">นายหน้าอิสระ ดูแลคอนโดขาย–เช่าแนว BTS/MRT มา 8 ปี · ปิดดีลแล้ว 320+ ห้อง</p>
+    <div class="tabs" role="tablist" aria-label="สิ่งที่ต้องการ"><button class="on" data-tab="sale" role="tab" aria-selected="true">ซื้อ</button><button data-tab="rent" role="tab" aria-selected="false">เช่า</button><button data-tab="list" role="tab" aria-selected="false">ฝากขาย</button></div>
+    <form class="search" id="hs" role="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      <input id="hq" list="stations" placeholder="พิมพ์ชื่อสถานี เช่น อ่อนนุช, อารีย์, พระราม 9" aria-label="ค้นหาสถานีรถไฟฟ้า" autocomplete="off">
+      <datalist id="stations"></datalist>
+      <button type="submit" id="hsb">ค้นหา</button>
+    </form>
+    <div class="quick">ค้นบ่อย: <a href="#listings" data-st="อ่อนนุช">อ่อนนุช</a><a href="#listings" data-st="อารีย์">อารีย์</a><a href="#listings" data-st="พระราม 9">พระราม 9</a></div>
+  </div>
+</section>
+
+<section class="regions" id="areas-grid">
+  <div class="wrap">
+    <h2 class="h2 rv">ทำเลที่แพรวดูแล</h2>
+    <p class="lead rv">รู้จักทุกตึกในรัศมี 800 เมตรจากสถานี ทั้งราคาซื้อขายจริงล่าสุด ค่าส่วนกลาง และห้องที่วิวไม่โดนบัง</p>
+    <div class="st-grid rv" id="stg"></div>
+    <div class="legend"><span><i style="background:var(--bts)"></i>BTS สายสุขุมวิท</span><span><i style="background:var(--mrt)"></i>MRT สายสีน้ำเงิน</span></div>
+  </div>
+</section>
+
+<section class="sec" id="listings">
+  <div class="wrap">
+    <div class="lhead">
+      <div><h2 class="h2 rv">ทรัพย์แนะนำ</h2><p class="lead rv">ห้องที่แพรวเข้าไปดูเอง ถ่ายรูปเอง ราคาตรงกับเจ้าของ อัปเดตทุกวันจันทร์</p></div>
+      <div class="seg" role="group" aria-label="ประเภท"><button class="on" data-m="all">ทั้งหมด</button><button data-m="sale">ขาย</button><button data-m="rent">เช่า</button></div>
+    </div>
+    <div class="fnote" id="fnote" aria-live="polite"></div>
+    <div class="lgrid" id="lgrid"></div>
+    <div class="more"><button class="btn" id="moreBtn">ดูห้องทั้งหมด <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M9 5l7 7-7 7"/></svg></button></div>
+  </div>
+</section>
+
+<section class="dark">
+  <div class="wrap">
+    <div class="bigcard rv">
+      <!-- pexels 11262197 --><img src="img/b-review.jpg" alt="สระว่ายน้ำอินฟินิตี้บนดาดฟ้า มองเห็นตึกกรุงเทพฯ" loading="lazy">
+      <div class="in">
+        <div><div class="k">คลิปใหม่ทุกวันศุกร์</div><h3>แพรวพาดูห้อง</h3><p>รีวิวห้องจริงก่อนนัดชม <b>210+ คลิป</b> บน YouTube และ TikTok</p></div>
+        <a class="circ" href="#listings">ดูห้องจากคลิป <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 5l7 7-7 7"/></svg></i></a>
+      </div>
+    </div>
+  </div>
+  <div class="fullimg" id="rentimg">
+    <!-- pexels 7368342 --><img src="img/b-rent.jpg" alt="กรุงเทพฯ ยามค่ำคืนจากมุมสูง" loading="lazy">
+    <div class="in"><div class="lg">PRAEW.<small>READY TO RENT</small></div><p>ห้องเช่าพร้อมเข้าอยู่ ตรวจสภาพเครื่องใช้ไฟฟ้า ถ่ายรูปมิเตอร์ และทำสัญญาเช่ามาตรฐานให้ทั้งสองฝ่าย</p></div>
+  </div>
+  <div class="wrap">
+    <div class="rgrid" id="rgrid"></div>
+    <div class="ctr" style="margin-top:44px"><a class="btn wh" href="#listings" data-mode="rent">ดูห้องเช่าทั้งหมด</a></div>
+  </div>
+</section>
+
+<section class="areas" id="areas">
+  <div class="wrap"><h2 class="h2 rv">ย่านที่เชี่ยวชาญ</h2><p class="lead rv">ราคาเฉลี่ยจากดีลที่ปิดจริงในปี 2569 (ห้องมือสอง อายุตึก 3–10 ปี)</p></div>
+  <div class="track" id="track"></div>
+  <div class="wrap sctl"><div class="arrows"><button id="ap" aria-label="เลื่อนซ้าย"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 5l-7 7 7 7"/></svg></button><button id="an" aria-label="เลื่อนขวา"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 5l7 7-7 7"/></svg></button></div><a class="btn" href="#contact">ฝากหาห้องย่านนี้ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M9 5l7 7-7 7"/></svg></a></div>
+</section>
+
+<section class="svc" id="sell">
+  <!-- pexels 6238684 --><img src="img/b-sell.jpg" alt="ห้องชุดตกแต่งครบ ครัวไม้และผนังอิฐ" loading="lazy">
+  <div class="wrap">
+    <div class="wcard rv"><div class="k">ฝากขาย · ฝากเช่า</div><h3>ถ่ายรูป ทำวิดีโอทัวร์<br>และลงประกาศให้ฟรี</h3><p>คิดค่าบริการเมื่อปิดดีลได้เท่านั้น ขาย 3% ของราคาขาย · เช่า 1 เดือนต่อสัญญา 1 ปี ไม่มีค่าใช้จ่ายล่วงหน้า</p><a class="btn" href="#contact" data-type="ฝากขาย">ฝากห้องกับแพรว <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M9 5l7 7-7 7"/></svg></a></div>
+    <div class="gcard rv d1"><div class="k">การตลาด</div><h4>ลงประกาศ 6 ช่องทาง + กลุ่มลูกค้าใน LINE 4,800 คน</h4><p>ห้องส่วนใหญ่มีคนขอดูภายใน 7 วันแรก</p></div>
+    <div class="gcard rv d2"><div class="k">คัดกรอง</div><h4>คุยงบและเอกสารก่อนพาชมทุกครั้ง</h4><p>เจ้าของไม่ต้องเสียเวลาเปิดห้องให้คนที่ไม่พร้อมซื้อ</p></div>
+  </div>
+</section>
+
+<section class="sec" id="steps">
+  <div class="wrap">
+    <div class="stats">
+      <div>
+        <div class="eyebrow rv">ผลงานปี 2562–2569</div>
+        <h3 class="h3 rv">ขายเร็ว ได้ราคา เพราะตั้งราคาจากข้อมูลจริง</h3>
+        <p class="t rv">ก่อนลงประกาศ แพรวส่งรายงานราคาซื้อขายจริงในตึกเดียวกันย้อนหลัง 12 เดือนให้เจ้าของดูทุกครั้ง ไม่ตั้งราคาสูงเพื่อให้ได้ห้องมาแล้วค่อยขอลดทีหลัง</p>
+        <div class="nums rv"><div><b data-c="320">0</b><span>ห้องที่ปิดดีลแล้ว</span></div><div><b data-c="47">0</b><span>วันเฉลี่ยที่ขายได้</span></div><div><b data-c="96" data-s="%">0</b><span>ของราคาที่ตั้งไว้</span></div><div><b data-c="4.9" data-d="1">0</b><span>คะแนนรีวิว (186 รีวิว)</span></div></div>
+      </div>
+      <div class="map rv" id="map" aria-hidden="true"></div>
+    </div>
+
+    <div class="steps">
+      <div class="top"><div><div class="eyebrow">ขั้นตอน</div><h2 class="h2" style="margin-top:6px">ทำงานกับแพรวยังไง</h2></div>
+        <div class="seg" role="group" aria-label="เลือกขั้นตอน"><button class="on" data-s="buy">ซื้อ / เช่า</button><button data-s="sell">ฝากขาย / ฝากเช่า</button></div></div>
+      <div class="sgrid" id="s-buy">
+        <div class="sp"><div class="n">01</div><h4>บอกงบและสถานี</h4><p>ทักไลน์บอกงบ จำนวนห้องนอน และสถานีที่เดินทางบ่อย ใช้เวลา 5 นาที</p></div>
+        <div class="sp"><div class="n">02</div><h4>รับลิสต์ 3–5 ห้อง</h4><p>คัดห้องที่ตรงเงื่อนไขพร้อมคลิปทัวร์ ภายใน 24 ชม.</p></div>
+        <div class="sp"><div class="n">03</div><h4>นัดดูห้องในวันเดียว</h4><p>จัดคิวดู 3 ห้องในเย็นวันเดียว ช่วยเทียบค่าส่วนกลางและทิศแดด</p></div>
+        <div class="sp"><div class="n">04</div><h4>จองและโอน</h4><p>ช่วยต่อราคา ยื่นกู้ ตรวจห้องก่อนโอน และพาไปกรมที่ดิน</p></div>
+      </div>
+      <div class="sgrid hide" id="s-sell">
+        <div class="sp"><div class="n">01</div><h4>ส่งข้อมูลห้อง</h4><p>ชื่อตึก ชั้น ขนาด และราคาที่อยากได้ ทาง LINE หรือฟอร์มด้านล่าง</p></div>
+        <div class="sp"><div class="n">02</div><h4>รับรายงานราคาฟรี</h4><p>ราคาซื้อขายจริงในตึกเดียวกัน 12 เดือน พร้อมราคาแนะนำ</p></div>
+        <div class="sp"><div class="n">03</div><h4>ถ่ายรูปและวิดีโอ</h4><p>เข้าไปถ่ายเองภายใน 3 วัน ลงประกาศ 6 ช่องทาง และส่งในกลุ่ม LINE</p></div>
+        <div class="sp"><div class="n">04</div><h4>พาชมและปิดดีล</h4><p>คัดผู้ซื้อก่อนพาชม รายงานทุกสัปดาห์ ดูแลเอกสารจนวันโอน</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="lineb">
+  <div class="wrap">
+    <div class="phones" aria-hidden="true">
+      <div class="phone p1"><div class="scr"><div class="bar"><i>P.</i>PRAEW. Condo</div><div class="chat">
+        <div class="bub me">หา 1 นอน ใกล้ BTS อ่อนนุช งบเช่า 15,000 ค่ะ</div>
+        <div class="bub"><img src="img/l1.jpg" alt=""><b>1 นอน 30 ตร.ม. ชั้น 18</b>BTS อ่อนนุช 250 ม. · 15,000/เดือน</div>
+        <div class="bub"><img src="img/r2.jpg" alt=""><b>1 นอน 32 ตร.ม. ชั้น 9</b>BTS อ่อนนุช 400 ม. · 14,000/เดือน</div>
+      </div></div></div>
+      <div class="phone p2"><div class="scr"><div class="bar"><i>P.</i>PRAEW. Condo</div><div class="chat">
+        <div class="bub"><b>ห้องใหม่สัปดาห์นี้ 12 ห้อง</b>อารีย์ 3 · อโศก 4 · พระราม 9 5</div>
+        <div class="bub"><img src="img/l6.jpg" alt=""><b>1 นอน Plus 42 ตร.ม.</b>MRT พระราม 9 · 5.2 ล้าน</div>
+        <div class="bub me">ขอนัดดูวันเสาร์ได้ไหมคะ</div>
+      </div></div></div>
+    </div>
+    <div class="rv">
+      <h2>รับห้องใหม่ทาง LINE<br>ก่อนลงประกาศ</h2>
+      <p>ทุกวันจันทร์ แพรวส่งห้องใหม่ที่ตรงกับงบและสถานีที่คุณเลือกเข้า LINE ห้องดีๆ ย่านอารีย์และพร้อมพงษ์ส่วนใหญ่ปิดได้ก่อนขึ้นเว็บ</p>
+      <a class="btn wh" href="#contact">เพิ่มเพื่อน @praewcondo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M9 5l7 7-7 7"/></svg></a>
+      <small>สมาชิกในกลุ่ม 4,800 คน · ยกเลิกรับข้อความได้ตลอด</small>
+    </div>
+  </div>
+</section>
+
+<section class="about">
+  <div class="wrap">
+    <div class="mask rv" aria-hidden="true"><!-- pexels 34365793 (ตัวอักษร) + 19674451 (วงกลม) --><div class="let">P</div><div class="dot"></div></div>
+    <div class="rv">
+      <div class="eyebrow">รู้จักแพรว</div>
+      <h2>นายหน้าคนเดียว<br>ที่ตอบไลน์เองทุกข้อความ</h2>
+      <p>แพรวเคยทำฝ่ายขายโครงการคอนโด 4 ปี ก่อนออกมาเป็นนายหน้าอิสระในปี 2562 รับดูแลเฉพาะคอนโดในรัศมีเดินถึงรถไฟฟ้า เพื่อให้รู้ข้อมูลแต่ละตึกได้ลึกจริง</p>
+      <ul><li>รับฝากไม่เกิน 40 ห้องต่อเดือน เพื่อดูแลได้ทั่วถึง</li><li>เข้าไปดูและถ่ายรูปทุกห้องด้วยตัวเอง</li><li>สัญญาฝากขายแบบไม่ผูกขาด ยกเลิกได้ ไม่มีค่าปรับ</li></ul>
+      <div class="bt"><a class="btn" href="#contact">คุยกับแพรว <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M9 5l7 7-7 7"/></svg></a><a class="btn gh" href="#contact">โทร 08x-xxx-xxxx</a></div>
+      <p class="lic">ผ่านหลักสูตรนายหน้าอสังหาริมทรัพย์ · สมาชิกสมาคมนายหน้า (ข้อมูลสมมติ)</p>
+    </div>
+  </div>
+</section>
+
+<div class="feat" aria-label="ธนาคารที่ช่วยลูกค้ายื่นกู้ (ชื่อสมมติ)"><div class="row" id="frow"></div></div>
+
+<section class="sec" id="reviews" style="background:var(--bg)">
+  <div class="wrap">
+    <h2 class="h2 rv">รีวิวจากลูกค้า</h2>
+    <p class="lead rv">4.9 จาก 186 รีวิว · ผู้ซื้อ ผู้เช่า และเจ้าของห้องที่ฝากขาย</p>
+    <div class="rv3" id="rv3"></div>
+    <div class="sctl"><div class="arrows"><button id="rp" aria-label="รีวิวก่อนหน้า"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 5l-7 7 7 7"/></svg></button><button id="rn" aria-label="รีวิวถัดไป"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 5l7 7-7 7"/></svg></button></div><a class="btn" href="#contact">ปรึกษาฟรี <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M9 5l7 7-7 7"/></svg></a></div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="rv">
+      <h2>ติดต่อแพรว</h2>
+      <p class="lead2">ฝากขาย ฝากเช่า หรือให้ช่วยหาห้อง กรอกฟอร์มหรือทักไลน์ได้เลย ตอบภายใน 1 ชม. ทุกวัน 09:00–21:00 น.</p>
+      <div class="cl">
+        <a href="#contact"><i style="background:#06C755"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5s5.9-3.5 8-6c1.4-1.6 2-3.2 2-4.8C22 6.6 17.5 3 12 3z"/></svg></i><span>LINE @praewcondo<small>ส่งรูปห้องหรือชื่อตึกมาได้เลย</small></span></a>
+        <a href="#contact"><i style="background:#fff;color:var(--navy)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></i><span>08x-xxx-xxxx<small>โทรได้ 09:00–21:00 น.</small></span></a>
+      </div>
+      <div class="mapw"><iframe title="แผนที่ย่าน BTS อ่อนนุช จุดนัดพบ" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=BTS+On+Nut+Station&z=15&output=embed"></iframe></div>
+    </div>
+    <form class="cf rv d1" id="cf" novalidate>
+      <div class="seg2" role="radiogroup" aria-label="ต้องการ">
+        <label><input type="radio" name="type" value="ฝากขาย" checked><span>ฝากขาย</span></label>
+        <label><input type="radio" name="type" value="ฝากเช่า"><span>ฝากเช่า</span></label>
+        <label><input type="radio" name="type" value="หาซื้อ"><span>หาซื้อ</span></label>
+        <label><input type="radio" name="type" value="หาเช่า"><span>หาเช่า</span></label>
+      </div>
+      <div class="two"><input type="text" name="name" placeholder="ชื่อ *" aria-label="ชื่อ" autocomplete="name"><input type="tel" name="tel" placeholder="เบอร์โทร *" aria-label="เบอร์โทร" autocomplete="tel"></div>
+      <input type="text" name="lineid" placeholder="LINE ID (ถ้ามี)" aria-label="LINE ID">
+      <input type="text" name="where" id="cwhere" placeholder="ชื่อตึก / สถานีที่สนใจ *" aria-label="ชื่อตึกหรือสถานี">
+      <div class="two"><select name="room" aria-label="ขนาดห้อง"><option>Studio</option><option selected>1 ห้องนอน</option><option>1 ห้องนอน Plus</option><option>2 ห้องนอน</option><option>3 ห้องนอนขึ้นไป</option></select><input type="text" name="price" id="cprice" placeholder="ราคาที่ต้องการ / งบ" aria-label="ราคาหรืองบ"></div>
+      <textarea name="msg" id="cmsg" placeholder="รายละเอียดเพิ่มเติม เช่น ชั้น ทิศ เฟอร์นิเจอร์ วันที่สะดวก" aria-label="รายละเอียด"></textarea>
+      <label class="ck"><input type="checkbox" name="ok" checked> ยินยอมให้แพรวติดต่อกลับทางโทรศัพท์หรือ LINE เพื่อให้ข้อมูลเกี่ยวกับห้องที่สอบถาม</label>
+      <button class="btn" type="submit">ส่งข้อมูล <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M9 5l7 7-7 7"/></svg></button>
+      <div class="hint">ตัวอย่างเท่านั้น ข้อมูลจะไม่ถูกส่งไปที่ใด</div>
+      <div class="ok" id="ok" role="status"><b>ส่งแล้ว (ตัวอย่าง)</b> — แพรวได้รับข้อความนี้ทาง LINE:<div class="lm" id="lm"></div></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div class="fbtns"><a class="btn" href="#contact">ฝากห้องกับแพรว <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M9 5l7 7-7 7"/></svg></a><a class="btn gh" href="#contact">LINE @praewcondo</a></div>
+      <div class="fbig"><a href="#listings" data-mode="sale">ซื้อ</a><a href="#listings" data-mode="rent">เช่า</a><a href="#sell">ฝากขาย</a><a href="#areas">ทำเล</a><a href="#contact">ติดต่อ</a></div>
+      <div class="fcol"><h5>BTS</h5><a href="#listings" data-st="อารีย์">อารีย์</a><a href="#listings" data-st="อโศก">อโศก</a><a href="#listings" data-st="ทองหล่อ">ทองหล่อ</a><a href="#listings" data-st="อ่อนนุช">อ่อนนุช</a></div>
+      <div class="fcol"><h5>MRT</h5><a href="#listings" data-st="พระราม 9">พระราม 9</a><a href="#listings" data-st="ห้วยขวาง">ห้วยขวาง</a><a href="#listings" data-st="สุทธิสาร">สุทธิสาร</a><a href="#listings" data-st="ลาดพร้าว">ลาดพร้าว</a></div>
+      <div class="fcol"><h5>ติดต่อ</h5><p>08x-xxx-xxxx</p><p>LINE @praewcondo</p><p>ทุกวัน 09:00–21:00 น.</p></div>
+    </div>
+    <div class="fbot"><span class="logo">PRAEW.</span><span class="cp">© 2569 แพรว คอนโด เอเจนท์ (ชื่อสมมติ) · เว็บไซต์ตัวอย่างโดยทีม SBL · ภาพจาก Pexels และวิดีโอจาก Mixkit</span>
+      <div class="soc"><a href="#top" aria-label="Facebook">f</a><a href="#top" aria-label="Instagram">IG</a><a href="#top" aria-label="TikTok">TT</a><a href="#top" aria-label="YouTube">YT</a></div></div>
+    <p class="disc">ข้อมูลห้อง ราคา และระยะทางทั้งหมดเป็นข้อมูลสมมติเพื่อการสาธิต ราคาจริงอาจเปลี่ยนแปลงตามการตกลงกับเจ้าของห้อง ระยะถึงสถานีวัดจากทางเข้าอาคารโดยประมาณ</p>
+  </div>
+</footer>
+
+<div class="mbar">
+  <a class="a1" href="#contact"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5s5.9-3.5 8-6c1.4-1.6 2-3.2 2-4.8C22 6.6 17.5 3 12 3z"/></svg>LINE</a>
+  <a class="a2" href="#contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>โทร</a>
+  <a class="a3" href="#contact" data-type="ฝากขาย">ฝากขาย/เช่า</a>
+</div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt"><div class="mbox" id="mbox"></div></div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const ST=[['อารีย์','bts'],['สะพานควาย','bts'],['อโศก','bts'],['พร้อมพงษ์','bts'],['ทองหล่อ','bts'],['เอกมัย','bts'],['พระโขนง','bts'],['อ่อนนุช','bts'],['บางจาก','bts'],['พระราม 9','mrt'],['ห้วยขวาง','mrt'],['สุทธิสาร','mrt'],['ลาดพร้าว','mrt'],['รัชดาภิเษก','mrt'],['ศูนย์วัฒนธรรมฯ','mrt']];
+const LC={bts:'var(--bts)',mrt:'var(--mrt)'};const lineOf=s=>(ST.find(x=>x[0]===s)||[,'bts'])[1];
+// ทรัพย์สมมติทั้งหมด
+const L=[
+ {id:1,m:'sale',img:'l1',px:7512042,price:3450000,title:'คอนโด High-rise ห้องมุม',st:'อ่อนนุช',dist:250,bed:'1 นอน',bath:1,size:30,floor:18,ex:1,note:'ห้องมุม ทิศเหนือ ไม่โดนแดดบ่าย เฟอร์นิเจอร์ครบ ส่วนกลาง 52 บ./ตร.ม.',year:2563},
+ {id:2,m:'rent',img:'l2',px:6447384,price:18000,title:'Low-rise 8 ชั้น ใกล้สวน',st:'อารีย์',dist:450,bed:'1 นอน',bath:1,size:35,floor:6,note:'ครัวปิด ติดตั้งเตาไฟฟ้า เลี้ยงสัตว์เล็กได้ สัญญาขั้นต่ำ 1 ปี',year:2564},
+ {id:3,m:'sale',img:'l3',px:19674451,price:9800000,title:'ห้องวิวเมือง ชั้นสูง',st:'ทองหล่อ',dist:380,bed:'2 นอน',bath:2,size:65,floor:31,ex:1,note:'วิวโล่งไม่มีตึกบัง ที่จอดรถประจำ 1 คัน ส่วนกลาง 85 บ./ตร.ม.',year:2562},
+ {id:4,m:'sale',img:'l4',px:41380025,price:2250000,title:'Studio ตกแต่งพร้อมอยู่',st:'ห้วยขวาง',dist:300,bed:'Studio',bath:1,size:24,floor:12,note:'เหมาะปล่อยเช่า ผลตอบแทนประมาณ 5.6% ต่อปี มีผู้เช่าเดิมถึง มี.ค. 2570',year:2561},
+ {id:5,m:'rent',img:'l5',px:11296144,price:55000,title:'2 ห้องนอน ห้องใหญ่ ใจกลางเมือง',st:'พร้อมพงษ์',dist:200,bed:'2 นอน',bath:2,size:72,floor:22,ex:1,note:'เดินถึงห้างและสวน 3 นาที เครื่องซักผ้าอบผ้า สัญญา 1 ปี มัดจำ 2 เดือน',year:2565},
+ {id:6,m:'sale',img:'l6',px:6782426,price:5200000,title:'1 Bedroom Plus มีห้องทำงาน',st:'พระราม 9',dist:350,bed:'1 นอน Plus',bath:1,size:42,floor:15,note:'ห้อง Plus ทำห้องทำงานหรือห้องเด็กได้ โอนฟรีค่าโอนครึ่งหนึ่ง',year:2566},
+ {id:7,m:'rent',img:'l7',px:7019013,price:14500,title:'1 ห้องนอน ใกล้ BTS',st:'สะพานควาย',dist:180,bed:'1 นอน',bath:1,size:28,floor:9,note:'เดินถึงสถานี 2 นาที เฟอร์นิเจอร์ใหม่ อินเทอร์เน็ตรวมในค่าเช่า',year:2563},
+ {id:8,m:'sale',img:'l8',px:37510897,price:18500000,title:'3 ห้องนอน ห้องครอบครัว',st:'อโศก',dist:500,bed:'3 นอน',bath:3,size:120,floor:26,ex:1,note:'ห้องใหญ่ 2 ฝั่งวิว ใกล้โรงเรียนนานาชาติ ที่จอดรถ 2 คัน',year:2560},
+ {id:9,m:'rent',img:'l9',px:6782283,price:12000,title:'Studio ครัวแยก',st:'เอกมัย',dist:600,bed:'Studio',bath:1,size:24,floor:7,note:'ห้องใหม่ไม่เคยมีผู้เช่า รถรับส่งไป BTS ทุก 15 นาที',year:2567},
+ {id:10,m:'rent',img:'r1',px:7060826,price:16000,title:'1 นอน ชั้นสูง วิวสระ',st:'พระโขนง',dist:320,bed:'1 นอน',bath:1,size:30,floor:20,note:'เครื่องใช้ไฟฟ้าครบ เข้าอยู่ได้ 1 ม.ค.',year:2564,ready:1},
+ {id:11,m:'rent',img:'r2',px:6980671,price:14000,title:'1 นอน ตกแต่งโทนอุ่น',st:'อ่อนนุช',dist:400,bed:'1 นอน',bath:1,size:32,floor:9,note:'ใกล้ตลาด ร้านอาหาร 24 ชม.',year:2562,ready:1},
+ {id:12,m:'rent',img:'r3',px:20604659,price:25000,title:'1 นอน Plus สไตล์โมเดิร์น',st:'ลาดพร้าว',dist:150,bed:'1 นอน Plus',bath:1,size:45,floor:24,note:'ติด MRT เชื่อมห้าง วิวเมือง',year:2566,ready:1},
+ {id:13,m:'rent',img:'r4',px:39017609,price:32000,title:'2 นอน ห้องมุม',st:'สุทธิสาร',dist:350,bed:'2 นอน',bath:2,size:58,floor:16,note:'ห้องมุม แสงดี 2 ระเบียง',year:2565,ready:1},
+ {id:14,m:'rent',img:'r5',px:6585757,price:21000,title:'1 นอน ตกแต่งหินอ่อน',st:'ห้วยขวาง',dist:280,bed:'1 นอน',bath:1,size:35,floor:18,note:'ตกแต่งใหม่ปี 2569 ทั้งห้อง',year:2563,ready:1},
+ {id:15,m:'rent',img:'r6',px:7587777,price:19000,title:'1 นอน วิวโล่ง',st:'รัชดาภิเษก',dist:420,bed:'1 นอน',bath:1,size:34,floor:27,note:'ชั้นสูง ลมดี มีอ่างอาบน้ำ',year:2564,ready:1}
+];
+const baht=n=>n>=1000000?(n/1000000).toLocaleString('th-TH',{maximumFractionDigits:2})+' ล้าน':n.toLocaleString('th-TH');
+const priceTxt=x=>x.m==='sale'?`฿${baht(x.price)}`:`฿${x.price.toLocaleString('th-TH')} <small>/ เดือน</small>`;
+const priceTxtPlain=x=>x.m==='sale'?`${baht(x.price)} บาท`:`${x.price.toLocaleString('th-TH')} บาท/เดือน`;
+
+/* stations grid + datalist */
+$('#stg').innerHTML=ST.map(([s,l])=>{const n=L.filter(x=>x.st===s).length;return `<button class="st" data-st="${s}"><i style="background:${LC[l]}"></i>${s} <small>${n?n+' ห้อง':''}</small></button>`}).join('');
+$('#stations').innerHTML=ST.map(s=>`<option value="${s[0]}">`).join('');
+
+/* listings */
+let mode='all',st='',showAll=false;
+function cardHTML(x){return `<article class="card" data-id="${x.id}" tabindex="0">
+  <div class="im"><!-- pexels ${x.px} --><img src="img/${x.img}.jpg" alt="${x.title} ${x.bed} ${x.size} ตร.ม." loading="lazy"><span class="tag ${x.m}">${x.m==='sale'?'ขาย':'เช่า'}</span>${x.ex?'<span class="sig">PRAEW. Exclusive</span>':''}</div>
+  <div class="pr">${priceTxt(x)}</div><div class="ad">${x.title} · ${x.st}</div>
+  <div class="meta"><span>${x.bed}</span><span>${x.bath} น้ำ</span><span>${x.size} ตร.ม.</span><span>ชั้น ${x.floor}</span></div>
+  <div class="near"><i style="background:${LC[lineOf(x.st)]}"></i>${lineOf(x.st).toUpperCase()} ${x.st} ${x.dist} ม.</div></article>`}
+function renderL(){
+  let list=L.filter(x=>(mode==='all'||x.m===mode)&&(!st||x.st===st));
+  const total=list.length;if(!showAll&&!st)list=list.slice(0,6);
+  $('#lgrid').innerHTML=list.length?list.map(cardHTML).join(''):`<div class="empty">ตอนนี้ยังไม่มีห้อง${mode==='sale'?'ขาย':mode==='rent'?'เช่า':''}ย่าน <b>${st}</b> ในหน้าเว็บ แต่แพรวมีห้องที่ยังไม่ลงประกาศ — <a href="#contact" data-where="${st}">ฝากหาห้องย่านนี้</a></div>`;
+  $('#fnote').innerHTML=st?`กำลังแสดง: <b>${st}</b> (${total} ห้อง) <button id="clr">ล้างตัวกรอง</button>`:`ทั้งหมด ${total} ห้อง`;
+  $('#moreBtn').parentElement.style.display=(!st&&!showAll&&total>6)?'':'none';
+  $$('.st').forEach(b=>b.classList.toggle('on',b.dataset.st===st));
+  $$('.seg [data-m]').forEach(b=>b.classList.toggle('on',b.dataset.m===mode));
+  const c=$('#clr');if(c)c.onclick=()=>{st='';renderL()};
+}
+function setMode(m){mode=m;renderL()}
+$$('.seg [data-m]').forEach(b=>b.onclick=()=>setMode(b.dataset.m));
+$('#moreBtn').onclick=()=>{showAll=true;renderL()};
+document.addEventListener('click',e=>{
+  const s=e.target.closest('[data-st]');if(s){st=s.dataset.st;renderL();if(s.classList.contains('st'))$('#listings').scrollIntoView({behavior:'smooth'})}
+  const m=e.target.closest('[data-mode]');if(m){st='';setMode(m.dataset.mode)}
+  const t=e.target.closest('[data-type]');if(t){const r=$(`#cf input[value="${t.dataset.type}"]`);if(r)r.checked=true}
+  const w=e.target.closest('[data-where]');if(w){$('#cwhere').value='ย่าน '+w.dataset.where;const r=$(`#cf input[value="${mode==='rent'?'หาเช่า':'หาซื้อ'}"]`);r.checked=true}
+});
+renderL();
+
+/* rentals (dark grid) */
+$('#rgrid').innerHTML=L.filter(x=>x.ready).map(x=>`<article class="rc rv" data-id="${x.id}" tabindex="0"><!-- pexels ${x.px} --><img src="img/${x.img}.jpg" alt="${x.title} ${x.st}" loading="lazy"><span class="tag rent">พร้อมเข้าอยู่</span><div class="in"><div class="pr">฿${x.price.toLocaleString('th-TH')} <small>/ เดือน</small></div><div class="ad">${x.title} · ${x.st}</div><div class="mt">${x.bed} · ${x.size} ตร.ม. · ${lineOf(x.st).toUpperCase()} ${x.dist} ม.</div></div></article>`).join('');
+
+/* listing modal */
+const modal=$('#modal'),mbox=$('#mbox');let lastF;
+function openL(id){const x=L.find(y=>y.id==id);if(!x)return;lastF=document.activeElement;
+ mbox.innerHTML=`<button class="mx" aria-label="ปิด">×</button><div class="im"><!-- pexels ${x.px} --><img src="img/${x.img}.jpg" alt="${x.title}"><span class="tag ${x.m}">${x.m==='sale'?'ขาย':'เช่า'}</span></div>
+ <div class="tx"><div class="pr">${priceTxt(x)}</div><h3 id="mt">${x.title}</h3><div class="zz">${lineOf(x.st).toUpperCase()} ${x.st} · เดิน ${Math.max(2,Math.round(x.dist/80))} นาที (${x.dist} ม.)</div>
+ <div class="kv"><div><span>ห้อง</span><b>${x.bed} ${x.bath} น้ำ</b></div><div><span>ขนาด</span><b>${x.size} ตร.ม.</b></div><div><span>ชั้น</span><b>${x.floor}</b></div><div><span>ปีที่สร้างเสร็จ</span><b>${x.year}</b></div>
+ <div><span>${x.m==='sale'?'ราคาต่อ ตร.ม.':'สัญญาขั้นต่ำ'}</span><b>${x.m==='sale'?Math.round(x.price/x.size).toLocaleString('th-TH')+' บ.':'1 ปี'}</b></div><div><span>รหัสห้อง</span><b>PR-${String(x.id).padStart(3,'0')}</b></div></div>
+ <p class="note">${x.note}</p>
+ <div class="bt"><a class="btn" href="#contact" data-ask="${x.id}">นัดดูห้องนี้ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M9 5l7 7-7 7"/></svg></a><a class="btn gh" href="#contact" data-ask="${x.id}">ขอคลิปทัวร์ทาง LINE</a></div></div>`;
+ modal.classList.add('open');document.body.style.overflow='hidden';mbox.querySelector('.mx').focus()}
+function closeL(){modal.classList.remove('open');document.body.style.overflow='';lastF&&lastF.focus()}
+document.addEventListener('click',e=>{const c=e.target.closest('.card,.rc');if(c&&!modal.contains(c))openL(c.dataset.id)});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches&&e.target.matches('.card,.rc'))openL(e.target.dataset.id);if(e.key==='Escape'&&modal.classList.contains('open'))closeL()});
+modal.addEventListener('click',e=>{if(e.target===modal||e.target.closest('.mx'))closeL();const a=e.target.closest('[data-ask]');if(a){e.preventDefault();const x=L.find(y=>y.id==a.dataset.ask);closeL();
+ $(`#cf input[value="${x.m==='sale'?'หาซื้อ':'หาเช่า'}"]`).checked=true;$('#cwhere').value=`PR-${String(x.id).padStart(3,'0')} ${x.title} (${x.st})`;$('#cprice').value=priceTxtPlain(x);const rm={'Studio':'Studio','1 นอน':'1 ห้องนอน','1 นอน Plus':'1 ห้องนอน Plus','2 นอน':'2 ห้องนอน','3 นอน':'3 ห้องนอนขึ้นไป'}[x.bed];if(rm)$('#cf select[name=room]').value=rm;$('#cmsg').value='สนใจนัดดูห้องนี้ค่ะ/ครับ สะดวกวันเสาร์ช่วงบ่าย';$('#contact').scrollIntoView({behavior:'smooth'})}});
+
+/* hero tabs + search */
+let tab='sale';
+$$('.tabs button').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;$$('.tabs button').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-selected',x===b)});
+ $('#hq').placeholder=tab==='list'?'ชื่อตึกหรือสถานีของห้องที่จะฝากขาย':'พิมพ์ชื่อสถานี เช่น อ่อนนุช, อารีย์, พระราม 9';$('#hsb').textContent=tab==='list'?'ประเมินราคาฟรี':'ค้นหา'});
+$('#hs').addEventListener('submit',e=>{e.preventDefault();const q=$('#hq').value.trim();
+ if(tab==='list'){$('#cf input[value="ฝากขาย"]').checked=true;if(q)$('#cwhere').value=q;$('#contact').scrollIntoView({behavior:'smooth'});return}
+ const hit=ST.find(s=>q&&(s[0].includes(q)||q.includes(s[0])));mode=tab;st=hit?hit[0]:'';showAll=!hit;renderL();$('#listings').scrollIntoView({behavior:'smooth'})});
+
+/* areas slider */
+const A=[['อ่อนนุช','bts','a-onnut',37733233,'98,000','13,000–16,000'],['อโศก','bts','a-asok',36483736,'185,000','22,000–28,000'],['ทองหล่อ','bts','a-thonglor',33013132,'210,000','25,000–35,000'],['อารีย์','bts','a-ari',31637412,'140,000','17,000–22,000'],['พระราม 9','mrt','a-rama9',5735967,'125,000','16,000–21,000'],['สะพานควาย','bts','a-saphan',33995587,'105,000','13,000–17,000'],['ห้วยขวาง','mrt','a-huai',31436464,'95,000','12,000–16,000']];
+$('#track').innerHTML=A.map(a=>`<article class="ac" data-st="${a[0]}" tabindex="0"><!-- pexels ${a[3]} --><img src="img/${a[2]}.jpg" alt="ย่าน${a[0]}" loading="lazy"><div class="in"><h3>${a[0]}</h3><div class="ln"><i style="background:${LC[a[1]]}"></i>${a[1].toUpperCase()}</div><div class="px">ขายเฉลี่ย ${a[4]} บ./ตร.ม.<br>เช่า 1 นอน ${a[5]} บ.</div></div></article>`).join('');
+const tr=$('#track');$('#an').onclick=()=>tr.scrollBy({left:260,behavior:'smooth'});$('#ap').onclick=()=>tr.scrollBy({left:-260,behavior:'smooth'});
+$$('.ac').forEach(a=>a.addEventListener('click',()=>$('#listings').scrollIntoView({behavior:'smooth'})));
+
+/* steps tabs */
+$$('[data-s]').forEach(b=>b.onclick=()=>{$$('[data-s]').forEach(x=>x.classList.toggle('on',x===b));$('#s-buy').classList.toggle('hide',b.dataset.s!=='buy');$('#s-sell').classList.toggle('hide',b.dataset.s!=='sell')});
+
+/* dotted rail map (stylised, not to scale) */
+(function(){const W=560,H=520;let s='';
+ for(let x=10;x<W;x+=14)for(let y=10;y<H;y+=14){const dx=(x-W*.52)/(W*.48),dy=(y-H*.5)/(H*.46);if(dx*dx+dy*dy<1&&Math.sin(x*.07)*Math.cos(y*.05)>-.55)s+=`<circle cx="${x}" cy="${y}" r="2.2" fill="#C9D3EE"/>`}
+ const g='M90 70 L190 150 L250 230 L330 290 L420 360 L500 440',b='M150 300 C150 180 260 120 360 150 C450 180 470 290 400 360 C330 420 220 410 170 360';
+ s+=`<path d="${g}" stroke="${getComputedStyle(document.body).getPropertyValue('--bts')||'#5BB031'}" stroke-width="6" fill="none" stroke-linecap="round"/><path d="${b}" stroke="#1F5AA6" stroke-width="6" fill="none" stroke-linecap="round"/>`;
+ [[190,150,'อารีย์'],[250,230,'อโศก'],[330,290,'ทองหล่อ'],[420,360,'อ่อนนุช'],[360,150,'ลาดพร้าว'],[462,262,'พระราม 9'],[170,360,'สีลม']].forEach(p=>s+=`<circle cx="${p[0]}" cy="${p[1]}" r="9" fill="#fff" stroke="#001A72" stroke-width="3"/><text x="${p[0]+14}" y="${p[1]+5}" font-size="14" font-weight="700" fill="#001A72" font-family="Prompt">${p[2]}</text>`);
+ $('#map').innerHTML=`<svg viewBox="0 0 ${W} ${H}">${s}</svg>`})();
+
+/* counters */
+const cio=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;const el=en.target,t=+el.dataset.c,d=+el.dataset.d||0,suf=el.dataset.s||(t>=100?'+':'');let k=0;const it=setInterval(()=>{k++;el.textContent=(t*Math.min(1,k/40)).toFixed(d)+(k>=40?suf:'');if(k>=40)clearInterval(it)},25);cio.unobserve(el)}),{threshold:.6});
+$$('[data-c]').forEach(e=>cio.observe(e));
+
+/* partner names (fictional) */
+const names=['<span class="lbl">ช่วยยื่นกู้กับ</span>','<span class="nm s">ธนาคารนครหลวงพัฒนา</span>','<span class="nm">SIAM CITY HOME LOAN</span>','<span class="nm s">ธนาคารเจ้าพระยา</span>','<span class="nm">RATANA BANK</span>','<span class="nm s">ธนาคารอาคารสยาม</span>','<span class="nm">BANGKOK METRO CREDIT</span>'];
+$('#frow').innerHTML=names.join('')+names.join('');
+
+/* reviews */
+const R=[['ผู้ซื้อ · อ่อนนุช','ส่งคลิปห้องมาก่อน 4 ห้อง ดูจริงแค่ 2 ห้องก็ตัดสินใจได้ ช่วยต่อราคาลงได้ 120,000 บาท','บ','คุณบีม','ซื้อ 1 นอน 30 ตร.ม.'],['เจ้าของห้อง · อารีย์','ฝากเช่าไว้ 9 วันได้ผู้เช่า ทำสัญญาและถ่ายรูปสภาพห้องให้ละเอียดมาก','อ','คุณอ้อ','ฝากเช่า 1 นอน'],['ผู้เช่า · พร้อมพงษ์','ย้ายมาทำงานกรุงเทพฯ ไม่รู้จักย่านไหนเลย แพรวพาดู 3 ตึกในเย็นวันเดียว อธิบายข้อดีข้อเสียตรงๆ','จ','คุณเจน','เช่า 2 นอน'],['เจ้าของห้อง · พระราม 9','ตั้งราคาตามรายงานที่แพรวทำให้ ขายได้ใน 5 สัปดาห์ ได้ 97% ของราคาที่ตั้ง','ก','คุณกิ๊ฟ','ฝากขาย 1 นอน Plus'],['ผู้ซื้อ · ทองหล่อ','ช่วยเช็กเอกสารนิติบุคคลและค่าส่วนกลางค้างจ่ายก่อนโอน สบายใจมาก','ต','คุณต่อ','ซื้อ 2 นอน'],['นักลงทุน · ห้วยขวาง','ซื้อห้องพร้อมผู้เช่าผ่านแพรว 2 ห้องแล้ว ได้ตัวเลขผลตอบแทนชัดเจนตั้งแต่แรก','ป','คุณปอนด์','ซื้อปล่อยเช่า']];
+$('#rv3').innerHTML=R.map(r=>`<article class="rq"><div class="k">${r[0]}</div><div class="stars" aria-label="5 ดาว">★★★★★</div><blockquote>“${r[1]}”</blockquote><div class="who"><i>${r[2]}</i><div>${r[3]}<span>${r[4]}</span></div></div></article>`).join('');
+let ri=0;const rq=$$('.rq');function rmove(d){const per=innerWidth<900?1:3;ri=Math.max(0,Math.min(rq.length-per,ri+d));rq.forEach(q=>q.style.transform=`translateX(calc(${-ri*100}% - ${ri*22}px))`)}
+$('#rn').onclick=()=>rmove(1);$('#rp').onclick=()=>rmove(-1);
+
+/* contact form */
+$('#cf').addEventListener('submit',e=>{e.preventDefault();const f=e.target,fd=new FormData(f);let bad=null;
+ ['name','tel','where'].forEach(n=>{const el=f.elements[n];const v=String(fd.get(n)||'').trim();el.classList.toggle('err',!v);if(!v&&!bad)bad=el});
+ if(bad){bad.focus();return}
+ $('#lm').innerHTML=`<div class="h">LINE · PRAEW. Condo</div>ลูกค้าใหม่จากเว็บไซต์ (ตัวอย่าง)\nต้องการ: ${fd.get('type')}\nตึก/สถานี: ${fd.get('where')}\nห้อง: ${fd.get('room')}${fd.get('price')?'\nราคา/งบ: '+fd.get('price'):''}\nชื่อ: ${fd.get('name')}\nโทร: ${fd.get('tel')}${fd.get('lineid')?'\nLINE: '+fd.get('lineid'):''}${fd.get('msg')?'\nหมายเหตุ: '+fd.get('msg'):''}`;
+ $('#ok').classList.add('show');$('#ok').scrollIntoView({behavior:'smooth',block:'nearest'})});
+$$('#cf input,#cf textarea').forEach(i=>i.addEventListener('input',()=>i.classList.remove('err')));
+
+/* header + drawer + reveal */
+const hdr=$('#hdr');const onS=()=>hdr.classList.toggle('solid',scrollY>40);addEventListener('scroll',onS,{passive:true});onS();
+const dr=$('#drawer');$('#menuBtn').onclick=()=>dr.classList.add('open');dr.addEventListener('click',e=>{if(e.target===dr||e.target.closest('.x')||e.target.closest('a'))dr.classList.remove('open')});
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}}),{threshold:.12});
+$$('.rv,#rentimg').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

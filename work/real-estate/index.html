@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saeng Estate — Private Residences</title>
+<meta name="description" content="เว็บไซต์ตัวอย่างธุรกิจอสังหาริมทรัพย์ระดับพรีเมียม โดยทีม SBL (ข้อมูลสมมติ)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Anuphan:wght@300;400;500&family=IBM+Plex+Sans+Thai:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#151412; --char:#1E1C19; --char2:#2A2723; --line:rgba(255,255,255,.12);
+  --cream:#F3EEE5; --paper:#FAF7F1; --stone:#E6DED0; --mute:#8C867B; --text:#3A362F;
+  --champ:#C5A977; --champ2:#E2D2AE; --ease:cubic-bezier(.22,.8,.2,1);
+  --serif:"Hanken Grotesk","Anuphan",sans-serif; --thai:"Anuphan",sans-serif; --sans:"IBM Plex Sans Thai",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-feature-settings:"lnum" 1;font-variant-numeric:lining-nums;font-family:var(--sans);font-size:20px;line-height:1.8;color:var(--text);background:var(--paper);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+input,select,textarea{font:inherit;color:inherit}
+.nw{white-space:nowrap}
+.wrap{max-width:1320px;margin:0 auto;padding:0 48px}
+.kick{font-family:var(--serif);font-weight:500;font-size:17px;letter-spacing:.28em;text-transform:uppercase;color:var(--champ);display:flex;align-items:center;gap:14px}
+.kick::before{content:"";width:38px;height:1px;background:currentColor}
+h1,h2,h3{font-family:var(--thai);font-weight:400;line-height:1.3;color:var(--ink)}
+h2{font-size:clamp(38px,4.3vw,62px);margin:18px 0 22px}
+.lead{font-size:22px;color:#5C574D;max-width:620px}
+.btn{white-space:nowrap;display:inline-flex;align-items:center;gap:12px;padding:18px 36px;font-size:17.5px;letter-spacing:.06em;border:1px solid var(--champ);transition:.4s var(--ease)}
+.btn.gold{background:var(--champ);color:var(--ink)}
+.btn.gold:hover{background:var(--champ2);border-color:var(--champ2)}
+.btn.line{color:var(--champ)}
+.btn.line:hover{background:var(--champ);color:var(--ink)}
+.btn.dark{border-color:var(--ink);color:var(--ink)}
+.btn.dark:hover{background:var(--ink);color:var(--cream)}
+.arr{display:inline-block;width:26px;height:1px;background:currentColor;position:relative;transition:width .4s var(--ease)}
+.arr::after{content:"";position:absolute;right:0;top:-4px;width:8px;height:8px;border-top:1px solid currentColor;border-right:1px solid currentColor;transform:rotate(45deg)}
+.btn:hover .arr{width:38px}
+
+/* reveal */
+.up{opacity:0;transform:translateY(34px);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease)}
+.up.vis{opacity:1;transform:none}
+.d1{transition-delay:.12s}.d2{transition-delay:.24s}.d3{transition-delay:.36s}
+.wipe{position:relative;overflow:hidden}
+.wipe::after{content:"";position:absolute;inset:0;z-index:1;background:var(--wbg,var(--paper));transform-origin:right;transition:transform 1.4s var(--ease);pointer-events:none}
+.wipe img{transform:scale(1.08);transition:transform 2.2s var(--ease)}
+.wipe.vis::after{transform:scaleX(0)}
+.wipe.vis img{transform:scale(1)}
+
+/* ribbon + header */
+.sbl-demo{position:fixed;top:0;left:0;right:0;height:30px;z-index:60;background:var(--ink);color:#B9B2A4;font-size:14px;display:flex;align-items:center;justify-content:center;letter-spacing:.04em;border-bottom:1px solid rgba(197,169,119,.25)}
+.sbl-demo b{color:var(--champ2);font-weight:500}
+header{position:fixed;top:30px;left:0;right:0;z-index:50;transition:background .5s,padding .5s,border-color .5s;padding:22px 0;border-bottom:1px solid transparent}
+header.solid{background:rgba(21,20,18,.94);backdrop-filter:blur(10px);padding:14px 0;border-color:rgba(197,169,119,.18)}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:30px}
+.logo{color:var(--cream);display:flex;flex-direction:column;line-height:1}
+.logo b{font-family:var(--serif);font-weight:400;font-size:28px;letter-spacing:.3em}
+.logo small{font-family:var(--serif);font-size:11px;letter-spacing:.5em;color:var(--champ);margin-top:6px}
+nav.menu{display:flex;gap:34px;color:#E4DDD0;font-size:17.5px}
+nav.menu a{position:relative;padding:4px 0}
+nav.menu a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--champ);transition:width .4s var(--ease)}
+nav.menu a:hover::after{width:100%}
+.hd .btn{padding:13px 26px;font-size:16.5px}
+.burger{display:none;width:44px;height:44px;color:var(--cream);position:relative}
+.burger span,.burger::before,.burger::after{content:"";position:absolute;left:10px;right:10px;height:1px;background:currentColor;transition:.3s}
+.burger::before{top:15px}.burger span{top:22px}.burger::after{top:29px}
+
+/* hero */
+.hero{position:relative;height:100vh;min-height:720px;overflow:hidden;background:var(--ink);color:var(--cream)}
+.hero .bg{position:absolute;inset:0;background:url(img/hero.jpg) center/cover;animation:kb 24s ease-out forwards;transform-origin:60% 60%}
+@keyframes kb{from{transform:scale(1.06)}to{transform:scale(1)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,14,12,.55) 0%,rgba(15,14,12,.15) 35%,rgba(15,14,12,.35) 62%,rgba(15,14,12,.9) 100%)}
+.hero .in{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:56px}
+.hero h1{color:var(--cream);font-size:clamp(48px,5.8vw,88px);line-height:1.2;margin:22px 0 22px;max-width:none}
+.hero .lead{color:#E0D9CB;margin-bottom:42px;max-width:720px}
+.hero .kick{color:var(--champ2)}
+.fade{opacity:0;transform:translateY(24px);animation:fin 1.4s var(--ease) forwards}
+.f2{animation-delay:.25s}.f3{animation-delay:.5s}.f4{animation-delay:.75s}
+@keyframes fin{to{opacity:1;transform:none}}
+.search{display:grid;grid-template-columns:repeat(4,1fr) auto;background:rgba(21,20,18,.72);backdrop-filter:blur(14px);border:1px solid rgba(197,169,119,.3)}
+.search label{display:block;padding:18px 26px;border-right:1px solid var(--line);cursor:pointer}
+.search label span{display:block;font-size:16px;letter-spacing:.02em;color:var(--champ)}
+.search select{width:100%;background:transparent;border:0;color:var(--cream);font-size:20px;padding:4px 0;outline:none;appearance:none;cursor:pointer}
+.search select option{color:var(--ink)}
+.search button{background:var(--champ);color:var(--ink);padding:0 42px;font-size:19px;letter-spacing:.06em;display:flex;align-items:center;gap:12px;transition:background .3s}
+.search button:hover{background:var(--champ2)}
+.scrollcue{position:absolute;right:48px;bottom:56px;z-index:2;writing-mode:vertical-rl;font-family:var(--serif);letter-spacing:.4em;font-size:12px;color:#BDB5A6;display:flex;align-items:center;gap:14px}
+.scrollcue::after{content:"";width:1px;height:70px;background:linear-gradient(var(--champ),transparent);animation:cue 2.4s infinite}
+@keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* stats */
+.stats{background:var(--ink);color:var(--cream);padding:70px 0;border-top:1px solid rgba(197,169,119,.18)}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.stat{padding:0 30px;border-left:1px solid var(--line)}
+.stat:first-child{border-left:0;padding-left:0}
+.stat b{display:block;font-family:var(--serif);font-weight:300;font-size:64px;line-height:1;color:var(--champ2)}
+.stat span{display:block;margin-top:12px;color:#B8B1A2;font-size:18px}
+
+/* listings */
+section{position:relative}
+.sec{padding:130px 0}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-bottom:50px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{padding:11px 24px;border:1px solid var(--stone);font-size:17px;color:#5C574D;transition:.3s}
+.chip.on,.chip:hover{border-color:var(--ink);background:var(--ink);color:var(--cream)}
+.result{font-size:17px;color:var(--mute);margin:-24px 0 30px;display:flex;gap:16px;align-items:center}
+.result button{color:var(--ink);border-bottom:1px solid var(--champ);font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:46px 34px}
+.card{cursor:pointer}
+@media (min-width:1101px){.card.wide{grid-column:span 2}.card.wide .ph{aspect-ratio:2.78}}
+.card .ph{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--stone)}
+.card .ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.6s var(--ease)}
+.card:hover .ph img{transform:scale(1.07)}
+.card .ph::before{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(180deg,transparent 55%,rgba(15,14,12,.55));opacity:0;transition:opacity .6s}
+.card:hover .ph::before{opacity:1}
+.card .view{position:absolute;z-index:3;left:24px;bottom:20px;color:var(--cream);font-size:16.5px;letter-spacing:.08em;display:flex;align-items:center;gap:12px;opacity:0;transform:translateY(10px);transition:.6s var(--ease)}
+.card:hover .view{opacity:1;transform:none}
+.tag{position:absolute;z-index:3;top:18px;left:18px;display:flex;gap:6px}
+.tag i{font-style:normal;font-size:14px;letter-spacing:.12em;padding:6px 12px;background:rgba(250,247,241,.92);color:var(--ink)}
+.tag i.g{background:var(--champ);color:var(--ink)}
+.tag i.d{background:var(--ink);color:var(--champ2)}
+.card .meta{padding-top:22px}
+.card .loc{font-size:16px;letter-spacing:.08em;color:var(--mute)}
+.card h3{font-size:29px;margin:6px 0 10px;transition:color .3s}
+.card:hover h3{color:#7A6440}
+.card .spec{display:flex;gap:18px;font-size:17px;color:#6A6458;padding-bottom:16px;border-bottom:1px solid var(--stone)}
+.card .price{display:flex;justify-content:space-between;align-items:baseline;padding-top:14px}
+.card .price b{font-family:var(--serif);font-size:35px;font-weight:500;color:var(--ink)}
+.card .price s{color:var(--mute);font-size:15px;margin-right:8px}
+.card .price small{font-size:15.5px;color:var(--mute)}
+.empty{grid-column:1/-1;text-align:center;padding:70px 20px;border:1px solid var(--stone);color:var(--mute)}
+.empty b{display:block;font-family:var(--thai);font-weight:300;font-size:26px;color:var(--ink);margin-bottom:8px}
+
+/* statement */
+.statement{height:88vh;min-height:560px;overflow:hidden;color:var(--cream);display:flex;align-items:center;background:var(--ink)}
+.statement .bg{position:absolute;inset:-12% 0;background:url(img/p5-penthouse.jpg) center/cover;will-change:transform}
+.statement::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(15,14,12,.82),rgba(15,14,12,.3) 70%)}
+.statement .wrap{position:relative;z-index:2;width:100%}
+.statement h2{color:var(--cream);font-size:clamp(40px,4.8vw,70px);max-width:820px}
+.statement p{color:#D6CFC0;max-width:580px;font-size:21px;margin-bottom:36px}
+
+/* services */
+.svc{background:var(--cream)}
+.svc-grid{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #D6CCBA;margin-top:60px}
+.sv{padding:40px 30px 10px 0;border-right:1px solid #D6CCBA;margin-right:30px}
+.sv:last-child{border-right:0;margin-right:0}
+.sv em{font-family:var(--serif);font-style:italic;font-size:44px;color:var(--champ);line-height:1}
+.sv h3{font-size:27px;margin:18px 0 12px}
+.sv p{font-size:18.5px;color:#625C51}
+
+/* interiors */
+.int{background:var(--ink);color:#C9C2B3}
+.int h2{color:var(--cream)}
+.int .lead{color:#A9A293}
+.mosaic{display:grid;grid-template-columns:1.35fr 1fr 1fr;grid-template-rows:300px 300px;gap:16px;margin-top:60px}
+.mosaic figure{position:relative;cursor:zoom-in;--wbg:var(--ink)}
+.mosaic figure:first-child{grid-row:span 2}
+
+.mosaic img{width:100%;height:100%;object-fit:cover}
+.mosaic figure:hover img{transform:scale(1.05);transition-duration:1.4s}
+.mosaic figcaption{position:absolute;z-index:2;left:22px;bottom:18px;color:var(--cream);font-family:var(--serif);letter-spacing:.24em;font-size:14.5px;text-transform:uppercase;text-shadow:0 1px 10px rgba(0,0,0,.5)}
+
+/* calculator */
+.calc .wrap{display:grid;grid-template-columns:1fr 1.05fr;gap:80px;align-items:start}
+.calc-box{background:var(--ink);color:var(--cream);padding:50px}
+.fld{margin-bottom:30px}
+.fld .top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}
+.fld .top span{font-size:18px;color:#BDB5A6}
+.fld .top output{font-family:var(--serif);font-size:29px;color:var(--champ2)}
+input[type=range]{width:100%;appearance:none;-webkit-appearance:none;height:2px;background:linear-gradient(90deg,var(--champ) var(--p,50%),#47423A var(--p,50%));outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--cream);border:5px solid var(--champ);cursor:pointer}
+input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--cream);border:5px solid var(--champ);cursor:pointer}
+.res{border-top:1px solid var(--line);padding-top:30px;margin-top:10px}
+.res .big{font-family:var(--serif);font-size:70px;font-weight:400;color:var(--champ2);line-height:1}
+.res .big small{font-family:var(--sans);font-size:18.5px;color:#BDB5A6;margin-left:8px}
+.bar{display:flex;height:6px;margin:26px 0 14px;background:#47423A}
+.bar i{background:var(--champ);transition:width .5s var(--ease)}
+.legend{display:flex;justify-content:space-between;font-size:16.5px;color:#A9A293}
+.legend b{display:block;color:var(--cream);font-weight:500;font-size:20px}
+.note{font-size:15.5px;color:var(--mute);margin-top:22px}
+.calc ul{list-style:none;margin:34px 0 40px}
+.calc li{padding:16px 0;border-bottom:1px solid var(--stone);display:flex;gap:16px}
+.calc li::before{content:"";flex:0 0 8px;height:8px;margin-top:11px;border:1px solid var(--champ);transform:rotate(45deg)}
+
+/* about */
+.about{background:var(--cream)}
+.about .wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:90px;align-items:center}
+.about .ph{aspect-ratio:3/2;--wbg:var(--cream)}
+.about .ph img{width:100%;height:100%;object-fit:cover}
+.info{display:grid;grid-template-columns:1fr 1fr;gap:26px 40px;margin:36px 0 40px;padding-top:30px;border-top:1px solid #D6CCBA}
+.info span{display:block;font-family:var(--serif);font-weight:500;font-size:15px;letter-spacing:.24em;text-transform:uppercase;color:#9A8257}
+.info p{font-size:19px}
+
+/* reviews */
+.rev{text-align:center;padding:130px 0}
+.rev .kick{margin-bottom:34px}
+.rev .q{font-family:var(--serif);font-size:120px;line-height:.5;color:var(--champ);height:50px}
+.slides{position:relative;min-height:230px;max-width:900px;margin:0 auto}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity 1s var(--ease);pointer-events:none}
+.slide.on{opacity:1;pointer-events:auto}
+.slide p{font-family:var(--thai);font-weight:400;font-size:clamp(25px,2.7vw,35px);line-height:1.7;color:var(--ink)}
+.slide span{display:block;margin-top:26px;font-size:17px;letter-spacing:.08em;color:var(--mute)}
+.dots{display:flex;justify-content:center;gap:12px;margin-top:30px}
+.dots button{width:34px;height:2px;background:var(--stone);transition:.4s}
+.dots button.on{background:var(--champ);width:54px}
+.rev small.demo{display:block;margin-top:30px;font-size:15px;color:var(--mute)}
+
+/* cta + footer */
+.cta{height:78vh;min-height:520px;overflow:hidden;display:flex;align-items:center;text-align:center;color:var(--cream);background:var(--ink)}
+.cta .bg{position:absolute;inset:-12% 0;background:url(img/amenity.jpg) center/cover;will-change:transform}
+.cta::after{content:"";position:absolute;inset:0;background:rgba(15,14,12,.55)}
+.cta .wrap{position:relative;z-index:2;width:100%}
+.cta h2{color:var(--cream);font-size:clamp(40px,5vw,72px)}
+.cta .kick{justify-content:center}
+.cta .kick::after{content:"";width:38px;height:1px;background:currentColor}
+.cta p{color:#D8D1C3;margin:0 auto 40px;max-width:560px}
+footer{background:var(--ink);color:#ABA495;padding:80px 0 40px;font-size:17.5px}
+.ft{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:50px;padding-bottom:50px;border-bottom:1px solid var(--line)}
+.ft h4{font-family:var(--serif);font-weight:500;font-size:15px;letter-spacing:.3em;text-transform:uppercase;color:var(--champ);margin-bottom:18px}
+.ft a{display:block;padding:4px 0;transition:color .3s}
+.ft a:hover{color:var(--cream)}
+.fb{display:flex;justify-content:space-between;padding-top:30px;font-size:15.5px;flex-wrap:wrap;gap:10px}
+.mbar{display:none}
+
+/* overlays */
+.ov{position:fixed;inset:0;z-index:80;background:rgba(15,14,12,.6);backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:opacity .5s}
+.ov.on{opacity:1;pointer-events:auto}
+/* property detail */
+.pd{position:fixed;z-index:90;inset:30px 0 0;background:var(--paper);transform:translateY(100%);visibility:hidden;transition:transform .8s var(--ease),visibility 0s .8s;overflow:auto}
+.pd.on{transform:none;visibility:visible;transition-delay:0s}
+.pd .x,.bk .x{position:sticky;top:20px;float:right;margin:20px 26px 0 0;width:50px;height:50px;border-radius:50%;background:var(--ink);color:var(--cream);z-index:5;font-size:22px;line-height:50px;text-align:center}
+.pd-in{display:grid;grid-template-columns:1.45fr 1fr;gap:60px;max-width:1400px;margin:0 auto;padding:40px 48px 80px}
+.pd-main{aspect-ratio:3/2;overflow:hidden;background:var(--stone);cursor:zoom-in}
+.pd-main img{width:100%;height:100%;object-fit:cover;animation:pdin .9s var(--ease)}
+@keyframes pdin{from{opacity:0;transform:scale(1.05)}to{opacity:1;transform:none}}
+.thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:12px}
+.thumbs button{aspect-ratio:3/2;overflow:hidden;opacity:.55;transition:opacity .3s;outline:1px solid transparent;outline-offset:3px}
+.thumbs button.on{opacity:1;outline-color:var(--champ)}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+.pd h2{font-size:clamp(36px,3.4vw,50px);margin:12px 0 6px}
+.pd .loc{color:var(--mute);font-size:18px}
+.pd .pp{font-family:var(--serif);font-weight:500;font-size:52px;color:var(--ink);margin:22px 0 4px;line-height:1}
+.pd .pp small{font-family:var(--sans);font-size:18px;color:var(--mute);margin-left:6px}
+.pd .est{font-size:18px;color:#7A6440;margin-bottom:26px}
+.specs{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--stone);border-bottom:1px solid var(--stone);margin-bottom:26px}
+.specs div{padding:16px 0;text-align:center;border-left:1px solid var(--stone)}
+.specs div:first-child{border-left:0}
+.specs b{display:block;font-family:var(--serif);font-size:34px;font-weight:500;color:var(--ink);line-height:1.1}
+.specs span{font-size:16px;color:var(--mute)}
+.pd .desc{font-size:19.5px;margin-bottom:22px}
+.hl{list-style:none;columns:2;gap:24px;margin-bottom:26px;font-size:18px}
+.hl li{padding:6px 0 6px 20px;position:relative;break-inside:avoid}
+.hl li::before{content:"";position:absolute;left:0;top:16px;width:7px;height:7px;border:1px solid var(--champ);transform:rotate(45deg)}
+.pd .acts{display:flex;gap:12px;flex-wrap:wrap}
+
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:120;background:rgba(12,11,10,.96);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .4s}
+.lb.on{opacity:1;pointer-events:auto}
+.lb img{max-width:88vw;max-height:84vh;object-fit:contain}
+.lb button{position:absolute;color:var(--cream);font-size:30px;width:60px;height:60px}
+.lb .lx{top:40px;right:30px}.lb .lp{left:20px}.lb .ln{right:20px}
+.lb .cap{position:absolute;bottom:30px;color:#B8B1A2;font-family:var(--serif);letter-spacing:.2em;font-size:15px}
+
+/* booking drawer */
+.bk{position:fixed;z-index:100;top:30px;right:0;bottom:0;width:min(620px,100%);background:var(--paper);transform:translateX(100%);visibility:hidden;transition:transform .7s var(--ease),visibility 0s .7s;overflow:auto;display:flex;flex-direction:column}
+.bk.on{transform:none;visibility:visible;transition-delay:0s}
+.bk-h{padding:40px 46px 24px;border-bottom:1px solid var(--stone)}
+.bk-h h3{font-size:36px;margin:10px 0 22px}
+.steps{display:flex;gap:8px}
+.steps li{list-style:none;flex:1;font-size:15.5px;color:var(--mute);padding-top:10px;border-top:2px solid var(--stone);transition:.4s}
+.steps li.on{color:var(--ink);border-color:var(--champ)}
+.steps li.past{color:#7A6440;border-color:var(--champ2)}
+.bk-b{padding:30px 46px;flex:1}
+.bk-f{padding:22px 46px;border-top:1px solid var(--stone);display:flex;justify-content:space-between;align-items:center;gap:16px;background:var(--paper);position:sticky;bottom:0}
+.bk-f .sum{font-size:16px;color:var(--mute);line-height:1.5}
+.bk-f .sum b{display:block;color:var(--ink);font-weight:500;font-size:18px}
+.pane{display:none}.pane.on{display:block;animation:fin .6s var(--ease)}
+.lbl{font-size:17px;font-weight:500;letter-spacing:.02em;color:#9A8257;margin:0 0 12px;display:block}
+.prop-pick{display:flex;gap:16px;align-items:center;padding:14px;border:1px solid var(--stone);margin-bottom:28px}
+.prop-pick img{width:110px;height:74px;object-fit:cover}
+.prop-pick select{flex:1;border:0;background:transparent;font-size:19px;outline:none;padding:6px 0;font-family:var(--thai)}
+.seg{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--stone);margin-bottom:28px}
+.seg button{padding:15px;font-size:18px;transition:.3s}
+.seg button.on{background:var(--ink);color:var(--cream)}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-bottom:28px}
+.day{padding:10px 0;border:1px solid var(--stone);text-align:center;line-height:1.25;transition:.3s}
+.day small{display:block;font-size:14px;color:var(--mute)}
+.day b{font-family:var(--serif);font-size:26px;font-weight:500}
+.day:hover{border-color:var(--champ)}
+.day.on{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.day.on small{color:var(--champ2)}
+.day:disabled{opacity:.35;cursor:not-allowed}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.slot{padding:14px 0;border:1px solid var(--stone);font-size:18px;transition:.3s}
+.slot:hover{border-color:var(--champ)}
+.slot.on{background:var(--champ);border-color:var(--champ);color:var(--ink)}
+.slot:disabled{text-decoration:line-through;color:#B9B2A4;cursor:not-allowed;border-color:var(--stone)}
+.hint{font-size:16px;color:var(--mute);margin-top:10px}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.form .full{grid-column:1/-1}
+.form label span{display:block;font-size:16.5px;color:#625C51;margin-bottom:6px}
+.form input,.form select,.form textarea{width:100%;padding:14px 16px;border:1px solid #D6CCBA;background:#fff;font-size:18.5px;outline:none;transition:border-color .3s}
+.form input:focus,.form select:focus,.form textarea:focus{border-color:var(--champ)}
+.form .bad{border-color:#B0533F}
+.err{color:#A2442F;font-size:16.5px;margin-top:14px;min-height:22px}
+.done{text-align:center}
+.done .seal{width:84px;height:84px;margin:10px auto 18px;border:1px solid var(--champ);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--champ);font-size:34px}
+.done h3{font-size:34px;margin-bottom:6px}
+.code{font-family:var(--serif);font-size:30px;letter-spacing:.2em;color:#7A6440;margin:6px 0 22px}
+.tbl{width:100%;border-collapse:collapse;text-align:left;font-size:18px;margin-bottom:26px}
+.tbl td{padding:11px 0;border-bottom:1px solid var(--stone);vertical-align:top}
+.tbl td:first-child{color:var(--mute);width:38%}
+.lineprev{background:#E9E4DA;padding:20px;text-align:left}
+.lineprev .t{font-size:15px;color:var(--mute);margin-bottom:10px}
+.bubble{background:#fff;padding:14px 18px;font-size:17px;line-height:1.65;border-left:3px solid #06C755;white-space:pre-line}
+
+@media (max-width:1100px){
+  nav.menu{display:none}
+  .burger{display:block}
+  header.mopen{background:var(--ink)}
+  nav.menu.open{display:flex;flex-direction:column;position:absolute;top:100%;left:0;right:0;background:var(--ink);padding:20px 48px 30px;gap:6px;font-size:19px;border-bottom:1px solid rgba(197,169,119,.2)}
+  .grid{grid-template-columns:1fr 1fr}
+  .svc-grid{grid-template-columns:1fr 1fr}
+  .sv:nth-child(2){border-right:0;margin-right:0}
+  .calc .wrap,.about .wrap{grid-template-columns:1fr;gap:50px}
+  .pd-in{grid-template-columns:1fr;gap:34px}
+  .ft{grid-template-columns:1fr 1fr}
+}
+@media (max-width:760px){
+  body{font-size:19px}
+  .wrap{padding:0 22px}
+  .sbl-demo .dx{display:none}
+  header{padding:14px 0}
+  .hd .btn{display:none}
+  .logo b{font-size:22px}
+  nav.menu.open{padding:16px 22px 26px}
+  .hero{min-height:680px}
+  .hero h1{font-size:44px}
+  .kick{letter-spacing:.2em;font-size:15px}
+  .hero .kick{display:none}
+  .hero .in{padding-bottom:30px}
+  .hero .lead{font-size:19px;margin-bottom:28px}
+  .search{grid-template-columns:1fr 1fr}
+  .search label{padding:12px 16px;border-bottom:1px solid var(--line)}
+  .search label:nth-child(2n){border-right:0}
+  .search button{grid-column:1/-1;justify-content:center;padding:16px}
+  .scrollcue{display:none}
+  .stats{padding:46px 0}
+  .stats .wrap{grid-template-columns:1fr 1fr;gap:30px 0}
+  .stat{padding:0 18px}
+  .stat:nth-child(3){border-left:0;padding-left:0}
+  .stat b{font-size:42px}
+  .sec,.rev{padding:84px 0}
+  .head{flex-direction:column;align-items:flex-start;gap:24px}
+  .grid{grid-template-columns:1fr;gap:44px}
+  .svc-grid{grid-template-columns:1fr}
+  .sv{border-right:0;margin-right:0;border-bottom:1px solid #D6CCBA;padding:30px 0}
+  .mosaic{grid-template-columns:1fr 1fr;grid-template-rows:230px 160px 160px}
+  .mosaic figure:first-child{grid-row:auto;grid-column:span 2}
+  .calc-box{padding:30px 22px}
+  .res .big{font-size:48px}
+  .info{grid-template-columns:1fr}
+  .ft{grid-template-columns:1fr}
+  footer{padding-bottom:110px}
+  .mbar{display:grid;transform:translateY(100%);transition:transform .5s var(--ease);grid-template-columns:1fr 1.4fr;position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--ink);border-top:1px solid rgba(197,169,119,.3)}
+  .mbar.show{transform:none}
+  .mbar a,.mbar button{padding:17px;text-align:center;color:var(--cream);font-size:18px}
+  .mbar button{background:var(--champ);color:var(--ink)}
+  .pd-in{padding:20px 22px 60px}
+  .specs b{font-size:24px}
+  .hl{columns:1}
+  .bk-h,.bk-b,.bk-f{padding-left:22px;padding-right:22px}
+  .days{gap:5px}
+  .day b{font-size:20px}
+  .form{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .up{opacity:1;transform:none}.fade{opacity:1;transform:none}
+  .wipe::after{display:none}.wipe img{transform:none}
+}
+</style>
+</head>
+<body>
+
+<div class="sbl-demo">เว็บไซต์ตัวอย่างโดย&nbsp;<b>ทีม SBL</b><span class="dx">&nbsp;· ข้อมูล ชื่อโครงการ และทำเลทั้งหมดเป็นข้อมูลสมมติ</span></div>
+
+<header id="hdr">
+  <div class="wrap hd">
+    <a href="#top" class="logo"><b>SAENG</b><small>ESTATE</small></a>
+    <nav class="menu" id="menu">
+      <a href="#listings">ทรัพย์ทั้งหมด</a>
+      <a href="#services">บริการ</a>
+      <a href="#interiors">งานตกแต่ง</a>
+      <a href="#calc">คำนวณสินเชื่อ</a>
+      <a href="#about">ติดต่อเรา</a>
+    </nav>
+    <button class="btn gold" data-book>นัดชมโครงการ</button>
+    <button class="burger" id="burger" aria-label="เมนู"><span></span></button>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="bg"></div>
+  <div class="wrap in">
+    <div class="kick fade">Private Residences · Est. 2014</div>
+    <h1 class="fade f2">คัดสรรบ้าน<br><span class="nw">ที่ประณีต</span><wbr><span class="nw">ทุกรายละเอียด</span></h1>
+    <p class="lead fade f3">บ้านเดี่ยว พูลวิลล่า และคอนโดระดับพรีเมียม คัดเฉพาะทรัพย์ที่เราเข้าไปตรวจด้วยตัวเอง พร้อมที่ปรึกษาดูแลตั้งแต่วันแรกจนถึง<span class="nw">วันรับกุญแจ</span></p>
+    <form class="search fade f4" id="search">
+      <label><span>ประเภท</span>
+        <select id="sType"><option value="">ทั้งหมด</option><option>พูลวิลล่า</option><option>บ้านเดี่ยว</option><option>ทาวน์โฮม</option><option>บ้านสวน</option><option>คอนโด</option><option>เพนต์เฮาส์</option></select></label>
+      <label><span>ทำเล</span>
+        <select id="sArea"><option value="">ทุกทำเล</option><option>ย่านธาราวดี</option><option>เนินแสงจันทร์</option><option>ย่านวรรณา</option><option>ริมทะเลสาบสิรา</option></select></label>
+      <label><span>งบประมาณ</span>
+        <select id="sBudget"><option value="">ไม่จำกัด</option><option value="0-15">ไม่เกิน 15 ล้าน</option><option value="15-40">15 – 40 ล้าน</option><option value="40-999">40 ล้านขึ้นไป</option></select></label>
+      <label><span>ห้องนอน</span>
+        <select id="sBed"><option value="0">ไม่ระบุ</option><option value="2">2 ห้องขึ้นไป</option><option value="3">3 ห้องขึ้นไป</option><option value="4">4 ห้องขึ้นไป</option></select></label>
+      <button type="submit">ค้นหา <i class="arr"></i></button>
+    </form>
+  </div>
+  <div class="scrollcue">SCROLL</div>
+</section>
+
+<div class="stats">
+  <div class="wrap">
+    <div class="stat up"><b data-count="12">0</b><span>ปีในตลาดบ้านระดับพรีเมียม</span></div>
+    <div class="stat up d1"><b data-count="480" data-suf="+">0</b><span>ครอบครัวที่ไว้วางใจเรา</span></div>
+    <div class="stat up d2"><b data-count="96" data-suf="%">0</b><span>ปิดการขายภายใน 90 วัน</span></div>
+    <div class="stat up d3"><b data-count="24" data-suf="h">0</b><span>ตอบกลับทุกคำถาม</span></div>
+  </div>
+</div>
+
+<section class="sec" id="listings">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <div class="kick up">Featured Residences</div>
+        <h2 class="up d1">ทรัพย์คัดสรร<br><span class="nw">ประจำฤดูกาล</span></h2>
+      </div>
+      <div class="chips up d2" id="deal">
+        <button class="chip on" data-deal="">ทั้งหมด</button>
+        <button class="chip" data-deal="sale">ขาย</button>
+        <button class="chip" data-deal="rent">ให้เช่า</button>
+      </div>
+    </div>
+    <div class="result" id="result"></div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="statement">
+  <div class="bg" data-par></div>
+  <div class="wrap">
+    <div class="kick up">Our Philosophy</div>
+    <h2 class="up d1">เราไม่ได้แค่ขายบ้าน<br>เราคัดสรร<span class="nw">ชีวิตที่คุณมองหา</span></h2>
+    <p class="up d2">ทุกทรัพย์ผ่านการตรวจโครงสร้าง เอกสารสิทธิ์ และราคาตลาด ก่อนถึงมือคุณ เพื่อให้การตัดสินใจครั้งใหญ่เป็นเรื่องที่สบายใจ</p>
+    <a href="#services" class="btn line up d3">บริการของเรา <i class="arr"></i></a>
+  </div>
+</section>
+
+<section class="sec svc" id="services">
+  <div class="wrap">
+    <div class="kick up">Services</div>
+    <h2 class="up d1">ดูแลครบ<span class="nw">ทุกขั้นตอน</span></h2>
+    <p class="lead up d2">ไม่ว่าคุณจะซื้อ เช่า หรือฝากขาย ที่ปรึกษาหนึ่งคนจะดูแลคุณตลอดเส้นทาง</p>
+    <div class="svc-grid">
+      <div class="sv up"><em>01</em><h3>ซื้อบ้านและคอนโด</h3><p>คัดทรัพย์ตรงโจทย์ พาชมจริง ต่อรองราคา และดูแลการโอนกรรมสิทธิ์</p></div>
+      <div class="sv up d1"><em>02</em><h3>เช่าระยะยาว</h3><p>ที่พักพร้อมอยู่สำหรับผู้บริหารและครอบครัว ตรวจสภาพก่อนเข้าอยู่ทุกครั้ง</p></div>
+      <div class="sv up d2"><em>03</em><h3>ฝากขายและประเมินราคา</h3><p>ประเมินราคาตามตลาดจริง ถ่ายภาพระดับมืออาชีพ และทำการตลาดให้ครบ</p></div>
+      <div class="sv up d3"><em>04</em><h3>ที่ปรึกษาสินเชื่อ</h3><p>เปรียบเทียบข้อเสนอสินเชื่อ เตรียมเอกสาร และติดตามผลอนุมัติแทนคุณ</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec int" id="interiors">
+  <div class="wrap">
+    <div class="kick up">Interiors</div>
+    <h2 class="up d1">รายละเอียด<span class="nw">ที่สัมผัสได้</span></h2>
+    <p class="lead up d2">วัสดุธรรมชาติ แสงที่ออกแบบมาอย่างตั้งใจ และพื้นที่ที่หายใจได้ คือมาตรฐานของทุกทรัพย์ในมือเรา</p>
+    <div class="mosaic" id="mosaic">
+      <figure class="wipe"><img src="img/in-living.jpg" alt="ห้องนั่งเล่นเพดานสูง"><figcaption>Living</figcaption></figure>
+      <figure class="wipe"><img src="img/in-kitchen.jpg" alt="ครัวหินอ่อน"><figcaption>Kitchen</figcaption></figure>
+      <figure class="wipe"><img src="img/in-bedroom.jpg" alt="ห้องนอนใหญ่"><figcaption>Bedroom</figcaption></figure>
+      <figure class="wipe"><img src="img/in-bath.jpg" alt="ห้องน้ำอ่างหิน"><figcaption>Bath</figcaption></figure>
+      <figure class="wipe"><img src="img/amenity.jpg" alt="สระว่ายน้ำดาดฟ้า"><figcaption>Amenities</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="sec calc" id="calc">
+  <div class="wrap">
+    <div>
+      <div class="kick up">Mortgage Calculator</div>
+      <h2 class="up d1">วางแผนค่าผ่อน<br><span class="nw">ก่อนตัดสินใจ</span></h2>
+      <p class="lead up d2">ลองปรับราคา เงินดาวน์ ดอกเบี้ย และระยะเวลาผ่อน เพื่อดูค่างวดต่อเดือนโดยประมาณได้ทันที</p>
+      <ul class="up d3">
+        <li>เปรียบเทียบข้อเสนอสินเชื่อจากหลายธนาคารให้ฟรี</li>
+        <li>ช่วยเตรียมเอกสารและประเมินวงเงินก่อนยื่นจริง</li>
+        <li>ไม่มีค่าใช้จ่ายสำหรับผู้ซื้อผ่าน Saeng Estate</li>
+      </ul>
+      <button class="btn dark up" data-book>ปรึกษาที่ปรึกษาสินเชื่อ <i class="arr"></i></button>
+    </div>
+    <div class="calc-box up d1">
+      <div class="fld"><div class="top"><span>ราคาทรัพย์</span><output id="oPrice"></output></div><input type="range" id="cPrice" min="2000000" max="80000000" step="100000" value="18900000"></div>
+      <div class="fld"><div class="top"><span>เงินดาวน์</span><output id="oDown"></output></div><input type="range" id="cDown" min="0" max="50" step="5" value="20"></div>
+      <div class="fld"><div class="top"><span>อัตราดอกเบี้ยเฉลี่ยต่อปี</span><output id="oRate"></output></div><input type="range" id="cRate" min="1" max="8" step="0.05" value="3.5"></div>
+      <div class="fld"><div class="top"><span>ระยะเวลาผ่อน</span><output id="oYears"></output></div><input type="range" id="cYears" min="5" max="35" step="1" value="30"></div>
+      <div class="res">
+        <span class="lbl" style="color:var(--champ)">ค่างวดโดยประมาณ</span>
+        <div class="big" id="oMonthly"></div>
+        <div class="bar"><i id="barP"></i></div>
+        <div class="legend">
+          <div>เงินต้น (ยอดกู้)<b id="oLoan"></b></div>
+          <div style="text-align:center">ดอกเบี้ยรวม<b id="oInt"></b></div>
+          <div style="text-align:right">รายได้ที่แนะนำ<b id="oInc"></b></div>
+        </div>
+        <p class="note">ตัวเลขนี้เป็นการประมาณการเพื่อประกอบการวางแผนเท่านั้น ไม่ใช่ข้อเสนอสินเชื่อจากธนาคาร รายได้ที่แนะนำคิดจากค่างวดไม่เกิน 40% ของรายได้ต่อเดือน</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec about" id="about">
+  <div class="wrap">
+    <div class="ph wipe"><img src="img/office.jpg" alt="ห้องรับรอง Saeng Estate"></div>
+    <div>
+      <div class="kick up">Sales Gallery</div>
+      <h2 class="up d1">แวะมาคุยกับเรา<br><span class="nw">ที่ห้องรับรอง</span></h2>
+      <p class="lead up d2">ชมโมเดลโครงการ ตัวอย่างวัสดุ และคุยแผนการเงินกับที่ปรึกษาแบบตัวต่อตัว แนะนำให้นัดล่วงหน้าเพื่อให้เราเตรียมข้อมูลทรัพย์ที่คุณสนใจไว้ให้</p>
+      <div class="info up d3">
+        <div><span>Address</span><p>88 ถนนธาราวดี<br>(ที่อยู่สมมติ)</p></div>
+        <div><span>Hours</span><p>ทุกวัน 10:00 – 19:00<br>นอกเวลานัดล่วงหน้าได้</p></div>
+        <div><span>Phone</span><p>0X-XXX-XXXX (ตัวอย่าง)</p></div>
+        <div><span>LINE</span><p>@your-line-id (ตัวอย่าง)</p></div>
+      </div>
+      <button class="btn dark up" data-book>นัดเข้าชม <i class="arr"></i></button>
+    </div>
+  </div>
+</section>
+
+<section class="rev">
+  <div class="wrap">
+    <div class="kick up" style="justify-content:center">Client Stories</div>
+    <div class="q up d1">“</div>
+    <div class="slides" id="slides">
+      <div class="slide on"><p>ที่ปรึกษาเข้าใจโจทย์ของครอบครัวเราตั้งแต่ครั้งแรก พาชมแค่ 3 หลังก็เจอบ้านที่ใช่ เรื่องเอกสารและสินเชื่อดูแลให้ทั้งหมด</p><span>คุณ ณ. — ซื้อบ้านเดี่ยว ย่านวรรณา</span></div>
+      <div class="slide"><p>ฝากขายคอนโดไว้ ได้ราคาดีกว่าที่ตั้งใจ ภาพถ่ายและการนำเสนอดูระดับมืออาชีพมาก ปิดการขายได้ในเวลาไม่ถึงสองเดือน</p><span>คุณ ป. — ฝากขายคอนโด ริมทะเลสาบสิรา</span></div>
+      <div class="slide"><p>ย้ายมาทำงานพร้อมครอบครัว ทีมหาที่พักให้ได้ภายในสัปดาห์เดียว ทุกอย่างพร้อมเข้าอยู่ ประทับใจการดูแลหลังเข้าอยู่ด้วย</p><span>คุณ ธ. — เช่าระยะยาว เนินแสงจันทร์</span></div>
+    </div>
+    <div class="dots" id="dots"></div>
+    <small class="demo">รีวิวตัวอย่างสำหรับเว็บไซต์สาธิต</small>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="bg" data-par></div>
+  <div class="wrap">
+    <div class="kick up">Private Viewing</div>
+    <h2 class="up d1">พร้อมเห็นบ้าน<br><span class="nw">ของจริงแล้วหรือยัง</span></h2>
+    <p class="up d2">เลือกทรัพย์ เลือกวันและเวลาที่สะดวก ที่ปรึกษาจะยืนยันนัดกับคุณ<span class="nw">ภายใน 1 ชั่วโมง</span></p>
+    <button class="btn gold up d3" data-book>นัดชมโครงการ <i class="arr"></i></button>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="ft">
+      <div><a href="#top" class="logo"><b>SAENG</b><small>ESTATE</small></a><p style="margin-top:22px;max-width:300px">ที่ปรึกษาอสังหาริมทรัพย์ระดับพรีเมียม ซื้อ เช่า ฝากขาย และสินเชื่อ</p></div>
+      <div><h4>Explore</h4><a href="#listings">ทรัพย์ทั้งหมด</a><a href="#services">บริการ</a><a href="#interiors">งานตกแต่ง</a><a href="#calc">คำนวณสินเชื่อ</a></div>
+      <div><h4>Areas</h4><a href="#listings" data-area="ย่านธาราวดี">ย่านธาราวดี</a><a href="#listings" data-area="เนินแสงจันทร์">เนินแสงจันทร์</a><a href="#listings" data-area="ย่านวรรณา">ย่านวรรณา</a><a href="#listings" data-area="ริมทะเลสาบสิรา">ริมทะเลสาบสิรา</a></div>
+      <div><h4>Contact</h4><p>88 ถนนธาราวดี (ที่อยู่สมมติ)</p><p>0X-XXX-XXXX (ตัวอย่าง)</p><p>LINE @your-line-id</p></div>
+    </div>
+    <div class="fb"><span>© 2026 Saeng Estate — ชื่อธุรกิจสมมติ</span><span>เว็บไซต์ตัวอย่างโดย ทีม SBL</span></div>
+  </div>
+</footer>
+
+<div class="mbar"><a href="#listings">ดูทรัพย์</a><button data-book>นัดชมโครงการ</button></div>
+
+<!-- overlays -->
+<div class="ov" id="ov"></div>
+
+<div class="pd" id="pd" role="dialog" aria-modal="true" aria-label="รายละเอียดทรัพย์">
+  <button class="x" data-close aria-label="ปิด">×</button>
+  <div class="pd-in">
+    <div>
+      <div class="pd-main" id="pdMain"></div>
+      <div class="thumbs" id="pdThumbs"></div>
+    </div>
+    <div>
+      <div class="kick" id="pdType" style="letter-spacing:.04em;font-family:var(--sans)"></div>
+      <h2 id="pdName"></h2>
+      <div class="loc" id="pdLoc"></div>
+      <div class="pp" id="pdPrice"></div>
+      <div class="est" id="pdEst"></div>
+      <div class="specs" id="pdSpecs"></div>
+      <p class="desc" id="pdDesc"></p>
+      <ul class="hl" id="pdHl"></ul>
+      <div class="acts">
+        <button class="btn gold" id="pdBook">นัดชมทรัพย์นี้ <i class="arr"></i></button>
+        <button class="btn dark" id="pdCalc">คำนวณค่าผ่อน</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="lb" id="lb">
+  <button class="lx" aria-label="ปิด">×</button>
+  <button class="lp" aria-label="ก่อนหน้า">‹</button>
+  <img id="lbImg" alt="">
+  <button class="ln" aria-label="ถัดไป">›</button>
+  <div class="cap" id="lbCap"></div>
+</div>
+
+<aside class="bk" id="bk" role="dialog" aria-modal="true" aria-label="นัดชมโครงการ">
+  <div class="bk-h">
+    <button class="x" data-close aria-label="ปิด" style="margin:0;position:absolute;top:28px;right:28px">×</button>
+    <div class="kick">Private Viewing</div>
+    <h3>นัดชมโครงการ</h3>
+    <ol class="steps" id="steps"><li class="on">1 · วันและเวลา</li><li>2 · ข้อมูลติดต่อ</li><li>3 · ยืนยันนัด</li></ol>
+  </div>
+  <div class="bk-b">
+    <div class="pane on" id="p1">
+      <span class="lbl">ทรัพย์ที่ต้องการชม</span>
+      <div class="prop-pick"><img id="bkImg" alt=""><select id="bkProp"></select></div>
+      <span class="lbl">รูปแบบการนัด</span>
+      <div class="seg" id="mode"><button class="on" data-mode="ชมสถานที่จริง">ชมสถานที่จริง</button><button data-mode="วิดีโอคอล">วิดีโอคอล</button></div>
+      <span class="lbl" id="monthLbl">เลือกวัน</span>
+      <div class="days" id="days"></div>
+      <span class="lbl">เลือกเวลา</span>
+      <div class="slots" id="slots"></div>
+      <p class="hint" id="slotHint">ขีดฆ่า = ช่วงเวลาที่มีนัดแล้ว</p>
+      <p class="err" id="e1"></p>
+    </div>
+    <div class="pane" id="p2">
+      <div class="form">
+        <label class="full"><span>ชื่อ–นามสกุล *</span><input id="fName" autocomplete="name"></label>
+        <label><span>เบอร์โทรศัพท์ *</span><input id="fPhone" inputmode="tel" autocomplete="tel"></label>
+        <label><span>อีเมล</span><input id="fMail" type="email" autocomplete="email"></label>
+        <label><span>งบประมาณ</span><select id="fBudget"><option>ยังไม่แน่ใจ</option><option>ไม่เกิน 15 ล้าน</option><option>15 – 40 ล้าน</option><option>40 ล้านขึ้นไป</option></select></label>
+        <label><span>จำนวนผู้เข้าชม</span><select id="fPax"><option>1 ท่าน</option><option selected>2 ท่าน</option><option>3 ท่าน</option><option>4 ท่านขึ้นไป</option></select></label>
+        <label class="full"><span>ข้อความถึงที่ปรึกษา</span><textarea id="fNote" rows="3" placeholder="เช่น ต้องการสอบถามเรื่องสินเชื่อ หรือมีสัตว์เลี้ยง"></textarea></label>
+      </div>
+      <p class="err" id="e2"></p>
+    </div>
+    <div class="pane done" id="p3">
+      <div class="seal">✓</div>
+      <h3>ยืนยันนัดเรียบร้อย</h3>
+      <p style="color:var(--mute)">รหัสนัดหมายของคุณ</p>
+      <div class="code" id="code"></div>
+      <table class="tbl" id="tbl"></table>
+      <div class="lineprev">
+        <div class="t">ตัวอย่างข้อความ LINE ที่ที่ปรึกษาได้รับทันที</div>
+        <div class="bubble" id="bubble"></div>
+      </div>
+      <p class="hint" style="margin-top:16px">เว็บไซต์ตัวอย่าง: ยังไม่มีการส่งข้อมูลจริง</p>
+    </div>
+  </div>
+  <div class="bk-f">
+    <div class="sum" id="sum"></div>
+    <div style="display:flex;gap:10px">
+      <button class="btn dark" id="back" style="padding:14px 22px">ย้อนกลับ</button>
+      <button class="btn gold" id="next" style="padding:14px 28px">ถัดไป <i class="arr"></i></button>
+    </div>
+  </div>
+</aside>
+
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const fmt=n=>Math.round(n).toLocaleString('th-TH');
+const mil=n=>{const m=n/1e6;return (m>=10?m.toFixed(1):m.toFixed(2)).replace(/\.?0+$/,'')+' ล้าน'};
+
+const P=[
+ {id:'thara',name:'Thara Reflection Villa',type:'พูลวิลล่า',area:'ย่านธาราวดี',deal:'sale',price:38500000,bed:4,bath:5,size:620,park:3,img:'hero',tags:['ใหม่'],
+  gal:['hero','in-living','in-kitchen','in-bath'],
+  desc:'บ้านสองชั้นผนังหินธรรมชาติและไม้สีเข้ม รายล้อมด้วยสระสะท้อนเงาและสวนที่ออกแบบโดยภูมิสถาปนิก ห้องนั่งเล่นเพดานสูงเปิดรับแสงตลอดวัน',
+  hl:['สระสะท้อนเงาหน้าบ้าน','ห้องนั่งเล่นเพดานสูง 2 ชั้น','ครัวหินอ่อนพร้อมห้องเตรียมอาหาร','ห้องนอนใหญ่พร้อมห้องแต่งตัว','ระบบบ้านอัจฉริยะทั้งหลัง','ที่ดิน 168 ตารางวา']},
+ {id:'thanya',name:'Thanya Pool Villa',type:'พูลวิลล่า',area:'เนินแสงจันทร์',deal:'sale',price:26900000,bed:4,bath:4,size:450,park:2,img:'p1-villa',tags:['ใหม่'],
+  gal:['p1-villa','in-living','in-bedroom','in-bath'],
+  desc:'พูลวิลล่าชั้นเดียวบนเนินเขา สระอินฟินิตี้ยาวขนานกับตัวบ้าน พื้นหินทราเวอร์ทีนทั้งลาน ศาลานั่งเล่นกลางแจ้งรับลมได้ตลอดวัน',
+  hl:['สระอินฟินิตี้ยาว 18 เมตร','ลานหินทราเวอร์ทีนรอบสระ','ศาลานั่งเล่นกลางแจ้ง','ทุกห้องนอนเปิดออกสู่สวน','วิวเนินเขาและทุ่งหญ้า','ที่ดิน 210 ตารางวา']},
+ {id:'forest',name:'Silaburi Forest House',type:'บ้านสวน',area:'เนินแสงจันทร์',deal:'sale',price:18900000,bed:3,bath:3,size:380,park:2,img:'p6-garden',tags:['Exclusive'],
+  gal:['p6-garden','in-living','in-bedroom','in-bath'],
+  desc:'บ้านชั้นเดียวกลางป่าไม้ใหญ่ ผนังดินอัดและไม้ ชายคายื่นยาวกันแดดฝน ระเบียงไม้รอบบ้านเชื่อมทุกห้องเข้ากับธรรมชาติ',
+  hl:['ไม้ยืนต้นอายุกว่า 30 ปี','ระเบียงไม้รอบบ้าน','พื้นที่นั่งเล่นแบบจมพื้น','ผนังดินอัดช่วยลดความร้อน','ห้องทำงานวิวสวน','ที่ดิน 240 ตารางวา']},
+ {id:'wanna',name:'Wanna Park Residence',type:'บ้านเดี่ยว',area:'ย่านวรรณา',deal:'sale',price:14500000,old:15900000,bed:4,bath:4,size:290,park:2,img:'p3-house',tags:['ลดราคา'],
+  gal:['p3-house','in-kitchen','in-bedroom','in-bath'],
+  desc:'บ้านเดี่ยวสไตล์โมเดิร์นในโครงการเงียบสงบ ผนังขาวสลับไม้ สนามหญ้าหน้าบ้านกว้าง เหมาะกับครอบครัวที่มีเด็กเล็ก',
+  hl:['โรงจอดรถ 2 คัน','สนามหญ้าหน้าบ้าน','ห้องนอนชั้นล่างสำหรับผู้สูงอายุ','ครัวไทยแยกจากครัวฝรั่ง','ใกล้โรงเรียนนานาชาติ','ที่ดิน 72 ตารางวา']},
+ {id:'row',name:'Wanna Row Townhome',type:'ทาวน์โฮม',area:'ย่านวรรณา',deal:'sale',price:9800000,bed:3,bath:4,size:240,park:2,img:'p4-townhome',tags:[],
+  gal:['p4-townhome','in-kitchen','in-living','in-bedroom'],
+  desc:'ทาวน์โฮมสามชั้นผนังหินและเหล็กสีเข้ม ระเบียงกระจกทุกชั้น โรงจอดรถในตัว เพียง 12 ยูนิตในโครงการ ความเป็นส่วนตัวสูง',
+  hl:['เพียง 12 ยูนิตในโครงการ','โรงจอดรถในตัว','ระเบียงกระจกทุกชั้น','ดาดฟ้าส่วนตัว','เพดานสูง 3.2 เมตร','ลิฟต์บ้านเป็นออปชัน']},
+ {id:'sira',name:'The Sira Sky',type:'คอนโด',area:'ริมทะเลสาบสิรา',deal:'sale',price:12800000,bed:2,bath:2,size:112,park:1,img:'p2-condo',tags:['ใหม่'],
+  gal:['p2-condo','in-bedroom','in-bath','amenity'],
+  desc:'ห้องชุดมุมชั้นสูง กระจกสูงจากพื้นจรดเพดานสองด้าน มองเห็นเส้นขอบฟ้าของเมืองและทะเลสาบ ตกแต่งโทนธรรมชาติพร้อมเข้าอยู่',
+  hl:['ห้องมุม ชั้น 38','วิวเมืองและทะเลสาบ','สระว่ายน้ำบนดาดฟ้า','ตกแต่งครบพร้อมเข้าอยู่','ลิฟต์ส่วนตัวถึงหน้าห้อง','ค่าส่วนกลาง 95 บาท/ตร.ม.']},
+ {id:'pent',name:'Sira Sky Penthouse',type:'เพนต์เฮาส์',area:'ริมทะเลสาบสิรา',deal:'sale',price:65000000,bed:4,bath:5,size:360,park:3,img:'p5-penthouse',tags:['Exclusive'],
+  gal:['p5-penthouse','in-kitchen','in-bath','amenity'],
+  desc:'เพนต์เฮาส์ชั้นบนสุด ผนังหินอ่อนและไม้วอลนัต แสงไฟออกแบบเฉพาะทุกห้อง วิวเมืองยามค่ำแบบพาโนรามา',
+  hl:['ชั้นบนสุด วิวพาโนรามา','ผนังหินอ่อนตลอดแนว','เตาผิงไบโอเอทานอล','ห้องเก็บไวน์ควบคุมอุณหภูมิ','ลิฟต์ส่วนตัว','ที่จอดรถ 3 คัน']},
+ {id:'lumen',name:'Lumen Residence',type:'คอนโด',area:'ย่านธาราวดี',deal:'rent',price:85000,bed:2,bath:2,size:98,park:1,img:'amenity',tags:['ให้เช่า'],
+  gal:['amenity','in-living','in-bedroom','in-kitchen'],
+  desc:'คอนโดให้เช่าพร้อมเฟอร์นิเจอร์ครบ สระว่ายน้ำอินฟินิตี้บนดาดฟ้าและเลานจ์ส่วนกลาง เหมาะกับผู้บริหารและครอบครัวเล็ก',
+  hl:['สระอินฟินิตี้บนดาดฟ้า','ตกแต่งครบพร้อมเข้าอยู่','สัญญาขั้นต่ำ 1 ปี','รวมค่าส่วนกลาง','อนุญาตสัตว์เลี้ยงขนาดเล็ก','รปภ. 24 ชั่วโมง']}
+];
+const priceTxt=p=>p.deal==='rent'?'฿'+fmt(p.price)+'<small style="margin-left:6px">/เดือน</small>':'฿'+mil(p.price).replace(' ล้าน','M');
+const payment=(price,down=20,rate=3.5,years=30)=>{const L=price*(1-down/100),r=rate/1200,n=years*12;return r?L*r/(1-Math.pow(1+r,-n)):L/n};
+
+/* reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target);if(e.target.matches('.stat'))count(e.target)}}),{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+const watch=()=>$$('.up:not(.vis),.wipe:not(.vis)').forEach(el=>io.observe(el));
+watch();
+setTimeout(()=>$$('.up,.wipe').forEach(el=>{const r=el.getBoundingClientRect();if(r.top<innerHeight&&!el.classList.contains('vis')){el.classList.add('vis');if(el.matches('.stat'))count(el)}}),2500);
+function count(el){const b=el.querySelector('b'),t=+b.dataset.count,s=b.dataset.suf||'';if(b.dataset.done)return;b.dataset.done=1;const t0=performance.now();const f=now=>{const k=Math.min(1,(now-t0)/1800),e=1-Math.pow(1-k,3);b.textContent=Math.round(t*e)+s;if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+
+/* header + parallax */
+const hdr=$('#hdr');
+const onScroll=()=>{hdr.classList.toggle('solid',scrollY>60);$('.mbar').classList.toggle('show',scrollY>innerHeight*.75);$$('[data-par]').forEach(bg=>{const r=bg.parentElement.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight){bg.style.transform=`translateY(${(r.top+r.height/2-innerHeight/2)*-.12}px)`}})};
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+$('#burger').onclick=()=>{$('#menu').classList.toggle('open');hdr.classList.toggle('mopen')};
+$$('#menu a').forEach(a=>a.onclick=()=>{$('#menu').classList.remove('open');hdr.classList.remove('mopen')});
+
+/* listings */
+let deal='';
+function render(){
+  const t=$('#sType').value,a=$('#sArea').value,b=$('#sBudget').value,bed=+$('#sBed').value;
+  const list=P.filter(p=>{
+    if(deal&&p.deal!==deal)return false;
+    if(t&&p.type!==t)return false;
+    if(a&&p.area!==a)return false;
+    if(bed&&p.bed<bed)return false;
+    if(b){if(p.deal==='rent')return false;const[lo,hi]=b.split('-').map(x=>x*1e6);if(p.price<lo||p.price>hi)return false}
+    return true});
+  const g=$('#grid');
+  const filtered=t||a||b||bed||deal;
+  $('#result').innerHTML=filtered?`พบ ${list.length} รายการจากทั้งหมด ${P.length} รายการ <button id="clr">ล้างตัวกรอง</button>`:'';
+  if(filtered)$('#clr').onclick=reset;
+  if(!list.length){g.innerHTML='<div class="empty"><b>ยังไม่พบทรัพย์ที่ตรงเงื่อนไข</b>ลองปรับงบประมาณหรือทำเล หรือฝากความต้องการไว้ ที่ปรึกษาจะหาทรัพย์นอกรายการให้คุณ<br><br><button class="btn dark" data-book>ฝากความต้องการ</button></div>';bindBook();return}
+  g.innerHTML=list.map((p,i)=>`<article class="card up ${['','d1','d2'][i%3]} ${i===0&&list.length%3===2?'wide':''}" data-id="${p.id}">
+    <div class="ph"><img src="img/${p.img}.jpg" alt="${p.name}"><div class="tag">${p.tags.map(x=>`<i class="${x==='Exclusive'?'d':x==='ลดราคา'||x==='ใหม่'?'g':''}">${x}</i>`).join('')}</div><span class="view">ดูรายละเอียด <i class="arr"></i></span></div>
+    <div class="meta"><div class="loc">${p.type} · ${p.area}</div><h3>${p.name}</h3>
+    <div class="spec"><span>${p.bed} ห้องนอน</span><span>${p.bath} ห้องน้ำ</span><span>${p.size} ตร.ม.</span></div>
+    <div class="price"><b>${p.old?`<s>฿${mil(p.old).replace(' ล้าน','M')}</s>`:''}${priceTxt(p)}</b><small>${p.deal==='rent'?'':'ผ่อน ~'+fmt(payment(p.price)/1000)+'K/เดือน'}</small></div></div></article>`).join('');
+  $$('.card').forEach(c=>c.onclick=()=>openPd(c.dataset.id));
+  watch();
+}
+function reset(){['#sType','#sArea','#sBudget'].forEach(s=>$(s).value='');$('#sBed').value='0';deal='';$$('#deal .chip').forEach(c=>c.classList.toggle('on',!c.dataset.deal));render()}
+$$('#deal .chip').forEach(c=>c.onclick=()=>{deal=c.dataset.deal;$$('#deal .chip').forEach(x=>x.classList.toggle('on',x===c));render()});
+$('#search').onsubmit=e=>{e.preventDefault();render();$('#listings').scrollIntoView({behavior:'smooth'})};
+['#sType','#sArea','#sBudget','#sBed'].forEach(s=>$(s).onchange=render);
+$$('[data-area]').forEach(a=>a.onclick=()=>{reset();$('#sArea').value=a.dataset.area;render()});
+render();
+
+/* overlays */
+const ov=$('#ov');
+function closeAll(){$('#pd').classList.remove('on');$('#bk').classList.remove('on');ov.classList.remove('on');document.body.style.overflow=''}
+ov.onclick=closeAll;$$('[data-close]').forEach(b=>b.onclick=closeAll);
+
+/* property detail */
+let cur=null;
+function openPd(id){
+  cur=P.find(p=>p.id===id);
+  $('#pdType').textContent=cur.type+(cur.deal==='rent'?' · ให้เช่า':' · ขาย');
+  $('#pdName').textContent=cur.name;
+  $('#pdLoc').textContent=cur.area+' (ทำเลสมมติ)';
+  $('#pdPrice').innerHTML=cur.deal==='rent'?`${fmt(cur.price)}<small>บาท / เดือน</small>`:`${fmt(cur.price)}<small>บาท</small>`;
+  $('#pdEst').textContent=cur.deal==='rent'?'เงินประกัน 2 เดือน ค่าเช่าล่วงหน้า 1 เดือน':`ผ่อนประมาณ ${fmt(payment(cur.price))} บาท/เดือน (ดาวน์ 20% ดอกเบี้ย 3.5% 30 ปี)`;
+  $('#pdSpecs').innerHTML=[[cur.bed,'ห้องนอน'],[cur.bath,'ห้องน้ำ'],[cur.size,'ตร.ม.'],[cur.park,'ที่จอดรถ']].map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join('');
+  $('#pdDesc').textContent=cur.desc;
+  $('#pdHl').innerHTML=cur.hl.map(h=>`<li>${h}</li>`).join('');
+  $('#pdThumbs').innerHTML=cur.gal.map((g,i)=>`<button class="${i?'':'on'}" data-i="${i}"><img src="img/${g}.jpg" alt=""></button>`).join('');
+  showMain(0);
+  $$('#pdThumbs button').forEach(b=>b.onclick=()=>showMain(+b.dataset.i));
+  $('#pdCalc').style.display=cur.deal==='rent'?'none':'';
+  $('#pd').scrollTop=0;
+  $('#pd').classList.add('on');ov.classList.add('on');document.body.style.overflow='hidden';
+}
+let pdi=0;
+function showMain(i){pdi=i;$('#pdMain').innerHTML=`<img src="img/${cur.gal[i]}.jpg" alt="${cur.name}">`;$$('#pdThumbs button').forEach((b,k)=>b.classList.toggle('on',k===i))}
+$('#pdMain').onclick=()=>openLb(cur.gal.map(g=>['img/'+g+'.jpg',cur.name]),pdi);
+$('#pdBook').onclick=()=>{const id=cur.id;closeAll();setTimeout(()=>openBook(id),250)};
+$('#pdCalc').onclick=()=>{const p=cur.price;closeAll();setPrice(p);setTimeout(()=>$('#calc').scrollIntoView({behavior:'smooth'}),200)};
+
+/* lightbox */
+let lbList=[],lbi=0;
+function openLb(list,i){lbList=list;lbi=i;lbShow();$('#lb').classList.add('on')}
+function lbShow(){$('#lbImg').src=lbList[lbi][0];$('#lbCap').textContent=lbList[lbi][1]+'  ·  '+(lbi+1)+' / '+lbList.length}
+$('#lb .lx').onclick=()=>$('#lb').classList.remove('on');
+$('#lb .lp').onclick=()=>{lbi=(lbi-1+lbList.length)%lbList.length;lbShow()};
+$('#lb .ln').onclick=()=>{lbi=(lbi+1)%lbList.length;lbShow()};
+$('#lb').onclick=e=>{if(e.target.id==='lb')$('#lb').classList.remove('on')};
+$$('#mosaic figure').forEach((f,i,all)=>f.onclick=()=>openLb(all.map(x=>[x.querySelector('img').getAttribute('src'),x.querySelector('figcaption').textContent.toUpperCase()]),i));
+addEventListener('keydown',e=>{
+  if($('#lb').classList.contains('on')){if(e.key==='Escape')$('#lb').classList.remove('on');if(e.key==='ArrowLeft')$('#lb .lp').click();if(e.key==='ArrowRight')$('#lb .ln').click();return}
+  if(e.key==='Escape')closeAll();
+});
+
+/* calculator */
+const C={price:$('#cPrice'),down:$('#cDown'),rate:$('#cRate'),years:$('#cYears')};
+function calc(){
+  Object.values(C).forEach(r=>r.style.setProperty('--p',((r.value-r.min)/(r.max-r.min)*100)+'%'));
+  const price=+C.price.value,down=+C.down.value,rate=+C.rate.value,years=+C.years.value;
+  const m=payment(price,down,rate,years),loan=price*(1-down/100),int=m*years*12-loan;
+  $('#oPrice').textContent=fmt(price)+' ฿';
+  $('#oDown').textContent=down+'% · '+fmt(price*down/100)+' ฿';
+  $('#oRate').textContent=rate.toFixed(2)+'%';
+  $('#oYears').textContent=years+' ปี';
+  $('#oMonthly').innerHTML=fmt(m)+'<small>บาท / เดือน</small>';
+  $('#oLoan').textContent=mil(loan);
+  $('#oInt').textContent=mil(Math.max(0,int));
+  $('#oInc').textContent=fmt(m/.4)+' ฿';
+  $('#barP').style.width=(loan/(loan+Math.max(0,int))*100)+'%';
+}
+function setPrice(p){C.price.value=Math.min(+C.price.max,Math.max(+C.price.min,p));calc()}
+Object.values(C).forEach(r=>r.oninput=calc);calc();
+
+/* reviews */
+const sl=$$('.slide');let si=0;
+$('#dots').innerHTML=sl.map((_,i)=>`<button class="${i?'':'on'}" aria-label="รีวิว ${i+1}"></button>`).join('');
+const dots=$$('#dots button');
+function go(i){si=i;sl.forEach((s,k)=>s.classList.toggle('on',k===i));dots.forEach((d,k)=>d.classList.toggle('on',k===i))}
+dots.forEach((d,i)=>d.onclick=()=>{go(i);clearInterval(rt);rt=setInterval(()=>go((si+1)%sl.length),6500)});
+let rt=setInterval(()=>go((si+1)%sl.length),6500);
+
+/* booking */
+const TH_D=['อา.','จ.','อ.','พ.','พฤ.','ศ.','ส.'],TH_M=['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
+const TIMES=['10:00','11:30','13:00','14:30','16:00','17:30'];
+const B={step:1,prop:P[0].id,mode:'ชมสถานที่จริง',day:null,time:null};
+$('#bkProp').innerHTML=P.map(p=>`<option value="${p.id}">${p.name}</option>`).join('');
+const hash=s=>{let h=7;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return h};
+const dayKey=d=>d.toISOString().slice(0,10);
+function buildDays(){
+  const t=new Date();t.setHours(12,0,0,0);
+  const ds=[...Array(14)].map((_,i)=>{const d=new Date(t);d.setDate(t.getDate()+i+1);return d});
+  $('#monthLbl').textContent='เลือกวัน · '+TH_M[ds[0].getMonth()]+(ds[0].getMonth()!==ds[13].getMonth()?' – '+TH_M[ds[13].getMonth()]:'')+' '+(ds[13].getFullYear()+543);
+  $('#days').innerHTML=ds.map(d=>{const k=dayKey(d),full=hash(k+B.prop)%9===0;return `<button class="day ${B.day===k?'on':''}" data-k="${k}" ${full?'disabled title="คิวเต็ม"':''}><small>${TH_D[d.getDay()]}</small><b>${d.getDate()}</b></button>`}).join('');
+  $$('.day').forEach(b=>b.onclick=()=>{B.day=b.dataset.k;B.time=null;buildDays();buildSlots();sum()});
+}
+function buildSlots(){
+  if(!B.day){$('#slots').innerHTML=TIMES.map(t=>`<button class="slot" disabled style="text-decoration:none">${t}</button>`).join('');$('#slotHint').textContent='เลือกวันก่อน แล้วเวลาที่ว่างจะแสดงที่นี่';return}
+  $('#slotHint').textContent='ขีดฆ่า = ช่วงเวลาที่มีนัดแล้ว';
+  $('#slots').innerHTML=TIMES.map(t=>{const taken=B.mode==='ชมสถานที่จริง'&&hash(B.day+t+B.prop)%3===0;return `<button class="slot ${B.time===t?'on':''}" data-t="${t}" ${taken?'disabled':''}>${t}</button>`}).join('');
+  $$('.slot').forEach(b=>b.onclick=()=>{B.time=b.dataset.t;buildSlots();sum();$('#e1').textContent=''});
+}
+function thDate(k){const d=new Date(k+'T12:00:00');return `${TH_D[d.getDay()]} ${d.getDate()} ${TH_M[d.getMonth()]} ${d.getFullYear()+543}`}
+function sum(){
+  const p=P.find(x=>x.id===B.prop);
+  $('#bkImg').src='img/'+p.img+'.jpg';
+  $('#sum').innerHTML=B.step===3?'<b>ขอบคุณที่ไว้วางใจ</b>ที่ปรึกษาจะโทรยืนยันภายใน 1 ชั่วโมง':`<b>${p.name}</b>${B.day?thDate(B.day):'ยังไม่ได้เลือกวัน'}${B.time?' · '+B.time+' น.':''}`;
+}
+function setStep(n){
+  B.step=n;
+  $$('.pane').forEach((p,i)=>p.classList.toggle('on',i===n-1));
+  $$('#steps li').forEach((l,i)=>{l.className=i<n-1?'past':i===n-1?'on':''});
+  $('#back').style.display=n===2?'':'none';
+  $('#next').innerHTML=n===1?'ถัดไป <i class="arr"></i>':n===2?'ยืนยันนัด <i class="arr"></i>':'ปิดหน้าต่าง';
+  $('#bk').scrollTop=0;sum();
+}
+function openBook(id){
+  if(id){B.prop=id;$('#bkProp').value=id}
+  if(B.step===3){B.day=null;B.time=null;['#fName','#fPhone','#fMail','#fNote'].forEach(s=>$(s).value='')}
+  setStep(1);buildDays();buildSlots();
+  $('#bk').classList.add('on');ov.classList.add('on');document.body.style.overflow='hidden';
+}
+function bindBook(){$$('[data-book]').forEach(b=>b.onclick=()=>{closeAll();setTimeout(()=>openBook(),50)})}
+bindBook();
+$('#bkProp').onchange=e=>{B.prop=e.target.value;B.time=null;if(B.day&&hash(B.day+B.prop)%9===0)B.day=null;buildDays();buildSlots();sum()};
+$$('#mode button').forEach(b=>b.onclick=()=>{B.mode=b.dataset.mode;$$('#mode button').forEach(x=>x.classList.toggle('on',x===b));B.time=null;buildSlots();sum()});
+$('#back').onclick=()=>setStep(1);
+$('#next').onclick=()=>{
+  if(B.step===1){if(!B.day||!B.time){$('#e1').textContent='กรุณาเลือกวันและเวลาที่ต้องการชม';return}$('#e1').textContent='';setStep(2);setTimeout(()=>$('#fName').focus(),300);return}
+  if(B.step===2){
+    const n=$('#fName'),ph=$('#fPhone'),okN=n.value.trim().length>1,okP=ph.value.replace(/\D/g,'').length>=9;
+    n.classList.toggle('bad',!okN);ph.classList.toggle('bad',!okP);
+    if(!okN||!okP){$('#e2').textContent=!okN?'กรุณากรอกชื่อ–นามสกุล':'กรุณากรอกเบอร์โทรศัพท์ให้ถูกต้อง (อย่างน้อย 9 หลัก)';return}
+    $('#e2').textContent='';
+    const p=P.find(x=>x.id===B.prop),code='SE'+String(Date.now()).slice(-6);
+    $('#code').textContent=code;
+    const rows=[['ทรัพย์',p.name],['รูปแบบ',B.mode],['วันที่',thDate(B.day)],['เวลา',B.time+' น.'],['ชื่อ',n.value.trim()],['โทร',ph.value.trim()],['ผู้เข้าชม',$('#fPax').value]];
+    const tb=$('#tbl');tb.innerHTML='';
+    rows.forEach(([a,b])=>{const tr=tb.insertRow();tr.insertCell().textContent=a;tr.insertCell().textContent=b});
+    $('#bubble').textContent=`นัดชมใหม่ ${code}\n${p.name} (${B.mode})\n${thDate(B.day)} เวลา ${B.time} น.\nลูกค้า: ${n.value.trim()} · ${ph.value.trim()}\nงบประมาณ: ${$('#fBudget').value} · ${$('#fPax').value}`+($('#fNote').value.trim()?`\nหมายเหตุ: ${$('#fNote').value.trim()}`:'');
+    setStep(3);return}
+  closeAll();
+};
+</script>
+</body>
+</html>

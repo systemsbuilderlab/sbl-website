@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>ศิลาวดี โฮม | รับสร้างบ้านหรูบนที่ดินของคุณ</title>
+<meta name="description" content="ศิลาวดี โฮม รับออกแบบและสร้างบ้านหรูบนที่ดินของลูกค้า 5 สไตล์ ราคาต่อตารางเมตรชัดเจน รับประกันโครงสร้าง 15 ปี">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%23141B2D%22/%3E%3Cpath d=%22M9 23V12.5L16 8l7 4.5V23M7 23h18%22 fill=%22none%22 stroke=%22%23D8B983%22 stroke-width=%222%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#171A20;--mute:#5C5E62;--line:#E2E3E3;--gold:#B8935A;--gold2:#D8B983;--navy:#141B2D;--bar:56px}
+html{scroll-behavior:smooth}
+@media (min-width:1000px) and (min-height:720px){html{scroll-snap-type:y mandatory}}
+body{font-family:'Prompt',sans-serif;color:var(--ink);background:#fff;font-weight:300;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+
+.demo{position:fixed;top:0;left:0;right:0;z-index:90;height:32px;line-height:32px;background:#0E1016;color:#B9BCC4;font-size:13px;text-align:center;padding:0 16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.demo b{color:#fff;font-weight:500}
+
+/* header */
+.hd{position:fixed;top:32px;left:0;right:0;z-index:80;height:58px;display:flex;align-items:center;padding:0 38px;color:#fff;transition:color .35s,background .35s}
+.hd.dark{color:var(--ink)}
+.hd:not(.dark){text-shadow:0 1px 10px rgba(0,0,0,.4)}
+.hd.solid{background:rgba(14,16,22,.78);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.hd.solid.dark{background:rgba(255,255,255,.94)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:.06em;font-size:15px;white-space:nowrap;line-height:1.15}
+.logo svg{width:28px;height:28px;flex:none}
+.logo small{display:block;font-size:9.5px;letter-spacing:.32em;font-weight:400;opacity:.85}
+.nav{display:flex;gap:4px;margin:0 auto;padding-left:40px}
+.nav a{font-size:14px;letter-spacing:.04em;padding:6px 14px;border-radius:4px;transition:background .25s;white-space:nowrap}
+.nav a:hover{background:rgba(255,255,255,.16)}
+.hd.dark .nav a:hover{background:rgba(23,26,32,.07)}
+.hd-r{display:flex;align-items:center;gap:4px;margin-left:auto}
+.hd-r a{font-size:14px;letter-spacing:.04em;padding:6px 12px;border-radius:4px;white-space:nowrap}
+.burger{width:40px;height:34px;display:grid;place-items:center;border-radius:4px}
+.burger:hover{background:rgba(255,255,255,.16)}
+.burger svg{width:20px;height:20px}
+
+/* panels */
+.pn{position:relative;height:100vh;height:100svh;min-height:600px;scroll-snap-align:start;overflow:hidden}
+.pn>.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.06);transition:transform 2.4s cubic-bezier(.2,.6,.2,1)}
+.pn.in>.bg{transform:scale(1)}
+.pn .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.30) 0%,rgba(0,0,0,0) 34%,rgba(0,0,0,0) 68%,rgba(0,0,0,.32) 100%)}
+.cap{position:absolute;left:0;right:0;top:19vh;text-align:center;color:#fff;padding:0 24px}
+.cap h2{font-size:40px;font-weight:500;letter-spacing:.01em;line-height:1.15;text-shadow:0 1px 18px rgba(0,0,0,.2)}
+.cap p{margin-top:8px;font-size:15px;letter-spacing:.02em;text-shadow:0 1px 10px rgba(0,0,0,.25)}
+.cap p u{text-decoration:none;border-bottom:1px solid rgba(255,255,255,.7);padding-bottom:1px;white-space:nowrap}
+.cta{position:absolute;left:0;right:0;bottom:calc(var(--bar) + 26px);display:flex;justify-content:center;gap:16px;padding:0 24px;transition:bottom .35s}
+.pill{display:inline-flex;align-items:center;justify-content:center;min-width:264px;height:40px;padding:0 22px;border-radius:999px;font-size:14.5px;font-weight:400;transition:background .25s;white-space:nowrap}
+.pill.w{background:rgba(244,244,244,.84);color:var(--ink);backdrop-filter:blur(6px)}
+.pill.w:hover{background:#fff}
+.pill.k{background:rgba(23,26,32,.88);color:#fff}
+.pill.k:hover{background:var(--ink)}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.in .rv{opacity:1;transform:none}
+.in .rv.d1{transition-delay:.15s}.in .rv.d2{transition-delay:.3s}.in .rv.d3{transition-delay:.45s}
+
+/* hero */
+.hero .ttl{position:absolute;right:6vw;top:21vh;text-align:center}
+.hero .ttl .a{font-size:46px;font-weight:600;line-height:1.1;background:linear-gradient(180deg,#6B4A2B,#3A2716);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .ttl .b{font-size:30px;font-weight:300;margin-top:4px;color:#3A2A1C}
+.hero .ttl .c{font-size:60px;font-weight:600;line-height:1.15;background:linear-gradient(180deg,#7A5634,#3A2716);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .shade{background:linear-gradient(180deg,rgba(0,0,0,.34),rgba(0,0,0,0) 16%)}
+.hero .shade::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,255,255,0) 42%,rgba(255,248,238,.6) 76%,rgba(255,248,238,.74) 100%);-webkit-mask-image:linear-gradient(180deg,transparent 60px,#000 200px);mask-image:linear-gradient(180deg,transparent 60px,#000 200px)}
+.hero .note{display:inline-block;margin-top:18px;font-size:14px;color:#3A2716;font-weight:400;padding:8px 16px;border:1px solid rgba(122,86,52,.45);border-radius:999px;background:rgba(255,248,238,.7)}
+.hero .note b{font-weight:600}
+
+/* light panel */
+.lp{background:#fff;display:flex;align-items:center}
+.lp .wrap{width:100%;max-width:1240px;margin:0 auto;padding:110px 48px 90px}
+.eyebrow{font-size:12.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);font-weight:500}
+.h2{font-size:38px;font-weight:500;line-height:1.22;margin-top:10px}
+.lead{color:var(--mute);font-size:15.5px;line-height:1.75;margin-top:12px;max-width:560px}
+
+.proc{display:grid;grid-template-columns:1fr 1.1fr;gap:64px;align-items:center}
+.proc .ph{position:relative;aspect-ratio:4/5;max-height:68vh;border-radius:4px;overflow:hidden}
+.proc .ph img{width:100%;height:100%;object-fit:cover}
+.proc .ph .tag{position:absolute;left:18px;bottom:18px;background:#fff;padding:12px 16px;border-radius:4px;font-size:13px;line-height:1.5;box-shadow:0 8px 30px rgba(0,0,0,.12)}
+.proc .ph .tag b{display:block;font-size:22px;font-weight:600}
+.steps{margin-top:24px;border-top:1px solid var(--line)}
+.steps li{list-style:none;display:grid;grid-template-columns:48px 1fr auto;gap:12px;padding:13px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.steps .n{font-size:13px;color:var(--gold);font-weight:500;letter-spacing:.1em}
+.steps h4{font-size:16px;font-weight:500}
+.steps p{font-size:13.5px;color:var(--mute);margin-top:2px;line-height:1.6}
+.steps .t{font-size:13px;color:var(--mute);white-space:nowrap}
+
+/* stats on image */
+.stat .shade{background:linear-gradient(180deg,rgba(14,16,22,.6),rgba(14,16,22,.82))}
+.stat .inner{position:relative;height:100%;max-width:1240px;margin:0 auto;padding:110px 48px calc(var(--bar) + 50px);display:flex;flex-direction:column;justify-content:center;color:#fff}
+.stat .eyebrow{color:var(--gold2)}
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,255,255,.18);margin-top:40px;border:1px solid rgba(255,255,255,.18)}
+.tiers>div{background:rgba(14,16,22,.55);padding:22px 24px}
+.tiers h5{font-size:13px;letter-spacing:.2em;text-transform:uppercase;font-weight:500;color:var(--gold2)}
+.tiers .pr{font-size:26px;font-weight:400;margin-top:8px;white-space:nowrap}
+.tiers .pr small{font-size:13px;color:#C9CCD3;font-weight:300}
+.tiers p{font-size:13.5px;color:#C9CCD3;margin-top:8px;line-height:1.6}
+.nums{display:grid;grid-template-columns:repeat(4,1fr);margin-top:44px;border-top:1px solid rgba(255,255,255,.22)}
+.nums div{padding:24px 24px 0 0}
+.nums b{display:block;font-size:50px;font-weight:200;line-height:1}
+.nums b sup{font-size:18px;font-weight:300;margin-left:4px;vertical-align:top;position:relative;top:6px}
+.nums span{display:block;font-size:14px;margin-top:10px;color:#C9CCD3;line-height:1.55}
+
+/* delivered work + reviews */
+.work .wrap{padding-top:104px;padding-bottom:calc(var(--bar) + 40px)}
+.work .top{display:flex;justify-content:space-between;align-items:flex-end;gap:30px}
+.work .top .lead{margin-top:0;max-width:380px}
+.wk{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:16px;margin-top:30px}
+.wk figure{position:relative;border-radius:4px;overflow:hidden;aspect-ratio:4/3;background:#eee}
+.wk figure:first-child{aspect-ratio:auto;grid-row:span 2}
+.wk img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.wk figure:hover img{transform:scale(1.04)}
+.wk figcaption{position:absolute;left:0;right:0;bottom:0;padding:30px 16px 13px;background:linear-gradient(180deg,transparent,rgba(0,0,0,.66));color:#fff;font-size:12.5px;line-height:1.45}
+.wk figcaption b{display:block;font-size:15px;font-weight:500}
+.rvw{grid-column:2/4;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.rvw blockquote{border:1px solid var(--line);border-radius:4px;padding:18px 18px 16px;font-size:14px;line-height:1.7;color:#33363C}
+.rvw cite{display:flex;align-items:center;gap:10px;margin-top:12px;font-style:normal;font-size:13px;color:var(--mute)}
+.rvw cite i{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#F3ECE1;color:#6B4A2B;font-style:normal;font-weight:500;font-size:13px;flex:none}
+.rvw cite b{display:block;color:var(--ink);font-weight:500}
+
+/* form panel */
+.fp{display:grid;grid-template-columns:1fr 1fr;background:#F4F4F4}
+.fp .side{position:relative;overflow:hidden}
+.fp .side img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.fp .side .ov{position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,16,22,.08),rgba(14,16,22,.74));display:flex;flex-direction:column;justify-content:flex-end;padding:56px 48px calc(var(--bar) + 40px);color:#fff}
+.fp .side h3{font-size:34px;font-weight:500;line-height:1.3}
+.fp .side h3 em{font-style:normal;color:var(--gold2)}
+.fp .side ul{margin-top:16px;list-style:none;font-size:14.5px;line-height:1.9;color:#E4E5E8}
+.fp .side li::before{content:"";display:inline-block;width:14px;height:1px;background:var(--gold2);vertical-align:middle;margin-right:10px}
+.fp .frm{padding:104px 56px calc(var(--bar) + 24px);display:flex;flex-direction:column;justify-content:center;overflow:auto}
+.frm form{display:grid;grid-template-columns:1fr 1fr;gap:13px 16px;margin-top:20px;max-width:560px}
+.frm label{display:block;font-size:13px;color:var(--mute)}
+.frm .full{grid-column:1/-1}
+.frm input:not([type=radio]),.frm select{display:block;width:100%;margin-top:6px;height:44px;border:1px solid #D0D1D2;border-radius:4px;background:#fff;padding:0 14px;font:inherit;font-size:15px;color:var(--ink);outline:none;transition:border .2s}
+.frm input:focus,.frm select:focus{border-color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.chips label{position:relative}
+.chips input{position:absolute;opacity:0;width:1px;height:1px}
+.chips span{display:inline-block;padding:7px 14px;border:1px solid #D0D1D2;border-radius:999px;font-size:13.5px;color:var(--ink);background:#fff;cursor:pointer;transition:.2s}
+.chips input:checked+span{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chips input:focus-visible+span{outline:2px solid var(--gold);outline-offset:2px}
+.frm .sub{display:flex;align-items:center;gap:16px;margin-top:4px}
+.frm .sub .pill{min-width:220px;height:44px}
+.frm .sub small{font-size:12.5px;color:var(--mute);line-height:1.5}
+.ok{display:none;max-width:560px;margin-top:20px;background:#fff;border:1px solid var(--line);border-radius:6px;padding:22px}
+.ok.on{display:block}
+.ok b{font-weight:500;font-size:17px}
+.ok p{font-size:14px;color:var(--mute);margin-top:4px}
+.lm{margin-top:14px;background:#EDF8EF;border-radius:14px 14px 14px 4px;padding:14px 16px;font-size:13.5px;line-height:1.7;white-space:pre-line;color:#1E3A24;border:1px solid #CFE8D4}
+.lm .from{display:block;font-size:11.5px;color:#4F8A5B;font-weight:500;margin-bottom:2px}
+.again{margin-top:14px;font-size:13.5px;text-decoration:underline;color:var(--mute)}
+
+/* footer */
+.ft{scroll-snap-align:end;background:#fff;padding:24px 24px calc(var(--bar) + 24px);text-align:center;font-size:12.5px;color:var(--mute)}
+.ft nav{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 22px}
+.ft a:hover{color:var(--ink)}
+
+/* showroom bar */
+.sbar{position:fixed;left:0;right:0;bottom:0;z-index:70;height:56px;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;gap:12px;font-size:14px;padding:0 56px;transition:transform .35s;white-space:nowrap}
+.sbar.off{transform:translateY(100%)}
+.sbar .k{color:var(--gold2)}
+.sbar u{text-decoration:none;border-bottom:1px solid rgba(255,255,255,.55)}
+.sbar .dot{opacity:.5}
+.sbar .go{display:inline-flex;align-items:center;gap:6px;background:var(--gold);color:#fff;border-radius:999px;padding:5px 14px;font-size:13px;font-weight:500}
+.sbar .go svg{width:12px;height:12px}
+.sbar .x{position:absolute;right:16px;top:50%;transform:translateY(-50%);width:34px;height:34px;display:grid;place-items:center;opacity:.8}
+.sbar .x svg{width:14px;height:14px}
+body.nobar{--bar:0px}
+
+/* chat fab */
+.fab{position:fixed;right:20px;bottom:calc(var(--bar) + 18px);z-index:72;display:flex;align-items:center;gap:8px;background:var(--navy);color:#fff;border:1px solid rgba(216,185,131,.55);border-radius:999px;padding:12px 20px;font-size:14.5px;font-weight:500;box-shadow:0 8px 26px rgba(0,0,0,.25);transition:bottom .35s}
+.fab svg{width:18px;height:18px}
+.pop{position:fixed;right:20px;bottom:calc(var(--bar) + 80px);z-index:72;width:300px;background:#fff;border-radius:10px;box-shadow:0 16px 50px rgba(0,0,0,.22);padding:18px;opacity:0;transform:translateY(10px);pointer-events:none;transition:.25s}
+.pop.on{opacity:1;transform:none;pointer-events:auto}
+.pop h6{font-size:15px;font-weight:500}
+.pop p{font-size:13px;color:var(--mute);margin-top:2px}
+.pop a{display:flex;align-items:center;gap:12px;margin-top:12px;padding:11px 12px;border:1px solid var(--line);border-radius:8px;font-size:14px}
+.pop a:hover{border-color:var(--ink)}
+.pop a svg{width:20px;height:20px;flex:none}
+.pop a small{display:block;font-size:12px;color:var(--mute)}
+
+/* drawer */
+.scrim{position:fixed;inset:0;z-index:95;background:rgba(0,0,0,.32);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:.3s}
+.drw{position:fixed;top:0;right:0;bottom:0;z-index:96;width:330px;max-width:88vw;background:#fff;padding:76px 26px 30px;transform:translateX(100%);transition:transform .38s cubic-bezier(.3,.7,.2,1);overflow:auto;visibility:hidden}
+body.dr .scrim{opacity:1;pointer-events:auto}
+body.dr .drw{transform:none;visibility:visible}
+.drw .cl{position:absolute;top:22px;right:20px;width:36px;height:36px;display:grid;place-items:center;border-radius:4px}
+.drw .cl:hover{background:#F2F2F2}
+.drw .cl svg{width:18px;height:18px}
+.drw h6{font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--mute);font-weight:500;margin:18px 12px 6px}
+.drw a{display:block;padding:10px 12px;border-radius:4px;font-size:15px;font-weight:400}
+.drw a:hover{background:#F2F2F2}
+.drw a small{color:var(--mute);font-weight:300;font-size:13px;margin-left:6px}
+.drw .gift{margin-top:16px;background:#FBF6EE;border:1px solid #EADCC4;color:#6B4A2B}
+
+/* plan modal */
+.md{position:fixed;inset:0;z-index:98;display:none;align-items:center;justify-content:center;padding:24px;background:rgba(10,12,16,.55);backdrop-filter:blur(4px)}
+.md.on{display:flex}
+.md .box{background:#fff;width:100%;max-width:900px;max-height:88vh;overflow:auto;border-radius:8px;display:grid;grid-template-columns:320px 1fr}
+.md .pic{position:relative}
+.md .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.md .bd{padding:30px 30px 26px;position:relative}
+.md .cl{position:absolute;top:14px;right:14px;width:36px;height:36px;display:grid;place-items:center;border-radius:4px}
+.md .cl:hover{background:#F2F2F2}
+.md .cl svg{width:18px;height:18px}
+.md h3{font-size:26px;font-weight:500}
+.md .ds{font-size:14px;color:var(--mute);margin-top:6px;line-height:1.7;padding-right:20px}
+.plans{margin-top:18px;border-top:1px solid var(--line)}
+.plan{display:grid;grid-template-columns:1fr auto;gap:4px 16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.plan h4{font-size:16px;font-weight:500}
+.plan h4 small{font-size:12px;color:var(--gold);letter-spacing:.12em;font-weight:500;margin-left:8px}
+.plan .sp{font-size:13.5px;color:var(--mute);display:flex;flex-wrap:wrap;gap:2px 14px}
+.plan .pr{grid-row:1/3;grid-column:2;text-align:right;align-self:center;font-size:13px;color:var(--mute)}
+.plan .pr b{display:block;font-size:19px;color:var(--ink);font-weight:500;white-space:nowrap}
+.md .act{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+.md .act .pill{min-width:0;flex:1}
+.md .act .pill.w{border:1px solid #D0D1D2}
+
+@media (max-width:1180px){.nav a{padding:6px 8px;font-size:13px}.nav{padding-left:14px}.hd-r a{display:none}}
+@media (max-width:999px){
+  .nav{display:none}
+  .hd{padding:0 16px}
+  .cap{top:15vh}
+  .cap h2{font-size:30px}
+  .cap p u{white-space:normal}
+  .lp,.stat{height:auto;min-height:100svh}
+  .lp .wrap{padding:100px 22px 70px}
+  .proc{grid-template-columns:1fr;gap:34px}
+  .proc .ph{aspect-ratio:4/3;max-height:none}
+  .steps li{grid-template-columns:36px 1fr}
+  .steps .t{grid-column:2}
+  .nums{grid-template-columns:1fr 1fr}
+  .nums b{font-size:40px}
+  .tiers{grid-template-columns:1fr}
+  .stat .inner{padding:100px 22px calc(var(--bar) + 50px)}
+  .work .top{flex-direction:column;align-items:flex-start;gap:10px}
+  .wk{grid-template-columns:1fr 1fr}
+  .wk figure:first-child{grid-row:auto;grid-column:1/-1;aspect-ratio:16/10}
+  .rvw{grid-column:1/-1;grid-template-columns:1fr}
+  .fp{grid-template-columns:1fr;height:auto;min-height:100svh}
+  .fp .side{height:60svh;min-height:420px}
+  .fp .side .ov{padding:40px 22px 34px}
+  .fp .frm{padding:44px 22px 60px}
+  .md{padding:12px}
+  .md .box{grid-template-columns:1fr}
+  .md .pic{height:170px}
+  .md .bd{padding:24px 20px}
+}
+@media (max-width:640px){
+  .demo{font-size:12px}
+  .logo{font-size:14px}
+  .hero .ttl{left:0;right:0;top:14vh}
+  .hero .ttl .a{font-size:32px}.hero .ttl .b{font-size:20px}.hero .ttl .c{font-size:40px}
+  .hero .shade::after{background:linear-gradient(180deg,rgba(255,248,238,.85) 0%,rgba(255,248,238,.55) 40%,rgba(255,255,255,0) 60%);-webkit-mask-image:linear-gradient(180deg,transparent 40px,#000 130px);mask-image:linear-gradient(180deg,transparent 40px,#000 130px)}
+  .hero .note{font-size:12.5px;padding:6px 12px;margin-top:12px}
+  .cta{flex-direction:column;align-items:center;gap:10px;bottom:calc(var(--bar) + 18px)}
+  .pill{min-width:0;width:100%;max-width:340px;font-size:14px}
+  .h2{font-size:28px}
+  .wk{grid-template-columns:1fr}
+  .frm form{grid-template-columns:1fr}
+  .frm .sub{flex-direction:column;align-items:stretch}
+  .fp .side h3{font-size:26px}
+  .sbar{font-size:12.5px;gap:8px;padding:0 46px 0 14px;justify-content:flex-start}
+  .sbar .hide-m{display:none}
+  .fab{padding:12px;right:14px;bottom:calc(var(--bar) + 150px)}
+  .fab span{display:none}
+  .pop{right:14px;left:14px;width:auto;bottom:calc(var(--bar) + 206px)}
+  .md .plan{grid-template-columns:1fr}
+  .md .plan .pr{grid-row:auto;grid-column:1;text-align:left}
+  .md .plan .pr b{display:inline;margin-left:6px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="demo">เว็บไซต์ตัวอย่างโดย <b>ทีม SBL</b> · ข้อมูลสมมติ</div>
+
+<header class="hd" id="hd">
+  <a class="logo" href="#home" aria-label="ศิลาวดี โฮม หน้าแรก">
+    <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="16" cy="16" r="14.5"/><path d="M9 23V12.5L16 8l7 4.5V23"/><path d="M12.5 23v-6.5h7V23"/><path d="M7 23h18"/></svg>
+    <span>SILAWADEE<small>HOME BUILDER</small></span>
+  </a>
+  <nav class="nav" aria-label="แบบบ้าน">
+    <a href="#classic">CLASSIC MANOR</a>
+    <a href="#tropical">MODERN TROPICAL</a>
+    <a href="#poolvilla">POOL VILLA</a>
+    <a href="#minimal">MINIMAL BOX</a>
+    <a href="#resort">COUNTRY RESORT</a>
+  </nav>
+  <div class="hd-r">
+    <a href="#work">ผลงาน</a>
+    <a href="#price">ราคา</a>
+    <button class="burger" id="burger" aria-label="เปิดเมนู" aria-controls="drw"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 6h14M3 10h14M3 14h14"/></svg></button>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="pn hero" data-tone="hero" id="home">
+    <!-- pexels 16573669 -->
+    <img class="bg" src="img/hero.jpg" alt="บ้านหรูสามชั้นสไตล์คลาสสิกร่วมสมัย พร้อมสวนและที่จอดรถในตัว">
+    <div class="shade"></div>
+    <div class="ttl">
+      <div class="a rv">ศิลาวดี โฮม</div>
+      <div class="b rv d1">สร้างบ้านหรูบนที่ดินของคุณ</div>
+      <div class="c rv d2">ครบจบในที่เดียว</div>
+      <div class="note rv d3">ต้อนรับปี 2570 · เซ็นสัญญาภายใน 31 ม.ค. 70 <b>ฟรีค่าออกแบบ</b></div>
+    </div>
+    <div class="cta rv d3">
+      <a class="pill w" href="#gift">รับแบบบ้านโปรโมชั่นฟรี</a>
+      <a class="pill w" href="#process">ข้อมูลเพิ่มเติม</a>
+    </div>
+  </section>
+
+  <!-- STYLE PANELS -->
+  <section class="pn" data-tone="dark" id="classic">
+    <!-- pexels 7045701 -->
+    <img class="bg" src="img/classic.jpg" alt="บ้านคลาสสิกสามชั้นสีขาว บันไดโค้งคู่หน้าบ้าน" loading="lazy">
+    <div class="shade"></div>
+    <div class="cap"><h2 class="rv">CLASSIC MANOR</h2><p class="rv d1">บ้านคลาสสิก 3 ชั้น บัวปูนปั้นทั้งหลัง · <u>680–1,400 ตร.ม. เริ่ม 32 ล้านบาท</u></p></div>
+    <div class="cta rv d2"><button class="pill w" data-plan="classic">ชมแบบบ้าน CLASSIC MANOR ทั้งหมด</button><a class="pill w" href="#gift" data-style="Classic Manor">ขอใบเสนอราคา</a></div>
+  </section>
+
+  <section class="pn" data-tone="dark" id="tropical">
+    <!-- pexels 31737842 -->
+    <img class="bg" src="img/tropical.jpg" alt="บ้านโมเดิร์นสีขาวท่ามกลางสวนทรอปิคอล" loading="lazy">
+    <div class="shade"></div>
+    <div class="cap"><h2 class="rv">MODERN TROPICAL</h2><p class="rv d1">ชายคายื่นกันแดดฝน ช่องแสงสูง ลมผ่านทั้งหลัง · <u>420–780 ตร.ม. เริ่ม 16.5 ล้านบาท</u></p></div>
+    <div class="cta rv d2"><button class="pill w" data-plan="tropical">ชมแบบบ้าน MODERN TROPICAL ทั้งหมด</button><a class="pill w" href="#gift" data-style="Modern Tropical">ขอใบเสนอราคา</a></div>
+  </section>
+
+  <section class="pn" data-tone="dark" id="poolvilla">
+    <!-- pexels 31817157 -->
+    <img class="bg" src="img/poolvilla.jpg" alt="พูลวิลล่าสองชั้นพร้อมสระว่ายน้ำขอบกระจกยามเย็น" loading="lazy">
+    <div class="shade"></div>
+    <div class="cap"><h2 class="rv">POOL VILLA</h2><p class="rv d1">สระว่ายน้ำในตัว ห้องนั่งเล่นเปิดออกสู่สระ · <u>380–650 ตร.ม. เริ่ม 15.9 ล้านบาท</u></p></div>
+    <div class="cta rv d2"><button class="pill w" data-plan="poolvilla">ชมแบบบ้าน POOL VILLA ทั้งหมด</button><a class="pill w" href="#gift" data-style="Pool Villa">ขอใบเสนอราคา</a></div>
+  </section>
+
+  <section class="pn" data-tone="dark" id="minimal">
+    <!-- pexels 34378030 -->
+    <img class="bg" src="img/minimal.jpg" alt="บ้านมินิมอลทรงกล่องสีเทา หน้าสระว่ายน้ำ" loading="lazy">
+    <div class="shade"></div>
+    <div class="cap"><h2 class="rv">MINIMAL BOX</h2><p class="rv d1">เส้นสายเรียบ ผนังปูนขัดมัน เหมาะที่ดินในเมือง 80 ตร.ว. ขึ้นไป · <u>280–520 ตร.ม. เริ่ม 9.8 ล้านบาท</u></p></div>
+    <div class="cta rv d2"><button class="pill w" data-plan="minimal">ชมแบบบ้าน MINIMAL BOX ทั้งหมด</button><a class="pill w" href="#gift" data-style="Minimal Box">ขอใบเสนอราคา</a></div>
+  </section>
+
+  <section class="pn" data-tone="dark" id="resort">
+    <!-- pexels 28586234 -->
+    <img class="bg" src="img/thai.jpg" alt="บ้านพักตากอากาศชั้นเดียว ผนังหินธรรมชาติ หลังคาปั้นหยา พร้อมสระว่ายน้ำ" loading="lazy">
+    <div class="shade"></div>
+    <div class="cap"><h2 class="rv">COUNTRY RESORT</h2><p class="rv d1">บ้านพักตากอากาศชั้นเดียว สำหรับที่ดินเขาใหญ่ หัวหิน เชียงใหม่ · <u>240–480 ตร.ม. เริ่ม 8.9 ล้านบาท</u></p></div>
+    <div class="cta rv d2"><button class="pill w" data-plan="resort">ชมแบบบ้าน COUNTRY RESORT ทั้งหมด</button><a class="pill w" href="#gift" data-style="Country Resort">ขอใบเสนอราคา</a></div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="pn lp" data-tone="light" id="process">
+    <div class="wrap proc">
+      <div class="ph rv">
+        <!-- pexels 4458205 -->
+        <img src="img/plan.jpg" alt="แบบแปลนบ้านบนโต๊ะสถาปนิก" loading="lazy">
+        <div class="tag"><b>12–18 เดือน</b>ตั้งแต่เซ็นสัญญาถึงรับกุญแจ<br>สำหรับบ้าน 500 ตร.ม.</div>
+      </div>
+      <div>
+        <div class="eyebrow rv">How we build</div>
+        <h2 class="h2 rv d1">สร้างบ้านบนที่ดินของคุณ<br>ใน 6 ขั้นตอน</h2>
+        <p class="lead rv d1">มีที่ดินแล้ว ส่งโฉนดหรือพิกัดมาได้เลย ทีมเราลงสำรวจฟรีในกรุงเทพฯ ปริมณฑล และรัศมี 200 กม.</p>
+        <ol class="steps rv d2">
+          <li><span class="n">01</span><div><h4>สำรวจที่ดินและฟังโจทย์</h4><p>วัดหน้ากว้าง ทิศแดด ระดับดิน ตรวจผังเมือง</p></div><span class="t">ฟรี · 1 สัปดาห์</span></li>
+          <li><span class="n">02</span><div><h4>ออกแบบและทำภาพ 3D</h4><p>เลือกจากแบบบ้าน 5 สไตล์ หรือออกแบบใหม่ แก้แบบได้ 3 ครั้ง</p></div><span class="t">4–6 สัปดาห์</span></li>
+          <li><span class="n">03</span><div><h4>ถอดแบบ เสนอราคา เซ็นสัญญา</h4><p>BOQ แยกรายการวัสดุทุกชิ้น ราคาคงที่ตลอดสัญญา</p></div><span class="t">2 สัปดาห์</span></li>
+          <li><span class="n">04</span><div><h4>ยื่นขออนุญาตก่อสร้าง</h4><p>วิศวกรและสถาปนิกเซ็นรับรองแบบ ยื่นเขตให้ครบ</p></div><span class="t">30–45 วัน</span></li>
+          <li><span class="n">05</span><div><h4>ก่อสร้างและรายงานทุกสัปดาห์</h4><p>ส่งรูปหน้างานทาง LINE ทุกวันศุกร์ แบ่งจ่าย 9 งวดตามงานจริง</p></div><span class="t">10–14 เดือน</span></li>
+          <li><span class="n">06</span><div><h4>ตรวจรับบ้าน ส่งมอบ ดูแลต่อ</h4><p>ตรวจ 120 จุดก่อนส่งมอบ รับประกันโครงสร้าง 15 ปี งานระบบ 2 ปี</p></div><span class="t">รับกุญแจ</span></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICE + STATS -->
+  <section class="pn stat" data-tone="dark" id="price">
+    <!-- pexels 40496801 -->
+    <img class="bg" src="img/build.jpg" alt="บ้านสองชั้นระหว่างก่อสร้าง มีนั่งร้านรอบตัวบ้าน" loading="lazy">
+    <div class="shade"></div>
+    <div class="inner">
+      <div class="eyebrow rv">ราคาก่อสร้างต่อตารางเมตร · ปี 2570</div>
+      <h2 class="h2 rv d1">ราคาชัดตั้งแต่วันแรก<br>ไม่มีงานเพิ่มที่ไม่ได้ตกลง</h2>
+      <div class="tiers rv d2">
+        <div><h5>Essential</h5><div class="pr">24,000–29,000 <small>บาท/ตร.ม.</small></div><p>เสาเข็มเจาะ วัสดุเกรด A สุขภัณฑ์ยุโรป เหมาะ Minimal Box และ Country Resort</p></div>
+        <div><h5>Premium</h5><div class="pr">30,000–38,000 <small>บาท/ตร.ม.</small></div><p>กระจก Low-E บานสูง 3.2 ม. พื้นหินอ่อนชั้นล่าง สมาร์ตโฮมพื้นฐาน เหมาะ Tropical และ Pool Villa</p></div>
+        <div><h5>Signature</h5><div class="pr">39,000–55,000 <small>บาท/ตร.ม.</small></div><p>บัวปูนปั้นสั่งทำ ลิฟต์บ้าน 4 ชั้น ห้องโฮมเธียเตอร์ เหมาะ Classic Manor</p></div>
+      </div>
+      <div class="nums rv d3">
+        <div><b>186<sup>หลัง</sup></b><span>บ้านที่ส่งมอบแล้ว<br>ตั้งแต่ปี 2556</span></div>
+        <div><b>15<sup>ปี</sup></b><span>รับประกันโครงสร้าง<br>ระบุในสัญญา</span></div>
+        <div><b>27<sup>คน</sup></b><span>สถาปนิก วิศวกร<br>และโฟร์แมนประจำ</span></div>
+        <div><b>9<sup>งวด</sup></b><span>แบ่งจ่ายตามงานจริง<br>ไม่เก็บเงินล่วงหน้าเกินงาน</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DELIVERED WORK + REVIEWS -->
+  <section class="pn lp work" data-tone="light" id="work">
+    <div class="wrap">
+      <div class="top">
+        <div><div class="eyebrow rv">Delivered 2568–2569</div><h2 class="h2 rv d1">บ้านที่เพิ่งส่งมอบ</h2></div>
+        <p class="lead rv d1">ทุกหลังสร้างบนที่ดินของเจ้าของบ้านเอง นัดชมบ้านจริงที่ส่งมอบแล้วได้ทุกวันเสาร์</p>
+      </div>
+      <div class="wk rv d2">
+        <figure>
+          <!-- pexels 12558848 -->
+          <img src="img/w1.jpg" alt="บ้านสองชั้นหลังคาปั้นหยา ทางเข้าขนาบด้วยต้นปาล์ม" loading="lazy">
+          <figcaption><b>บ้านคุณภัทร · ราชพฤกษ์ นนทบุรี</b>Modern Tropical 610 ตร.ม. · สร้าง 13 เดือน · ส่งมอบ ต.ค. 2569</figcaption>
+        </figure>
+        <figure>
+          <!-- pexels 8134745 -->
+          <img src="img/w2.jpg" alt="บ้านโมเดิร์นสองชั้นผนังไม้ พร้อมสระว่ายน้ำหน้าบ้าน" loading="lazy">
+          <figcaption><b>บ้านคุณนิด · บางนา</b>Pool Villa 480 ตร.ม. · ส่งมอบ มิ.ย. 2569</figcaption>
+        </figure>
+        <figure>
+          <!-- pexels 14603131 -->
+          <img src="img/w3.jpg" alt="บ้านคลาสสิกทรงสี่เหลี่ยมสีขาว รั้วเหล็กดำ" loading="lazy">
+          <figcaption><b>บ้านคุณต้น · เขาใหญ่</b>Classic Manor 720 ตร.ม. · ส่งมอบ ก.พ. 2569</figcaption>
+        </figure>
+        <div class="rvw">
+          <blockquote>"ที่ดินเราหน้าแคบแค่ 18 เมตร ทีมช่วยปรับแปลนให้ได้ห้องนอนครบ 4 ห้อง ส่งรูปหน้างานทุกศุกร์จริง ไม่ต้องขับไปดูเอง"<cite><i>ภ</i><span><b>คุณภัทร</b>เจ้าของบ้าน Modern Tropical</span></cite></blockquote>
+          <blockquote>"ราคาใน BOQ ตรงกับที่จ่ายจริงทุกงวด มีเปลี่ยนวัสดุก็คุยและเซ็นก่อนทุกครั้ง ส่งบ้านช้ากว่ากำหนดแค่ 9 วัน"<cite><i>น</i><span><b>คุณนิด</b>เจ้าของบ้าน Pool Villa</span></cite></blockquote>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LEAD FORM -->
+  <section class="pn fp" data-tone="light" id="gift">
+    <div class="side">
+      <!-- pexels 4792479 -->
+      <img src="img/measure.jpg" alt="ตลับเมตรและดินสอวางบนแบบแปลนบ้าน" loading="lazy">
+      <div class="ov">
+        <h3 class="rv">แจกฟรี! ลงทะเบียน<br>รับ<em>แบบบ้านหรู 30 แบบ</em></h3>
+        <ul class="rv d1">
+          <li>ไฟล์ PDF แปลน 30 แบบ พร้อมพื้นที่ใช้สอย</li>
+          <li>ประเมินราคาเบื้องต้นจากขนาดที่ดินของคุณ</li>
+          <li>นัดชมโชว์รูมและบ้านตัวอย่างที่ราชพฤกษ์</li>
+        </ul>
+      </div>
+    </div>
+    <div class="frm">
+      <div class="eyebrow rv">ฝากข้อมูลให้เราติดต่อกลับ</div>
+      <h2 class="h2 rv d1">บอกเราเรื่องที่ดินของคุณ</h2>
+      <p class="lead rv d1">ทีมขายโทรกลับภายใน 1 วันทำการ และส่งแบบบ้านให้ทาง LINE</p>
+      <form id="lead" class="rv d2" novalidate>
+        <label>ชื่อ–นามสกุล<input name="name" required value="คุณวรเชษฐ์ อ."></label>
+        <label>เบอร์โทร<input name="tel" required inputmode="tel" value="08x-xxx-xxxx"></label>
+        <label>ที่ดินอยู่จังหวัด<select name="prov"><option>กรุงเทพฯ</option><option selected>นนทบุรี</option><option>ปทุมธานี</option><option>สมุทรปราการ</option><option>นครราชสีมา (เขาใหญ่)</option><option>ประจวบฯ (หัวหิน)</option><option>เชียงใหม่</option><option>อื่นๆ</option></select></label>
+        <label>ขนาดที่ดิน<input name="land" value="150 ตร.ว."></label>
+        <div class="full"><span style="font-size:13px;color:var(--mute)">สไตล์ที่สนใจ</span>
+          <div class="chips" id="chips">
+            <label><input type="radio" name="style" value="Classic Manor"><span>Classic Manor</span></label>
+            <label><input type="radio" name="style" value="Modern Tropical" checked><span>Modern Tropical</span></label>
+            <label><input type="radio" name="style" value="Pool Villa"><span>Pool Villa</span></label>
+            <label><input type="radio" name="style" value="Minimal Box"><span>Minimal Box</span></label>
+            <label><input type="radio" name="style" value="Country Resort"><span>Country Resort</span></label>
+            <label><input type="radio" name="style" value="ยังไม่แน่ใจ"><span>ยังไม่แน่ใจ</span></label>
+          </div>
+        </div>
+        <label class="full">งบประมาณก่อสร้าง<select name="budget"><option>ต่ำกว่า 10 ล้านบาท</option><option selected>10–20 ล้านบาท</option><option>20–35 ล้านบาท</option><option>มากกว่า 35 ล้านบาท</option></select></label>
+        <div class="sub full"><button class="pill k" type="submit">ส่งข้อมูล รับแบบบ้านฟรี</button><small>ข้อมูลใช้ติดต่อกลับเรื่องแบบบ้านเท่านั้น</small></div>
+      </form>
+      <div class="ok" id="ok" role="status" aria-live="polite">
+        <b>ส่งแล้ว (ตัวอย่าง)</b>
+        <p>ในเว็บจริง ทีมขายจะได้รับข้อความนี้ทาง LINE ทันที</p>
+        <div class="lm" id="lm"></div>
+        <button class="again" id="again" type="button">กรอกใหม่อีกครั้ง</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="ft">
+  <nav><span>ศิลาวดี โฮม บิลเดอร์ © 2570</span><a href="#process">ขั้นตอนการสร้างบ้าน</a><a href="#price">ราคาต่อตารางเมตร</a><a href="#work">ผลงาน</a><a href="#gift">ติดต่อเรา</a><a href="#home">นโยบายความเป็นส่วนตัว</a></nav>
+</footer>
+
+<div class="sbar" id="sbar">
+  <span class="k">โชว์รูม</span><u>ถ.ราชพฤกษ์ นนทบุรี</u><span class="dot hide-m">·</span><span class="hide-m">เปิด จ.–ส. 08.30–17.30 น.</span>
+  <a class="go" href="#gift"><svg viewBox="0 0 12 12" fill="currentColor"><path d="M6 0a4 4 0 0 0-4 4c0 3 4 8 4 8s4-5 4-8a4 4 0 0 0-4-4Zm0 5.6A1.6 1.6 0 1 1 6 2.4a1.6 1.6 0 0 1 0 3.2Z"/></svg>นัดชม</a>
+  <button class="x" id="sx" aria-label="ปิดแถบโชว์รูม"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 2l10 10M12 2 2 12"/></svg></button>
+</div>
+
+<button class="fab" id="fab" aria-label="ติดต่อเรา"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 4.5h14v9H8l-4 3v-3H3z"/><path d="M7 8.5h6M7 11h4"/></svg><span>ติดต่อเรา</span></button>
+<div class="pop" id="pop" role="dialog" aria-label="ช่องทางติดต่อ">
+  <h6>คุยกับทีมขายศิลาวดี</h6><p>ตอบทุกวัน 08.00–20.00 น.</p>
+  <a href="#gift"><svg viewBox="0 0 20 20" fill="none" stroke="#06C755" stroke-width="1.5"><rect x="2" y="3" width="16" height="13" rx="4"/><path d="M6 8v3.5h2M10 8v3.5M12.5 11.5V8l2.5 3.5V8"/></svg><span>LINE @silawadeehome<small>ส่งพิกัดที่ดิน รับราคาเบื้องต้น</small></span></a>
+  <a href="#gift"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 2.5h3l1.5 4-2 1.2a9 9 0 0 0 4.8 4.8l1.2-2 4 1.5v3a1.5 1.5 0 0 1-1.6 1.5A14.5 14.5 0 0 1 3.5 4.1 1.5 1.5 0 0 1 5 2.5Z"/></svg><span>08x-xxx-xxxx<small>ฝ่ายขาย · กด 1</small></span></a>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drw" id="drw" aria-label="เมนู">
+  <button class="cl" id="dcl" aria-label="ปิดเมนู"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 3l12 12M15 3 3 15"/></svg></button>
+  <h6>แบบบ้าน</h6>
+  <a href="#classic">Classic Manor <small>เริ่ม 32 ลบ.</small></a>
+  <a href="#tropical">Modern Tropical <small>เริ่ม 16.5 ลบ.</small></a>
+  <a href="#poolvilla">Pool Villa <small>เริ่ม 15.9 ลบ.</small></a>
+  <a href="#minimal">Minimal Box <small>เริ่ม 9.8 ลบ.</small></a>
+  <a href="#resort">Country Resort <small>เริ่ม 8.9 ลบ.</small></a>
+  <h6>บริษัท</h6>
+  <a href="#process">ขั้นตอนการสร้างบ้าน</a>
+  <a href="#price">ราคาต่อตารางเมตร</a>
+  <a href="#work">ผลงานส่งมอบ และรีวิว</a>
+  <a href="#gift">ติดต่อเรา / นัดชมโชว์รูม</a>
+  <a class="gift" href="#gift">แจกฟรี! ลงทะเบียนรับแบบบ้านหรู 30 แบบ</a>
+</aside>
+
+<div class="md" id="md" role="dialog" aria-modal="true" aria-labelledby="mdt">
+  <div class="box">
+    <div class="pic"><img id="mdi" src="img/classic.jpg" alt=""></div>
+    <div class="bd">
+      <button class="cl" id="mcl" aria-label="ปิด"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 3l12 12M15 3 3 15"/></svg></button>
+      <h3 id="mdt">CLASSIC MANOR</h3>
+      <p class="ds" id="mdd"></p>
+      <div class="plans" id="mdp"></div>
+      <div class="act"><a class="pill k" href="#gift" id="mdq">ขอใบเสนอราคาแบบนี้</a><a class="pill w" href="#process" id="mdx">ดูขั้นตอนการสร้าง</a></div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var body=document.body, hd=document.getElementById('hd');
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.classList.add('in');})},{threshold:.3});
+  var mq=matchMedia('(max-width:999px)'), curPn=null;
+  function setSolid(){var img=curPn&&(curPn.dataset.tone==='dark'||curPn.dataset.tone==='hero')&&!curPn.classList.contains('stat');
+    hd.classList.toggle('solid', mq.matches ? scrollY>40 : !img && scrollY>40);}
+  var tone=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(e.isIntersecting){curPn=e.target;hd.classList.toggle('dark',e.target.dataset.tone==='light');setSolid();}
+  })},{rootMargin:'-60px 0px -90% 0px'});
+  addEventListener('scroll',setSolid,{passive:true});
+  document.querySelectorAll('.pn').forEach(function(s){io.observe(s);tone.observe(s);});
+
+  function dr(on){body.classList.toggle('dr',on)}
+  document.getElementById('burger').onclick=function(){dr(true)};
+  document.getElementById('dcl').onclick=function(){dr(false)};
+  document.getElementById('scrim').onclick=function(){dr(false)};
+  document.querySelectorAll('.drw a').forEach(function(a){a.addEventListener('click',function(){dr(false)})});
+
+  document.getElementById('sx').onclick=function(){document.getElementById('sbar').classList.add('off');body.classList.add('nobar')};
+
+  var pop=document.getElementById('pop');
+  document.getElementById('fab').onclick=function(e){e.stopPropagation();pop.classList.toggle('on')};
+  document.addEventListener('click',function(e){if(!pop.contains(e.target))pop.classList.remove('on')});
+
+  function pick(v){var r=document.querySelector('#chips input[value="'+v+'"]');if(r)r.checked=true;}
+  document.querySelectorAll('[data-style]').forEach(function(a){a.addEventListener('click',function(){pick(a.dataset.style)})});
+
+  var P={
+    classic:{t:'CLASSIC MANOR',img:'img/classic.jpg',d:'บ้านคลาสสิก 3–4 ชั้น บัวปูนปั้นและราวระเบียงหล่อสั่งทำ ฝ้าสูง 4.2 ม. โถงบันไดคู่ เหมาะที่ดิน 200 ตร.ว. ขึ้นไป',s:'Classic Manor',p:[
+      ['Aurelia','CM-680','680 ตร.ม.','5 ห้องนอน · 6 ห้องน้ำ','จอด 3 คัน','หน้ากว้าง 26 ม.','32.0'],
+      ['Belvedere','CM-920','920 ตร.ม.','6 ห้องนอน · 7 ห้องน้ำ','ลิฟต์ 4 ชั้น','หน้ากว้าง 32 ม.','41.5'],
+      ['Rosewood Hall','CM-1400','1,400 ตร.ม.','7 ห้องนอน · 9 ห้องน้ำ','โฮมเธียเตอร์','หน้ากว้าง 40 ม.','63.0']]},
+    tropical:{t:'MODERN TROPICAL',img:'img/tropical.jpg',d:'ชายคายื่น 1.5–2.4 ม. กันแดดบ่ายและฝนสาด ช่องแสงสูงสองชั้น ผนังไม้เทียมและหินทราย ห้องนั่งเล่นเชื่อมสวน',s:'Modern Tropical',p:[
+      ['Saranya','MT-420','420 ตร.ม.','4 ห้องนอน · 5 ห้องน้ำ','จอด 2 คัน','หน้ากว้าง 20 ม.','16.5'],
+      ['Lamduan','MT-560','560 ตร.ม.','5 ห้องนอน · 5 ห้องน้ำ','ห้องพระชั้นบน','หน้ากว้าง 24 ม.','21.2'],
+      ['Chantra','MT-780','780 ตร.ม.','5 ห้องนอน · 7 ห้องน้ำ','สระ 4×12 ม.','หน้ากว้าง 30 ม.','29.8']]},
+    poolvilla:{t:'POOL VILLA',img:'img/poolvilla.jpg',d:'สระว่ายน้ำระบบเกลือในตัว ประตูบานเฟี้ยมเปิดห้องนั่งเล่นออกสู่สระ ชั้นบนเป็นห้องนอนวิวสระทุกห้อง',s:'Pool Villa',p:[
+      ['Nava','PV-380','380 ตร.ม.','3 ห้องนอน · 4 ห้องน้ำ','สระ 3.5×10 ม.','หน้ากว้าง 18 ม.','15.9'],
+      ['Kraam','PV-500','500 ตร.ม.','4 ห้องนอน · 5 ห้องน้ำ','สระอินฟินิตี้','หน้ากว้าง 22 ม.','20.4'],
+      ['Thara','PV-650','650 ตร.ม.','5 ห้องนอน · 6 ห้องน้ำ','ห้องซาวน่า','หน้ากว้าง 26 ม.','26.7']]},
+    minimal:{t:'MINIMAL BOX',img:'img/minimal.jpg',d:'บ้านทรงกล่อง ผนังปูนขัดมันและกระจกบานใหญ่ หันช่องแสงหลักไปทิศเหนือรับแสงนุ่ม เหมาะที่ดินในเมือง 80–150 ตร.ว.',s:'Minimal Box',p:[
+      ['Mono','MB-280','280 ตร.ม.','3 ห้องนอน · 3 ห้องน้ำ','จอด 2 คัน','หน้ากว้าง 14 ม.','9.8'],
+      ['Duo','MB-390','390 ตร.ม.','4 ห้องนอน · 4 ห้องน้ำ','ห้องทำงาน','หน้ากว้าง 16 ม.','13.6'],
+      ['Terra','MB-520','520 ตร.ม.','4 ห้องนอน · 5 ห้องน้ำ','สวนบนหลังคา','หน้ากว้าง 18 ม.','18.9']]},
+    resort:{t:'COUNTRY RESORT',img:'img/thai.jpg',d:'บ้านชั้นเดียวหลังคาปั้นหยา ผนังหินธรรมชาติ ยกพื้นกันความชื้น ระเบียงรอบบ้าน สำหรับบ้านพักตากอากาศต่างจังหวัด',s:'Country Resort',p:[
+      ['Khao Yai','CR-240','240 ตร.ม.','3 ห้องนอน · 3 ห้องน้ำ','ระเบียงรอบบ้าน','ที่ดิน 1 ไร่ขึ้นไป','8.9'],
+      ['Pran','CR-340','340 ตร.ม.','4 ห้องนอน · 4 ห้องน้ำ','สระ 4×10 ม.','ที่ดิน 1.5 ไร่ขึ้นไป','12.4'],
+      ['Doi','CR-480','480 ตร.ม.','4 ห้องนอน + เรือนรับรอง','ครัวไทยแยก','ที่ดิน 2 ไร่ขึ้นไป','17.6']]}
+  };
+  var md=document.getElementById('md'), cur=null, last=null;
+  function openPlan(k){
+    var o=P[k]; cur=o; last=document.activeElement;
+    document.getElementById('mdt').textContent=o.t;
+    document.getElementById('mdd').textContent=o.d;
+    var im=document.getElementById('mdi'); im.src=o.img; im.alt='แบบบ้าน '+o.t;
+    document.getElementById('mdp').innerHTML=o.p.map(function(r){
+      return '<div class="plan"><h4>'+r[0]+'<small>'+r[1]+'</small></h4><div class="sp"><span>'+r[2]+'</span><span>'+r[3]+'</span><span>'+r[4]+'</span><span>'+r[5]+'</span></div><div class="pr">เริ่มต้น<b>'+r[6]+' ลบ.</b></div></div>';
+    }).join('');
+    md.classList.add('on'); document.getElementById('mcl').focus();
+  }
+  function closePlan(){if(!md.classList.contains('on'))return; md.classList.remove('on'); if(last)last.focus();}
+  document.querySelectorAll('[data-plan]').forEach(function(b){b.addEventListener('click',function(){openPlan(b.dataset.plan)})});
+  document.getElementById('mcl').onclick=closePlan;
+  md.addEventListener('click',function(e){if(e.target===md)closePlan()});
+  document.getElementById('mdq').addEventListener('click',function(){if(cur)pick(cur.s);md.classList.remove('on')});
+  document.getElementById('mdx').addEventListener('click',function(){md.classList.remove('on')});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){closePlan();dr(false);pop.classList.remove('on')}});
+
+  var f=document.getElementById('lead'), ok=document.getElementById('ok');
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var d=new FormData(f), good=true;
+    ['name','tel'].forEach(function(n){var el=f.elements[n]; if(!el.value.trim()){el.style.borderColor='#C0392B';good=false;} else el.style.borderColor='';});
+    if(!good)return;
+    document.getElementById('lm').innerHTML='<span class="from">LINE OA · ศิลาวดี โฮม · ลูกค้าใหม่</span>'+esc(
+      'ลูกค้าขอรับแบบบ้านฟรี\nชื่อ: '+d.get('name')+'\nโทร: '+d.get('tel')+'\nที่ดิน: '+d.get('prov')+' · '+(d.get('land')||'-')+'\nสไตล์: '+(d.get('style')||'-')+'\nงบ: '+d.get('budget')+'\n→ ระบบส่ง PDF แบบบ้าน 30 แบบให้ลูกค้าแล้ว\n→ โทรกลับภายใน 1 วันทำการ');
+    f.style.display='none'; ok.classList.add('on');
+  });
+  document.getElementById('again').onclick=function(){ok.classList.remove('on');f.style.display='';};
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>ทนายธารา · สำนักงานทนายความ ขอนแก่น</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Trirong:wght@400;500;600;700&family=Niramit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ox:#6B1E24;--ox2:#521418;--bone:#FAF6EF;--bone2:#F1EADF;--ink:#1F1A18;--ink2:#4B423D;--muted:#857A72;--line:#DDD2C3;--olive:#6E7046;--rose:#F3E3DF;--white:#FFFDF9;--line-g:#06C755}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font-family:"Niramit",sans-serif;background:var(--bone);color:var(--ink);font-size:17px;line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3,.serif{font-family:"Trirong",serif;font-weight:500;line-height:1.35}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+input,select,textarea{font:inherit;color:inherit}
+img{display:block;max-width:100%}
+.wrap{max-width:1160px;margin:0 auto;padding:0 28px}
+svg.i{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+.demo{height:32px;background:#120E0D;color:#CBBFB6;font-size:13px;display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden;padding:0 10px}
+.demo b{color:#fff;font-weight:600;margin:0 4px}
+
+header{position:sticky;top:0;z-index:50;background:rgba(250,246,239,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:22px;height:68px}
+.logo{display:flex;align-items:center;gap:12px;white-space:nowrap}
+.logo .mk{width:40px;height:40px;border:1.5px solid var(--ox);color:var(--ox);display:grid;place-items:center;font-family:"Trirong";font-weight:600;font-size:21px;line-height:1}
+.logo b{font-family:"Trirong";font-weight:600;font-size:19px;display:block;line-height:1.15}
+.logo small{font-size:11px;letter-spacing:.18em;color:var(--muted);display:block}
+.nav ul{display:flex;gap:22px;list-style:none;margin-left:auto;font-size:15.5px}
+.nav ul a:hover{color:var(--ox)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;height:50px;padding:0 22px;font-weight:600;font-size:16px;transition:.2s;white-space:nowrap;border-radius:4px}
+.btn-x{background:var(--ox);color:#fff}.btn-x:hover{background:var(--ox2)}
+.btn-l{background:var(--line-g);color:#fff}.btn-l:hover{filter:brightness(.95)}
+.btn-o{border:1.5px solid var(--ink)}.btn-o:hover{background:var(--ink);color:var(--bone)}
+.nav .btn{height:42px;padding:0 16px;font-size:15px}
+.tel{font-family:"Trirong";font-weight:600;font-size:17px;display:flex;gap:8px;align-items:center;color:var(--ox)}
+
+/* hero */
+.hero{padding:60px 0 0}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:60px;align-items:end}
+.over{font-size:15px;color:var(--olive);display:flex;gap:10px;align-items:center;font-weight:500}
+.over:before{content:"";width:30px;height:1px;background:var(--olive)}
+.hero h1{font-size:clamp(38px,5.2vw,64px);margin:18px 0 20px;letter-spacing:-.01em}
+.hero h1 em{font-style:normal;color:var(--ox)}
+.nw{white-space:nowrap}
+.lead{font-size:19px;color:var(--ink2);max-width:540px}
+.acts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:32px 0 18px;max-width:560px}
+.acts .btn{height:62px;flex-direction:column;gap:0;font-size:15px;line-height:1.2}
+.acts .btn small{font-weight:400;font-size:12.5px;opacity:.85}
+.acts .btn svg{margin-bottom:2px}
+.status{display:flex;gap:10px;align-items:center;font-size:15px;color:var(--ink2)}
+.status i{width:9px;height:9px;border-radius:50%;background:#3E9B5C;box-shadow:0 0 0 4px #DCEFD9}
+.status.off i{background:#C0A99E;box-shadow:0 0 0 4px var(--bone2)}
+.hl{padding-bottom:60px}
+.hv{position:relative;align-self:stretch;min-height:520px}
+.hv .ph{position:absolute;inset:0 0 0 0;overflow:hidden}
+.hv .ph img{width:100%;height:100%;object-fit:cover;object-position:60% 20%}
+.hv .card{position:absolute;left:-36px;bottom:36px;background:var(--white);padding:20px 22px;width:300px;border-left:3px solid var(--ox);box-shadow:0 20px 40px -20px rgba(31,26,24,.4)}
+.hv .card b{font-family:"Trirong";font-size:34px;font-weight:600;color:var(--ox);display:block;line-height:1.1}
+.hv .card p{font-size:14.5px;color:var(--ink2)}
+.creds{background:var(--ox);color:#F3E3DF}
+.creds .wrap{display:flex;justify-content:space-between;gap:20px;padding-top:18px;padding-bottom:18px;font-size:14.5px;flex-wrap:wrap}
+.creds span{display:flex;gap:8px;align-items:center}
+
+section{padding:100px 0}
+.kick{font-size:14.5px;color:var(--ox);font-weight:600;margin-bottom:12px;display:flex;gap:10px;align-items:center}
+.kick:before{content:"";width:30px;height:1px;background:var(--ox)}
+h2{font-size:clamp(30px,3.6vw,46px);letter-spacing:-.005em}
+.sub{color:var(--ink2);max-width:580px;margin-top:12px}
+.hd{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:48px}
+
+/* practice ledger */
+.led{display:grid;grid-template-columns:1fr 1fr;gap:0 56px}
+.it{display:grid;grid-template-columns:44px 1fr auto;gap:16px;padding:24px 0;border-top:1px solid var(--line);align-items:start}
+.it .ic{width:44px;height:44px;border:1px solid var(--line);display:grid;place-items:center;color:var(--ox)}
+.it h3{font-size:21px;font-weight:600}
+.it p{font-size:15.5px;color:var(--ink2);margin-top:2px}
+.it .fee{text-align:right;font-family:"Trirong";font-weight:600;font-size:19px;white-space:nowrap}
+.it .fee small{display:block;font-family:"Niramit";font-weight:400;font-size:12.5px;color:var(--muted)}
+.fnote{margin-top:26px;padding:16px 20px;background:var(--bone2);font-size:14.5px;color:var(--ink2);display:flex;gap:12px}
+.fnote svg{color:var(--ox);margin-top:3px}
+
+/* summons */
+.sm{background:var(--ink);color:var(--bone)}
+.sm .kick{color:#E5B9AF}.sm .kick:before{background:#E5B9AF}
+.sm .sub{color:#BFB3AA}
+.smg{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center}
+.smg .ph{aspect-ratio:4/3.3;overflow:hidden}
+.smg .ph img{width:100%;height:100%;object-fit:cover}
+.calc{margin-top:32px;background:#2A2421;padding:28px;border-top:3px solid #E5B9AF}
+.calc .row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.calc label{display:block;font-size:14.5px;color:#D9CEC5;margin-bottom:6px}
+.calc input,.calc select{width:100%;background:#1A1513;border:1px solid #4A403B;padding:12px 14px;color:var(--bone);border-radius:3px;outline:none;color-scheme:dark}
+.calc input:focus,.calc select:focus{border-color:#E5B9AF}
+.res{margin-top:22px;display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center;padding-top:22px;border-top:1px dashed #4A403B}
+.res .big{text-align:center;min-width:120px}
+.res .big b{font-family:"Trirong";font-size:58px;font-weight:600;line-height:1;color:#E5B9AF;display:block}
+.res .big span{font-size:13px;color:#BFB3AA}
+.res p{font-size:15.5px}
+.res p strong{color:#fff;font-weight:600}
+.res.urgent .big b{color:#FF8A73}
+.calc .fine{font-size:12.5px;color:#9A8E86;margin-top:16px}
+.calc .btn{margin-top:18px}
+
+/* helper */
+.hp{display:grid;grid-template-columns:320px 1fr;gap:0;border:1px solid var(--line);background:var(--white)}
+.tp{border-right:1px solid var(--line)}
+.tp button{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;padding:18px 22px;border-bottom:1px solid var(--line);font-size:16px;transition:.15s;gap:10px}
+.tp button:last-child{border-bottom:0}
+.tp button:hover{background:var(--bone)}
+.tp button.on{background:var(--ox);color:#fff}
+.tp button small{display:block;font-size:13px;opacity:.7}
+.pane{padding:30px 34px}
+.q{font-family:"Trirong";font-size:20px;margin-bottom:14px}
+.opts{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:26px}
+.op{border:1.5px solid var(--line);padding:10px 16px;font-size:15px;border-radius:3px;transition:.15s;text-align:left}
+.op:hover{border-color:var(--ink2)}
+.op.on{border-color:var(--ox);background:var(--rose);color:var(--ox2);font-weight:600}
+.out{display:none;border-top:1px solid var(--line);padding-top:24px}
+.out.on{display:block;animation:fi .4s}
+@keyframes fi{from{opacity:0;transform:translateY(8px)}}
+.out .cols{display:grid;grid-template-columns:1.2fr 1fr;gap:30px}
+.out h4{font-size:15px;color:var(--ox);margin-bottom:8px;font-weight:600}
+.out ol{padding-left:20px}
+.out li{font-size:15.5px;padding:3px 0}
+.out ul{list-style:none}
+.out ul li{display:flex;gap:8px}
+.out ul li svg{width:17px;height:17px;color:var(--olive);margin-top:5px}
+.meta{display:flex;gap:28px;margin:22px 0 4px;padding:16px 0;border-top:1px dashed var(--line);border-bottom:1px dashed var(--line);flex-wrap:wrap}
+.meta div span{display:block;font-size:13px;color:var(--muted)}
+.meta div b{font-family:"Trirong";font-size:20px;font-weight:600}
+.out .btn{margin-top:20px}
+.ph-hint{color:var(--muted);font-size:15px;padding:24px;border:1px dashed var(--line);text-align:center}
+
+/* about */
+.ab{display:grid;grid-template-columns:1fr 1.1fr;gap:64px;align-items:center}
+.ab .ph{aspect-ratio:4/4.4;overflow:hidden;position:relative}
+.ab .ph img{width:100%;height:100%;object-fit:cover;object-position:70% center}
+.ab .sig{font-family:"Trirong";font-style:italic;font-size:22px;color:var(--ox);margin-top:22px}
+.ab blockquote{font-family:"Trirong";font-size:24px;line-height:1.55;margin:18px 0 24px;padding-left:22px;border-left:2px solid var(--ox)}
+.tl{list-style:none;margin-top:10px}
+.tl li{display:grid;grid-template-columns:90px 1fr;gap:16px;padding:11px 0;border-top:1px solid var(--line);font-size:15.5px}
+.tl li b{font-family:"Trirong";font-weight:600;color:var(--ox)}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);margin-top:26px;border-top:1px solid var(--ink)}
+.nums div{padding:16px 0}
+.nums b{font-family:"Trirong";font-size:36px;font-weight:600;display:block;line-height:1.2}
+.nums span{font-size:13.5px;color:var(--muted)}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--ink);counter-reset:s}
+.steps div{padding:26px 24px 0 0}
+.steps div:before{counter-increment:s;content:counter(s,thai);font-family:"Trirong";font-size:40px;color:var(--ox);display:block;line-height:1;margin-bottom:12px}
+.steps h3{font-size:20px;font-weight:600;margin-bottom:4px}
+.steps p{font-size:15.5px;color:var(--ink2)}
+
+/* reviews */
+.rv{background:var(--bone2)}
+.rvg{display:grid;grid-template-columns:1.3fr 1fr;gap:20px}
+.rvg>div:not(.r){display:grid;gap:20px}
+.r{background:var(--white);padding:28px;display:flex;flex-direction:column;gap:18px}
+.r.big{background:var(--ox);color:#fff}
+.r.big p{font-family:"Trirong";font-size:25px;line-height:1.6}
+.r p{font-size:15.5px}
+.by{display:flex;gap:12px;align-items:center;font-size:14px;margin-top:auto}
+.av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-family:"Trirong";font-weight:600;font-size:16px;flex:none;background:var(--rose);color:var(--ox)}
+.r.big .av{background:#fff}
+.by div b{display:block}
+.by div span{font-size:13px;opacity:.75}
+.r .case{font-size:12.5px;border:1px solid var(--line);padding:1px 10px;align-self:flex-start;border-radius:999px;color:var(--ink2)}
+.r.big .case{border-color:rgba(255,255,255,.4);color:#F3E3DF}
+
+/* faq */
+.fq{display:grid;grid-template-columns:.8fr 1.2fr;gap:60px}
+details{border-top:1px solid var(--line)}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{list-style:none;display:flex;justify-content:space-between;gap:16px;padding:20px 0;font-family:"Trirong";font-size:19px;cursor:pointer}
+summary::-webkit-details-marker{display:none}
+summary span{flex:none;width:24px;height:24px;line-height:24px;text-align:center;color:var(--ox);font-size:22px;transition:.2s}
+details[open] summary span{transform:rotate(45deg)}
+details p{padding:0 40px 22px 0;color:var(--ink2);font-size:16px}
+
+/* contact */
+.ct{background:var(--white);border-top:1px solid var(--line)}
+.ctg{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+.map{position:relative;aspect-ratio:16/10;background:#EDE6DA;overflow:hidden;border:1px solid var(--line)}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.pin{position:absolute;left:54%;top:44%;transform:translate(-50%,-100%);background:var(--ox);color:#fff;padding:8px 12px;font-size:13.5px;font-weight:600;white-space:nowrap;border-radius:3px}
+.pin:after{content:"";position:absolute;left:50%;bottom:-7px;transform:translateX(-50%);border:7px solid transparent;border-bottom:0;border-top-color:var(--ox)}
+.cl{list-style:none;margin:22px 0}
+.cl li{display:flex;gap:12px;padding:10px 0;border-bottom:1px dashed var(--line);font-size:15.5px}
+.cl li svg{color:var(--ox);margin-top:4px;width:18px;height:18px}
+.hrs{width:100%;border-collapse:collapse;font-size:15px;margin-top:6px}
+.hrs td{padding:7px 0;border-bottom:1px solid var(--bone2)}
+.hrs td:last-child{text-align:right}
+.hrs tr.now td{color:var(--ox);font-weight:600}
+.cbtn{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px}
+.cbtn .btn{height:48px;font-size:15px;padding:0 10px}
+.fm h3{font-size:26px;margin-bottom:6px}
+.fm .fg{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
+.fm .full{grid-column:1/-1}
+.fm label{display:block;font-size:14px;color:var(--ink2);margin-bottom:5px}
+.fm input,.fm select,.fm textarea{width:100%;border:1px solid var(--line);background:var(--bone);padding:12px 14px;border-radius:3px;outline:none}
+.fm input:focus,.fm select:focus,.fm textarea:focus{border-color:var(--ox)}
+.fm .err{border-color:#C0392B}
+.fm .em{font-size:13px;color:#C0392B;min-height:18px;margin-top:4px}
+.fm .ck{display:flex;gap:10px;font-size:14px;color:var(--ink2);align-items:flex-start}
+.fm .ck input{width:18px;height:18px;margin-top:4px;accent-color:var(--ox)}
+.fm .btn{width:100%;margin-top:6px}
+.sent{display:none}
+.sent.on{display:block;animation:fi .4s}
+.sent .badge{display:inline-flex;gap:8px;align-items:center;background:#DCEFD9;color:#2C6B3F;padding:5px 12px;border-radius:999px;font-size:14px;font-weight:600}
+.sent h3{margin:12px 0 4px}
+.line{background:#8CABD8;border-radius:14px;padding:16px;font-size:14px;margin-top:18px}
+.line .lh{display:flex;align-items:center;gap:8px;color:#fff;font-weight:600;margin-bottom:12px;font-size:13.5px}
+.line .lh i{width:26px;height:26px;border-radius:50%;background:#06C755;display:grid;place-items:center;font-style:normal;font-size:9.5px;font-weight:700}
+.bub{background:#fff;border-radius:4px 16px 16px 16px;padding:12px 14px;white-space:pre-line;line-height:1.55;max-width:96%}
+.line .t{font-size:11px;color:#EAF0FA;margin-top:6px}
+
+footer{background:var(--ink);color:#B5A9A0;padding:40px 0 30px;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+footer .logo b{color:var(--bone)}footer .logo .mk{border-color:#E5B9AF;color:#E5B9AF}
+
+.mbar{display:none}
+.modal{position:fixed;inset:0;z-index:90;background:rgba(18,14,13,.6);display:none;align-items:center;justify-content:center;padding:20px}
+.modal.on{display:flex}
+.modal .box{background:var(--white);max-width:440px;width:100%;padding:28px;position:relative}
+.modal .x{position:absolute;top:12px;right:12px;width:36px;height:36px;display:grid;place-items:center}
+.modal h3{font-size:22px;margin-bottom:4px}
+.modal p{font-size:15px;color:var(--ink2)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);background:var(--ink);color:var(--bone);padding:12px 20px;font-size:14.5px;z-index:95;transition:.3s;max-width:90vw;opacity:0;visibility:hidden;border-radius:4px}
+.toast.on{transform:translate(-50%,0);opacity:1;visibility:visible}
+
+.rev{opacity:0;transform:translateY(18px);transition:.8s cubic-bezier(.2,.7,.2,1)}
+.rev.in{opacity:1;transform:none}
+
+@media (max-width:980px){
+  .nav ul{display:none}
+  .tel{margin-left:auto}
+  .hero .wrap,.smg,.ab,.fq,.ctg{grid-template-columns:1fr}
+  .hv{min-height:420px;margin:0 -28px}
+  .hv .card{left:20px;bottom:20px}
+  .hd{grid-template-columns:1fr;gap:10px}
+  .led{grid-template-columns:1fr}
+  .hp{grid-template-columns:1fr}
+  .tp{border-right:0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr}
+  .tp button{border-right:1px solid var(--line)}
+  .steps{grid-template-columns:1fr 1fr}
+  .rvg{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  body{font-size:16px}
+  .wrap{padding:0 18px}
+  .nav{height:62px}
+  .nav .btn{display:none}
+  .tel span{display:none}
+  .tel{width:42px;height:42px;border:1px solid var(--line);border-radius:50%;justify-content:center}
+  .logo small{letter-spacing:.1em}
+  section{padding:70px 0}
+  .hero{padding:36px 0 0}
+  .hero h1{font-size:36px}
+  .hl{padding-bottom:30px}
+  .lead{font-size:16.5px}
+  .acts .btn{height:58px;padding:0 4px;font-size:14px}
+  .hv{min-height:360px;margin:0 -18px}
+  .hv .card{width:auto;right:18px;left:18px;padding:16px 18px}
+  .hv .card b{font-size:28px}
+  .creds .wrap{flex-direction:column;gap:8px}
+  .it{grid-template-columns:40px 1fr;gap:4px 14px}
+  .it .ic{width:40px;height:40px}
+  .it .fee{grid-column:2;text-align:left}
+  .it .fee small{display:inline;margin-left:6px}
+  .calc{padding:20px}
+  .calc .row{grid-template-columns:1fr}
+  .res{grid-template-columns:1fr;gap:10px}
+  .res .big{text-align:left;display:flex;gap:10px;align-items:baseline}
+  .tp{grid-template-columns:1fr}
+  .tp button{border-right:0;padding:14px 18px}
+  .pane{padding:22px 18px}
+  .out .cols{grid-template-columns:1fr;gap:18px}
+  .meta{gap:18px}
+  .ab blockquote{font-size:20px}
+  .nums b{font-size:28px}
+  .steps{grid-template-columns:1fr}
+  .steps div{padding:20px 0 0}
+  .r.big p{font-size:21px}
+  .fm .fg{grid-template-columns:1fr}
+  .cbtn{grid-template-columns:1fr 1fr 1fr}
+  .cbtn .btn{font-size:14px}
+  footer{padding-bottom:96px}
+  .mbar{display:grid;grid-template-columns:1fr 1fr 1fr;position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--white);border-top:1px solid var(--line);padding:8px 10px;gap:8px}
+  .mbar .btn{height:50px;font-size:14px;padding:0 4px;gap:6px}
+}
+
+/* v3: masthead header + split-screen hero */
+.nav{display:grid;grid-template-columns:1fr auto 1fr;grid-template-areas:"tel logo cta" "menu menu menu";height:auto;padding-top:14px;gap:0 22px}
+.nav .logo{grid-area:logo;flex-direction:column;gap:6px;text-align:center}
+.nav .logo .mk{width:44px;height:44px;font-size:23px}
+.nav .logo b{font-size:23px}
+.nav .tel{grid-area:tel;justify-self:start}
+.nav>.btn{grid-area:cta;justify-self:end}
+.nav ul{grid-area:menu;justify-content:center;margin:12px 0 0;padding:10px 0;border-top:1px solid var(--line);gap:38px;font-size:15px}
+.hero{padding:0;text-align:left}
+.hero .wrap{max-width:none;padding:0;display:grid;grid-template-columns:1fr 1fr;align-items:stretch;min-height:640px}
+.hv{order:-1;min-height:0;height:auto;margin:0;position:relative}
+.hv .ph img{object-position:58% 26%}
+.hv .card{left:auto;right:0;bottom:0;width:300px;border-left:0;border-top:3px solid var(--ox)}
+.hl{max-width:none;margin:0;padding:64px 6vw 56px 5vw!important;display:flex;flex-direction:column;justify-content:center}
+.hero .over{justify-content:flex-start}
+.hero .over:after{display:none}
+.hero h1{font-size:clamp(38px,4.2vw,58px);margin:16px 0 18px}
+.lead{margin:0}
+.acts{margin:30px 0 18px;max-width:560px}
+.status{justify-content:flex-start}
+@media (max-width:980px){
+  .nav{display:flex;height:64px;padding-top:0;gap:14px}
+  .nav .logo{flex-direction:row;gap:12px;text-align:left}
+  .nav .logo .mk{width:38px;height:38px;font-size:20px}
+  .nav .logo b{font-size:19px}
+  .nav .tel{margin-left:auto}
+  .nav ul{display:none}
+  .hero .wrap{grid-template-columns:1fr;min-height:0}
+  .hv{order:1;height:380px}
+  .hl{padding:44px 28px 36px!important}
+}
+@media (max-width:560px){
+  .nav>.btn{display:none}
+  .hv{height:320px}
+  .hv .card{left:18px;right:18px;bottom:18px;width:auto}
+  .hl{padding:34px 18px 30px!important}
+  .hero h1{font-size:36px}
+}
+</style>
+</head>
+<body>
+<div class="demo">เว็บไซต์ตัวอย่างโดย <b>ทีม SBL</b> · ข้อมูลสมมติ</div>
+
+<header>
+  <div class="wrap nav">
+    <a href="#top" class="logo"><span class="mk">ธ</span><span><b>ทนายธารา</b><small>THARA LAW OFFICE</small></span></a>
+    <ul>
+      <li><a href="#practice">รับว่าความเรื่องอะไร</a></li>
+      <li><a href="#summons">ได้รับหมายศาล</a></li>
+      <li><a href="#about">เกี่ยวกับทนาย</a></li>
+      <li><a href="#contact">ติดต่อ</a></li>
+    </ul>
+    <a href="#" class="tel" data-call><svg class="i" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span>08x-xxx-xxxx</span></a>
+    <a href="#" class="btn btn-l" data-line><svg class="i" viewBox="0 0 24 24"><path d="M21 11c0-4.4-4-8-9-8s-9 3.6-9 8c0 4 3.2 7.3 7.6 7.9l-.6 2.6 4-2.7c4-1 7-4.1 7-7.8z"/></svg>แชต LINE</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <div class="hl">
+      <p class="over">สำนักงานทนายความ · ขอนแก่น</p>
+      <h1><span class="nw">ทนายประจำครอบครัว</span><br>ที่<em>อธิบายให้เข้าใจ</em><br><span class="nw">ก่อนเซ็นทุกครั้ง</span></h1>
+      <p class="lead">รับปรึกษาและว่าความคดีแพ่ง ครอบครัว มรดก หนี้สิน และแรงงาน ในศาลทั่วภาคอีสาน บอกค่าวิชาชีพเป็นตัวเลขตั้งแต่วันแรก ไม่มีค่าใช้จ่ายแอบแฝง</p>
+      <div class="acts">
+        <a href="#" class="btn btn-x" data-call><svg class="i" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>โทรหาทนาย<small>08x-xxx-xxxx</small></a>
+        <a href="#" class="btn btn-l" data-line><svg class="i" viewBox="0 0 24 24"><path d="M21 11c0-4.4-4-8-9-8s-9 3.6-9 8c0 4 3.2 7.3 7.6 7.9l-.6 2.6 4-2.7c4-1 7-4.1 7-7.8z"/></svg>ส่งเรื่องทาง LINE<small>ตอบภายในวัน</small></a>
+        <a href="#contact" class="btn btn-o"><svg class="i" viewBox="0 0 24 24"><path d="M12 21s7-6 7-12a7 7 0 0 0-14 0c0 6 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>แผนที่<small>ใกล้ศาลจังหวัด</small></a>
+      </div>
+      <p class="status" id="status"><i></i><span></span></p>
+    </div>
+    <div class="hv">
+      <div class="ph"><!-- pexels 6538438 --><img src="img/hero.jpg" alt="ทนายความกำลังอ่านสำนวนคดีที่โต๊ะทำงาน" width="1600" height="1067"></div>
+      <div class="card"><b>15 นาที</b><p>ปรึกษาเบื้องต้นทางโทรศัพท์ฟรี เล่าเรื่องให้ฟังก่อน แล้วค่อยตัดสินใจว่าจะจ้างหรือไม่</p></div>
+    </div>
+  </div>
+</section>
+<div class="creds">
+  <div class="wrap">
+    <span><svg class="i" viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/></svg>ใบอนุญาตทนายความตลอดชีพ · สภาทนายความ</span>
+    <span><svg class="i" viewBox="0 0 24 24"><path d="M3 9l9-5 9 5-9 5zM7 11v5c3 2 7 2 10 0v-5"/></svg>นิติศาสตรบัณฑิต · เนติบัณฑิตไทย</span>
+    <span><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>ว่าความมา 11 ปี (ตั้งแต่ พ.ศ. 2559)</span>
+  </div>
+</div>
+
+<section id="practice">
+  <div class="wrap">
+    <div class="hd rev">
+      <div><p class="kick">รับว่าความเรื่องอะไร</p><h2>เรื่องที่ทำทุกสัปดาห์<br>พร้อมค่าวิชาชีพเริ่มต้น</h2></div>
+      <p class="sub">ราคาเหมาตามขั้นตอนที่ตกลงกันเป็นลายลักษณ์อักษร แบ่งจ่ายได้ 2–3 งวดตามความคืบหน้าของคดี</p>
+    </div>
+    <div class="led rev" id="led"></div>
+    <p class="fnote rev"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>ค่าธรรมเนียมศาล ค่าส่งหมาย และค่าเดินทางไปศาลนอกจังหวัดขอนแก่นคิดแยก แจ้งเป็นตัวเลขก่อนเริ่มงานทุกครั้ง · คดีแรงงานไม่มีค่าธรรมเนียมศาล</p>
+  </div>
+</section>
+
+<section class="sm" id="summons">
+  <div class="wrap smg">
+    <div class="ph rev"><!-- pexels 6457484 --><img src="img/client.jpg" alt="ผู้หญิงนั่งอ่านเอกสารที่ได้รับด้วยความกังวล" loading="lazy" width="1600" height="1067"></div>
+    <div class="rev">
+      <p class="kick">ได้รับหมายศาล?</p>
+      <h2>อย่าเพิ่งตกใจ<br>แต่ต้องนับวันให้ถูก</h2>
+      <p class="sub">คดีแพ่งทั่วไป จำเลยต้องยื่นคำให้การภายใน 15 วันนับจากวันที่ได้รับหมาย ถ้าเลยกำหนดอาจถูกตัดสินโดยที่คุณไม่ได้สู้คดีเลย ลองใส่วันที่ดูว่าเหลือเวลาเท่าไหร่</p>
+      <div class="calc">
+        <div class="row">
+          <div><label for="rd">วันที่ได้รับหมาย</label><input type="date" id="rd"></div>
+          <div><label for="how">ได้รับหมายแบบไหน</label><select id="how"><option value="0">มีคนรับหมายไว้</option><option value="15">ปิดหมายไว้ที่บ้าน</option></select></div>
+        </div>
+        <div class="res" id="res">
+          <div class="big"><b id="left">–</b><span>วันที่เหลือ</span></div>
+          <p id="resT">เลือกวันที่ได้รับหมายเพื่อคำนวณวันครบกำหนด</p>
+        </div>
+        <a href="#" class="btn btn-l" id="sendSummons"><svg class="i" viewBox="0 0 24 24"><path d="M4 7l8 6 8-6M4 7v10h16V7"/></svg>ถ่ายรูปหมายส่งให้ทนายดูทาง LINE</a>
+        <p class="fine">เป็นการคำนวณเบื้องต้นสำหรับคดีแพ่งสามัญ คดีมโนสาเร่ คดีผู้บริโภค หรือคดีอาญามีกำหนดต่างกัน ส่งรูปหมายมาให้ทนายตรวจเพื่อยืนยันวันที่ทุกครั้ง</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="helper">
+  <div class="wrap">
+    <div class="hd rev">
+      <div><p class="kick">เล่าเรื่องให้ทนายฟัง</p><h2>เลือกเรื่องของคุณ<br>ดูว่าต้องเริ่มตรงไหน</h2></div>
+      <p class="sub">ตอบ 2 คำถาม แล้วดูขั้นตอนแรก เอกสารที่ควรเตรียม ระยะเวลา และค่าวิชาชีพโดยประมาณ จากนั้นกดส่งเรื่องให้ทนายอ่านต่อได้เลย</p>
+    </div>
+    <div class="hp rev">
+      <div class="tp" id="topics"></div>
+      <div class="pane" id="pane"><div class="ph-hint">เลือกหัวข้อทางซ้ายก่อน</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="about" style="background:var(--white);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap ab">
+    <div class="ph rev"><!-- pexels 8837458 --><img src="img/about.jpg" alt="ห้องทำงานสำนักงานทนายความ มีชั้นหนังสือกฎหมาย" loading="lazy" width="1600" height="1357"></div>
+    <div class="rev">
+      <p class="kick">เกี่ยวกับทนาย</p>
+      <h2>ทนายธารา<br>กลับมาเปิดสำนักงานที่บ้านเกิด</h2>
+      <blockquote>“ลูกความส่วนใหญ่ไม่ได้ต้องการชนะคดีเสมอไป บางคนแค่อยากรู้ว่าเรื่องนี้จะจบยังไง และต้องจ่ายเท่าไหร่”</blockquote>
+      <ul class="tl">
+        <li><b>2559</b><span>สอบได้ใบอนุญาตทนายความ เริ่มงานที่สำนักงานกฎหมายในกรุงเทพฯ ดูแลคดีแพ่งและแรงงาน</span></li>
+        <li><b>2564</b><span>กลับขอนแก่น เปิดสำนักงานของตัวเอง เน้นคดีครอบครัวและมรดก</span></li>
+        <li><b>2570</b><span>ปีที่ 6 ของสำนักงาน มีผู้ช่วยทนาย 1 คน และเจ้าหน้าที่ธุรการ 1 คน</span></li>
+      </ul>
+      <div class="nums">
+        <div><b data-n="640">0</b><span>เรื่องที่ดูแลมา</span></div>
+        <div><b data-n="11">0</b><span>ปีที่ว่าความ</span></div>
+        <div><b data-n="9">0</b><span>จังหวัดที่เคยไปศาล</span></div>
+      </div>
+      <p class="sig">ธารา · ทนายความ</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="hd rev"><div><p class="kick">จ้างทนายแล้วเป็นอย่างไร</p><h2>รู้ทุกขั้นตอน ไม่ต้องโทรตาม</h2></div></div>
+    <div class="steps rev">
+      <div><h3>ฟังเรื่อง 15 นาที</h3><p>โทรหรือ LINE เล่าเรื่องคร่าวๆ ทนายบอกตรงๆ ว่าคดีมีทางไปแค่ไหน และควรจ้างทนายหรือไม่</p></div>
+      <div><h3>นัดอ่านเอกสาร</h3><p>นัดที่สำนักงาน 1 ชั่วโมง ค่าปรึกษา 1,000 บาท หักคืนเป็นค่าวิชาชีพถ้าตัดสินใจจ้าง</p></div>
+      <div><h3>สัญญาจ้างชัดเจน</h3><p>ระบุขอบเขตงาน ค่าวิชาชีพแต่ละงวด และค่าใช้จ่ายที่อาจเกิดขึ้น เซ็นเมื่อเข้าใจครบแล้ว</p></div>
+      <div><h3>อัปเดตทุกนัดศาล</h3><p>สรุปผลหลังขึ้นศาลทุกครั้งทาง LINE พร้อมบอกวันนัดถัดไปและสิ่งที่ต้องเตรียม</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="rv">
+  <div class="wrap">
+    <div class="hd rev"><div><p class="kick">ลูกความเล่าให้ฟัง</p><h2><span class="nw">เคสที่ลูกความ</span><span class="nw">มาปรึกษาบ่อย</span></h2></div></div>
+    <div class="rvg rev">
+      <div class="r big"><span class="case">ผู้จัดการมรดก</span><p>"พ่อเสียไม่มีพินัยกรรม ที่ดินอยู่ 3 แปลง พี่น้อง 5 คนอยู่คนละจังหวัด ทนายประสานให้ทุกคนเซ็นยินยอมทาง LINE ก่อน ไปศาลจริงแค่ครั้งเดียว"</p><div class="by"><span class="av">อ</span><div><b>คุณอ้อย</b><span>ลูกสาวคนโต · อ.เมืองขอนแก่น</span></div></div></div>
+      <div>
+        <div class="r"><span class="case">เลิกจ้างไม่เป็นธรรม</span><p>ถูกเลิกจ้างหลังทำงาน 7 ปี ไม่ได้ค่าชดเชย ทนายแนะนำให้ยื่นพนักงานตรวจแรงงานก่อน ได้เงินคืนโดยไม่ต้องขึ้นศาล</p><div class="by"><span class="av">ช</span><div><b>คุณชัย</b><span>อดีตพนักงานโรงแรม</span></div></div></div>
+        <div class="r"><span class="case">จดทะเบียนหย่า</span><p>คุยเรื่องลูกกับทรัพย์สินจบในนัดเดียว ทนายร่างบันทึกข้อตกลงให้ ไปอำเภอวันเดียวเสร็จ</p><div class="by"><span class="av">น</span><div><b>คุณนิด</b><span>แม่ลูกสอง</span></div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap fq">
+    <div class="rev"><p class="kick">คำถามที่พบบ่อย</p><h2>ถามก่อนโทรมาก็ได้</h2><p class="sub">ไม่เจอคำถามของคุณ ส่ง LINE มาได้เลย ทนายตอบเองทุกข้อความ</p></div>
+    <div class="rev">
+      <details open><summary>ปรึกษาฟรีจริงไหม<span>+</span></summary><p>ฟรี 15 นาทีแรกทางโทรศัพท์หรือ LINE สำหรับเล่าเรื่องคร่าวๆ ถ้าต้องอ่านเอกสารละเอียดจะนัดที่สำนักงาน ค่าปรึกษา 1,000 บาทต่อชั่วโมง หักคืนถ้าจ้างว่าความ</p></details>
+      <details><summary>อยู่ต่างจังหวัด จ้างได้ไหม<span>+</span></summary><p>ได้ คุยและส่งเอกสารทาง LINE ได้ทั้งหมด ศาลหลายแห่งรับยื่นเอกสารออนไลน์แล้ว ถ้าต้องเดินทางไปศาลนอกจังหวัดคิดค่าเดินทางตามจริงและแจ้งก่อน</p></details>
+      <details><summary>ใช้เวลานานแค่ไหนกว่าคดีจะจบ<span>+</span></summary><p>ร้องตั้งผู้จัดการมรดกที่ไม่มีคนคัดค้านประมาณ 2–3 เดือน คดีแพ่งที่สู้กันมักใช้ 6–12 เดือนในศาลชั้นต้น ทนายจะประเมินให้หลังอ่านเอกสาร</p></details>
+      <details><summary>ถ้าไม่มีเงินจ้างทนายทำอย่างไร<span>+</span></summary><p>บางเรื่องขอความช่วยเหลือทางกฎหมายจากหน่วยงานของรัฐหรือสภาทนายความได้ ทนายจะแนะนำช่องทางให้ตอนโทรปรึกษา ไม่ต้องเกรงใจ</p></details>
+      <details><summary>ข้อมูลที่เล่าให้ฟังจะเป็นความลับไหม<span>+</span></summary><p>ทนายความมีหน้าที่รักษาความลับของลูกความตามข้อบังคับวิชาชีพ เอกสารเก็บในระบบที่มีรหัสผ่าน และไม่ส่งต่อให้ใครโดยไม่ได้รับอนุญาต</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ct" id="contact">
+  <div class="wrap ctg">
+    <div class="rev">
+      <p class="kick">ติดต่อและเดินทาง</p>
+      <h2>สำนักงานอยู่ใกล้ศาล<br>จอดรถหน้าตึกได้</h2>
+      <div class="map" style="margin-top:26px">
+        <svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect width="400" height="250" fill="#EDE6DA"/>
+          <path d="M0 160 L400 120" stroke="#fff" stroke-width="16"/>
+          <path d="M210 0 L230 250" stroke="#fff" stroke-width="12"/>
+          <path d="M0 60 L400 40" stroke="#fff" stroke-width="7"/>
+          <path d="M90 0 L80 250" stroke="#fff" stroke-width="7"/>
+          <path d="M320 0 L340 250" stroke="#fff" stroke-width="7"/>
+          <rect x="245" y="150" width="60" height="40" fill="#D9CDBB"/><text x="275" y="174" font-size="10" text-anchor="middle" fill="#857A72" font-family="Niramit">ศาล</text>
+          <rect x="104" y="166" width="90" height="38" fill="#DCE3D2"/><text x="149" y="189" font-size="10" text-anchor="middle" fill="#6E7046" font-family="Niramit">สวนสาธารณะ</text>
+          <circle cx="40" cy="200" r="14" fill="#D6E4EE"/>
+        </svg>
+        <span class="pin">ทนายธารา</span>
+      </div>
+      <ul class="cl">
+        <li><svg class="i" viewBox="0 0 24 24"><path d="M12 21s7-6 7-12a7 7 0 0 0-14 0c0 6 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>ตึกแถว 2 ชั้น ห่างศาลจังหวัด 300 เมตร (ที่อยู่สมมติ)</li>
+        <li><svg class="i" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>08x-xxx-xxxx · LINE @thara-law-demo</li>
+      </ul>
+      <table class="hrs" id="hrs"></table>
+      <div class="cbtn">
+        <a href="#" class="btn btn-x" data-call>โทร</a>
+        <a href="#" class="btn btn-l" data-line>LINE</a>
+        <a href="#" class="btn btn-o" data-toast="เปิดแผนที่นำทาง (ตัวอย่าง)">นำทาง</a>
+      </div>
+    </div>
+    <div class="fm rev">
+      <div id="formWrap">
+        <h3>ให้ทนายโทรกลับ</h3>
+        <p class="sub" style="margin-top:0">ฝากเบอร์ไว้ ทนายโทรกลับภายในวันทำการ ถ้าเป็นเรื่องด่วนมีกำหนดวันศาล โทรตรงได้เลย</p>
+        <form class="fg" id="cf" novalidate>
+          <div><label for="cn">ชื่อเล่นหรือชื่อจริง</label><input id="cn" autocomplete="off" placeholder="เช่น นิด"><div class="em"></div></div>
+          <div><label for="cp">เบอร์โทร</label><input id="cp" inputmode="tel" placeholder="08x-xxx-xxxx" autocomplete="off"><div class="em"></div></div>
+          <div><label for="ct">เรื่องที่ปรึกษา</label><select id="ct"><option>ครอบครัว / หย่า</option><option>มรดก</option><option>หนี้สิน / เช็ค / กู้ยืม</option><option>สัญญา / ที่ดิน</option><option>แรงงาน</option><option>ได้รับหมายศาล</option><option>อื่นๆ</option></select></div>
+          <div><label for="cw">สะดวกให้โทรช่วงไหน</label><select id="cw"><option>เช้า 09:00–12:00</option><option>บ่าย 13:00–17:00</option><option>เย็น 17:30–19:00</option></select></div>
+          <div class="full"><label for="cm">เล่าเรื่องสั้นๆ (ไม่บังคับ)</label><textarea id="cm" rows="4" placeholder="เช่น ได้รับหมายศาลเมื่อวานเรื่องหนี้บัตรเครดิต"></textarea></div>
+          <label class="ck full"><input type="checkbox" id="cc">ยินยอมให้ทนายเก็บข้อมูลนี้เพื่อติดต่อกลับเท่านั้น</label>
+          <div class="full"><button class="btn btn-x" type="submit">ส่งเรื่องให้ทนาย</button><div class="em" id="cce"></div></div>
+        </form>
+      </div>
+      <div class="sent" id="sent">
+        <span class="badge"><svg class="i" viewBox="0 0 24 24" style="width:16px;height:16px"><path d="M5 12l5 5L20 7"/></svg>ส่งแล้ว (ตัวอย่าง)</span>
+        <h3 id="sentH"></h3>
+        <p class="sub" style="margin-top:0">ข้อความที่สำนักงานจะได้รับทาง LINE (ตัวอย่าง ไม่ได้ส่งจริง)</p>
+        <div class="line"><div class="lh"><i>LINE</i>ทนายธารา · แจ้งเตือนเรื่องใหม่</div><div class="bub" id="msg"></div><div class="t" id="msgT"></div></div>
+        <button class="btn btn-o" id="again" style="margin-top:18px">ส่งเรื่องใหม่</button>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="#top" class="logo"><span class="mk">ธ</span><span><b>ทนายธารา</b><small>THARA LAW OFFICE</small></span></a>
+    <span>© 2570 สำนักงานทนายธารา · ข้อมูลในเว็บนี้เป็นตัวอย่าง ไม่ใช่คำแนะนำทางกฎหมาย</span>
+  </div>
+</footer>
+
+<div class="mbar">
+  <a href="#" class="btn btn-x" data-call><svg class="i" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>โทร</a>
+  <a href="#" class="btn btn-l" data-line><svg class="i" viewBox="0 0 24 24"><path d="M21 11c0-4.4-4-8-9-8s-9 3.6-9 8c0 4 3.2 7.3 7.6 7.9l-.6 2.6 4-2.7c4-1 7-4.1 7-7.8z"/></svg>LINE</a>
+  <a href="#contact" class="btn btn-o"><svg class="i" viewBox="0 0 24 24"><path d="M12 21s7-6 7-12a7 7 0 0 0-14 0c0 6 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>แผนที่</a>
+</div>
+
+<div class="modal" id="modal"><div class="box"><button class="x" id="mx" aria-label="ปิด"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h3 id="mh"></h3><p id="mp"></p><div class="line" id="ml" style="display:none"><div class="lh"><i>LINE</i>ข้อความที่จะส่งให้ทนาย (ตัวอย่าง)</div><div class="bub" id="mb"></div></div><a href="#" class="btn btn-x" id="mgo" style="width:100%;margin-top:18px"></a></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const TMs=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+const TDl=['อาทิตย์','จันทร์','อังคาร','พุธ','พฤหัสบดี','ศุกร์','เสาร์'];
+const th=d=>'วัน'+TDl[d.getDay()]+'ที่ '+d.getDate()+' '+TMs[d.getMonth()]+' '+(d.getFullYear()+543);
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2600)}
+$$('[data-toast]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();toast(a.dataset.toast)}));
+
+/* modal for call / line */
+const modal=$('#modal');
+function openModal(h,p,btn,msg){$('#mh').textContent=h;$('#mp').textContent=p;$('#mgo').textContent=btn;$('#ml').style.display=msg?'block':'none';if(msg)$('#mb').textContent=msg;modal.classList.add('on')}
+$('#mx').onclick=()=>modal.classList.remove('on');modal.onclick=e=>{if(e.target===modal)modal.classList.remove('on')};
+$('#mgo').onclick=e=>{e.preventDefault();modal.classList.remove('on');toast('ส่งแล้ว (ตัวอย่าง) · เว็บตัวอย่างไม่ได้เปิดแอปจริง')};
+$$('[data-call]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();openModal('โทรหาทนายธารา','08x-xxx-xxxx · รับสาย จันทร์–ศุกร์ 08:30–17:30 และเสาร์ 09:00–12:00 นอกเวลาฝากข้อความทาง LINE ได้','โทรออก (ตัวอย่าง)')}));
+$$('[data-line]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();openModal('แชตกับทนายทาง LINE','เพิ่มเพื่อน @thara-law-demo แล้วพิมพ์เล่าเรื่องได้เลย ทนายตอบเองภายในวัน','เปิด LINE (ตัวอย่าง)','สวัสดีค่ะทนาย อยากปรึกษาเรื่อง...')}));
+
+/* status */
+const HRS=[[0,null],[1,'08:30-17:30'],[2,'08:30-17:30'],[3,'08:30-17:30'],[4,'08:30-17:30'],[5,'08:30-17:30'],[6,'09:00-12:00']];
+(function(){const n=new Date(),d=n.getDay(),h=HRS[d][1];const m=n.getHours()*60+n.getMinutes();let open=false;
+  if(h){const [a,b]=h.split('-').map(t=>{const [x,y]=t.split(':').map(Number);return x*60+y});open=m>=a&&m<b}
+  const s=$('#status');s.classList.toggle('off',!open);
+  s.querySelector('span').textContent=open?`สำนักงานเปิดอยู่ · วันนี้ถึง ${h.split('-')[1]} น.`:'ตอนนี้นอกเวลาทำการ · ส่ง LINE ไว้ ทนายตอบในวันทำการถัดไป';
+  $('#hrs').innerHTML=[1,2,3,4,5,6,0].map(i=>`<tr class="${i===d?'now':''}"><td>${TDl[i]}${i===d?' (วันนี้)':''}</td><td>${HRS[i][1]?HRS[i][1].replace('-','–')+' น.':'ปิด · นัดล่วงหน้าเท่านั้น'}</td></tr>`).join('');
+})();
+
+/* practice list */
+const IC={
+ fam:'<path d="M9 8a3 3 0 1 0 0-.1M17 9a2.5 2.5 0 1 0 0-.1M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 14.5c3 0 6 1.8 6 5"/>',
+ inh:'<path d="M4 21V10l8-6 8 6v11zM9 21v-6h6v6"/>',
+ debt:'<rect x="3" y="6" width="18" height="12" rx="1"/><path d="M3 10h18M7 15h4"/>',
+ con:'<path d="M14 3H6v18h12V7zM14 3v4h4M9 13h6M9 17h4"/>',
+ lab:'<rect x="3" y="7" width="18" height="13" rx="1"/><path d="M8 7V4h8v3M3 12h18"/>',
+ crim:'<path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/>'};
+const PR=[
+ ['fam','ครอบครัวและหย่า','จดทะเบียนหย่าโดยความยินยอม บันทึกข้อตกลงเรื่องบุตรและทรัพย์สิน ฟ้องหย่า ค่าเลี้ยงชีพ','5,000','หย่าโดยยินยอม'],
+ ['inh','มรดกและผู้จัดการมรดก','ร้องตั้งผู้จัดการมรดก แบ่งที่ดินและเงินฝาก ร่างพินัยกรรมให้ถูกแบบ','12,000','ไม่มีผู้คัดค้าน'],
+ ['debt','หนี้สินและเช็ค','ฟ้องเรียกเงินกู้ เช็คเด้ง ถูกฟ้องหนี้บัตรเครดิต เจรจาประนอมหนี้ก่อนขึ้นศาล','8,000','ต่อคดี'],
+ ['con','สัญญาและที่ดิน','ร่างหรือตรวจสัญญาเช่า ซื้อขาย จ้างทำของ ตรวจโฉนดก่อนซื้อขาย','2,500','ต่อฉบับ'],
+ ['lab','คดีแรงงาน','เลิกจ้างไม่เป็นธรรม ค่าชดเชย ค่าจ้างค้าง ยื่นศาลแรงงานภาค 4','6,000','ไม่มีค่าธรรมเนียมศาล'],
+ ['crim','อาญาเบื้องต้น','ขอประกันตัว คดีจราจร คดีหมิ่นประมาทออนไลน์ ฉ้อโกงซื้อของออนไลน์','8,000','ต่อขั้นตอน']];
+$('#led').innerHTML=PR.map(p=>`<div class="it"><span class="ic"><svg class="i" viewBox="0 0 24 24">${IC[p[0]]}</svg></span><div><h3>${p[1]}</h3><p>${p[2]}</p></div><div class="fee">${p[3]} ฿<small>เริ่มต้น · ${p[4]}</small></div></div>`).join('');
+
+/* summons calculator */
+const rd=$('#rd'),how=$('#how');
+(function(){const d=new Date();d.setDate(d.getDate()-4);rd.value=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')})();
+function calc(){
+  if(!rd.value){return}
+  const [y,m,d]=rd.value.split('-').map(Number);const r=new Date(y,m-1,d);
+  const eff=new Date(r);eff.setDate(r.getDate()+(+how.value));
+  const due=new Date(eff);due.setDate(eff.getDate()+15);
+  const HOL=['0-1','11-31','3-13','3-14','3-15'];let moved=false;
+  while(due.getDay()===0||due.getDay()===6||HOL.includes(due.getMonth()+'-'+due.getDate())){due.setDate(due.getDate()+1);moved=true}
+  const t=new Date();t.setHours(0,0,0,0);
+  const left=Math.round((due-t)/864e5);
+  const res=$('#res');res.classList.toggle('urgent',left<=5);
+  $('#left').textContent=left<0?'เลย':left;
+  const effT=+how.value?`หมายมีผลเมื่อพ้น 15 วันนับจากวันปิดหมาย คือ ${th(eff)} `:'';
+  $('#resT').innerHTML=left<0?`<strong>เลยกำหนดยื่นคำให้การแล้ว (${th(due)})</strong> ยังมีทางขอขยายเวลาหรือขอพิจารณาใหม่ได้ในบางกรณี โทรหาทนายวันนี้`:
+   `${effT}ต้องยื่นคำให้การภายใน <strong>${th(due)}</strong>${moved?' (วันที่ 15 ตรงกับวันหยุด จึงเลื่อนเป็นวันทำการถัดไป)':''}${left<=5?' <strong>เหลือเวลาน้อยมาก ควรโทรหาทนายวันนี้</strong>':' ทนายใช้เวลาเตรียมคำให้การประมาณ 5–7 วัน ควรติดต่อภายในสัปดาห์นี้'}`;
+}
+rd.addEventListener('change',calc);how.addEventListener('change',calc);calc();
+$('#sendSummons').onclick=e=>{e.preventDefault();openModal('ส่งรูปหมายศาลให้ทนาย','ถ่ายรูปหน้าแรกของหมายและคำฟ้องให้เห็นเลขคดีและวันนัด ส่งใน LINE ทนายจะตอบภายในวันว่าต้องทำอะไรต่อ','ส่งทาง LINE (ตัวอย่าง)',`ได้รับหมายศาล ${rd.value?th(new Date(rd.value+'T00:00')):''}\n${how.value==='15'?'(ปิดหมายไว้ที่บ้าน)':'(มีคนรับหมาย)'}\nครบกำหนดยื่นคำให้การ: ${$('#resT strong')?$('#resT strong').textContent:'-'}\n[แนบรูปหมาย 2 รูป]`)};
+
+/* helper */
+const HP={
+ fam:{t:'ครอบครัว / หย่า',s:'ตกลงกันได้ หรือยังไม่ได้',q:'ตอนนี้สองฝ่ายตกลงกันได้แค่ไหน',o:{
+  a:{l:'ตกลงหย่ากันได้ทั้งสองฝ่าย',st:['ทนายร่างบันทึกข้อตกลงเรื่องบุตร ค่าเลี้ยงดู และแบ่งทรัพย์สิน','นัดอ่านบันทึกพร้อมกันทั้งสองฝ่าย แก้ไขจนพอใจ','ไปจดทะเบียนหย่าที่อำเภอหรือเขตพร้อมบันทึกข้อตกลง'],doc:['ทะเบียนสมรส บัตรประชาชน ทะเบียนบ้าน','สูติบัตรบุตร (ถ้ามี)','รายการทรัพย์สินและหนี้ร่วม'],time:'1–2 สัปดาห์',fee:'5,000–8,000 ฿'},
+  b:{l:'อีกฝ่ายไม่ยอมหย่า',st:['ทนายดูว่ามีเหตุฟ้องหย่าตามกฎหมายข้อไหน เช่น แยกกันอยู่เกิน 3 ปี','รวบรวมพยานหลักฐาน เช่น แชต รูปภาพ พยานบุคคล','ยื่นฟ้องหย่าต่อศาลเยาวชนและครอบครัว'],doc:['ทะเบียนสมรส บัตรประชาชน','หลักฐานเหตุฟ้องหย่าที่มี','ข้อมูลรายได้ของทั้งสองฝ่าย (เรื่องค่าเลี้ยงดู)'],time:'6–12 เดือน',fee:'25,000–45,000 ฿'},
+  c:{l:'ไม่ได้จดทะเบียนสมรส แต่มีลูกด้วยกัน',st:['ทนายอธิบายสิทธิเรื่องอำนาจปกครองบุตรและค่าเลี้ยงดู','ถ้าพ่อต้องการสิทธิ ต้องจดทะเบียนรับรองบุตรหรือร้องต่อศาล','ทำบันทึกข้อตกลงค่าเลี้ยงดูเป็นลายลักษณ์อักษร'],doc:['สูติบัตรบุตร','บัตรประชาชนทั้งสองฝ่าย','หลักฐานค่าใช้จ่ายของบุตร'],time:'1–4 เดือน',fee:'5,000–20,000 ฿'}}},
+ inh:{t:'มรดก',s:'ผู้จัดการมรดก แบ่งที่ดิน',q:'ผู้เสียชีวิตทิ้งพินัยกรรมไว้ไหม',o:{
+  a:{l:'ไม่มีพินัยกรรม ทายาทตกลงกันได้',st:['ทายาททุกคนเซ็นหนังสือยินยอมให้คนหนึ่งเป็นผู้จัดการมรดก','ทนายยื่นคำร้องต่อศาล ศาลนัดไต่สวนประมาณ 1–2 เดือน','ได้คำสั่งศาลแล้วนำไปโอนที่ดินและปิดบัญชีธนาคาร'],doc:['ใบมรณบัตร ทะเบียนบ้านผู้ตาย','บัตรประชาชนและทะเบียนบ้านทายาททุกคน','โฉนดที่ดิน สมุดบัญชีเงินฝาก'],time:'2–3 เดือน',fee:'12,000–15,000 ฿'},
+  b:{l:'มีพินัยกรรม',st:['ทนายตรวจว่าพินัยกรรมทำถูกแบบตามกฎหมายหรือไม่','ถ้าพินัยกรรมตั้งผู้จัดการมรดกไว้ ยื่นคำร้องตามพินัยกรรม','แจ้งทายาทโดยธรรมให้ทราบ ป้องกันการคัดค้านภายหลัง'],doc:['พินัยกรรมฉบับจริง','ใบมรณบัตร','เอกสารทรัพย์สินตามพินัยกรรม'],time:'2–4 เดือน',fee:'12,000–18,000 ฿'},
+  c:{l:'ทายาทไม่ลงรอยกัน มีคนคัดค้าน',st:['ทนายวิเคราะห์ว่าใครมีสิทธิ์เป็นทายาทลำดับไหน','ลองเจรจาไกล่เกลี่ยก่อน ศาลมีศูนย์ไกล่เกลี่ยให้','ถ้าไม่สำเร็จ ศาลจะสืบพยานและตั้งผู้จัดการมรดก'],doc:['เอกสารเหมือนกรณีปกติ','หลักฐานความสัมพันธ์กับผู้ตาย','หนังสือหรือแชตที่แสดงข้อขัดแย้ง'],time:'6–12 เดือน',fee:'30,000 ฿ ขึ้นไป'}}},
+ debt:{t:'หนี้สิน / เช็ค',s:'เป็นเจ้าหนี้ หรือ ลูกหนี้',q:'คุณอยู่ฝั่งไหนของเรื่องนี้',o:{
+  a:{l:'มีคนยืมเงินแล้วไม่คืน',st:['ตรวจหลักฐานการกู้ยืม ถ้าเกิน 2,000 บาทต้องมีหลักฐานเป็นหนังสือ','ส่งหนังสือทวงถามโดยทนาย หลายรายยอมคืนในขั้นนี้','ถ้ายังไม่คืน ยื่นฟ้องต่อศาล ทุนทรัพย์ไม่เกิน 3 แสนเป็นคดีมโนสาเร่'],doc:['สัญญากู้ หรือแชตที่ยอมรับว่าเป็นหนี้','หลักฐานการโอนเงิน','ที่อยู่ของลูกหนี้'],time:'1–6 เดือน',fee:'3,000 ฿ (หนังสือทวงถาม) / 8,000 ฿ ขึ้นไป (ฟ้อง)'},
+  b:{l:'ถูกฟ้องหนี้บัตรเครดิต / สินเชื่อ',st:['ดูวันครบกำหนดยื่นคำให้การในหมายศาลก่อนอย่างอื่น','ทนายตรวจยอดหนี้ ดอกเบี้ย และอายุความ','ไปศาลวันนัดเพื่อเจรจาประนอมหนี้ ผ่อนเป็นงวดที่จ่ายไหว'],doc:['หมายศาลและคำฟ้อง','ใบแจ้งหนี้ล่าสุด','สลิปเงินเดือนหรือรายได้'],time:'1–3 เดือน',fee:'5,000–10,000 ฿'},
+  c:{l:'ได้รับเช็คแล้วเช็คเด้ง',st:['เก็บเช็คและใบคืนเช็คจากธนาคารไว้ให้ครบ','แจ้งความภายใน 3 เดือนนับจากรู้ว่าเช็คเด้ง (คดีอาญา)','พิจารณาฟ้องแพ่งเรียกเงินควบคู่ไป'],doc:['เช็คฉบับจริงและใบคืนเช็ค','หลักฐานมูลหนี้ที่จ่ายเช็คมา'],time:'3–8 เดือน',fee:'8,000–20,000 ฿'}}},
+ lab:{t:'แรงงาน',s:'เลิกจ้าง ค่าชดเชย',q:'ตอนนี้เกิดอะไรขึ้นกับงานของคุณ',o:{
+  a:{l:'ถูกเลิกจ้างโดยไม่ได้ค่าชดเชย',st:['คำนวณค่าชดเชยตามอายุงาน (เช่น ทำงาน 6–10 ปี ได้ 240 วัน)','ยื่นคำร้องต่อพนักงานตรวจแรงงานได้โดยไม่มีค่าใช้จ่าย','ถ้านายจ้างไม่จ่าย ฟ้องศาลแรงงาน ไม่มีค่าธรรมเนียมศาล'],doc:['หนังสือเลิกจ้าง หรือแชตที่แจ้งเลิกจ้าง','สลิปเงินเดือน 3 เดือนล่าสุด','สัญญาจ้าง (ถ้ามี)'],time:'1–4 เดือน',fee:'6,000–15,000 ฿'},
+  b:{l:'ถูกบังคับให้เซ็นใบลาออก',st:['อย่าเพิ่งเซ็นเอกสารใดๆ ขอเวลาปรึกษาก่อน','ถ้าเซ็นไปแล้ว ทนายดูว่าพิสูจน์ได้ไหมว่าถูกบังคับ','รวบรวมพยาน เช่น ข้อความ เสียงบันทึก เพื่อนร่วมงาน'],doc:['ใบลาออกที่ถูกให้เซ็น (ถ้ามีสำเนา)','ข้อความหรือหลักฐานการกดดัน'],time:'2–6 เดือน',fee:'8,000–20,000 ฿'}}},
+ con:{t:'สัญญา / ที่ดิน',s:'ร่าง ตรวจ ก่อนเซ็น',q:'อยากให้ทนายช่วยเรื่องไหน',o:{
+  a:{l:'ตรวจสัญญาก่อนเซ็น',st:['ส่งไฟล์สัญญามาทาง LINE','ทนายไฮไลต์ข้อที่เสียเปรียบและเสนอข้อความแก้ไข','คุยสรุปทางโทรศัพท์ 20 นาที'],doc:['ไฟล์สัญญา (PDF หรือรูปถ่าย)','ข้อตกลงที่คุยกันไว้ด้วยปาก'],time:'2–3 วันทำการ',fee:'2,500–4,000 ฿'},
+  b:{l:'จะซื้อที่ดิน อยากตรวจก่อน',st:['ตรวจสำเนาโฉนดและภาระผูกพัน เช่น จำนอง ภาระจำยอม','ตรวจทางเข้าออกและแนวเขตกับสำนักงานที่ดิน','ร่างสัญญาจะซื้อจะขายที่ป้องกันเรื่องมัดจำ'],doc:['สำเนาโฉนดทั้งหน้าและหลัง','ข้อมูลผู้ขาย','ราคาและเงื่อนไขที่ตกลง'],time:'1–2 สัปดาห์',fee:'6,000–12,000 ฿'}}}
+};
+const tp=$('#topics');
+tp.innerHTML=Object.entries(HP).map(([k,v])=>`<button type="button" data-k="${k}"><span>${v.t}<small>${v.s}</small></span><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>`).join('');
+let cur=null;
+$$('#topics button').forEach(b=>b.onclick=()=>{cur=b.dataset.k;$$('#topics button').forEach(x=>x.classList.toggle('on',x===b));renderPane(null)});
+function renderPane(o){const v=HP[cur];
+  $('#pane').innerHTML=`<p class="q">${v.q}</p><div class="opts">${Object.entries(v.o).map(([k,x])=>`<button type="button" class="op${o===k?' on':''}" data-o="${k}">${x.l}</button>`).join('')}</div><div class="out" id="out"></div>`;
+  $$('#pane .op').forEach(b=>b.onclick=()=>renderPane(b.dataset.o));
+  if(o){const x=v.o[o];const out=$('#out');out.classList.add('on');
+    out.innerHTML=`<div class="cols"><div><h4>ขั้นตอนที่มักเกิดขึ้น</h4><ol>${x.st.map(s=>`<li>${s}</li>`).join('')}</ol></div><div><h4>เอกสารที่ควรเตรียม</h4><ul>${x.doc.map(s=>`<li><svg class="i" viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>${s}</li>`).join('')}</ul></div></div>
+    <div class="meta"><div><span>ระยะเวลาโดยประมาณ</span><b>${x.time}</b></div><div><span>ค่าวิชาชีพโดยประมาณ</span><b>${x.fee}</b></div></div>
+    <a href="#" class="btn btn-l" id="sendCase"><svg class="i" viewBox="0 0 24 24"><path d="M21 11c0-4.4-4-8-9-8s-9 3.6-9 8c0 4 3.2 7.3 7.6 7.9l-.6 2.6 4-2.7c4-1 7-4.1 7-7.8z"/></svg>ส่งเรื่องนี้ให้ทนายทาง LINE</a>`;
+    $('#sendCase').onclick=e=>{e.preventDefault();openModal('ส่งเรื่องให้ทนายอ่านก่อน','ข้อความนี้จะถูกพิมพ์ไว้ให้ใน LINE เพิ่มรายละเอียดหรือรูปเอกสารก่อนกดส่งได้','ส่งทาง LINE (ตัวอย่าง)',`เรื่อง: ${v.t}\nสถานการณ์: ${x.l}\nอยากทราบ: ขั้นตอนและค่าใช้จ่ายของเคสตัวเอง\n[แนบรูปเอกสาร]`)};
+  }
+}
+
+/* default selection so the panel is never empty */
+(function(){const b=$('#topics button[data-k=inh]');b.classList.add('on');cur='inh';renderPane('a')})();
+
+/* contact form */
+const cf=$('#cf');
+const vName=()=>$('#cn').value.trim().length>=2,vPh=()=>/^0\d{1,2}-?\d{3}-?\d{4}$/.test($('#cp').value.trim());
+function mark(el,ok,msg){el.classList.toggle('err',!ok);el.nextElementSibling.textContent=ok?'':msg}
+cf.addEventListener('submit',e=>{e.preventDefault();
+  const a=vName(),b=vPh(),c=$('#cc').checked;
+  mark($('#cn'),a,'กรอกชื่อที่ให้ทนายเรียก');mark($('#cp'),b,'เบอร์โทร 10 หลัก เช่น 081-234-5678');$('#cce').textContent=c?'':'กรุณาติ๊กยินยอมก่อนส่ง';
+  if(!(a&&b&&c))return;
+  const n=$('#cn').value.trim();
+  $('#sentH').textContent=`ขอบคุณค่ะคุณ${n} ทนายจะโทรกลับช่วง${$('#cw').value.split(' ')[0]}`;
+  $('#msg').textContent=`[โทรกลับ] ${n} · ${$('#cp').value.trim()}\nเรื่อง: ${$('#ct').value}\nสะดวก: ${$('#cw').value}${$('#cm').value.trim()?'\nเล่าเรื่อง: '+$('#cm').value.trim():''}`;
+  $('#msgT').textContent='ส่งเมื่อ '+new Date().toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'})+' น.';
+  $('#formWrap').style.display='none';$('#sent').classList.add('on');
+});
+$('#again').onclick=()=>{cf.reset();$('#sent').classList.remove('on');$('#formWrap').style.display=''};
+
+/* count + reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');
+  e.target.querySelectorAll('[data-n]').forEach(n=>{const to=+n.dataset.n;let i=0;const st=()=>{i++;n.textContent=Math.round(to*i/30).toLocaleString('th-TH')+(to>100?'+':'');if(i<30)requestAnimationFrame(st)};st()});
+  io.unobserve(e.target)}),{threshold:.12});
+$$('.rev').forEach(e=>io.observe(e));
+</script>
+</body>
+</html>

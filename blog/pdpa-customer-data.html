@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PDPA กับข้อมูลลูกค้าในระบบ SME ต้องทำอะไรบ้าง เช็กลิสต์ฉบับเข้าใจง่าย | System Builder Lab</title>
+<meta name="description" content="ร้านค้าและธุรกิจที่เก็บชื่อ เบอร์ ที่อยู่ลูกค้า ต้องทำตาม พ.ร.บ. คุ้มครองข้อมูลส่วนบุคคล (PDPA) บทความนี้อธิบายแบบง่าย สิ่งที่ต้องทำ เช็กลิสต์สำหรับระบบหลังบ้าน LINE และระบบอัตโนมัติ">
+<link rel="canonical" href="https://systemsbuilderlab.com/blog/pdpa-customer-data">
+
+<link rel="alternate" hreflang="th" href="https://systemsbuilderlab.com/blog/pdpa-customer-data">
+
+<link rel="alternate" hreflang="x-default" href="https://systemsbuilderlab.com/blog/pdpa-customer-data">
+<meta property="og:type" content="article"><meta property="og:image" content="https://systemsbuilderlab.com/assets/blog/photos/pdpa-customer-data.jpg">
+<meta property="og:site_name" content="System Builder Lab">
+<meta property="og:locale" content="th_TH">
+<meta property="og:title" content="PDPA กับข้อมูลลูกค้าในระบบ ต้องทำอะไรบ้าง">
+<meta property="og:description" content="ร้านค้าและธุรกิจที่เก็บชื่อ เบอร์ ที่อยู่ลูกค้า ต้องทำตาม พ.ร.บ. คุ้มครองข้อมูลส่วนบุคคล (PDPA) บทความนี้อธิบายแบบง่าย สิ่งที่ต้องทำ เช็กลิสต์สำหรับระบบหลังบ้าน LINE และระบบอัตโนมัติ">
+<meta property="og:url" content="https://systemsbuilderlab.com/blog/pdpa-customer-data">
+<meta name="theme-color" content="#fafafc">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="preload" href="../assets/fonts/noto-sans-thai-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css?v=45cf0f13">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"PDPA กับข้อมูลลูกค้าในระบบ ต้องทำอะไรบ้าง","description":"ร้านค้าและธุรกิจที่เก็บชื่อ เบอร์ ที่อยู่ลูกค้า ต้องทำตาม พ.ร.บ. คุ้มครองข้อมูลส่วนบุคคล (PDPA) บทความนี้อธิบายแบบง่าย สิ่งที่ต้องทำ เช็กลิสต์สำหรับระบบหลังบ้าน LINE และระบบอัตโนมัติ","inLanguage":"th","mainEntityOfPage":"https://systemsbuilderlab.com/blog/pdpa-customer-data","image":"https://systemsbuilderlab.com/assets/blog/photos/pdpa-customer-data.jpg","datePublished":"2026-12-17","dateModified":"2026-12-17","articleSection":"ระบบหลังบ้าน","keywords":"PDPA, PDPA SME, พ.ร.บ.คุ้มครองข้อมูลส่วนบุคคล, ข้อมูลลูกค้า, privacy notice, ความยินยอม","author":{"@type":"Organization","name":"System Builder Lab","url":"https://systemsbuilderlab.com/"},"publisher":{"@id":"https://systemsbuilderlab.com/#org"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"หน้าแรก","item":"https://systemsbuilderlab.com/"},{"@type":"ListItem","position":2,"name":"บล็อก","item":"https://systemsbuilderlab.com/blog/"},{"@type":"ListItem","position":3,"name":"PDPA กับข้อมูลลูกค้าในระบบ ต้องทำอะไรบ้าง","item":"https://systemsbuilderlab.com/blog/pdpa-customer-data"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"ร้านออนไลน์เล็ก ๆ ต้องทำ PDPA ไหม","acceptedAnswer":{"@type":"Answer","text":"เกี่ยวข้อง ถ้าเก็บชื่อ ที่อยู่ หรือเบอร์ลูกค้า หน้าที่หลักคือบอกลูกค้าว่าเก็บอะไรเพื่ออะไร ใช้ตามที่บอก ดูแลให้ปลอดภัย และให้ลูกค้าขอลบได้ รายละเอียดบางข้อ เช่น การตั้งเจ้าหน้าที่คุ้มครองข้อมูล ขึ้นกับลักษณะและขนาดของการประมวลผล"}},{"@type":"Question","name":"ต้องขอความยินยอมทุกครั้งไหม","acceptedAnswer":{"@type":"Answer","text":"ไม่ทุกกรณี ถ้าใช้ข้อมูลเพื่อทำตามที่ลูกค้าสั่งซื้อ เช่น ส่งของ มักไม่ต้องขอความยินยอมแยก แต่การใช้เพื่อการตลาด หรือข้อมูลอ่อนไหวอย่างข้อมูลสุขภาพ มักต้องขอความยินยอมให้ชัดเจน"}},{"@type":"Question","name":"ถ้าไม่ทำตาม มีโทษอะไร","acceptedAnswer":{"@type":"Answer","text":"มีทั้งความรับผิดทางแพ่ง โทษทางอาญาในบางกรณี และโทษปรับทางปกครองที่สูงถึงหลักล้านบาท แต่สำหรับธุรกิจส่วนใหญ่ ความเสียหายที่ใหญ่กว่าคือความเชื่อใจของลูกค้าเมื่อข้อมูลรั่ว"}}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">ข้ามไปเนื้อหา</a>
+<div class="preview-bar" role="note"><b>Preview v6</b> · ข้อความพื้นเหลือง <span class="tbc">แบบนี้</span> ต้องยืนยันก่อนขึ้นเว็บจริง</div>
+<header class="gnav">
+  <nav class="gnav-in" aria-label="เมนูหลัก">
+    <ul class="gnav-list">
+      <li class="logo"><a class="gnav-link gnav-logo" href="../index.html" aria-label="System Builder Lab"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M23 9.5H13.3a3.25 3.25 0 0 0 0 6.5h5.4a3.25 3.25 0 0 1 0 6.5H9" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/></svg><span class="wm" aria-hidden="true">System Builder Lab</span></a></li>
+      <li class="d"><a class="gnav-link" href="../services/consulting.html">ที่ปรึกษา</a></li><li class="d"><a class="gnav-link" href="../workshop.html" data-fly="fly-learn" aria-expanded="false" aria-controls="fly-learn">เวิร์กช็อป Claude</a></li><li class="d"><a class="gnav-link" href="../services/database.html" data-fly="fly-services" aria-expanded="false" aria-controls="fly-services">ระบบหลังบ้าน</a></li><li class="d"><a class="gnav-link" href="../services/automation.html" data-fly="fly-services" aria-expanded="false" aria-controls="fly-services">ระบบอัตโนมัติ</a></li><li class="d"><a class="gnav-link" href="../services/website.html" data-fly="fly-services" aria-expanded="false" aria-controls="fly-services">เว็บไซต์</a></li><li class="d"><a class="gnav-link" href="../services/server.html" data-fly="fly-services" aria-expanded="false" aria-controls="fly-services">เซิร์ฟเวอร์</a></li><li class="d"><a class="gnav-link" href="../blog/index.html" data-fly="fly-learn" aria-expanded="false" aria-controls="fly-learn">บล็อก</a></li><li class="d"><a class="gnav-link" href="../about.html">เกี่ยวกับเรา</a></li><li class="d"><a class="gnav-link" href="../contact.html">ติดต่อ</a></li>
+      <li class="d"><a class="gnav-link gnav-lang" href="../en/blog/index.html" hreflang="en" lang="en" aria-label="English version"><b>TH</b>&nbsp;/&nbsp;EN</a></li>
+      <li><a class="gnav-link gnav-icon" href="../contact.html" aria-label="คุยทาง LINE"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.2c3.5 0 6.3 2.2 6.3 5s-2.8 5-6.3 5c-.6 0-1.2-.1-1.8-.2L3 13.6l.8-2.6C2.5 10 1.7 8.7 1.7 7.2c0-2.8 2.8-5 6.3-5z" stroke-linejoin="round"/></svg></a></li>
+      <li><button class="gnav-link gnav-burger" aria-label="เปิดเมนู" aria-expanded="false" aria-controls="mnav"><span></span></button></li>
+    </ul>
+  </nav>
+  <div class="flyout" id="fly-services"><div class="flyout-in"><div class="group big"><h3>บริการทั้งหมด</h3><a href="../services/consulting.html">ที่ปรึกษาระบบและ AI</a><a href="../services/database.html">ระบบหลังบ้าน (ฐานข้อมูล)</a><a href="../services/automation.html">ระบบอัตโนมัติและ AI</a><a href="../services/website.html">เว็บไซต์</a><a href="../services/server.html">เซิร์ฟเวอร์ของคุณเอง</a></div><div class="group small"><h3>เลือกบริการ</h3><a href="../services/index.html">บริการทั้งหมด</a><a href="../services/index.html#compare">เปรียบเทียบแพ็กเกจ</a><a href="../about.html#how">วิธีทำงานกับเรา</a><a href="../services/index.html#faq">คำถามที่พบบ่อย</a></div><div class="group small"><h3>ธุรกิจที่เราช่วย</h3><a href="../services/index.html#shop">ร้านค้าออนไลน์</a><a href="../services/index.html#clinic">คลินิกและบริการ</a><a href="../services/index.html#food">ร้านอาหารและคาเฟ่</a><a href="../services/index.html#b2b">ขายส่งและ B2B</a></div></div></div>
+  <div class="flyout" id="fly-learn"><div class="flyout-in"><div class="group big"><h3>เรียนรู้</h3><a href="../workshop.html">เวิร์กช็อป Claude</a><a href="../guides.html">คู่มือฟรี</a><a href="../blog/index.html">บล็อก</a></div><div class="group small"><h3>คู่มือ</h3><a href="../guides/ep1.html">EP1 รู้จัก Claude</a><a href="../guides/ep2.html">EP2 สร้างระบบอัตโนมัติ</a><a href="../guides.html#ep3">EP3 เซิร์ฟเวอร์ของคุณเอง</a></div><div class="group small"><h3>ชุมชน</h3><a href="https://www.facebook.com/systemsbuilderlab">Facebook</a><a href="https://www.tiktok.com/@systemsbuilderlab">TikTok</a></div></div></div>
+</header>
+<div class="curtain" aria-hidden="true"></div>
+<nav class="mnav" id="mnav" aria-label="เมนูมือถือ">
+  <a href="../services/consulting.html">ที่ปรึกษา</a><a href="../workshop.html">เวิร์กช็อป Claude</a><a href="../services/database.html">ระบบหลังบ้าน</a><a href="../services/automation.html">ระบบอัตโนมัติ</a><a href="../services/website.html">เว็บไซต์</a><a href="../services/server.html">เซิร์ฟเวอร์</a><a href="../blog/index.html">บล็อก</a><a href="../about.html">เกี่ยวกับเรา</a><a href="../contact.html">ติดต่อ</a>
+  <h3>คุยทาง LINE</h3><div class="sub"><a href="https://line.me/R/ti/p/@systemsbuilderlab">LINE @systemsbuilderlab</a><a href="../en/blog/index.html" lang="en">English</a></div>
+</nav>
+<div class="po-prog" aria-hidden="true"></div>
+<main id="main">
+  <article>
+    <header class="po-head">
+      <nav class="po-crumb" aria-label="breadcrumb"><a href="../index.html">หน้าแรก</a><span aria-hidden="true">›</span><a href="../blog/index.html">บล็อก</a><span aria-hidden="true">›</span><a href="../blog/index.html#backoffice">ระบบหลังบ้าน</a></nav>
+      <span class="po-cat">ระบบหลังบ้าน</span>
+      <h1>PDPA กับข้อมูลลูกค้าในระบบ <span class="nw">ต้องทำอะไรบ้าง</span></h1>
+      <p class="po-lede">ทุกธุรกิจที่เก็บชื่อ เบอร์โทร หรือที่อยู่ลูกค้า เกี่ยวข้องกับ PDPA ทั้งนั้น บทความนี้อธิบายแบบไม่ใช้ศัพท์กฎหมาย ว่าธุรกิจเล็กต้องทำอะไร โดยเฉพาะเมื่อข้อมูลอยู่ในระบบและไหลผ่านเครื่องมือหลายตัว</p>
+      <div class="po-meta"><svg class="po-av" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M23 9.5H13.3a3.25 3.25 0 0 0 0 6.5h5.4a3.25 3.25 0 0 1 0 6.5H9" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/></svg><div><b>ทีม System Builder Lab</b><time datetime="2026-12-17">17 ธันวาคม 2569</time> · อ่าน 3 นาที</div></div>
+    </header>
+    <figure class="po-cover"><img src="../assets/blog/photos/pdpa-customer-data.jpg" width="1200" height="630" alt="คนกำลังพิมพ์ข้อความบนโทรศัพท์ ข้างแล็ปท็อปบนโต๊ะ" fetchpriority="high"><figcaption>ภาพ: Pexels</figcaption></figure>
+    <div class="po-body">
+      <nav class="po-toc" aria-label="ในบทความนี้"><details open><summary>ในบทความนี้</summary><a href="#what">PDPA คืออะไร เกี่ยวกับร้านเล็กไหม</a><a href="#principles">หลัก 5 ข้อที่ต้องจำ</a><a href="#systems">เช็กลิสต์สำหรับระบบของคุณ</a><a href="#breach">ถ้าข้อมูลรั่ว ต้องทำอะไร</a><a href="#faq">คำถามที่พบบ่อย</a></details></nav>
+      <div class="po-text">
+<div class="po-warn"><b>บทความนี้ไม่ใช่คำปรึกษาทางกฎหมาย</b>เป็นคำอธิบายทั่วไปเพื่อให้เข้าใจภาพรวม สำหรับกรณีเฉพาะของธุรกิจคุณ ควรปรึกษานักกฎหมาย หรือดูข้อมูลจากสำนักงานคณะกรรมการคุ้มครองข้อมูลส่วนบุคคล (สคส.)</div>
+        <div class="po-sum"><b>สรุปใน 30 วินาที</b>
+          <ul>
+            <li>PDPA คือกฎหมายที่ดูแลข้อมูลที่ระบุตัวคนได้ เช่น ชื่อ เบอร์ ที่อยู่ อีเมล รูปถ่าย ธุรกิจทุกขนาดที่เก็บข้อมูลเหล่านี้เกี่ยวข้อง</li>
+            <li>หลักง่าย ๆ: บอกลูกค้าว่าเก็บอะไร เพื่ออะไร เก็บเท่าที่จำเป็น ดูแลให้ปลอดภัย และให้ลูกค้าขอดูหรือขอลบได้</li>
+            <li>ในระบบ: จำกัดคนที่เห็นข้อมูล รู้ว่าข้อมูลไหลไปเครื่องมือไหนบ้าง และลบข้อมูลที่ไม่ใช้แล้ว</li>
+          </ul>
+        </div>
+
+        <h2 id="what">PDPA คืออะไร เกี่ยวกับร้านเล็กไหม</h2>
+        <p>PDPA คือ พ.ร.บ. คุ้มครองข้อมูลส่วนบุคคล พ.ศ. 2562 ที่บังคับใช้เต็มรูปแบบตั้งแต่ปี 2565 ดูแล "ข้อมูลส่วนบุคคล" คือข้อมูลที่ทำให้รู้ว่าเป็นใคร เช่น ชื่อ เบอร์โทร ที่อยู่ส่งของ อีเมล LINE ID รูปถ่าย</p>
+        <p>ถ้าคุณจดชื่อและที่อยู่ลูกค้าเพื่อส่งของ หรือเก็บเบอร์ไว้ทักโปรโมชัน คุณเกี่ยวข้องกับ PDPA แล้ว ไม่ว่าธุรกิจจะเล็กแค่ไหน</p>
+        <p>ข้อมูลบางประเภทถือเป็น <strong>ข้อมูลอ่อนไหว</strong> ต้องระวังเป็นพิเศษ เช่น ข้อมูลสุขภาพ ซึ่งคลินิกและธุรกิจความงามเก็บเป็นประจำ</p>
+
+        <h2 id="principles">หลัก 5 ข้อที่ต้องจำ</h2>
+        <ol class="po-steps">
+          <li><strong>บอกให้ชัด</strong><br>แจ้งลูกค้าว่าเก็บข้อมูลอะไร เพื่ออะไร เก็บนานแค่ไหน ส่งต่อให้ใคร ผ่านประกาศความเป็นส่วนตัว (Privacy notice)</li>
+          <li><strong>มีเหตุผลที่ถูกต้อง</strong><br>เช่น ต้องใช้ที่อยู่เพื่อส่งของที่ลูกค้าสั่ง แต่ถ้าจะส่งโปรโมชันหรือใช้ทำการตลาด มักต้องขอความยินยอมแยก</li>
+          <li><strong>เก็บเท่าที่จำเป็น</strong><br>ไม่ต้องขอวันเกิดหรือเลขบัตรประชาชน ถ้าไม่ได้ใช้จริง</li>
+          <li><strong>ดูแลให้ปลอดภัย</strong><br>จำกัดคนเข้าถึง ใช้รหัสผ่านที่ดี ไม่ส่งไฟล์ลูกค้าในกลุ่มแชทที่มีคนนอก</li>
+          <li><strong>เคารพสิทธิ์ของลูกค้า</strong><br>ลูกค้าขอดู ขอแก้ ขอลบ หรือขอให้หยุดใช้ข้อมูลได้ ต้องมีช่องทางให้ติดต่อ</li>
+        </ol>
+
+        <h2 id="systems">เช็กลิสต์สำหรับระบบของคุณ</h2>
+        <h3>ระบบหลังบ้าน</h3>
+        <ul class="po-check">
+          <li>พนักงานแต่ละคนเห็นเฉพาะข้อมูลที่ต้องใช้ เช่น ไรเดอร์เห็นที่อยู่ แต่ไม่เห็นประวัติการซื้อ</li>
+          <li>บัญชีระบบเป็นชื่อธุรกิจ และปิดสิทธิ์ทันทีเมื่อพนักงานลาออก</li>
+          <li>มีวิธีหาและลบข้อมูลลูกค้าคนหนึ่งได้ เมื่อลูกค้าขอ</li>
+          <li>ลบหรือทำให้ระบุตัวไม่ได้ เมื่อข้อมูลเก่าเกินที่จำเป็น</li>
+        </ul>
+        <h3>LINE และแชท</h3>
+        <ul class="po-check">
+          <li>ไม่ส่งข้อมูลลูกค้าทั้งชุดในกลุ่ม LINE ที่มีคนนอกหรือคนที่ไม่เกี่ยว</li>
+          <li>ส่งโปรโมชันเฉพาะลูกค้าที่ยินยอม และมีวิธีให้เลิกรับ</li>
+        </ul>
+        <h3>ระบบอัตโนมัติและ AI</h3>
+        <ul class="po-check">
+          <li>จดไว้ว่าข้อมูลลูกค้าไหลผ่านเครื่องมือไหนบ้าง (เช่น ฟอร์ม → ฐานข้อมูล → LINE)</li>
+          <li>ส่งให้แต่ละเครื่องมือเฉพาะข้อมูลที่ต้องใช้</li>
+          <li>ก่อนวางข้อมูลลูกค้าในแชท AI ตัดส่วนที่ระบุตัวออก ถ้างานนั้นไม่จำเป็นต้องใช้</li>
+          <li>ถ้าข้อมูลอ่อนไหวมาก พิจารณาเก็บบน <a href="../blog/own-server.html">เซิร์ฟเวอร์ของตัวเอง</a></li>
+        </ul>
+
+        <h2 id="breach">ถ้าข้อมูลรั่ว ต้องทำอะไร</h2>
+        <p>ถ้าข้อมูลส่วนบุคคลรั่วไหล และมีความเสี่ยงต่อลูกค้า กฎหมายกำหนดให้แจ้ง สคส. ภายใน 72 ชั่วโมงนับจากที่รู้ และถ้าเสี่ยงสูงต้องแจ้งลูกค้าที่ได้รับผลกระทบด้วย ควรเตรียมไว้ล่วงหน้าว่าใครรับผิดชอบ และติดต่อใคร</p>
+        <div class="po-tip"><b>เริ่มจากเรื่องเล็กที่ทำได้วันนี้</b>เขียนประกาศความเป็นส่วนตัวสั้น ๆ ไว้บนเว็บและใน LINE OA ทบทวนว่าใครเข้าถึงข้อมูลลูกค้าได้บ้าง และลบไฟล์ลูกค้าเก่าที่กระจายอยู่ในเครื่องส่วนตัว</div>
+
+        <h2 id="faq">คำถามที่พบบ่อย</h2>
+        <div class="po-faq">
+          <details><summary>ร้านออนไลน์เล็ก ๆ ต้องทำ PDPA ไหม</summary><div class="ans">เกี่ยวข้อง ถ้าเก็บชื่อ ที่อยู่ หรือเบอร์ลูกค้า หน้าที่หลักคือบอกลูกค้าว่าเก็บอะไรเพื่ออะไร ใช้ตามที่บอก ดูแลให้ปลอดภัย และให้ลูกค้าขอลบได้ รายละเอียดบางข้อ เช่น การตั้งเจ้าหน้าที่คุ้มครองข้อมูล ขึ้นกับลักษณะและขนาดของการประมวลผล</div></details>
+          <details><summary>ต้องขอความยินยอมทุกครั้งไหม</summary><div class="ans">ไม่ทุกกรณี ถ้าใช้ข้อมูลเพื่อทำตามที่ลูกค้าสั่งซื้อ เช่น ส่งของ มักไม่ต้องขอความยินยอมแยก แต่การใช้เพื่อการตลาด หรือข้อมูลอ่อนไหวอย่างข้อมูลสุขภาพ มักต้องขอความยินยอมให้ชัดเจน</div></details>
+          <details><summary>ถ้าไม่ทำตาม มีโทษอะไร</summary><div class="ans">มีทั้งความรับผิดทางแพ่ง โทษทางอาญาในบางกรณี และโทษปรับทางปกครองที่สูงถึงหลักล้านบาท แต่สำหรับธุรกิจส่วนใหญ่ ความเสียหายที่ใหญ่กว่าคือความเชื่อใจของลูกค้าเมื่อข้อมูลรั่ว</div></details>
+        </div>
+        <div class="po-author"><svg class="po-av" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M23 9.5H13.3a3.25 3.25 0 0 0 0 6.5h5.4a3.25 3.25 0 0 1 0 6.5H9" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/></svg><div><b>ทีม System Builder Lab</b>เราวางระบบให้ธุรกิจ SME ไทย ทั้งระบบหลังบ้าน ระบบอัตโนมัติ เว็บไซต์ และสอนใช้ Claude บทความนี้เขียนจากสิ่งที่เราเจอในงานจริง โดยไม่ใส่ชื่อลูกค้า</div></div>
+        <div class="po-cta">
+          <h2>อยากให้ระบบของคุณดูแลข้อมูลลูกค้าถูกต้อง</h2>
+          <p>เราออกแบบระบบหลังบ้านและระบบอัตโนมัติ ให้เก็บข้อมูลเท่าที่จำเป็น กำหนดสิทธิ์ได้ และรู้ว่าข้อมูลไปที่ไหน</p>
+          <a class="btn" href="https://line.me/R/ti/p/@systemsbuilderlab">คุยทาง LINE</a><a class="btn secondary" href="../services/database.html">ดูบริการระบบหลังบ้าน</a>
+        </div>
+        <p class="po-upd">อัปเดตล่าสุด 17 ธันวาคม 2569</p>
+      </div>
+    </div>
+  </article>
+  <section class="po-rel" aria-labelledby="rel-h">
+    <div class="bx-in">
+      <h2 class="bx-h" id="rel-h">อ่านต่อ</h2>
+      <div class="bx-grid"><a class="bx-card" data-cat="backoffice" href="../blog/back-office-system-sme.html"><img src="../assets/blog/photos/back-office-system-sme.jpg" width="1200" height="630" alt="" loading="lazy"><span class="bx-tx"><small>ระบบหลังบ้าน</small><b>ระบบหลังบ้านคืออะไร SME <span class="nw">ต้องมีไหม</span></b><p>7 สัญญาณว่าถึงเวลาต้องมี เทียบ Excel โปรแกรมสำเร็จรูป และ Airtable พร้อมวิธีเริ่ม 5 ขั้นที่ไม่เสียเงินฟรี</p><em>17 ธ.ค. 2569 · อ่าน 6 นาที</em></span></a><a class="bx-card" data-cat="backoffice" href="../blog/excel-to-system.html"><img src="../assets/blog/photos/excel-to-system.jpg" width="1200" height="630" alt="" loading="lazy"><span class="bx-tx"><small>ระบบหลังบ้าน</small><b>เมื่อไหร่ควร<span class="nw">เลิกใช้ Excel</span></b><p>6 สัญญาณว่าธุรกิจโตเกินตารางแล้ว ควรย้ายไปที่ไหน และย้ายยังไงไม่ให้งานสะดุด</p><em>17 ธ.ค. 2569 · อ่าน 3 นาที</em></span></a><a class="bx-card" data-cat="backoffice" href="../blog/airtable-vs-google-sheets.html"><img src="../assets/blog/photos/airtable-vs-google-sheets.jpg" width="1200" height="630" alt="" loading="lazy"><span class="bx-tx"><small>ระบบหลังบ้าน</small><b>Airtable กับ Google Sheets <span class="nw">ต่างกันยังไง</span></b><p>ต่างกันตรงไหน งานแบบไหนเหมาะกับตัวไหน และสัญญาณว่าควรย้าย</p><em>17 ธ.ค. 2569 · อ่าน 3 นาที</em></span></a></div>
+    </div>
+  </section>
+</main>
+<footer class="footer">
+  <div class="footer-in">
+    <div class="note"><p>ราคาทั้งหมดเป็นราคาเริ่มต้น ราคาจริงขึ้นกับขอบเขตงาน และสรุปในใบเสนอราคาก่อนเริ่มงาน</p><p>ค่าบริการของแพลตฟอร์ม เช่น LINE OA, Airtable และค่าใช้งาน AI ลูกค้าชำระกับผู้ให้บริการโดยตรง</p><p>ชื่อ ตัวเลข และข้อความในภาพตัวอย่างเป็นข้อมูลสมมุติ เพื่อแสดงหน้าตาของระบบ</p></div>
+    <nav class="crumbs" aria-label="breadcrumb"><a href="../index.html" aria-label="หน้าแรก"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M23 9.5H13.3a3.25 3.25 0 0 0 0 6.5h5.4a3.25 3.25 0 0 1 0 6.5H9" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/></svg></a> › <span>PDPA กับข้อมูลลูกค้าในระบบ ต้องทำอะไรบ้าง</span></nav>
+    <div class="footer-cols"><div class="fcol"><h4><button class="fcol-btn" type="button">บริการ</button></h4><div class="fcol-links"><a href="../services/consulting.html">ที่ปรึกษาระบบและ AI</a><a href="../services/database.html">ระบบหลังบ้าน (ฐานข้อมูล)</a><a href="../services/automation.html">ระบบอัตโนมัติและ AI</a><a href="../services/website.html">เว็บไซต์</a><a href="../services/server.html">เซิร์ฟเวอร์ของคุณเอง</a></div></div><div class="fcol"><h4><button class="fcol-btn" type="button">เรียนรู้</button></h4><div class="fcol-links"><a href="../workshop.html">เวิร์กช็อป Claude</a><a href="../guides.html">คู่มือฟรี</a><a href="../blog/index.html">บล็อก</a><a href="../guides/ep1.html">EP1 รู้จัก Claude</a><a href="../guides/ep2.html">EP2 สร้างระบบอัตโนมัติ</a></div></div><div class="fcol"><h4><button class="fcol-btn" type="button">เลือกบริการ</button></h4><div class="fcol-links"><a href="../services/index.html">บริการทั้งหมด</a><a href="../services/index.html#compare">เปรียบเทียบแพ็กเกจ</a><a href="../about.html#how">วิธีทำงานกับเรา</a><a href="../services/index.html#faq">คำถามที่พบบ่อย</a></div></div><div class="fcol"><h4><button class="fcol-btn" type="button">เกี่ยวกับเรา</button></h4><div class="fcol-links"><a href="../about.html">ทีมของเรา</a><a href="../about.html#how">วิธีทำงาน</a><a href="../contact.html">ติดต่อ</a></div></div><div class="fcol"><h4><button class="fcol-btn" type="button">ติดตาม</button></h4><div class="fcol-links"><a href="https://line.me/R/ti/p/@systemsbuilderlab">LINE @systemsbuilderlab</a><a href="https://www.facebook.com/systemsbuilderlab">Facebook</a><a href="https://www.tiktok.com/@systemsbuilderlab">TikTok</a></div></div></div>
+    <p class="shop">ช่องทางอื่น: <a href="https://line.me/R/ti/p/@systemsbuilderlab">คุยกับเราทาง LINE</a> หรือดู <a href="../contact.html">ช่องทางติดต่อทั้งหมด</a></p>
+    <div class="base"><span>© 2026 System Builder Lab สงวนลิขสิทธิ์</span><nav><a href="../privacy.html">นโยบายความเป็นส่วนตัว</a><a href="../terms.html">ข้อกำหนดการใช้งาน</a></nav><span>ประเทศไทย · <a href="../en/blog/index.html" lang="en" hreflang="en">English</a></span></div>
+  </div>
+</footer>
+<script src="../assets/site.js?v=104ae1e4" defer></script>
+</body>
+</html>

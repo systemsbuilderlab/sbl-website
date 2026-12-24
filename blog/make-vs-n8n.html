@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Make กับ n8n เลือกอะไรดี เทียบความง่าย วิธีคิดเงิน และงานที่เหมาะกับ SME | System Builder Lab</title>
+<meta name="description" content="Make และ n8n เป็นเครื่องมือทำระบบอัตโนมัติยอดนิยม บทความนี้เทียบแบบเข้าใจง่าย ใช้ยากง่ายแค่ไหน คิดเงินยังไง ข้อมูลอยู่ที่ไหน และธุรกิจแบบไหนควรเลือกตัวไหน">
+<link rel="canonical" href="https://systemsbuilderlab.com/blog/make-vs-n8n">
+
+<link rel="alternate" hreflang="th" href="https://systemsbuilderlab.com/blog/make-vs-n8n">
+
+<link rel="alternate" hreflang="x-default" href="https://systemsbuilderlab.com/blog/make-vs-n8n">
+<meta property="og:type" content="article"><meta property="og:image" content="https://systemsbuilderlab.com/assets/blog/photos/make-vs-n8n.jpg">
+<meta property="og:site_name" content="System Builder Lab">
+<meta property="og:locale" content="th_TH">
+<meta property="og:title" content="Make กับ n8n เลือกอะไรดี">
+<meta property="og:description" content="Make และ n8n เป็นเครื่องมือทำระบบอัตโนมัติยอดนิยม บทความนี้เทียบแบบเข้าใจง่าย ใช้ยากง่ายแค่ไหน คิดเงินยังไง ข้อมูลอยู่ที่ไหน และธุรกิจแบบไหนควรเลือกตัวไหน">
+<meta property="og:url" content="https://systemsbuilderlab.com/blog/make-vs-n8n">
+<meta name="theme-color" content="#fafafc">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="preload" href="../assets/fonts/noto-sans-thai-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css?v=45cf0f13">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"Make กับ n8n เลือกอะไรดี","description":"Make และ n8n เป็นเครื่องมือทำระบบอัตโนมัติยอดนิยม บทความนี้เทียบแบบเข้าใจง่าย ใช้ยากง่ายแค่ไหน คิดเงินยังไง ข้อมูลอยู่ที่ไหน และธุรกิจแบบไหนควรเลือกตัวไหน","inLanguage":"th","mainEntityOfPage":"https://systemsbuilderlab.com/blog/make-vs-n8n","image":"https://systemsbuilderlab.com/assets/blog/photos/make-vs-n8n.jpg","datePublished":"2026-12-17","dateModified":"2026-12-17","articleSection":"ระบบอัตโนมัติ","keywords":"Make กับ n8n, Make vs n8n, n8n คืออะไร, Make.com, ระบบอัตโนมัติ, workflow automation","author":{"@type":"Organization","name":"System Builder Lab","url":"https://systemsbuilderlab.com/"},"publisher":{"@id":"https://systemsbuilderlab.com/#org"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"หน้าแรก","item":"https://systemsbuilderlab.com/"},{"@type":"ListItem","position":2,"name":"บล็อก","item":"https://systemsbuilderlab.com/blog/"},{"@type":"ListItem","position":3,"name":"Make กับ n8n เลือกอะไรดี","item":"https://systemsbuilderlab.com/blog/make-vs-n8n"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"n8n ใช้ฟรีได้จริงไหม","acceptedAnswer":{"@type":"Answer","text":"ถ้าติดตั้งบนเซิร์ฟเวอร์ของตัวเอง ตัวโปรแกรมรุ่นสำหรับชุมชนไม่มีค่าใช้งาน แต่ต้องจ่ายค่าเซิร์ฟเวอร์และต้องมีคนดูแล ถ้าใช้แบบคลาวด์ของ n8n จะมีค่ารายเดือน ตรวจเงื่อนไขล่าสุดที่เว็บไซต์ n8n"}},{"@type":"Question","name":"ย้ายจาก Make ไป n8n ยากไหม","acceptedAnswer":{"@type":"Answer","text":"ต้องสร้างขั้นตอนใหม่ใน n8n เพราะย้ายไฟล์ตรง ๆ ไม่ได้ แต่ถ้าขั้นตอนเดิมออกแบบชัดเจน การสร้างใหม่ไม่ยาก ควรย้ายทีละงาน และใช้คู่กันช่วงสั้น ๆ"}},{"@type":"Question","name":"เชื่อม LINE ได้ทั้งสองตัวไหม","acceptedAnswer":{"@type":"Answer","text":"ได้ทั้งสองตัว ผ่าน LINE Messaging API ใช้ส่งข้อความแจ้งเตือนเข้า LINE หรือรับข้อความจาก LINE OA มาประมวลผลต่อ"}}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">ข้ามไปเนื้อหา</a>
+<div class="preview-bar" role="note"><b>Preview v6</b> · ข้อความพื้นเหลือง <span class="tbc">แบบนี้</span> ต้องยืนยันก่อนขึ้นเว็บจริง</div>
+<header class="gnav">
+  <nav class="gnav-in" aria-label="เมนูหลัก">
+    <ul class="gnav-list">
+      <li class="logo"><a class="gnav-link gnav-logo" href="../index.html" aria-label="System Builder Lab"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M23 9.5H13.3a3.25 3.25 0 0 0 0 6.5h5.4a3.25 3.25 0 0 1 0 6.5H9" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/></svg><span class="wm" aria-hidden="true">System Builder Lab</span></a></li>
+      <li class="d"><a class="gnav-link" href="../services/consulting.html">ที่ปรึกษา</a></li><li class="d"><a class="gnav-link" href="../workshop.html" data-fly="fly-learn" aria-expanded="false" aria-controls="fly-learn">เวิร์กช็อป Claude</a></li><li class="d"><a class="gnav-link" href="../services/database.html" data-fly="fly-services" aria-expanded="false" aria-controls="fly-services">ระบบหลังบ้าน</a></li><li class="d"><a class="gnav-link" href="../services/automation.html" data-fly="fly-services" aria-expanded="false" aria-controls="fly-services">ระบบอัตโนมัติ</a></li><li class="d"><a class="gnav-link" href="../services/website.html" data-fly="fly-services" aria-expanded="false" aria-controls="fly-services">เว็บไซต์</a></li><li class="d"><a class="gnav-link" href="../services/server.html" data-fly="fly-services" aria-expanded="false" aria-controls="fly-services">เซิร์ฟเวอร์</a></li><li class="d"><a class="gnav-link" href="../blog/index.html" data-fly="fly-learn" aria-expanded="false" aria-controls="fly-learn">บล็อก</a></li><li class="d"><a class="gnav-link" href="../about.html">เกี่ยวกับเรา</a></li><li class="d"><a class="gnav-link" href="../contact.html">ติดต่อ</a></li>
+      <li class="d"><a class="gnav-link gnav-lang" href="../en/blog/index.html" hreflang="en" lang="en" aria-label="English version"><b>TH</b>&nbsp;/&nbsp;EN</a></li>
+      <li><a class="gnav-link gnav-icon" href="../contact.html" aria-label="คุยทาง LINE"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.2c3.5 0 6.3 2.2 6.3 5s-2.8 5-6.3 5c-.6 0-1.2-.1-1.8-.2L3 13.6l.8-2.6C2.5 10 1.7 8.7 1.7 7.2c0-2.8 2.8-5 6.3-5z" stroke-linejoin="round"/></svg></a></li>
+      <li><button class="gnav-link gnav-burger" aria-label="เปิดเมนู" aria-expanded="false" aria-controls="mnav"><span></span></button></li>
+    </ul>
+  </nav>
+  <div class="flyout" id="fly-services"><div class="flyout-in"><div class="group big"><h3>บริการทั้งหมด</h3><a href="../services/consulting.html">ที่ปรึกษาระบบและ AI</a><a href="../services/database.html">ระบบหลังบ้าน (ฐานข้อมูล)</a><a href="../services/automation.html">ระบบอัตโนมัติและ AI</a><a href="../services/website.html">เว็บไซต์</a><a href="../services/server.html">เซิร์ฟเวอร์ของคุณเอง</a></div><div class="group small"><h3>เลือกบริการ</h3><a href="../services/index.html">บริการทั้งหมด</a><a href="../services/index.html#compare">เปรียบเทียบแพ็กเกจ</a><a href="../about.html#how">วิธีทำงานกับเรา</a><a href="../services/index.html#faq">คำถามที่พบบ่อย</a></div><div class="group small"><h3>ธุรกิจที่เราช่วย</h3><a href="../services/index.html#shop">ร้านค้าออนไลน์</a><a href="../services/index.html#clinic">คลินิกและบริการ</a><a href="../services/index.html#food">ร้านอาหารและคาเฟ่</a><a href="../services/index.html#b2b">ขายส่งและ B2B</a></div></div></div>
+  <div class="flyout" id="fly-learn"><div class="flyout-in"><div class="group big"><h3>เรียนรู้</h3><a href="../workshop.html">เวิร์กช็อป Claude</a><a href="../guides.html">คู่มือฟรี</a><a href="../blog/index.html">บล็อก</a></div><div class="group small"><h3>คู่มือ</h3><a href="../guides/ep1.html">EP1 รู้จัก Claude</a><a href="../guides/ep2.html">EP2 สร้างระบบอัตโนมัติ</a><a href="../guides.html#ep3">EP3 เซิร์ฟเวอร์ของคุณเอง</a></div><div class="group small"><h3>ชุมชน</h3><a href="https://www.facebook.com/systemsbuilderlab">Facebook</a><a href="https://www.tiktok.com/@systemsbuilderlab">TikTok</a></div></div></div>
+</header>
+<div class="curtain" aria-hidden="true"></div>
+<nav class="mnav" id="mnav" aria-label="เมนูมือถือ">
+  <a href="../services/consulting.html">ที่ปรึกษา</a><a href="../workshop.html">เวิร์กช็อป Claude</a><a href="../services/database.html">ระบบหลังบ้าน</a><a href="../services/automation.html">ระบบอัตโนมัติ</a><a href="../services/website.html">เว็บไซต์</a><a href="../services/server.html">เซิร์ฟเวอร์</a><a href="../blog/index.html">บล็อก</a><a href="../about.html">เกี่ยวกับเรา</a><a href="../contact.html">ติดต่อ</a>
+  <h3>คุยทาง LINE</h3><div class="sub"><a href="https://line.me/R/ti/p/@systemsbuilderlab">LINE @systemsbuilderlab</a><a href="../en/blog/index.html" lang="en">English</a></div>
+</nav>
+<div class="po-prog" aria-hidden="true"></div>
+<main id="main">
+  <article>
+    <header class="po-head">
+      <nav class="po-crumb" aria-label="breadcrumb"><a href="../index.html">หน้าแรก</a><span aria-hidden="true">›</span><a href="../blog/index.html">บล็อก</a><span aria-hidden="true">›</span><a href="../blog/index.html#automation">ระบบอัตโนมัติ</a></nav>
+      <span class="po-cat">ระบบอัตโนมัติ</span>
+      <h1>Make กับ n8n <span class="nw">เลือกอะไรดี</span></h1>
+      <p class="po-lede">ถ้าคุณกำลังจะเริ่มทำระบบอัตโนมัติ สองชื่อที่จะเจอบ่อยที่สุดคือ Make กับ n8n ทั้งคู่ทำงานคล้ายกัน แต่ต่างกันในจุดที่สำคัญกับธุรกิจ</p>
+      <div class="po-meta"><svg class="po-av" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M23 9.5H13.3a3.25 3.25 0 0 0 0 6.5h5.4a3.25 3.25 0 0 1 0 6.5H9" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/></svg><div><b>ทีม System Builder Lab</b><time datetime="2026-12-17">17 ธันวาคม 2569</time> · อ่าน 3 นาที</div></div>
+    </header>
+    <figure class="po-cover"><img src="../assets/blog/photos/make-vs-n8n.jpg" width="1200" height="630" alt="เจ้าของร้านออนไลน์สองคนแพ็กสินค้าข้างแล็ปท็อป" fetchpriority="high"><figcaption>ภาพ: Pexels</figcaption></figure>
+    <div class="po-body">
+      <nav class="po-toc" aria-label="ในบทความนี้"><details open><summary>ในบทความนี้</summary><a href="#same">ทั้งสองตัวทำอะไรได้เหมือนกัน</a><a href="#diff">ต่างกันตรงไหน</a><a href="#cost">ตัวอย่าง: งานเยอะขึ้น ค่าใช้จ่ายต่างกันยังไง</a><a href="#choose">เลือกยังไง</a><a href="#faq">คำถามที่พบบ่อย</a></details></nav>
+      <div class="po-text">
+<div class="po-sum"><b>สรุปใน 30 วินาที</b>
+          <ul>
+            <li><strong>Make</strong> ใช้ง่ายกว่า เห็นขั้นตอนเป็นภาพ เหมาะกับธุรกิจที่เพิ่งเริ่มและงานไม่เยอะมาก</li>
+            <li><strong>n8n</strong> ยืดหยุ่นกว่า ติดตั้งบนเซิร์ฟเวอร์ของตัวเองได้ ข้อมูลอยู่กับคุณ เหมาะเมื่องานเยอะหรือห่วงเรื่องข้อมูล</li>
+            <li>เริ่มจาก Make แล้วค่อยย้ายไป n8n ตอนงานโตขึ้นก็ได้ ไม่ต้องตัดสินใจครั้งเดียวตลอดไป</li>
+          </ul>
+        </div>
+
+        <h2 id="same">ทั้งสองตัวทำอะไรได้เหมือนกัน</h2>
+        <p>Make และ n8n เป็น "ตัวกลาง" ที่เชื่อมแอปต่าง ๆ ให้ทำงานต่อกันอัตโนมัติ เช่น เมื่อมีคนกรอกฟอร์ม ให้บันทึกลง Google Sheets แล้วส่งข้อความเข้า LINE ของทีม ทั้งสองตัว:</p>
+        <ul>
+          <li>ลากวางขั้นตอนได้ ไม่ต้องเขียนโปรแกรม</li>
+          <li>เชื่อมกับแอปยอดนิยมได้หลายร้อยตัว เช่น Gmail, Google Sheets, Airtable, Shopify</li>
+          <li>เรียกใช้ AI อย่าง Claude ในขั้นตอนได้ เช่น ให้สรุปข้อความก่อนส่งต่อ</li>
+          <li>ตั้งเวลาให้ทำงานได้ เช่น ทุกเช้า 8 โมง</li>
+        </ul>
+
+        <h2 id="diff">ต่างกันตรงไหน</h2>
+        <div class="po-table"><table>
+          <thead><tr><th></th><th>Make</th><th>n8n</th></tr></thead>
+          <tbody>
+            <tr><td><strong>ความง่าย</strong></td><td>ง่ายกว่า หน้าตาเป็นมิตร เหมาะกับมือใหม่</td><td>มีศัพท์เทคนิคมากกว่า แต่ทำเรื่องซับซ้อนได้ดีกว่า</td></tr>
+            <tr><td><strong>วิธีคิดเงิน</strong></td><td>รายเดือนตามปริมาณงานที่ระบบทำ ยิ่งทำเยอะยิ่งจ่ายเยอะ</td><td>มีแบบเช่าบนคลาวด์ หรือติดตั้งบนเซิร์ฟเวอร์ของคุณเอง ซึ่งไม่คิดเงินตามจำนวนงาน</td></tr>
+            <tr><td><strong>ข้อมูลอยู่ที่ไหน</strong></td><td>บนระบบของ Make</td><td>ถ้าติดตั้งเอง ข้อมูลผ่านเครื่องของคุณ</td></tr>
+            <tr><td><strong>การดูแล</strong></td><td>ไม่ต้องดูแลเครื่อง</td><td>ถ้าติดตั้งเอง ต้องมีคนอัปเดตและสำรองข้อมูล</td></tr>
+            <tr><td><strong>งานที่เหมาะ</strong></td><td>งานไม่เยอะ อยากเริ่มเร็ว</td><td>งานเยอะ ทำทุกนาที หรือมีข้อมูลที่อ่อนไหว</td></tr>
+          </tbody>
+        </table></div>
+        <p>ราคาของทั้งสองเจ้าเปลี่ยนได้ ดูหน้าราคาล่าสุดบนเว็บไซต์ของแต่ละเจ้าก่อนตัดสินใจเสมอ</p>
+
+        <h2 id="cost">ตัวอย่าง: งานเยอะขึ้น ค่าใช้จ่ายต่างกันยังไง</h2>
+        <p>สมมติร้านมีออเดอร์วันละ 100 ออเดอร์ และแต่ละออเดอร์ระบบต้องทำ 5 ขั้น (บันทึก แจ้งทีม ตัดสต็อก ส่งข้อความลูกค้า อัปเดตสถานะ) เดือนหนึ่งระบบต้องทำประมาณ 100 × 5 × 30 = <strong>15,000 ขั้น</strong></p>
+        <ul>
+          <li>บนเครื่องมือที่คิดเงินตามจำนวนขั้น ค่าใช้จ่ายจะโตตามยอดขาย</li>
+          <li>บน n8n ที่ติดตั้งเอง ค่าใช้จ่ายหลักคือค่าเซิร์ฟเวอร์รายเดือน ซึ่งไม่ขึ้นกับจำนวนออเดอร์มากนัก</li>
+        </ul>
+        <p>นี่คือเหตุผลที่ธุรกิจที่งานเยอะมักย้ายมา n8n บน <a href="../blog/own-server.html">เซิร์ฟเวอร์ของตัวเอง</a></p>
+
+        <h2 id="choose">เลือกยังไง</h2>
+        <h3>เลือก Make ถ้า</h3>
+        <ul class="po-check">
+          <li>เพิ่งเริ่มทำระบบอัตโนมัติ อยากเห็นผลเร็ว</li>
+          <li>ไม่มีคนดูแลเซิร์ฟเวอร์</li>
+          <li>งานต่อเดือนยังไม่เยอะ</li>
+        </ul>
+        <h3>เลือก n8n ถ้า</h3>
+        <ul class="po-check">
+          <li>งานเยอะ และค่าเครื่องมือรายเดือนเริ่มแพง</li>
+          <li>มีข้อมูลลูกค้าที่อยากให้อยู่ในเครื่องของตัวเอง</li>
+          <li>มีคนดูแลระบบ หรือจ้างทีมดูแลให้</li>
+        </ul>
+        <div class="po-tip"><b>Zapier ล่ะ</b>Zapier ใช้ง่ายที่สุดในสามตัว เหมาะกับงานง่าย ๆ ไม่กี่ขั้น แต่เมื่องานเยอะขึ้นมักแพงกว่า สำหรับ SME ไทยส่วนใหญ่ เราแนะนำเริ่มจาก Make หรือ n8n</div>
+
+        <h2 id="faq">คำถามที่พบบ่อย</h2>
+        <div class="po-faq">
+          <details><summary>n8n ใช้ฟรีได้จริงไหม</summary><div class="ans">ถ้าติดตั้งบนเซิร์ฟเวอร์ของตัวเอง ตัวโปรแกรมรุ่นสำหรับชุมชนไม่มีค่าใช้งาน แต่ต้องจ่ายค่าเซิร์ฟเวอร์และต้องมีคนดูแล ถ้าใช้แบบคลาวด์ของ n8n จะมีค่ารายเดือน ตรวจเงื่อนไขล่าสุดที่เว็บไซต์ n8n</div></details>
+          <details><summary>ย้ายจาก Make ไป n8n ยากไหม</summary><div class="ans">ต้องสร้างขั้นตอนใหม่ใน n8n เพราะย้ายไฟล์ตรง ๆ ไม่ได้ แต่ถ้าขั้นตอนเดิมออกแบบชัดเจน การสร้างใหม่ไม่ยาก ควรย้ายทีละงาน และใช้คู่กันช่วงสั้น ๆ</div></details>
+          <details><summary>เชื่อม LINE ได้ทั้งสองตัวไหม</summary><div class="ans">ได้ทั้งสองตัว ผ่าน LINE Messaging API ใช้ส่งข้อความแจ้งเตือนเข้า LINE หรือรับข้อความจาก LINE OA มาประมวลผลต่อ</div></details>
+        </div>
+        <div class="po-author"><svg class="po-av" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M23 9.5H13.3a3.25 3.25 0 0 0 0 6.5h5.4a3.25 3.25 0 0 1 0 6.5H9" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/></svg><div><b>ทีม System Builder Lab</b>เราวางระบบให้ธุรกิจ SME ไทย ทั้งระบบหลังบ้าน ระบบอัตโนมัติ เว็บไซต์ และสอนใช้ Claude บทความนี้เขียนจากสิ่งที่เราเจอในงานจริง โดยไม่ใส่ชื่อลูกค้า</div></div>
+        <div class="po-cta">
+          <h2>ยังเลือกไม่ได้ ให้เราช่วยดู</h2>
+          <p>เราใช้ทั้ง Make และ n8n กับงานลูกค้า บอกงานที่อยากทำอัตโนมัติ เราแนะนำตัวที่คุ้มที่สุดให้</p>
+          <a class="btn" href="https://line.me/R/ti/p/@systemsbuilderlab">คุยทาง LINE</a><a class="btn secondary" href="../services/automation.html">ดูบริการระบบอัตโนมัติ</a>
+        </div>
+        <p class="po-upd">อัปเดตล่าสุด 17 ธันวาคม 2569</p>
+      </div>
+    </div>
+  </article>
+  <section class="po-rel" aria-labelledby="rel-h">
+    <div class="bx-in">
+      <h2 class="bx-h" id="rel-h">อ่านต่อ</h2>
+      <div class="bx-grid"><a class="bx-card" data-cat="automation" href="../blog/automation-where-to-start.html"><img src="../assets/blog/photos/automation-where-to-start.jpg" width="1200" height="630" alt="" loading="lazy"><span class="bx-tx"><small>ระบบอัตโนมัติ</small><b>ระบบอัตโนมัติสำหรับ SME เริ่มจาก<span class="nw">งานไหนก่อน</span></b><p>8 งานที่เริ่มได้เลย เทียบ Make n8n Zapier และสูตรคิดว่าคุ้มไหม</p><em>17 ธ.ค. 2569 · อ่าน 5 นาที</em></span></a><a class="bx-card" data-cat="automation" href="../blog/line-oa-auto-reply.html"><img src="../assets/blog/photos/line-oa-auto-reply.jpg" width="1200" height="630" alt="" loading="lazy"><span class="bx-tx"><small>ระบบอัตโนมัติ</small><b>ตอบแชท LINE OA อัตโนมัติ <span class="nw">ต้องเตรียมอะไรบ้าง</span></b><p>3 ระดับของการตอบอัตโนมัติ ข้อมูลที่ต้องเตรียม และสิ่งที่ไม่ควรให้ระบบตอบเอง</p><em>17 ธ.ค. 2569 · อ่าน 3 นาที</em></span></a><a class="bx-card" data-cat="automation" href="../blog/slip-check.html"><img src="../assets/blog/photos/slip-check.jpg" width="1200" height="630" alt="" loading="lazy"><span class="bx-tx"><small>ระบบอัตโนมัติ</small><b>เช็คสลิปโอนเงินอัตโนมัติ <span class="nw">ทำได้แค่ไหน</span> ปลอดภัยไหม</b><p>3 วิธีตรวจการโอนเงิน วิธีไหนกันสลิปปลอมได้จริง และต่อเข้าระบบออเดอร์ยังไง</p><em>17 ธ.ค. 2569 · อ่าน 3 นาที</em></span></a></div>
+    </div>
+  </section>
+</main>
+<footer class="footer">
+  <div class="footer-in">
+    <div class="note"><p>ราคาทั้งหมดเป็นราคาเริ่มต้น ราคาจริงขึ้นกับขอบเขตงาน และสรุปในใบเสนอราคาก่อนเริ่มงาน</p><p>ค่าบริการของแพลตฟอร์ม เช่น LINE OA, Airtable และค่าใช้งาน AI ลูกค้าชำระกับผู้ให้บริการโดยตรง</p><p>ชื่อ ตัวเลข และข้อความในภาพตัวอย่างเป็นข้อมูลสมมุติ เพื่อแสดงหน้าตาของระบบ</p></div>
+    <nav class="crumbs" aria-label="breadcrumb"><a href="../index.html" aria-label="หน้าแรก"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M23 9.5H13.3a3.25 3.25 0 0 0 0 6.5h5.4a3.25 3.25 0 0 1 0 6.5H9" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/></svg></a> › <span>Make กับ n8n เลือกอะไรดี</span></nav>
+    <div class="footer-cols"><div class="fcol"><h4><button class="fcol-btn" type="button">บริการ</button></h4><div class="fcol-links"><a href="../services/consulting.html">ที่ปรึกษาระบบและ AI</a><a href="../services/database.html">ระบบหลังบ้าน (ฐานข้อมูล)</a><a href="../services/automation.html">ระบบอัตโนมัติและ AI</a><a href="../services/website.html">เว็บไซต์</a><a href="../services/server.html">เซิร์ฟเวอร์ของคุณเอง</a></div></div><div class="fcol"><h4><button class="fcol-btn" type="button">เรียนรู้</button></h4><div class="fcol-links"><a href="../workshop.html">เวิร์กช็อป Claude</a><a href="../guides.html">คู่มือฟรี</a><a href="../blog/index.html">บล็อก</a><a href="../guides/ep1.html">EP1 รู้จัก Claude</a><a href="../guides/ep2.html">EP2 สร้างระบบอัตโนมัติ</a></div></div><div class="fcol"><h4><button class="fcol-btn" type="button">เลือกบริการ</button></h4><div class="fcol-links"><a href="../services/index.html">บริการทั้งหมด</a><a href="../services/index.html#compare">เปรียบเทียบแพ็กเกจ</a><a href="../about.html#how">วิธีทำงานกับเรา</a><a href="../services/index.html#faq">คำถามที่พบบ่อย</a></div></div><div class="fcol"><h4><button class="fcol-btn" type="button">เกี่ยวกับเรา</button></h4><div class="fcol-links"><a href="../about.html">ทีมของเรา</a><a href="../about.html#how">วิธีทำงาน</a><a href="../contact.html">ติดต่อ</a></div></div><div class="fcol"><h4><button class="fcol-btn" type="button">ติดตาม</button></h4><div class="fcol-links"><a href="https://line.me/R/ti/p/@systemsbuilderlab">LINE @systemsbuilderlab</a><a href="https://www.facebook.com/systemsbuilderlab">Facebook</a><a href="https://www.tiktok.com/@systemsbuilderlab">TikTok</a></div></div></div>
+    <p class="shop">ช่องทางอื่น: <a href="https://line.me/R/ti/p/@systemsbuilderlab">คุยกับเราทาง LINE</a> หรือดู <a href="../contact.html">ช่องทางติดต่อทั้งหมด</a></p>
+    <div class="base"><span>© 2026 System Builder Lab สงวนลิขสิทธิ์</span><nav><a href="../privacy.html">นโยบายความเป็นส่วนตัว</a><a href="../terms.html">ข้อกำหนดการใช้งาน</a></nav><span>ประเทศไทย · <a href="../en/blog/index.html" lang="en" hreflang="en">English</a></span></div>
+  </div>
+</footer>
+<script src="../assets/site.js?v=104ae1e4" defer></script>
+</body>
+</html>

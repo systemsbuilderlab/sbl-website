@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ตลาดดอกไม้ศรีบุปผา · ตลาดดอกไม้ขายส่ง-ปลีกริมเจ้าพระยา</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--pink:#C86496;--pink2:#A84A7A;--pinkl:#F7E6EF;--green:#82B441;--greenl:#EEF5E4;--ink:#111;--body:#555;--line:#EAEAEA;--ease:cubic-bezier(.22,.8,.24,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font-family:"IBM Plex Sans Thai",sans-serif;color:var(--body);background:#fff;font-size:15.5px;line-height:1.75;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.wrap{max-width:1140px;margin:0 auto;padding:0 30px}
+.pp{font-family:"Poppins",sans-serif}
+:focus-visible{outline:2px solid var(--pink);outline-offset:3px}
+
+.demo{position:relative;z-index:70;background:#2A1E24;color:#E3D3DB;font-size:13px;text-align:center;padding:6px 16px;height:32px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.demo b{color:#fff;font-weight:500}
+
+/* header */
+header{position:sticky;top:0;z-index:60;display:grid;grid-template-columns:max(210px,calc(50vw - 570px + 200px)) 1fr;height:80px;transition:height .3s,box-shadow .3s}
+header.solid{height:64px;box-shadow:0 4px 18px rgba(0,0,0,.1)}
+.logo{background:#fff;display:flex;align-items:center;justify-content:flex-end;padding:0 26px 0 30px;gap:10px}
+.logo svg{width:40px;height:40px;flex:none}
+.logo b{display:block;font-size:19px;font-weight:600;color:var(--pink2);line-height:1.1}
+.logo small{display:block;font-family:"Poppins";font-size:10.5px;color:var(--green);letter-spacing:.04em}
+.bar{background:linear-gradient(90deg,#D07AA5,var(--pink));color:#fff;display:flex;flex-direction:column;justify-content:center;padding:0 max(30px,calc(50% - 570px)) 0 30px;position:relative}
+.so{position:absolute;right:max(30px,calc(50vw - 570px - 0px));top:8px;display:flex;gap:6px;transition:opacity .3s}
+header.solid .so{opacity:0;pointer-events:none}
+.so a{width:22px;height:22px;border-radius:50%;border:1px solid rgba(255,255,255,.8);display:grid;place-items:center}
+.so svg{width:11px;height:11px}
+nav.mn{display:flex;justify-content:flex-end;gap:34px;font-size:15px;margin-top:20px;transition:margin .3s}
+header.solid nav.mn{margin-top:0}
+nav.mn a{position:relative;padding:4px 0}
+nav.mn a::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:#fff;transform:scaleX(0);transition:transform .3s}
+nav.mn a:hover::after,nav.mn a.on::after{transform:none}
+.flag{width:20px;height:14px;border-radius:2px;overflow:hidden;display:inline-grid;align-self:center}
+.burger{display:none;width:30px;height:20px;position:relative;align-self:flex-end}
+.burger i{position:absolute;left:0;right:0;height:2px;background:#fff;border-radius:2px}
+.burger i:nth-child(1){top:0}.burger i:nth-child(2){top:9px}.burger i:nth-child(3){top:18px}
+.drawer{position:fixed;inset:0;z-index:80;background:rgba(40,20,30,.5);opacity:0;pointer-events:none;transition:opacity .3s}
+.drawer.open{opacity:1;pointer-events:auto}
+.drawer aside{position:absolute;right:0;top:0;bottom:0;width:min(330px,86vw);background:#fff;padding:28px;transform:translateX(100%);transition:transform .4s var(--ease);display:flex;flex-direction:column}
+.drawer.open aside{transform:none}
+.drawer aside a{padding:13px 0;border-bottom:1px solid var(--line);font-size:17px;color:var(--ink)}
+.drawer .x{align-self:flex-end;font-size:30px;line-height:1;color:var(--pink)}
+
+/* hero */
+.hero{position:relative;height:min(86svh,640px);min-height:440px;overflow:hidden;color:#fff;background:#333}
+.sl{position:absolute;inset:0;opacity:0;transition:opacity 1.2s}
+.sl.on{opacity:1}
+.sl img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);transition:transform 8s ease-out}
+.sl.on img{transform:scale(1)}
+.hero::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.32);pointer-events:none}
+.hero .t{position:absolute;inset:0;z-index:2;display:grid;place-items:center;text-align:center;padding:0 24px}
+.hero h1{font-weight:500;font-size:clamp(26px,3.4vw,42px);line-height:1.35;text-shadow:0 2px 16px rgba(0,0,0,.3)}
+.hero h1 span{display:block;font-size:.52em;font-weight:400;margin-top:8px;opacity:.95}
+.hero h1,.hero h1 span{animation:up 1.1s var(--ease) both}
+.hero h1 span{animation-delay:.25s}
+@keyframes up{from{opacity:0;transform:translateY(26px)}}
+.dots{position:absolute;z-index:3;left:50%;bottom:22px;transform:translateX(-50%);display:flex;gap:10px}
+.dots button{width:10px;height:10px;border-radius:50%;background:#fff;opacity:.85}
+.dots button.on{background:var(--green);opacity:1}
+
+/* prices */
+.sec{padding:90px 0}
+.ctr{text-align:center}
+h2.h{color:var(--ink);font-weight:500;font-size:clamp(24px,2.4vw,30px);line-height:1.4}
+.sub{color:var(--pink);font-size:16px;margin-top:4px}
+.pg{display:flex;flex-wrap:wrap;justify-content:center;gap:26px 18px;margin-top:34px}
+.pc{flex:0 0 calc((100% - 54px)/4);text-align:center}
+.pc .im{aspect-ratio:1;border-radius:16px;overflow:hidden}
+.pc img{width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease)}
+.pc:hover img{transform:scale(1.07)}
+.pc h3{color:var(--ink);font-weight:500;font-size:17px;margin-top:14px}
+.pc .pr{color:var(--pink);font-size:14.5px}
+.pc .pr b{font-weight:600;font-size:16px}
+.pc .ch{white-space:nowrap;font-size:12px;font-family:"Poppins";margin-left:4px}
+.up{color:#C0392B}.dn{color:#4E8A1E}
+.unit{font-size:13px;color:#999;margin-top:20px}
+
+/* about */
+.ab{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:start}
+.ul{color:var(--ink);font-weight:500;font-size:clamp(22px,2.2vw,27px);padding-bottom:12px;margin-bottom:20px;position:relative}
+.ul::after{content:"";position:absolute;left:0;bottom:0;width:66px;height:3px;background:var(--ink)}
+.ab p+p{margin-top:12px}
+.ab p b{color:var(--pink);font-weight:500}
+.ab img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.gbtn{display:inline-block;background:var(--green);color:#fff;border-radius:99px;padding:5px 22px;font-size:14px;margin-top:22px;transition:background .25s}
+.gbtn:hover{background:#6A9A2F}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:26px}
+.facts div{background:var(--pinkl);border-radius:10px;padding:12px 14px}
+.facts b{display:block;font-family:"Poppins";font-weight:600;color:var(--pink2);font-size:22px;line-height:1.2}
+.facts span{font-size:13px}
+
+/* facebook */
+.fb{background:linear-gradient(180deg,var(--greenl) 0,var(--greenl) 300px,#fff 300px);padding:70px 0 80px}
+.pw{text-align:right;font-size:12.5px;color:#666;margin:-6px 0 12px}
+.fw{position:relative}
+.ft{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;scroll-behavior:smooth;padding:4px 2px 10px}
+.ft::-webkit-scrollbar{display:none}
+.post{flex:0 0 calc((100% - 42px)/4);scroll-snap-align:start;background:#fff;border-radius:6px;box-shadow:0 2px 10px rgba(0,0,0,.1);overflow:hidden;font-size:13px}
+.post img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.post .av{width:34px;height:34px;border-radius:50%;margin:-17px auto 0;position:relative;background:#fff;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.2);display:grid;place-items:center}
+.post .av svg{width:24px;height:24px}
+.post .nm{text-align:center;color:var(--ink);font-weight:500;margin-top:4px}
+.post .tm{text-align:center;color:#999;font-size:11.5px}
+.post p{padding:8px 14px 16px;line-height:1.6}
+.post .nm,.post .tm{padding:0}
+.post .lk{display:flex;gap:14px;padding:0 14px 14px;color:#888;font-size:12px}
+.ca{position:absolute;top:calc(50% - 16px);z-index:2;width:32px;height:32px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.ca svg{width:14px;height:14px}
+.ca.p{left:-14px}.ca.n{right:-14px}
+
+/* shops */
+.shops{padding:60px 0 90px;overflow:hidden}
+.sw{display:grid;grid-template-columns:max(300px,calc(50vw - 570px + 330px)) 1fr;align-items:center}
+.pb{background:var(--pink);color:#fff;padding:44px 40px 44px max(30px,calc(50vw - 570px));align-self:center}
+.pb h2{font-weight:500;font-size:clamp(21px,2vw,25px);line-height:1.4}
+.pb hr{border:0;border-top:2px solid #fff;width:74px;margin:14px 0}
+.pb p{font-size:14.5px;opacity:.95}
+.zf{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
+.zf button{border:1px solid rgba(255,255,255,.75);border-radius:99px;padding:2px 12px;font-size:13px;transition:all .2s}
+.zf button.on{background:#fff;color:var(--pink2)}
+.sr{position:relative;padding-left:24px;min-width:0}
+.st{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;scroll-behavior:smooth;padding-right:30px}
+.st::-webkit-scrollbar{display:none}
+.shop{flex:0 0 min(300px,72vw);aspect-ratio:1;position:relative;scroll-snap-align:start;color:#fff;overflow:hidden;border-radius:4px}
+.shop[hidden]{display:none}
+.shop img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease)}
+.shop:hover img{transform:scale(1.06)}
+.shop::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.75))}
+.shop div{position:absolute;z-index:2;left:12px;right:12px;bottom:14px;text-align:center;line-height:1.45}
+.shop h3{font-weight:500;font-size:18px}
+.shop small{display:block;font-family:"Poppins";font-size:12.5px;opacity:.9}
+.shop span{display:block;font-size:12.5px;opacity:.9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sr .ca.p{left:10px}.sr .ca.n{right:16px}
+
+/* order */
+.order{background:var(--pinkl);padding:80px 0}
+.og{display:grid;grid-template-columns:.85fr 1.15fr;gap:50px;align-items:start}
+.og ul{list-style:none;margin-top:20px}
+.og li{padding:10px 0 10px 28px;position:relative;border-bottom:1px solid #EBCFDD;font-size:15px}
+.og li::before{content:"";position:absolute;left:4px;top:19px;width:10px;height:10px;border-radius:50%;background:var(--green)}
+form{background:#fff;border-radius:14px;padding:28px;display:grid;gap:14px;box-shadow:0 10px 30px rgba(168,74,122,.1)}
+form label{font-size:14px;color:var(--ink);display:grid;gap:5px}
+form input,form select{font:inherit;font-size:15px;border:1px solid #E2D6DC;border-radius:8px;padding:9px 12px;background:#FFFCFD}
+.ol{display:grid;gap:8px}
+.ol .r{display:grid;grid-template-columns:1fr 120px 34px;gap:8px}
+.ol .r button{border:1px solid #E2D6DC;border-radius:8px;color:#999;font-size:18px}
+.add{justify-self:start;color:var(--pink2);font-size:14px;font-weight:500}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tot{background:var(--greenl);border-radius:8px;padding:10px 14px;font-size:14.5px}
+.tot b{color:var(--ink)}
+form .gbtn{margin-top:2px;justify-self:start;padding:9px 28px;font-size:15px}
+.ok{display:none;background:#F0FAF3;border:1px solid #BFE6CB;border-radius:10px;padding:14px;font-size:14.5px}
+.ok.show{display:block}
+.ok .lm{margin-top:8px;background:#fff;border-radius:8px;padding:10px 12px;border-left:4px solid #06C755;font-size:14px;white-space:pre-line}
+
+/* news */
+.nh{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:30px}
+.nh h2{color:var(--ink);font-weight:500;font-size:clamp(24px,2.4vw,30px)}
+.obtn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--pink);color:var(--pink);border-radius:99px;padding:3px 14px;font-size:13px;transition:all .25s}
+.obtn:hover{background:var(--pink);color:#fff}
+.obtn svg{width:14px;height:14px}
+.ng{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.nc img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:10px}
+.nc time{display:block;font-size:13px;color:var(--pink);margin-top:12px;font-family:"Poppins"}
+.nc h3{color:var(--ink);font-weight:500;font-size:17px;line-height:1.5;margin:2px 0 6px}
+.nc p{font-size:14px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.nc .gbtn{margin-top:12px;padding:3px 18px;font-size:13px}
+
+/* mosaic + footer */
+.mos{display:grid;grid-template-columns:repeat(6,1fr);gap:0;margin-top:90px}
+.mos img{width:100%;aspect-ratio:1;object-fit:cover;transition:filter .3s}
+.mos img:hover{filter:brightness(1.12)}
+footer{background:var(--pink);color:#fff;font-size:13px}
+.fi{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:30px;padding:40px 0 30px}
+footer h5{font-size:15px;font-weight:500;margin-bottom:8px}
+footer p{line-height:1.85;opacity:.95}
+.fb2{border-top:1px solid rgba(255,255,255,.35);display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 0}
+.fb2 .so{position:static;opacity:1}
+.fb2 .so a{width:32px;height:32px;background:#fff;color:var(--pink)}
+.fb2 .so svg{width:15px;height:15px}
+
+.rv{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+
+@media (max-width:980px){
+  header{grid-template-columns:auto 1fr;height:68px}
+  header.solid{height:60px}
+  .logo{padding:0 16px 0 20px;justify-content:flex-start}
+  .bar{align-items:flex-end;padding:0 20px}
+  nav.mn,.bar>.so,.bar .flag{display:none}
+  .burger{display:block;align-self:auto}
+  .ab,.og{grid-template-columns:1fr;gap:36px}
+  .ab img{aspect-ratio:3/2}
+  .pc{flex-basis:calc((100% - 36px)/3)}
+  .post{flex-basis:calc((100% - 14px)/2.2)}
+  .sw{grid-template-columns:1fr}
+  .pb{padding:34px 30px;margin-right:30px;border-radius:0 12px 12px 0}
+  .sr{padding:24px 0 0 30px}
+  .ng{grid-template-columns:1fr 1fr}
+  .mos{grid-template-columns:repeat(4,1fr)}
+  .mos img:nth-child(n+9){display:none}
+  .fi{grid-template-columns:1fr 1fr}
+}
+@media (max-width:600px){
+  .wrap{padding:0 20px}
+  .logo svg{width:34px;height:34px}.logo b{font-size:16px}.logo small{font-size:9.5px}
+  .sec{padding:70px 0}
+  .pc{flex-basis:calc((100% - 18px)/2)}
+  .pg{gap:22px 18px}
+  .post{flex-basis:78%}
+  .ca.p{left:-8px}.ca.n{right:-8px}
+  .facts b{font-size:19px}
+  .pb{padding:30px 22px;margin-right:20px}
+  .sr{padding-left:20px}
+  .ng{grid-template-columns:1fr}
+  .ol .r{grid-template-columns:1fr 92px 34px}
+  .two{grid-template-columns:1fr}
+  form{padding:22px 18px}
+  .mos{grid-template-columns:repeat(3,1fr);margin-top:70px}
+  .mos img:nth-child(n+7){display:none}
+  .fi{grid-template-columns:1fr}
+  .fb2{flex-direction:column-reverse;text-align:center}
+  .demo{font-size:12px}
+}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.hero h1,.hero h1 span{animation:none}.sl img{transition:none}}
+</style>
+</head>
+<body>
+<div class="demo">เว็บไซต์ตัวอย่างโดย <b>ทีม SBL</b> · ข้อมูลสมมติ</div>
+
+<header id="hd">
+  <a class="logo" href="#top" aria-label="ตลาดดอกไม้ศรีบุปผา หน้าแรก">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><g fill="#C86496"><ellipse cx="20" cy="11" rx="5" ry="8"/><ellipse cx="20" cy="11" rx="5" ry="8" transform="rotate(72 20 20)"/><ellipse cx="20" cy="11" rx="5" ry="8" transform="rotate(144 20 20)"/><ellipse cx="20" cy="11" rx="5" ry="8" transform="rotate(216 20 20)"/><ellipse cx="20" cy="11" rx="5" ry="8" transform="rotate(288 20 20)"/></g><circle cx="20" cy="20" r="4.5" fill="#82B441"/></svg>
+    <span><b>ศรีบุปผา</b><small>FLOWER MARKET</small></span>
+  </a>
+  <div class="bar">
+    <div class="so"><a href="#facebook" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8h3V4h-3c-2.8 0-4.5 1.8-4.5 4.6V11H7v4h2.5v9h4v-9h3l.5-4h-3.5V9c0-.6.4-1 1-1z"/></svg></a><a href="#facebook" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg></a><a href="#order" aria-label="LINE"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5s5.9-3.5 8-6c1.4-1.6 2-3.2 2-4.8C22 6.6 17.5 3 12 3z"/></svg></a></div>
+    <div style="display:flex;justify-content:flex-end;align-items:center;gap:30px">
+      <nav class="mn" aria-label="เมนูหลัก"><a class="on" href="#top">หน้าแรก</a><a href="#about">เกี่ยวกับเรา</a><a href="#shops">ร้านดอกไม้และผลไม้</a><a href="#news">บทความ</a><a href="#order">ติดต่อเรา</a></nav>
+      <span class="flag" aria-label="ภาษาไทย" style="margin-top:20px"><svg viewBox="0 0 30 20" width="20" height="14"><path fill="#A51931" d="M0 0h30v20H0z"/><path fill="#F4F5F8" d="M0 3.3h30v13.4H0z"/><path fill="#2D2A4A" d="M0 6.7h30v6.6H0z"/></svg></span>
+      <button class="burger" id="mb" aria-label="เปิดเมนู"><i></i><i></i><i></i></button>
+    </div>
+  </div>
+</header>
+
+<div class="drawer" id="dr" aria-hidden="true">
+  <aside>
+    <button class="x" id="dx" aria-label="ปิดเมนู">×</button>
+    <a href="#top">หน้าแรก</a><a href="#prices">ราคาดอกไม้วันนี้</a><a href="#about">เกี่ยวกับเรา</a><a href="#shops">ร้านดอกไม้และผลไม้</a><a href="#order">สั่งดอกไม้ล่วงหน้า</a><a href="#news">บทความ</a><a href="#order">ติดต่อเรา</a>
+  </aside>
+</div>
+
+<main id="top">
+  <section class="hero" aria-label="ภาพตลาด">
+    <div class="sl on"><img src="img/hero1.jpg" alt="แม่น้ำเจ้าพระยาและตึกริมฝั่ง"></div>
+    <div class="sl"><img src="img/hero2.jpg" alt="แผงพวงมาลัยดาวเรืองในตลาด"></div>
+    <div class="sl"><img src="img/hero3.jpg" alt="ร้านดอกไม้หน้าตลาดกับรถตุ๊กตุ๊ก"></div>
+    <div class="t"><h1>ศรีบุปผา : ตลาดดอกไม้ขายปลีก-ส่งริมเจ้าพระยา<span>เปิด 24 ชั่วโมง · ร้านค้ากว่า 280 แผง · ของเข้าใหม่ทุกคืนตีสาม</span></h1></div>
+    <div class="dots" id="dots"></div>
+  </section>
+
+  <section class="sec ctr" id="prices">
+    <div class="wrap">
+      <h2 class="h rv">ราคาดอกไม้ตลาดศรีบุปผา</h2>
+      <p class="sub rv" id="upd">อัปเดตล่าสุดวันที่ 22 ธ.ค. 2569 เวลา 05:30 น.</p>
+      <div class="pg">
+        <article class="pc rv"><div class="im"><img src="img/p-jasmine.jpg" alt="ดอกมะลิในตะกร้า" loading="lazy"></div><h3>ดอกมะลิ</h3><p class="pr"><b>380</b> บาท / กก.<span class="ch up">▲ 20</span></p></article>
+        <article class="pc rv d1"><div class="im"><img src="img/p-marigold.jpg" alt="ดอกดาวเรืองสีส้ม" loading="lazy"></div><h3>ดอกดาวเรือง</h3><p class="pr"><b>45</b> บาท / กก.<span class="ch dn">▼ 5</span></p></article>
+        <article class="pc rv d2"><div class="im"><img src="img/p-orchid.jpg" alt="ดอกกล้วยไม้สีม่วง" loading="lazy"></div><h3>ดอกกล้วยไม้</h3><p class="pr"><b>60</b> บาท / กำ (10 ช่อ)<span class="ch">–</span></p></article>
+        <article class="pc rv d3"><div class="im"><img src="img/p-garland.jpg" alt="พวงมาลัยมะลิและกุหลาบบนใบตอง" loading="lazy"></div><h3>พวงมาลัยไหว้พระ</h3><p class="pr"><b>120</b> บาท / โหล<span class="ch up">▲ 10</span></p></article>
+        <article class="pc rv"><div class="im"><img src="img/p-lotus.jpg" alt="ดอกบัวตูมห่อใบบัว" loading="lazy"></div><h3>ดอกบัว</h3><p class="pr"><b>50</b> บาท / กำ (10 ดอก)<span class="ch">–</span></p></article>
+        <article class="pc rv d1"><div class="im"><img src="img/p-amaranth.jpg" alt="ดอกบานไม่รู้โรยสีม่วง" loading="lazy"></div><h3>ดอกบานไม่รู้โรย</h3><p class="pr"><b>70</b> บาท / กก.<span class="ch dn">▼ 10</span></p></article>
+        <article class="pc rv d2"><div class="im"><img src="img/p-rose.jpg" alt="ดอกกุหลาบสีแดง" loading="lazy"></div><h3>กุหลาบ</h3><p class="pr"><b>150</b> บาท / กำ (50 ดอก)<span class="ch up">▲ 30</span></p></article>
+      </div>
+      <p class="unit rv">ราคาขายส่งเฉลี่ยจากร้านค้าในตลาด สำรวจทุกเช้า ราคาจริงขึ้นอยู่กับเกรดและแต่ละร้าน</p>
+    </div>
+  </section>
+
+  <section class="sec" id="about" style="padding-top:0">
+    <div class="wrap ab">
+      <div class="rv">
+        <h2 class="ul">ตลาดศรีบุปผา</h2>
+        <p><b>ตลาดศรีบุปผา</b> ตลาดขายส่ง-ปลีกดอกไม้ริมแม่น้ำเจ้าพระยา เริ่มจากแพค้าดอกไม้ของชาวสวนนนทบุรีและบางกรวยที่พายเรือมาขายตั้งแต่ปี 2501 ต่อมาย้ายขึ้นฝั่งเป็นตลาดถาวร และกลายเป็นจุดรับซื้อดอกไม้ของร้านพวงมาลัย ร้านจัดดอกไม้ และโรงแรมทั่วกรุงเทพ</p>
+        <p>ทุกคืนรถบรรทุกจากเชียงใหม่ ราชบุรี นครปฐม และสุพรรณบุรีเข้ามาส่งดอกไม้สดตั้งแต่ตีหนึ่ง ร้านค้ากว่า 280 แผงแบ่งเป็น 4 โซน ดอกไม้สด พวงมาลัยและเครื่องสักการะ ดอกไม้นำเข้า และผักผลไม้ ลูกค้าเดินเลือกได้ตลอด 24 ชั่วโมง</p>
+        <p>ตลาดมีที่จอดรถ 160 คัน ห้องน้ำสะอาดทุกโซน จุดรับฝากของ และบริการรถเข็นช่วยขนของไปที่รถ ผู้ค้ารุ่นที่สามหลายร้านยังทำมาลัยมือแบบดั้งเดิม พร้อมรับออเดอร์ทาง LINE สำหรับร้านค้าที่สั่งประจำ</p>
+        <div class="facts"><div><b>280+</b><span>แผงค้าใน 4 โซน</span></div><div><b>24 ชม.</b><span>เปิดทุกวัน</span></div><div><b>160</b><span>ที่จอดรถ</span></div></div>
+        <a class="gbtn" href="#shops">อ่านต่อ</a>
+      </div>
+      <img class="rv d1" src="img/about.jpg" alt="แม่ค้าร้อยพวงมาลัยดาวเรืองในแผง" loading="lazy">
+    </div>
+  </section>
+
+  <section class="fb" id="facebook">
+    <div class="wrap">
+      <h2 class="h ctr rv">ติดตามเราบน FACEBOOK</h2>
+      <p class="pw rv">โพสต์ล่าสุดจากเพจตลาด</p>
+      <div class="fw rv">
+        <button class="ca p" data-t="ft" data-d="-1" aria-label="ก่อนหน้า"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10 3 5 8l5 5"/></svg></button>
+        <div class="ft" id="ft">
+          <article class="post"><img src="img/f1.jpg" alt="พวงมาลัยดาวเรืองแขวนเรียง" loading="lazy"><div class="av"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="9" fill="#C86496"/><circle cx="20" cy="20" r="4" fill="#82B441"/></svg></div><p class="nm">ตลาดศรีบุปผา</p><p class="tm">@sribupphamarket · 2 ชม.</p><p>ช่วงปีใหม่มาลัยดาวเรืองเข้าเยอะมาก ร้านในโซน B สั่งล่วงหน้าได้ถึงวันที่ 30 ธ.ค. นะคะ</p><div class="lk"><span>♥ 248</span><span>ความคิดเห็น 31</span></div></article>
+          <article class="post"><img src="img/f2.jpg" alt="พวงมาลัยมะลิดาวเรืองระยะใกล้" loading="lazy"><div class="av"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="9" fill="#C86496"/><circle cx="20" cy="20" r="4" fill="#82B441"/></svg></div><p class="nm">ตลาดศรีบุปผา</p><p class="tm">@sribupphamarket · 1 วัน</p><p>สอนดูมาลัยมะลิเกรดดี ดอกต้องตูมแน่น ไม่ช้ำ กลิ่นหอมชัด เก็บในตู้เย็นได้ 2 วัน</p><div class="lk"><span>♥ 512</span><span>ความคิดเห็น 46</span></div></article>
+          <article class="post"><img src="img/f3.jpg" alt="ผู้ค้ากำลังร้อยมาลัยในแผง" loading="lazy"><div class="av"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="9" fill="#C86496"/><circle cx="20" cy="20" r="4" fill="#82B441"/></svg></div><p class="nm">ตลาดศรีบุปผา</p><p class="tm">@sribupphamarket · 3 วัน</p><p>เดินชมตลาดตอนตีสี่ ช่วงที่ของเข้าเยอะที่สุด ใครอยากได้ดอกไม้สดสุดต้องมาเวลานี้</p><div class="lk"><span>♥ 389</span><span>ความคิดเห็น 22</span></div></article>
+          <article class="post"><img src="img/f4.jpg" alt="แม่ค้าจัดดาวเรืองและบัวบนแผง" loading="lazy"><div class="av"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="9" fill="#C86496"/><circle cx="20" cy="20" r="4" fill="#82B441"/></svg></div><p class="nm">ตลาดศรีบุปผา</p><p class="tm">@sribupphamarket · 5 วัน</p><p>ประกาศ วันที่ 28 ธ.ค. ปิดลานจอดรถฝั่งทิศเหนือช่วง 10:00–14:00 เพื่อล้างพื้นประจำปี</p><div class="lk"><span>♥ 97</span><span>ความคิดเห็น 8</span></div></article>
+          <article class="post"><img src="img/s2.jpg" alt="ช่อกล้วยไม้สีชมพูในแผง" loading="lazy"><div class="av"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="9" fill="#C86496"/><circle cx="20" cy="20" r="4" fill="#82B441"/></svg></div><p class="nm">ตลาดศรีบุปผา</p><p class="tm">@sribupphamarket · 1 สัปดาห์</p><p>กล้วยไม้ม็อคคาร่าจากราชบุรีเข้าแล้ว กำละ 60 บาท ที่ร้านกล้วยไม้ป้าสม โซน A แผง 14</p><div class="lk"><span>♥ 176</span><span>ความคิดเห็น 12</span></div></article>
+        </div>
+        <button class="ca n" data-t="ft" data-d="1" aria-label="ถัดไป"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 3 5 5-5 5"/></svg></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="shops" id="shops">
+    <div class="sw">
+      <div class="pb rv">
+        <h2>ตลาดศรีบุปผา :<br>แหล่งรวมร้านขายส่ง<br>ดอกไม้ ผัก ผลไม้</h2>
+        <hr>
+        <p>เรามีร้านค้ามากมายที่น่าสนใจในตลาด เลือกโซนเพื่อดูร้าน</p>
+        <div class="zf" id="zf"><button class="on" data-z="all">ทั้งหมด</button><button data-z="A">Zone A</button><button data-z="B">Zone B</button><button data-z="C">Zone C</button><button data-z="D">Zone D</button></div>
+      </div>
+      <div class="sr rv d1">
+        <button class="ca p" data-t="st" data-d="-1" aria-label="ร้านก่อนหน้า"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10 3 5 8l5 5"/></svg></button>
+        <div class="st" id="st">
+          <a class="shop" href="#order" data-z="B"><img src="img/s1.jpg" alt="แม่ค้าร้อยมาลัยดาวเรือง" loading="lazy"><div><h3>มาลัยแม่บุญมา</h3><small>Zone B · แผง 22</small><span>มาลัยไหว้พระ มาลัยรถ รับทำมาลัยงานบวช</span></div></a>
+          <a class="shop" href="#order" data-z="A"><img src="img/s2.jpg" alt="กล้วยไม้สีชมพูบนแผง" loading="lazy"><div><h3>กล้วยไม้ป้าสม</h3><small>Zone A · แผง 14</small><span>กล้วยไม้ตัดดอกจากราชบุรี ส่งโรงแรม</span></div></a>
+          <a class="shop" href="#order" data-z="B"><img src="img/s3.jpg" alt="ดอกบัวตูมห่อใบบัว" loading="lazy"><div><h3>บัวหลวงเจ๊น้อย</h3><small>Zone B · แผง 07</small><span>ดอกบัวพับ ดอกบัวสด ขายส่งวัด</span></div></a>
+          <a class="shop" href="#order" data-z="C"><img src="img/s4.jpg" alt="ดอกไม้หลากสีในถังหน้าร้าน" loading="lazy"><div><h3>บ้านดอกไม้ฟลอร่า</h3><small>Zone C · แผง 31</small><span>ดอกไม้นำเข้า ทิวลิป ลิลลี่ ไฮเดรนเยีย</span></div></a>
+          <a class="shop" href="#order" data-z="A"><img src="img/s5.jpg" alt="ดอกไม้สดหลายชนิดบนแผง" loading="lazy"><div><h3>ไม้ตัดดอกลุงเปี๊ยก</h3><small>Zone A · แผง 03</small><span>ดอกไม้สดคละชนิด ใบไม้ประดับ จัดช่อ</span></div></a>
+          <a class="shop" href="#order" data-z="D"><img src="img/s6.jpg" alt="แผงผลไม้และมาลัยดาวเรือง" loading="lazy"><div><h3>ผลไม้ไหว้เจ้าเฮียตง</h3><small>Zone D · แผง 18</small><span>ผลไม้ไหว้เจ้า กระเช้า ชุดสังฆทาน</span></div></a>
+        </div>
+        <button class="ca n" data-t="st" data-d="1" aria-label="ร้านถัดไป"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 3 5 5-5 5"/></svg></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="order" id="order">
+    <div class="wrap og">
+      <div class="rv">
+        <h2 class="ul">สั่งดอกไม้ล่วงหน้า</h2>
+        <p>สำหรับร้านจัดดอกไม้ ร้านมาลัย วัด และงานอีเวนต์ สั่งก่อน 18:00 น. ร้านในตลาดจัดเตรียมให้รับเช้าวันถัดไป หรือส่งด้วยไลน์แมนภายในกรุงเทพ</p>
+        <ul>
+          <li>สั่งขั้นต่ำ 500 บาทต่อออเดอร์</li>
+          <li>รับของที่จุดรับฝาก ประตู 2 ตั้งแต่ 03:00 น.</li>
+          <li>ร้านค้าประจำ สั่งผ่าน LINE ได้ทุกวัน</li>
+          <li>ติดต่อสำนักงานตลาด 08x-xxx-xxxx (06:00–18:00 น.)</li>
+        </ul>
+      </div>
+      <form class="rv d1" id="of">
+        <div class="ol" id="ol"></div>
+        <button type="button" class="add" id="add">+ เพิ่มรายการ</button>
+        <p class="tot" id="tot"></p>
+        <div class="two">
+          <label>ชื่อร้านหรือผู้สั่ง<input name="n" required value="ร้านดอกไม้ใบเตย"></label>
+          <label>เบอร์โทร<input name="t" required value="08x-xxx-xxxx"></label>
+        </div>
+        <div class="two">
+          <label>วันที่รับ<input type="date" name="d" required></label>
+          <label>วิธีรับ<select name="m"><option>มารับที่ตลาด ประตู 2</option><option>ส่งด้วยไลน์แมน (เก็บค่าส่งปลายทาง)</option></select></label>
+        </div>
+        <button class="gbtn" type="submit">ส่งออเดอร์</button>
+        <div class="ok" id="ok" role="status"><b>ส่งแล้ว (ตัวอย่าง)</b> ร้านในตลาดได้รับข้อความนี้ทาง LINE:<div class="lm" id="lm"></div></div>
+      </form>
+    </div>
+  </section>
+
+  <section class="sec" id="news" style="padding-bottom:0">
+    <div class="wrap">
+      <div class="nh rv"><h2>ข่าวสารและกิจกรรม</h2><a class="obtn" href="#news"><svg viewBox="0 0 16 16" fill="currentColor"><circle cx="8" cy="8" r="7"/><path d="M7 5l3 3-3 3" stroke="#fff" stroke-width="1.6" fill="none"/></svg>ดูข่าวทั้งหมด</a></div>
+      <div class="ng">
+        <article class="nc rv"><img src="img/n1.jpg" alt="มือพับกลีบดอกบัว" loading="lazy"><time>18 ธ.ค. 2569</time><h3>เวิร์กช็อปพับดอกบัว 5 แบบ กับผู้ค้ารุ่นที่สาม</h3><p>ทุกวันเสาร์ 09:00–11:00 น. ที่ลานกิจกรรมโซน B ค่าเรียน 350 บาท รวมดอกบัว 20 ดอก รับ 15 คนต่อรอบ</p><a class="gbtn" href="#news">อ่านต่อ</a></article>
+        <article class="nc rv d1"><img src="img/n2.jpg" alt="ร้านดอกไม้ในตลาดตอนกลางคืน" loading="lazy"><time>5 ธ.ค. 2569</time><h3>เปิดจองแผงใหม่โซน C ดอกไม้นำเข้า 12 แผง</h3><p>แผงขนาด 2×3 เมตร มีไฟและน้ำประปา ค่าเช่าเริ่ม 6,500 บาทต่อเดือน ติดต่อสำนักงานตลาดได้ทุกวัน</p><a class="gbtn" href="#order">อ่านต่อ</a></article>
+        <article class="nc rv d2"><img src="img/g1.jpg" alt="กล้วยไม้สีส้มและแดงมัดเป็นกำ" loading="lazy"><time>20 พ.ย. 2569</time><h3>วิธีเก็บกล้วยไม้ตัดดอกให้อยู่ได้นาน 2 สัปดาห์</h3><p>ตัดก้านใต้น้ำ เปลี่ยนน้ำทุก 2 วัน และวางให้ห่างจากผลไม้สุก ผู้ค้าโซน A แชร์เคล็ดลับที่ใช้มากว่า 30 ปี</p><a class="gbtn" href="#news">อ่านต่อ</a></article>
+      </div>
+    </div>
+    <div class="mos" aria-hidden="true">
+      <img src="img/g2.jpg" alt="" loading="lazy"><img src="img/s1.jpg" alt="" loading="lazy"><img src="img/g4.jpg" alt="" loading="lazy"><img src="img/g6.jpg" alt="" loading="lazy"><img src="img/g3.jpg" alt="" loading="lazy"><img src="img/s5.jpg" alt="" loading="lazy">
+      <img src="img/g7.jpg" alt="" loading="lazy"><img src="img/f1.jpg" alt="" loading="lazy"><img src="img/g5.jpg" alt="" loading="lazy"><img src="img/s3.jpg" alt="" loading="lazy"><img src="img/g8.jpg" alt="" loading="lazy"><img src="img/p-marigold.jpg" alt="" loading="lazy">
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fi">
+      <div><h5>บริษัท ศรีบุปผา มาร์เก็ต จำกัด (ชื่อสมมติ)</h5><p>ตลาดดอกไม้ขายส่ง-ปลีกริมแม่น้ำเจ้าพระยา กรุงเทพมหานคร (ที่อยู่สมมติ)</p></div>
+      <div><h5>เวลาเปิด</h5><p>ตลาดเปิด 24 ชั่วโมง ทุกวัน<br>ของเข้าใหม่ 01:00–05:00 น.<br>สำนักงานตลาด 06:00–18:00 น.</p></div>
+      <div><h5>ติดต่อ</h5><p>โทร 08x-xxx-xxxx<br>LINE @sribupphamarket<br>เรือด่วนลงท่าศรีบุปผา เดิน 3 นาที</p></div>
+    </div>
+    <div class="fb2">
+      <p>© 2569 SRI BUPPHA FLOWER MARKET (ชื่อสมมติ) · เว็บไซต์ตัวอย่างโดยทีม SBL · ภาพจาก Pexels</p>
+      <div class="so"><a href="#facebook" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8h3V4h-3c-2.8 0-4.5 1.8-4.5 4.6V11H7v4h2.5v9h4v-9h3l.5-4h-3.5V9c0-.6.4-1 1-1z"/></svg></a><a href="#facebook" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg></a><a href="#order" aria-label="LINE"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5s5.9-3.5 8-6c1.4-1.6 2-3.2 2-4.8C22 6.6 17.5 3 12 3z"/></svg></a></div>
+    </div>
+  </div>
+</footer>
+
+<script>
+const hd=document.getElementById('hd');const onS=()=>hd.classList.toggle('solid',scrollY>30);addEventListener('scroll',onS,{passive:true});onS();
+const dr=document.getElementById('dr');const tog=o=>{dr.classList.toggle('open',o);dr.setAttribute('aria-hidden',!o)};
+document.getElementById('mb').onclick=()=>tog(true);document.getElementById('dx').onclick=()=>tog(false);dr.onclick=e=>{if(e.target===dr||e.target.tagName==='A')tog(false)};
+// hero
+const sl=[...document.querySelectorAll('.sl')],dots=document.getElementById('dots');let cur=0,tm;
+sl.forEach((_,i)=>{const b=document.createElement('button');b.setAttribute('aria-label','ภาพที่ '+(i+1));b.onclick=()=>go(i);dots.appendChild(b)});
+const go=i=>{sl[cur].classList.remove('on');dots.children[cur].classList.remove('on');cur=(i+sl.length)%sl.length;sl[cur].classList.add('on');dots.children[cur].classList.add('on');clearInterval(tm);tm=setInterval(()=>go(cur+1),5500)};go(0);
+// carousels
+document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{const t=document.getElementById(b.dataset.t);const c=[...t.children].find(x=>!x.hidden);t.scrollBy({left:+b.dataset.d*(c.offsetWidth+14)})});
+// zone filter
+document.querySelectorAll('#zf button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#zf button').forEach(x=>x.classList.toggle('on',x===b));
+  document.querySelectorAll('.shop').forEach(s=>s.hidden=!(b.dataset.z==='all'||s.dataset.z===b.dataset.z));document.getElementById('st').scrollLeft=0});
+// reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+// order form
+const P={'ดอกมะลิ (กก.)':380,'ดอกดาวเรือง (กก.)':45,'ดอกกล้วยไม้ (กำ)':60,'พวงมาลัยไหว้พระ (โหล)':120,'ดอกบัว (กำ)':50,'ดอกบานไม่รู้โรย (กก.)':70,'กุหลาบ (กำ 50 ดอก)':150};
+const ol=document.getElementById('ol'),of=document.getElementById('of'),tot=document.getElementById('tot');
+const row=(k,q)=>{const r=document.createElement('div');r.className='r';
+  r.innerHTML=`<select aria-label="ชนิดดอกไม้">${Object.keys(P).map(x=>`<option${x===k?' selected':''}>${x}</option>`).join('')}</select><input type="number" min="1" value="${q}" aria-label="จำนวน"><button type="button" aria-label="ลบรายการ">×</button>`;
+  r.querySelector('button').onclick=()=>{if(ol.children.length>1){r.remove();calc()}};ol.appendChild(r)};
+const items=()=>[...ol.children].map(r=>[r.querySelector('select').value,+r.querySelector('input').value||0]);
+const calc=()=>{const s=items().reduce((a,[k,q])=>a+P[k]*q,0);tot.innerHTML=`ยอดประมาณ <b>${s.toLocaleString()} บาท</b> ${s<500?'(ขั้นต่ำ 500 บาท)':''}`;return s};
+row('ดอกดาวเรือง (กก.)',10);row('พวงมาลัยไหว้พระ (โหล)',3);calc();
+document.getElementById('add').onclick=()=>{row('ดอกมะลิ (กก.)',1);calc()};
+of.addEventListener('input',calc);of.addEventListener('change',calc);
+of.d.value=new Date(Date.now()+864e5).toISOString().slice(0,10);
+of.onsubmit=e=>{e.preventDefault();const s=calc();
+  document.getElementById('lm').textContent=`ออเดอร์ล่วงหน้าใหม่\nผู้สั่ง: ${of.n.value} · ${of.t.value}\n${items().map(([k,q])=>`- ${k} × ${q}`).join('\n')}\nยอดประมาณ: ${s.toLocaleString()} บาท\nรับ: ${of.d.value} · ${of.m.value}`;
+  document.getElementById('ok').classList.add('show')};
+</script>
+</body>
+</html>

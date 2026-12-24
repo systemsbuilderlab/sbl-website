@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>มูลนิธิหนังสือบ้านไกล · ห้องสมุด ทุนการศึกษา และอาหารกลางวันสำหรับโรงเรียนบนดอย</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#16302F;--teal:#1E6B66;--teal2:#2C8A82;--mint:#E3F1EC;--sun:#F4B63F;--sun2:#FCE7B4;--coral:#DD6448;
+  --paper:#FBF6EC;--line:#E4DCCB;--mute:#5E6B68;--ease:cubic-bezier(.2,.7,.2,1)
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{font-family:'Prompt',sans-serif;font-weight:300;color:var(--ink);background:#fff;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+b,strong{font-weight:500}
+.wrap{max-width:1240px;margin:0 auto;padding:0 40px}
+.demo{position:relative;z-index:90;background:#0F1F1E;color:#C9D6D2;font-size:13px;text-align:center;padding:6px 16px;height:32px;line-height:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.demo b{color:#fff}
+.k{display:inline-flex;align-items:center;gap:10px;font-size:14px;font-weight:500;color:var(--teal);margin-bottom:12px}
+.k::before{content:"";width:22px;height:2px;background:var(--sun);border-radius:2px}
+h2{font-size:clamp(28px,3.4vw,42px);font-weight:500;line-height:1.28;letter-spacing:-.01em}
+.btn{display:inline-flex;align-items:center;gap:10px;height:50px;padding:0 24px;border-radius:999px;font-weight:500;font-size:15.5px;transition:transform .3s var(--ease),background .3s,box-shadow .3s;white-space:nowrap}
+.btn svg{width:18px;height:18px}
+.btn.sun{background:var(--sun);color:var(--ink)}
+.btn.sun:hover{background:#FFC657;transform:translateY(-2px);box-shadow:0 10px 24px rgba(244,182,63,.35)}
+.btn.ghost{border:1.5px solid rgba(255,255,255,.7);color:#fff}
+.btn.ghost:hover{background:rgba(255,255,255,.12)}
+.btn.dark{background:var(--ink);color:#fff}
+.btn.dark:hover{background:var(--teal)}
+
+/* header */
+.hd{position:sticky;top:0;z-index:80;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .3s,box-shadow .3s}
+.hd.sc{border-color:var(--line);box-shadow:0 6px 24px rgba(22,48,47,.06)}
+.nav{height:80px;display:flex;align-items:center;gap:28px}
+.logo{display:flex;align-items:center;gap:12px;flex-shrink:0}
+.logo svg{width:46px;height:46px}
+.logo b{display:block;font-size:17px;font-weight:600;line-height:1.15}
+.logo small{display:block;font-size:11px;letter-spacing:.08em;color:var(--mute)}
+.menu{display:flex;gap:26px;margin-left:auto;font-size:15px;font-weight:400}
+.menu a{position:relative;padding:6px 0}
+.menu a::after{content:"";position:absolute;left:0;right:100%;bottom:0;height:2px;background:var(--sun);transition:right .3s var(--ease)}
+.menu a:hover::after{right:0}
+.hd .btn{height:44px;padding:0 20px}
+.burger{display:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);align-items:center;justify-content:center}
+.burger svg{width:22px;height:22px}
+.drawer{position:fixed;inset:0;z-index:120;background:rgba(15,31,30,.5);opacity:0;pointer-events:none;transition:opacity .3s}
+.drawer.on{opacity:1;pointer-events:auto}
+.drawer aside{position:absolute;right:0;top:0;bottom:0;width:min(340px,86vw);background:#fff;padding:28px;display:flex;flex-direction:column;gap:4px;transform:translateX(100%);transition:transform .4s var(--ease)}
+.drawer.on aside{transform:none}
+.drawer a{padding:14px 0;border-bottom:1px solid var(--line);font-size:17px}
+.drawer .x{align-self:flex-end;font-size:30px;line-height:1;width:44px;height:44px}
+.drawer .btn{margin-top:18px;justify-content:center;border:0}
+
+/* hero */
+.hero{position:relative;height:calc(100vh - 112px);min-height:620px;max-height:860px;color:#fff;overflow:hidden;background:#0F1F1E}
+.hero .sl{position:absolute;inset:0;opacity:0;transition:opacity 1.2s ease}
+.hero .sl.on{opacity:1}
+.hero .sl img{width:100%;height:100%;object-fit:cover;transform:scale(1.06);transition:transform 8s linear}
+.hero .sl.on img{transform:scale(1)}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(12,30,29,.82) 0%,rgba(12,30,29,.5) 45%,rgba(12,30,29,.05) 80%),linear-gradient(0deg,rgba(12,30,29,.75),transparent 40%)}
+.hcap{position:relative;z-index:2;height:100%;display:flex;align-items:center;padding-bottom:110px}
+.hcap .wrap{width:100%}
+.hcap .in{max-width:640px}
+.hk{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);padding:6px 14px;border-radius:999px;font-size:13.5px;margin-bottom:22px}
+.hk i{width:8px;height:8px;border-radius:50%;background:var(--sun)}
+.hero h1{font-size:clamp(36px,5vw,64px);font-weight:500;line-height:1.18;letter-spacing:-.015em;margin-bottom:18px}
+.hero h1 em{font-style:normal;color:var(--sun)}
+.hero p.l{font-size:18px;max-width:540px;color:#E3ECE9;margin-bottom:30px}
+.hcta{display:flex;gap:12px;flex-wrap:wrap}
+.tx{transition:opacity .5s,transform .6s var(--ease)}
+.tx.out{opacity:0;transform:translateY(14px)}
+.pillars{position:absolute;z-index:3;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(3,1fr);background:rgba(12,30,29,.55);backdrop-filter:blur(10px);border-top:1px solid rgba(255,255,255,.18)}
+.pillars button{position:relative;display:flex;align-items:center;gap:16px;padding:22px 32px;text-align:left;color:#fff;border-right:1px solid rgba(255,255,255,.14);transition:background .3s}
+.pillars button:last-child{border-right:0}
+.pillars button:hover{background:rgba(255,255,255,.06)}
+.pillars button.on{background:rgba(30,107,102,.75)}
+.pillars svg{width:40px;height:40px;flex-shrink:0;color:var(--sun)}
+.pillars b{display:block;font-size:18px;font-weight:500}
+.pillars small{display:block;font-size:13px;color:#C9D6D2}
+.pillars i{position:absolute;left:0;top:0;height:3px;width:0;background:var(--sun)}
+.pillars button.on i{animation:prog 7s linear forwards}
+@keyframes prog{to{width:100%}}
+
+/* wave lines */
+.waves{display:block;width:100%;height:110px}
+.waves g{fill:none;stroke-width:1.2}
+
+/* intro */
+.intro{padding:70px 0 100px;background:var(--paper);position:relative}
+.intro .g{display:grid;grid-template-columns:1.05fr 1fr;gap:70px;align-items:center}
+.intro p.lead{font-size:18px;color:var(--mute);margin:18px 0 30px;max-width:560px}
+.nums{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid var(--line)}
+.nums div{padding:22px 10px 22px 0;border-bottom:1px solid var(--line)}
+.nums div:nth-child(odd){border-right:1px solid var(--line)}
+.nums div:nth-child(even){padding-left:26px}
+.nums b{display:block;font-size:40px;font-weight:500;line-height:1.1;color:var(--teal)}
+.nums b small{font-size:16px;font-weight:400;margin-left:4px;color:var(--ink)}
+.nums span{font-size:14.5px;color:var(--mute)}
+.pic{position:relative}
+.pic img{width:100%;aspect-ratio:4/4.4;object-fit:cover;border-radius:200px 200px 16px 16px}
+.areas{position:absolute;left:-46px;bottom:34px;background:#fff;border-radius:14px;padding:20px 22px;width:280px;box-shadow:0 20px 50px rgba(22,48,47,.16)}
+.areas h4{font-size:14px;font-weight:500;margin-bottom:10px}
+.areas li{list-style:none;display:grid;grid-template-columns:86px 1fr 26px;align-items:center;gap:10px;font-size:13.5px;padding:4px 0}
+.areas li i{height:6px;border-radius:6px;background:var(--mint);position:relative;overflow:hidden}
+.areas li i::after{content:"";position:absolute;inset:0;width:var(--w);background:var(--teal2);border-radius:6px}
+.areas li em{font-style:normal;text-align:right;font-weight:500}
+
+/* projects */
+.proj{padding:110px 0}
+.phead{display:flex;align-items:flex-end;justify-content:space-between;gap:30px;margin-bottom:40px;flex-wrap:wrap}
+.phead p{color:var(--mute);max-width:520px;margin-top:10px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips button{height:40px;padding:0 18px;border-radius:999px;border:1px solid var(--line);font-size:14.5px;transition:all .25s}
+.chips button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.chips button:not(.on):hover{border-color:var(--teal)}
+.pgrid{display:grid;grid-template-columns:1.1fr 1fr;gap:34px;align-items:start}
+.feat{border-radius:18px;overflow:hidden;background:var(--ink);color:#fff;position:sticky;top:110px}
+.feat .im{position:relative;aspect-ratio:16/10.5;overflow:hidden}
+.feat .im img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}
+.feat:hover .im img{transform:scale(1.04)}
+.feat .tag{position:absolute;left:18px;top:18px;background:var(--sun);color:var(--ink);font-size:13px;font-weight:500;padding:5px 12px;border-radius:999px}
+.feat .b{padding:28px 30px 30px}
+.feat h3{font-size:24px;font-weight:500;line-height:1.35;margin-bottom:8px}
+.feat p{color:#C9D6D2;font-size:15px}
+.bar{height:8px;border-radius:8px;background:rgba(30,107,102,.15);overflow:hidden;margin:18px 0 10px}
+.feat .bar{background:rgba(255,255,255,.15)}
+.bar i{display:block;height:100%;width:0;background:var(--sun);border-radius:8px;transition:width 1.4s var(--ease)}
+.pm{display:flex;justify-content:space-between;font-size:14px;gap:10px;flex-wrap:wrap}
+.pm b{font-size:18px}
+.feat .pm span{color:#C9D6D2}
+.feat .act{display:flex;gap:12px;align-items:center;margin-top:22px;flex-wrap:wrap}
+.feat .act small{color:#C9D6D2;font-size:13.5px}
+.plist{display:flex;flex-direction:column}
+.pr{display:grid;grid-template-columns:96px 1fr;gap:20px;padding:22px 0;border-bottom:1px solid var(--line);transition:opacity .3s}
+.pr:first-child{padding-top:0}
+.pr.hide{display:none}
+.pr .th{width:96px;height:96px;border-radius:12px;overflow:hidden}
+.pr .th img{width:100%;height:100%;object-fit:cover}
+.pr .pt{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--mute);margin-bottom:4px;flex-wrap:wrap}
+.pill{font-size:12px;font-weight:500;padding:2px 10px;border-radius:999px;background:var(--mint);color:var(--teal)}
+.pill.eat{background:#FBE3DB;color:#B24A31}
+.pill.learn{background:var(--sun2);color:#8A5B07}
+.pr h4{font-size:17.5px;font-weight:500;line-height:1.4}
+.pr .bar{margin:12px 0 8px;height:6px}
+.pr .bar i{background:var(--teal2)}
+.pr .pm{font-size:13.5px;color:var(--mute)}
+.pr .pm b{font-size:15px;color:var(--ink)}
+.pr .go{margin-top:10px;display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:500;color:var(--teal);border-bottom:1.5px solid var(--sun);padding-bottom:1px}
+.pr .go svg{width:15px;height:15px;transition:transform .3s}
+.pr .go:hover svg{transform:translateX(4px)}
+.empty{display:none;color:var(--mute);padding:20px 0}
+
+/* report */
+.rep{background:var(--mint);padding:110px 0;position:relative;overflow:hidden}
+.rep .g{display:grid;grid-template-columns:1fr 1.15fr;gap:60px;align-items:start}
+.yrs{display:inline-flex;background:#fff;border-radius:999px;padding:5px;margin:26px 0 26px;border:1px solid #CFE3DC}
+.yrs button{height:40px;padding:0 20px;border-radius:999px;font-size:15px;transition:all .25s}
+.yrs button.on{background:var(--teal);color:#fff}
+.kpi{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.kpi div{background:#fff;border-radius:14px;padding:20px 22px}
+.kpi b{display:block;font-size:32px;font-weight:500;line-height:1.15;color:var(--ink)}
+.kpi span{font-size:14px;color:var(--mute)}
+.kpi div:first-child{background:var(--teal);color:#fff}
+.kpi div:first-child b{color:#fff}
+.kpi div:first-child span{color:#CFE3DC}
+.chart{background:#fff;border-radius:18px;padding:30px}
+.chart h4{font-size:17px;font-weight:500;display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.chart h4 small{font-size:13px;color:var(--mute);font-weight:300}
+.cols{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;align-items:end;height:220px;margin:26px 0 8px;border-bottom:1px solid var(--line)}
+.cols div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:6px}
+.cols i{display:block;width:100%;max-width:62px;border-radius:8px 8px 0 0;background:#CFE3DC;height:0;transition:height 1.2s var(--ease),background .3s}
+.cols div.on i{background:var(--teal)}
+.cols em{font-style:normal;font-size:13px;font-weight:500}
+.cl{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;text-align:center;font-size:13px;color:var(--mute)}
+.split{margin-top:30px}
+.split h5{font-size:15px;font-weight:500;margin-bottom:12px}
+.stack{display:flex;height:16px;border-radius:16px;overflow:hidden}
+.stack i:nth-child(1){background:var(--teal);width:84%}
+.stack i:nth-child(2){background:var(--sun);width:10%}
+.stack i:nth-child(3){background:var(--coral);width:6%}
+.leg{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px;font-size:13.5px;color:var(--mute)}
+.leg span{display:inline-flex;align-items:center;gap:7px}
+.leg span::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--c)}
+.dl{display:flex;align-items:center;gap:16px;margin-top:26px;padding-top:22px;border-top:1px dashed var(--line);flex-wrap:wrap}
+.dl small{color:var(--mute);font-size:13.5px}
+
+/* story */
+.story{padding:110px 0 90px}
+.story .g{display:grid;grid-template-columns:.9fr 1.1fr;gap:70px;align-items:center}
+.story .ph{position:relative}
+.story .ph img{border-radius:18px;width:100%;aspect-ratio:5/4;object-fit:cover}
+.story .ph small{position:absolute;right:-20px;bottom:-20px;background:var(--sun);color:var(--ink);padding:16px 20px;border-radius:14px;font-size:14px;line-height:1.4;max-width:220px}
+.story .ph small b{display:block;font-size:26px}
+.qwrap{position:relative;min-height:290px}
+.q{position:absolute;inset:0;opacity:0;transform:translateY(12px);transition:opacity .6s,transform .6s var(--ease);pointer-events:none}
+.q.on{opacity:1;transform:none;pointer-events:auto}
+.q svg.qm{width:46px;height:46px;color:var(--sun);margin-bottom:14px}
+.q blockquote{font-size:clamp(20px,2.2vw,26px);font-weight:400;line-height:1.55}
+.who{display:flex;align-items:center;gap:14px;margin-top:24px}
+.av{width:50px;height:50px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-weight:500;font-size:18px;flex-shrink:0}
+.who small{display:block;color:var(--mute);font-size:13.5px}
+.qnav{display:flex;gap:10px;margin-top:20px}
+.qnav button{width:12px;height:12px;border-radius:50%;background:var(--line);transition:all .3s}
+.qnav button.on{background:var(--teal);width:34px;border-radius:12px}
+
+/* donate */
+.don{background:var(--ink);color:#fff;padding:110px 0;position:relative;overflow:hidden}
+.don .waves{position:absolute;left:0;right:0;top:0;opacity:.35}
+.don .g{position:relative;display:grid;grid-template-columns:1fr 1.15fr;gap:60px;align-items:start}
+.don .k{color:var(--sun)}
+.don p.lead{color:#C9D6D2;font-size:17px;margin:16px 0 26px}
+.ways{display:grid;gap:12px}
+.way{display:grid;grid-template-columns:44px 1fr;gap:14px;padding:18px 20px;border:1px solid rgba(255,255,255,.14);border-radius:14px}
+.way svg{width:28px;height:28px;color:var(--sun);margin-top:2px}
+.way b{display:block;font-size:16px}
+.way span{font-size:14px;color:#C9D6D2}
+.tax{margin-top:22px;display:flex;gap:12px;align-items:flex-start;background:rgba(244,182,63,.12);border-radius:12px;padding:16px 18px;font-size:14.5px;color:#F6E7C5}
+.tax svg{width:22px;height:22px;flex-shrink:0;color:var(--sun);margin-top:2px}
+.dform{background:#fff;color:var(--ink);border-radius:20px;padding:34px}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--paper);border-radius:12px;padding:5px;margin-bottom:22px}
+.seg button{height:44px;border-radius:9px;font-weight:400;transition:all .25s}
+.seg button.on{background:#fff;box-shadow:0 2px 10px rgba(22,48,47,.1);font-weight:500}
+.lab{display:block;font-size:14px;font-weight:500;margin-bottom:8px}
+.amts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.amts button{height:52px;border-radius:10px;border:1.5px solid var(--line);font-size:16px;font-weight:500;transition:all .2s}
+.amts button.on{border-color:var(--teal);background:var(--mint);color:var(--teal)}
+.other{position:relative;margin-top:8px}
+.other input[type=number]{padding-left:38px}
+.other span{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:var(--mute)}
+.impact{display:flex;gap:12px;align-items:center;margin:14px 0 20px;padding:14px 16px;border-radius:12px;background:var(--sun2);font-size:14.5px}
+.impact svg{width:26px;height:26px;flex-shrink:0;color:#8A5B07}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fl{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500;margin-bottom:14px}
+input[type=text],input[type=tel],input[type=email],input[type=number],select,textarea{width:100%;height:48px;border:1px solid var(--line);border-radius:10px;padding:0 14px;font-weight:300;font-size:15px;background:#fff;transition:border-color .2s}
+textarea{height:auto;padding:12px 14px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--teal)}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;margin:4px 0 14px;cursor:pointer}
+.chk input{width:18px;height:18px;margin-top:3px;accent-color:var(--teal)}
+.taxid{display:none}
+.taxid.on{display:flex}
+.pay{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:20px}
+.pay label{cursor:pointer}
+.pay input{position:absolute;opacity:0}
+.pay span{display:flex;align-items:center;justify-content:center;height:46px;border:1.5px solid var(--line);border-radius:10px;font-size:14px;text-align:center;line-height:1.2;transition:all .2s}
+.pay input:checked+span{border-color:var(--teal);background:var(--mint);color:var(--teal);font-weight:500}
+.sub{width:100%;height:56px;border-radius:12px;background:var(--sun);color:var(--ink);font-weight:500;font-size:17px;display:flex;align-items:center;justify-content:center;gap:10px;transition:background .25s}
+.sub:hover{background:#FFC657}
+.sub svg{width:20px;height:20px}
+.note{font-size:13px;color:var(--mute);text-align:center;margin-top:10px}
+.ok{display:none;margin-top:18px;border-radius:14px;background:var(--mint);padding:18px 20px;font-size:14.5px}
+.ok.on{display:block;animation:pop .5s var(--ease)}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}}
+.ok>b{color:var(--teal);font-size:16px}
+.lm{margin-top:10px;background:#fff;border-radius:12px 12px 12px 4px;padding:14px 16px;white-space:pre-line;font-size:14px;line-height:1.6;border:1px solid #CFE3DC;position:relative}
+.lm::before{content:"LINE · ทีมมูลนิธิ";display:block;font-size:11.5px;font-weight:500;color:#06A04B;margin-bottom:6px}
+
+/* volunteer */
+.vol{padding:110px 0;background:var(--paper)}
+.vol .g{display:grid;grid-template-columns:1.25fr 1fr;gap:50px;align-items:start}
+.trips{margin-top:30px;border-top:1px solid var(--line)}
+.trip{display:grid;grid-template-columns:110px 1fr auto;gap:22px;align-items:center;padding:20px 12px;border-bottom:1px solid var(--line);cursor:pointer;transition:background .25s;border-radius:0}
+.trip:hover{background:#fff}
+.trip.sel{background:#fff;box-shadow:inset 3px 0 0 var(--sun)}
+.trip .d b{display:block;font-size:22px;font-weight:500;line-height:1.1;color:var(--teal)}
+.trip .d small{font-size:13px;color:var(--mute)}
+.trip h4{font-size:16.5px;font-weight:500;line-height:1.4}
+.trip p{font-size:13.5px;color:var(--mute)}
+.seat{text-align:right;font-size:13px;color:var(--mute);white-space:nowrap}
+.seat b{display:block;font-size:15px;color:var(--ink)}
+.seat.full b{color:var(--coral)}
+.vside{position:sticky;top:110px}
+.vside .im{border-radius:18px;overflow:hidden;aspect-ratio:16/9;margin-bottom:-40px;position:relative;z-index:0}
+.vside .im img{width:100%;height:100%;object-fit:cover}
+.vform{position:relative;z-index:1;background:#fff;border-radius:18px;padding:30px;margin:0 18px;box-shadow:0 20px 50px rgba(22,48,47,.1)}
+.vform h3{font-size:21px;font-weight:500;margin-bottom:4px}
+.vform>p{font-size:14px;color:var(--mute);margin-bottom:18px}
+.skills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.skills label{cursor:pointer}
+.skills input{position:absolute;opacity:0}
+.skills span{display:inline-block;padding:7px 14px;border-radius:999px;border:1px solid var(--line);font-size:13.5px;transition:all .2s}
+.skills input:checked+span{background:var(--teal);border-color:var(--teal);color:#fff}
+.vform .sub{background:var(--ink);color:#fff}
+.vform .sub:hover{background:var(--teal)}
+
+/* news */
+.news{padding:110px 0 100px}
+.news .g{display:grid;grid-template-columns:1.35fr 1fr;gap:56px;margin-top:40px}
+.colh{display:flex;align-items:center;gap:14px;margin-bottom:22px}
+.colh i{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--teal);display:grid;place-items:center;color:var(--teal)}
+.colh i svg{width:22px;height:22px}
+.colh h3{font-size:20px;font-weight:500;line-height:1.25}
+.colh h3 small{display:block;font-size:14px;font-weight:300;color:var(--mute)}
+.nbig{display:grid;grid-template-columns:1fr 1fr;gap:22px;padding-bottom:22px;border-bottom:1px solid var(--line);margin-bottom:6px}
+.nbig img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px}
+.nbig time,.ni time{font-size:13px;color:var(--teal);font-weight:500}
+.nbig h4{font-size:19px;font-weight:500;line-height:1.45;margin:6px 0 8px}
+.nbig p{font-size:14.5px;color:var(--mute)}
+.ni{display:grid;grid-template-columns:120px 1fr;gap:18px;padding:16px 0;border-bottom:1px solid var(--line);align-items:center}
+.ni img{width:120px;height:82px;object-fit:cover;border-radius:10px}
+.ni h4{font-size:15.5px;font-weight:400;line-height:1.5;margin-top:2px}
+.ni:hover h4,.nbig:hover h4{color:var(--teal)}
+.ev{display:grid;grid-template-columns:72px 1fr;gap:18px;padding:18px;border-radius:14px;background:var(--paper);margin-bottom:12px;transition:transform .3s var(--ease)}
+.ev:hover{transform:translateX(4px)}
+.ev .dt{background:#fff;border-radius:12px;text-align:center;padding:8px 0;border:1px solid var(--line)}
+.ev .dt b{display:block;font-size:26px;font-weight:500;line-height:1.1;color:var(--teal)}
+.ev .dt small{font-size:12px;color:var(--mute)}
+.ev h4{font-size:16px;font-weight:500;line-height:1.4}
+.ev p{font-size:13.5px;color:var(--mute);margin-top:2px}
+.ev .pill{display:inline-block;margin-top:8px}
+.more{display:inline-flex;align-items:center;gap:8px;margin-top:20px;height:42px;padding:0 18px;border-radius:999px;border:1px solid var(--line);font-size:14.5px;background:#fff;box-shadow:0 4px 14px rgba(22,48,47,.06)}
+.more svg{width:16px;height:16px}
+
+/* partners */
+.ptn{padding:10px 0 90px}
+.ptn h5{text-align:center;font-size:14px;font-weight:400;color:var(--mute);margin-bottom:22px}
+.plg{display:flex;justify-content:center;flex-wrap:wrap;gap:14px 44px;font-size:17px;font-weight:500;color:#8B9794}
+.plg span{display:inline-flex;align-items:center;gap:8px}
+.plg span::before{content:"";width:8px;height:8px;border-radius:2px;background:#C9D3D0;transform:rotate(45deg)}
+
+/* contact */
+.cc{position:relative;background:var(--teal);color:#fff;overflow:hidden}
+.cc .waves{position:absolute;inset:0;height:100%;opacity:.28}
+.cc .in{position:relative;display:grid;grid-template-columns:auto 1fr auto;gap:50px;align-items:center;padding-top:56px;padding-bottom:56px}
+.cc .big{font-size:52px;font-weight:600;line-height:1;letter-spacing:-.01em}
+.cc .big small{display:block;font-size:15px;font-weight:400;letter-spacing:.06em;margin-top:8px;color:#CFE3DC}
+.cc ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:10px 40px;font-size:15px}
+.cc li b{display:block;font-size:13px;font-weight:400;color:#CFE3DC}
+footer{background:#0F1F1E;color:#AFC0BB;padding:60px 0 30px;font-size:14.5px}
+footer .g{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:40px}
+footer .logo b{color:#fff}
+footer .logo small{color:#8FA39E}
+footer p{margin-top:16px;max-width:340px}
+footer h6{color:#fff;font-size:15px;font-weight:500;margin-bottom:14px}
+footer li{list-style:none;padding:4px 0}
+footer li a:hover{color:var(--sun)}
+.fb{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.1);margin-top:44px;padding-top:22px;font-size:13px;color:#7F918C}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,30px);background:var(--ink);color:#fff;padding:14px 22px;border-radius:12px;font-size:14.5px;opacity:0;pointer-events:none;transition:all .4s var(--ease);z-index:150;max-width:calc(100% - 40px);text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.fdon{position:fixed;right:18px;bottom:18px;z-index:70;display:none;height:52px;padding:0 22px;border-radius:999px;background:var(--sun);color:var(--ink);font-weight:500;align-items:center;gap:8px;box-shadow:0 10px 26px rgba(0,0,0,.2);transform:translateY(90px);transition:transform .4s var(--ease)}
+.fdon.on{transform:none}
+.fdon svg{width:20px;height:20px}
+
+.rv{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}
+
+@media (max-width:1120px){
+  .menu{gap:18px;font-size:14.5px}
+  .pillars button{padding:18px 20px}
+  .areas{left:-20px}
+}
+@media (max-width:960px){
+  .menu,.hd .btn{display:none}
+  .burger{display:flex;margin-left:auto}
+  .intro .g,.pgrid,.rep .g,.story .g,.don .g,.vol .g,.news .g{grid-template-columns:1fr;gap:44px}
+  .feat,.vside{position:static}
+  .pic{max-width:520px}
+  .areas{left:auto;right:-10px}
+  .cc .in{grid-template-columns:1fr;gap:26px}
+  footer .g{grid-template-columns:1fr 1fr}
+  .fdon{display:inline-flex}
+}
+@media (max-width:640px){
+  html{scroll-padding-top:70px}
+  .wrap{padding:0 20px}
+  .nav{height:68px}
+  .logo svg{width:40px;height:40px}.logo b{font-size:15px}.logo small{font-size:10px}
+  .hero{height:auto;min-height:0;max-height:none}
+  .hcap{height:auto;padding:110px 0 150px;align-items:flex-end;min-height:600px}
+  .hero::before{background:linear-gradient(0deg,rgba(12,30,29,.92) 30%,rgba(12,30,29,.35) 75%,rgba(12,30,29,.2))}
+  .hero p.l{font-size:16px}
+  .hcta .btn{height:46px;padding:0 18px;font-size:15px}
+  .pillars button{flex-direction:column;align-items:flex-start;gap:6px;padding:14px 12px}
+  .pillars svg{width:28px;height:28px}
+  .pillars b{font-size:15px}
+  .pillars small{display:none}
+  .waves{height:70px}
+  .intro{padding:40px 0 70px}
+  .nums b{font-size:30px}
+  .nums div:nth-child(even){padding-left:16px}
+  .areas{position:relative;left:auto;right:auto;bottom:auto;width:auto;margin:-50px 14px 0}
+  .proj,.rep,.story,.don,.vol,.news{padding:76px 0}
+  .feat .b{padding:22px}
+  .feat h3{font-size:20px}
+  .pr{grid-template-columns:72px 1fr;gap:14px}
+  .pr .th{width:72px;height:72px}
+  .kpi b{font-size:26px}
+  .chart{padding:22px 18px}
+  .cols{gap:10px;height:180px}.cl{gap:10px}
+  .story .ph small{right:10px;bottom:-24px}
+  .qwrap{min-height:360px}
+  .dform{padding:24px 18px}
+  .amts{grid-template-columns:repeat(2,1fr)}
+  .f2{grid-template-columns:1fr;gap:0}
+  .pay span{font-size:13px}
+  .trip{grid-template-columns:76px 1fr;gap:14px;padding:18px 6px}
+  .trip .d b{font-size:18px}
+  .seat{grid-column:2;text-align:left;display:flex;gap:8px;align-items:baseline}
+  .seat b{display:inline}
+  .vform{margin:0 8px;padding:24px 18px}
+  .nbig{grid-template-columns:1fr}
+  .ni{grid-template-columns:96px 1fr;gap:14px}
+  .ni img{width:96px;height:72px}
+  .cc .big{font-size:38px}
+  .cc .waves{opacity:.14}
+  .cc ul{grid-template-columns:1fr}
+  footer .g{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.hero .sl img{transition:none;transform:none}.pillars button.on i{animation:none;width:100%}}
+</style>
+</head>
+<body>
+<div class="demo">เว็บไซต์ตัวอย่างโดย <b>ทีม SBL</b> · ข้อมูลสมมติ</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <path id="wv" d="M0 60 C 180 18, 360 18, 540 56 S 900 104, 1080 64 S 1350 20, 1440 40"/>
+    <symbol id="logo" viewBox="0 0 48 48"><circle cx="24" cy="24" r="23" fill="#1E6B66"/><path d="M9 31 L19 18 L25 25 L30 19 L39 31 Z" fill="#F4B63F"/><path d="M11 33.5c4.5-1.6 9-1.6 13 .6 4-2.2 8.5-2.2 13-.6" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><path d="M24 34v-5" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><circle cx="33" cy="13" r="3" fill="#fff"/></symbol>
+    <symbol id="arr" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.3a4.3 4.3 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<header class="hd" id="hd">
+  <div class="wrap nav">
+    <a class="logo" href="#top" aria-label="มูลนิธิหนังสือบ้านไกล"><svg><use href="#logo"/></svg><span><b>มูลนิธิหนังสือบ้านไกล</b><small>BAAN KLAI BOOKS FOUNDATION</small></span></a>
+    <nav class="menu">
+      <a href="#about">เกี่ยวกับเรา</a><a href="#projects">โครงการ</a><a href="#report">รายงานผล</a><a href="#volunteer">อาสาสมัคร</a><a href="#news">ข่าวและกิจกรรม</a><a href="#contact">ติดต่อ</a>
+    </nav>
+    <a class="btn sun" href="#donate"><svg><use href="#heart"/></svg>บริจาค</a>
+    <button class="burger" id="mb" aria-label="เปิดเมนู"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 8h16M4 16h16"/></svg></button>
+  </div>
+</header>
+<div class="drawer" id="dr" aria-hidden="true"><aside><button class="x" id="dx" aria-label="ปิดเมนู">×</button><a href="#about">เกี่ยวกับเรา</a><a href="#projects">โครงการ</a><a href="#report">รายงานผล</a><a href="#volunteer">อาสาสมัคร</a><a href="#news">ข่าวและกิจกรรม</a><a href="#contact">ติดต่อ</a><a class="btn sun" href="#donate">บริจาคให้เด็กบนดอย</a></aside></div>
+
+<main id="top">
+  <section class="hero" aria-label="งานของมูลนิธิ">
+    <div class="sl on"><!-- pexels 10638213 --><img src="img/hero-read.jpg" alt="นักเรียนประถมนั่งอ่านหนังสือในห้องสมุดโรงเรียน"></div>
+    <div class="sl"><!-- pexels 10646410 --><img src="img/hero-learn.jpg" alt="นักเรียนตั้งใจเรียนในห้องเรียน"></div>
+    <div class="sl"><!-- pexels 35671829 --><img src="img/hero-eat.jpg" alt="เด็กนักเรียนกินอาหารกลางวันด้วยกัน"></div>
+    <div class="hcap">
+      <div class="wrap"><div class="in">
+        <span class="hk tx" id="hk"><i></i><span>ปีการศึกษา 2570 · เป้าหมายห้องสมุดใหม่ 40 แห่ง</span></span>
+        <h1 class="tx" id="ht">หนังสือดี 1 เล่ม<br>เดินทาง<em>ไกล</em>กว่าที่คิด</h1>
+        <p class="l tx" id="hp">ตั้งแต่ปี 2556 เราส่งหนังสือกว่า 62,400 เล่มไปถึงโรงเรียนบนดอยและชายแดน 186 แห่ง ใน 5 จังหวัด ให้เด็กที่อยู่ไกลที่สุดได้อ่านหนังสือเล่มเดียวกับเด็กในเมือง</p>
+        <div class="hcta"><a class="btn sun" href="#donate"><svg><use href="#heart"/></svg>ร่วมบริจาค</a><a class="btn ghost" href="#projects">ดูโครงการที่เปิดรับ<svg><use href="#arr"/></svg></a></div>
+      </div></div>
+    </div>
+    <div class="pillars" id="pil">
+      <button class="on" data-i="0"><i></i><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M20 11c-4-3-9-3.5-14-2v21c5-1.5 10-1 14 2 4-3 9-3.5 14-2V9c-5-1.5-10-1-14 2Z"/><path d="M20 11v21"/><path d="M10 15c2.5-.6 4.6-.4 6.5.4M10 20c2.5-.6 4.6-.4 6.5.4"/></svg><span><b>อ่าน</b><small>ห้องสมุดในโรงเรียนห่างไกล</small></span></button>
+      <button data-i="1"><i></i><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M4 15 20 8l16 7-16 7-16-7Z"/><path d="M11 18.5V26c3 3 15 3 18 0v-7.5"/><path d="M36 15v9"/></svg><span><b>เรียน</b><small>ทุนการศึกษาต่อเนื่องถึง ม.6</small></span></button>
+      <button data-i="2"><i></i><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M6 20h28c0 7-6 12-14 12S6 27 6 20Z"/><path d="M14 16c0-2 2-2 2-4s-2-2-2-4M21 16c0-2 2-2 2-4s-2-2-2-4"/><path d="M28 9c2 3 3 4.5 3 6a3 3 0 0 1-6 0c0-1.5 1-3 3-6Z"/></svg><span><b>อิ่ม</b><small>อาหารกลางวันและน้ำดื่มสะอาด</small></span></button>
+    </div>
+  </section>
+
+  <section class="intro" id="about">
+    <svg class="waves" viewBox="0 0 1440 110" preserveAspectRatio="none" aria-hidden="true" style="position:absolute;top:-1px;left:0;transform:scaleY(-1)"><g stroke="#2C8A82" opacity=".35"><use href="#wv" y="-30"/><use href="#wv" y="-22"/><use href="#wv" y="-14"/><use href="#wv" y="-6"/><use href="#wv" y="2"/><use href="#wv" y="10"/><use href="#wv" y="18"/></g></svg>
+    <div class="wrap g" style="position:relative;padding-top:60px">
+      <div class="rv">
+        <span class="k">เกี่ยวกับมูลนิธิ</span>
+        <h2>เริ่มจากหนังสือ 3 ลัง<br>ที่ขนขึ้นดอยด้วยรถกระบะ</h2>
+        <p class="lead">ปี 2556 ครูอาสากลุ่มเล็ก ๆ ในเชียงใหม่ขนหนังสือมือสองไปให้โรงเรียนบ้านห้วยตาด อ.อมก๋อย ทุกวันนี้มูลนิธิมีเจ้าหน้าที่ประจำ 14 คน อาสาสมัครลงพื้นที่ปีละกว่า 600 คน และทำงานกับครูในพื้นที่ทุกขั้นตอน ตั้งแต่เลือกหนังสือจนถึงติดตามผลการอ่านของเด็ก</p>
+        <div class="nums">
+          <div><b data-n="148">0</b><span>ห้องสมุดโรงเรียนที่สร้างและปรับปรุง</span></div>
+          <div><b data-n="62400">0<small>เล่ม</small></b><span>หนังสือใหม่และมือสองคัดสภาพ</span></div>
+          <div><b data-n="1240">0<small>ทุน</small></b><span>ทุนการศึกษาที่มอบตั้งแต่ปี 2558</span></div>
+          <div><b data-n="21600">0<small>คน</small></b><span>นักเรียนที่ได้ใช้ห้องสมุดในปีนี้</span></div>
+        </div>
+      </div>
+      <div class="pic rv d1">
+        <!-- pexels 13759093 --><img src="img/village.jpg" alt="หมู่บ้านบนภูเขาท่ามกลางหมอกและป่า" loading="lazy">
+        <div class="areas">
+          <h4>โรงเรียนที่ดูแล แยกตามจังหวัด</h4>
+          <ul>
+            <li>ตาก<i style="--w:100%"></i><em>58</em></li>
+            <li>เชียงใหม่<i style="--w:79%"></i><em>46</em></li>
+            <li>แม่ฮ่องสอน<i style="--w:64%"></i><em>37</em></li>
+            <li>น่าน<i style="--w:45%"></i><em>26</em></li>
+            <li>กาญจนบุรี<i style="--w:33%"></i><em>19</em></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="proj" id="projects">
+    <div class="wrap">
+      <div class="phead rv">
+        <div><span class="k">โครงการที่เปิดรับบริจาค</span><h2>เลือกโครงการที่อยากช่วย</h2><p>ทุกโครงการมีเป้าหมายและวันปิดรับชัดเจน เมื่อครบยอด เราจะส่งภาพและรายงานการใช้เงินให้ผู้บริจาคทาง LINE ภายใน 60 วัน</p></div>
+        <div class="chips" id="pf"><button class="on" data-f="all">ทั้งหมด</button><button data-f="read">อ่าน</button><button data-f="learn">เรียน</button><button data-f="eat">อิ่ม</button></div>
+      </div>
+      <div class="pgrid">
+        <article class="feat rv" data-p="read">
+          <div class="im"><!-- pexels 10643453 --><img src="img/lib.jpg" alt="นักเรียนชายอ่านหนังสือนิทานในห้องสมุด" loading="lazy"><span class="tag">โครงการเร่งด่วน · ปิดรับ 31 มี.ค. 2570</span></div>
+          <div class="b">
+            <span class="pill" style="background:rgba(255,255,255,.14);color:#fff">อ่าน · อ.อุ้มผาง จ.ตาก</span>
+            <h3 style="margin-top:10px">ห้องสมุดใหม่ โรงเรียนบ้านห้วยน้ำริน นักเรียน 214 คน</h3>
+            <p>ห้องเรียนเก่า 1 ห้องจะกลายเป็นห้องสมุด มีหนังสือ 1,200 เล่ม ชั้นไม้ เสื่อ และไฟโซลาร์ เพราะโรงเรียนไฟดับบ่อยในหน้าฝน</p>
+            <div class="bar"><i data-w="70"></i></div>
+            <div class="pm"><span><b>126,400</b> / 180,000 บาท</span><span>ผู้บริจาค 318 คน · เหลือ 98 วัน</span></div>
+            <div class="act"><a class="btn sun" href="#donate" data-proj="ห้องสมุดโรงเรียนบ้านห้วยน้ำริน จ.ตาก">บริจาคโครงการนี้<svg><use href="#arr"/></svg></a><small>ยอด 38,000 บาท = ห้องสมุดเล็ก 1 มุม</small></div>
+          </div>
+        </article>
+        <div class="plist" id="plist">
+          <div class="pr rv" data-p="learn">
+            <div class="th"><!-- pexels 10638081 --><img src="img/student.jpg" alt="นักเรียนหญิงในชุดนักเรียนยิ้ม" loading="lazy"></div>
+            <div><div class="pt"><span class="pill learn">เรียน</span>5 จังหวัด · ปิดรับ 28 ก.พ. 2570</div>
+              <h4>ทุนเรียนต่อ ม.ปลาย รุ่นที่ 9 จำนวน 40 ทุน ทุนละ 6,000 บาทต่อปี</h4>
+              <div class="bar"><i data-w="70"></i></div>
+              <div class="pm"><span><b>168,000</b> / 240,000 บาท</span><span>เหลือ 67 วัน</span></div>
+              <a class="go" href="#donate" data-proj="ทุนเรียนต่อ ม.ปลาย รุ่นที่ 9">บริจาคโครงการนี้<svg><use href="#arr"/></svg></a></div>
+          </div>
+          <div class="pr rv" data-p="eat">
+            <div class="th"><!-- pexels 37268660 --><img src="img/water.jpg" alt="เด็กหญิงดื่มน้ำจากก๊อกน้ำกลางแจ้ง" loading="lazy"></div>
+            <div><div class="pt"><span class="pill eat">อิ่ม</span>อ.ปางมะผ้า จ.แม่ฮ่องสอน · ปิดรับ 15 เม.ย. 2570</div>
+              <h4>เครื่องกรองน้ำดื่ม 6 โรงเรียน ชุดละ 45,000 บาท พร้อมอบรมครูดูแลไส้กรอง</h4>
+              <div class="bar"><i data-w="75"></i></div>
+              <div class="pm"><span><b>201,500</b> / 270,000 บาท</span><span>เหลือ 113 วัน</span></div>
+              <a class="go" href="#donate" data-proj="เครื่องกรองน้ำดื่ม 6 โรงเรียน จ.แม่ฮ่องสอน">บริจาคโครงการนี้<svg><use href="#arr"/></svg></a></div>
+          </div>
+          <div class="pr rv" data-p="eat">
+            <div class="th"><!-- pexels 10412735 --><img src="img/lunch.jpg" alt="นักเรียนกินข้าวกลางวันที่โรงเรียน" loading="lazy"></div>
+            <div><div class="pt"><span class="pill eat">อิ่ม</span>อ.แม่สอด จ.ตาก · ปิดรับ 31 ม.ค. 2570</div>
+              <h4>อาหารกลางวันเทอม 2/2569 ศูนย์การเรียน 3 แห่ง มื้อละ 25 บาท 192 คน</h4>
+              <div class="bar"><i data-w="92"></i></div>
+              <div class="pm"><span><b>88,000</b> / 96,000 บาท</span><span>เหลือ 39 วัน · ใกล้ครบ</span></div>
+              <a class="go" href="#donate" data-proj="อาหารกลางวันศูนย์การเรียน จ.ตาก">บริจาคโครงการนี้<svg><use href="#arr"/></svg></a></div>
+          </div>
+          <div class="pr rv" data-p="read">
+            <div class="th"><!-- pexels 4498140 --><img src="img/books.jpg" alt="หนังสือที่กำลังถูกบรรจุลงกล่อง" loading="lazy"></div>
+            <div><div class="pt"><span class="pill">อ่าน</span>จ.น่าน · ปิดรับ 30 มิ.ย. 2570</div>
+              <h4>ห้องสมุดเคลื่อนที่ จ.น่าน หมุนเวียนหนังสือ 3,000 เล่ม ให้ 24 โรงเรียนขนาดเล็ก</h4>
+              <div class="bar"><i data-w="48"></i></div>
+              <div class="pm"><span><b>312,000</b> / 650,000 บาท</span><span>เหลือ 189 วัน</span></div>
+              <a class="go" href="#donate" data-proj="ห้องสมุดเคลื่อนที่ จ.น่าน">บริจาคโครงการนี้<svg><use href="#arr"/></svg></a></div>
+          </div>
+          <p class="empty" id="pempty">ยังไม่มีโครงการในหมวดนี้</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="rep" id="report">
+    <div class="wrap g">
+      <div class="rv">
+        <span class="k">รายงานผลการดำเนินงาน</span>
+        <h2>เงินทุกบาท<br>เปิดให้ตรวจสอบได้</h2>
+        <p style="color:var(--mute);margin-top:14px;max-width:480px">งบการเงินตรวจสอบโดยผู้สอบบัญชีรับอนุญาตทุกปี และเผยแพร่รายงานประจำปีบนเว็บไซต์ภายในเดือนธันวาคม</p>
+        <div class="yrs" id="yrs"><button data-y="2567">ปี 2567</button><button data-y="2568">ปี 2568</button><button class="on" data-y="2569">ปี 2569</button></div>
+        <div class="kpi">
+          <div><b id="k1">9.3 ล้าน</b><span>เงินบริจาคที่ได้รับ (บาท)</span></div>
+          <div><b id="k2">31</b><span>ห้องสมุดใหม่และปรับปรุง</span></div>
+          <div><b id="k3">236</b><span>นักเรียนทุนที่ดูแลอยู่</span></div>
+          <div><b id="k4">88,000</b><span>มื้ออาหารกลางวัน</span></div>
+        </div>
+      </div>
+      <div class="chart rv d1">
+        <h4>หนังสือที่ส่งถึงโรงเรียน (เล่ม) <small>ปี 2565–2569</small></h4>
+        <div class="cols" id="cols">
+          <div data-y="2565"><em>6,100</em><i data-h="40"></i></div>
+          <div data-y="2566"><em>7,900</em><i data-h="52"></i></div>
+          <div data-y="2567"><em>9,800</em><i data-h="64"></i></div>
+          <div data-y="2568"><em>12,600</em><i data-h="83"></i></div>
+          <div data-y="2569" class="on"><em>15,200</em><i data-h="100"></i></div>
+        </div>
+        <div class="cl"><span>2565</span><span>2566</span><span>2567</span><span>2568</span><span>2569</span></div>
+        <div class="split">
+          <h5>เงินบริจาคทุก 100 บาท ใช้ไปกับอะไร</h5>
+          <div class="stack"><i></i><i></i><i></i></div>
+          <div class="leg"><span style="--c:var(--teal)">84 บาท ถึงโครงการโดยตรง</span><span style="--c:var(--sun)">10 บาท ค่าดำเนินงานและเดินทาง</span><span style="--c:var(--coral)">6 บาท ระดมทุน</span></div>
+        </div>
+        <div class="dl"><button class="btn dark" id="dlb" style="height:46px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>ดาวน์โหลดรายงานประจำปี 2569</button><small>PDF 48 หน้า · 6.2 MB · ตรวจสอบโดยสำนักงานบัญชีศรีนคร (ชื่อสมมติ)</small></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="story">
+    <div class="wrap g">
+      <div class="ph rv"><!-- pexels 39141642 --><img src="img/teacher.jpg" alt="ครูนั่งสอนนักเรียนสามคนที่โต๊ะไม้ในห้องเรียน" loading="lazy"><small><b>+38%</b>นักเรียน ป.3 อ่านคล่องขึ้น หลังมีห้องสมุด 1 ปีการศึกษา</small></div>
+      <div class="rv d1">
+        <span class="k">เสียงจากพื้นที่</span>
+        <div class="qwrap" id="qw">
+          <div class="q on">
+            <svg class="qm" viewBox="0 0 48 48" fill="currentColor"><path d="M8 34c0-9 4-16 12-20l2 3c-4 3-6 6-6 9h5v10H8v-2Zm20 0c0-9 4-16 12-20l2 3c-4 3-6 6-6 9h5v10H28v-2Z"/></svg>
+            <blockquote>ก่อนมีห้องสมุด เด็กบางคนจบ ป.6 โดยไม่เคยอ่านนิทานจบสักเล่ม ตอนนี้พักกลางวันห้องสมุดเต็มทุกวัน ครูต้องทำตารางผลัดกันเข้า</blockquote>
+            <div class="who"><span class="av">มล</span><span><b>ครูมะลิ</b><small>ครูบรรณารักษ์ โรงเรียนบนดอย อ.อมก๋อย จ.เชียงใหม่</small></span></div>
+          </div>
+          <div class="q">
+            <svg class="qm" viewBox="0 0 48 48" fill="currentColor"><path d="M8 34c0-9 4-16 12-20l2 3c-4 3-6 6-6 9h5v10H8v-2Zm20 0c0-9 4-16 12-20l2 3c-4 3-6 6-6 9h5v10H28v-2Z"/></svg>
+            <blockquote>ทุนปีละ 6,000 บาทเป็นค่ารถสองแถวลงมาเรียนในอำเภอ ถ้าไม่มีทุน หนูคงต้องออกไปช่วยแม่ปลูกข้าวโพด ตอนนี้หนูเรียนพยาบาลปี 2 แล้ว</blockquote>
+            <div class="who"><span class="av" style="background:var(--coral)">นภ</span><span><b>น้องนภา</b><small>นักเรียนทุนรุ่นที่ 3 ปัจจุบันเรียนพยาบาลศาสตร์</small></span></div>
+          </div>
+          <div class="q">
+            <svg class="qm" viewBox="0 0 48 48" fill="currentColor"><path d="M8 34c0-9 4-16 12-20l2 3c-4 3-6 6-6 9h5v10H8v-2Zm20 0c0-9 4-16 12-20l2 3c-4 3-6 6-6 9h5v10H28v-2Z"/></svg>
+            <blockquote>บริจาครายเดือนเดือนละ 500 บาทมา 4 ปี ทุกครั้งที่มูลนิธิส่งรูปห้องสมุดที่เสร็จแล้วมาทาง LINE รู้เลยว่าเงินไปถึงจริง</blockquote>
+            <div class="who"><span class="av" style="background:#8A5B07">ปท</span><span><b>คุณปัท</b><small>ผู้บริจาครายเดือนตั้งแต่ปี 2565 กรุงเทพฯ</small></span></div>
+          </div>
+        </div>
+        <div class="qnav" id="qn"><button class="on" aria-label="เรื่องที่ 1"></button><button aria-label="เรื่องที่ 2"></button><button aria-label="เรื่องที่ 3"></button></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="don" id="donate">
+    <svg class="waves" viewBox="0 0 1440 110" preserveAspectRatio="none" aria-hidden="true"><g stroke="#F4B63F" opacity=".5"><use href="#wv" y="-24"/><use href="#wv" y="-16"/><use href="#wv" y="-8"/><use href="#wv"/><use href="#wv" y="8"/></g></svg>
+    <div class="wrap g">
+      <div class="rv">
+        <span class="k">ร่วมบริจาค</span>
+        <h2>500 บาทของคุณ<br>คืออาหารกลางวัน 20 มื้อ</h2>
+        <p class="lead">บริจาครายเดือนช่วยให้เราวางแผนทุนการศึกษาได้ทั้งปี ยกเลิกหรือเปลี่ยนยอดได้ทุกเมื่อทาง LINE</p>
+        <div class="ways">
+          <div class="way"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg><div><b>โอนเข้าบัญชีมูลนิธิ</b><span>ธนาคารตัวอย่าง สาขาเชียงใหม่ · เลขที่ xxx-x-xxxxx-x · ส่งสลิปทาง LINE เพื่อออกใบเสร็จ</span></div></div>
+          <div class="way"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M3 8 12 4l9 4v9l-9 4-9-4V8Z"/><path d="m3 8 9 4 9-4M12 12v9"/></svg><div><b>บริจาคหนังสือมือสอง</b><span>รับหนังสือเด็กและนิยายเยาวชนสภาพดี ส่งไปรษณีย์หรือนำมาที่สำนักงาน จันทร์–เสาร์ 09:00–17:00</span></div></div>
+          <div class="way"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M4 20V9l8-5 8 5v11"/><path d="M9 20v-6h6v6"/></svg><div><b>องค์กรและบริษัท</b><span>รับสนับสนุนห้องสมุดทั้งห้อง (180,000 บาท) พร้อมรายงานผลสำหรับงาน CSR</span></div></div>
+        </div>
+        <div class="tax"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg><span>ใบเสร็จรับเงินส่งเข้าระบบ e-Donation ของกรมสรรพากรภายใน 7 วัน ใช้ลดหย่อนภาษีได้ตามเงื่อนไขของกรมสรรพากร</span></div>
+      </div>
+      <form class="dform rv d1" id="df" novalidate>
+        <div class="seg" id="dtype"><button type="button" class="on" data-v="ครั้งเดียว">บริจาคครั้งเดียว</button><button type="button" data-v="รายเดือน">บริจาครายเดือน</button></div>
+        <span class="lab">จำนวนเงิน (บาท)</span>
+        <div class="amts" id="amts"><button type="button" data-a="300">300</button><button type="button" class="on" data-a="500">500</button><button type="button" data-a="1000">1,000</button><button type="button" data-a="6000">6,000</button></div>
+        <div class="other"><span>฿</span><input type="number" id="amo" min="100" step="50" placeholder="ระบุจำนวนอื่น (ขั้นต่ำ 100 บาท)" aria-label="ระบุจำนวนเงินอื่น"></div>
+        <div class="impact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/></svg><span id="imp">500 บาท = อาหารกลางวันครบหมู่ 20 มื้อ สำหรับเด็กศูนย์การเรียนบนดอย</span></div>
+        <label class="fl">โครงการ<select id="dproj"><option>ให้มูลนิธิเลือกโครงการที่จำเป็นที่สุด</option><option>ห้องสมุดโรงเรียนบ้านห้วยน้ำริน จ.ตาก</option><option>ทุนเรียนต่อ ม.ปลาย รุ่นที่ 9</option><option>เครื่องกรองน้ำดื่ม 6 โรงเรียน จ.แม่ฮ่องสอน</option><option>อาหารกลางวันศูนย์การเรียน จ.ตาก</option><option>ห้องสมุดเคลื่อนที่ จ.น่าน</option></select></label>
+        <div class="f2">
+          <label class="fl">ชื่อ-นามสกุล<input type="text" id="dn" value="คุณวรรณา ใจดี"></label>
+          <label class="fl">เบอร์โทรหรืออีเมล<input type="text" id="dc" value="08x-xxx-xxxx"></label>
+        </div>
+        <label class="chk"><input type="checkbox" id="dtx" checked><span>ต้องการใบเสร็จลดหย่อนภาษี (e-Donation)</span></label>
+        <label class="fl taxid on" id="tid">เลขประจำตัวผู้เสียภาษี 13 หลัก<input type="text" id="dtin" inputmode="numeric" maxlength="17" value="x-xxxx-xxxxx-xx-x"></label>
+        <span class="lab">ช่องทางชำระเงิน</span>
+        <div class="pay"><label><input type="radio" name="pay" value="พร้อมเพย์ QR" checked><span>พร้อมเพย์ QR</span></label><label><input type="radio" name="pay" value="บัตรเครดิต/เดบิต"><span>บัตรเครดิต</span></label><label><input type="radio" name="pay" value="โอนผ่านธนาคาร"><span>โอนธนาคาร</span></label></div>
+        <button class="sub" type="submit"><svg><use href="#heart"/></svg><span id="dsb">บริจาค 500 บาท</span></button>
+        <p class="note">หน้านี้เป็นตัวอย่าง ไม่มีการตัดเงินหรือส่งข้อมูลจริง</p>
+        <div class="ok" id="dok" role="status"><b>ส่งแล้ว (ตัวอย่าง)</b><br>ระบบจริงจะแสดงหน้าชำระเงินต่อจากนี้ และทีมมูลนิธิจะได้รับข้อความทาง LINE:<div class="lm" id="dlm"></div></div>
+      </form>
+    </div>
+  </section>
+
+  <section class="vol" id="volunteer">
+    <div class="wrap g">
+      <div class="rv">
+        <span class="k">อาสาสมัคร</span>
+        <h2>ทริปอาสาที่เปิดรับ<br>มกราคม–มีนาคม 2570</h2>
+        <p style="color:var(--mute);margin-top:12px;max-width:560px">ค่าใช้จ่ายรวมรถตู้จากเชียงใหม่ อาหาร ที่พัก และประกันอุบัติเหตุ ไม่ต้องมีประสบการณ์ เราอบรมก่อนออกเดินทาง 1 ชั่วโมงทางออนไลน์ คลิกทริปเพื่อเลือก</p>
+        <div class="trips" id="trips">
+          <div class="trip sel" data-t="17–19 ม.ค. 2570 · จัดห้องสมุด รร.บ้านห้วยน้ำริน จ.ตาก"><div class="d"><b>17–19</b><small>ม.ค. 2570</small></div><div><h4>ทาสีและจัดห้องสมุด โรงเรียนบ้านห้วยน้ำริน</h4><p>อ.อุ้มผาง จ.ตาก · 3 วัน 2 คืน · 1,500 บาท</p></div><div class="seat"><b>เหลือ 6 ที่</b>จาก 20 ที่</div></div>
+          <div class="trip" data-t="7–8 ก.พ. 2570 · อ่านนิทานและศิลปะ บ้านปางแดง จ.เชียงใหม่"><div class="d"><b>7–8</b><small>ก.พ. 2570</small></div><div><h4>อ่านนิทานและกิจกรรมศิลปะกับเด็กเล็ก</h4><p>ศูนย์การเรียนบ้านปางแดง จ.เชียงใหม่ · 2 วัน 1 คืน · 900 บาท</p></div><div class="seat"><b>เหลือ 9 ที่</b>จาก 15 ที่</div></div>
+          <div class="trip" data-t="14 ก.พ. 2570 · คัดแยกหนังสือบริจาค ที่สำนักงานเชียงใหม่"><div class="d"><b>14</b><small>ก.พ. 2570</small></div><div><h4>คัดแยกและซ่อมหนังสือบริจาค</h4><p>โกดังมูลนิธิ อ.เมือง จ.เชียงใหม่ · 09:00–16:00 · ไม่มีค่าใช้จ่าย</p></div><div class="seat"><b>เหลือ 18 ที่</b>จาก 30 ที่</div></div>
+          <div class="trip" data-t="13–16 มี.ค. 2570 · ติดตั้งเครื่องกรองน้ำ จ.แม่ฮ่องสอน (สำรอง)"><div class="d"><b>13–16</b><small>มี.ค. 2570</small></div><div><h4>ติดตั้งเครื่องกรองน้ำ 2 โรงเรียน</h4><p>อ.ปางมะผ้า จ.แม่ฮ่องสอน · 4 วัน 3 คืน · 2,200 บาท</p></div><div class="seat full"><b>เต็มแล้ว</b>รับรายชื่อสำรอง</div></div>
+        </div>
+      </div>
+      <div class="vside rv d1">
+        <div class="im"><!-- pexels 38881739 --><img src="img/vol2.jpg" alt="อาสาสมัครทำกิจกรรมศิลปะกับเด็ก" loading="lazy"></div>
+        <form class="vform" id="vf" novalidate>
+          <h3>สมัครเป็นอาสาสมัคร</h3>
+          <p>เจ้าหน้าที่จะโทรยืนยันภายใน 2 วันทำการ</p>
+          <label class="fl">ทริปที่เลือก<input type="text" id="vt" readonly value="17–19 ม.ค. 2570 · จัดห้องสมุด รร.บ้านห้วยน้ำริน จ.ตาก"></label>
+          <div class="f2">
+            <label class="fl">ชื่อเล่น<input type="text" id="vn" value="ต้นข้าว"></label>
+            <label class="fl">อายุ<input type="number" id="va" value="27" min="16" max="80"></label>
+          </div>
+          <label class="fl">เบอร์โทร<input type="tel" id="vp" value="08x-xxx-xxxx"></label>
+          <span class="lab">ช่วยอะไรได้บ้าง</span>
+          <div class="skills"><label><input type="checkbox" value="งานช่าง/ทาสี" checked><span>งานช่าง/ทาสี</span></label><label><input type="checkbox" value="เล่านิทาน"><span>เล่านิทาน</span></label><label><input type="checkbox" value="ถ่ายภาพ"><span>ถ่ายภาพ</span></label><label><input type="checkbox" value="พยาบาล/ปฐมพยาบาล"><span>ปฐมพยาบาล</span></label><label><input type="checkbox" value="ขับรถ"><span>ขับรถ</span></label></div>
+          <button class="sub" type="submit">ส่งใบสมัคร<svg><use href="#arr"/></svg></button>
+          <div class="ok" id="vok" role="status"><b>ส่งแล้ว (ตัวอย่าง)</b><br>ผู้ประสานงานอาสาจะได้รับข้อความนี้ทาง LINE:<div class="lm" id="vlm"></div></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="news" id="news">
+    <svg class="waves" viewBox="0 0 1440 110" preserveAspectRatio="none" aria-hidden="true" style="margin-top:-110px;position:relative;top:-1px"><g stroke="#2C8A82" opacity=".3"><use href="#wv" y="-20"/><use href="#wv" y="-12"/><use href="#wv" y="-4"/><use href="#wv" y="4"/><use href="#wv" y="12"/></g></svg>
+    <div class="wrap">
+      <div class="rv"><span class="k">ข่าวสารและกิจกรรม</span><h2>ความเคลื่อนไหวล่าสุด</h2></div>
+      <div class="g">
+        <div class="rv">
+          <div class="colh"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h8M8 17h5"/></svg></i><h3>ข่าว<small>จากมูลนิธิและพื้นที่</small></h3></div>
+          <a class="nbig" href="#news"><!-- pexels 10615942 --><img src="img/vol.jpg" alt="อาสาสมัครช่วยกันทาสีกำแพงโรงเรียน" loading="lazy"><div><time>9 ม.ค. 2570</time><h4>ส่งมอบห้องสมุดแห่งที่ 148 โรงเรียนบ้านแม่ละอูบ อาสา 42 คนทาสีและจัดชั้นหนังสือใน 3 วัน</h4><p>ห้องสมุดใหม่มีหนังสือ 1,350 เล่ม และมุมอ่านสำหรับเด็กอนุบาลที่ครูในพื้นที่ออกแบบเอง</p></div></a>
+          <a class="ni" href="#news"><!-- pexels 1822387 --><img src="img/class.jpg" alt="นักเรียนตั้งใจเขียนหนังสือในห้องเรียน" loading="lazy"><div><time>5 ม.ค. 2570</time><h4>เปิดรับสมัครทุนเรียนต่อ ม.ปลาย รุ่นที่ 9 จำนวน 40 ทุน ปิดรับใบสมัคร 28 ก.พ. 2570</h4></div></a>
+          <a class="ni" href="#report"><!-- pexels 10646410 --><img src="img/hero-learn.jpg" alt="ห้องเรียนนักเรียนชั้นประถม" loading="lazy"><div><time>22 ธ.ค. 2569</time><h4>เผยแพร่รายงานประจำปี 2569 พร้อมงบการเงินที่ผ่านการตรวจสอบ</h4></div></a>
+          <a class="more" href="#news">ข่าวทั้งหมด<svg><use href="#arr"/></svg></a>
+        </div>
+        <div class="rv d1">
+          <div class="colh"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></i><h3>กิจกรรม<small>ที่ทุกคนร่วมได้</small></h3></div>
+          <a class="ev" href="#contact"><div class="dt"><b>21</b><small>ก.พ. 70</small></div><div><h4>วิ่งการกุศล "อ่านไกล" 10 กม. รอบคูเมืองเชียงใหม่</h4><p>ค่าสมัคร 450 บาท รายได้ทั้งหมดเข้าโครงการห้องสมุดเคลื่อนที่</p><span class="pill">รับ 800 คน</span></div></a>
+          <a class="ev" href="#contact"><div class="dt"><b>6–7</b><small>มี.ค. 70</small></div><div><h4>ตลาดนัดหนังสือมือสอง ครั้งที่ 11</h4><p>หนังสือเล่มละ 20–60 บาท กว่า 8,000 เล่ม ที่ลานหน้าสำนักงานมูลนิธิ</p><span class="pill learn">ฟรี ไม่ต้องลงทะเบียน</span></div></a>
+          <a class="ev" href="#contact"><div class="dt"><b>2</b><small>เม.ย. 70</small></div><div><h4>เปิดบ้านมูลนิธิ วันหนังสือเด็กสากล</h4><p>ชมขั้นตอนคัดและซ่อมหนังสือ พร้อมเวิร์กช็อปทำปกหนังสือสำหรับครอบครัว</p><span class="pill eat">รับ 60 ครอบครัว</span></div></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ptn">
+    <div class="wrap">
+      <h5>ร่วมสนับสนุนโดยองค์กรและกลุ่มต่าง ๆ (ชื่อสมมติ)</h5>
+      <div class="plg"><span>สำนักพิมพ์ใบลานเขียว</span><span>ชมรมวิ่งเช้าคูเมือง</span><span>บ้านกาแฟปางขอน</span><span>สหายช่างไม้ล้านนา</span><span>คลินิกฟันยิ้มสวย</span><span>ร้านหนังสือเล่มโปรด</span></div>
+    </div>
+  </section>
+
+  <section class="cc" id="contact">
+    <svg class="waves" viewBox="0 0 1440 110" preserveAspectRatio="none" aria-hidden="true"><g stroke="#fff"><use href="#wv" y="-40"/><use href="#wv" y="-30"/><use href="#wv" y="-20"/><use href="#wv" y="-10"/><use href="#wv"/><use href="#wv" y="10"/><use href="#wv" y="20"/><use href="#wv" y="30"/><use href="#wv" y="40"/></g></svg>
+    <div class="wrap in">
+      <div class="big">@baanklai<small>LINE OFFICIAL · ตอบทุกวัน 08:30–20:00</small></div>
+      <ul>
+        <li><b>โทรศัพท์</b>08x-xxx-xxxx</li>
+        <li><b>สำนักงานและจุดรับหนังสือ</b>อ.เมือง จ.เชียงใหม่</li>
+        <li><b>อีเมล</b>hello@baanklai.example</li>
+        <li><b>เวลาทำการ</b>จันทร์–เสาร์ 09:00–17:00</li>
+      </ul>
+      <a class="btn sun" href="#donate"><svg><use href="#heart"/></svg>บริจาคตอนนี้</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="g">
+      <div><a class="logo" href="#top"><svg><use href="#logo"/></svg><span><b>มูลนิธิหนังสือบ้านไกล</b><small>BAAN KLAI BOOKS FOUNDATION</small></span></a><p>ห้องสมุด ทุนการศึกษา และอาหารกลางวันสำหรับโรงเรียนบนดอยและชายแดน ทะเบียนมูลนิธิเลขที่ ชม.000 (ข้อมูลสมมติ)</p></div>
+      <div><h6>งานของเรา</h6><ul><li><a href="#projects">โครงการที่เปิดรับ</a></li><li><a href="#report">รายงานผล</a></li><li><a href="#about">เกี่ยวกับมูลนิธิ</a></li></ul></div>
+      <div><h6>ร่วมกับเรา</h6><ul><li><a href="#donate">บริจาคเงิน</a></li><li><a href="#donate">บริจาคหนังสือ</a></li><li><a href="#volunteer">อาสาสมัคร</a></li><li><a href="#news">กิจกรรม</a></li></ul></div>
+      <div><h6>ติดต่อ</h6><ul><li>08x-xxx-xxxx</li><li>LINE @baanklai</li><li>อ.เมือง จ.เชียงใหม่</li></ul></div>
+    </div>
+    <div class="fb"><span>© 2570 มูลนิธิหนังสือบ้านไกล (ชื่อสมมติ)</span><span>เว็บไซต์ตัวอย่างโดยทีม SBL</span></div>
+  </div>
+</footer>
+
+<a class="fdon" id="fdon" href="#donate"><svg><use href="#heart"/></svg>บริจาค</a>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const fmt=n=>n.toLocaleString('en-US');
+// header + floating button
+const hd=$('#hd'),fdon=$('#fdon');
+addEventListener('scroll',()=>{hd.classList.toggle('sc',scrollY>10);const d=$('#donate').getBoundingClientRect();fdon.classList.toggle('on',scrollY>600&&!(d.top<innerHeight&&d.bottom>0))},{passive:true});
+// drawer
+const dr=$('#dr');const tg=o=>{dr.classList.toggle('on',o);dr.setAttribute('aria-hidden',!o)};
+$('#mb').onclick=()=>tg(true);$('#dx').onclick=()=>tg(false);dr.onclick=e=>{if(e.target===dr||e.target.tagName==='A')tg(false)};
+// toast
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),3200)}
+
+// hero pillars
+const H=[
+ {k:'ปีการศึกษา 2570 · เป้าหมายห้องสมุดใหม่ 40 แห่ง',t:'หนังสือดี 1 เล่ม<br>เดินทาง<em>ไกล</em>กว่าที่คิด',p:'ตั้งแต่ปี 2556 เราส่งหนังสือกว่า 62,400 เล่มไปถึงโรงเรียนบนดอยและชายแดน 186 แห่ง ใน 5 จังหวัด ให้เด็กที่อยู่ไกลที่สุดได้อ่านหนังสือเล่มเดียวกับเด็กในเมือง'},
+ {k:'ทุนต่อเนื่อง ป.4 ถึง ม.6 · ปีละ 6,000 บาท',t:'ให้เด็กบนดอย<br>ได้<em>เรียนต่อ</em>จนจบ ม.6',p:'ทุนของเราจ่ายเป็นรายเทอมให้ครอบครัวโดยตรง พร้อมพี่เลี้ยงที่โทรติดตามทุกเดือน ปัจจุบันดูแลนักเรียนทุน 236 คน และส่งเข้ามหาวิทยาลัยแล้ว 61 คน'},
+ {k:'มื้อละ 25 บาท · น้ำดื่มสะอาดทุกโรงเรียน',t:'ท้อง<em>อิ่ม</em>ก่อน<br>แล้วค่อยเรียน',p:'ปีที่ผ่านมาเราสนับสนุนอาหารกลางวัน 88,000 มื้อ และติดตั้งเครื่องกรองน้ำ 19 โรงเรียน ในศูนย์การเรียนที่ไม่ได้รับงบอาหารกลางวันจากรัฐ'}
+];
+const sl=$$('.hero .sl'),pb=$$('#pil button');let hi=0,ht;
+function hero(i){if(i===hi&&ht)return;hi=i;sl.forEach((s,j)=>s.classList.toggle('on',j===i));pb.forEach((b,j)=>{b.classList.remove('on');if(j===i){void b.offsetWidth;b.classList.add('on')}});
+ const ts=[$('#hk'),$('#ht'),$('#hp')];ts.forEach(e=>e.classList.add('out'));
+ setTimeout(()=>{$('#hk span').textContent=H[i].k;$('#ht').innerHTML=H[i].t;$('#hp').textContent=H[i].p;ts.forEach(e=>e.classList.remove('out'))},380);
+ clearTimeout(ht);ht=setTimeout(()=>hero((hi+1)%3),7000)}
+pb.forEach(b=>b.onclick=()=>{ht=null;hero(+b.dataset.i)});
+ht=setTimeout(()=>hero(1),7000);
+
+// counters
+function count(el){const n=+el.dataset.n,sm=el.querySelector('small'),st=performance.now();
+ (function f(t){const p=Math.min(1,(t-st)/1600),v=Math.round(n*(1-Math.pow(1-p,3)));el.firstChild.nodeValue=fmt(v);if(p<1)requestAnimationFrame(f)})(st);if(sm)el.appendChild(sm)}
+
+// reveal + bars + counters
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const t=e.target;t.classList.add('in');
+ t.querySelectorAll('.bar i').forEach(i=>i.style.width=i.dataset.w+'%');
+ t.querySelectorAll('[data-n]').forEach(count);
+ t.querySelectorAll('#cols i').forEach(i=>i.style.height=i.dataset.h+'%');
+ io.unobserve(t)}),{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+$$('.rv').forEach(e=>io.observe(e));
+
+// project filter
+$$('#pf button').forEach(b=>b.onclick=()=>{$$('#pf button').forEach(x=>x.classList.toggle('on',x===b));const f=b.dataset.f;let c=0;
+ $$('#plist .pr').forEach(p=>{const s=f==='all'||p.dataset.p===f;p.classList.toggle('hide',!s);if(s){c++;p.classList.add('in');p.querySelectorAll('.bar i').forEach(i=>i.style.width=i.dataset.w+'%')}});
+ const ft=$('.feat');ft.style.opacity=(f==='all'||ft.dataset.p===f)?1:.45;
+ $('#pempty').style.display=c?'none':'block'});
+// choose project -> donate form
+$$('[data-proj]').forEach(a=>a.addEventListener('click',()=>{$('#dproj').value=a.dataset.proj;toast('เลือกโครงการ: '+a.dataset.proj)}));
+
+// report years
+const Y={2567:['6.4 ล้าน','22','168','61,000'],2568:['7.9 ล้าน','27','205','74,500'],2569:['9.3 ล้าน','31','236','88,000']};
+$$('#yrs button').forEach(b=>b.onclick=()=>{const y=b.dataset.y;$$('#yrs button').forEach(x=>x.classList.toggle('on',x===b));
+ Y[y].forEach((v,i)=>{const el=$('#k'+(i+1));el.style.opacity=0;setTimeout(()=>{el.textContent=v;el.style.opacity=1},200)});
+ $$('#cols div').forEach(d=>d.classList.toggle('on',d.dataset.y===y));
+ $('#dlb').lastChild.nodeValue='ดาวน์โหลดรายงานประจำปี '+y});
+$$('.kpi b').forEach(b=>b.style.transition='opacity .2s');
+$('#dlb').onclick=()=>toast('ตัวอย่าง: เว็บจริงจะดาวน์โหลดไฟล์ PDF รายงานประจำปี');
+
+// stories
+const qs=$$('.q'),qn=$$('#qn button');let qi=0,qt;
+function story(i){qi=i;qs.forEach((q,j)=>q.classList.toggle('on',j===i));qn.forEach((b,j)=>b.classList.toggle('on',j===i));clearTimeout(qt);qt=setTimeout(()=>story((qi+1)%qs.length),8000)}
+qn.forEach((b,i)=>b.onclick=()=>story(i));story(0);
+
+// donate
+let amt=500,dtype='ครั้งเดียว';
+function impact(a){if(a>=6000)return fmt(a)+' บาท = ทุนการศึกษาเต็มปี '+Math.floor(a/6000)+' คน รวมค่าเดินทางและชุดนักเรียน';
+ if(a>=1000)return fmt(a)+' บาท = หนังสือนิทานใหม่ '+Math.floor(a/100)+' เล่ม เข้าห้องสมุดโรงเรียนบนดอย';
+ if(a>=300&&a<500)return fmt(a)+' บาท = หนังสือนิทานใหม่ '+Math.floor(a/100)+' เล่ม หรืออาหารกลางวัน '+Math.floor(a/25)+' มื้อ';
+ if(a>=100)return fmt(a)+' บาท = อาหารกลางวันครบหมู่ '+Math.floor(a/25)+' มื้อ สำหรับเด็กศูนย์การเรียนบนดอย';
+ return 'ขั้นต่ำ 100 บาท'}
+function upd(){$('#imp').textContent=impact(amt)+(dtype==='รายเดือน'?' ทุกเดือน':'');$('#dsb').textContent=amt>=100?('บริจาค '+fmt(amt)+' บาท'+(dtype==='รายเดือน'?' / เดือน':'')):'ระบุจำนวนเงิน'}
+$$('#amts button').forEach(b=>b.onclick=()=>{$$('#amts button').forEach(x=>x.classList.toggle('on',x===b));amt=+b.dataset.a;$('#amo').value='';upd()});
+$('#amo').oninput=e=>{$$('#amts button').forEach(x=>x.classList.remove('on'));amt=+e.target.value||0;upd()};
+$$('#dtype button').forEach(b=>b.onclick=()=>{$$('#dtype button').forEach(x=>x.classList.toggle('on',x===b));dtype=b.dataset.v;upd()});
+$('#dtx').onchange=e=>$('#tid').classList.toggle('on',e.target.checked);
+$('#df').onsubmit=e=>{e.preventDefault();if(amt<100){toast('กรุณาระบุจำนวนเงินขั้นต่ำ 100 บาท');$('#amo').focus();return}
+ const pay=document.querySelector('input[name=pay]:checked').value,tx=$('#dtx').checked;
+ $('#dlm').textContent=`[เว็บไซต์] แจ้งความประสงค์บริจาค\nยอด: ${fmt(amt)} บาท (${dtype})\nโครงการ: ${$('#dproj').value}\nผู้บริจาค: ${$('#dn').value} · ${$('#dc').value}\nใบเสร็จ e-Donation: ${tx?'ต้องการ · เลขผู้เสียภาษี '+$('#dtin').value:'ไม่ต้องการ'}\nช่องทาง: ${pay}\nวันที่: 8 ม.ค. 2570 เวลา 10:24 น.`;
+ $('#dok').classList.add('on');$('#dok').scrollIntoView({behavior:'smooth',block:'nearest'})};
+
+// volunteer
+$$('.trip').forEach(t=>t.onclick=()=>{$$('.trip').forEach(x=>x.classList.toggle('sel',x===t));$('#vt').value=t.dataset.t;if(innerWidth<960)$('#vf').scrollIntoView({behavior:'smooth',block:'start'})});
+$('#vf').onsubmit=e=>{e.preventDefault();const sk=$$('.skills input:checked').map(i=>i.value).join(', ')||'-';const full=$('#vt').value.includes('สำรอง');
+ $('#vlm').textContent=`[เว็บไซต์] ใบสมัครอาสา${full?' (รายชื่อสำรอง)':''}\nทริป: ${$('#vt').value}\nชื่อ: ${$('#vn').value} · อายุ ${$('#va').value} ปี\nโทร: ${$('#vp').value}\nช่วยได้: ${sk}`;
+ $('#vok').classList.add('on')};
+</script>
+</body>
+</html>

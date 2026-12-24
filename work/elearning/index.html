@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Panya Learn · ปัญญา เลิร์น | ระบบ e-Learning และ AI สำหรับองค์กร</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--g:#0e4a2a;--g2:#13693b;--lime:#e2fb48;--ink:#141a16;--mut:#6a706c;--line:#e7eae7;--ease:cubic-bezier(.2,.7,.2,1);--th:"IBM Plex Sans Thai",system-ui,sans-serif;--en:"Poppins","IBM Plex Sans Thai",sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font-family:var(--th);color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.demo{height:32px;line-height:31px;padding:0 12px;background:#0b120e;color:#b8c2bb;font-size:13px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;position:relative;z-index:60}
+.demo b{color:#fff}
+.w{max-width:1140px;margin:0 auto;padding:0 20px}
+
+/* header over hero */
+.hd{position:fixed;top:32px;left:0;right:0;z-index:50;transition:background .35s,top .35s,box-shadow .35s}
+.hd .w{display:flex;align-items:center;height:86px;transition:height .35s}
+.hd.sc{background:rgba(14,74,42,.96);backdrop-filter:blur(8px);box-shadow:0 8px 24px rgba(0,0,0,.12);top:0}
+.hd.sc .w{height:70px}
+.lg{display:flex;align-items:center;gap:10px;color:#fff;margin-right:auto}
+.lg i{width:40px;height:40px;border-radius:50%;background:var(--lime);display:grid;place-items:center}
+.lg i svg{width:22px;height:22px}
+.lg b{font-family:var(--en);font-size:24px;font-weight:600;letter-spacing:.02em;line-height:1}
+.lg small{display:block;font-family:var(--en);font-size:11px;font-weight:700;font-style:italic;letter-spacing:.2em;color:var(--lime);border-top:1.5px solid #fff;padding-top:2px;margin-top:3px}
+.nv{display:flex;gap:40px;color:#fff;font-family:var(--en);font-size:17px;font-weight:500;text-transform:uppercase}
+.nv a{position:relative;padding:6px 0}
+.nv a::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;background:var(--lime);transform:scaleX(0);transition:transform .3s var(--ease)}
+.nv a:hover::after,.nv a.on::after{transform:none}
+.dd{position:relative}
+.dd>a::before{content:"";position:absolute;right:-16px;top:13px;width:7px;height:7px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.dd .sub{position:absolute;top:100%;left:-20px;background:#fff;color:var(--ink);min-width:260px;border-radius:8px;box-shadow:0 18px 40px rgba(0,0,0,.15);padding:8px;opacity:0;visibility:hidden;transform:translateY(8px);transition:.25s;text-transform:none;font-size:15px}
+.dd:hover .sub,.dd:focus-within .sub{opacity:1;visibility:visible;transform:none}
+.dd .sub a{display:block;padding:10px 12px;border-radius:6px}
+.dd .sub a::after{display:none}
+.dd .sub a:hover{background:#f3f8e0}
+.nv .dd{margin-right:14px}
+.lang{margin-left:28px;width:30px;height:20px;border-radius:3px;overflow:hidden;display:grid;grid-template-rows:1fr 1fr 2fr 1fr 1fr;border:1px solid rgba(255,255,255,.6)}
+.lang span:nth-child(1),.lang span:nth-child(5){background:#e2272e}.lang span:nth-child(2),.lang span:nth-child(4){background:#fff}.lang span:nth-child(3){background:#2d2a69}
+.mb{display:none;color:#fff}
+
+/* hero slider */
+.hero{position:relative;height:700px;overflow:hidden;background:#0b120e}
+.sl{position:absolute;inset:0;opacity:0;transition:opacity 1.1s ease;display:grid;place-items:center;text-align:center}
+.sl.on{opacity:1;z-index:1}
+.sl img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.08);transition:transform 7s ease-out}
+.sl.on img{transform:scale(1)}
+.sl::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,20,12,.55),rgba(6,20,12,.35) 40%,rgba(6,20,12,.55));z-index:1}
+.sl h1,.sl h2{position:relative;z-index:2;color:#fff;font-size:44px;font-weight:600;line-height:1.55;max-width:1050px;padding:0 70px;text-shadow:0 2px 20px rgba(0,0,0,.3)}
+.sl h1 em,.sl h2 em{font-style:normal;color:var(--lime)}
+.sl .ln{display:block;opacity:0;transform:translateY(24px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.sl.on .ln{opacity:1;transform:none}
+.sl.on .ln:nth-child(2){transition-delay:.18s}
+.sl .cta{position:relative;z-index:2;margin-top:26px;opacity:0;transition:opacity .8s .35s}
+.sl.on .cta{opacity:1}
+.sl>div{position:relative;z-index:2}
+.arw{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:46px;height:46px;color:#fff;display:grid;place-items:center;border-radius:50%;transition:background .2s}
+.arw:hover{background:rgba(255,255,255,.15)}
+.arw svg{width:28px;height:28px}
+.arw.p{left:40px}.arw.n{right:40px}
+.dots{position:absolute;bottom:28px;left:0;right:0;display:flex;justify-content:center;gap:10px;z-index:3}
+.dots button{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.5);transition:.3s}
+.dots button.on{background:var(--lime);width:28px;border-radius:5px}
+
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--lime);color:var(--g);font-weight:600;font-size:16px;padding:12px 22px;border-radius:5px;transition:transform .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(160,190,0,.35)}
+.btn svg{width:18px;height:18px}
+.btn.s{font-size:14.5px;padding:9px 18px;font-weight:500}
+
+/* intro */
+.intro{text-align:center;padding-top:70px;padding-bottom:40px}
+.intro h2{font-size:38px;font-weight:600}
+.intro p{font-size:21px;color:var(--mut);line-height:1.75;margin:18px auto 30px;max-width:980px}
+
+/* solutions */
+.so{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;padding:60px 0}
+.so.rev .vis{order:2}
+.so h3{font-family:var(--en);font-size:34px;font-weight:700;color:var(--g);letter-spacing:.005em;line-height:1.15;text-transform:uppercase}
+.so .lead{font-size:20px;font-weight:600;color:var(--g2);line-height:1.6;margin-top:10px}
+.so h4{font-family:var(--en);font-size:16px;font-weight:600;margin-top:20px;letter-spacing:.03em}
+.so ul{list-style:none;margin:10px 0 24px}
+.so li{position:relative;padding-left:20px;color:#555b57;font-size:16.5px;line-height:1.75}
+.so li::before{content:"";position:absolute;left:2px;top:11px;width:6px;height:6px;border-radius:50%;background:#b5d05a}
+.vis{position:relative;height:360px;display:grid;place-items:center}
+.vis>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:18px}
+/* css device mockups */
+.lap{position:relative;width:390px}
+.lap .scr{background:#1d1f22;border-radius:14px 14px 0 0;padding:10px 10px 12px;box-shadow:0 30px 50px rgba(0,0,0,.18)}
+.lap .base{height:14px;background:linear-gradient(#dfe2e5,#b9bdc2);border-radius:0 0 18px 18px;margin:0 -28px;position:relative}
+.lap .base::before{content:"";position:absolute;left:50%;top:0;width:70px;height:5px;background:#a7abb0;border-radius:0 0 6px 6px;transform:translateX(-50%)}
+.ui{background:#fff;border-radius:4px;height:220px;overflow:hidden;font-size:8px;color:#333}
+.ui .tb{display:flex;align-items:center;gap:6px;padding:6px 8px;border-bottom:1px solid #eee}
+.ui .tb b{width:12px;height:12px;border-radius:50%;background:var(--g)}
+.ui .tb span{height:5px;border-radius:3px;background:#ddd;width:30px}
+.ui .tb em{margin-left:auto;height:12px;width:40px;border-radius:6px;background:var(--lime)}
+.ui .bn{margin:8px;height:62px;border-radius:6px;background:linear-gradient(120deg,#13693b,#0e4a2a 55%,#3a8a3e);color:#fff;padding:10px;font-size:10px;font-weight:600;line-height:1.35}
+.ui .bn i{display:block;font-style:normal;color:var(--lime);font-size:8px;margin-top:4px}
+.ui .cr{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:0 8px}
+.ui .cr div{height:54px;border-radius:5px;background:#f2f4f2;position:relative;overflow:hidden}
+.ui .cr div::before{content:"";position:absolute;left:0;right:0;top:0;height:30px;background:var(--c)}
+.ui .cr div::after{content:"";position:absolute;left:5px;right:12px;bottom:10px;height:4px;border-radius:2px;background:#cfd5cf;box-shadow:0 -8px 0 #e1e6e1}
+.ui .pgb{margin:8px;display:flex;gap:6px;align-items:center}
+.ui .pgb span{flex:1;height:6px;border-radius:3px;background:#e9ece9;position:relative;overflow:hidden}
+.ui .pgb span::after{content:"";position:absolute;inset:0;width:var(--p);background:var(--g2);border-radius:3px;transition:width 1.4s var(--ease)}
+.ph{position:absolute;width:118px;height:236px;background:#1d1f22;border-radius:22px;padding:7px;box-shadow:0 24px 40px rgba(0,0,0,.25)}
+.ph .ui{height:100%;border-radius:16px}
+.ph .nt{width:40px;height:9px;background:#1d1f22;border-radius:0 0 7px 7px;margin:0 auto}
+.chat{padding:8px;display:flex;flex-direction:column;gap:6px}
+.chat p{max-width:84%;padding:6px 8px;border-radius:10px;font-size:8.5px;line-height:1.4;background:#eef2ee}
+.chat p.me{align-self:flex-end;background:var(--g);color:#fff}
+.chat p.ai{opacity:0;transform:translateY(6px);transition:.5s}
+.in .chat p.ai{opacity:1;transform:none}
+.in .chat p.ai:nth-of-type(4){transition-delay:.6s}
+.bub{position:absolute;padding:10px 14px;border-radius:14px;font-size:13px;font-weight:600;box-shadow:0 14px 30px rgba(0,0,0,.15)}
+.exam .q{padding:8px 10px}
+.exam .q b{display:block;font-size:9px;margin-bottom:6px}
+.exam .q label{display:flex;align-items:center;gap:5px;padding:4px 6px;border:1px solid #e5e8e5;border-radius:4px;margin-bottom:4px;font-size:8px}
+.exam .q label i{width:7px;height:7px;border-radius:50%;border:1px solid #999}
+.exam .q label.ok{border-color:var(--g2);background:#eef7e9}
+.exam .q label.ok i{background:var(--g2);border-color:var(--g2)}
+.exam .tm{display:flex;justify-content:space-between;align-items:center;padding:6px 10px;background:#f6f8f6;font-size:8px}
+.exam .tm b{color:#c0392b}
+
+/* why */
+.why{padding-top:80px;padding-bottom:80px}
+.pill{display:inline-block;background:#e6e8e6;color:#7a807c;font-family:var(--en);font-size:14px;font-weight:500;padding:3px 12px;border-radius:20px}
+.ctr{text-align:center}
+.why h2,.faq h2,.cta2 h2{font-size:38px;font-weight:600;margin-top:12px}
+.ctr .sub{font-size:21px;color:var(--mut);margin-top:10px}
+.wg{display:grid;grid-template-columns:1fr 1.25fr;gap:70px;margin-top:56px;align-items:center}
+.wg img{border-radius:22px;width:100%;height:560px;object-fit:cover}
+.wl div{display:grid;grid-template-columns:58px 1fr;gap:0 10px;margin-bottom:22px}
+.wl b{grid-row:1/3;font-family:var(--en);font-size:48px;font-weight:700;color:var(--g2);line-height:1}
+.wl h4{font-family:var(--en);font-size:19px;font-weight:700;color:var(--g);text-transform:uppercase}
+.wl p{color:#5e645f;font-size:16.5px;line-height:1.6;margin-top:2px}
+
+/* testimonials */
+.ts{padding-top:60px;padding-bottom:30px}
+.ts h2,.bl h2{font-family:var(--en);font-size:42px;font-weight:700;text-transform:uppercase}
+.tsw{position:relative;margin-top:30px}
+.tst{overflow:hidden}
+.tsr{display:flex;gap:24px;transition:transform .6s var(--ease)}
+.tc{flex:0 0 calc((100% - 48px)/3);border:1px solid #eee;border-radius:16px;padding:26px 22px 30px;text-align:center;box-shadow:0 2px 10px rgba(0,0,0,.04);min-height:330px}
+.tc .av{width:84px;height:84px;border-radius:50%;margin:0 auto;display:grid;place-items:center;font-family:var(--en);font-weight:700;font-size:24px;color:#fff;background:var(--c)}
+.tc h4{font-size:18px;font-weight:600;color:var(--g);margin-top:18px}
+.tc small{display:block;color:var(--mut);font-size:13.5px}
+.tc hr{width:50px;border:0;height:2px;background:var(--lime);margin:12px auto}
+.tc p{color:#5e645f;font-size:15px;line-height:1.65}
+.tsw .ar{position:absolute;top:-62px;right:0;display:flex;gap:8px}
+.tsw .ar button{width:38px;height:38px;border-radius:50%;background:var(--lime);color:var(--g);font-size:18px;font-weight:700}
+.tsd{display:flex;justify-content:center;gap:6px;margin-top:18px}
+.tsd button{width:8px;height:8px;background:#dcdfdc}
+.tsd button.on{background:var(--lime)}
+.mq{overflow:hidden;padding:50px 0;-webkit-mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.mq div{display:flex;gap:50px;width:max-content;animation:mq 32s linear infinite}
+.mq span{display:flex;align-items:center;gap:12px;font-weight:600;font-size:18px;color:#3d4440;white-space:nowrap}
+.mq span i{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-family:var(--en);font-weight:700;color:#fff;font-size:17px}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* blog */
+.bl{padding-top:40px;padding-bottom:70px}
+.blh{display:flex;justify-content:space-between;align-items:center}
+.blh a{background:var(--g);color:#fff;padding:10px 18px;border-radius:5px;font-size:16px}
+.bg{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:40px}
+.bg img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:12px;transition:transform .6s var(--ease)}
+.bg a{display:block}
+.bg .im{overflow:hidden;border-radius:12px}
+.bg a:hover img{transform:scale(1.05)}
+.bg h3{font-size:19px;font-weight:600;line-height:1.5;margin-top:18px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.bg .tg{display:inline-block;background:var(--lime);color:var(--g);font-family:var(--en);font-size:12.5px;padding:2px 10px;border-radius:20px;margin-top:10px}
+
+/* faq */
+.faq{padding-top:70px;padding-bottom:70px}
+.faq h2 span{color:var(--g2)}
+.ft{display:grid;grid-template-columns:300px 1fr;gap:40px;margin-top:44px;border:1px solid #eef0ee;border-radius:16px;padding:36px;box-shadow:0 6px 30px rgba(0,0,0,.04)}
+.ftt button{display:flex;gap:10px;align-items:center;width:100%;text-align:left;padding:18px 20px;border-radius:6px;font-family:var(--en);font-size:15.5px;font-weight:500;color:#8a908c;text-transform:uppercase;margin-bottom:6px;transition:.2s}
+.ftt button::before{content:"›";width:18px;height:18px;border-radius:50%;background:#c5cbc6;color:#fff;display:grid;place-items:center;font-size:14px;flex:none}
+.ftt button.on{background:#f8fdd6;color:var(--g)}
+.ftt button.on::before{background:var(--g)}
+.fq details{border-bottom:1px solid #eceeec}
+.fq summary{list-style:none;display:flex;justify-content:space-between;gap:20px;padding:18px 0;cursor:pointer;font-size:17px;font-weight:500}
+.fq summary::-webkit-details-marker{display:none}
+.fq summary::after{content:"+";font-size:22px;color:#8a908c;line-height:1}
+.fq details[open] summary::after{content:"–"}
+.fq details p{padding:0 30px 18px 0;color:#5e645f;line-height:1.75}
+.fq [hidden]{display:none}
+
+/* cta form */
+.cta2{padding-top:40px;padding-bottom:90px}
+.cta2 h2 em{font-style:normal;color:var(--g2)}
+.fw{position:relative;max-width:1024px;margin:50px auto 0;border-radius:30px;padding:56px 64px 50px;background:radial-gradient(circle at 20% 0,#fff,transparent 60%),radial-gradient(circle at 10% 30%,transparent 330px,rgba(255,255,255,.35) 331px,rgba(255,255,255,.35) 390px,transparent 391px),linear-gradient(135deg,#e6e8e6,#d4d8d4 60%,#e9ebe9)}
+.badge{position:absolute;right:66px;top:-58px;width:124px;height:124px;border-radius:50%;background:var(--lime);display:grid;place-items:center;box-shadow:0 0 0 8px #fff;z-index:2}
+.badge svg.t{position:absolute;inset:0;animation:rot 16s linear infinite}
+.badge svg.m{width:30px;height:30px;color:var(--g)}
+@keyframes rot{to{transform:rotate(360deg)}}
+.fwrap{position:relative;padding-top:70px}
+.fw h3{text-align:center;font-size:22px;font-weight:500;position:relative}
+.fm{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:26px}
+.fm .full{grid-column:1/-1}
+.fm input,.fm select,.fm textarea{font:inherit;font-size:16px;border:0;border-radius:6px;padding:12px 16px;background:rgba(255,255,255,.75);width:100%;color:var(--ink)}
+.fm input:focus,.fm select:focus,.fm textarea:focus{outline:2px solid var(--g2);background:#fff}
+.fm textarea{min-height:100px;resize:vertical}
+.fm .btn{justify-self:center;grid-column:1/-1;border:0}
+.ok{display:none;grid-column:1/-1;background:#fff;border-radius:10px;padding:16px 18px;font-size:15px}
+.ok.show{display:block}
+.ok b{display:block;color:var(--g);margin-bottom:4px}
+.lm{white-space:pre-line;background:#f6f8f6;border-left:3px solid #06c755;border-radius:6px;padding:12px 14px;margin-top:8px;font-size:14.5px;line-height:1.65}
+
+/* footer */
+footer{background:var(--g);color:#fff;padding:54px 0 0}
+.fg{display:grid;grid-template-columns:1.1fr 1.6fr .7fr 1.1fr;gap:40px}
+.fg h5{font-family:var(--en);font-size:18px;font-weight:500;text-transform:uppercase}
+.fg p,.fg li{font-size:16px;line-height:1.7;color:#e3ebe5}
+.fg ul{list-style:none;margin-top:6px}
+.fg li a{font-family:var(--en);text-transform:uppercase;font-size:15px}
+.fg li a:hover{color:var(--lime)}
+.so2{display:flex;gap:14px;margin-top:26px}
+.so2 a{width:30px;height:30px;border-radius:50%;background:var(--lime);display:grid;place-items:center;font-size:11px;font-weight:700;color:var(--g)}
+.fbt{border-top:1px solid rgba(255,255,255,.7);margin-top:44px;padding:20px 0 26px;display:flex;justify-content:space-between;font-size:15px;gap:20px;flex-wrap:wrap}
+
+.rv{opacity:0;transform:translateY(30px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rv.in{opacity:1;transform:none}
+
+@media (max-width:1020px){
+  .nv,.lang{display:none}
+  .mb{display:grid;place-items:center;width:44px;height:44px}
+  .mb svg{width:28px;height:28px}
+  .mm{display:none;background:var(--g);padding:4px 20px 16px}
+  .mm.open{display:block}
+  .mm a{display:block;color:#fff;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.15);font-size:16px}
+  .hd.op{background:var(--g)}
+}
+@media (min-width:1021px){.mm{display:none!important}}
+@media (max-width:760px){
+  .hd .w{height:70px}
+  .lg b{font-size:20px}
+  .lg i{width:34px;height:34px}
+  .hero{height:600px}
+  .sl h1,.sl h2{font-size:25px;line-height:1.6;padding:0 26px}
+  .arw{display:none}
+  .intro{padding-top:50px;padding-bottom:20px}
+  .intro h2{font-size:25px;line-height:1.45}
+  .intro p{font-size:16.5px}
+  .so{grid-template-columns:1fr;gap:24px;padding:40px 0}
+  .so.rev .vis{order:0}
+  .vis{height:280px}
+  .lap{width:270px}
+  .ui{height:150px}
+  .ui .bn{height:42px;font-size:8px;padding:6px}
+  .ui .cr div{height:38px}
+  .ph{width:92px;height:184px;border-radius:18px}
+  .so h3{font-size:25px}
+  .so .lead{font-size:17px}
+  .so li{font-size:15.5px}
+  .bub{font-size:11px;padding:7px 10px}
+  .why{padding-top:50px;padding-bottom:50px}
+  .why h2,.faq h2,.cta2 h2{font-size:25px;line-height:1.45}
+  .ctr .sub{font-size:16.5px}
+  .wg{grid-template-columns:1fr;gap:30px;margin-top:30px}
+  .wg img{height:320px}
+  .wl b{font-size:36px}
+  .wl div{grid-template-columns:44px 1fr}
+  .wl h4{font-size:16px}
+  .wl p{font-size:15px}
+  .ts h2,.bl h2{font-size:28px}
+  .tc{flex:0 0 100%;min-height:0}
+  .tsw .ar{position:static;justify-content:flex-end;margin-bottom:12px}
+  .bg{grid-template-columns:1fr;gap:28px}
+  .blh a{font-size:14px;padding:8px 14px}
+  .ft{grid-template-columns:1fr;padding:18px;gap:16px}
+  .ftt{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+  .ftt button{white-space:nowrap;width:auto;padding:10px 14px;font-size:13px;margin:0}
+  .ftt button::before{display:none}
+  .fq summary{font-size:15.5px}
+  .fw{padding:40px 20px 30px;border-radius:20px;margin-top:70px}
+  .badge{right:20px;top:-40px;width:96px;height:96px}
+  .fwrap{padding-top:40px}
+  .fm{grid-template-columns:1fr}
+  .fg{grid-template-columns:1fr;gap:26px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="demo">เว็บไซต์ตัวอย่างโดย <b>ทีม SBL</b> · ข้อมูลสมมติ</div>
+
+<header class="hd" id="hd">
+  <div class="w">
+    <a class="lg" href="#top" aria-label="Panya Learn หน้าแรก"><i><svg viewBox="0 0 24 24" fill="none" stroke="#0e4a2a" stroke-width="2"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/></svg></i><span><b>PANYA</b><small>LEARN</small></span></a>
+    <nav class="nv">
+      <a href="#top" class="on">Home</a>
+      <div class="dd"><a href="#solution">Solution</a><div class="sub"><a href="#platform">Learning Platform</a><a href="#courseware">Courseware Services</a><a href="#ai">AI for Business Leaders</a><a href="#exam">Examination Management</a></div></div>
+      <a href="#blog">Blog</a><a href="#faq">FAQ</a><a href="#why">About Us</a><a href="#contact">Contact Us</a>
+    </nav>
+    <span class="lang" title="ภาษาไทย" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span>
+    <button class="mb" id="mb" aria-label="เมนู"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+  <div class="mm" id="mm"><a href="#platform">Learning Platform</a><a href="#courseware">Courseware Services</a><a href="#ai">AI for Business Leaders</a><a href="#exam">Examination Management</a><a href="#blog">Blog</a><a href="#faq">FAQ</a><a href="#contact">ติดต่อเรา</a></div>
+</header>
+
+<section class="hero" id="top" aria-label="สไลด์แนะนำ">
+  <div class="sl on"><img src="img/s1.jpg" alt="ผู้บริหารคุยโทรศัพท์และใช้แล็ปท็อปในห้องประชุม"><div><h1><span class="ln">เปลี่ยนความรู้ในองค์กรให้เป็นพลังขับเคลื่อนธุรกิจ</span><span class="ln">ด้วย <em>AI และ e-Learning</em> ที่ทีมของคุณใช้ได้จริง</span></h1><div class="cta"><a class="btn" href="#contact">ขอเดโมระบบฟรี <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div></div>
+  <div class="sl"><img src="img/s2.jpg" alt="วิทยากรหญิงอธิบายบนไวท์บอร์ดให้ทีมงานฟัง" loading="lazy"><div><h2><span class="ln">จากห้องอบรม 3 ชั่วโมง</span><span class="ln">สู่ <em>บทเรียนสั้น 7 นาที</em> ที่พนักงานเรียนจบจริง</span></h2><div class="cta"><a class="btn" href="#courseware">ดูบริการผลิตบทเรียน <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div></div>
+  <div class="sl"><img src="img/s3.jpg" alt="พนักงานหญิงเรียนออนไลน์ผ่านแล็ปท็อปและจดโน้ต" loading="lazy"><div><h2><span class="ln">เรียนได้ทุกที่ ทุกอุปกรณ์</span><span class="ln">HR เห็น <em>ผลการเรียนแบบรายคน</em> ในแดชบอร์ดเดียว</span></h2><div class="cta"><a class="btn" href="#platform">ดู Learning Platform <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div></div>
+  <button class="arw p" id="hp" aria-label="สไลด์ก่อนหน้า"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 5-7 7 7 7"/></svg></button>
+  <button class="arw n" id="hn" aria-label="สไลด์ถัดไป"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 5 7 7-7 7"/></svg></button>
+  <div class="dots" id="dots"></div>
+</section>
+
+<section class="intro w" id="solution">
+  <h2 class="rv">โซลูชันสำหรับองค์กรที่เติบโตด้วยความรู้</h2>
+  <p class="rv">ตั้งแต่ระบบเรียนออนไลน์ ผลิตบทเรียน ไปจนถึงที่ปรึกษาด้าน AI และระบบจัดสอบ เราช่วยให้องค์กรถ่ายทอดความรู้ได้เร็วขึ้น วัดผลได้จริง และไม่ต้องเริ่มจากศูนย์</p>
+  <a class="btn rv" href="#contact">ขอคำปรึกษาฟรี <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+</section>
+
+<div class="w">
+  <section class="so" id="platform">
+    <div class="vis rv">
+      <div class="lap"><div class="scr"><div class="ui"><div class="tb"><b></b><span></span><span></span><span></span><em></em></div><div class="bn">หลักสูตรบังคับประจำไตรมาส<i>เรียนแล้ว 812 / 1,040 คน</i></div><div class="cr"><div style="--c:#cfe5c4"></div><div style="--c:#f6dcb4"></div><div style="--c:#c9dcef"></div><div style="--c:#ead0e6"></div></div><div class="pgb"><span style="--p:78%"></span>78%</div></div></div><div class="base"></div></div>
+      <div class="ph" style="left:6%;bottom:16px"><div class="ui"><div class="nt"></div><div class="bn" style="height:56px;margin:6px">บทเรียนวันนี้<i>PDPA สำหรับฝ่ายขาย · 7 นาที</i></div><div class="cr" style="grid-template-columns:1fr 1fr"><div style="--c:#cfe5c4"></div><div style="--c:#f6dcb4"></div><div style="--c:#c9dcef"></div><div style="--c:#ead0e6"></div></div></div></div>
+    </div>
+    <div class="rv">
+      <h3>Learning Platform</h3>
+      <p class="lead">ระบบเรียนออนไลน์ (LMS) ที่ใช้ง่าย ครบตั้งแต่สร้างหลักสูตร มอบหมายบทเรียน ติดตามความคืบหน้า ไปจนถึงออกใบประกาศ ให้การพัฒนาคนวัดผลได้จริง</p>
+      <h4>BENEFITS</h4>
+      <ul><li>ลดค่าใช้จ่ายอบรมในห้องได้ราว 40%</li><li>HR ดูผลรายคน รายแผนก ได้ทันที</li><li>ปรับหลักสูตรและสิทธิ์การเข้าถึงได้เอง</li></ul>
+      <a class="btn s" href="#contact">อ่านต่อ →</a>
+    </div>
+  </section>
+
+  <section class="so rev" id="courseware">
+    <div class="vis rv"><img src="img/studio.jpg" alt="กล้องวิดีโอบนขาตั้งในสตูดิโอถ่ายทำ" loading="lazy"></div>
+    <div class="rv">
+      <h3>Courseware Services</h3>
+      <p class="lead">ถอดความรู้จากผู้เชี่ยวชาญในองค์กร แล้วผลิตเป็นวิดีโอบทเรียน อินโฟกราฟิก และแบบทดสอบ ที่พนักงานดูจบได้จริง</p>
+      <h4>BENEFITS</h4>
+      <ul><li>มีคลังความรู้ของบริษัทเอง ไม่หายไปกับคนลาออก</li><li>ถ่ายทำในสตูดิโอของเรา หรือไปถ่ายที่หน้างาน</li><li>บทเรียนสั้น 5–10 นาที เหมาะกับการเรียนบนมือถือ</li></ul>
+      <a class="btn s" href="#contact">อ่านต่อ →</a>
+    </div>
+  </section>
+
+  <section class="so" id="ai">
+    <div class="vis rv" id="aiv">
+      <div class="ph" style="left:20%;top:30px;transform:rotate(-6deg)"><div class="ui"><div class="nt"></div><div class="chat"><p class="me">สรุปนโยบายลาพักร้อนให้หน่อย</p><p class="ai">พนักงานประจำมีสิทธิ์ 10 วัน/ปี ต้องแจ้งล่วงหน้า 3 วันผ่านระบบ HR</p><p class="me">ถ้าลาเกินต้องทำยังไง</p><p class="ai">ขออนุมัติจากหัวหน้าแผนก และหักวันลาของปีถัดไป</p></div></div></div>
+      <div class="ph" style="left:46%;top:10px;transform:rotate(5deg)"><div class="ui"><div class="nt"></div><div class="bn" style="height:auto;margin:6px">ผู้ช่วย AI ของบริษัท<i>ตอบจากคู่มือภายในองค์กร</i></div><div class="cr" style="grid-template-columns:1fr"><div style="--c:#cfe5c4;height:46px"></div><div style="--c:#c9dcef;height:46px"></div></div></div></div>
+      <div class="bub" style="left:62%;bottom:56px;background:#0e4a2a;color:#fff">ตอบภายใน 3 วินาที</div>
+      <div class="bub" style="left:6%;bottom:40px;background:var(--lime);color:#0e4a2a">อ้างอิงเอกสารบริษัท</div>
+    </div>
+    <div class="rv">
+      <h3>AI for Business Leaders</h3>
+      <p class="lead">ที่ปรึกษาและอบรมการใช้ AI สำหรับผู้บริหาร พร้อมสร้างผู้ช่วย AI ที่ตอบคำถามจากคู่มือและเอกสารของบริษัทคุณเอง</p>
+      <h4>BENEFITS</h4>
+      <ul><li>รวบรวมและค้นหาข้อมูลภายในองค์กรได้ในไม่กี่วินาที</li><li>ลดคำถามซ้ำที่ส่งมาหา HR และหัวหน้างาน</li><li>เวิร์กช็อปผู้บริหาร 1 วัน พร้อมแผนนำ AI ไปใช้ 90 วัน</li></ul>
+      <a class="btn s" href="#contact">อ่านต่อ →</a>
+    </div>
+  </section>
+
+  <section class="so rev" id="exam">
+    <div class="vis rv">
+      <div class="lap"><div class="scr"><div class="ui exam"><div class="tm"><span>ข้อสอบวัดความรู้ความปลอดภัย · ข้อ 4/20</span><b>เหลือ 12:48</b></div><div class="q"><b>4. ก่อนเข้าพื้นที่ไลน์ผลิต ต้องสวมอุปกรณ์ใดบ้าง</b><label><i></i>หมวกนิรภัยอย่างเดียว</label><label class="ok"><i></i>หมวกนิรภัย แว่นตา และรองเท้าเซฟตี้</label><label><i></i>ไม่ต้องสวม หากอยู่ไม่เกิน 5 นาที</label><label><i></i>แล้วแต่หัวหน้างานกำหนด</label></div></div></div><div class="base"></div></div>
+      <div class="ph" style="right:4%;bottom:10px"><div class="ui exam"><div class="nt"></div><div class="tm"><span>ผลสอบ</span></div><div class="q"><b style="font-size:20px;color:#13693b;text-align:center;margin:14px 0 4px">18/20</b><b style="text-align:center;font-weight:500">ผ่านเกณฑ์ 80%</b><label class="ok"><i></i>ออกใบประกาศอัตโนมัติ</label></div></div></div>
+    </div>
+    <div class="rv">
+      <h3>Examination Management</h3>
+      <p class="lead">ระบบจัดสอบครบวงจร ทั้งสอบออนไลน์และสอบในห้อง ตั้งแต่สุ่มข้อสอบ คุมเวลา ตรวจคะแนน ไปจนถึงออกใบประกาศ</p>
+      <h4>BENEFITS</h4>
+      <ul><li>ตรวจข้อสอบและออกรายงานอัตโนมัติ</li><li>สุ่มลำดับข้อและตัวเลือก ป้องกันการทุจริต</li><li>รองรับผู้สอบพร้อมกันหลายพันคน</li></ul>
+      <a class="btn s" href="#contact">อ่านต่อ →</a>
+    </div>
+  </section>
+</div>
+
+<section class="why w" id="why">
+  <div class="ctr"><span class="pill">WHY US</span><h2 class="rv">เราให้มากกว่าระบบ</h2><p class="sub rv">เราออกแบบการเปลี่ยนแปลงร่วมกับคุณ ให้เหมาะกับคนและวัฒนธรรมขององค์กร</p></div>
+  <div class="wg">
+    <img class="rv" src="img/team.jpg" alt="ทีมงานสามคนช่วยกันดูงานบนแล็ปท็อปและเอกสาร" loading="lazy">
+    <div class="wl">
+      <div class="rv"><b>1</b><h4>Expertise</h4><p>ทีมที่ทำงานจริงด้าน LMS, AI และการออกแบบการเรียนรู้ มากว่า 11 ปี</p></div>
+      <div class="rv"><b>2</b><h4>Security &amp; Compliance</h4><p>ระบบรองรับ PDPA เก็บข้อมูลในประเทศไทย และกำหนดสิทธิ์ผู้ใช้ได้ละเอียด</p></div>
+      <div class="rv"><b>3</b><h4>Modular / Tailor-made</h4><p>เลือกใช้ทีละส่วน หรือทั้งชุด ตามงบและความพร้อมขององค์กร</p></div>
+      <div class="rv"><b>4</b><h4>Knowledge Management</h4><p>รวมความรู้กระจัดกระจายในองค์กร ให้กลายเป็นคลังกลางที่ค้นหาได้</p></div>
+      <div class="rv"><b>5</b><h4>Flexible Integration</h4><p>เชื่อมกับระบบ HR, ERP และ Single Sign-On ที่องค์กรใช้อยู่ได้</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="ts w">
+  <h2 class="rv">What Customers Say</h2>
+  <div class="tsw">
+    <div class="ar"><button id="tp" aria-label="ก่อนหน้า">‹</button><button id="tn" aria-label="ถัดไป">›</button></div>
+    <div class="tst"><div class="tsr" id="tsr"></div></div>
+    <div class="tsd" id="tsd"></div>
+  </div>
+</section>
+<div class="mq" aria-label="ลูกค้าบางส่วน (ชื่อสมมติ)"><div id="mq"></div></div>
+
+<section class="bl w" id="blog">
+  <div class="blh"><h2 class="rv">Blog</h2><a href="#blog">ดูทั้งหมด ›</a></div>
+  <div class="bg">
+    <a class="rv" href="#blog"><div class="im"><img src="img/b1.jpg" alt="ทีมงานประชุมรอบโต๊ะในห้องประชุม" loading="lazy"></div><h3>วัดผลการอบรมอย่างไร ให้ผู้บริหารเห็นว่าคุ้มค่า</h3><span class="tg">Learning Platform</span></a>
+    <a class="rv" href="#blog"><div class="im"><img src="img/b2.jpg" alt="หญิงสาวใช้แล็ปท็อปในห้องสมุด" loading="lazy"></div><h3>Microlearning คืออะไร ทำไมพนักงานรุ่นใหม่ถึงเรียนจบมากกว่า</h3><span class="tg">Courseware</span></a>
+    <a class="rv" href="#blog"><div class="im"><img src="img/b3.jpg" alt="วิทยากรเขียนบนไวท์บอร์ด" loading="lazy"></div><h3>เริ่มใช้ AI ในองค์กร 90 วันแรก ควรทำอะไรก่อน</h3><span class="tg">AI for Business Leaders</span></a>
+  </div>
+</section>
+
+<section class="faq w" id="faq">
+  <div class="ctr"><span class="pill">FAQ</span><h2 class="rv">คำถามที่พบบ่อยเกี่ยวกับ <span>PANYA LEARN</span></h2><p class="sub rv">ถ้ายังไม่เจอคำตอบที่ต้องการ ทีมงานยินดีช่วยตอบทุกคำถาม</p></div>
+  <div class="ft rv">
+    <div class="ftt" id="ftt"><button class="on" data-t="g">General</button><button data-t="p">Learning Platform</button><button data-t="c">Courseware Services</button><button data-t="a">AI for Business Leaders</button><button data-t="e">Examination</button></div>
+    <div class="fq" id="fq">
+      <div data-t="g"><details open><summary>จุดเด่นของ Panya Learn คืออะไร?</summary><p>เราทำครบทั้งระบบ เนื้อหา และการวัดผล จึงไม่ต้องประสานหลายเจ้า และมีทีมดูแลหลังเปิดใช้ ช่วยกระตุ้นให้พนักงานเรียนจบตามเป้า</p></details><details><summary>มีบริการหลังการขายและการสนับสนุนหรือไม่?</summary><p>มีทีม Support ตอบทาง LINE และอีเมลในวันทำการ 08:30–17:30 และมีรายงานการใช้งานส่งให้ทุกเดือน</p></details><details><summary>ความปลอดภัยของข้อมูลเป็นอย่างไร?</summary><p>ข้อมูลเก็บบนเซิร์ฟเวอร์ในประเทศไทย เข้ารหัสทุกการเชื่อมต่อ และรองรับข้อกำหนด PDPA</p></details></div>
+      <div data-t="p" hidden><details open><summary>รองรับผู้เรียนได้กี่คน?</summary><p>แพ็กเกจเริ่มต้น 100 คน ขยายได้ไม่จำกัด ราคาเริ่ม 39,000 บาท/ปี</p></details><details><summary>เรียนบนมือถือได้ไหม?</summary><p>ได้ ทั้งผ่านเบราว์เซอร์และแอปบน iOS / Android</p></details></div>
+      <div data-t="c" hidden><details open><summary>ผลิตบทเรียน 1 เรื่องใช้เวลากี่วัน?</summary><p>บทเรียนวิดีโอ 10 นาที ใช้ประมาณ 10–15 วันทำการ ตั้งแต่ถอดความรู้จนส่งมอบ</p></details><details><summary>ไปถ่ายทำที่บริษัทลูกค้าได้ไหม?</summary><p>ได้ ทั้งในกรุงเทพฯ และต่างจังหวัด มีค่าเดินทางตามระยะทาง</p></details></div>
+      <div data-t="a" hidden><details open><summary>ผู้ช่วย AI ใช้ข้อมูลอะไรตอบ?</summary><p>ใช้เฉพาะเอกสารที่องค์กรอนุญาต เช่น คู่มือพนักงาน นโยบาย และ SOP ไม่นำข้อมูลไปใช้ฝึกโมเดลภายนอก</p></details><details><summary>เวิร์กช็อปผู้บริหารเหมาะกับใคร?</summary><p>ผู้บริหารระดับกลางขึ้นไป รุ่นละ 15–25 คน ใช้เวลา 1 วัน</p></details></div>
+      <div data-t="e" hidden><details open><summary>สอบพร้อมกันได้กี่คน?</summary><p>ทดสอบแล้วรองรับ 5,000 คนพร้อมกันโดยไม่สะดุด</p></details><details><summary>ป้องกันการทุจริตอย่างไร?</summary><p>สุ่มข้อและตัวเลือก จำกัดเวลา ล็อกหน้าจอ และบันทึกการสลับแท็บ</p></details></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta2 w" id="contact">
+  <div class="ctr"><h2 class="rv">อยากเปลี่ยน <em>“ความรู้”</em> ให้กลายเป็น <em>“พลังขับเคลื่อนองค์กร”</em> ?</h2><p class="sub rv">เรายินดีให้คำปรึกษาและสาธิตระบบจริงให้คุณ</p></div>
+  <div class="fw rv">
+    <div class="badge" aria-hidden="true"><svg class="t" viewBox="0 0 124 124"><defs><path id="cp" d="M62 62m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs><text font-family="Poppins" font-size="13" font-weight="600" letter-spacing="4.2" fill="#0e4a2a"><textPath href="#cp">PANYA • LEARN • PANYA • LEARN •</textPath></text></svg><svg class="m" viewBox="0 0 24 24" fill="currentColor"><path d="M3 6h18v12H3z" opacity=".95"/><path d="m3 6 9 7 9-7" fill="none" stroke="#e2fb48" stroke-width="1.6"/></svg></div>
+    <div class="fwrap">
+      <h3>ปรึกษาผู้เชี่ยวชาญ</h3>
+      <form class="fm" id="cf">
+        <input name="n" placeholder="ชื่อ-นามสกุล" value="คุณนันทนา" required aria-label="ชื่อ-นามสกุล">
+        <select name="s" aria-label="โซลูชันที่สนใจ"><option>Learning Platform</option><option>Courseware Services</option><option>AI for Business Leaders</option><option>Examination Management</option><option>ยังไม่แน่ใจ อยากปรึกษา</option></select>
+        <input name="p" placeholder="เบอร์โทรศัพท์" value="08x-xxx-xxxx" required aria-label="เบอร์โทรศัพท์">
+        <input name="e" type="email" placeholder="อีเมล" value="hr@example.com" required aria-label="อีเมล">
+        <input class="full" name="c" placeholder="ชื่อบริษัท" value="บริษัท ไทยรุ่งเรืองโลจิสติกส์ จำกัด (พนักงาน 650 คน)" required aria-label="ชื่อบริษัท">
+        <textarea class="full" name="m" placeholder="ข้อความ" aria-label="ข้อความ">อยากย้ายการอบรมพนักงานใหม่และหลักสูตรความปลอดภัยไปเป็นออนไลน์ ขอดูเดโมระบบช่วงต้นเดือนหน้า</textarea>
+        <button class="btn" type="submit">ส่งข้อความ</button>
+        <div class="ok" id="ok"></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="w">
+    <div class="fg">
+      <div><a class="lg" href="#top"><i><svg viewBox="0 0 24 24" fill="none" stroke="#0e4a2a" stroke-width="2"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/></svg></i><span><b>PANYA</b><small>LEARN</small></span></a><div class="so2"><a href="#top" aria-label="Facebook">f</a><a href="#top" aria-label="TikTok">TT</a><a href="#top" aria-label="LINE">LN</a></div></div>
+      <div><h5 style="font-family:var(--th);text-transform:none;font-size:19px">บริษัท ปัญญา เลิร์น จำกัด</h5><p style="font-weight:600;margin-top:8px">สำนักงานใหญ่</p><p>ถนนพระราม 4 เขตคลองเตย กรุงเทพฯ (ที่อยู่สมมติ)</p><p style="margin-top:6px">โทร 08x-xxx-xxxx</p><p>อีเมล hello@panyalearn.example</p></div>
+      <div><h5>Sitemap</h5><ul><li><a href="#top">Home</a></li><li><a href="#blog">Blog</a></li><li><a href="#faq">FAQ</a></li><li><a href="#why">About Us</a></li><li><a href="#contact">Contact Us</a></li></ul></div>
+      <div><h5>Solution</h5><ul><li><a href="#platform">› Learning Platform</a></li><li><a href="#courseware">› Courseware Services</a></li><li><a href="#ai">› AI for Business Leaders</a></li><li><a href="#exam">› Examination Management</a></li></ul></div>
+    </div>
+    <div class="fbt"><span>© 2026 PANYA LEARN (ชื่อและข้อมูลสมมติ) · ภาพจาก Pexels</span><span>นโยบายความเป็นส่วนตัว &nbsp;|&nbsp; นโยบายคุกกี้</span></div>
+  </div>
+</footer>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+// header
+const hd=$('#hd');addEventListener('scroll',()=>hd.classList.toggle('sc',scrollY>60),{passive:true});
+$('#mb').onclick=()=>{$('#mm').classList.toggle('open');hd.classList.toggle('op')};
+$$('#mm a').forEach(a=>a.onclick=()=>{$('#mm').classList.remove('open');hd.classList.remove('op')});
+// hero slider
+const S=$$('.sl'),D=$('#dots');let si=0,st;
+S.forEach((_,i)=>{const b=document.createElement('button');b.setAttribute('aria-label','สไลด์ '+(i+1));b.onclick=()=>show(i,true);D.appendChild(b)});
+function show(i,u){S[si].classList.remove('on');si=(i+S.length)%S.length;S[si].classList.add('on');$$('#dots button').forEach((b,j)=>b.classList.toggle('on',j===si));if(u){clearInterval(st);st=setInterval(()=>show(si+1),6500)}}
+show(0,true);$('#hp').onclick=()=>show(si-1,true);$('#hn').onclick=()=>show(si+1,true);
+// testimonials
+const TS=[['บริษัทค้าปลีกเครือข่าย 120 สาขา','ฝ่ายพัฒนาบุคลากร','ศ','#13693b','พนักงานหน้าร้านเรียนบนมือถือช่วงก่อนเปิดร้าน อัตราเรียนจบเพิ่มจาก 35% เป็น 88% ภายใน 3 เดือน'],['โรงงานชิ้นส่วนยานยนต์ ระยอง','ผู้จัดการฝ่ายความปลอดภัย','ร','#c27c0e','ข้อสอบความปลอดภัยที่เคยตรวจด้วยมือ 2 วัน ตอนนี้ได้ผลทันทีหลังสอบ และออกใบประกาศให้อัตโนมัติ'],['บริษัทประกันภัย','HR Business Partner','ป','#2c5ea8','ทีมช่วยถอดความรู้จากผู้บริหารที่ใกล้เกษียณ เป็นบทเรียน 14 ตอน ตอนนี้กลายเป็นหลักสูตรบังคับของพนักงานใหม่'],['โรงพยาบาลเอกชน 300 เตียง','ศูนย์พัฒนาบุคลากร','พ','#8a3f8f','ผู้ช่วย AI ตอบคำถามเรื่องระเบียบภายในแทนฝ่าย HR ได้เกือบครึ่ง พยาบาลหาคำตอบเองได้แม้ตอนเข้าเวรดึก'],['ธุรกิจโลจิสติกส์','ผู้อำนวยการฝ่ายบุคคล','ล','#0e4a2a','เชื่อมระบบเข้ากับ HR เดิมได้เลย ไม่ต้องกรอกรายชื่อพนักงานซ้ำ ทีมตอบไวและเข้าใจงานองค์กรจริง']];
+$('#tsr').innerHTML=TS.map(t=>`<div class="tc"><div class="av" style="--c:${t[3]}">${t[2]}</div><h4>${t[0]}</h4><small>${t[1]}</small><hr><p>“${t[4]}”</p></div>`).join('');
+let ti=0;const tper=()=>innerWidth<=760?1:3,tmax=()=>TS.length-tper();
+const td=$('#tsd');function tdots(){td.innerHTML=Array.from({length:tmax()+1},(_,i)=>`<button aria-label="รีวิว ${i+1}" class="${i===ti?'on':''}" data-i="${i}"></button>`).join('')}
+function tgo(i){ti=Math.max(0,Math.min(tmax(),i));const c=$('.tc');$('#tsr').style.transform=`translateX(${-ti*(c.offsetWidth+24)}px)`;tdots()}
+$('#tp').onclick=()=>tgo(ti-1);$('#tn').onclick=()=>tgo(ti>=tmax()?0:ti+1);td.onclick=e=>{if(e.target.dataset.i)tgo(+e.target.dataset.i)};tgo(0);addEventListener('resize',()=>tgo(ti));
+// client marquee (fake names)
+const M=[['ศรีสยามรีเทล','#13693b'],['ไทยเมดิคอล','#2c5ea8'],['อีสเทิร์นออโต้พาร์ท','#c27c0e'],['เมืองทองประกันภัย','#8a3f8f'],['บางกอกโลจิสติกส์','#0e4a2a'],['สยามฟู้ดเทค','#b23a3a'],['กรีนเอนเนอร์จี','#3d8a5a'],['เจริญพัฒน์ก่อสร้าง','#5a5f7a']];
+const mh=M.map(m=>`<span><i style="background:${m[1]}">${m[0].slice(0,1)}</i>${m[0]}</span>`).join('');$('#mq').innerHTML=mh+mh;
+// faq tabs
+$$('#ftt button').forEach(b=>b.onclick=()=>{$$('#ftt button').forEach(x=>x.classList.toggle('on',x===b));$$('#fq>div').forEach(d=>d.hidden=d.dataset.t!==b.dataset.t)});
+// form
+$('#cf').addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.target);const ok=$('#ok');
+  ok.innerHTML=`<b>ส่งแล้ว (ตัวอย่าง)</b>ทีมขายได้รับข้อความนี้ทาง LINE:<div class="lm">ลูกค้าขอคำปรึกษาใหม่
+ชื่อ: ${f.get('n')} · ${f.get('p')}
+อีเมล: ${f.get('e')}
+บริษัท: ${f.get('c')}
+สนใจ: ${f.get('s')}
+ข้อความ: ${f.get('m')||'-'}</div>`;ok.classList.add('show');ok.scrollIntoView({block:'nearest',behavior:'smooth'})});
+// reveal
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.15});
+$$('.rv').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

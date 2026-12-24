@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Siam Grip Tyre · สยามกริป ไทร์ ตัวแทนจำหน่ายยางรถยนต์</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700&family=Roboto+Condensed:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--or:#F7941D;--or2:#E07F0B;--dk:#363636;--ink:#2B2B2B;--mut:#5E5E5E;--line:#E6E6E6;--ease:cubic-bezier(.22,.8,.24,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{font-family:"Noto Sans Thai",sans-serif;color:var(--ink);background:#fff;font-size:16px;line-height:1.65;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.wrap{max-width:1300px;margin:0 auto;padding:0 30px}
+.cd{font-family:"Roboto Condensed","Noto Sans Thai",sans-serif}
+:focus-visible{outline:2px solid var(--or);outline-offset:3px}
+
+.demo{position:relative;z-index:70;background:#1c1c1c;color:#cfcfcf;font-size:13px;text-align:center;padding:6px 16px;height:32px;line-height:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.demo b{color:#fff;font-weight:500}
+
+/* header over hero */
+header{position:absolute;left:0;right:0;top:32px;z-index:40;color:#fff;transition:background .4s}
+header.fx{position:fixed;top:0;background:rgba(30,30,30,.94);backdrop-filter:blur(6px);animation:dn .45s var(--ease)}
+@keyframes dn{from{transform:translateY(-100%)}to{transform:none}}
+.top{display:flex;justify-content:flex-end}
+.tab{background:var(--or);border-radius:0 0 22px 22px;display:flex;align-items:center;gap:16px;padding:6px 26px;font-size:15px;color:#3a2203}
+.tab span{display:flex;align-items:center;gap:7px}
+.tab svg{width:16px;height:16px}
+.tab i{width:1px;height:20px;background:rgba(0,0,0,.35)}
+.tab .so{display:flex;gap:6px}
+.tab .so a{width:26px;height:26px;border:1px solid rgba(0,0,0,.45);border-radius:50%;display:grid;place-items:center;font-size:10px;font-weight:700}
+header.fx .top{display:none}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{display:flex;align-items:center;gap:10px}
+.logo .mk{width:46px;height:30px;background:var(--or);clip-path:polygon(18% 0,100% 0,82% 100%,0 100%);display:grid;place-items:center;font-family:"Roboto Condensed";font-weight:800;font-size:17px;color:#1d1d1d;letter-spacing:.02em}
+.logo b{font-family:"Roboto Condensed";font-weight:800;font-size:22px;letter-spacing:.03em;line-height:1}
+.logo small{display:block;font-size:11px;letter-spacing:.05em;opacity:.85;line-height:1.3}
+.menu{display:flex;gap:40px;font-size:15px;font-weight:500;text-transform:uppercase}
+.menu a{position:relative;padding:4px 0;transition:color .3s}
+.menu a:hover,.menu a.on{color:var(--or)}
+.burger{display:none;width:30px;height:22px;position:relative}
+.burger i{position:absolute;left:0;right:0;height:2px;background:#fff;border-radius:2px}
+.burger i:nth-child(1){top:2px}.burger i:nth-child(2){top:10px}.burger i:nth-child(3){top:18px}
+.mm{display:none;flex-direction:column;background:#262626;padding:6px 30px 16px}
+.mm a{padding:12px 0;border-bottom:1px solid #3c3c3c}
+.mm.open{display:flex}
+
+/* hero */
+.hero{position:relative;height:620px;overflow:hidden;background:#222;clip-path:ellipse(95% 100% at 50% 0)}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.62) 0,rgba(0,0,0,.28) 55%,rgba(0,0,0,.05)),linear-gradient(0deg,rgba(0,0,0,.25),transparent 40%),linear-gradient(180deg,rgba(0,0,0,.45),transparent 160px)}
+.hero .in{position:absolute;left:0;right:0;top:210px;z-index:2;color:#fff}
+.hero .k{font-size:clamp(22px,2.2vw,30px);font-weight:600;line-height:1.3}
+.hero h1{font-family:"Roboto Condensed";font-weight:700;font-size:clamp(58px,6.6vw,96px);line-height:1;letter-spacing:-.005em;margin-top:6px}
+.hero .s{margin-top:14px;font-size:18px;max-width:520px;opacity:.95}
+.ln{display:block;overflow:hidden}
+.ln>span{display:block;transform:translateY(105%);animation:up 1.1s var(--ease) forwards}
+@keyframes up{to{transform:none}}
+
+/* feature cards */
+.feat{position:relative;z-index:5;margin-top:-210px}
+.fc{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.fc article{background:var(--dk);color:#fff;padding:30px 30px 32px;transition:transform .5s var(--ease),background .4s}
+.fc article:hover{transform:translateY(-6px);background:#2b2b2b}
+.fc svg{width:48px;height:48px;color:#fff}
+.fc h3{font-family:"Roboto Condensed";font-weight:700;font-size:32px;color:var(--or);line-height:1.1;margin:14px 0 6px;letter-spacing:.01em}
+.fc p{font-size:16px;line-height:1.45;color:#eaeaea}
+
+/* about */
+.about{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center;margin-top:60px}
+.about .tx{padding:0 40px 0 max(30px,calc((100vw - 1300px)/2 + 176px))}
+.about .yr{font-family:"Roboto Condensed";font-weight:700;color:var(--or);font-size:84px;line-height:.9}
+.about .yr small{font-family:"Noto Sans Thai";font-size:30px;color:var(--ink);font-weight:500}
+.about h2{font-size:clamp(28px,2.6vw,38px);font-weight:500;line-height:1.35;margin:10px 0 6px;color:#3a3a3a}
+.about p{color:#444;font-size:16.5px}
+.about p b{font-weight:700}
+.pill{display:inline-flex;align-items:center;gap:8px;border-radius:99px;padding:8px 24px;font-size:15px;font-weight:500;margin-top:30px;transition:transform .3s,background .3s}
+.pill svg{width:16px;height:16px}
+.pill.o{background:var(--or);color:#2a1a05}.pill.o:hover{background:var(--or2)}
+.pill.d{background:var(--dk);color:#fff}.pill.d:hover{background:#111}
+.pill:hover{transform:translateX(4px)}
+.about .ph{height:430px;overflow:hidden}
+.about .ph img{width:100%;height:100%;object-fit:cover}
+
+/* product */
+.prod{display:grid;grid-template-columns:1fr 1fr;gap:36px;margin-top:40px;align-items:center}
+.prod .ph{height:820px;overflow:hidden}
+.prod .ph img{width:100%;height:100%;object-fit:cover}
+.prod h2{font-family:"Roboto Condensed";font-weight:700;font-size:clamp(44px,4.4vw,62px);color:#3a3a3a;line-height:1}
+.prod .lead{color:var(--mut);margin:14px 0 30px;max-width:520px}
+.brands{display:flex;gap:16px;flex-wrap:wrap}
+.br{border:1px solid var(--line);padding:16px 22px;min-width:200px;text-align:left;transition:border-color .3s,box-shadow .3s}
+.br b{display:block;font-family:"Roboto Condensed";font-weight:800;font-style:italic;font-size:34px;letter-spacing:.02em;line-height:1}
+.br small{font-size:12px;letter-spacing:.14em;color:var(--mut)}
+.br.v b{color:#C2281C}.br.k b{color:#1D4E9E}
+.br.on{border-color:var(--or);box-shadow:0 8px 24px rgba(0,0,0,.07)}
+.tbl{margin-top:22px;border-top:2px solid var(--dk)}
+.tbl .row{display:grid;grid-template-columns:1.25fr 1fr .9fr;gap:10px;padding:11px 4px;border-bottom:1px solid var(--line);font-size:15px}
+.tbl .row.h{font-weight:600;font-size:13px;color:var(--mut);text-transform:uppercase;letter-spacing:.06em}
+.tbl .row b{font-weight:600}
+.tbl .pr{color:var(--or2);font-weight:600;text-align:right}
+.tbl .row.h span:last-child{text-align:right}
+
+/* news */
+.news{margin-top:70px}
+.h2o{font-family:"Roboto Condensed";font-weight:700;font-size:clamp(40px,4vw,54px);color:var(--or);line-height:1.05;margin-bottom:18px}
+.ng{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.big img{width:100%;aspect-ratio:643/410;object-fit:cover}
+.dt{display:flex;align-items:center;gap:8px;color:var(--or);font-size:15px;margin:26px 0 8px}
+.dt svg{width:16px;height:16px}
+.big h3,.sm h3{font-size:18px;font-weight:600;line-height:1.5;color:#3a3a3a}
+.ex{font-size:14.5px;color:#444;margin-top:8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.sm{display:grid;grid-template-columns:308px 1fr;gap:26px;margin-bottom:36px;align-items:start}
+.sm img{width:100%;height:206px;object-fit:cover}
+.sm .dt{margin-top:18px}
+a.nw{display:block}
+a.nw img{transition:filter .4s}
+a.nw:hover img{filter:brightness(1.08)}
+a.nw:hover h3{color:var(--or2)}
+
+/* certified banner + dealer form */
+.cert{position:relative;margin-top:30px;overflow:hidden;color:#fff;background:#151515}
+.cert>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
+.cert::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(150,86,16,.95),rgba(60,36,10,.65) 45%,rgba(0,0,0,.25));z-index:1}
+.cert .in{position:relative;z-index:2;display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center;padding:54px 60px 54px 160px}
+.cert h2{font-family:"Roboto Condensed","Noto Sans Thai";font-weight:700;font-size:clamp(38px,3.8vw,54px);line-height:1.1}
+.cert h2 small{display:block;font-family:"Noto Sans Thai";font-weight:500;font-size:.62em;margin-top:6px}
+.cert ul{list-style:none;margin-top:18px;display:grid;gap:6px;font-size:15.5px}
+.cert li::before{content:"";display:inline-block;width:8px;height:8px;background:var(--or);margin-right:10px;transform:rotate(45deg) translateY(-2px)}
+form{background:rgba(20,20,20,.78);padding:24px;display:grid;gap:10px;backdrop-filter:blur(4px)}
+form h3{font-size:18px;font-weight:600}
+form .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+form input,form select{font:inherit;font-size:15px;border:1px solid #4b4b4b;background:#222;color:#fff;padding:10px 12px;width:100%;border-radius:4px}
+form button{background:var(--or);color:#2a1a05;border-radius:99px;padding:10px;font-weight:600;margin-top:4px;transition:background .3s}
+form button:hover{background:#ffb04a}
+.ok{display:none;background:#fff;color:var(--ink);border-radius:6px;padding:14px 16px;font-size:14.5px}
+.ok.show{display:block}
+.ok .lm{margin-top:8px;background:#F4F4F4;border-left:4px solid #06C755;padding:10px 12px;white-space:pre-line;font-size:13.5px;line-height:1.6}
+
+/* footer */
+footer{margin-top:50px;background:#2C2C2C;color:#fff;padding:60px 0 22px;position:relative;overflow:hidden}
+footer::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 30% 120%,rgba(255,255,255,.05) 0 30%,transparent 31%),radial-gradient(circle at 30% 120%,transparent 0 38%,rgba(255,255,255,.035) 39% 46%,transparent 47%)}
+footer .wrap{position:relative}
+.fg{display:grid;grid-template-columns:1.6fr 1.2fr 1fr;gap:40px}
+footer .logo{margin-bottom:60px}
+.ci{display:grid;gap:12px;font-size:16px}
+.ci div{display:flex;gap:12px;align-items:flex-start}
+.ci svg{width:20px;height:20px;flex:none;margin-top:2px}
+footer h5{font-family:"Roboto Condensed";font-weight:700;font-size:20px;margin:30px 0 12px}
+footer ul{list-style:none;display:grid;gap:6px;font-size:14.5px;color:#ddd}
+footer ul a:hover{color:var(--or)}
+.cp{display:flex;justify-content:space-between;align-items:center;margin-top:50px;font-size:13.5px;color:#cfcfcf;gap:20px}
+.cp .so{display:flex;gap:6px}
+.cp .so a{width:28px;height:28px;border:1px solid #888;border-radius:4px;display:grid;place-items:center;font-size:10px;font-weight:700}
+
+.rv{opacity:0;transform:translateY(36px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.d1{transition-delay:.12s}.d2{transition-delay:.24s}
+
+@media (max-width:1100px){
+  .menu,.tab{display:none}.burger{display:block}
+  .about .tx{padding:0 30px}
+  .cert .in{padding:46px 40px;grid-template-columns:1fr}
+}
+@media (max-width:860px){
+  .hero{height:560px;clip-path:ellipse(140% 100% at 50% 0)}
+  .hero .in{top:150px}
+  .feat{margin-top:-150px}
+  .fc{grid-template-columns:1fr;gap:10px}
+  .about,.prod,.ng{grid-template-columns:1fr}
+  .about .ph{height:300px}
+  .prod .ph{height:360px}
+  .sm{grid-template-columns:1fr 1.2fr;gap:16px}
+  .sm img{height:130px}
+  .fg{grid-template-columns:1fr 1fr}.fg>div:first-child{grid-column:1/-1}
+}
+@media (max-width:560px){
+  .wrap{padding:0 18px}
+  .demo{font-size:12px}
+  .hero{height:520px}
+  .hero .in{top:130px}
+  .hero .s{font-size:16px}
+  .feat{margin-top:-120px}
+  .fc article{padding:22px 22px 24px;display:grid;grid-template-columns:44px 1fr;column-gap:16px}
+  .fc svg{width:40px;height:40px;grid-row:span 2}
+  .fc h3{margin:0;font-size:28px}
+  .about .tx{padding:0 18px}
+  .about .yr{font-size:70px}
+  .brands{gap:10px}.br{min-width:0;flex:1;padding:12px 14px}.br b{font-size:26px}
+  .tbl .row{grid-template-columns:1.2fr 1fr;font-size:14px}.tbl .row span:nth-child(2){grid-row:2;grid-column:1;color:var(--mut);font-size:13px}
+  .tbl .row .pr{grid-row:1/3;grid-column:2;align-self:center}
+  .tbl .row.h span:nth-child(2){display:none}
+  .sm{grid-template-columns:1fr;margin-bottom:28px}.sm img{height:200px}
+  .cert .in{padding:40px 18px}
+  form .two{grid-template-columns:1fr}
+  .cp{flex-direction:column;align-items:flex-start}
+}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.ln>span{animation:none;transform:none}}
+</style>
+</head>
+<body>
+<div class="demo">เว็บไซต์ตัวอย่างโดย <b>ทีม SBL</b> · ข้อมูลสมมติ</div>
+
+<header id="hd">
+  <div class="wrap top">
+    <div class="tab">
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9l-.4 2.6c0 .3.3.5.6.3 2-1.3 7.6-4.6 9.6-7.6.7-1 1-2.1 1-3.2C22 6.6 17.5 3 12 3z"/></svg>LINE @siamgriptyre</span><i></i>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>08x-xxx-xxxx</span><i></i>
+      <span class="so"><a href="#top" aria-label="Facebook">f</a><a href="#top" aria-label="YouTube">▶</a></span>
+    </div>
+  </div>
+  <div class="wrap nav">
+    <a class="logo" href="#top"><span class="mk">SG</span><span><b>SIAM GRIP</b><small>TYRE CO., LTD. · สยามกริป ไทร์</small></span></a>
+    <nav class="menu" aria-label="เมนูหลัก"><a class="on" href="#top">Home</a><a href="#about">About us</a><a href="#product">Our product</a><a href="#news">News &amp; Activities</a><a href="#dealer">Contact us</a></nav>
+    <button class="burger" id="mb" aria-label="เปิดเมนู" aria-expanded="false"><i></i><i></i><i></i></button>
+  </div>
+  <nav class="mm" id="mm" aria-label="เมนูมือถือ"><a href="#about">เกี่ยวกับเรา</a><a href="#product">สินค้าของเรา</a><a href="#news">ข่าวและกิจกรรม</a><a href="#dealer">สมัครเป็นร้านตัวแทน</a></nav>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <img src="img/hero.jpg" alt="ช่างกำลังถอดล้อรถ SUV สีส้มบนลิฟต์ยก">
+    <div class="wrap in">
+      <p class="k ln"><span>15 ปี ผู้นำเข้ายางรถยนต์สำหรับร้านยางทั่วไทย</span></p>
+      <h1 class="ln"><span style="animation-delay:.15s">SIAM GRIP TYRE</span></h1>
+      <p class="s ln"><span style="animation-delay:.3s">ส่งตรงจากคลังนครปฐม ถึงร้านคุณภายใน 24 ชั่วโมง</span></p>
+    </div>
+  </section>
+
+  <section class="wrap feat">
+    <div class="fc">
+      <article class="rv"><svg viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><path d="M24 4a20 20 0 1 0 0 40 20 20 0 0 0 0-40zm0 6a14 14 0 1 1 0 28 14 14 0 0 1 0-28zm0 7a7 7 0 1 0 0 14 7 7 0 0 0 0-14z" fill-rule="evenodd"/><path d="M22 4h4v7h-4zM22 37h4v7h-4zM4 22h7v4H4zM37 22h7v4h-7z"/></svg><h3>SELECTION</h3><p>คัดเฉพาะยาง 2 แบรนด์ที่ทดสอบบนถนนไทย ทั้งฝนตกหนักและอากาศร้อน</p></article>
+      <article class="rv d1"><svg viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><path d="M24 3l5 4 6-.5 1.8 5.8 5.2 3-1.8 5.8 1.8 5.8-5.2 3L35 35.6l-6-.5-5 4-5-4-6 .5-1.8-5.8-5.2-3L7.8 21 6 15.2l5.2-3L13 6.5l6 .5z"/><path d="M14 36l-4 9 6-2 3 5 4-9M34 36l4 9-6-2-3 5-4-9" /><path d="M24 12l3 6.3 6.8.8-5 4.7 1.3 6.8-6.1-3.4-6.1 3.4 1.3-6.8-5-4.7 6.8-.8z" fill="#363636"/></svg><h3>HONOR</h3><p>รับประกันโครงสร้างยาง 5 ปี เคลมได้ที่ร้านตัวแทนทุกสาขา ไม่ต้องส่งกลับโรงงาน</p></article>
+      <article class="rv d2"><svg viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><path d="M20.5 3h7l1.2 5.4 3.6 1.5 4.7-3 5 5-3 4.7 1.5 3.6 5.4 1.2v7l-5.4 1.2-1.5 3.6 3 4.7-5 5-4.7-3-3.6 1.5L27.5 45h-7l-1.2-5.4-3.6-1.5-4.7 3-5-5 3-4.7-1.5-3.6L2 27.5v-7l5.4-1.2 1.5-3.6-3-4.7 5-5 4.7 3 3.6-1.5zM24 15a9 9 0 1 0 0 18 9 9 0 0 0 0-18z" fill-rule="evenodd"/><path d="M20 21l5 5-6 6-3-3z" fill="#363636"/></svg><h3>SERVICE</h3><p>ส่งของรอบเช้าและบ่ายทุกวัน ทีมขายดูแลร้านตัวแทนรายเขต ตอบ LINE ภายใน 15 นาที</p></article>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <div class="tx rv">
+      <p class="yr">15<small>ปี</small></p>
+      <h2>แห่งความไว้ใจจากร้านยาง</h2>
+      <p>เริ่มจากโกดังเล็กๆ ในปี 2554 วันนี้เรามีคลังสินค้า 6,000 ตารางเมตร เก็บยางพร้อมส่งกว่า 80,000 เส้น<br><b>บริษัท สยามกริป ไทร์ จำกัด</b> เป็นผู้นำเข้าและตัวแทนจำหน่ายยาง VANTRA และ KAIRO อย่างเป็นทางการในประเทศไทย ดูแลร้านตัวแทนกว่า 420 ร้านใน 58 จังหวัด ด้วยราคาส่งที่ชัดเจน สต็อกที่เช็คได้จริง และทีมเคลมที่ตัดสินให้จบในร้าน</p>
+      <a class="pill o" href="#dealer">อ่านเพิ่มเติม <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="7"/><path d="M5 8h6M8.5 5.5 11 8l-2.5 2.5"/></svg></a>
+    </div>
+    <div class="ph rv d1"><img src="img/warehouse.jpg" alt="ชั้นวางยางรถยนต์ในคลังสินค้า" loading="lazy"></div>
+  </section>
+
+  <section class="wrap prod" id="product">
+    <div class="ph rv"><img src="img/product.jpg" alt="ยางรถยนต์ใหม่วางซ้อนกัน เห็นดอกยางชัด" loading="lazy"></div>
+    <div class="rv d1">
+      <h2>OUR PRODUCT</h2>
+      <p class="lead">ยางเก๋ง กระบะ และ SUV ขอบ 13–20 นิ้ว กดที่แบรนด์เพื่อดูรุ่นยอดนิยมและราคาส่งต่อเส้น</p>
+      <div class="brands" role="tablist">
+        <button class="br v on" role="tab" aria-selected="true" data-b="v"><b>VANTRA</b><small>PERFORMANCE</small></button>
+        <button class="br k" role="tab" aria-selected="false" data-b="k"><b>KAIRO</b><small>ALL-TERRAIN · ECO</small></button>
+      </div>
+      <div class="tbl" id="tbl"></div>
+      <a class="pill d" href="#dealer">ขอใบราคาส่งทั้งหมด <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="7"/><path d="M5 8h6M8.5 5.5 11 8l-2.5 2.5"/></svg></a>
+    </div>
+  </section>
+
+  <section class="wrap news" id="news">
+    <h2 class="h2o rv">NEWS &amp; ACTIVITIES</h2>
+    <div class="ng">
+      <a class="nw big rv" href="#news"><img src="img/meet.jpg" alt="ทีมงานประชุมรอบโต๊ะในห้องประชุม" loading="lazy">
+        <p class="dt"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="1.5" y="2.5" width="13" height="12" rx="1.5"/><path d="M1.5 6.5h13M5 1v3M11 1v3"/></svg>14 ธันวาคม 2569</p>
+        <h3>ประชุมร้านตัวแทนประจำปี 2569 เปิดตัวยาง VANTRA รุ่น V7 สำหรับรถ EV</h3>
+        <p class="ex">ร้านตัวแทนกว่า 160 ร้านร่วมฟังแผนปี 2570 ทั้งโปรโมชันรายไตรมาส ระบบสั่งของผ่าน LINE OA และเงื่อนไขเคลมใหม่ที่ตัดสินได้ภายในร้าน</p>
+      </a>
+      <div>
+        <a class="nw sm rv d1" href="#news"><img src="img/news2.jpg" alt="ช่างใช้เครื่องถอดยางเปลี่ยนยางใหม่" loading="lazy"><div>
+          <p class="dt"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="1.5" y="2.5" width="13" height="12" rx="1.5"/><path d="M1.5 6.5h13M5 1v3M11 1v3"/></svg>2 ธันวาคม 2569</p>
+          <h3>อบรมช่างร้านตัวแทน รุ่นที่ 12 การถอดใส่ยาง Run-flat อย่างปลอดภัย</h3>
+          <p class="ex">อบรมฟรี 1 วันที่ศูนย์ฝึกนครปฐม ช่าง 38 คนผ่านการทดสอบและได้ใบรับรองของบริษัท</p></div></a>
+        <a class="nw sm rv d2" href="#news"><img style="object-position:center 85%" src="img/news3.jpg" alt="เกจวัดความลึกดอกยางวางบนยาง" loading="lazy"><div>
+          <p class="dt"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="1.5" y="2.5" width="13" height="12" rx="1.5"/><path d="M1.5 6.5h13M5 1v3M11 1v3"/></svg>18 พฤศจิกายน 2569</p>
+          <h3>แคมเปญตรวจดอกยางฟรีก่อนเดินทางปีใหม่ ที่ร้านตัวแทน 420 ร้าน</h3>
+          <p class="ex">ลูกค้าที่เปลี่ยนยาง 4 เส้นระหว่าง 1–31 ธ.ค. รับบริการตั้งศูนย์ถ่วงล้อฟรี และประกันบวม-แตก 1 ปี</p></div></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" id="dealer">
+    <div class="cert rv">
+      <img src="img/banner.jpg" alt="" loading="lazy">
+      <div class="in">
+        <div>
+          <h2>"SIAM GRIP CERTIFIED"<small>(ร้านตัวแทนที่ผ่านมาตรฐานของเรา)</small></h2>
+          <ul><li>ราคาส่งขั้นบันได เริ่มที่ 20 เส้นต่อรอบ</li><li>ส่งฟรีเมื่อสั่ง 40 เส้นขึ้นไป</li><li>ป้ายร้าน ชั้นโชว์ยาง และอบรมช่างฟรี</li></ul>
+        </div>
+        <form id="df">
+          <h3>สมัครเป็นร้านตัวแทน</h3>
+          <div class="two"><input name="shop" required value="ร้านยางเจริญยนต์" aria-label="ชื่อร้าน"><select name="prov" aria-label="จังหวัด"><option>นครปฐม</option><option>ราชบุรี</option><option>ขอนแก่น</option><option>เชียงใหม่</option><option>ชลบุรี</option></select></div>
+          <div class="two"><input name="who" required value="คุณวิชัย" aria-label="ผู้ติดต่อ"><input name="tel" required value="08x-xxx-xxxx" aria-label="เบอร์โทร"></div>
+          <select name="vol" aria-label="ยอดขายต่อเดือน"><option>ขายยางเดือนละ 50–150 เส้น</option><option>เดือนละ 150–400 เส้น</option><option>มากกว่า 400 เส้น</option></select>
+          <button type="submit">ส่งใบสมัคร</button>
+          <div class="ok" id="ok" role="status"><b>ส่งใบสมัครแล้ว (ตัวอย่าง)</b> ทีมขายได้รับข้อความนี้ทาง LINE:<div class="lm" id="lm"></div></div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fg">
+      <div>
+        <a class="logo" href="#top"><span class="mk">SG</span><span><b>SIAM GRIP</b><small>TYRE CO., LTD. · สยามกริป ไทร์</small></span></a>
+        <div class="ci">
+          <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>คลังสินค้าและสำนักงาน จังหวัดนครปฐม (ที่อยู่สมมติ)</div>
+          <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>08x-xxx-xxxx (จ.–ส. 08:00–17:30)</div>
+          <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9l-.4 2.6c0 .3.3.5.6.3 2-1.3 7.6-4.6 9.6-7.6.7-1 1-2.1 1-3.2C22 6.6 17.5 3 12 3z"/></svg>LINE @siamgriptyre</div>
+        </div>
+      </div>
+      <div><h5>Quick Links</h5><ul><li><a href="#top">หน้าแรก</a></li><li><a href="#about">เกี่ยวกับเรา</a></li><li><a href="#product">สินค้าของเรา</a></li><li><a href="#news">ข่าวและกิจกรรม</a></li><li><a href="#dealer">สมัครเป็นร้านตัวแทน</a></li></ul></div>
+      <div><h5>Tyre Product</h5><ul><li><a href="#product">VANTRA</a></li><li><a href="#product">KAIRO</a></li></ul></div>
+    </div>
+    <div class="cp"><span>© 2569 Siam Grip Tyre (ชื่อสมมติ) · เว็บไซต์ตัวอย่างโดยทีม SBL</span><span class="so"><a href="#top" aria-label="Facebook">f</a><a href="#top" aria-label="YouTube">▶</a><a href="#top" aria-label="LINE">L</a></span></div>
+  </div>
+</footer>
+
+<script>
+const hd=document.getElementById('hd');
+addEventListener('scroll',()=>hd.classList.toggle('fx',scrollY>420),{passive:true});
+const mb=document.getElementById('mb'),mm=document.getElementById('mm');
+mb.onclick=()=>{const o=mm.classList.toggle('open');mb.setAttribute('aria-expanded',o)};
+mm.onclick=e=>{if(e.target.tagName==='A'){mm.classList.remove('open');mb.setAttribute('aria-expanded',false)}};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+const P={v:[['VANTRA V7 EV','205/55 R16 – 235/45 R18','2,150'],['VANTRA SPORT S5','215/45 R17 – 245/40 R19','2,480'],['VANTRA COMFORT C3','185/65 R15 – 215/60 R16','1,390']],
+k:[['KAIRO AT-2','245/70 R16 – 265/65 R17','2,690'],['KAIRO VAN-LT','215/70 R15C – 215/65 R16C','1,850'],['KAIRO ECO-1','165/65 R14 – 195/55 R15','990']]};
+const tbl=document.getElementById('tbl');
+function show(b){tbl.innerHTML='<div class="row h"><span>รุ่น</span><span>ขนาด</span><span>ราคาส่ง/เส้น</span></div>'+P[b].map(r=>`<div class="row"><b>${r[0]}</b><span>${r[1]}</span><span class="pr">เริ่ม ${r[2]} ฿</span></div>`).join('');
+  document.querySelectorAll('.br').forEach(x=>{const on=x.dataset.b===b;x.classList.toggle('on',on);x.setAttribute('aria-selected',on)})}
+document.querySelectorAll('.br').forEach(x=>x.onclick=()=>show(x.dataset.b));show('v');
+
+const f=document.getElementById('df');
+f.onsubmit=e=>{e.preventDefault();
+  document.getElementById('lm').textContent=`ใบสมัครร้านตัวแทนใหม่\nร้าน: ${f.shop.value} (${f.prov.value})\nผู้ติดต่อ: ${f.who.value} · ${f.tel.value}\nยอดขาย: ${f.vol.value}`;
+  document.getElementById('ok').classList.add('show');};
+</script>
+</body>
+</html>

@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ปีกทอง ฮอลิเดย์ · Peekthong Holidays — ทัวร์ญี่ปุ่น เกาหลี จีน ไต้หวัน ยุโรป</title>
+<meta name="description" content="ทัวร์ต่างประเทศแบบกรุ๊ป ญี่ปุ่น เกาหลี จีน ไต้หวัน ยุโรป ค้นหาตามประเทศและเดือน เลือกรอบเดินทาง จองที่นั่งและวางมัดจำออนไลน์">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700;800&family=Noto+Sans+Thai:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0E2747;--navy2:#0A1D36;--gold:#B8893E;--gold2:#D9B26F;--goldbg:#F5EEDF;--bg:#F4F2EE;
+  --red:#D7262F;--ink:#1C2230;--muted:#646B7A;--line:#E4E0D8;--white:#fff;--green:#1F8A4C;
+  --ease:cubic-bezier(.22,.8,.24,1);
+}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{font-family:"Noto Sans Thai",sans-serif;color:var(--ink);background:var(--bg);font-size:15.5px;line-height:1.65;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+.bc{font-family:"Barlow Semi Condensed",sans-serif}
+.wrap{max-width:1240px;margin:0 auto;padding:0 28px}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+svg.i{width:16px;height:16px;flex:none}
+
+.demo{position:relative;z-index:90;background:#111;color:#bdbdbd;font-size:13px;text-align:center;height:32px;line-height:32px;padding:0 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.demo b{color:#fff;font-weight:600}
+
+/* top bar */
+.topbar{background:var(--gold);color:#fff;font-size:13.5px;font-weight:500}
+.topbar .wrap{display:flex;justify-content:space-between;align-items:center;height:36px;gap:16px}
+.topbar nav{display:flex;gap:0}
+.topbar nav a{padding:0 14px;border-left:1px solid rgba(255,255,255,.4)}
+.topbar nav a:first-child{border:0}
+.topbar nav a:hover{text-decoration:underline}
+.topbar .promo{display:flex;align-items:center;gap:8px;white-space:nowrap}
+/* header */
+.head{background:#fff}
+.head .wrap{display:flex;align-items:center;gap:28px;height:92px}
+.logo{display:flex;align-items:center;gap:12px;white-space:nowrap}
+.logo .mk{width:54px;height:54px;border-radius:10px;background:var(--navy);display:grid;place-items:center}
+.logo .mk svg{width:34px;height:34px}
+.logo b{display:block;font-size:22px;font-weight:800;color:var(--navy);line-height:1.1}
+.logo small{display:block;font-family:"Barlow Semi Condensed";font-weight:700;letter-spacing:.24em;color:var(--gold);font-size:12px}
+.hinfo{display:flex;margin-left:auto;align-items:center}
+.hinfo > div{display:flex;gap:10px;padding:0 22px;border-left:1px solid var(--line);font-size:13px;color:var(--muted);line-height:1.45}
+.hinfo > div:first-child{border:0}
+.hinfo svg{width:22px;height:22px;color:var(--gold);flex:none;margin-top:2px}
+.hinfo b{color:var(--ink);font-weight:600;display:block;font-size:14px}
+.hinfo .line-b{display:inline-flex;align-items:center;gap:6px;background:#06C755;color:#fff;border-radius:6px;padding:7px 12px;font-weight:600;font-size:14px}
+.hinfo .line-b svg{color:#fff;width:18px;height:18px;margin:0}
+/* nav */
+.mnav{position:sticky;top:0;z-index:80;background:var(--navy);color:#fff;transition:box-shadow .3s}
+.mnav.s{box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.mnav .wrap{display:flex;align-items:center;height:54px;gap:4px}
+.mnav .links{display:flex;flex:1;justify-content:space-between}
+.mnav .links a{padding:0 12px;height:54px;display:flex;align-items:center;gap:6px;font-weight:500;font-size:15px;position:relative;white-space:nowrap}
+.mnav .links a:hover,.mnav .links a.on{background:rgba(255,255,255,.08)}
+.mnav .links a .hot{font-size:10px;font-weight:700;background:var(--red);border-radius:3px;padding:0 5px;line-height:16px}
+.mnav .mlogo{display:none;font-weight:800;font-size:17px;white-space:nowrap}
+.burger{display:none;margin-left:auto;width:40px;height:40px;place-items:center}
+.burger svg{width:24px;height:24px}
+.drawer{position:fixed;inset:0;z-index:95;background:rgba(10,29,54,.55);opacity:0;pointer-events:none;transition:opacity .3s}
+.drawer.open{opacity:1;pointer-events:auto}
+.drawer aside{position:absolute;left:0;top:0;bottom:0;width:min(330px,86vw);background:#fff;padding:22px;display:flex;flex-direction:column;transform:translateX(-100%);transition:transform .4s var(--ease)}
+.drawer.open aside{transform:none}
+.drawer aside a{padding:12px 4px;border-bottom:1px solid var(--line);font-weight:600}
+.drawer .x{align-self:flex-end;font-size:30px;line-height:1}
+
+/* strip title */
+.strapline{background:var(--goldbg);color:var(--navy);text-align:center;font-weight:700;font-size:16px;padding:9px 16px;border-bottom:1px solid #eadcc0}
+
+/* hero banner slider */
+.hero{position:relative;background:var(--navy2);overflow:hidden}
+.hs{position:relative;height:500px}
+.hsl{position:absolute;inset:0;opacity:0;transition:opacity .8s;display:grid;grid-template-columns:1.05fr 1fr}
+.hsl.on{opacity:1;z-index:1}
+.hsl .bgimg{position:absolute;inset:0}
+.hsl .bgimg img{width:100%;height:100%;object-fit:cover;transform:scale(1.05);transition:transform 7s linear}
+.hsl.on .bgimg img{transform:scale(1)}
+.hsl .bgimg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,29,54,.92) 0%,rgba(10,29,54,.7) 38%,rgba(10,29,54,0) 70%)}
+.hsl .tx{position:relative;z-index:2;color:#fff;padding:56px 0 0 max(28px,calc((100vw - 1240px)/2 + 28px))}
+.hsl .cty{display:inline-flex;align-items:center;gap:8px;background:var(--gold);font-weight:700;font-size:13px;padding:4px 12px;border-radius:3px;letter-spacing:.04em}
+.hsl h2{font-size:clamp(34px,4.2vw,56px);font-weight:800;line-height:1.12;margin:14px 0 8px;text-shadow:0 2px 20px rgba(0,0,0,.3)}
+.hsl h2 small{display:block;font-size:.46em;font-weight:600;color:var(--gold2);margin-top:6px}
+.hsl ul{list-style:none;display:flex;flex-direction:column;gap:7px;margin:18px 0 0;font-size:15px}
+.hsl li{display:flex;gap:10px;align-items:center}
+.hsl li span.ic{width:26px;height:26px;border-radius:50%;background:rgba(217,178,111,.22);display:grid;place-items:center;color:var(--gold2)}
+.hsl li svg{width:15px;height:15px}
+.price-tag{position:absolute;z-index:2;right:max(28px,calc((100vw - 1240px)/2 + 28px));top:60px;background:rgba(10,29,54,.86);border:2px solid var(--gold2);border-radius:14px;color:#fff;text-align:center;padding:16px 26px;backdrop-filter:blur(6px)}
+.price-tag small{display:block;font-size:14px;color:var(--gold2);font-weight:600}
+.price-tag b{font-family:"Barlow Semi Condensed";font-size:62px;font-weight:800;line-height:1;display:block}
+.price-tag span{font-size:13px;display:block;border-top:1px solid rgba(255,255,255,.2);margin-top:8px;padding-top:8px}
+.price-tag .go{margin-top:10px;display:inline-flex;background:var(--gold);color:#fff;font-weight:700;border-radius:6px;padding:8px 18px;font-size:14px}
+.hbar{position:absolute;z-index:2;left:0;right:0;bottom:0;background:rgba(10,29,54,.92);color:#fff;border-top:1px solid rgba(217,178,111,.4)}
+.hbar .wrap{display:flex;align-items:center;height:62px;gap:26px;font-size:14px}
+.hbar .wrap > span{display:flex;align-items:center;gap:8px;white-space:nowrap}
+.hbar svg{width:20px;height:20px;color:var(--gold2)}
+.hbar .code{margin-left:auto;font-family:"Barlow Semi Condensed";font-weight:800;font-size:24px;letter-spacing:.04em}
+.harr{position:absolute;z-index:3;top:42%;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;display:grid;place-items:center;transition:background .2s}
+.harr:hover{background:var(--gold)}
+.harr svg{width:20px;height:20px}
+.harr.p{left:14px}.harr.n{right:14px}
+.hdots{position:absolute;z-index:3;bottom:74px;left:50%;transform:translateX(-50%);display:flex;gap:6px}
+.hdots button{width:26px;height:4px;border-radius:2px;background:rgba(255,255,255,.35)}
+.hdots button.on{background:var(--gold2)}
+
+/* search */
+.search{position:relative;z-index:5;margin-top:-1px;background:var(--goldbg);padding:22px 0;border-bottom:1px solid #eadcc0}
+.sform{display:grid;grid-template-columns:1.1fr 1fr 1fr 1.5fr auto;gap:12px;align-items:end;background:#fff;border-radius:12px;padding:16px 18px;box-shadow:0 8px 28px rgba(14,39,71,.1)}
+.sform label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600;color:var(--navy)}
+.sform select,.sform input{border:1px solid var(--line);border-radius:7px;padding:10px 12px;background:#fff;font-size:15px;font-weight:400;color:var(--ink);width:100%}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:7px;padding:11px 22px;font-weight:700;font-size:15px;white-space:nowrap;transition:background .2s,color .2s}
+.btn svg{width:18px;height:18px}
+.btn-gold{background:var(--gold);color:#fff}.btn-gold:hover{background:var(--navy)}
+.btn-navy{background:var(--navy);color:#fff}.btn-navy:hover{background:var(--gold)}
+.btn-red{background:var(--red);color:#fff}.btn-red:hover{background:#b21c24}
+.btn-out{border:1.5px solid var(--navy);color:var(--navy)}.btn-out:hover{background:var(--navy);color:#fff}
+.btn-line{background:#06C755;color:#fff}
+
+/* countries */
+.ctys{padding:34px 0 10px}
+.ctys .row{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.cty-c{position:relative;border-radius:12px;overflow:hidden;aspect-ratio:1.25;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:12px 14px;text-align:left;transition:transform .3s var(--ease)}
+.cty-c:hover{transform:translateY(-3px)}
+.cty-c img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.cty-c::before{content:"";position:absolute;inset:0;background:linear-gradient(transparent 35%,rgba(10,29,54,.85));z-index:1}
+.cty-c > *{position:relative;z-index:2}
+.cty-c b{font-size:19px;font-weight:800;line-height:1.2}
+.cty-c span{font-size:12.5px;opacity:.9}
+.cty-c.on{outline:3px solid var(--gold);outline-offset:2px}
+.cty-c.all{background:var(--navy);justify-content:center;align-items:center;text-align:center}
+.cty-c.all::before{display:none}
+.cty-c.all svg{width:34px;height:34px;color:var(--gold2);margin-bottom:6px}
+
+/* section heads */
+.sec{padding:46px 0}
+.st{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:20px;flex-wrap:wrap}
+.st h2{font-size:26px;font-weight:800;color:var(--navy);display:flex;align-items:center;gap:12px}
+.st h2::before{content:"";width:6px;height:28px;background:var(--gold);border-radius:2px}
+.st p{color:var(--muted);font-size:14.5px;margin-top:2px}
+
+/* layout programs */
+.pl{display:grid;grid-template-columns:270px 1fr;gap:24px;align-items:start}
+.side{position:sticky;top:70px;display:flex;flex-direction:column;gap:14px}
+.box{background:#fff;border-radius:12px;padding:18px;box-shadow:0 2px 10px rgba(14,39,71,.05)}
+.box h3{font-size:17px;font-weight:800;color:var(--navy);margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
+.box h3 button{font-size:12.5px;font-weight:600;color:var(--gold)}
+.fl{display:flex;flex-direction:column;gap:2px;margin-bottom:12px}
+.fl label{display:flex;align-items:center;gap:10px;padding:6px 4px;border-radius:6px;cursor:pointer;font-size:14.5px}
+.fl label:hover{background:var(--bg)}
+.fl input{accent-color:var(--navy);width:16px;height:16px}
+.fl .cnt{margin-left:auto;font-family:"Barlow Semi Condensed";font-weight:700;color:var(--muted);font-size:13px;background:var(--bg);border-radius:10px;padding:0 8px}
+.dot{width:10px;height:10px;border-radius:50%;flex:none}
+.fsub{font-size:13px;font-weight:700;color:var(--navy);margin:8px 0 6px;padding-top:10px;border-top:1px dashed var(--line)}
+.box select{width:100%;border:1px solid var(--line);border-radius:7px;padding:9px 10px;background:#fff;font-size:14.5px}
+.rng{margin:6px 0 4px}
+.rng input{width:100%;accent-color:var(--gold)}
+.rng .v{display:flex;justify-content:space-between;font-size:13px;color:var(--muted)}
+.rng .v b{font-family:"Barlow Semi Condensed";font-size:18px;color:var(--navy)}
+.chipset{display:flex;flex-wrap:wrap;gap:6px}
+.chipset button{border:1px solid var(--line);border-radius:99px;padding:4px 12px;font-size:13px;background:#fff}
+.chipset button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.help{background:var(--navy);color:#fff;border-radius:12px;padding:18px;font-size:14px}
+.help b{display:block;font-size:17px;margin-bottom:4px}
+.help .tel{font-family:"Barlow Semi Condensed";font-size:26px;font-weight:800;color:var(--gold2);display:block;margin:6px 0 10px}
+
+.rhead{display:flex;justify-content:space-between;align-items:center;background:#fff;border-radius:12px;padding:12px 16px;margin-bottom:14px;gap:12px;flex-wrap:wrap}
+.rhead p{font-size:14.5px}
+.rhead p b{font-family:"Barlow Semi Condensed";font-size:20px;color:var(--navy)}
+.rhead .tags{display:flex;gap:6px;flex-wrap:wrap}
+.rhead .tags span{font-size:12.5px;background:var(--goldbg);color:#7a5a22;border-radius:99px;padding:2px 10px;display:inline-flex;gap:4px;align-items:center}
+.rhead select{border:1px solid var(--line);border-radius:7px;padding:7px 10px;background:#fff;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:#fff;border-radius:12px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 2px 10px rgba(14,39,71,.06);transition:box-shadow .3s,transform .3s var(--ease)}
+.card:hover{box-shadow:0 14px 32px rgba(14,39,71,.14);transform:translateY(-3px)}
+.card .ph{position:relative;aspect-ratio:16/11;overflow:hidden;cursor:pointer}
+.card .ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+.card:hover .ph img{transform:scale(1.05)}
+.card .ctag{position:absolute;left:10px;top:10px;color:#fff;font-weight:700;font-size:12.5px;border-radius:4px;padding:2px 10px}
+.card .dur{position:absolute;right:10px;top:10px;background:#fff;color:var(--navy);font-family:"Barlow Semi Condensed";font-weight:800;font-size:15px;border-radius:4px;padding:0 8px;line-height:24px}
+.card .badge{position:absolute;left:0;bottom:12px;background:var(--red);color:#fff;font-size:12px;font-weight:700;padding:3px 12px 3px 10px;clip-path:polygon(0 0,100% 0,92% 50%,100% 100%,0 100%)}
+.card .badge.g{background:var(--green)}
+.card .bd{padding:12px 14px 6px;flex:1;display:flex;flex-direction:column}
+.card h3{font-size:15.5px;font-weight:700;line-height:1.45;color:var(--navy);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.9em;cursor:pointer}
+.card h3:hover{color:var(--gold)}
+.card .mt{display:flex;flex-direction:column;gap:2px;margin:8px 0 0;font-size:13px;color:var(--muted);text-align:center;border-top:1px solid var(--line);padding-top:8px}
+.card .mt span{display:flex;align-items:center;justify-content:center;gap:6px}
+.card .mt svg{width:14px;height:14px;color:var(--gold)}
+.card .ft{display:flex;align-items:flex-end;justify-content:space-between;border-top:1px solid var(--line);padding:10px 14px 12px;gap:10px}
+.air{display:flex;flex-direction:column;font-size:11.5px;color:var(--muted);line-height:1.3}
+.air b{display:flex;gap:5px;align-items:center;color:var(--navy);font-size:12.5px}
+.air svg{width:16px;height:16px;color:var(--navy)}
+.pr{text-align:right;line-height:1.05}
+.pr small{display:block;font-size:12px;color:var(--muted)}
+.pr b{font-family:"Barlow Semi Condensed";font-size:30px;font-weight:800;color:var(--red)}
+.pr span{display:block;font-size:11.5px;color:var(--muted);margin-top:2px}
+.card .act{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line)}
+.card .act button{padding:10px;font-weight:700;font-size:14px;color:var(--navy);display:flex;justify-content:center;align-items:center;gap:6px}
+.card .act button + button{background:var(--navy);color:#fff}
+.card .act button + button:hover{background:var(--gold)}
+.card .act button:first-child:hover{background:var(--goldbg)}
+.noresult{display:none;background:#fff;border-radius:12px;padding:40px;text-align:center;color:var(--muted)}
+.loadmore{text-align:center;margin-top:18px}
+
+/* festival carousel */
+.fest{background:#fff}
+.car{position:relative}
+.track{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 48px)/4);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}
+.track::-webkit-scrollbar{display:none}
+.fc{scroll-snap-align:start;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;text-align:left;transition:box-shadow .3s}
+.fc:hover{box-shadow:0 10px 26px rgba(14,39,71,.12)}
+.fc .im{position:relative;aspect-ratio:16/10;overflow:hidden}
+.fc .im img{width:100%;height:100%;object-fit:cover}
+.fc .im .dt{position:absolute;left:10px;bottom:10px;background:var(--red);color:#fff;font-weight:700;font-size:12.5px;border-radius:4px;padding:2px 10px}
+.fc .tx{padding:12px 14px 14px;text-align:center}
+.fc b{display:block;font-size:17px;color:var(--navy)}
+.fc span{font-size:13.5px;color:var(--muted)}
+.carr{position:absolute;top:-56px;right:0;display:flex;gap:6px}
+.carr button{width:34px;height:34px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center}
+.carr button:hover{background:var(--gold)}
+.carr svg{width:16px;height:16px}
+
+/* monthly dark */
+.monthly{background:var(--navy2);color:#fff;position:relative;overflow:hidden}
+.monthly::before{content:"";position:absolute;inset:0;background:radial-gradient(800px 300px at 85% 0%,rgba(184,137,62,.22),transparent 70%)}
+.monthly .st h2{color:#fff}
+.monthly .st p{color:#b8c2d6}
+.mtabs{display:flex;gap:6px;flex-wrap:wrap;position:relative}
+.mtabs button{border:1px solid rgba(255,255,255,.25);border-radius:6px;padding:6px 14px;font-size:14px;font-weight:600;color:#dbe2ef}
+.mtabs button.on{background:var(--gold);border-color:var(--gold);color:#fff}
+.mgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;position:relative}
+.mgrid .card{box-shadow:none}
+
+/* trust */
+.trust{display:grid;grid-template-columns:repeat(4,1fr);gap:0;background:#fff;border-radius:14px;overflow:hidden}
+.trust > div{padding:24px 22px;display:flex;gap:14px;align-items:flex-start;border-left:1px solid var(--line)}
+.trust > div:first-child{border:0}
+.trust svg{width:34px;height:34px;color:var(--gold);flex:none}
+.trust b{display:block;font-size:16px;color:var(--navy)}
+.trust b .bc{font-size:21px;display:inline;color:var(--navy)}
+.trust span{font-size:13.5px;color:var(--muted);line-height:1.5;display:block}
+
+/* private group banner */
+.pg{position:relative;border-radius:16px;overflow:hidden;display:grid;grid-template-columns:1.1fr .9fr;min-height:300px;background:var(--navy)}
+.pg .im{position:relative}
+.pg .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pg .tx{color:#fff;padding:38px 40px;display:flex;flex-direction:column;justify-content:center}
+.pg h2{font-size:32px;font-weight:800;line-height:1.25}
+.pg h2 span{color:var(--gold2)}
+.pg ul{list-style:none;margin:16px 0 22px;display:grid;grid-template-columns:1fr 1fr;gap:8px 18px;font-size:14.5px}
+.pg li{display:flex;gap:8px;align-items:center}
+.pg li svg{width:18px;height:18px;color:var(--gold2)}
+.pg .cta{display:flex;gap:10px;flex-wrap:wrap}
+
+/* articles + reviews */
+.two{display:grid;grid-template-columns:1.3fr 1fr;gap:28px}
+.art{display:grid;grid-template-columns:150px 1fr;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.art img{width:150px;height:100px;object-fit:cover;border-radius:8px}
+.art h4{font-size:16px;font-weight:700;color:var(--navy);line-height:1.45}
+.art h4:hover{color:var(--gold)}
+.art time{font-size:12.5px;color:var(--muted);display:block;margin:2px 0 4px}
+.art p{font-size:13.5px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.rvs{display:flex;flex-direction:column;gap:12px}
+.rv{background:#fff;border-radius:12px;padding:18px}
+.rv .stars{color:#E8A317;letter-spacing:2px;font-size:15px}
+.rv p{font-size:14.5px;margin:6px 0 12px}
+.rv .who{display:flex;align-items:center;gap:10px;font-size:13.5px}
+.rv .who i{width:38px;height:38px;border-radius:50%;background:var(--goldbg);color:var(--gold);display:grid;place-items:center;font-style:normal;font-weight:800}
+.rv .who b{display:block;color:var(--navy)}
+.rv .who span{color:var(--muted);font-size:12.5px}
+.score{display:flex;align-items:center;gap:14px;background:var(--navy);color:#fff;border-radius:12px;padding:16px 18px}
+.score b{font-family:"Barlow Semi Condensed";font-size:44px;line-height:1;color:var(--gold2)}
+.score span{font-size:13.5px;color:#c6cfe0}
+
+footer{background:var(--navy2);color:#aab5c9;font-size:14px;margin-top:20px}
+.ft-g{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:30px;padding:48px 0 30px}
+footer h5{color:#fff;font-size:15px;margin-bottom:10px}
+footer a{display:block;padding:3px 0}
+footer a:hover{color:#fff}
+footer .logo b{color:#fff}
+.lic{display:inline-flex;gap:8px;align-items:center;border:1px solid rgba(217,178,111,.5);color:var(--gold2);border-radius:6px;padding:6px 10px;font-size:13px;margin-top:12px}
+.lic svg{width:16px;height:16px}
+.pay{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.pay span{background:rgba(255,255,255,.08);border-radius:4px;padding:2px 8px;font-size:12px}
+.copy{border-top:1px solid #1d3050;padding:16px 0;font-size:12.5px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+.fab{position:fixed;right:18px;bottom:18px;z-index:70;display:flex;flex-direction:column;gap:8px}
+.fab a{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;color:#fff;box-shadow:0 8px 20px rgba(0,0,0,.22)}
+.fab a svg{width:24px;height:24px}
+.fab .l{background:#06C755}.fab .t{background:var(--gold)}
+
+/* modal booking */
+.modal{position:fixed;inset:0;z-index:100;background:rgba(8,20,38,.6);display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;pointer-events:none;transition:opacity .25s}
+.modal.open{opacity:1;pointer-events:auto}
+.mbox{background:#fff;border-radius:16px;width:min(980px,100%);max-height:calc(100vh - 40px);overflow:auto;transform:translateY(16px);transition:transform .35s var(--ease);position:relative}
+.modal.open .mbox{transform:none}
+.mx{position:absolute;right:12px;top:12px;z-index:3;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.92);font-size:26px;line-height:1;display:grid;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.mtop{display:grid;grid-template-columns:340px 1fr}
+.mtop .im{position:relative;min-height:240px}
+.mtop .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mtop .info{padding:22px 24px}
+.mtop .code{font-family:"Barlow Semi Condensed";font-weight:700;color:var(--gold);font-size:15px;letter-spacing:.04em}
+.mtop h3{font-size:22px;font-weight:800;color:var(--navy);line-height:1.35;margin:2px 50px 10px 0}
+.hl{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.hl span{font-size:12.5px;background:var(--bg);border-radius:4px;padding:3px 9px;display:inline-flex;gap:5px;align-items:center}
+.hl svg{width:14px;height:14px;color:var(--gold)}
+.days{font-size:13.5px;color:var(--muted);display:grid;gap:3px}
+.days b{color:var(--navy);font-weight:700;margin-right:6px}
+.steps{display:flex;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg)}
+.steps span{flex:1;text-align:center;padding:10px 6px;font-size:13.5px;font-weight:600;color:var(--muted);display:flex;align-items:center;justify-content:center;gap:8px}
+.steps span i{width:22px;height:22px;border-radius:50%;background:#d8d3c9;color:#fff;font-style:normal;display:grid;place-items:center;font-size:12px;font-family:"Barlow Semi Condensed";font-weight:800}
+.steps span.on{color:var(--navy)}
+.steps span.on i{background:var(--gold)}
+.steps span.done i{background:var(--green)}
+.mbody{padding:20px 24px 24px}
+.pane{display:none}.pane.on{display:block}
+.rounds{width:100%;border-collapse:collapse;font-size:14.5px}
+.rounds th{font-size:12.5px;color:var(--muted);font-weight:600;text-align:left;padding:6px 10px;border-bottom:1px solid var(--line)}
+.rounds td{padding:10px;border-bottom:1px solid var(--line)}
+.rounds tr.r{cursor:pointer}
+.rounds tr.r:hover td{background:var(--bg)}
+.rounds tr.sel td{background:var(--goldbg)}
+.rounds tr.full{opacity:.5;cursor:not-allowed}
+.rounds input{accent-color:var(--gold);width:17px;height:17px}
+.rounds .p{font-family:"Barlow Semi Condensed";font-weight:800;font-size:19px;color:var(--red)}
+.seat{font-size:12.5px;font-weight:700;border-radius:99px;padding:2px 10px;white-space:nowrap}
+.seat.ok{background:#E5F4EA;color:var(--green)}
+.seat.low{background:#FDE8E8;color:var(--red)}
+.seat.full{background:#eee;color:#888}
+.bar{height:5px;background:#eee;border-radius:3px;margin-top:4px;overflow:hidden;width:90px}
+.bar i{display:block;height:100%;background:var(--gold)}
+.pax{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.cnt-row{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.cnt-row b{display:block;font-size:15px}
+.cnt-row small{color:var(--muted);font-size:12.5px}
+.stp{display:flex;align-items:center;gap:10px}
+.stp button{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--navy);color:var(--navy);font-size:18px;line-height:1;display:grid;place-items:center}
+.stp button:disabled{opacity:.3}
+.stp output{font-family:"Barlow Semi Condensed";font-weight:800;font-size:22px;width:24px;text-align:center}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:12px 0;font-size:14px;cursor:pointer}
+.chk input{accent-color:var(--gold);width:17px;height:17px;margin-top:3px}
+.sum{background:var(--bg);border-radius:12px;padding:16px 18px;font-size:14.5px}
+.sum .l{display:flex;justify-content:space-between;padding:4px 0;gap:10px}
+.sum .l.t{border-top:1px dashed #cfc8ba;margin-top:6px;padding-top:10px;font-weight:700}
+.sum .l.d{background:#fff;border-radius:8px;padding:10px 12px;margin-top:10px;border:1.5px solid var(--gold);font-weight:700;color:var(--navy)}
+.sum .l.d b{font-family:"Barlow Semi Condensed";font-size:24px;color:var(--red)}
+.sum .note{font-size:12.5px;color:var(--muted);margin-top:8px}
+.cform{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cform label{display:flex;flex-direction:column;gap:4px;font-size:13.5px;font-weight:600}
+.cform label.full{grid-column:1/-1}
+.cform input,.cform textarea,.cform select{border:1px solid var(--line);border-radius:7px;padding:10px 12px;font-weight:400;font-size:15px;width:100%}
+.paym{display:grid;grid-template-columns:1fr 1fr;gap:10px;grid-column:1/-1}
+.paym label{flex-direction:row;align-items:center;gap:10px;border:1.5px solid var(--line);border-radius:10px;padding:12px;cursor:pointer;font-weight:600}
+.paym label:has(input:checked){border-color:var(--gold);background:var(--goldbg)}
+.paym input{accent-color:var(--gold);width:auto}
+.paym small{display:block;font-weight:400;color:var(--muted);font-size:12.5px}
+.mfoot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:18px;flex-wrap:wrap}
+.mfoot .tot{font-size:14px;color:var(--muted)}
+.mfoot .tot b{font-family:"Barlow Semi Condensed";font-size:24px;color:var(--navy)}
+.err{color:var(--red);font-size:13.5px;margin-top:8px;display:none}
+.done{text-align:center;padding:10px 0}
+.done .ck{width:64px;height:64px;border-radius:50%;background:#E5F4EA;color:var(--green);display:grid;place-items:center;margin:0 auto 10px}
+.done .ck svg{width:34px;height:34px}
+.done h4{font-size:22px;color:var(--navy)}
+.done .ref{font-family:"Barlow Semi Condensed";font-weight:800;font-size:22px;color:var(--gold)}
+.lmsg{max-width:440px;margin:14px auto 0;text-align:left;background:#EAF7EE;border-radius:14px;padding:14px 16px;font-size:13.5px;white-space:pre-line;line-height:1.6;border:1px solid #cbe9d4}
+.lmsg::before{content:"LINE OA · ปีกทอง ฮอลิเดย์ (ข้อความที่ทีมขายได้รับ)";display:block;font-size:11.5px;font-weight:700;color:#06A64A;margin-bottom:6px}
+.qr{display:none;margin:14px auto 0;max-width:440px;border:1px dashed var(--gold);border-radius:12px;padding:12px;font-size:13.5px;text-align:left;gap:12px;align-items:center}
+.qr.show{display:flex}
+.qr .qbox{width:84px;height:84px;flex:none;background:repeating-conic-gradient(#0E2747 0 25%,#fff 0 50%) 0 0/14px 14px;border:6px solid #fff;outline:1px solid var(--line);position:relative}
+.qr .qbox::after{content:"ตัวอย่าง";position:absolute;inset:auto 0 -2px 0;background:#fff;font-size:10px;text-align:center;color:var(--navy);font-weight:700}
+
+.rv-in{opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.rv-in.in{opacity:1;transform:none}
+
+@media (max-width:1150px){
+  .hinfo > div:nth-child(1){display:none}
+  .mnav .links a{padding:0 8px;font-size:14px}
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .mgrid{grid-template-columns:repeat(2,1fr)}
+  .ctys .row{grid-template-columns:repeat(3,1fr)}
+}
+@media (max-width:960px){
+  .topbar nav{display:none}
+  .hinfo{display:none}
+  .head .wrap{height:74px}
+  .mnav .links{display:none}.burger{display:grid}.mnav .mlogo{display:block}
+  .hsl{grid-template-columns:1fr}
+  .pl{grid-template-columns:1fr}.side{position:static}
+  .side .box.filters{display:none}.side .box.filters.open{display:block}
+  .side .help{display:none}
+  .sform{grid-template-columns:1fr 1fr}
+  .sform .kw{grid-column:1/-1}.sform .btn{grid-column:1/-1}
+  .trust{grid-template-columns:1fr 1fr}
+  .trust > div:nth-child(3){border-left:0}
+  .trust > div{border-top:1px solid var(--line)}.trust > div:nth-child(-n+2){border-top:0}
+  .pg{grid-template-columns:1fr}.pg .im{min-height:200px}
+  .two{grid-template-columns:1fr}
+  .track{grid-auto-columns:calc((100% - 16px)/2)}
+  .ft-g{grid-template-columns:1fr 1fr}
+  .mtop{grid-template-columns:1fr}.mtop .im{min-height:180px}
+  .pax{grid-template-columns:1fr}
+  .ffbtn{display:flex!important}
+}
+@media (max-width:600px){
+  .wrap{padding:0 16px}
+  .topbar .promo span.long{display:none}
+  .logo .mk{width:44px;height:44px}.logo b{font-size:19px}
+  .hs{height:560px}
+  .hsl .tx{padding:28px 18px 0}
+  .hsl ul{font-size:14px}
+  .price-tag{left:18px;right:auto;top:auto;bottom:80px;padding:10px 16px;text-align:left;display:flex;align-items:center;gap:14px}
+  .price-tag b{font-size:40px}
+  .price-tag span{display:none}
+  .price-tag .go{margin:0;white-space:nowrap;padding:8px 14px}
+  .price-tag small{white-space:nowrap;font-size:12px}
+  .hbar .wrap{gap:14px;font-size:12.5px;height:56px;overflow-x:auto}
+  .hbar .wrap > span:nth-child(n+3){display:none}
+  .hbar .code{font-size:18px}
+  .hdots{bottom:66px;left:auto;right:16px;transform:none}
+  .harr{display:none}
+  .fab .t{display:none}
+  .sform{grid-template-columns:1fr 1fr;padding:14px}
+  .ctys .row{grid-template-columns:repeat(2,1fr);gap:10px}
+  .grid{grid-template-columns:1fr}
+  .mgrid{grid-template-columns:1fr}
+  .track{grid-auto-columns:78%}
+  .carr{position:static;justify-content:flex-end;margin:-8px 0 10px}
+  .trust{grid-template-columns:1fr}.trust > div{border-left:0!important;border-top:1px solid var(--line)!important}.trust > div:first-child{border-top:0!important}
+  .pg .tx{padding:26px 20px}.pg h2{font-size:25px}.pg ul{grid-template-columns:1fr}
+  .art{grid-template-columns:100px 1fr;gap:12px}.art img{width:100px;height:76px}
+  .ft-g{grid-template-columns:1fr}
+  .st h2{font-size:22px}
+  .rounds .hide-s{display:none}
+  .rounds td,.rounds th{padding:8px 6px}
+  .mbody{padding:16px}
+  .mtop .info{padding:18px 16px}
+  .steps span{font-size:12px;gap:4px;flex-direction:column}
+  .cform{grid-template-columns:1fr}.paym{grid-template-columns:1fr}
+  .modal{padding:0;align-items:flex-end}
+  .mbox{max-height:94vh;border-radius:16px 16px 0 0}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv-in{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="demo">เว็บไซต์ตัวอย่างโดย <b>ทีม SBL</b> · ข้อมูลสมมติ</div>
+
+<div class="topbar"><div class="wrap">
+  <span class="promo"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 11l18-8-8 18-2-8z"/></svg>จองก่อน 31 ม.ค. 2570 <span class="long">&nbsp;ลดเพิ่มท่านละ 1,000 บาท ทุกโปรแกรมญี่ปุ่น</span></span>
+  <nav><a href="#private">ขอราคากรุ๊ปเหมา</a><a href="#trust">บริการยื่นวีซ่า</a><a href="#articles">บทความท่องเที่ยว</a><a href="#reviews">รีวิวลูกค้า</a><a href="#contact">ติดต่อเรา</a></nav>
+</div></div>
+
+<div class="head"><div class="wrap">
+  <a href="#top" class="logo">
+    <span class="mk"><svg viewBox="0 0 40 40" fill="none"><path d="M4 24c8-1 14-5 20-12 2-2 6-4 10-3-2 3-5 5-8 7l-4 9-3 1 1-7c-5 3-10 5-16 5z" fill="#D9B26F"/><path d="M6 31h28" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></span>
+    <span><b>ปีกทอง ฮอลิเดย์</b><small>PEEKTHONG HOLIDAYS</small></span>
+  </a>
+  <div class="hinfo">
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span><b>เวลาทำการ</b>จันทร์–เสาร์ 09:00–18:00<br>อาทิตย์ ตอบ LINE 10:00–16:00</span></div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M5 3h4l2 5-3 2a12 12 0 006 6l2-3 5 2v4a2 2 0 01-2 2A17 17 0 013 5a2 2 0 012-2z"/></svg><span><b>Hotline</b>08x-xxx-xxxx<br>08x-xxx-xxxx</span></div>
+    <div><span><a href="#contact" class="line-b"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5s5.9-3.5 8.1-6C21.4 14.3 22 12.7 22 11c0-4.4-4.5-8-10-8z"/></svg>@peekthong</a><small style="display:block;margin-top:4px">ใบอนุญาตนำเที่ยว 11/xxxxx</small></span></div>
+  </div>
+</div></div>
+
+<nav class="mnav" id="mnav"><div class="wrap">
+  <span class="mlogo">ปีกทอง ฮอลิเดย์</span>
+  <div class="links">
+    <a href="#programs" class="on">หน้าแรก</a>
+    <a href="#programs" data-go="jp">ทัวร์ญี่ปุ่น</a>
+    <a href="#programs" data-go="kr">ทัวร์เกาหลี</a>
+    <a href="#programs" data-go="cn">ทัวร์จีน</a>
+    <a href="#programs" data-go="tw">ทัวร์ไต้หวัน</a>
+    <a href="#programs" data-go="eu">ทัวร์ยุโรป</a>
+    <a href="#festival">ทัวร์วันหยุดยาว <span class="hot">HOT</span></a>
+    <a href="#private">กรุ๊ปส่วนตัว</a>
+  </div>
+  <button class="burger" id="bg" aria-label="เปิดเมนู"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</div></nav>
+<div class="drawer" id="dr"><aside>
+  <button class="x" aria-label="ปิดเมนู">×</button>
+  <a href="#programs" data-go="jp">ทัวร์ญี่ปุ่น</a><a href="#programs" data-go="kr">ทัวร์เกาหลี</a><a href="#programs" data-go="cn">ทัวร์จีน</a><a href="#programs" data-go="tw">ทัวร์ไต้หวัน</a><a href="#programs" data-go="eu">ทัวร์ยุโรป</a><a href="#festival">ทัวร์วันหยุดยาว</a><a href="#monthly">ทัวร์แนะนำประจำเดือน</a><a href="#private">รับจัดกรุ๊ปส่วนตัว</a><a href="#contact">ติดต่อเรา</a>
+  <a href="#contact" class="btn btn-line" style="margin-top:16px;border:0">แชท LINE @peekthong</a>
+</aside></div>
+
+<main id="top">
+<div class="strapline">ปีกทอง ฮอลิเดย์ · ทัวร์ต่างประเทศแบบกรุ๊ป ญี่ปุ่น เกาหลี จีน ไต้หวัน ยุโรป มีหัวหน้าทัวร์ดูแลตลอดทริป</div>
+
+<section class="hero" aria-label="โปรแกรมเด่น">
+  <div class="hs" id="hs"></div>
+  <button class="harr p" id="hp" aria-label="ก่อนหน้า"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+  <button class="harr n" id="hn" aria-label="ถัดไป"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button>
+  <div class="hdots" id="hd"></div>
+</section>
+
+<div class="search"><div class="wrap">
+  <form class="sform" id="sform">
+    <label>ประเทศ<select id="s-c"><option value="">ทุกประเทศ</option><option value="jp">ญี่ปุ่น</option><option value="kr">เกาหลี</option><option value="cn">จีน</option><option value="tw">ไต้หวัน</option><option value="eu">ยุโรป</option></select></label>
+    <label>เดือนที่เดินทาง<select id="s-m"></select></label>
+    <label>งบต่อท่าน<select id="s-b"><option value="999999">ไม่จำกัด</option><option value="20000">ไม่เกิน 20,000</option><option value="30000">ไม่เกิน 30,000</option><option value="50000">ไม่เกิน 50,000</option></select></label>
+    <label class="kw">คำค้นหา<input id="s-k" placeholder="เช่น ฟูจิ, ซากุระ, ใบไม้เปลี่ยนสี, รหัสทัวร์"></label>
+    <button class="btn btn-gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>ค้นหาทัวร์</button>
+  </form>
+</div></div>
+
+<section class="ctys"><div class="wrap">
+  <div class="row" id="ctys"></div>
+</div></section>
+
+<!-- PROGRAMS -->
+<section class="sec" id="programs"><div class="wrap">
+  <div class="st"><div><h2>โปรแกรมทัวร์ทั้งหมด</h2><p>ราคาเริ่มต้นต่อท่าน (พักห้องคู่) รวมตั๋วเครื่องบิน ที่พัก อาหารตามรายการ ประกันการเดินทาง และหัวหน้าทัวร์</p></div>
+    <button class="btn btn-out ffbtn" id="ffbtn" style="display:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M7 12h10M10 18h4"/></svg>ตัวกรอง</button>
+  </div>
+  <div class="pl">
+    <aside class="side">
+      <div class="box filters" id="filters">
+        <h3>กรองโปรแกรม <button id="clr">ล้างทั้งหมด</button></h3>
+        <div class="fl" id="f-c"></div>
+        <div class="fsub">เดือนที่เดินทาง (2570)</div>
+        <select id="f-m"></select>
+        <div class="fsub">งบต่อท่านไม่เกิน</div>
+        <div class="rng"><input type="range" id="f-p" min="12000" max="100000" step="1000" value="100000" aria-label="งบสูงสุด"><div class="v"><span>12,000</span><b id="f-pv">100,000</b></div></div>
+        <div class="fsub">จำนวนวัน</div>
+        <div class="chipset" id="f-d"><button data-v="0" class="on">ทั้งหมด</button><button data-v="4">4–5 วัน</button><button data-v="6">6–7 วัน</button><button data-v="8">8 วันขึ้นไป</button></div>
+        <div class="fsub">สายการบิน</div>
+        <div class="chipset" id="f-a"><button data-v="" class="on">ทั้งหมด</button><button data-v="fs">ฟูลเซอร์วิส</button><button data-v="lc">โลว์คอสต์</button></div>
+      </div>
+      <div class="help"><b>หาโปรแกรมไม่เจอ?</b>บอกประเทศ วันที่ และงบ ทีมขายช่วยหาให้ หรือจัดกรุ๊ปส่วนตัวตั้งแต่ 10 ท่าน<span class="tel">08x-xxx-xxxx</span><a href="#private" class="btn btn-gold" style="width:100%">ขอใบเสนอราคา</a></div>
+    </aside>
+    <div>
+      <div class="rhead"><div><p>พบ <b id="rc">0</b> โปรแกรม</p><div class="tags" id="atags"></div></div>
+        <select id="sort" aria-label="เรียงตาม"><option value="pop">เรียงตาม: ยอดนิยม</option><option value="lo">ราคาต่ำ → สูง</option><option value="hi">ราคาสูง → ต่ำ</option><option value="soon">ใกล้วันเดินทาง</option></select></div>
+      <div class="grid" id="grid"></div>
+      <div class="noresult" id="nores">ไม่พบโปรแกรมที่ตรงกับเงื่อนไข ลองเปลี่ยนเดือนหรือเพิ่มงบ หรือ <a href="#private" style="color:var(--gold);font-weight:700">ให้ทีมขายช่วยหา</a></div>
+      <div class="loadmore"><button class="btn btn-out" id="more">ดูโปรแกรมเพิ่มเติม</button></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- FESTIVAL -->
+<section class="sec fest" id="festival"><div class="wrap">
+  <div class="st"><div><h2>ทัวร์ตามวันหยุดเทศกาล</h2><p>วันหยุดยาวปี 2570 ที่นั่งเต็มเร็วที่สุด กดเพื่อดูโปรแกรมที่ออกเดินทางช่วงนั้น</p></div></div>
+  <div class="car">
+    <div class="carr"><button id="fp" aria-label="เลื่อนซ้าย"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></button><button id="fn" aria-label="เลื่อนขวา"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button></div>
+    <div class="track" id="track">
+      <button class="fc" data-m="1"><div class="im"><!-- pexels 39045643 --><img src="img/jp-otaru.jpg" alt="คลองหิมะในฮอกไกโด" loading="lazy"><span class="dt">20–21 ก.พ. 70</span></div><div class="tx"><b>วันมาฆบูชา</b><span>หิมะญี่ปุ่น · สกีเกาหลี</span></div></button>
+      <button class="fc" data-m="3"><div class="im"><!-- pexels 33368124 --><img src="img/jp-fuji.jpg" alt="ภูเขาไฟฟูจิกับซากุระ" loading="lazy"><span class="dt">13–16 เม.ย. 70</span></div><div class="tx"><b>สงกรานต์</b><span>ซากุระปลายฤดู · เกาหลีใต้</span></div></button>
+      <button class="fc" data-m="4"><div class="im"><!-- pexels 39014236 --><img src="img/cn-zjj.jpg" alt="เขาจางเจียเจี้ย" loading="lazy"><span class="dt">1–4 พ.ค. 70</span></div><div class="tx"><b>วันแรงงาน + ฉัตรมงคล</b><span>จีนอากาศดี · จางเจียเจี้ย</span></div></button>
+      <button class="fc" data-m="6"><div class="im"><!-- pexels 32514343 --><img src="img/eu-swiss.jpg" alt="หมู่บ้านในเทือกเขาแอลป์" loading="lazy"><span class="dt">24–28 ก.ค. 70</span></div><div class="tx"><b>อาสาฬหบูชา · เข้าพรรษา</b><span>ยุโรปหน้าร้อน</span></div></button>
+      <button class="fc" data-m="9"><div class="im"><!-- pexels 29589855 --><img src="img/kr-autumn.jpg" alt="ใบไม้เปลี่ยนสีในเกาหลี" loading="lazy"><span class="dt">13–23 ต.ค. 70</span></div><div class="tx"><b>วันปิยะ · ออกพรรษา</b><span>ใบไม้เปลี่ยนสีเกาหลี</span></div></button>
+      <button class="fc" data-m="11"><div class="im"><!-- pexels 35076911 --><img src="img/jp-kyoto.jpg" alt="ใบไม้แดงที่เกียวโต" loading="lazy"><span class="dt">5–10 ธ.ค. 70</span></div><div class="tx"><b>วันพ่อ + รัฐธรรมนูญ</b><span>ใบไม้แดงปลายฤดู</span></div></button>
+    </div>
+  </div>
+</div></section>
+
+<!-- MONTHLY -->
+<section class="sec monthly" id="monthly"><div class="wrap" style="position:relative">
+  <div class="st"><div><h2>ทัวร์แนะนำประจำเดือน</h2><p>คัดโปรแกรมที่คุ้มที่สุดของแต่ละเดือน ตามฤดูกาลของปลายทาง</p></div><div class="mtabs" id="mtabs"></div></div>
+  <div class="mgrid" id="mgrid"></div>
+</div></section>
+
+<!-- TRUST -->
+<section class="sec" id="trust"><div class="wrap">
+  <div class="trust rv-in">
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5" stroke-linecap="round"/></svg><span><b>ใบอนุญาตนำเที่ยว</b>ประเภทต่างประเทศ เลขที่ 11/xxxxx วางหลักประกันครบตามกฎหมาย</span></div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="9" cy="7" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 4a3 3 0 010 6M21 20c0-2.6-1.6-4.8-4-5.6"/></svg><span><b><span class="bc">48,000+</span> ลูกค้า</b>เดินทางกับเราตั้งแต่ปี 2552 กรุ๊ปละ 25–35 ท่าน</span></div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M4 4h16v12H8l-4 4z"/><path d="M8 9h8M8 12h5" stroke-linecap="round"/></svg><span><b>หัวหน้าทัวร์คนไทย</b>บินไป-กลับพร้อมกรุ๊ป ดูแลตั้งแต่สนามบินสุวรรณภูมิ</span></div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4" stroke-linecap="round"/></svg><span><b>มัดจำเริ่ม <span class="bc">10,000</span> บาท</b>ชำระส่วนที่เหลือ 30 วันก่อนเดินทาง ผ่อน 0% บัตรเครดิตได้</span></div>
+  </div>
+</div></section>
+
+<!-- PRIVATE -->
+<section class="sec" id="private" style="padding-top:0"><div class="wrap">
+  <div class="pg rv-in">
+    <div class="im"><!-- pexels 38305658 --><img src="img/wing.jpg" alt="ปีกเครื่องบินเหนือก้อนเมฆ" loading="lazy"></div>
+    <div class="tx">
+      <h2>รับจัด<span>กรุ๊ปส่วนตัว</span><br>ครอบครัว เพื่อน องค์กร</h2>
+      <ul>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg>ตั้งแต่ 10 ท่าน เลือกวันเองได้</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg>ปรับโปรแกรมและโรงแรมได้</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg>สัมมนา / ดูงาน / Incentive</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg>ใบเสนอราคาภายใน 24 ชม.</li>
+      </ul>
+      <div class="cta"><a href="#contact" class="btn btn-gold">ขอใบเสนอราคา</a><a href="#contact" class="btn btn-line">คุยทาง LINE</a></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- ARTICLES + REVIEWS -->
+<section class="sec" style="padding-top:10px"><div class="wrap two">
+  <div id="articles">
+    <div class="st"><div><h2>บทความและข่าวสารท่องเที่ยว</h2></div></div>
+    <article class="art rv-in"><!-- pexels 31658696 --><img src="img/jp-sakura.jpg" alt="ซากุระริมคลอง" loading="lazy"><div><h4>พยากรณ์ซากุระญี่ปุ่น 2570: บานช่วงไหน เมืองไหนไปทันสงกรานต์</h4><time>อัปเดต 18 ธ.ค. 2569</time><p>สรุปช่วงบานของโตเกียว เกียวโต และโทโฮคุ พร้อมรอบเดินทางที่ยังว่าง เหมาะกับใครอยากเห็นซากุระเต็มต้น</p></div></article>
+    <article class="art rv-in"><!-- pexels 33019230 --><img src="img/kr-palace.jpg" alt="พระราชวังในโซล" loading="lazy"><div><h4>เตรียมตัวเที่ยวเกาหลีหน้าหนาว: เสื้อผ้า K-ETA และของที่ต้องพก</h4><time>อัปเดต 10 ธ.ค. 2569</time><p>อุณหภูมิโซลเดือน ม.ค. ติดลบ 5–10 องศา แต่งตัวแบบเลเยอร์ยังไงให้เดินทั้งวันได้สบาย</p></div></article>
+    <article class="art rv-in"><!-- pexels 20079087 --><img src="img/eu-venice.jpg" alt="คลองในเวนิส" loading="lazy"><div><h4>ยื่นวีซ่าเชงเก้นด้วยตัวเองหรือให้ทัวร์ยื่น ต่างกันยังไง</h4><time>อัปเดต 2 ธ.ค. 2569</time><p>เอกสารที่ต้องใช้ ระยะเวลารอผล และค่าบริการยื่นวีซ่าของเรา 2,500 บาท สำหรับลูกค้าที่จองทัวร์ยุโรป</p></div></article>
+  </div>
+  <div id="reviews">
+    <div class="st"><div><h2>รีวิวจากลูกค้า</h2></div></div>
+    <div class="rvs">
+      <div class="score rv-in"><b>4.8</b><span>คะแนนเฉลี่ยจากแบบสอบถามหลังทริป<br>3,412 ความเห็น ปี 2569</span></div>
+      <div class="rv rv-in"><div class="stars">★★★★★</div><p>ไปฮอกไกโดกับคุณพ่อคุณแม่ หัวหน้าทัวร์ดูแลดีมาก รถรอทุกจุด ไม่ต้องลากกระเป๋าเอง</p><div class="who"><i>ป</i><span><b>คุณปุ้ม</b><span>PT-JP2703 · ก.พ. 2569</span></span></div></div>
+      <div class="rv rv-in"><div class="stars">★★★★★</div><p>จองผ่านเว็บ วางมัดจำแล้วมีคนโทรยืนยันภายในครึ่งชั่วโมง ส่งเอกสารเตรียมตัวทาง LINE ครบ</p><div class="who"><i>ต</i><span><b>คุณต้น</b><span>PT-KR2705 · ต.ค. 2569</span></span></div></div>
+    </div>
+  </div>
+</div></section>
+</main>
+
+<footer id="contact">
+  <div class="wrap ft-g">
+    <div>
+      <a href="#top" class="logo"><span class="mk" style="background:var(--gold)"><svg viewBox="0 0 40 40" fill="none"><path d="M4 24c8-1 14-5 20-12 2-2 6-4 10-3-2 3-5 5-8 7l-4 9-3 1 1-7c-5 3-10 5-16 5z" fill="#0E2747"/><path d="M6 31h28" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></span><span><b>ปีกทอง ฮอลิเดย์</b><small>PEEKTHONG HOLIDAYS</small></span></a>
+      <p style="margin-top:12px">บริษัททัวร์ต่างประเทศ จัดกรุ๊ปทัวร์ญี่ปุ่น เกาหลี จีน ไต้หวัน และยุโรป ออกเดินทางทุกสัปดาห์</p>
+      <span class="lic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg>ใบอนุญาตประกอบธุรกิจนำเที่ยว 11/xxxxx</span>
+    </div>
+    <div><h5>ทัวร์ต่างประเทศ</h5><a href="#programs" data-go="jp">ทัวร์ญี่ปุ่น</a><a href="#programs" data-go="kr">ทัวร์เกาหลี</a><a href="#programs" data-go="cn">ทัวร์จีน</a><a href="#programs" data-go="tw">ทัวร์ไต้หวัน</a><a href="#programs" data-go="eu">ทัวร์ยุโรป</a></div>
+    <div><h5>บริการ</h5><a href="#private">กรุ๊ปส่วนตัว / องค์กร</a><a href="#trust">ยื่นวีซ่า</a><a href="#festival">ทัวร์วันหยุดยาว</a><a href="#articles">บทความท่องเที่ยว</a></div>
+    <div><h5>ติดต่อเรา</h5><p>โทร 08x-xxx-xxxx<br>LINE: @peekthong (ตัวอย่าง)<br>จันทร์–เสาร์ 09:00–18:00</p><div class="pay"><span>โอนธนาคาร</span><span>พร้อมเพย์</span><span>บัตรเครดิต</span><span>ผ่อน 0%</span></div></div>
+  </div>
+  <div class="wrap copy"><span>© 2570 ปีกทอง ฮอลิเดย์ · ข้อมูลในเว็บนี้เป็นข้อมูลสมมติ</span><span>ราคาและรอบเดินทางเป็นตัวอย่างเพื่อแสดงระบบจอง</span></div>
+</footer>
+
+<div class="fab"><a href="#contact" class="l" aria-label="แชท LINE"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5s5.9-3.5 8.1-6C21.4 14.3 22 12.7 22 11c0-4.4-4.5-8-10-8z"/></svg></a><a href="#top" class="t" aria-label="กลับขึ้นด้านบน"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 15l6-6 6 6"/></svg></a></div>
+
+<!-- BOOKING MODAL -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="จองทัวร์">
+  <div class="mbox">
+    <button class="mx" id="mx" aria-label="ปิด">×</button>
+    <div class="mtop"><div class="im"><img id="m-img" src="" alt=""></div><div class="info"><span class="code" id="m-code"></span><h3 id="m-title"></h3><div class="hl" id="m-hl"></div><div class="days" id="m-days"></div></div></div>
+    <div class="steps" id="steps"><span class="on"><i>1</i>เลือกรอบเดินทาง</span><span><i>2</i>จำนวนผู้เดินทาง</span><span><i>3</i>ข้อมูลติดต่อ · มัดจำ</span></div>
+    <div class="mbody">
+      <div class="pane on" id="p1">
+        <table class="rounds"><thead><tr><th></th><th>วันเดินทาง</th><th class="hide-s">สายการบิน</th><th>ราคา/ท่าน</th><th>ที่นั่ง</th></tr></thead><tbody id="m-rounds"></tbody></table>
+        <p class="err" id="e1">กรุณาเลือกรอบเดินทาง</p>
+        <div class="mfoot"><span class="tot" id="t1">ยังไม่ได้เลือกรอบ</span><button class="btn btn-navy" id="n1">ถัดไป: จำนวนผู้เดินทาง</button></div>
+      </div>
+      <div class="pane" id="p2">
+        <div class="pax">
+          <div>
+            <div class="cnt-row"><span><b>ผู้ใหญ่</b><small>อายุ 12 ปีขึ้นไป</small></span><span class="stp" data-k="ad"><button type="button" data-d="-1">−</button><output>2</output><button type="button" data-d="1">+</button></span></div>
+            <div class="cnt-row"><span><b>เด็ก (มีเตียง)</b><small>อายุ 2–11 ปี ราคาเท่าผู้ใหญ่</small></span><span class="stp" data-k="ch"><button type="button" data-d="-1">−</button><output>0</output><button type="button" data-d="1">+</button></span></div>
+            <div class="cnt-row"><span><b>เด็ก (ไม่มีเตียง)</b><small>ลด 2,000 บาท/ท่าน</small></span><span class="stp" data-k="cn"><button type="button" data-d="-1">−</button><output>0</output><button type="button" data-d="1">+</button></span></div>
+            <label class="chk"><input type="checkbox" id="single"><span><b>พักเดี่ยว</b> (เพิ่ม <span id="sgl"></span> บาท/ท่าน)<br><small style="color:var(--muted)">สำหรับผู้เดินทางที่ต้องการห้องส่วนตัว 1 ท่าน</small></span></label>
+            <label class="chk"><input type="checkbox" id="visa"><span><b>ให้บริษัทยื่นวีซ่าให้</b> <span id="visa-t"></span></span></label>
+          </div>
+          <div class="sum" id="sum"></div>
+        </div>
+        <div class="mfoot"><button class="btn btn-out" id="b2">ย้อนกลับ</button><button class="btn btn-navy" id="n2">ถัดไป: ข้อมูลติดต่อ</button></div>
+      </div>
+      <div class="pane" id="p3">
+        <form class="cform" id="cform">
+          <label>ชื่อ-นามสกุล (ผู้ติดต่อหลัก)<input name="nm" required value="คุณวรรณา ใจดี"></label>
+          <label>เบอร์โทร<input name="tel" required value="08x-xxx-xxxx"></label>
+          <label>LINE ID<input name="line" value="wanna.trip"></label>
+          <label>อีเมล<input name="em" type="email" value="wanna@example.com"></label>
+          <label class="full">หมายเหตุ (อาหาร / ผู้สูงอายุ / ขอห้องติดกัน)<textarea name="nt" rows="2">ไม่ทานเนื้อวัว 1 ท่าน ขอห้องติดกันถ้าเป็นไปได้</textarea></label>
+          <div class="paym">
+            <label><input type="radio" name="pay" value="พร้อมเพย์ QR" checked><span>วางมัดจำผ่านพร้อมเพย์<small>สแกน QR ได้ทันที</small></span></label>
+            <label><input type="radio" name="pay" value="ให้เจ้าหน้าที่ติดต่อกลับ"><span>ให้เจ้าหน้าที่โทรกลับก่อน<small>ล็อกที่นั่งไว้ให้ 24 ชม.</small></span></label>
+          </div>
+          <label class="chk full" style="font-weight:400"><input type="checkbox" required checked><span>ยอมรับเงื่อนไขการจองและการยกเลิก (คืนมัดจำเต็มจำนวนหากยกเลิกก่อน 45 วัน)</span></label>
+        </form>
+        <div class="mfoot"><button class="btn btn-out" id="b3">ย้อนกลับ</button><span class="tot" id="t3"></span><button class="btn btn-red" id="n3">ยืนยันการจอง</button></div>
+      </div>
+      <div class="pane" id="p4">
+        <div class="done">
+          <div class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg></div>
+          <h4>ส่งคำขอจองแล้ว (ตัวอย่าง)</h4>
+          <p>หมายเลขการจอง <span class="ref" id="ref"></span></p>
+          <p style="color:var(--muted);font-size:14px">ไม่มีการส่งข้อมูลหรือตัดเงินจริง · ในระบบจริง ทีมขายจะโทรยืนยันที่นั่งภายใน 30 นาที</p>
+          <div class="qr" id="qr"><span class="qbox"></span><span><b>ชำระมัดจำ <span id="qamt"></span> บาท</b><br>สแกนพร้อมเพย์ในนาม บจก. ปีกทอง ฮอลิเดย์ (ตัวอย่าง) แล้วส่งสลิปใน LINE</span></div>
+          <div class="lmsg" id="lmsg"></div>
+          <button class="btn btn-navy" id="close2" style="margin-top:16px">กลับไปดูโปรแกรมอื่น</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const fmt=n=>n.toLocaleString('en-US');
+const TM=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+const TMF=['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
+const C={jp:{n:'ญี่ปุ่น',col:'#C8102E',img:'jp-pagoda',id:34580384},kr:{n:'เกาหลี',col:'#1F4E9C',img:'kr-palace',id:33019230},cn:{n:'จีน',col:'#B8312F',img:'cn-wall',id:5504688},tw:{n:'ไต้หวัน',col:'#2D7D6E',img:'tw-jiufen',id:7748454},eu:{n:'ยุโรป',col:'#5B4B8A',img:'eu-paris',id:31482953}};
+/* rounds: [day, month(0-11), price, seatsLeft]  seats per group 30 */
+const P=[
+ {code:'PT-JP2701',c:'jp',t:'ญี่ปุ่น โตเกียว ฟูจิ ซากุระริมทะเลสาบ ช้อปปิ้งชินจูกุ แช่ออนเซ็น',d:5,n:3,a:'fs',img:'jp-fuji',id:33368124,pop:98,hl:['พักออนเซ็น 1 คืน','บุฟเฟต์ขาปู','ชมซากุระ 3 จุด'],badge:'ขายดี',r:[[18,2,35900,6],[25,2,37900,3],[1,3,37900,11],[8,3,42900,0],[13,3,45900,4]],it:['กรุงเทพฯ – นาริตะ (บินกลางคืน)','วัดอาซากุสะ · ล่องเรือ · ทะเลสาบคาวากุจิโกะ พักออนเซ็น','ฟูจิชั้น 5 · หมู่บ้านโอชิโนะฮักไก · โตเกียว','อิสระช้อปปิ้งชินจูกุ / ซื้อทัวร์เสริมดิสนีย์','นาริตะ – กรุงเทพฯ']},
+ {code:'PT-JP2702',c:'jp',t:'ญี่ปุ่น โอซาก้า เกียวโต นารา ใบไม้แดง วัดน้ำใส ป่าไผ่อาราชิยาม่า',d:6,n:4,a:'fs',img:'jp-kyoto',id:35076911,pop:91,hl:['ใบไม้แดง 4 จุด','ชุดกิโมโน','พักโอซาก้า 3 คืน'],badge:'ใบไม้เปลี่ยนสี',r:[[11,10,39900,14],[18,10,41900,8],[25,10,41900,2],[2,11,39900,19],[5,11,44900,12]],it:['กรุงเทพฯ – คันไซ','นารา ให้อาหารกวาง · วัดโทไดจิ · โอซาก้า','เกียวโต วัดน้ำใส · ศาลเจ้าเสาแดง · ใส่กิโมโน','ป่าไผ่อาราชิยาม่า · ใบไม้แดงโทฟุคุจิ','อิสระโอซาก้า / ยูนิเวอร์แซล (ซื้อเพิ่ม)','คันไซ – กรุงเทพฯ']},
+ {code:'PT-JP2703',c:'jp',t:'ญี่ปุ่น ฮอกไกโด โอตารุ ซัปโปโร เทศกาลหิมะ ลานสกี บุฟเฟต์ขาปูยักษ์',d:6,n:4,a:'fs',img:'jp-otaru',id:39045643,pop:88,hl:['เทศกาลหิมะซัปโปโร','เล่นสกี','ขาปู 3 ชนิด'],badge:'หิมะ',r:[[14,0,46900,5],[28,0,46900,9],[4,1,52900,2],[18,1,49900,16],[25,1,46900,22]],it:['กรุงเทพฯ – ชิโตเสะ','โอตารุ คลองหิมะ · พิพิธภัณฑ์กล่องดนตรี','ลานสกี (รวมชุดและอุปกรณ์)','เทศกาลหิมะซัปโปโร · ช้อปปิ้งทานุกิโคจิ','หมู่บ้านไอนุ · บ่อน้ำร้อนโนโบริเบ็ตสึ','ชิโตเสะ – กรุงเทพฯ']},
+ {code:'PT-JP2704',c:'jp',t:'ญี่ปุ่น โอซาก้า เกียวโต โกเบ ราคาประหยัด บินตรงโลว์คอสต์',d:5,n:3,a:'lc',img:'jp-pagoda',id:34580384,pop:84,hl:['บินตรงโลว์คอสต์','น้ำหนักกระเป๋า 20 กก.','เนื้อโกเบมื้อพิเศษ'],r:[[20,0,24900,12],[10,1,26900,7],[12,4,24900,18],[16,5,23900,24]],it:['กรุงเทพฯ – คันไซ (บินเช้า)','เกียวโต วัดคินคาคุจิ · ศาลเจ้าเสาแดง','นารา · โกเบ ท่าเรือ · เนื้อโกเบ','อิสระโอซาก้า','คันไซ – กรุงเทพฯ']},
+ {code:'PT-KR2705',c:'kr',t:'เกาหลี โซล เกาะนามิ ใบไม้เปลี่ยนสี สวนสนุกเอเวอร์แลนด์ ใส่ฮันบก',d:5,n:3,a:'fs',img:'kr-autumn',id:29589855,pop:95,hl:['ใบไม้เปลี่ยนสี','เกาะนามิ','ใส่ฮันบกถ่ายรูป'],badge:'ขายดี',r:[[14,9,19900,4],[21,9,21900,0],[28,9,19900,10],[4,10,18900,17]],it:['กรุงเทพฯ – อินชอน (บินกลางคืน)','เกาะนามิ · สวนสนุกเอเวอร์แลนด์','พระราชวังเคียงบก ใส่ฮันบก · หมู่บ้านบุกชอน','ช้อปปิ้งเมียงดง · ทงแดมุน','อินชอน – กรุงเทพฯ']},
+ {code:'PT-KR2706',c:'kr',t:'เกาหลี โซล ลานสกี หมู่บ้านเกาหลีโบราณ เทศกาลตกปลาน้ำแข็ง',d:5,n:3,a:'lc',img:'kr-palace',id:33019230,pop:80,hl:['เล่นสกี 2 ชม.','ตกปลาน้ำแข็ง','บุฟเฟต์ปิ้งย่าง'],r:[[8,0,16900,9],[22,0,16900,14],[19,1,17900,6],[5,2,15900,25]],it:['กรุงเทพฯ – อินชอน','ลานสกี · เทศกาลตกปลาน้ำแข็ง','พระราชวังเคียงบก · พิพิธภัณฑ์พื้นบ้าน','ช้อปปิ้งเมียงดง · ดิวตี้ฟรี','อินชอน – กรุงเทพฯ']},
+ {code:'PT-KR2707',c:'kr',t:'เกาหลี โซล ปูซาน นั่งรถไฟความเร็วสูง หมู่บ้านคัมชอน ตลาดปลาจากัลชี',d:6,n:4,a:'fs',img:'kr-seoul',id:10264353,pop:77,hl:['รถไฟความเร็วสูง','ปูซาน 2 คืน','ชมเมืองยามค่ำ'],r:[[10,3,27900,8],[14,3,31900,3],[1,4,27900,20],[22,4,26900,26]],it:['กรุงเทพฯ – ปูซาน','หมู่บ้านคัมชอน · ตลาดปลาจากัลชี','ชายหาดแฮอุนแด · รถไฟสู่โซล','โซล หอคอยนัมซาน · ล่องแม่น้ำฮัน','ช้อปปิ้งฮงแด · ดิวตี้ฟรี','อินชอน – กรุงเทพฯ']},
+ {code:'PT-CN2708',c:'cn',t:'จีน ปักกิ่ง กำแพงเมืองจีน พระราชวังต้องห้าม หอฟ้าเทียนถาน เป็ดปักกิ่ง',d:5,n:3,a:'fs',img:'cn-wall',id:5504688,pop:86,hl:['กำแพงจีนด่านจวีหยงกวน','เป็ดปักกิ่ง','ไม่ลงร้านรัฐบาล'],r:[[22,3,18900,12],[1,4,21900,5],[16,8,18900,21],[7,9,19900,15]],it:['กรุงเทพฯ – ปักกิ่ง','จัตุรัสเทียนอันเหมิน · พระราชวังต้องห้าม','กำแพงเมืองจีน · ชมโชว์กายกรรม','หอฟ้าเทียนถาน · ถนนหวังฝูจิ่ง','ปักกิ่ง – กรุงเทพฯ']},
+ {code:'PT-CN2709',c:'cn',t:'จีน ฉางซา จางเจียเจี้ย เขาอวตาร สะพานแก้ว ประตูสวรรค์เทียนเหมินซาน',d:6,n:5,a:'fs',img:'cn-zjj',id:39014236,pop:93,hl:['เขาอวตาร','สะพานแก้ว','กระเช้ายาวที่สุด'],badge:'ที่นั่งใกล้เต็ม',r:[[11,2,23900,2],[1,4,26900,1],[13,4,23900,7],[3,5,22900,18]],it:['กรุงเทพฯ – ฉางซา','อุทยานจางเจียเจี้ย · เขาอวตาร','สะพานแก้ว · แกรนด์แคนยอน','ประตูสวรรค์เทียนเหมินซาน · กระเช้า','เมืองโบราณฟูหรงเจิ้น','ฉางซา – กรุงเทพฯ']},
+ {code:'PT-CN2710',c:'cn',t:'จีน เซี่ยงไฮ้ หังโจว ทะเลสาบซีหู เมืองน้ำอูเจิ้น หาดไว่ทาน',d:5,n:3,a:'lc',img:'cn-shanghai',id:37553914,pop:72,hl:['ล่องเรือซีหู','เมืองน้ำอูเจิ้น','ชมไฟหาดไว่ทาน'],r:[[15,0,15900,16],[12,2,15900,20],[7,4,16900,11],[10,8,14900,27]],it:['กรุงเทพฯ – เซี่ยงไฮ้','หังโจว ล่องเรือทะเลสาบซีหู · ไร่ชาหลงจิ่ง','เมืองน้ำอูเจิ้น','หาดไว่ทาน · ถนนนานกิง','เซี่ยงไฮ้ – กรุงเทพฯ']},
+ {code:'PT-TW2711',c:'tw',t:'ไต้หวัน ไทเป จิ่วเฟิ่น เย๋หลิ่ว ปล่อยโคมผิงซี ตึก 101',d:4,n:3,a:'lc',img:'tw-jiufen',id:7748454,pop:90,hl:['ปล่อยโคมผิงซี','หมู่บ้านจิ่วเฟิ่น','ตลาดกลางคืน'],badge:'ราคาดี',r:[[21,0,12900,10],[18,1,13900,4],[4,2,12900,19],[13,3,16900,0],[20,4,12900,23],[17,5,11900,28]],it:['กรุงเทพฯ – ไทเป · ตลาดกลางคืนซื่อหลิน','อุทยานเย๋หลิ่ว · ผิงซีปล่อยโคม · จิ่วเฟิ่น','อนุสรณ์เจียงไคเช็ก · ตึก 101 · ซีเหมินติง','ไทเป – กรุงเทพฯ']},
+ {code:'PT-TW2712',c:'tw',t:'ไต้หวัน ไทเป ไถจง ทะเลสาบสุริยันจันทรา อาลีซัน รถไฟโบราณ',d:5,n:4,a:'fs',img:'tw-temple',id:924012,pop:74,hl:['ล่องเรือสุริยันจันทรา','รถไฟอาลีซัน','ชาอูหลง'],r:[[10,2,17900,13],[14,3,21900,6],[2,9,17900,21],[6,10,18900,17]],it:['กรุงเทพฯ – ไทเป','ไถจง · ทะเลสาบสุริยันจันทรา · วัดเหวินอู่','อาลีซัน · รถไฟโบราณ · ไร่ชา','ไทเป · ตึก 101 · ซีเหมินติง','ไทเป – กรุงเทพฯ']},
+ {code:'PT-EU2713',c:'eu',t:'สวิตเซอร์แลนด์ ยอดเขาจุงเฟรา ลูเซิร์น อินเทอร์ลาเคน รถไฟชมวิว',d:8,n:5,a:'fs',img:'eu-swiss',id:32514343,pop:82,hl:['ยอดเขาจุงเฟรา','รถไฟชมวิว','พักบนเขา 1 คืน'],r:[[5,5,89900,11],[24,6,95900,4],[11,8,89900,15],[9,9,92900,18]],it:['กรุงเทพฯ – ซูริก (บินกลางคืน)','ซูริก · ลูเซิร์น สะพานไม้ชาเปล','อินเทอร์ลาเคน · พักบนเขา','ยอดเขาจุงเฟรา','กรินเดลวาลด์ · เซอร์แมท','รถไฟชมวิวกลาเซียร์ · เจนีวา','อิสระช้อปปิ้ง · เดินทางกลับ','ถึงกรุงเทพฯ']},
+ {code:'PT-EU2714',c:'eu',t:'ยุโรป ฝรั่งเศส สวิส อิตาลี ปารีส เวนิส มิลาน 3 ประเทศ',d:10,n:7,a:'fs',img:'eu-venice',id:20079087,pop:79,hl:['3 ประเทศ','ล่องเรือกอนโดลา','ขึ้นหอไอเฟล'],badge:'โปรจองก่อน',r:[[1,4,99900,9],[22,4,104900,3],[2,9,99900,16],[16,9,99900,22]],it:['กรุงเทพฯ – ปารีส','ปารีส หอไอเฟล · ล่องเรือแม่น้ำแซน','พระราชวังแวร์ซาย · ช้อปปิ้ง','รถไฟความเร็วสูงสู่สวิส','ลูเซิร์น · ยอดเขาทิตลิส','ข้ามสู่อิตาลี · มิลาน','เวนิส ล่องเรือกอนโดลา','ฟลอเรนซ์ · ปิซา','โรม · เดินทางกลับ','ถึงกรุงเทพฯ']}
+];
+const dep=d=>d.c==='eu'?20000:10000, sglAdd=d=>d.c==='eu'?14000:d.c==='jp'?7500:4500;
+const fromPrice=p=>Math.min(...p.r.filter(x=>x[3]>0).map(x=>x[2]).concat(p.r.map(x=>x[2])));
+function rng(p,x){const s=new Date(2027,x[1],x[0]),e=new Date(2027,x[1],x[0]+p.d-1);return s.getMonth()===e.getMonth()?`${s.getDate()}–${e.getDate()} ${TM[s.getMonth()]} 70`:`${s.getDate()} ${TM[s.getMonth()]} – ${e.getDate()} ${TM[e.getMonth()]} 70`}
+function period(p){const ms=p.r.map(x=>x[1]);const a=Math.min(...ms),b=Math.max(...ms);return a===b?`${TMF[a]} 2570`:`${TM[a]} – ${TM[b]} 2570`}
+const IC={tag:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/></svg>',clock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',cal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',plane:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 15.5v-2l-8-5V3.5a1.5 1.5 0 00-3 0V8.5l-8 5v2l8-2.5V18l-2 1.5V21l3.5-1 3.5 1v-1.5L13 18v-5z"/></svg>',star:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l2.7 5.5 6 .9-4.4 4.2 1 6L12 16.8 6.7 19.6l1-6L3.3 9.4l6-.9z"/></svg>'};
+function card(p){const lo=p.r.some(x=>x[3]>0&&x[3]<=4);const fp=fromPrice(p);
+ return `<article class="card rv-in" data-code="${p.code}"><div class="ph" data-open><!-- pexels ${p.id} --><img src="img/${p.img}.jpg" alt="${p.t}" loading="lazy"><span class="ctag" style="background:${C[p.c].col}">${C[p.c].n}</span><span class="dur">${p.d}D${p.n}N</span>${p.badge?`<span class="badge${p.badge==='ราคาดี'||p.badge==='โปรจองก่อน'?' g':''}">${p.badge}</span>`:''}</div>
+ <div class="bd"><h3 data-open>${p.t}</h3><div class="mt"><span>${IC.tag}${p.code}</span><span>${IC.clock}${p.d} วัน ${p.n} คืน</span><span>${IC.cal}${period(p)} · ${p.r.length} รอบ</span></div></div>
+ <div class="ft"><span class="air"><b>${IC.plane}${p.a==='fs'?'ฟูลเซอร์วิส':'โลว์คอสต์'}</b>${p.a==='fs'?'รวมอาหารบนเครื่อง':'รวมกระเป๋า 20 กก.'}${lo?'<span style="color:var(--red);font-weight:700;margin-top:3px">เหลือไม่กี่ที่</span>':''}</span><span class="pr"><small>เริ่มต้น</small><b>${fmt(fp)}</b><span>บาท/ท่าน</span></span></div>
+ <div class="act"><button data-open>รายละเอียด</button><button data-book>เลือกรอบ · จอง</button></div></article>`}
+
+/* header */
+const mn=$('#mnav');addEventListener('scroll',()=>mn.classList.toggle('s',scrollY>200),{passive:true});
+const dr=$('#dr');$('#bg').onclick=()=>dr.classList.add('open');dr.onclick=e=>{if(e.target===dr||e.target.closest('.x')||e.target.closest('a'))dr.classList.remove('open')};
+
+/* hero */
+const H=[0,8,12,4].map(i=>P[i]);
+$('#hs').innerHTML=H.map((p,k)=>`<div class="hsl${k?'':' on'}"><div class="bgimg"><!-- pexels ${p.id} --><img src="img/${p.img}.jpg" alt="" ${k?'loading="lazy"':''}></div><div class="tx"><span class="cty">ทัวร์${C[p.c].n} · ${p.d} วัน ${p.n} คืน</span><h2>${p.t.split(' ').slice(1,3).join(' ')}<small>${p.t.split(' ').slice(3,7).join(' ')}</small></h2><ul>${p.hl.map(h=>`<li><span class="ic">${IC.star}</span>${h}</li>`).join('')}<li><span class="ic">${IC.plane}</span>สายการบิน${p.a==='fs'?'ฟูลเซอร์วิส':'โลว์คอสต์'} บินตรงจากสุวรรณภูมิ</li></ul></div>
+<div class="price-tag"><small>ราคาเริ่มต้น</small><b>${fmt(fromPrice(p))}.-</b><span>เดินทาง ${period(p)}</span><button class="go" data-hbook="${p.code}">ดูรอบเดินทาง</button></div>
+<div class="hbar"><div class="wrap"><span>${IC.plane}${p.a==='fs'?'ฟูลเซอร์วิส':'โลว์คอสต์'}</span><span>${IC.cal}${p.d} วัน ${p.n} คืน</span><span>${IC.star}${p.hl[0]}</span><span>${IC.star}${p.hl[1]}</span><span class="code">${p.code}</span></div></div></div>`).join('');
+$('#hd').innerHTML=H.map((_,k)=>`<button class="${k?'':'on'}" aria-label="สไลด์ ${k+1}"></button>`).join('');
+let hi=0,ht;const hsl=$$('.hsl'),hds=$$('#hd button');
+function hgo(i){hi=(i+H.length)%H.length;hsl.forEach((s,k)=>s.classList.toggle('on',k===hi));hds.forEach((s,k)=>s.classList.toggle('on',k===hi))}
+function hauto(){clearInterval(ht);ht=setInterval(()=>hgo(hi+1),6000)}
+$('#hn').onclick=()=>{hgo(hi+1);hauto()};$('#hp').onclick=()=>{hgo(hi-1);hauto()};hds.forEach((b,k)=>b.onclick=()=>{hgo(k);hauto()});hauto();
+$$('[data-hbook]').forEach(b=>b.onclick=()=>openM(b.dataset.hbook,true));
+
+/* filters state */
+const F={c:new Set(),m:-1,p:100000,d:0,a:'',k:'',sort:'pop',lim:9};
+const mopts='<option value="-1">ทุกเดือน</option>'+TMF.map((m,i)=>`<option value="${i}">${m} 2570</option>`).join('');
+$('#s-m').innerHTML=mopts;$('#f-m').innerHTML=mopts;
+$('#f-c').innerHTML=Object.entries(C).map(([k,v])=>`<label><input type="checkbox" value="${k}"><span class="dot" style="background:${v.col}"></span>ทัวร์${v.n}<span class="cnt">${P.filter(p=>p.c===k).length}</span></label>`).join('');
+$('#ctys').innerHTML=`<button class="cty-c all on" data-c=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><b>ทุกประเทศ</b><span>${P.length} โปรแกรม</span></button>`+Object.entries(C).map(([k,v])=>`<button class="cty-c" data-c="${k}"><!-- pexels ${v.id} --><img src="img/${v.img}.jpg" alt="" loading="lazy"><b>ทัวร์${v.n}</b><span>${P.filter(p=>p.c===k).length} โปรแกรม · เริ่ม ${fmt(Math.min(...P.filter(p=>p.c===k).map(fromPrice)))}</span></button>`).join('');
+function setCountry(c){F.c=new Set(c?[c]:[]);sync();render()}
+function sync(){
+ $$('#f-c input').forEach(i=>i.checked=F.c.has(i.value));
+ $$('.cty-c').forEach(b=>b.classList.toggle('on',F.c.size===1?F.c.has(b.dataset.c):(F.c.size===0&&b.dataset.c==='')));
+ $('#f-m').value=F.m;$('#s-m').value=F.m;$('#s-c').value=F.c.size===1?[...F.c][0]:'';
+ $('#f-p').value=F.p;$('#f-pv').textContent=fmt(+F.p);
+ $$('#f-d button').forEach(b=>b.classList.toggle('on',+b.dataset.v===F.d));$$('#f-a button').forEach(b=>b.classList.toggle('on',b.dataset.v===F.a));
+}
+function match(p){
+ if(F.c.size&&!F.c.has(p.c))return false;
+ if(F.m>-1&&!p.r.some(x=>x[1]===F.m))return false;
+ if(fromPrice(p)>F.p)return false;
+ if(F.d===4&&!(p.d<=5))return false;if(F.d===6&&!(p.d>=6&&p.d<=7))return false;if(F.d===8&&p.d<8)return false;
+ if(F.a&&p.a!==F.a)return false;
+ if(F.k){const s=(p.t+' '+p.code+' '+p.hl.join(' ')+' '+C[p.c].n+' '+(p.badge||'')).toLowerCase();if(!F.k.toLowerCase().split(/\s+/).some(w=>s.includes(w)))return false}
+ return true}
+function render(){
+ let L=P.filter(match);
+ const soon=p=>Math.min(...p.r.map(x=>x[1]*40+x[0]));
+ L.sort(F.sort==='lo'?(a,b)=>fromPrice(a)-fromPrice(b):F.sort==='hi'?(a,b)=>fromPrice(b)-fromPrice(a):F.sort==='soon'?(a,b)=>soon(a)-soon(b):(a,b)=>b.pop-a.pop);
+ $('#rc').textContent=L.length;
+ $('#grid').innerHTML=L.slice(0,F.lim).map(card).join('');
+ $('#nores').style.display=L.length?'none':'block';
+ $('#more').style.display=L.length>F.lim?'':'none';
+ const t=[];F.c.forEach(c=>t.push('ทัวร์'+C[c].n));if(F.m>-1)t.push(TMF[F.m]);if(F.p<100000)t.push('ไม่เกิน '+fmt(+F.p));if(F.d)t.push({4:'4–5 วัน',6:'6–7 วัน',8:'8 วัน+'}[F.d]);if(F.a)t.push(F.a==='fs'?'ฟูลเซอร์วิส':'โลว์คอสต์');if(F.k)t.push('"'+F.k+'"');
+ $('#atags').innerHTML=t.map(x=>`<span>${x}</span>`).join('');
+ bindCards($('#grid'));
+ $$('#grid .rv-in').forEach(el=>io.observe(el));
+}
+function bindCards(root){root.querySelectorAll('.card').forEach(c=>{c.querySelectorAll('[data-open]').forEach(e=>e.onclick=()=>openM(c.dataset.code,false));c.querySelector('[data-book]').onclick=()=>openM(c.dataset.code,true)})}
+$$('#f-c input').forEach(i=>i.onchange=()=>{i.checked?F.c.add(i.value):F.c.delete(i.value);F.lim=9;sync();render()});
+$('#f-m').onchange=e=>{F.m=+e.target.value;sync();render()};
+$('#f-p').oninput=e=>{F.p=+e.target.value;$('#f-pv').textContent=fmt(F.p);render()};
+$$('#f-d button').forEach(b=>b.onclick=()=>{F.d=+b.dataset.v;sync();render()});
+$$('#f-a button').forEach(b=>b.onclick=()=>{F.a=b.dataset.v;sync();render()});
+$('#sort').onchange=e=>{F.sort=e.target.value;render()};
+$('#more').onclick=()=>{F.lim+=6;render()};
+$('#clr').onclick=()=>{Object.assign(F,{c:new Set(),m:-1,p:100000,d:0,a:'',k:''});$('#s-k').value='';$('#s-b').value='999999';sync();render()};
+$$('.cty-c').forEach(b=>b.onclick=()=>{setCountry(b.dataset.c);$('#programs').scrollIntoView()});
+$$('[data-go]').forEach(a=>a.addEventListener('click',()=>setCountry(a.dataset.go)));
+$('#sform').onsubmit=e=>{e.preventDefault();const c=$('#s-c').value;F.c=new Set(c?[c]:[]);F.m=+$('#s-m').value;F.p=Math.min(100000,+$('#s-b').value);F.k=$('#s-k').value.trim();F.lim=9;sync();render();$('#programs').scrollIntoView()};
+$('#ffbtn').onclick=()=>$('#filters').classList.toggle('open');
+
+/* festival carousel */
+const tr=$('#track');$('#fn').onclick=()=>tr.scrollBy({left:tr.clientWidth*.8,behavior:'smooth'});$('#fp').onclick=()=>tr.scrollBy({left:-tr.clientWidth*.8,behavior:'smooth'});
+$$('.fc').forEach(f=>f.onclick=()=>{F.c=new Set();F.m=+f.dataset.m;F.k='';sync();render();$('#programs').scrollIntoView()});
+
+/* monthly */
+const MM=[0,1,2,3,4,9,10];
+$('#mtabs').innerHTML=MM.map((m,i)=>`<button class="${i?'':'on'}" data-m="${m}">${TM[m]}</button>`).join('');
+function monthly(m){const L=P.filter(p=>p.r.some(x=>x[1]===m&&x[3]>0)).sort((a,b)=>b.pop-a.pop).slice(0,4);$('#mgrid').innerHTML=L.map(card).join('');bindCards($('#mgrid'));$$('#mgrid .rv-in').forEach(el=>el.classList.add('in'))}
+$$('#mtabs button').forEach(b=>b.onclick=()=>{$$('#mtabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');monthly(+b.dataset.m)});
+
+/* booking modal */
+const B={p:null,r:-1,ad:2,ch:0,cn:0,single:false,visa:false};
+const modal=$('#modal');
+function step(n){$$('.pane').forEach((p,i)=>p.classList.toggle('on',i===n-1));$$('#steps span').forEach((s,i)=>{s.classList.toggle('on',i===n-1||(n===4&&i===2));s.classList.toggle('done',i<n-1)});$('.mbox').scrollTop=n===1?0:$('#steps').offsetTop-10}
+function openM(code,toRounds){const p=P.find(x=>x.code===code);B.p=p;B.r=-1;B.ad=2;B.ch=0;B.cn=0;B.single=false;B.visa=false;
+ $('#m-img').src='img/'+p.img+'.jpg';$('#m-img').alt=p.t;$('#m-code').textContent=p.code+' · ทัวร์'+C[p.c].n;$('#m-title').textContent=p.t;
+ $('#m-hl').innerHTML=[`${IC.clock}${p.d} วัน ${p.n} คืน`,`${IC.plane}${p.a==='fs'?'ฟูลเซอร์วิส':'โลว์คอสต์'}`].concat(p.hl.map(h=>IC.star+h)).map(h=>`<span>${h}</span>`).join('');
+ $('#m-days').innerHTML=p.it.map((t,i)=>`<span><b>วันที่ ${i+1}</b>${t}</span>`).join('');
+ $('#m-rounds').innerHTML=p.r.map((x,i)=>{const full=x[3]===0,low=x[3]>0&&x[3]<=4;return `<tr class="r${full?' full':''}" data-i="${i}"><td><input type="radio" name="rd" ${full?'disabled':''} aria-label="เลือกรอบ ${rng(p,x)}"></td><td><b>${rng(p,x)}</b>${[3].includes(x[1])&&x[0]>=8&&x[0]<=13?'<br><small style="color:var(--red);font-weight:600">ช่วงสงกรานต์</small>':''}</td><td class="hide-s">${p.a==='fs'?'ฟูลเซอร์วิส':'โลว์คอสต์'}</td><td class="p">${fmt(x[2])}</td><td><span class="seat ${full?'full':low?'low':'ok'}">${full?'เต็ม · รอคิว':low?'เหลือ '+x[3]+' ที่':'ว่าง '+x[3]+' ที่'}</span><div class="bar"><i style="width:${(30-x[3])/30*100}%"></i></div></td></tr>`}).join('');
+ $$('#m-rounds tr.r:not(.full)').forEach(tr=>tr.onclick=()=>{B.r=+tr.dataset.i;$$('#m-rounds tr').forEach(t=>t.classList.toggle('sel',t===tr));tr.querySelector('input').checked=true;$('#e1').style.display='none';$('#t1').innerHTML=`รอบ ${rng(p,p.r[B.r])} · <b>${fmt(p.r[B.r][2])}</b> บาท/ท่าน`});
+ $('#t1').textContent='ยังไม่ได้เลือกรอบ';$('#e1').style.display='none';
+ $('#sgl').textContent=fmt(sglAdd(p));$('#single').checked=false;$('#visa').checked=false;
+ $('#visa').closest('label').style.display=p.c==='eu'||p.c==='cn'?'':'none';$('#visa-t').textContent=p.c==='eu'?'(วีซ่าเชงเก้น 2,500 บาท/ท่าน)':'(วีซ่าจีน 1,800 บาท/ท่าน)';
+ $$('.stp').forEach(s=>s.querySelector('output').textContent=B[s.dataset.k]);
+ step(1);modal.classList.add('open');document.body.style.overflow='hidden';
+ if(toRounds)setTimeout(()=>{$('.mbox').scrollTop=$('#steps').offsetTop-10},60)}
+function closeM(){modal.classList.remove('open');document.body.style.overflow=''}
+$('#mx').onclick=closeM;$('#close2').onclick=closeM;modal.onclick=e=>{if(e.target===modal)closeM()};addEventListener('keydown',e=>{if(e.key==='Escape')closeM()});
+function calc(){const p=B.p,x=p.r[B.r],pax=B.ad+B.ch+B.cn;const visaFee=p.c==='eu'?2500:1800;
+ const lines=[[`ผู้ใหญ่ ${B.ad} × ${fmt(x[2])}`,B.ad*x[2]]];if(B.ch)lines.push([`เด็กมีเตียง ${B.ch} × ${fmt(x[2])}`,B.ch*x[2]]);if(B.cn)lines.push([`เด็กไม่มีเตียง ${B.cn} × ${fmt(x[2]-2000)}`,B.cn*(x[2]-2000)]);
+ if(B.single)lines.push(['พักเดี่ยว 1 ท่าน',sglAdd(p)]);if(B.visa)lines.push([`ค่าบริการวีซ่า ${pax} × ${fmt(visaFee)}`,pax*visaFee]);
+ const tot=lines.reduce((s,l)=>s+l[1],0),d=dep(p)*pax;return {lines,tot,d,pax}}
+function sum(){const k=calc();$$('.stp').forEach(s=>{const v=B[s.dataset.k];s.querySelector('output').textContent=v;s.querySelector('[data-d="-1"]').disabled=s.dataset.k==='ad'?v<=1:v<=0;s.querySelector('[data-d="1"]').disabled=k.pax>=Math.min(9,B.p.r[B.r][3])});
+ $('#sum').innerHTML=`<b style="color:var(--navy)">สรุปราคา · ${rng(B.p,B.p.r[B.r])}</b>`+k.lines.map(l=>`<div class="l"><span>${l[0]}</span><span>${fmt(l[1])}</span></div>`).join('')+`<div class="l t"><span>รวมทั้งหมด (${k.pax} ท่าน)</span><span>${fmt(k.tot)} บาท</span></div><div class="l d"><span>มัดจำวันนี้<br><small style="font-weight:400;color:var(--muted)">${fmt(dep(B.p))} บาท × ${k.pax} ท่าน</small></span><b>${fmt(k.d)}</b></div><p class="note">ส่วนที่เหลือ ${fmt(k.tot-k.d)} บาท ชำระภายใน 30 วันก่อนเดินทาง · ราคารวมภาษีน้ำมันและประกันการเดินทาง ไม่รวมทิปไกด์และคนขับ</p>`;
+ $('#t3').innerHTML=`มัดจำ <b>${fmt(k.d)}</b> บาท`}
+$$('.stp button').forEach(b=>b.onclick=()=>{const k=b.parentElement.dataset.k;B[k]=Math.max(k==='ad'?1:0,B[k]+ +b.dataset.d);sum()});
+$('#single').onchange=e=>{B.single=e.target.checked;sum()};$('#visa').onchange=e=>{B.visa=e.target.checked;sum()};
+$('#n1').onclick=()=>{if(B.r<0){$('#e1').style.display='block';return}const lim=Math.min(9,B.p.r[B.r][3]);while(B.ad+B.ch+B.cn>lim){if(B.cn)B.cn--;else if(B.ch)B.ch--;else B.ad--}sum();step(2)};
+$('#b2').onclick=()=>step(1);$('#n2').onclick=()=>{sum();step(3)};$('#b3').onclick=()=>step(2);
+$('#n3').onclick=()=>{const f=$('#cform');if(!f.reportValidity())return;const fd=new FormData(f),k=calc(),p=B.p;const ref='PT'+String(Math.floor(100000+Math.random()*899999));
+ $('#ref').textContent=ref;$('#qamt').textContent=fmt(k.d);$('#qr').classList.toggle('show',fd.get('pay')==='พร้อมเพย์ QR');
+ $('#lmsg').textContent=`จองใหม่ ${ref}\n${p.code} ${p.t.split(' ').slice(0,4).join(' ')}\nรอบ: ${rng(p,p.r[B.r])}\nผู้เดินทาง: ผู้ใหญ่ ${B.ad}${B.ch?` · เด็กมีเตียง ${B.ch}`:''}${B.cn?` · เด็กไม่มีเตียง ${B.cn}`:''}${B.single?' · พักเดี่ยว 1':''}\nยอดรวม: ${fmt(k.tot)} บาท\nมัดจำ: ${fmt(k.d)} บาท (${fd.get('pay')})\nผู้ติดต่อ: ${fd.get('nm')} · ${fd.get('tel')} · LINE ${fd.get('line')||'-'}\nหมายเหตุ: ${fd.get('nt')||'-'}\nที่นั่งคงเหลือรอบนี้: ${p.r[B.r][3]-k.pax} ที่`;
+ step(4)};
+
+/* reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:0,rootMargin:'0px 0px -5% 0px'});
+sync();render();monthly(0);
+$$('.rv-in').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

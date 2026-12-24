@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>บ้านแดด โซลาร์ — ติดตั้งโซลาร์เซลล์บ้านและโรงงาน นัดสำรวจหน้างานฟรี</title>
+<meta name="description" content="ติดตั้งโซลาร์รูฟท็อปบ้าน ร้านค้า โรงงาน คำนวณค่าไฟที่ประหยัดได้ทันที นัดวิศวกรสำรวจหน้างานฟรี">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0B2545;--navy2:#13335C;--sky:#EAF3FA;--sky2:#D6E8F6;--sun:#FFC229;--sun-d:#E9A800;--blue:#1B5FD1;--ink:#0B1B2E;--ink2:#41526A;--mute:#7586A0;--line:#DCE6F0;--green:#1F9D61;--r:26px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Anuphan',sans-serif;color:var(--ink);background:#fff;line-height:1.6;-webkit-font-smoothing:antialiased}
+.n{font-family:'Space Grotesk','Anuphan',sans-serif;letter-spacing:-.01em}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.wrap{max-width:1260px;margin:0 auto;padding:0 28px}
+.demo{position:relative;z-index:70;background:#081A31;color:#C2CFDF;font-size:13px;text-align:center;padding:6px 16px;height:32px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.demo b{color:#fff;font-weight:600}
+/* top bar + header */
+.top{background:var(--sky);font-size:13.5px;color:var(--ink2)}
+.top .wrap{display:flex;justify-content:space-between;gap:20px;height:38px;align-items:center}
+.top span{display:inline-flex;align-items:center;gap:6px}
+.top svg{width:15px;height:15px;color:var(--blue)}
+.hd{position:sticky;top:0;z-index:60;background:#fff;border-bottom:1px solid var(--line)}
+.hd .wrap{display:flex;align-items:center;gap:30px;height:76px}
+.logo{display:flex;align-items:center;gap:11px}
+.logo svg{width:42px;height:42px}
+.logo b{display:block;font-size:20px;font-weight:700;color:var(--navy);line-height:1.1}
+.logo small{display:block;font-family:'Space Grotesk';font-size:11px;letter-spacing:.16em;color:var(--mute);font-weight:600}
+.nav{display:flex;gap:26px;font-size:15.5px;font-weight:500;color:var(--ink2);margin-left:auto}
+.nav a:hover{color:var(--blue)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:50px;padding:0 24px;border-radius:14px;font-weight:600;font-size:15.5px;transition:background .2s,transform .2s;white-space:nowrap}
+.btn svg{width:18px;height:18px}
+.btn-sun{background:var(--sun);color:var(--navy)}.btn-sun:hover{background:var(--sun-d)}
+.btn-navy{background:var(--navy);color:#fff}.btn-navy:hover{background:var(--navy2)}
+.btn-line{border:1.5px solid rgba(255,255,255,.5);color:#fff}.btn-line:hover{background:rgba(255,255,255,.1)}
+.btn-ol{border:1.5px solid var(--navy);color:var(--navy)}.btn-ol:hover{background:var(--navy);color:#fff}
+.burger{display:none;width:46px;height:46px;border-radius:12px;background:var(--sky);align-items:center;justify-content:center;margin-left:auto}
+.burger svg{width:22px;height:22px}
+.mnav{display:none}
+/* hero */
+.hero{padding:26px 0 0;background:linear-gradient(180deg,#fff 0,#fff 60%,var(--sky) 60%)}
+.hero-g{display:grid;grid-template-columns:1fr 1.15fr;gap:20px;min-height:560px}
+.hero-l{background:var(--navy);border-radius:32px;color:#fff;padding:56px 50px 130px;position:relative;overflow:hidden}
+.hero-l:before{content:"";position:absolute;right:-90px;top:-90px;width:260px;height:260px;border-radius:50%;background:var(--sun);opacity:.95}
+.hero-l:after{content:"";position:absolute;right:-90px;top:-90px;width:260px;height:260px;border-radius:50%;box-shadow:0 0 0 34px rgba(255,194,41,.16),0 0 0 70px rgba(255,194,41,.07)}
+.tagline{position:relative;z-index:1;display:inline-flex;gap:8px;align-items:center;font-size:13.5px;color:#BFD0E6;background:rgba(255,255,255,.08);padding:6px 14px;border-radius:999px}
+.tagline b{color:var(--sun);font-weight:600}
+.hero h1{position:relative;z-index:1;font-size:54px;font-weight:700;line-height:1.16;margin:22px 0 18px;letter-spacing:-.01em}
+.hero h1 span{color:var(--sun)}
+.hero-l p{position:relative;z-index:1;color:#C6D3E3;font-size:17.5px;max-width:470px}
+.hero-l .cta{position:relative;z-index:1;display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
+.hero-r{border-radius:32px;overflow:hidden;position:relative}
+.hero-r img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:40% 50%}
+.live{position:absolute;right:20px;top:20px;background:#fff;border-radius:18px;padding:14px 16px;min-width:220px;box-shadow:0 20px 40px -20px rgba(11,37,69,.45)}
+.live small{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--mute)}
+.live small i{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px rgba(31,157,97,.18)}
+.live b{display:block;font-family:'Space Grotesk';font-size:28px;color:var(--navy);line-height:1.2;margin-top:4px}
+.live span{font-size:12.5px;color:var(--ink2)}
+.hero-r .cap{position:absolute;left:20px;bottom:150px;background:rgba(11,37,69,.78);color:#fff;font-size:13px;padding:6px 14px;border-radius:999px}
+/* calculator */
+.calc{position:relative;z-index:5;margin-top:-104px;background:var(--sun);border-radius:28px;padding:30px 34px;display:grid;grid-template-columns:1.05fr 1fr;gap:34px;box-shadow:0 30px 60px -34px rgba(11,37,69,.5)}
+.calc h2{font-size:24px;font-weight:700;color:var(--navy);display:flex;align-items:center;gap:10px}
+.calc h2 svg{width:28px;height:28px}
+.calc .sub{font-size:14.5px;color:#5B4700;margin:4px 0 18px}
+.fld{margin-top:16px}
+.fld label{display:flex;justify-content:space-between;align-items:baseline;font-weight:600;font-size:14.5px;color:var(--navy)}
+.fld label output{font-family:'Space Grotesk';font-size:22px}
+input[type=range]{width:100%;margin-top:8px;-webkit-appearance:none;appearance:none;height:8px;border-radius:9px;background:linear-gradient(90deg,var(--navy) var(--p,30%),rgba(11,37,69,.18) var(--p,30%));outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:#fff;border:6px solid var(--navy);cursor:pointer}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#fff;border:6px solid var(--navy);cursor:pointer}
+.scale{display:flex;justify-content:space-between;font-size:12px;color:#6B5500;margin-top:4px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:rgba(11,37,69,.1);padding:5px;border-radius:14px;margin-top:8px}
+.seg button{height:42px;border-radius:10px;font-weight:600;font-size:14.5px;color:var(--navy)}
+.seg button.on{background:var(--navy);color:#fff}
+.res{background:var(--navy);color:#fff;border-radius:22px;padding:24px;display:grid;grid-template-columns:1fr 1fr;gap:16px 20px;align-content:start}
+.res .main{grid-column:1/-1;border-bottom:1px solid rgba(255,255,255,.14);padding-bottom:16px}
+.res small{font-size:13px;color:#9FB3CC;display:block}
+.res .main b{font-family:'Space Grotesk';font-size:48px;color:var(--sun);line-height:1.05;display:block}
+.res .main em{font-style:normal;font-size:14px;color:#C6D3E3}
+.res div b{font-family:'Space Grotesk';font-size:22px;font-weight:600}
+.res .btn{grid-column:1/-1;margin-top:4px}
+.res .fine{grid-column:1/-1;font-size:11.5px;color:#7F95B2;line-height:1.5}
+/* trust */
+.trust{background:var(--sky);padding:60px 0 70px}
+.tr-g{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--sky2)}
+.tr-g div{padding:26px 22px 0;border-right:1px solid var(--sky2)}
+.tr-g div:last-child{border:0}
+.tr-g b{display:block;font-family:'Space Grotesk';font-size:42px;font-weight:700;color:var(--navy);line-height:1.1}
+.tr-g b small{font-size:20px}
+.tr-g span{font-size:14.5px;color:var(--ink2)}
+/* section heads */
+section{padding:100px 0}
+.eb{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--blue)}
+.eb:before{content:"";width:22px;height:3px;border-radius:3px;background:var(--sun)}
+.sh{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:42px;flex-wrap:wrap}
+.sh h2{font-size:42px;font-weight:700;line-height:1.2;color:var(--navy);margin-top:8px;max-width:680px;letter-spacing:-.01em}
+.sh p{max-width:420px;color:var(--ink2)}
+.center{text-align:center;justify-content:center}.center h2{margin-left:auto;margin-right:auto}
+/* services tiles */
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.tile{position:relative;border-radius:24px;overflow:hidden;min-height:440px;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:24px;transition:transform .3s}
+.tile:hover{transform:translateY(-6px)}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.tile:hover img{transform:scale(1.05)}
+.tile:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,37,69,.05) 20%,rgba(11,37,69,.55) 55%,rgba(11,37,69,.95) 100%)}
+.tile>*{position:relative;z-index:1}
+.tile .ic{width:46px;height:46px;border-radius:14px;background:var(--sun);color:var(--navy);display:flex;align-items:center;justify-content:center;margin-bottom:auto}
+.tile .ic svg{width:24px;height:24px}
+.tile h3{font-size:22px;font-weight:700}
+.tile p{font-size:14px;color:#D4DFEC;margin-top:4px}
+.tile .from{margin-top:14px;font-size:13.5px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid rgba(255,255,255,.25);padding-top:12px}
+.tile .from b{font-family:'Space Grotesk';font-size:17px;color:var(--sun)}
+/* packages */
+.pk-wrap{background:var(--sky);border-radius:36px;padding:56px}
+.pks{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.pk{background:#fff;border-radius:24px;padding:28px;display:flex;flex-direction:column;border:2px solid transparent}
+.pk.best{border-color:var(--sun)}
+.pk header{display:flex;justify-content:space-between;align-items:flex-start}
+.pk .kw{font-family:'Space Grotesk';font-size:52px;font-weight:700;color:var(--navy);line-height:1}
+.pk .kw small{font-size:22px}
+.pk .badge{font-size:12.5px;font-weight:600;padding:4px 11px;border-radius:999px;background:var(--sky);color:var(--blue)}
+.pk.best .badge{background:var(--sun);color:var(--navy)}
+.pk .fit{color:var(--ink2);font-size:14.5px;margin:8px 0 18px}
+.pk dl{display:grid;grid-template-columns:auto 1fr;gap:9px 14px;font-size:14.5px;padding:18px 0;border-top:1px dashed var(--line);border-bottom:1px dashed var(--line)}
+.pk dt{color:var(--mute)}
+.pk dd{text-align:right;font-weight:500}
+.pk .pr{margin:20px 0 4px;font-family:'Space Grotesk';font-size:36px;font-weight:700;color:var(--navy)}
+.pk .pr span{font-family:'Anuphan';font-size:14px;color:var(--mute);font-weight:400}
+.pk .save{font-size:14px;color:var(--green);font-weight:600;margin-bottom:20px}
+.pk .btn{margin-top:auto}
+.pk-note{display:flex;gap:26px;flex-wrap:wrap;margin-top:26px;font-size:14px;color:var(--ink2)}
+.pk-note span{display:inline-flex;gap:8px;align-items:center}
+.pk-note svg{width:18px;height:18px;color:var(--green)}
+/* factory */
+.fac{background:var(--navy);color:#fff;border-radius:36px;overflow:hidden;display:grid;grid-template-columns:1.05fr 1fr}
+.fac-ph{position:relative;min-height:540px}
+.fac-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.fac-tx{padding:56px 52px}
+.fac-tx .eb{color:var(--sun)}
+.fac-tx h2{font-size:38px;font-weight:700;line-height:1.22;margin:10px 0 14px}
+.fac-tx>p{color:#BFCDE0}
+.cmpx{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:28px}
+.cmpx div{border:1px solid rgba(255,255,255,.16);border-radius:18px;padding:18px}
+.cmpx div.on{background:rgba(255,194,41,.1);border-color:var(--sun)}
+.cmpx h4{font-size:16px;font-weight:600;margin-bottom:8px}
+.cmpx ul{list-style:none;font-size:14px;color:#C6D3E3;display:grid;gap:6px}
+.cmpx li:before{content:"— ";color:var(--sun)}
+.fac-n{display:flex;gap:34px;margin-top:30px;flex-wrap:wrap}
+.fac-n b{display:block;font-family:'Space Grotesk';font-size:34px;color:var(--sun);line-height:1.1}
+.fac-n span{font-size:13.5px;color:#9FB3CC}
+/* steps */
+.steps{list-style:none;display:grid;grid-template-columns:repeat(6,1fr);gap:0;counter-reset:s;position:relative}
+.steps:before{content:"";position:absolute;left:0;right:0;top:27px;height:2px;background:repeating-linear-gradient(90deg,var(--sky2) 0 8px,transparent 8px 14px)}
+.steps li{counter-increment:s;padding-right:18px;position:relative}
+.steps li:before{content:counter(s);width:56px;height:56px;border-radius:50%;background:#fff;border:2px solid var(--sky2);display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk';font-weight:700;font-size:20px;color:var(--navy);position:relative;margin-bottom:18px}
+.steps li:first-child:before{background:var(--sun);border-color:var(--sun)}
+.steps b{display:block;font-size:17px;color:var(--navy)}
+.steps span{font-size:14px;color:var(--ink2);display:block;margin-top:4px}
+.steps em{font-style:normal;display:inline-block;margin-top:10px;font-size:12.5px;font-weight:600;color:var(--blue);background:var(--sky);padding:3px 10px;border-radius:999px}
+/* works */
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips button{height:42px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);font-weight:500;font-size:14.5px;color:var(--ink2)}
+.chips button.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.works{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.wk{border-radius:22px;overflow:hidden;background:#fff;border:1px solid var(--line);transition:opacity .3s}
+.wk.hide{display:none}
+.wk .ph{position:relative;aspect-ratio:4/3;overflow:hidden}
+.wk .ph img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.wk:hover .ph img{transform:scale(1.05)}
+.wk .ph span{position:absolute;left:14px;top:14px;background:#fff;color:var(--navy);font-size:12.5px;font-weight:600;padding:4px 11px;border-radius:999px}
+.wk .bd{padding:18px 20px 20px}
+.wk h3{font-size:17px;font-weight:600;color:var(--navy)}
+.wk .loc{font-size:13.5px;color:var(--mute);display:flex;align-items:center;gap:5px}
+.wk .loc svg{width:14px;height:14px}
+.wk .st{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.wk .st div{background:var(--sky);border-radius:12px;padding:8px 10px}
+.wk .st b{display:block;font-family:'Space Grotesk';font-size:17px;color:var(--navy)}
+.wk .st small{font-size:11.5px;color:var(--ink2)}
+.wk.wide{grid-column:span 2}
+.wk.wide .ph{aspect-ratio:auto;height:100%;min-height:300px}
+.wk.wide{display:grid;grid-template-columns:1.3fr 1fr}
+.wk.wide .bd{display:flex;flex-direction:column;justify-content:center;padding:28px}
+.wk.wide h3{font-size:22px}
+.wk.wide p{font-size:14.5px;color:var(--ink2);margin-top:10px}
+/* monitor */
+.mon{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.mon h2{font-size:40px;font-weight:700;color:var(--navy);line-height:1.22;margin:8px 0 14px}
+.mon>div>p{color:var(--ink2)}
+.wr{list-style:none;margin-top:26px;display:grid;gap:0;border-top:1px solid var(--line)}
+.wr li{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);font-size:15px}
+.wr li b{font-family:'Space Grotesk';color:var(--navy);font-size:17px;white-space:nowrap}
+.app{background:var(--sky);border-radius:32px;padding:30px;position:relative}
+.app-c{background:#fff;border-radius:22px;padding:22px;box-shadow:0 24px 50px -30px rgba(11,37,69,.35)}
+.app-h{display:flex;justify-content:space-between;align-items:center;font-size:13.5px;color:var(--mute)}
+.app-h b{color:var(--navy);font-size:16px}
+.days7{display:flex;gap:6px;margin:14px 0 8px}
+.days7 button{flex:1;height:34px;border-radius:9px;font-size:13px;background:var(--sky);color:var(--ink2);font-weight:500}
+.days7 button.on{background:var(--navy);color:#fff}
+.app-big{display:flex;align-items:baseline;gap:10px;margin-top:8px}
+.app-big b{font-family:'Space Grotesk';font-size:40px;color:var(--navy);line-height:1}
+.app-big span{color:var(--green);font-weight:600;font-size:14px}
+.curve{width:100%;height:170px;margin-top:10px}
+.app-k{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+.app-k div{background:var(--sky);border-radius:12px;padding:10px 12px}
+.app-k small{font-size:11.5px;color:var(--mute);display:block}
+.app-k b{font-family:'Space Grotesk';font-size:18px;color:var(--navy)}
+.notif{position:absolute;left:-24px;bottom:-22px;background:var(--navy);color:#fff;border-radius:16px;padding:12px 16px;font-size:13px;display:flex;gap:10px;align-items:center;max-width:300px}
+.notif svg{width:22px;height:22px;color:var(--sun);flex:none}
+/* reviews */
+.revs{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:18px}
+.rv-c{border:1px solid var(--line);border-radius:24px;padding:26px;display:flex;flex-direction:column;gap:18px}
+.rv-c.big{background:var(--navy);color:#fff;border:0}
+.rv-c.big p{font-size:21px;line-height:1.55}
+.rv-c p{flex:1;font-size:15.5px}
+.rv-c .bill{display:flex;gap:10px;font-size:13px}
+.rv-c .bill span{background:var(--sky);color:var(--navy);padding:4px 10px;border-radius:9px;font-weight:600}
+.rv-c.big .bill span{background:rgba(255,255,255,.1);color:var(--sun)}
+.who{display:flex;gap:12px;align-items:center}
+.av{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--navy);background:var(--c,#FFC229);font-size:17px;flex:none}
+.who b{display:block;font-weight:600}
+.who small{font-size:13px;color:var(--mute)}
+.rv-c.big .who small{color:#9FB3CC}
+/* news */
+.news{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.nw{display:grid;grid-template-columns:78px 1fr;gap:18px;padding:22px;border-radius:22px;background:var(--sky);transition:background .2s}
+.nw:hover{background:var(--sky2)}
+.nw .dt{background:#fff;border-radius:16px;text-align:center;padding:10px 0;height:max-content}
+.nw .dt b{display:block;font-family:'Space Grotesk';font-size:30px;color:var(--navy);line-height:1}
+.nw .dt small{font-size:12.5px;color:var(--mute)}
+.nw .tg{font-size:12.5px;font-weight:600;color:var(--blue)}
+.nw h3{font-size:17px;font-weight:600;color:var(--navy);line-height:1.4;margin:4px 0 6px}
+.nw p{font-size:14px;color:var(--ink2)}
+/* booking */
+.bk{background:var(--navy);border-radius:36px;padding:56px;color:#fff;display:grid;grid-template-columns:.85fr 1.15fr;gap:48px}
+.bk .eb{color:var(--sun)}
+.bk h2{font-size:40px;font-weight:700;line-height:1.22;margin:10px 0 14px}
+.bk>div>p{color:#BFCDE0}
+.bk-inc{list-style:none;margin-top:24px;display:grid;gap:14px}
+.bk-inc li{display:grid;grid-template-columns:40px 1fr;gap:12px;font-size:15px}
+.bk-inc svg{width:40px;height:40px;padding:9px;border-radius:12px;background:rgba(255,194,41,.14);color:var(--sun)}
+.bk-inc b{display:block;font-weight:600}
+.bk-inc small{color:#9FB3CC;font-size:13.5px}
+.bk-ct{margin-top:30px;padding-top:24px;border-top:1px solid rgba(255,255,255,.15);display:grid;gap:6px;font-size:14.5px;color:#C6D3E3}
+.bk-ct b{color:#fff}
+form.f{background:#fff;color:var(--ink);border-radius:26px;padding:28px}
+.f h3{font-size:18px;font-weight:700;color:var(--navy);display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.f h3 i{font-style:normal;width:26px;height:26px;border-radius:50%;background:var(--sun);font-family:'Space Grotesk';font-size:14px;display:flex;align-items:center;justify-content:center}
+.f .blk{padding-bottom:20px;margin-bottom:20px;border-bottom:1px dashed var(--line)}
+.f .g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.f label{display:flex;flex-direction:column;gap:6px;font-size:13.5px;font-weight:600;color:var(--ink2)}
+.f input,.f select{height:48px;border:1.5px solid var(--line);border-radius:12px;padding:0 14px;font:inherit;font-weight:400;font-size:15px;color:var(--ink);background:#fff;width:100%}
+.f input:focus,.f select:focus{outline:none;border-color:var(--blue)}
+.types{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.types button{border:1.5px solid var(--line);border-radius:14px;padding:12px 10px;text-align:left;font-size:14px;font-weight:600;color:var(--navy);display:flex;gap:10px;align-items:center}
+.types button svg{width:24px;height:24px;color:var(--blue);flex:none}
+.types button.on{border-color:var(--navy);background:var(--sky)}
+.cal{display:grid;grid-template-columns:1.25fr 1fr;gap:18px}
+.cal-h{display:flex;justify-content:space-between;align-items:center;font-weight:600;color:var(--navy);margin-bottom:8px}
+.cal-h button{width:32px;height:32px;border-radius:9px;background:var(--sky);display:flex;align-items:center;justify-content:center}
+.cal-h button:disabled{opacity:.3;cursor:default}
+.cal-h svg{width:16px;height:16px}
+.grid7{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.grid7 .w{font-size:11.5px;color:var(--mute);padding:4px 0}
+.grid7 button{height:38px;border-radius:10px;font-family:'Space Grotesk';font-size:14px;font-weight:500;color:var(--navy);position:relative}
+.grid7 button:hover:not(:disabled){background:var(--sky)}
+.grid7 button.full{color:#B8C4D3;text-decoration:line-through;cursor:not-allowed}
+.grid7 button.few:after{content:"";position:absolute;bottom:5px;left:50%;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--sun-d)}
+.grid7 button.on{background:var(--navy);color:#fff}
+.grid7 button:disabled:not(.full){color:#D0D8E2;cursor:default}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--mute);margin-top:8px}
+.legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;background:var(--sun-d)}
+.slots{display:grid;gap:8px;align-content:start}
+.slots p{font-size:13.5px;font-weight:600;color:var(--ink2)}
+.slots button{height:48px;border:1.5px solid var(--line);border-radius:12px;font-weight:600;color:var(--navy);display:flex;justify-content:space-between;align-items:center;padding:0 14px;font-size:14.5px}
+.slots button small{font-weight:400;color:var(--mute);font-size:12.5px}
+.slots button.on{border-color:var(--navy);background:var(--navy);color:#fff}
+.slots button.on small{color:#BFCDE0}
+.slots button:disabled{opacity:.4;cursor:not-allowed;text-decoration:line-through}
+.upl{display:flex;align-items:center;gap:12px;border:1.5px dashed var(--sky2);border-radius:14px;padding:12px 14px;margin-top:12px;cursor:pointer;font-size:14px;color:var(--ink2);background:#FAFCFE}
+.upl svg{width:26px;height:26px;color:var(--blue);flex:none}
+.upl input{display:none}
+.upl b{color:var(--navy)}
+.f .sum{background:var(--sky);border-radius:14px;padding:12px 16px;font-size:14px;color:var(--navy);margin-bottom:14px}
+.f .err{color:#C8372D;font-size:13.5px;margin-bottom:10px;display:none}
+.f .sub{width:100%;height:54px;font-size:16.5px}
+.ok{display:none;margin-top:16px;background:#E9F7F0;border-radius:16px;padding:18px;font-size:14px;color:#145C3B}
+.ok.show{display:block}
+.lm-h{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--mute);margin-top:10px}
+.lm-h i{width:20px;height:20px;border-radius:6px;background:#06C755;display:inline-block}
+.lm{margin-top:8px;background:#fff;border-radius:14px;padding:14px;color:var(--ink);font-size:13.5px;white-space:pre-line;border-left:4px solid #06C755;line-height:1.6}
+/* faq */
+.faq{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;align-items:start}
+.qa{background:var(--sky);border-radius:18px}
+.qa button{width:100%;display:flex;justify-content:space-between;gap:16px;text-align:left;padding:20px 22px;font-size:16.5px;font-weight:600;color:var(--navy)}
+.qa button svg{width:22px;height:22px;flex:none;transition:transform .25s}
+.qa.open button svg{transform:rotate(180deg)}
+.qa .ans{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s}
+.qa.open .ans{grid-template-rows:1fr}
+.qa .ans>div{overflow:hidden}
+.qa .ans p{padding:0 22px 20px;color:var(--ink2);font-size:15px}
+/* footer */
+footer{background:var(--navy);color:#BFCDE0;padding:70px 0 28px;font-size:14.5px;margin-top:40px}
+.ft{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:40px;padding-bottom:40px;border-bottom:1px solid rgba(255,255,255,.12)}
+footer .logo b{color:#fff}
+.ft p{margin-top:16px;max-width:320px}
+.ft h5{color:#fff;font-size:15px;font-weight:600;margin-bottom:14px}
+.ft ul{list-style:none;display:grid;gap:9px}
+.ft a:hover{color:var(--sun)}
+.fb{display:flex;justify-content:space-between;gap:20px;padding-top:22px;font-size:13px;color:#7F95B2;flex-wrap:wrap}
+.float{position:fixed;right:20px;bottom:20px;z-index:50;display:flex;flex-direction:column;gap:10px}
+.float a{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 12px 24px -10px rgba(0,0,0,.4)}
+.float a svg{width:26px;height:26px}
+.float .ln{background:#06C755;color:#fff}
+.float .ph{background:var(--sun);color:var(--navy)}
+.rv{opacity:0;transform:translateY(20px);transition:opacity .7s,transform .7s}
+.rv.in{opacity:1;transform:none}
+@media (max-width:1100px){
+ .nav,.hd .btn{display:none}.burger{display:flex}
+ .mnav.open{display:flex;flex-direction:column;position:fixed;top:108px;left:0;right:0;background:#fff;padding:10px 28px 24px;z-index:59;border-bottom:1px solid var(--line)}
+ .mnav a{padding:14px 0;border-bottom:1px solid var(--line);font-size:17px;font-weight:500}
+ .hero-g{grid-template-columns:1fr}.hero-r{min-height:420px}
+ .calc{grid-template-columns:1fr;margin-top:-80px}
+ .tiles{grid-template-columns:1fr 1fr}
+ .pks{grid-template-columns:1fr}
+ .fac,.mon,.bk{grid-template-columns:1fr}
+ .steps{grid-template-columns:repeat(3,1fr);row-gap:34px}.steps:before{display:none}
+ .works{grid-template-columns:1fr 1fr}
+ .revs,.news{grid-template-columns:1fr}
+ .ft{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+ .demo{font-size:12px}
+ .wrap{padding:0 16px}
+ .top{display:none}
+ .hd .wrap{height:66px}
+ .mnav.open{top:98px}
+ .logo b{font-size:18px}.logo svg{width:38px;height:38px}
+ .hero{padding-top:14px}
+ .hero-l{padding:34px 24px 40px;border-radius:26px}
+ .hero-l:before,.hero-l:after{width:150px;height:150px;right:-60px;top:auto;bottom:-60px}
+ .hero h1{font-size:36px}
+ .hero-l p{font-size:16px}
+ .hero-l .cta .btn{flex:1}
+ .hero-r{min-height:300px;border-radius:26px}
+ .hero-r .cap{bottom:110px}
+ .live{right:12px;top:12px;min-width:0;padding:10px 12px}.live b{font-size:22px}
+ .calc{padding:22px 18px;border-radius:24px;gap:22px}
+ .res{padding:20px;gap:14px}
+ .res .main b{font-size:40px}
+ .tr-g{grid-template-columns:1fr 1fr}.tr-g div{padding:20px 14px 18px;border-bottom:1px solid var(--sky2)}.tr-g div:nth-child(2){border-right:0}
+ .tr-g b{font-size:32px}
+ section{padding:70px 0}
+ .sh h2,.mon h2,.bk h2{font-size:30px}
+ .tiles{grid-template-columns:1fr}.tile{min-height:320px}
+ .tile:after{background:linear-gradient(180deg,rgba(11,37,69,.2) 0%,rgba(11,37,69,.7) 45%,rgba(11,37,69,.96) 100%)}
+ .pk-wrap{padding:28px 16px;border-radius:26px}
+ .fac{border-radius:26px}.fac-ph{min-height:260px}.fac-tx{padding:30px 22px}.fac-tx h2{font-size:28px}
+ .cmpx{grid-template-columns:1fr}
+ .steps{grid-template-columns:1fr 1fr}
+ .works{grid-template-columns:1fr}.wk.wide{grid-column:auto;grid-template-columns:1fr}.wk.wide .ph{min-height:220px}
+ .app{padding:16px}.notif{left:10px;right:10px;bottom:-30px;max-width:none}
+ .rv-c.big p{font-size:18px}
+ .bk{padding:30px 16px;border-radius:26px}
+ form.f{padding:18px}
+ .types{grid-template-columns:1fr}
+ .cal,.f .g2{grid-template-columns:1fr}
+ .faq{grid-template-columns:1fr}
+ .ft{grid-template-columns:1fr 1fr}.ft>div:first-child{grid-column:1/-1}
+ .float a{width:50px;height:50px}
+}
+</style>
+</head>
+<body>
+<div class="demo">เว็บไซต์ตัวอย่างโดย <b>ทีม SBL</b> · ข้อมูลสมมติ</div>
+<div class="top"><div class="wrap">
+ <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>เปิดทุกวัน 08:00–18:00 · ทีมช่างออกพื้นที่ กทม.–ปริมณฑล ชลบุรี ระยอง อยุธยา</span>
+ <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>08x-xxx-xxxx · LINE @baandaed</span>
+</div></div>
+<header class="hd">
+ <div class="wrap">
+  <a href="#top" class="logo">
+   <svg viewBox="0 0 42 42" fill="none"><rect width="42" height="42" rx="12" fill="#0B2545"/><circle cx="21" cy="17" r="6.5" fill="#FFC229"/><path d="M8 33l5-9h16l5 9H8Z" fill="#fff"/><path d="M15.5 24l-2 9M21 24v9M26.5 24l2 9M10.5 28.5h21" stroke="#0B2545" stroke-width="1.3"/></svg>
+   <span><b>บ้านแดด โซลาร์</b><small>BAANDAED SOLAR</small></span>
+  </a>
+  <nav class="nav"><a href="#calc">คำนวณค่าไฟ</a><a href="#services">บริการ</a><a href="#packages">แพ็กเกจบ้าน</a><a href="#factory">โรงงาน</a><a href="#works">ผลงาน</a><a href="#faq">คำถาม</a></nav>
+  <a href="#booking" class="btn btn-sun">นัดสำรวจหน้างานฟรี</a>
+  <button class="burger" id="burger" aria-label="เปิดเมนู" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+ </div>
+</header>
+<nav class="mnav" id="mnav"><a href="#calc">คำนวณค่าไฟ</a><a href="#services">บริการ</a><a href="#packages">แพ็กเกจบ้าน</a><a href="#factory">โรงงาน</a><a href="#works">ผลงาน</a><a href="#booking">นัดสำรวจหน้างาน</a></nav>
+
+<main id="top">
+<section class="hero" style="padding-bottom:0">
+ <div class="wrap">
+  <div class="hero-g">
+   <div class="hero-l">
+    <span class="tagline"><b>ขึ้นทะเบียนผู้รับเหมา</b> ติดตั้งแล้ว 1,850 หลังคา</span>
+    <h1>ค่าไฟลดลง<br><span>ตั้งแต่บิลแรก</span><br>หลังติดโซลาร์</h1>
+    <p>ออกแบบ ขออนุญาต ติดตั้ง และดูแลหลังการขายครบในที่เดียว โดยวิศวกรไฟฟ้าที่มีใบ กว. ประจำทุกทีม</p>
+    <div class="cta">
+     <a href="#calc" class="btn btn-sun">คำนวณค่าไฟที่ประหยัด</a>
+     <a href="#booking" class="btn btn-line">นัดวิศวกรดูหลังคา</a>
+    </div>
+   </div>
+   <div class="hero-r">
+    <!-- pexels 6961123 -->
+    <img src="img/hero.jpg" alt="ทีมช่างติดตั้งแผงโซลาร์บนหลังคาโรงงานกลางแดด" fetchpriority="high">
+    <div class="live"><small><i></i>หลังคาลูกค้าทั้งหมด · ตอนนี้</small><b class="n" id="liveKw">9,412 kW</b><span>กำลังผลิตไฟฟ้าอยู่</span></div>
+    <span class="cap">โรงงานผลิตชิ้นส่วน · บางปู สมุทรปราการ · 498 kWp</span>
+   </div>
+  </div>
+
+  <div class="calc" id="calc">
+   <div>
+    <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M16 11v6M8 15h2M12 15h2"/></svg>คำนวณค่าไฟที่ประหยัดได้</h2>
+    <p class="sub">เลื่อนตามบิลค่าไฟเฉลี่ยของคุณ ตัวเลขประมาณการ วิศวกรจะยืนยันอีกครั้งหลังสำรวจหน้างาน</p>
+    <div class="fld">
+     <label>ประเภทอาคาร</label>
+     <div class="seg" id="bt"><button class="on" data-t="home" data-d=".45">บ้าน</button><button data-t="shop" data-d=".65">ร้านค้า / ออฟฟิศ</button><button data-t="fac" data-d=".85">โรงงาน</button></div>
+    </div>
+    <div class="fld">
+     <label for="bill">ค่าไฟต่อเดือน <output class="n" id="billO">฿4,500</output></label>
+     <input type="range" id="bill" min="1500" max="30000" step="500" value="4500">
+     <div class="scale" id="scale"><span>฿1,500</span><span>฿30,000</span></div>
+    </div>
+    <div class="fld">
+     <label for="day">ใช้ไฟช่วงกลางวัน (08:00–17:00) <output class="n" id="dayO">45%</output></label>
+     <input type="range" id="day" min="20" max="95" step="5" value="45">
+     <div class="scale"><span>กลางคืนเป็นหลัก</span><span>กลางวันเป็นหลัก</span></div>
+    </div>
+   </div>
+   <div class="res" aria-live="polite">
+    <div class="main"><small>ประหยัดได้ประมาณ</small><b id="rSave">฿1,980</b><em>ต่อเดือน · <span id="rYear">23,760</span> บาท/ปี</em></div>
+    <div><small>ขนาดระบบแนะนำ</small><b id="rKw">5 kWp</b></div>
+    <div><small>จำนวนแผง (585W)</small><b id="rPn">9 แผง</b></div>
+    <div><small>ราคาติดตั้งโดยประมาณ</small><b id="rCost">฿145,000</b></div>
+    <div><small>ระยะคืนทุน</small><b id="rPb">6.1 ปี</b></div>
+    <a href="#booking" class="btn btn-sun" id="calcCta">นัดสำรวจเพื่อยืนยันตัวเลข</a>
+    <p class="fine">ร้านค้า/โรงงานจำกัดขนาดตามพื้นที่หลังคาโดยเฉลี่ย · คิดค่าไฟเฉลี่ย 4.40 บาท/หน่วย ผลิตได้ 120 หน่วย/kWp/เดือน ไฟส่วนเกินขายคืน 2.20 บาท/หน่วย (บ้าน) ตามโครงการโซลาร์ภาคประชาชน</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<div class="trust">
+ <div class="wrap">
+  <div class="tr-g">
+   <div><b class="n">1,850</b><span>หลังคาที่ติดตั้งแล้ว ตั้งแต่ปี 2559</span></div>
+   <div><b class="n">14.6<small> MW</small></b><span>กำลังผลิตรวมของลูกค้าทั้งหมด</span></div>
+   <div><b class="n">25<small> ปี</small></b><span>รับประกันประสิทธิภาพแผง (≥ 87.4%)</span></div>
+   <div><b class="n">3<small> ชม.</small></b><span>ตอบกลับเมื่อระบบแจ้งเตือนผิดปกติ</span></div>
+  </div>
+ </div>
+</div>
+
+<section id="services">
+ <div class="wrap">
+  <div class="sh rv"><div><span class="eb">บริการของเรา</span><h2>ติดตั้งได้ทุกหลังคา ตั้งแต่บ้านเดี่ยวถึงโรงงาน 1 MW</h2></div><p>ทุกงานเริ่มจากวิศวกรขึ้นดูหลังคาจริง เช็กโครงสร้าง ทิศแดด เงาบัง และตู้ไฟ ก่อนเสนอราคา</p></div>
+  <div class="tiles">
+   <a href="#packages" class="tile rv">
+    <!-- pexels 17762230 --><img src="img/home-roof.jpg" alt="แผงโซลาร์บนหลังคากระเบื้องบ้านพักอาศัย" loading="lazy">
+    <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6"/></svg></span>
+    <h3>บ้านพักอาศัย</h3><p>ระบบออนกริด 3–10 kWp ขายไฟส่วนเกินคืนได้</p>
+    <div class="from"><span>เริ่มต้น</span><b>฿99,000</b></div>
+   </a>
+   <a href="#works" class="tile rv">
+    <!-- pexels 35454189 --><img src="img/factory-blue.jpg" alt="แผงโซลาร์บนหลังคาเมทัลชีทสีฟ้าของอาคาร" loading="lazy">
+    <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V8l8-4 8 4v13M9 21v-6h6v6M4 12h16"/></svg></span>
+    <h3>ร้านค้า · อาคาร</h3><p>คลินิก ร้านอาหาร ออฟฟิศ หอพัก ใช้ไฟกลางวันสูง คืนทุนเร็ว</p>
+    <div class="from"><span>คืนทุนเฉลี่ย</span><b>4.5 ปี</b></div>
+   </a>
+   <a href="#factory" class="tile rv">
+    <!-- pexels 29923348 --><img src="img/factory.jpg" alt="ภาพมุมสูงหลังคาโรงงานที่ติดแผงโซลาร์เต็มพื้นที่" loading="lazy">
+    <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V10l6 4V10l6 4V6h6v15H3ZM7 17h2M12 17h2"/></svg></span>
+    <h3>โรงงาน (PPA)</h3><p>ไม่ต้องลงทุน จ่ายค่าไฟโซลาร์ถูกกว่าการไฟฟ้า 15–25%</p>
+    <div class="from"><span>เงินลงทุน</span><b>฿0</b></div>
+   </a>
+   <a href="#booking" class="tile rv">
+    <!-- pexels 6961112 --><img src="img/inspect.jpg" alt="ช่างเทคนิคตรวจเช็กแผงโซลาร์บนหลังคา" loading="lazy">
+    <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4 2.5-2.5Z"/></svg></span>
+    <h3>ล้างแผง · ดูแลระบบ</h3><p>ล้างแผงด้วยน้ำ RO ตรวจอินเวอร์เตอร์ ถ่ายภาพความร้อน</p>
+    <div class="from"><span>ครั้งละ</span><b>฿1,500</b></div>
+   </a>
+  </div>
+ </div>
+</section>
+
+<section id="packages" style="padding-top:0">
+ <div class="wrap">
+  <div class="pk-wrap">
+   <div class="sh rv"><div><span class="eb">แพ็กเกจบ้าน</span><h2>ราคารวมทุกอย่าง ไม่มีบวกเพิ่มหน้างาน</h2></div><p>รวมแผง อินเวอร์เตอร์ โครงยึด สายไฟ ตู้กันไฟย้อน งานขออนุญาตการไฟฟ้าและ กกพ. และค่าเปลี่ยนมิเตอร์</p></div>
+   <div class="pks">
+    <article class="pk rv">
+     <header><div class="kw n">3<small> kWp</small></div><span class="badge">1 เฟส</span></header>
+     <p class="fit">บ้านค่าไฟ 2,000–3,500 บาท/เดือน แอร์ 2–3 เครื่อง</p>
+     <dl><dt>แผง Mono 585W</dt><dd>6 แผง</dd><dt>อินเวอร์เตอร์</dt><dd>3 kW ไฮบริดพร้อมต่อแบต</dd><dt>พื้นที่หลังคา</dt><dd>~16 ตร.ม.</dd><dt>ผลิตไฟได้</dt><dd>~360 หน่วย/เดือน</dd></dl>
+     <div class="pr">99,000 <span>บาท</span></div><p class="save">ประหยัด ~1,300 บาท/เดือน</p>
+     <a href="#booking" class="btn btn-ol" data-pk="3 kWp">เลือกแพ็กนี้</a>
+    </article>
+    <article class="pk best rv">
+     <header><div class="kw n">5<small> kWp</small></div><span class="badge">ขายดีที่สุด</span></header>
+     <p class="fit">บ้านค่าไฟ 3,500–6,000 บาท/เดือน ทำงานที่บ้าน</p>
+     <dl><dt>แผง Mono 585W</dt><dd>9 แผง</dd><dt>อินเวอร์เตอร์</dt><dd>5 kW ไฮบริดพร้อมต่อแบต</dd><dt>พื้นที่หลังคา</dt><dd>~24 ตร.ม.</dd><dt>ผลิตไฟได้</dt><dd>~600 หน่วย/เดือน</dd></dl>
+     <div class="pr">145,000 <span>บาท</span></div><p class="save">ประหยัด ~2,100 บาท/เดือน</p>
+     <a href="#booking" class="btn btn-navy" data-pk="5 kWp">เลือกแพ็กนี้</a>
+    </article>
+    <article class="pk rv">
+     <header><div class="kw n">10<small> kWp</small></div><span class="badge">3 เฟส</span></header>
+     <p class="fit">บ้านใหญ่ / บ้าน + ร้านค้า ค่าไฟ 7,000 บาทขึ้นไป</p>
+     <dl><dt>แผง Mono 585W</dt><dd>18 แผง</dd><dt>อินเวอร์เตอร์</dt><dd>10 kW 3 เฟส</dd><dt>พื้นที่หลังคา</dt><dd>~48 ตร.ม.</dd><dt>ผลิตไฟได้</dt><dd>~1,200 หน่วย/เดือน</dd></dl>
+     <div class="pr">259,000 <span>บาท</span></div><p class="save">ประหยัด ~4,300 บาท/เดือน</p>
+     <a href="#booking" class="btn btn-ol" data-pk="10 kWp">เลือกแพ็กนี้</a>
+    </article>
+   </div>
+   <div class="pk-note">
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg>ผ่อน 0% 10 เดือน บัตรเครดิตร่วมรายการ</span>
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg>ประกันงานติดตั้ง/รั่วซึม 5 ปี</span>
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg>อินเวอร์เตอร์ประกัน 10 ปี</span>
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg>ล้างแผงฟรี 2 ครั้งในปีแรก</span>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="factory" style="padding-top:0">
+ <div class="wrap">
+  <div class="fac rv">
+   <div class="fac-ph"><!-- pexels 11645008 --><img src="img/install.jpg" alt="ทีมช่างกำลังยกแผงโซลาร์ขึ้นติดตั้งบนหลังคาโรงงาน" loading="lazy"></div>
+   <div class="fac-tx">
+    <span class="eb">สำหรับโรงงานและอาคารใหญ่</span>
+    <h2>ลดค่าไฟโรงงาน โดยไม่ต้องควักเงินลงทุน</h2>
+    <p>เลือกได้ว่าจะซื้อระบบเอง (คืนทุน 4–5 ปี) หรือทำสัญญาซื้อไฟ PPA 15 ปี เราลงทุนติดตั้งให้ โรงงานจ่ายเฉพาะไฟที่ใช้ในราคาที่ถูกกว่าการไฟฟ้า</p>
+    <div class="cmpx">
+     <div><h4>ซื้อระบบเอง (EPC)</h4><ul><li>ได้ประโยชน์จากไฟทั้งหมด</li><li>ลดหย่อนภาษี BOI ได้</li><li>คืนทุนเฉลี่ย 4.3 ปี</li></ul></div>
+     <div class="on"><h4>สัญญาซื้อไฟ (PPA)</h4><ul><li>ลงทุน 0 บาท</li><li>ค่าไฟถูกลง 15–25% ทันที</li><li>เราดูแลซ่อมบำรุงตลอดสัญญา</li></ul></div>
+    </div>
+    <div class="fac-n">
+     <div><b class="n">126</b><span>โรงงานที่ใช้อยู่</span></div>
+     <div><b class="n">11.2 MW</b><span>ติดตั้งในนิคมฯ ภาคตะวันออก</span></div>
+     <div><b class="n">45 วัน</b><span>เฉลี่ยจากเซ็นสัญญาถึงจ่ายไฟ</span></div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section style="padding-top:20px">
+ <div class="wrap">
+  <div class="sh rv"><div><span class="eb">ขั้นตอนการติดตั้ง</span><h2>จากโทรนัด ถึงวันที่มิเตอร์หมุนกลับ</h2></div><p>บ้านทั่วไปใช้เวลารวม 3–6 สัปดาห์ ส่วนใหญ่คือรอใบอนุญาตจากการไฟฟ้า ซึ่งเราเดินเรื่องให้ทั้งหมด</p></div>
+  <ol class="steps rv">
+   <li><b>นัดสำรวจหน้างาน</b><span>วิศวกรขึ้นดูหลังคา วัดเงาแดด ถ่ายรูปตู้ไฟ</span><em>ฟรี · 1 ชม.</em></li>
+   <li><b>ออกแบบ + ใบเสนอราคา</b><span>ผังวางแผง จำลองการผลิตไฟรายเดือน</span><em>ภายใน 3 วัน</em></li>
+   <li><b>ยื่นขออนุญาต</b><span>การไฟฟ้า, กกพ. และท้องถิ่น เราทำเอกสารให้</span><em>2–4 สัปดาห์</em></li>
+   <li><b>ติดตั้งหน้างาน</b><span>ทีม 4 คน ปูแผ่นกันรั่วทุกจุดยึด</span><em>1–2 วัน</em></li>
+   <li><b>ทดสอบ + ขนานไฟ</b><span>เปลี่ยนมิเตอร์ เปิดแอปดูการผลิตไฟ</span><em>1 วัน</em></li>
+   <li><b>ดูแลหลังการขาย</b><span>แจ้งเตือนผิดปกติ ล้างแผงตามรอบ</span><em>ตลอดอายุระบบ</em></li>
+  </ol>
+ </div>
+</section>
+
+<section id="works" style="background:var(--sky)">
+ <div class="wrap">
+  <div class="sh rv"><div><span class="eb">ผลงานติดตั้ง</span><h2>หลังคาจริง ตัวเลขจริงจากแอปของลูกค้า</h2></div>
+   <div class="chips" id="chips"><button class="on" data-f="all">ทั้งหมด</button><button data-f="home">บ้าน</button><button data-f="biz">ร้านค้า · อาคาร</button><button data-f="fac">โรงงาน</button></div>
+  </div>
+  <div class="works" id="worksG">
+   <article class="wk wide rv" data-c="fac">
+    <div class="ph"><!-- pexels 29923348 --><img src="img/factory.jpg" alt="หลังคาโรงงานติดแผงโซลาร์" loading="lazy"><span>โรงงาน · PPA</span></div>
+    <div class="bd"><h3>โรงงานแปรรูปอาหารทะเลแช่แข็ง</h3><div class="loc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>มหาชัย สมุทรสาคร · ติดตั้ง ส.ค. 2569</div>
+     <p>ห้องเย็นเดินเครื่อง 24 ชม. ใช้ไฟกลางวันสูง ติดตั้งบนหลังคา 3 อาคาร ทำงานต่อเนื่องไม่ต้องหยุดไลน์ผลิต</p>
+     <div class="st"><div><b>820</b><small>kWp</small></div><div><b>−22%</b><small>ค่าไฟต่อเดือน</small></div><div><b>580 t</b><small>CO₂ ลด/ปี</small></div></div></div>
+   </article>
+   <article class="wk rv" data-c="home">
+    <div class="ph"><!-- pexels 17762230 --><img src="img/home-roof.jpg" alt="แผงโซลาร์บนหลังคาบ้าน" loading="lazy"><span>บ้าน</span></div>
+    <div class="bd"><h3>บ้านเดี่ยว 2 ชั้น หมู่บ้านย่านบางใหญ่</h3><div class="loc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>นนทบุรี · ม.ค. 2570</div>
+     <div class="st"><div><b>5</b><small>kWp</small></div><div><b>฿2,240</b><small>ลด/เดือน</small></div><div><b>5.4</b><small>ปีคืนทุน</small></div></div></div>
+   </article>
+   <article class="wk rv" data-c="biz">
+    <div class="ph"><!-- pexels 35454189 --><img src="img/factory-blue.jpg" alt="แผงโซลาร์บนหลังคาอาคารพาณิชย์" loading="lazy"><span>อาคาร</span></div>
+    <div class="bd"><h3>หอพักนักศึกษา 5 ชั้น 120 ห้อง</h3><div class="loc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>รังสิต ปทุมธานี · พ.ย. 2569</div>
+     <div class="st"><div><b>40</b><small>kWp</small></div><div><b>฿17.6k</b><small>ลด/เดือน</small></div><div><b>4.7</b><small>ปีคืนทุน</small></div></div></div>
+   </article>
+   <article class="wk rv" data-c="home">
+    <div class="ph"><!-- pexels 7339349 --><img src="img/village.jpg" alt="ภาพมุมสูงหมู่บ้านที่หลายหลังติดแผงโซลาร์" loading="lazy"><span>บ้าน · โครงการ</span></div>
+    <div class="bd"><h3>หมู่บ้านจัดสรร 36 หลัง (ติดพร้อมโอน)</h3><div class="loc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>ศรีราชา ชลบุรี · ต.ค. 2569</div>
+     <div class="st"><div><b>108</b><small>kWp รวม</small></div><div><b>3</b><small>kWp/หลัง</small></div><div><b>36</b><small>วันทำงาน</small></div></div></div>
+   </article>
+   <article class="wk rv" data-c="biz">
+    <div class="ph"><!-- pexels 8853502 --><img src="img/closeup.jpg" alt="ช่างกำลังขันยึดแผงโซลาร์บนหลังคา" loading="lazy"><span>ร้านค้า</span></div>
+    <div class="bd"><h3>คลินิกทันตกรรม + ร้านกาแฟ ตึกแถว 3 คูหา</h3><div class="loc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>บางนา กรุงเทพฯ · ธ.ค. 2569</div>
+     <div class="st"><div><b>15</b><small>kWp</small></div><div><b>฿6,900</b><small>ลด/เดือน</small></div><div><b>4.1</b><small>ปีคืนทุน</small></div></div></div>
+   </article>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="wrap mon">
+  <div class="rv">
+   <span class="eb">ดูแลหลังติดตั้ง</span>
+   <h2>เห็นไฟที่ผลิตได้ทุกนาที ผ่านแอปบนมือถือ</h2>
+   <p>ถ้ากำลังผลิตตกผิดปกติ เช่น แผงสกปรกหรืออินเวอร์เตอร์หยุด ระบบแจ้งทีมเราและคุณพร้อมกัน ไม่ต้องรอให้บิลค่าไฟฟ้องเอง</p>
+   <ul class="wr">
+    <li><span>รับประกันประสิทธิภาพแผง</span><b>25 ปี</b></li>
+    <li><span>รับประกันตัวแผง (วัสดุ/การผลิต)</span><b>15 ปี</b></li>
+    <li><span>รับประกันอินเวอร์เตอร์</span><b>10 ปี</b></li>
+    <li><span>รับประกันงานติดตั้งและรั่วซึม</span><b>5 ปี</b></li>
+   </ul>
+  </div>
+  <div class="app rv">
+   <div class="app-c">
+    <div class="app-h"><b>บ้านคุณนก · 5 kWp</b><span>บางใหญ่ นนทบุรี</span></div>
+    <div class="days7" id="d7"></div>
+    <small style="color:var(--mute);font-size:13px">ผลิตไฟได้วันนี้</small>
+    <div class="app-big"><b id="aK">27.4 kWh</b><span id="aS">ประหยัด ฿120</span></div>
+    <svg class="curve" viewBox="0 0 400 170" preserveAspectRatio="none" aria-label="กราฟการผลิตไฟรายชั่วโมง">
+     <defs><linearGradient id="gS" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#FFC229" stop-opacity=".55"/><stop offset="1" stop-color="#FFC229" stop-opacity="0"/></linearGradient></defs>
+     <g stroke="#E3ECF5" stroke-width="1"><path d="M0 40H400M0 85H400M0 130H400"/></g>
+     <path id="cA" fill="url(#gS)" d=""/>
+     <path id="cL" fill="none" stroke="#E9A800" stroke-width="3" stroke-linejoin="round" d=""/>
+     <g font-size="11" fill="#7586A0" font-family="Space Grotesk"><text x="0" y="166">06:00</text><text x="180" y="166">12:00</text><text x="358" y="166">18:00</text></g>
+    </svg>
+    <div class="app-k"><div><small>สูงสุด</small><b id="aP">4.3 kW</b></div><div><small>ใช้เอง</small><b id="aU">71%</b></div><div><small>ขายคืน</small><b id="aE">7.9 หน่วย</b></div></div>
+   </div>
+   <div class="notif"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg><span>กำลังผลิตลดลง 18% จากสัปดาห์ก่อน แนะนำนัดล้างแผง</span></div>
+  </div>
+ </div>
+</section>
+
+<section style="padding-top:40px">
+ <div class="wrap">
+  <div class="sh rv"><div><span class="eb">เสียงจากลูกค้า</span><h2>ดูบิลก่อน–หลังติดของลูกค้าจริง</h2></div></div>
+  <div class="revs">
+   <div class="rv-c big rv"><p>"ตอนแรกกลัวหลังคารั่ว ทีมงานเปิดรูปการปูแผ่นกันซึมให้ดูทุกจุด ผ่านมาหนึ่งหน้าฝนแล้วไม่มีปัญหา บิลเดือนเมษาที่เคยเกือบหกพัน เหลือพันกว่าบาท"</p><div class="bill"><span>เม.ย. 69 ฿5,860</span><span>เม.ย. 70* ฿1,420</span></div><div class="who"><div class="av">น</div><div><b>คุณนก</b><small>บ้านเดี่ยว 5 kWp · นนทบุรี</small></div></div></div>
+   <div class="rv-c rv"><p>"วิศวกรบอกตรงๆ ว่าหลังคาด้านตะวันตกไม่คุ้ม ให้ติดแค่ด้านใต้ ราคาเลยถูกกว่าที่อื่นเสนอมาเกือบสามหมื่น"</p><div class="bill"><span>3 kWp</span><span>คืนทุน 5.8 ปี</span></div><div class="who"><div class="av" style="--c:#D6E8F6">ต</div><div><b>คุณต้อม</b><small>ทาวน์โฮม · ลำลูกกา</small></div></div></div>
+   <div class="rv-c rv"><p>"ทำ PPA ไม่ต้องขออนุมัติงบลงทุนจากบริษัทแม่ เริ่มประหยัดตั้งแต่เดือนแรก เอกสาร BOI ทีมช่วยเตรียมให้"</p><div class="bill"><span>498 kWp</span><span>−19% ค่าไฟ</span></div><div class="who"><div class="av" style="--c:#0B2545;color:#FFC229">ว</div><div><b>คุณวิทย์</b><small>ผู้จัดการโรงงาน · บางปู</small></div></div></div>
+  </div>
+  <p style="font-size:12.5px;color:var(--mute);margin-top:14px">* ประมาณการจากข้อมูลการผลิตไฟในแอป</p>
+ </div>
+</section>
+
+<section id="booking" style="padding-top:20px">
+ <div class="wrap">
+  <div class="bk">
+   <div class="rv">
+    <span class="eb">นัดสำรวจหน้างาน</span>
+    <h2>ให้วิศวกรขึ้นดูหลังคาบ้านคุณ ฟรี</h2>
+    <p>เลือกวันเวลาที่สะดวก ทีมจะโทรยืนยันภายในวันทำการถัดไป ใช้เวลาประมาณ 1 ชั่วโมงต่อหลัง</p>
+    <ul class="bk-inc">
+     <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 11l9-7 9 7M5 10v10h14V10"/></svg><div><b>เช็กโครงสร้างหลังคา</b><small>กระเบื้อง เมทัลชีท คอนกรีต รับน้ำหนักได้ไหม</small></div></li>
+     <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg><div><b>วัดทิศแดดและเงาบัง</b><small>ต้นไม้ ตึกข้างเคียง ด้วยโดรนหรือเครื่องวัด</small></div></li>
+     <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg><div><b>ใบเสนอราคาภายใน 3 วัน</b><small>พร้อมผังวางแผงและตัวเลขคืนทุนรายเดือน</small></div></li>
+    </ul>
+    <div class="bk-ct"><span><b>โทร</b> 08x-xxx-xxxx (ทุกวัน 08:00–18:00)</span><span><b>LINE</b> @baandaed</span><span><b>โชว์รูม</b> ถนนราชพฤกษ์ นนทบุรี (นัดล่วงหน้า)</span></div>
+   </div>
+   <form class="f rv" id="f" novalidate>
+    <div class="blk">
+     <h3><i>1</i>ติดตั้งที่ไหน</h3>
+     <div class="types" id="ty">
+      <button type="button" class="on" data-v="บ้านพักอาศัย"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7M5 10v10h14V10"/></svg>บ้าน</button>
+      <button type="button" data-v="ร้านค้า / อาคาร"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V8l8-4 8 4v13M4 12h16"/></svg>ร้านค้า · อาคาร</button>
+      <button type="button" data-v="โรงงาน"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V10l6 4V10l6 4V6h6v15H3Z"/></svg>โรงงาน</button>
+     </div>
+     <div class="g2">
+      <label>จังหวัด<select name="prov"><option>กรุงเทพมหานคร</option><option>นนทบุรี</option><option>ปทุมธานี</option><option>สมุทรปราการ</option><option>สมุทรสาคร</option><option>ชลบุรี</option><option>ระยอง</option><option>พระนครศรีอยุธยา</option></select></label>
+      <label>ค่าไฟเฉลี่ย/เดือน<select name="bill" id="fBill"><option>ต่ำกว่า 3,000 บาท</option><option selected>3,000–6,000 บาท</option><option>6,000–15,000 บาท</option><option>15,000–50,000 บาท</option><option>มากกว่า 50,000 บาท</option></select></label>
+     </div>
+     <label class="upl"><input type="file" id="file" accept="image/*,.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 16V4M7 9l5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg><span id="fileT"><b>แนบรูปบิลค่าไฟ</b> (ไม่บังคับ) ช่วยให้ประเมินแม่นขึ้น</span></label>
+    </div>
+    <div class="blk">
+     <h3><i>2</i>เลือกวันและเวลา</h3>
+     <div class="cal">
+      <div>
+       <div class="cal-h"><button type="button" id="pm" aria-label="เดือนก่อน"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></button><span id="mLabel">มกราคม 2570</span><button type="button" id="nm" aria-label="เดือนถัดไป"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button></div>
+       <div class="grid7" id="g7"></div>
+       <div class="legend"><span><i></i>เหลือคิวน้อย</span><span><i style="background:#B8C4D3"></i>เต็ม / วันหยุด</span></div>
+      </div>
+      <div class="slots" id="slots"><p id="dLabel">เลือกวันก่อน</p></div>
+     </div>
+    </div>
+    <h3><i>3</i>ข้อมูลติดต่อ</h3>
+    <div class="g2" style="margin-bottom:14px">
+     <label>ชื่อ<input name="name" placeholder="เช่น คุณนก" required></label>
+     <label>เบอร์โทร<input name="tel" placeholder="08x-xxx-xxxx" required></label>
+    </div>
+    <div class="sum" id="sum">ยังไม่ได้เลือกวันนัด</div>
+    <p class="err" id="err">กรุณาเลือกวัน เวลา และกรอกชื่อ เบอร์โทรให้ครบ</p>
+    <button class="btn btn-sun sub" type="submit">ยืนยันนัดสำรวจหน้างาน</button>
+    <div class="ok" id="ok" role="status"><b>ส่งแล้ว (ตัวอย่าง)</b> · ทีมจะโทรยืนยันนัดภายในวันทำการถัดไป
+     <div class="lm-h"><i></i>ข้อความที่ทีมนัดหมายได้รับทาง LINE</div><div class="lm" id="lm"></div>
+    </div>
+   </form>
+  </div>
+ </div>
+</section>
+
+<section style="padding-top:20px">
+ <div class="wrap">
+  <div class="sh rv"><div><span class="eb">ข่าวและกิจกรรม</span><h2>อัปเดตจากบ้านแดด</h2></div></div>
+  <div class="news">
+   <a href="#booking" class="nw rv"><div class="dt"><b>16</b><small>ม.ค. 70</small></div><div><span class="tg">สัมมนาฟรี</span><h3>"ติดโซลาร์บ้านปี 2570 คุ้มไหม" ที่โชว์รูมราชพฤกษ์</h3><p>เสาร์ 10:00–12:00 รับ 40 ที่ ลงทะเบียนทาง LINE</p></div></a>
+   <a href="#faq" class="nw rv"><div class="dt"><b>08</b><small>ม.ค. 70</small></div><div><span class="tg">บทความ</span><h3>ขายไฟคืนการไฟฟ้า 2.20 บาท/หน่วย ต้องเตรียมเอกสารอะไรบ้าง</h3><p>สรุปขั้นตอนโซลาร์ภาคประชาชน ฉบับเข้าใจง่าย</p></div></a>
+   <a href="#packages" class="nw rv"><div class="dt"><b>02</b><small>ม.ค. 70</small></div><div><span class="tg">โปรโมชัน</span><h3>ติดตั้งภายใน มี.ค. 70 รับแบตเตอรี่ 5 kWh ราคาพิเศษ 59,000.-</h3><p>เฉพาะแพ็ก 5 และ 10 kWp จำนวนจำกัด 50 ชุด</p></div></a>
+  </div>
+ </div>
+</section>
+
+<section id="faq" style="padding-top:20px">
+ <div class="wrap">
+  <div class="sh center rv"><div><span class="eb">คำถามที่พบบ่อย</span><h2>เรื่องที่ทุกบ้านถามก่อนติด</h2></div></div>
+  <div class="faq" id="qas">
+   <div class="qa open"><button aria-expanded="true">ฝนตก ฟ้าครึ้ม ยังผลิตไฟได้ไหม<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="ans"><div><p>ได้ แต่ลดลงเหลือประมาณ 10–30% ของวันแดดจัด ตัวเลขคืนทุนที่เราคำนวณใช้ค่าเฉลี่ยทั้งปีที่รวมหน้าฝนแล้ว</p></div></div></div>
+   <div class="qa"><button aria-expanded="false">ไฟดับ โซลาร์ยังใช้ได้หรือเปล่า<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="ans"><div><p>ระบบออนกริดจะหยุดจ่ายไฟเพื่อความปลอดภัยของช่างการไฟฟ้า ถ้าต้องการใช้ไฟตอนไฟดับ ต้องเพิ่มแบตเตอรี่ (อินเวอร์เตอร์ในแพ็กของเรารองรับการต่อเพิ่มภายหลัง)</p></div></div></div>
+   <div class="qa"><button aria-expanded="false">หลังคาจะรั่วไหม ถ้าต้องเจาะยึดแผง<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="ans"><div><p>หลังคากระเบื้องใช้ขายึดแบบเกี่ยวใต้แผ่นไม่ต้องเจาะ หลังคาเมทัลชีทใช้แคลมป์ยึดลอนพร้อมยางกันซึม และเรารับประกันรั่วซึม 5 ปี</p></div></div></div>
+   <div class="qa"><button aria-expanded="false">ต้องล้างแผงบ่อยแค่ไหน<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="ans"><div><p>บ้านในเมืองแนะนำปีละ 2 ครั้ง (ก่อนและหลังหน้าร้อน) โรงงานใกล้ถนนฝุ่นเยอะอาจต้อง 3–4 ครั้ง แอปจะแจ้งเตือนเมื่อการผลิตลดลงผิดปกติ</p></div></div></div>
+   <div class="qa"><button aria-expanded="false">ขออนุญาตการไฟฟ้าใช้เวลานานไหม<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="ans"><div><p>บ้านทั่วไป 2–4 สัปดาห์ เราเดินเรื่องให้ทั้งหมด คุณแค่เซ็นเอกสารและเตรียมสำเนาทะเบียนบ้าน/บัตรประชาชน</p></div></div></div>
+   <div class="qa"><button aria-expanded="false">ผ่อนชำระได้ไหม<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="ans"><div><p>ผ่อน 0% 10 เดือนผ่านบัตรเครดิตที่ร่วมรายการ หรือสินเชื่อโซลาร์ของธนาคาร ผ่อนนานสุด 5 ปี ทีมช่วยเตรียมเอกสารให้</p></div></div></div>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <div class="ft">
+   <div>
+    <a href="#top" class="logo"><svg viewBox="0 0 42 42" fill="none"><rect width="42" height="42" rx="12" fill="#FFC229"/><circle cx="21" cy="17" r="6.5" fill="#0B2545"/><path d="M8 33l5-9h16l5 9H8Z" fill="#fff"/><path d="M15.5 24l-2 9M21 24v9M26.5 24l2 9M10.5 28.5h21" stroke="#FFC229" stroke-width="1.3"/></svg><span><b>บ้านแดด โซลาร์</b><small style="color:#7F95B2">BAANDAED SOLAR</small></span></a>
+    <p>บริษัท บ้านแดด เอ็นเนอร์ยี่ จำกัด (สมมติ) ผู้ออกแบบและติดตั้งระบบโซลาร์รูฟท็อปสำหรับบ้าน อาคาร และโรงงาน</p>
+   </div>
+   <div><h5>บริการ</h5><ul><li><a href="#packages">โซลาร์บ้าน</a></li><li><a href="#services">ร้านค้า · อาคาร</a></li><li><a href="#factory">โรงงาน (PPA / EPC)</a></li><li><a href="#services">ล้างแผง · ดูแลระบบ</a></li></ul></div>
+   <div><h5>ข้อมูล</h5><ul><li><a href="#works">ผลงาน</a></li><li><a href="#calc">คำนวณค่าไฟ</a></li><li><a href="#faq">คำถามที่พบบ่อย</a></li><li><a href="#booking">ร่วมงานกับเรา</a></li></ul></div>
+   <div><h5>ติดต่อ</h5><ul><li>โทร 08x-xxx-xxxx</li><li>LINE @baandaed</li><li>เปิดทุกวัน 08:00–18:00</li><li>โชว์รูม ถ.ราชพฤกษ์ นนทบุรี</li></ul></div>
+  </div>
+  <div class="fb"><span>© 2570 Baandaed Energy (ข้อมูลสมมติ)</span><span>นโยบายความเป็นส่วนตัว</span></div>
+ </div>
+</footer>
+<div class="float"><a href="#booking" class="ln" aria-label="LINE"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 .9l-.1.9c0 .3-.2 1 .9.5s6-3.5 8.2-6C21.4 14.2 22 12.7 22 11c0-4.4-4.5-8-10-8Z"/></svg></a><a href="#booking" class="ph" aria-label="โทร"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></a></div>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const fmt=n=>Math.round(n).toLocaleString('en-US');
+// menu
+const bg=$('#burger'),mn=$('#mnav');bg.onclick=()=>{const o=mn.classList.toggle('open');bg.setAttribute('aria-expanded',o)};mn.querySelectorAll('a').forEach(a=>a.onclick=()=>mn.classList.remove('open'));
+// live kW
+let lk=9412;setInterval(()=>{lk+=Math.round((Math.random()-.5)*60);$('#liveKw').textContent=fmt(lk)+' kW'},2500);
+// calculator
+const bill=$('#bill'),day=$('#day');let type='home';
+const RANGE={home:[1500,30000,500,4500],shop:[5000,150000,1000,25000],fac:[50000,3000000,10000,600000]};
+function paint(r){r.style.setProperty('--p',((r.value-r.min)/(r.max-r.min)*100)+'%')}
+function price(kw,t){if(t==='fac')return kw*25000;if(t==='shop')return kw*26000;if(kw<=3)return 99000;if(kw<=5)return 99000+(kw-3)*23000;if(kw<=10)return 145000+(kw-5)*22800;return kw*24000}
+function calc(){const B=+bill.value,d=day.value/100,rate=4.4,u=B/rate;
+ let kw=u*d*(type==='fac'?.45:type==='shop'?.7:1)/120;const st=type==='home'?[3,5,10,15]:null;
+ if(st){kw=st.find(s=>s>=kw*0.95)||15}else{kw=Math.max(10,Math.round(kw/5)*5)}
+ const prod=kw*120,self=Math.min(prod,u*d*1.05),exp=type==='home'?Math.max(0,prod-self):0;
+ const save=self*rate+exp*2.2,cost=price(kw,type);
+ $('#billO').textContent='฿'+fmt(B);$('#dayO').textContent=day.value+'%';
+ $('#rSave').textContent='฿'+fmt(save);$('#rYear').textContent=fmt(save*12);
+ $('#rKw').textContent=(kw>=1000?(kw/1000).toFixed(2)+' MWp':kw+' kWp');$('#rPn').textContent=fmt(Math.ceil(kw*1000/585))+' แผง';
+ $('#rCost').textContent=type==='fac'?'฿'+fmt(cost)+' หรือ PPA ฿0':'฿'+fmt(cost);$('#rPb').textContent=(cost/(save*12)).toFixed(1)+' ปี';
+ window._calc={B,kw,save};paint(bill);paint(day)}
+$$('#bt button').forEach(b=>b.onclick=()=>{$$('#bt button').forEach(x=>x.classList.toggle('on',x===b));type=b.dataset.t;const[mn,mx,st,v]=RANGE[type];bill.min=mn;bill.max=mx;bill.step=st;bill.value=v;day.value=Math.round(b.dataset.d*100);$('#scale').innerHTML='<span>฿'+fmt(mn)+'</span><span>฿'+fmt(mx)+'</span>';calc()});
+bill.oninput=calc;day.oninput=calc;calc();
+$('#calcCta').addEventListener('click',()=>{const t={home:0,shop:1,fac:2}[type];$$('#ty button')[t].click();const B=window._calc.B;$('#fBill').selectedIndex=B<3000?0:B<6000?1:B<15000?2:B<50000?3:4;window._pk=window._calc.kw+' kWp (จากตัวคำนวณ ประหยัด ~฿'+fmt(window._calc.save)+'/เดือน)'});
+$$('[data-pk]').forEach(a=>a.addEventListener('click',()=>{window._pk=a.dataset.pk;$$('#ty button')[0].click()}));
+// works filter
+$$('#chips button').forEach(b=>b.onclick=()=>{$$('#chips button').forEach(x=>x.classList.toggle('on',x===b));const f=b.dataset.f;$$('#worksG .wk').forEach(w=>w.classList.toggle('hide',f!=='all'&&w.dataset.c!==f))});
+// monitor app
+const D=[['จ.',24.1],['อ.',26.8],['พ.',19.2],['พฤ.',27.9],['ศ.',22.5],['ส.',28.6],['วันนี้',27.4]];const d7=$('#d7');
+function curve(k){const pts=[];for(let i=0;i<=24;i++){const x=i/24*400,h=Math.max(0,Math.sin(Math.PI*i/24));const cl=k<21?(.75+.25*Math.sin(i*1.7)):(.96+.04*Math.sin(i*2.3));pts.push([x,150-h*cl*(k/29)*118])}
+ const l='M'+pts.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' L');$('#cL').setAttribute('d',l);$('#cA').setAttribute('d',l+' L400 150 L0 150Z');
+ $('#aK').textContent=k+' kWh';$('#aS').textContent='ประหยัด ฿'+fmt(k*.71*4.4);$('#aP').textContent=(k/29*4.6).toFixed(1)+' kW';$('#aE').textContent=(k*.29).toFixed(1)+' หน่วย'}
+D.forEach(([n,k],i)=>{const b=document.createElement('button');b.textContent=n;if(i===6)b.classList.add('on');b.onclick=()=>{d7.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');curve(k)};d7.appendChild(b)});curve(27.4);
+// faq
+$$('.qa button').forEach(b=>b.onclick=()=>{const o=b.parentElement.classList.toggle('open');b.setAttribute('aria-expanded',o)});
+// booking: type
+$$('#ty button').forEach(b=>b.onclick=()=>$$('#ty button').forEach(x=>x.classList.toggle('on',x===b)));
+$('#file').onchange=e=>{const f=e.target.files[0];if(f)$('#fileT').innerHTML='<b>แนบแล้ว:</b> '+f.name.replace(/</g,'')};
+// calendar (Jan–Feb 2027)
+const MN=['มกราคม','กุมภาพันธ์'],WD=['อา','จ','อ','พ','พฤ','ศ','ส'],WDF=['อาทิตย์','จันทร์','อังคาร','พุธ','พฤหัสบดี','ศุกร์','เสาร์'];
+const full={0:[1,2,9,12,19,20,27],1:[2,13,14]},few={0:[5,6,14,15,22,26],1:[4,5,10]};
+const SL=[['09:00','เช้า'],['10:30','เช้า'],['13:00','บ่าย'],['14:30','บ่าย'],['16:00','เย็น']];
+let mo=0,sel=null,slot=null;
+function cal(){$('#mLabel').textContent=MN[mo]+' 2570';$('#pm').disabled=mo===0;$('#nm').disabled=mo===1;
+ const first=new Date(2027,mo,1).getDay(),days=new Date(2027,mo+1,0).getDate();let h=WD.map(w=>'<div class="w">'+w+'</div>').join('');
+ for(let i=0;i<first;i++)h+='<span></span>';
+ for(let d=1;d<=days;d++){const wd=new Date(2027,mo,d).getDay(),isFull=full[mo].includes(d)||wd===0,past=mo===0&&d<4;
+  const c=(isFull?'full':'')+(few[mo].includes(d)?' few':'')+(sel&&sel.m===mo&&sel.d===d?' on':'');
+  h+='<button type="button" class="'+c+'" data-d="'+d+'" '+(isFull||past?'disabled':'')+'>'+d+'</button>'}
+ $('#g7').innerHTML=h}
+$('#pm').onclick=()=>{mo=0;cal()};$('#nm').onclick=()=>{mo=1;cal()};
+$('#g7').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;sel={m:mo,d:+b.dataset.d};slot=null;cal();
+ const wd=new Date(2027,mo,sel.d).getDay();const lab=WDF[wd]+' '+sel.d+' '+MN[mo];
+ const seed=(sel.d*7+mo)%5;$('#slots').innerHTML='<p id="dLabel">'+lab+'</p>'+SL.map(([t,l],i)=>'<button type="button" data-t="'+t+'" '+((i===seed||(few[mo].includes(sel.d)&&i===(seed+2)%5))?'disabled':'')+'>'+t+' น. <small>'+l+'</small></button>').join('');summ()};
+$('#slots').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;$$('#slots button').forEach(x=>x.classList.toggle('on',x===b));slot=b.dataset.t;summ()};
+function summ(){$('#sum').innerHTML=sel?('นัดสำรวจ: <b>'+$('#dLabel').textContent+' 2570'+(slot?' เวลา '+slot+' น.':' · เลือกเวลา')+'</b>'):'ยังไม่ได้เลือกวันนัด'}
+cal();
+$('#f').onsubmit=e=>{e.preventDefault();const f=e.target,v=n=>f.elements[n].value.trim();
+ if(!sel||!slot||!v('name')||!v('tel')){$('#err').style.display='block';return}$('#err').style.display='none';
+ $('#lm').textContent='[นัดสำรวจหน้างานใหม่]\nลูกค้า: '+v('name')+' · '+v('tel')+'\nประเภท: '+$('#ty .on').dataset.v+' · จ.'+f.elements.prov.value+'\nค่าไฟ: '+f.elements.bill.value+(window._pk?'\nสนใจ: '+window._pk:'')+'\nนัด: '+$('#dLabel').textContent+' 2570 เวลา '+slot+' น.\nแนบบิล: '+($('#file').files[0]?'มี':'ไม่มี');
+ $('#ok').classList.add('show');const s=f.querySelector('.sub');s.textContent='ส่งแล้ว (ตัวอย่าง)';s.disabled=true};
+// reveal
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}}),{threshold:.1});$$('.rv').forEach(el=>io.observe(el));
+})();
+</script>
+</body>
+</html>

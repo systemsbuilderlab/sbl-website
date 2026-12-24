@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>PLIEW พลิ้ว · หูฟังไร้สายและอุปกรณ์เสริม ออกแบบในไทย</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1d1d1f;--mut:#6e6e73;--bg:#f5f5f4;--line:#d9d9d6;--acc:#e8572a;--acc2:#c9441c;--dark:#121213;--sand:#f1ebe2}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Inter","Noto Sans Thai",sans-serif;color:var(--ink);background:#fff;font-size:16px;line-height:1.55;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+svg.i{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.demo{position:relative;z-index:90;background:#0b0b0c;color:#c9c9cc;font-size:13px;text-align:center;padding:6px 16px;height:32px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.demo b{color:#fff;font-weight:600}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:70;height:48px;background:rgba(250,250,249,.8);backdrop-filter:saturate(180%) blur(18px);-webkit-backdrop-filter:saturate(180%) blur(18px);border-bottom:1px solid rgba(0,0,0,.06)}
+.nav .in{max-width:1040px;margin:0 auto;height:100%;display:flex;align-items:center;justify-content:space-between;padding:0 22px;font-size:12.5px}
+.logo{display:flex;align-items:baseline;gap:6px;font-weight:700;letter-spacing:.14em;font-size:15px}
+.logo small{font-weight:500;letter-spacing:0;font-size:11px;color:var(--mut)}
+.nav .links{display:flex;gap:30px;color:#333}
+.nav .links a:hover{color:#000}
+.nav .tools{display:flex;gap:20px;align-items:center}
+.bag{position:relative}
+.bag i{position:absolute;top:-5px;right:-8px;background:var(--acc);color:#fff;font-style:normal;font-size:9.5px;min-width:15px;height:15px;border-radius:8px;display:grid;place-items:center;padding:0 3px;font-weight:600}
+.bag i:empty{display:none}
+.burger{display:none}
+.ribbon{background:var(--bg);text-align:center;font-size:13.5px;padding:13px 20px;color:#333}
+.ribbon a{color:var(--acc2)}
+
+/* tiles */
+.tile{position:relative;overflow:hidden;text-align:center;background:#fff}
+.tile+.tile{margin-top:12px}
+.tile .cap{position:relative;z-index:2;padding:56px 20px 0}
+.tile .eyebrow{font-size:14px;font-weight:600;color:var(--acc)}
+.tile h2{font-size:clamp(40px,5.2vw,58px);line-height:1.08;font-weight:600;letter-spacing:-.015em}
+.tile h2 span{display:block;font-size:.5em;font-weight:500;letter-spacing:0;margin-top:10px;line-height:1.35}
+.tile .price{font-size:15px;color:var(--mut);margin-top:10px}
+.btns{display:flex;gap:14px;justify-content:center;margin-top:20px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;height:40px;padding:0 22px;border-radius:999px;font-size:15px;background:var(--acc);color:#fff;transition:background .2s}
+.pill:hover{background:var(--acc2)}
+.pill.o{background:transparent;color:var(--acc2);box-shadow:inset 0 0 0 1px var(--acc2)}
+.pill.o:hover{background:var(--acc2);color:#fff}
+.tile .ph{position:relative;margin-top:24px}
+.tile .ph img{width:100%;object-fit:cover}
+.dark{background:var(--dark);color:#f5f5f7}
+.dark .price{color:#a1a1a6}
+.dark .pill.o{color:#ff8a63;box-shadow:inset 0 0 0 1px #ff8a63}
+.dark .pill.o:hover{background:#ff8a63;color:#111}
+
+.hero .ph{max-width:980px;margin:0 auto}
+.hero{min-height:calc(100vh - 128px);display:flex;flex-direction:column;justify-content:space-between}
+.hero .ph img{height:min(60vh,600px);object-fit:contain;transform:scale(var(--s,1));transition:transform .1s linear}
+.t-sound .ph img{height:620px;object-position:50% 60%}
+.t-sound .ph:before{content:"";position:absolute;inset:0 0 auto;height:200px;background:linear-gradient(var(--dark),transparent);z-index:1}
+.t-pro{background:#f6e33f}
+.t-pro .eyebrow{color:#7a3b12}
+.t-pro .price{color:#5a5312}
+.t-pro .pill{background:#1d1d1f}.t-pro .pill:hover{background:#000}
+.t-pro .pill.o{background:transparent;color:#1d1d1f;box-shadow:inset 0 0 0 1px #1d1d1f}
+.t-pro .pill.o:hover{background:#1d1d1f;color:#f6e33f}
+.t-pro .ph img{height:600px;object-position:50% 58%}
+
+.up{opacity:0;transform:translateY(22px);animation:up 1s cubic-bezier(.2,.7,.2,1) forwards}
+.d1{animation-delay:.15s}.d2{animation-delay:.3s}.d3{animation-delay:.45s}
+@keyframes up{to{opacity:1;transform:none}}
+.rv{opacity:0;transform:translateY(30px);transition:opacity .9s,transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+/* grid tiles */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px}
+.g{position:relative;overflow:hidden;text-align:center;min-height:580px;display:flex;flex-direction:column}
+.g .cap{padding:48px 20px 0;position:relative;z-index:2}
+.g h3{font-size:clamp(30px,3vw,40px);font-weight:600;line-height:1.1;letter-spacing:-.01em}
+.g p{font-size:17px;margin-top:8px}
+.g .btns{margin-top:16px}
+.g .pill{height:34px;font-size:14px;padding:0 17px}
+.g .ph{flex:1;position:relative;margin-top:16px;min-height:300px}
+.g .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.g:hover .ph img{transform:scale(1.04)}
+.g-volt{background:#1a1613;color:#f5f0ea}
+.g-volt .ph:before,.g-hub .ph:before,.g-halo .ph:before,.g-lite .ph:before{content:"";position:absolute;inset:0 0 auto;height:90px;z-index:1}
+.g-volt .ph:before{background:linear-gradient(#1a1613,transparent)}
+.g-volt .pill.o{color:#ff8a63;box-shadow:inset 0 0 0 1px #ff8a63}
+.g-hub{background:#ecebe8}.g-hub .ph:before{background:linear-gradient(#ecebe8,transparent)}
+.g-halo{background:#f4de4a}.g-halo .ph:before{background:linear-gradient(#f4de4a,transparent)}
+.g-halo .pill{background:#1d1d1f}.g-halo .pill.o{background:transparent;color:#1d1d1f;box-shadow:inset 0 0 0 1px #1d1d1f}
+.g-lite{background:#f3f3f1}.g-lite .ph:before{background:linear-gradient(#f3f3f1,transparent)}
+.tag{display:inline-block;font-size:12px;font-weight:600;color:var(--acc);margin-bottom:6px;letter-spacing:.02em}
+
+/* scrolly */
+.scrolly{height:300vh;background:#000;color:#f5f5f7;position:relative}
+.scrolly .stick{position:sticky;top:48px;height:calc(100vh - 48px);overflow:hidden;display:grid;place-items:center}
+.scrolly .bgimg{position:absolute;inset:0}
+.scrolly .bgimg img{width:100%;height:100%;object-fit:cover;opacity:.75;transform:scale(var(--z,1.25));transition:transform .08s linear}
+.scrolly .bgimg:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 55%,rgba(0,0,0,0) 20%,rgba(0,0,0,.7) 75%)}
+.steps{position:relative;z-index:2;text-align:center;width:100%;height:100%}
+.step{position:absolute;left:50%;top:50%;transform:translate(-50%,-40%);opacity:0;transition:opacity .5s,transform .5s;width:min(760px,90%)}
+.step.on{opacity:1;transform:translate(-50%,-50%)}
+.step b{display:block;font-size:clamp(72px,11vw,150px);line-height:1;font-weight:700;letter-spacing:-.03em;background:linear-gradient(180deg,#fff 30%,#ffb08f);-webkit-background-clip:text;background-clip:text;color:transparent}
+.step p{font-size:clamp(19px,2vw,24px);font-weight:500;margin-top:14px;color:#e8e8ed}
+.step small{display:block;font-size:13px;color:#a1a1a6;margin-top:10px}
+.prog{position:absolute;right:28px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px;z-index:3}
+.prog i{width:6px;height:6px;border-radius:50%;background:#555;transition:background .3s,height .3s}
+.prog i.on{background:#fff;height:22px;border-radius:3px}
+
+/* word reveal */
+.reveal{max-width:980px;margin:0 auto;padding:130px 24px 120px;font-size:clamp(28px,3.6vw,46px);line-height:1.3;font-weight:600;letter-spacing:-.01em}
+.reveal span{color:#d2d2d7;transition:color .3s}
+.reveal span.lit{color:var(--ink)}
+.reveal span.acc.lit{color:var(--acc)}
+
+/* shop */
+.sec{max-width:1120px;margin:0 auto;padding:90px 24px}
+.sec-h{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:30px}
+.sec-h h2{font-size:clamp(34px,4vw,48px);font-weight:600;letter-spacing:-.015em;line-height:1.1}
+.sec-h h2 em{font-style:normal;color:var(--mut)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs button{height:36px;padding:0 16px;border-radius:999px;font-size:14px;background:var(--bg);color:#333}
+.tabs button.on{background:var(--ink);color:#fff}
+.shopgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:var(--bg);border-radius:22px;overflow:hidden;cursor:pointer;display:flex;flex-direction:column;transition:transform .35s,box-shadow .35s}
+.card:hover{transform:translateY(-4px);box-shadow:0 14px 40px rgba(0,0,0,.08)}
+.card .im{aspect-ratio:4/3;overflow:hidden;position:relative}
+.card .im img{width:100%;height:100%;object-fit:cover}
+.card .new{position:absolute;top:14px;left:14px;background:#fff;box-shadow:0 1px 6px rgba(0,0,0,.12);font-size:11.5px;font-weight:600;color:var(--acc2);padding:3px 10px;border-radius:999px}
+.card .b{padding:20px 22px 22px;display:flex;flex-direction:column;flex:1}
+.card .cat{font-size:12.5px;color:var(--mut)}
+.card h4{font-size:20px;font-weight:600;margin:2px 0 6px}
+.card .sp{font-size:14px;color:#444;flex:1}
+.card .row{display:flex;align-items:center;justify-content:space-between;margin-top:16px}
+.dots{display:flex;gap:6px}
+.dots i{width:13px;height:13px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.18)}
+.card .pr{font-weight:600}
+.card .pr s{font-weight:400;color:var(--mut);font-size:13px;margin-left:6px}
+
+/* compare */
+.cmp{background:var(--bg)}
+.cmpgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;text-align:center}
+.cmpcol select{width:100%;height:44px;border:1px solid var(--line);border-radius:12px;background:#fff;padding:0 14px;font-size:15px;font-weight:500;margin-bottom:22px;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23555' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;background-size:16px}
+.cmpcol .cim{aspect-ratio:4/3;border-radius:18px;overflow:hidden;background:#fff}
+.cmpcol .cim img{width:100%;height:100%;object-fit:cover}
+.cmpcol h4{font-size:22px;font-weight:600;margin-top:18px}
+.cmpcol .cp{color:var(--mut);font-size:15px}
+.cmpcol .pill{margin-top:14px;height:34px;font-size:14px}
+.spec{border-top:1px solid var(--line);margin-top:24px}
+.spec div{padding:16px 6px;border-bottom:1px solid var(--line);min-height:84px;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.spec b{font-size:17px;font-weight:600}
+.spec small{color:var(--mut);font-size:12.5px}
+.spec .no{color:#b0b0b5}
+.spec svg{width:22px;height:22px;stroke:var(--ink);fill:none;stroke-width:1.6}
+
+/* life + reviews */
+.life{position:relative;height:88vh;min-height:560px;overflow:hidden;color:#fff}
+.life img{position:absolute;inset:-8% 0;width:100%;height:116%;object-fit:cover;transform:translateY(var(--py,0))}
+.life:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.55),rgba(0,0,0,0) 60%)}
+.life .cap{position:absolute;z-index:2;left:max(24px,calc((100% - 1072px)/2));bottom:70px;max-width:520px}
+.life h2{font-size:clamp(34px,4.4vw,54px);line-height:1.12;font-weight:600;letter-spacing:-.015em}
+.life p{font-size:18px;margin-top:14px;color:#eee}
+.rvw{display:grid;grid-template-columns:1.1fr 1fr 1fr 1fr;gap:16px;align-items:stretch}
+.score{padding:6px 10px 0 0}
+.score b{font-size:64px;font-weight:700;line-height:1;letter-spacing:-.03em}
+.stars{display:flex;gap:3px;margin:10px 0}
+.stars svg{width:16px;height:16px;fill:var(--acc);stroke:none}
+.score p{font-size:14px;color:var(--mut)}
+.rc{background:var(--bg);border-radius:20px;padding:24px}
+.rc .who{display:flex;gap:12px;align-items:center;margin-bottom:12px}
+.rc .av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:600;color:#fff;font-size:15px}
+.rc .who b{display:block;font-size:15px;font-weight:600}
+.rc .who small{font-size:12.5px;color:var(--mut)}
+.rc p{font-size:15px;color:#333}
+
+/* why buy */
+.why{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 24px 20px;scrollbar-width:none;max-width:1168px;margin:0 auto}
+.why::-webkit-scrollbar{display:none}
+.wc{flex:0 0 300px;scroll-snap-align:start;background:#fff;border-radius:22px;padding:28px;min-height:230px;box-shadow:0 2px 14px rgba(0,0,0,.05)}
+.wc svg{width:34px;height:34px;stroke:var(--acc);fill:none;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.wc h4{font-size:20px;font-weight:600;margin:18px 0 8px;line-height:1.3}
+.wc p{font-size:14.5px;color:#444}
+.whywrap{background:var(--bg);padding:84px 0 70px}
+.whywrap .sec-h{max-width:1120px;margin:0 auto 26px;padding:0 24px}
+
+/* faq + help */
+.help{display:grid;grid-template-columns:1fr 1.3fr;gap:60px}
+.help h2{font-size:clamp(32px,3.6vw,44px);font-weight:600;line-height:1.12;letter-spacing:-.01em}
+.help p.l{color:#444;margin:14px 0 24px}
+.contact{display:flex;flex-direction:column;gap:10px;font-size:15px}
+.contact a{display:flex;align-items:center;gap:10px}
+.contact svg{width:20px;height:20px;stroke:var(--acc2)}
+details{border-bottom:1px solid var(--line)}
+details summary{list-style:none;cursor:pointer;padding:20px 0;font-size:18px;font-weight:500;display:flex;justify-content:space-between;gap:16px}
+details summary::-webkit-details-marker{display:none}
+details summary:after{content:"+";font-size:24px;line-height:1;color:var(--mut);transition:transform .25s}
+details[open] summary:after{transform:rotate(45deg)}
+details .a{padding:0 0 22px;color:#444;font-size:15.5px}
+
+/* footer */
+footer{background:var(--bg);font-size:12.5px;color:#6e6e73}
+footer .in{max-width:1040px;margin:0 auto;padding:22px 22px 26px}
+.fnote{border-bottom:1px solid var(--line);padding-bottom:16px;line-height:1.7}
+.fcols{display:grid;grid-template-columns:repeat(5,1fr);gap:20px;padding:22px 0;border-bottom:1px solid var(--line)}
+.fcols h5{color:#1d1d1f;font-weight:600;font-size:12.5px;margin-bottom:10px}
+.fcols a{display:block;margin-bottom:8px}
+.fcols a:hover{text-decoration:underline}
+.fbot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-top:16px}
+.pay{display:flex;gap:6px;flex-wrap:wrap}
+.pay span{border:1px solid var(--line);background:#fff;border-radius:5px;padding:2px 8px;font-size:11.5px;color:#444}
+
+/* drawers / pages */
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:95;opacity:0;pointer-events:none;transition:opacity .3s}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:#fff;z-index:96;transform:translateX(100%);transition:transform .4s cubic-bezier(.2,.7,.2,1);display:flex;flex-direction:column}
+.drawer.on{transform:none;visibility:visible}
+.drawer{visibility:hidden;transition:transform .4s cubic-bezier(.2,.7,.2,1),visibility 0s .4s}.drawer.on{transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:20px 24px;border-bottom:1px solid var(--line)}
+.dh h3{font-size:20px;font-weight:600}
+.x{width:36px;height:36px;border-radius:50%;background:var(--bg);display:grid;place-items:center}
+.items{flex:1;overflow:auto;padding:8px 24px}
+.it{display:grid;grid-template-columns:76px 1fr auto;gap:14px;padding:16px 0;border-bottom:1px solid #eee;align-items:start}
+.it img{width:76px;height:76px;object-fit:cover;border-radius:12px}
+.it h5{font-size:15px;font-weight:600}
+.it small{display:block;font-size:12.5px;color:var(--mut);line-height:1.5}
+.qty{display:inline-flex;align-items:center;gap:12px;margin-top:8px;border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:14px}
+.qty button{width:20px;font-size:16px}
+.it .r{text-align:right;font-size:15px;font-weight:600}
+.rm{display:block;margin-top:6px;font-size:12.5px;color:var(--acc2);font-weight:400;margin-left:auto}
+.df{padding:20px 24px;border-top:1px solid var(--line)}
+.shipbar{font-size:13.5px;color:#444;margin-bottom:14px}
+.pb{height:4px;background:#eee;border-radius:2px;margin-top:8px;overflow:hidden}
+.pb i{display:block;height:100%;background:var(--acc);transition:width .4s}
+.tot{display:flex;justify-content:space-between;font-size:17px;font-weight:600;margin-bottom:6px}
+.inst{font-size:13px;color:var(--mut);margin-bottom:14px}
+.big{width:100%;height:50px;border-radius:14px;background:var(--acc);color:#fff;font-size:16px;font-weight:500}
+.big:hover{background:var(--acc2)}
+.empty{text-align:center;color:var(--mut);padding:60px 0}
+
+.page{position:fixed;inset:0;z-index:97;background:#fff;overflow:auto;transform:translateY(100%);transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.page{visibility:hidden;transition:transform .45s cubic-bezier(.2,.7,.2,1),visibility 0s .45s}
+.page.on{transform:none;visibility:visible;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.ptop{position:sticky;top:0;background:rgba(255,255,255,.9);backdrop-filter:blur(14px);display:flex;justify-content:space-between;align-items:center;padding:14px 24px;border-bottom:1px solid #eee;z-index:2}
+.pdp{max-width:1120px;margin:0 auto;padding:36px 24px 80px;display:grid;grid-template-columns:1.25fr 1fr;gap:56px}
+.gal .main{aspect-ratio:4/3;border-radius:24px;overflow:hidden;background:var(--bg)}
+.gal .main img{width:100%;height:100%;object-fit:cover;transition:opacity .3s}
+.thumbs{display:flex;gap:10px;margin-top:12px}
+.thumbs button{width:76px;height:58px;border-radius:12px;overflow:hidden;opacity:.55;box-shadow:inset 0 0 0 2px transparent}
+.thumbs button.on{opacity:1;outline:2px solid var(--ink);outline-offset:2px}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+.pinfo .cat{font-size:13px;color:var(--acc2);font-weight:600}
+.pinfo h2{font-size:38px;font-weight:600;letter-spacing:-.015em;line-height:1.1;margin:4px 0 8px}
+.pinfo .pp{font-size:19px}
+.pinfo .pp small{display:block;font-size:13.5px;color:var(--mut)}
+.pinfo .desc{color:#444;margin:16px 0 4px;font-size:15.5px}
+.lab{font-size:15px;font-weight:600;margin:24px 0 10px}
+.lab span{font-weight:400;color:var(--mut)}
+.sw{display:flex;gap:12px}
+.sw button{width:34px;height:34px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.18)}
+.sw button.on{outline:2px solid var(--acc);outline-offset:3px}
+.eng{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.eng input[type=text]{flex:1;border:0;outline:0;font-size:15px;min-width:0}
+.eng small{color:var(--mut);font-size:12px;white-space:nowrap}
+.feat{list-style:none;margin-top:22px;border-top:1px solid #eee}
+.feat li{display:flex;gap:10px;padding:11px 0;border-bottom:1px solid #eee;font-size:14.5px;color:#333}
+.feat svg{flex:0 0 18px;stroke:var(--acc2)}
+.buyrow{display:flex;gap:12px;margin-top:24px;align-items:center}
+.buyrow .qty{margin:0;height:50px;padding:0 16px}
+.buyrow .big{flex:1}
+.mini{font-size:13px;color:var(--mut);margin-top:12px;display:flex;gap:8px;align-items:center}
+
+.co{max-width:1040px;margin:0 auto;padding:36px 24px 80px;display:grid;grid-template-columns:1.3fr 1fr;gap:48px}
+.co h3{font-size:19px;font-weight:600;margin:28px 0 12px}
+.co h3:first-child{margin-top:0}
+.fl{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fl .w{grid-column:1/-1}
+.fl input,.fl textarea,.fl select{border:1px solid var(--line);border-radius:12px;padding:13px 14px;font-size:15px;width:100%;background:#fff}
+.opt{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:14px;padding:15px 16px;margin-bottom:8px;cursor:pointer;font-size:15px}
+.opt.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.opt b{margin-left:auto;font-weight:600}
+.opt input{accent-color:var(--acc)}
+.payx{display:none;padding:4px 4px 16px 4px;font-size:14px;color:#444}
+.payx.on{display:block}
+.qr{display:flex;gap:18px;align-items:center;background:var(--bg);border-radius:16px;padding:16px}
+.qr svg{width:120px;height:120px;background:#fff;padding:8px;border-radius:8px;flex:0 0 120px}
+.months{display:flex;gap:8px;margin-top:6px}
+.months button{flex:1;border:1px solid var(--line);border-radius:12px;padding:10px 6px;font-size:13.5px;line-height:1.35}
+.months button.on{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.months b{display:block;font-size:15px}
+.sum{background:var(--bg);border-radius:22px;padding:24px;align-self:start;position:sticky;top:90px}
+.li{display:grid;grid-template-columns:56px 1fr auto;gap:12px;align-items:center;font-size:14px;margin-bottom:12px}
+.li img{width:56px;height:56px;border-radius:10px;object-fit:cover}
+.tr{display:flex;justify-content:space-between;font-size:15px;padding:6px 0}
+.tr.t{border-top:1px solid var(--line);margin-top:8px;padding-top:14px;font-size:18px;font-weight:600}
+.done{max-width:620px;margin:0 auto;padding:60px 24px 90px;text-align:center}
+.ok{width:64px;height:64px;border-radius:50%;background:var(--acc);display:grid;place-items:center;margin:0 auto 20px}
+.ok svg{width:30px;height:30px;stroke:#fff;fill:none;stroke-width:2.4}
+.done h2{font-size:32px;font-weight:600}
+.done>p{color:#555;margin-top:8px}
+.line{text-align:left;background:#8cabd8;border-radius:20px;padding:18px;margin-top:30px}
+.line .lh{display:flex;gap:10px;align-items:center;color:#fff;font-size:13px;margin-bottom:12px}
+.line .lh i{background:#06c755;color:#fff;font-style:normal;font-weight:700;font-size:11px;padding:3px 7px;border-radius:6px}
+.bubble{background:#fff;border-radius:4px 18px 18px 18px;padding:14px 16px;font-size:14px;white-space:pre-line;line-height:1.6;max-width:92%}
+.line small{display:block;color:#eef;font-size:11px;margin-top:6px}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:#1d1d1f;color:#fff;padding:12px 20px;border-radius:999px;font-size:14px;opacity:0;transition:.3s;z-index:120;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.mnav{position:fixed;inset:80px 0 0;background:rgba(250,250,249,.97);backdrop-filter:blur(20px);z-index:69;padding:20px 32px;display:none;flex-direction:column}
+.mnav.on{display:flex}
+.mnav a{font-size:26px;font-weight:600;padding:9px 0}
+
+@media (max-width:900px){
+ .nav .links{display:none}
+ .burger{display:block}
+ .grid2{grid-template-columns:1fr}
+ .shopgrid{grid-template-columns:1fr 1fr}
+ .cmpgrid{gap:12px}
+ .rvw{grid-template-columns:1fr 1fr}
+ .help{grid-template-columns:1fr;gap:30px}
+ .fcols{grid-template-columns:1fr 1fr}
+ .pdp,.co{grid-template-columns:1fr;gap:28px}
+ .sum{position:static}
+}
+@media (max-width:600px){
+ .demo{font-size:12px}
+ .ribbon{font-size:12.5px}
+ .tile .cap{padding-top:44px}
+ .tile h2{font-size:38px}
+ .t-sound .ph img,.t-pro .ph img{height:380px}
+ .hero{min-height:0}
+ .hero .ph img{height:320px}
+ .g{min-height:500px}
+ .shopgrid{grid-template-columns:1fr}
+ .cmpgrid{grid-template-columns:1fr 1fr}
+ .cmpcol:nth-child(3){display:none}
+ .cmpcol h4{font-size:18px}
+ .spec b{font-size:15px}
+ .rvw{grid-template-columns:1fr}
+ .life{height:70vh}
+ .life .cap{bottom:40px}
+ .reveal{padding:90px 22px 80px}
+ .prog{right:12px}
+ .sec{padding:70px 20px}
+ .wc{flex-basis:260px}
+ .fl{grid-template-columns:1fr}
+ .pinfo h2{font-size:30px}
+ .qr{flex-direction:column;text-align:center}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.up,.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="demo">เว็บไซต์ตัวอย่างโดย <b>ทีม SBL</b> · ข้อมูลสมมติ</div>
+
+<nav class="nav" aria-label="เมนูหลัก"><div class="in">
+  <a class="logo" href="#top">PLIEW <small>พลิ้ว</small></a>
+  <div class="links">
+    <a href="#shop" onclick="filt('ear')">หูฟังไร้สาย</a>
+    <a href="#shop" onclick="filt('head')">หูฟังครอบหู</a>
+    <a href="#shop" onclick="filt('power')">พาวเวอร์แบงก์</a>
+    <a href="#shop" onclick="filt('acc')">อุปกรณ์ต่อพ่วง</a>
+    <a href="#compare">เปรียบเทียบรุ่น</a>
+    <a href="#help">ช่วยเหลือ</a>
+  </div>
+  <div class="tools">
+    <a href="#shop" aria-label="ค้นหาสินค้า"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg></a>
+    <button class="bag" onclick="openCart()" aria-label="ตะกร้าสินค้า"><svg class="i" viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><i id="cc"></i></button>
+    <button class="burger" onclick="toggleM()" aria-label="เปิดเมนู"><svg class="i" viewBox="0 0 24 24"><path d="M4 9h16M4 15h16"/></svg></button>
+  </div>
+</div></nav>
+<div class="mnav" id="mnav">
+  <a href="#shop" onclick="filt('ear');toggleM()">หูฟังไร้สาย</a><a href="#shop" onclick="filt('head');toggleM()">หูฟังครอบหู</a><a href="#shop" onclick="filt('power');toggleM()">พาวเวอร์แบงก์</a><a href="#shop" onclick="filt('acc');toggleM()">อุปกรณ์ต่อพ่วง</a><a href="#compare" onclick="toggleM()">เปรียบเทียบรุ่น</a><a href="#help" onclick="toggleM()">ช่วยเหลือ</a>
+</div>
+
+<div class="ribbon" id="top">ผ่อน 0% นานสูงสุด 6 เดือน ผ่านบัตรเครดิตที่ร่วมรายการ และส่งฟรีทั่วไทยเมื่อซื้อครบ 990 บาท <a href="#shop">เลือกซื้อ ›</a></div>
+
+<!-- 1. hero: Halo -->
+<section class="tile hero">
+  <div class="cap">
+    <div class="eyebrow up">ใหม่</div>
+    <h2 class="up d1">PLIEW Halo<span>ฟังได้ทั้งวัน โดยไม่ต้องถอดพักหู</span></h2>
+    <div class="price up d2">เริ่มต้น ฿3,490 หรือผ่อน ฿582/เดือน นาน 6 เดือน</div>
+    <div class="btns up d3"><a class="pill" href="#" onclick="openP('halo');return false">ซื้อ</a><a class="pill o" href="#compare">เทียบกับรุ่นอื่น</a></div>
+  </div>
+  <div class="ph"><!-- pexels 3394666 --><img id="heroImg" src="img/halo-white.jpg" alt="หูฟังครอบหู PLIEW Halo สีขาวนม"></div>
+</section>
+
+<!-- 2. Sound 2 dark -->
+<section class="tile dark t-sound">
+  <div class="cap rv">
+    <div class="eyebrow">ขายดีอันดับ 1 ของเรา</div>
+    <h2>PLIEW Sound 2<span>เล็กกว่าเหรียญสิบ ใส่แล้วลืมว่าใส่อยู่</span></h2>
+    <div class="price">฿1,290 · ฟังรวมเคส 32 ชั่วโมง</div>
+    <div class="btns"><a class="pill" href="#" onclick="openP('s2');return false">ซื้อ</a><a class="pill o" href="#story">ดูเพิ่มเติม</a></div>
+  </div>
+  <div class="ph"><!-- pexels 10958687 --><img src="img/sound2-hero.jpg" alt="หูฟังไร้สาย PLIEW Sound 2 สีกราไฟต์ในเคสชาร์จ" loading="lazy"></div>
+</section>
+
+<!-- 3. Sound Pro -->
+<section class="tile t-pro">
+  <div class="cap rv">
+    <div class="eyebrow">ตัดเสียงรบกวน -42 dB</div>
+    <h2>PLIEW Sound Pro<span>เงียบลง แม้บนรถไฟฟ้าชั่วโมงเร่งด่วน</span></h2>
+    <div class="price">฿2,990 · ชาร์จไร้สายได้</div>
+    <div class="btns"><a class="pill" href="#" onclick="openP('pro');return false">ซื้อ</a><a class="pill o" href="#quiet">ฟังว่าเงียบแค่ไหน</a></div>
+  </div>
+  <div class="ph"><!-- pexels 33242733 --><img src="img/soundpro.jpg" alt="หูฟัง PLIEW Sound Pro สีดำด้านในเคส บนพื้นสีเหลือง" loading="lazy"></div>
+</section>
+
+<!-- 4. scrollytelling -->
+<section class="scrolly" id="quiet" aria-label="จุดเด่น Sound Pro">
+  <div class="stick">
+    <div class="bgimg"><!-- pexels 33693715 --><img id="zimg" src="img/sound2-hand.jpg" alt="มือถือเคสหูฟัง PLIEW Sound Pro" loading="lazy"></div>
+    <div class="steps">
+      <div class="step on"><b>-42 dB</b><p>ตัดเสียงรถ เสียงแอร์ เสียงคนคุยรอบตัว</p><small>วัดที่ความถี่ 100–1,000 Hz ในห้องทดสอบของเรา</small></div>
+      <div class="step"><b>36 ชม.</b><p>ฟังได้ 9 ชั่วโมงต่อการชาร์จ รวมเคสอีก 27 ชั่วโมง</p><small>เปิด ANC ที่ระดับเสียง 50%</small></div>
+      <div class="step"><b>10 นาที</b><p>ชาร์จสั้นๆ ระหว่างแต่งตัว ได้ฟังอีก 2 ชั่วโมง</p><small>ผ่านสาย USB-C · ชาร์จไร้สายมาตรฐาน Qi</small></div>
+      <div class="step"><b>2 เครื่อง</b><p>เชื่อมมือถือกับโน้ตบุ๊กพร้อมกัน สายเข้าตอนประชุมก็สลับให้เอง</p><small>Bluetooth 5.4 · Multipoint</small></div>
+    </div>
+    <div class="prog"><i class="on"></i><i></i><i></i><i></i></div>
+  </div>
+</section>
+
+<!-- 5. word reveal story -->
+<section id="story"><p class="reveal" id="reveal">เราเริ่มจาก|ห้องเล็กๆ|ย่านอารีย์|ในปี 2564|ด้วยคำถามเดียว:|ทำไมหูฟังดีๆ|ต้องแพง|เกินครึ่งเดือนเงินเดือน?|วันนี้|PLIEW|ออกแบบ|และจูนเสียงเอง|ทุกรุ่น|ตรวจ QC|ทีละชิ้น|ก่อนแพ็กส่ง|และเปลี่ยนตัวใหม่ให้|ถ้าเสียใน 12 เดือน</p></section>
+
+<!-- 6. grid tiles -->
+<section class="grid2">
+  <div class="g g-volt rv">
+    <div class="cap"><span class="tag">พลังงาน</span><h3>Volt 20K</h3><p>20,000 mAh · 65W · 6 พอร์ต ชาร์จโน้ตบุ๊กได้</p><div class="btns"><a class="pill" href="#" onclick="openP('volt');return false">ซื้อ ฿1,590</a><a class="pill o" href="#compare-power" onclick="filt('power')">ดูรายละเอียด</a></div></div>
+    <div class="ph"><!-- pexels 29356607 --><img src="img/volt.jpg" alt="พาวเวอร์แบงก์ PLIEW Volt 20K หกพอร์ตในมือ" loading="lazy"></div>
+  </div>
+  <div class="g g-hub rv">
+    <div class="cap"><span class="tag">ต่อพ่วง</span><h3>Hub 7-in-1</h3><p>HDMI 4K · USB-A 3 ช่อง · SD · ชาร์จผ่าน 100W</p><div class="btns"><a class="pill" href="#" onclick="openP('hub');return false">ซื้อ ฿1,190</a></div></div>
+    <div class="ph"><!-- pexels 3921695 --><img src="img/hub.jpg" alt="ฮับ USB-C PLIEW Hub 7-in-1 อะลูมิเนียมสีเทา" loading="lazy"></div>
+  </div>
+  <div class="g g-halo rv">
+    <div class="cap"><span class="tag">สีใหม่</span><h3>Halo สีทรายเบจ</h3><p>ฟองน้ำเมมโมรีโฟม หนัก 248 กรัม</p><div class="btns"><a class="pill" href="#" onclick="openP('halo',1);return false">ซื้อ</a><a class="pill o" href="#compare">เทียบรุ่น</a></div></div>
+    <div class="ph"><!-- pexels 33915459 --><img src="img/halo-sand.jpg" alt="หูฟังครอบหู PLIEW Halo สีทรายเบจบนพื้นเหลือง" loading="lazy"></div>
+  </div>
+  <div class="g g-lite rv">
+    <div class="cap"><span class="tag">เริ่มต้นง่าย</span><h3>Sound Lite</h3><p>หูฟังไร้สายตัวแรก ในราคา 690 บาท</p><div class="btns"><a class="pill" href="#" onclick="openP('lite');return false">ซื้อ</a></div></div>
+    <div class="ph"><!-- pexels 7417547 --><img src="img/sound2-white.jpg" alt="หูฟัง PLIEW Sound Lite สีดำวางบนพื้นขาว" loading="lazy"></div>
+  </div>
+</section>
+
+<!-- 7. shop -->
+<section class="sec" id="shop">
+  <div class="sec-h"><h2>เลือกซื้อ <em>ทุกรุ่น</em></h2><div class="tabs" id="tabs"></div></div>
+  <div class="shopgrid" id="grid"></div>
+</section>
+
+<!-- 8. compare -->
+<section class="cmp" id="compare"><div class="sec">
+  <div class="sec-h"><h2>หูฟังรุ่นไหน <em>ใช่สำหรับคุณ</em></h2><a class="pill o" href="#shop" onclick="filt('ear')">ดูหูฟังทั้งหมด</a></div>
+  <div class="cmpgrid" id="cmp"></div>
+</div></section>
+
+<!-- 9. life + reviews -->
+<section class="life">
+  <!-- pexels 3934058 --><img id="lifeImg" src="img/life-halo.jpg" alt="ผู้หญิงสวมหูฟังครอบหูกลางแดดยามเย็น" loading="lazy">
+  <div class="cap rv"><h2>ประชุม ทำงาน กลับบ้าน<br>ใส่ตัวเดียวทั้งวัน</h2><p>ลูกค้า 9 ใน 10 คนบอกว่าใส่ Halo นานเกิน 4 ชั่วโมงได้โดยไม่ปวดหู (แบบสอบถามลูกค้า 1,206 คน ปี 2569)</p></div>
+</section>
+<section class="sec">
+  <div class="rvw">
+    <div class="score rv"><b>4.8</b><div class="stars" id="st5"></div><p>จาก 2,140 รีวิวของผู้ซื้อจริง<br>บนเว็บไซต์และ LINE ของเรา</p></div>
+    <div class="rc rv"><div class="who"><span class="av" style="background:#e8572a">ม</span><div><b>มายด์</b><small>Sound Pro · บางนา</small></div></div><p>นั่ง BTS ทุกวัน เปิดโหมดตัดเสียงแล้วได้ยินพอดแคสต์ชัดโดยไม่ต้องเร่งเสียงจนสุด แบตอยู่ได้ไปกลับสามวัน</p></div>
+    <div class="rc rv"><div class="who"><span class="av" style="background:#3f6b5c">ต</span><div><b>ต้น</b><small>Volt 20K · เชียงใหม่</small></div></div><p>ชาร์จโน้ตบุ๊กตอนนั่งร้านกาแฟได้จริง 65W ตามที่บอก ทักแอดมินทาง LINE ตอบไวมาก ส่งถึงใน 2 วัน</p></div>
+    <div class="rc rv"><div class="who"><span class="av" style="background:#8a6d3b">ป</span><div><b>ปุ๊กกี้</b><small>Halo · ขอนแก่น</small></div></div><p>สลักชื่อลูกสาวบนก้านหูฟังให้เป็นของขวัญรับปริญญา งานสลักเรียบร้อย แพ็กกล่องสวย ไม่ต้องห่อเพิ่ม</p></div>
+  </div>
+</section>
+
+<!-- 10. why buy -->
+<section class="whywrap">
+  <div class="sec-h"><h2>ซื้อกับ PLIEW <em>ดียังไง</em></h2></div>
+  <div class="why">
+    <div class="wc"><svg viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.6"/><circle cx="17" cy="17.5" r="1.6"/></svg><h4>ส่งฟรีเมื่อครบ 990 บาท</h4><p>สั่งก่อน 14:00 น. ส่งออกวันเดียวกัน กรุงเทพฯ และปริมณฑลได้รับใน 1 วัน ต่างจังหวัด 2–3 วัน</p></div>
+    <div class="wc"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg><h4>เสียใน 12 เดือน เปลี่ยนตัวใหม่</h4><p>ไม่ต้องส่งซ่อมรอเป็นเดือน ส่งรูปหรือวิดีโออาการทาง LINE แล้วเราส่งตัวใหม่ไปให้ก่อน</p></div>
+    <div class="wc"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13 7 4 4"/></svg><h4>สลักชื่อฟรี</h4><p>สลักเลเซอร์บนเคสหรือก้านหูฟัง ไทยหรืออังกฤษไม่เกิน 12 ตัวอักษร เพิ่มเวลาเตรียมของ 1 วัน</p></div>
+    <div class="wc"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M7 15h3"/></svg><h4>ผ่อน 0% สูงสุด 6 เดือน</h4><p>ผ่านบัตรเครดิตที่ร่วมรายการ สำหรับยอดตั้งแต่ 3,000 บาท หรือจ่ายด้วยพร้อมเพย์ได้ทันที</p></div>
+    <div class="wc"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 1 3 6.2L4 20l1-3.6A8 8 0 0 1 4 12z"/><path d="M9 11h6M9 14h4"/></svg><h4>ทดลองใส่ 14 วัน</h4><p>ใส่แล้วไม่พอดีหู เสียงไม่ถูกใจ ส่งคืนได้ภายใน 14 วัน คืนเงินเต็มจำนวนทางพร้อมเพย์</p></div>
+  </div>
+</section>
+
+<!-- 11. help -->
+<section class="sec" id="help">
+  <div class="help">
+    <div>
+      <h2>มีคำถาม<br>ทักเราได้เลย</h2>
+      <p class="l">ทีมซัพพอร์ตตอบทุกวัน 09:00–21:00 น. เฉลี่ยตอบใน 6 นาที</p>
+      <div class="contact">
+        <a href="#" onclick="toast('LINE @pliew.th (ตัวอย่าง)');return false"><svg class="i" viewBox="0 0 24 24"><path d="M12 4C7 4 3 7.2 3 11.2c0 3.5 3 6.4 7 7 .5.1.5.5.4 1.3 0 .4-.2 1.2 1 .7 1.3-.6 6.9-4 8.2-6.9.6-1 .4-1.7.4-2.1C21 7.2 17 4 12 4z"/></svg>LINE @pliew.th</a>
+        <a href="tel:08xxxxxxxx"><svg class="i" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>08x-xxx-xxxx</a>
+        <a href="#" onclick="return false"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>help@pliew.example</a>
+      </div>
+    </div>
+    <div>
+      <details open><summary>เคลมประกันต้องทำยังไง</summary><div class="a">ทัก LINE @pliew.th ส่งเลขคำสั่งซื้อพร้อมรูปหรือคลิปอาการ ทีมงานตรวจภายใน 1 วันทำการ ถ้าเป็นความเสียหายจากการผลิต เราส่งตัวใหม่ให้ก่อน แล้วค่อยส่งตัวเก่ากลับมาด้วยใบส่งของที่เราออกให้ ไม่มีค่าใช้จ่าย</div></details>
+      <details><summary>หูฟังข้างเดียวไม่มีเสียง แก้ยังไง</summary><div class="a">ใส่หูฟังทั้งสองข้างลงเคส เปิดฝาค้างไว้ แล้วกดปุ่มหลังเคสค้าง 10 วินาทีจนไฟกะพริบสีส้ม 3 ครั้ง จากนั้นลบอุปกรณ์ในมือถือแล้วจับคู่ใหม่ ถ้ายังไม่หาย ทักเราได้เลย</div></details>
+      <details><summary>Volt 20K ขึ้นเครื่องบินได้ไหม</summary><div class="a">ได้ ความจุ 74 Wh ต่ำกว่าเกณฑ์ 100 Wh ของสายการบินส่วนใหญ่ ต้องถือขึ้นเครื่องเท่านั้น ห้ามโหลดใต้ท้องเครื่อง</div></details>
+      <details><summary>สลักชื่อแล้วคืนสินค้าได้ไหม</summary><div class="a">สินค้าที่สลักชื่อแล้วคืนเพื่อเปลี่ยนใจไม่ได้ แต่ยังได้รับประกัน 12 เดือนเหมือนเดิมทุกอย่าง</div></details>
+      <details><summary>ออกใบกำกับภาษีเต็มรูปได้ไหม</summary><div class="a">ได้ กรอกชื่อบริษัทและเลขประจำตัวผู้เสียภาษีในหน้าชำระเงิน เราส่งใบกำกับภาษีเป็น PDF ทางอีเมลภายใน 3 วันทำการ สั่งเกิน 20 ชิ้นสำหรับองค์กร ทัก LINE ขอราคาพิเศษได้</div></details>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="in">
+    <p class="fnote">1. ผ่อน 0% นาน 6 เดือนสำหรับยอดซื้อตั้งแต่ 3,000 บาท ผ่านบัตรเครดิตที่ร่วมรายการ ตั้งแต่วันนี้ถึง 31 มีนาคม 2570<br>2. เวลาฟังวัดจากการทดสอบภายในของ PLIEW ผลจริงขึ้นกับระดับเสียงและการตั้งค่า</p>
+    <div class="fcols">
+      <div><h5>หูฟัง</h5><a href="#" onclick="openP('pro');return false">Sound Pro</a><a href="#" onclick="openP('s2');return false">Sound 2</a><a href="#" onclick="openP('lite');return false">Sound Lite</a><a href="#" onclick="openP('halo');return false">Halo</a></div>
+      <div><h5>พลังงานและต่อพ่วง</h5><a href="#" onclick="openP('volt');return false">Volt 20K</a><a href="#" onclick="openP('hub');return false">Hub 7-in-1</a></div>
+      <div><h5>การสั่งซื้อ</h5><a href="#help">การจัดส่ง</a><a href="#help">ผ่อน 0%</a><a href="#help">ติดตามพัสดุ</a><a href="#help">ใบกำกับภาษี</a></div>
+      <div><h5>บริการหลังการขาย</h5><a href="#help">เคลมประกัน</a><a href="#help">คู่มือการใช้งาน</a><a href="#help">คืนสินค้า 14 วัน</a></div>
+      <div><h5>เกี่ยวกับ PLIEW</h5><a href="#story">เรื่องของเรา</a><a href="#help">สั่งซื้อสำหรับองค์กร</a><a href="#help">ร่วมงานกับเรา</a></div>
+    </div>
+    <div class="fbot"><span>© 2570 บริษัท พลิ้ว ดีไซน์ จำกัด (ข้อมูลสมมติ) · ออกแบบและจูนเสียงในกรุงเทพฯ</span><div class="pay"><span>พร้อมเพย์</span><span>VISA</span><span>Mastercard</span><span>JCB</span><span>ผ่อน 0%</span><span>เก็บเงินปลายทาง</span></div></div>
+  </div>
+</footer>
+
+<div class="scrim" id="scrim" onclick="closeAll()"></div>
+<aside class="drawer" id="cart" aria-label="ตะกร้าสินค้า">
+  <div class="dh"><h3>ตะกร้าของคุณ</h3><button class="x" onclick="closeAll()" aria-label="ปิด"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="items" id="items"></div>
+  <div class="df"><div class="shipbar" id="shipbar"></div><div class="tot"><span>ยอดรวม</span><span id="sub">฿0</span></div><div class="inst" id="inst"></div><button class="big" onclick="openCheckout()">ชำระเงิน</button></div>
+</aside>
+
+<div class="page" id="pdp" role="dialog" aria-label="รายละเอียดสินค้า">
+  <div class="ptop"><a class="logo" href="#" onclick="closePage('pdp');return false">PLIEW <small>พลิ้ว</small></a><button class="x" onclick="closePage('pdp')" aria-label="ปิด"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="pdp" id="pdpBody"></div>
+</div>
+<div class="page" id="co" role="dialog" aria-label="ชำระเงิน">
+  <div class="ptop"><a class="logo" href="#" onclick="closePage('co');return false">PLIEW <small>ชำระเงิน</small></a><button class="x" onclick="closePage('co')" aria-label="ปิด"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div id="coBody"></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const $=s=>document.querySelector(s), $$=s=>document.querySelectorAll(s);
+const fmt=n=>'฿'+n.toLocaleString('th-TH');
+const CK='<svg class="i" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg>';
+/* images: pexels ids are in the HTML comments above; s2 gallery = 10958687, 7247777 · pro = 33242733, 33693715 · lite = 7417547 · halo = 3394666, 33915459 · volt = 29356607 · hub = 3921695 */
+const P=[
+ {id:'pro',n:'PLIEW Sound Pro',c:'ear',cat:'หูฟังไร้สาย · ตัดเสียง ANC',p:2990,sp:'ตัดเสียง -42 dB · ฟังรวมเคส 36 ชม. · ชาร์จไร้สาย',col:[['ดำด้าน','#232325',['soundpro','sound2-hand']]],eng:1,isNew:1,
+  d:'หูฟังตัดเสียงรบกวนแบบไฮบริด 6 ไมค์ จูนเสียงให้ร้องไทยฟังชัด เสียงพูดไม่จม ใช้ได้ทั้งบนรถไฟฟ้าและออฟฟิศเปิดโล่ง',
+  f:['ANC ไฮบริด -42 dB และโหมดฟังเสียงรอบข้าง','ฟัง 9 ชม. / รวมเคส 36 ชม.','เชื่อม 2 เครื่องพร้อมกัน Bluetooth 5.4','กันเหงื่อและน้ำ IPX5','ในกล่อง: จุกซิลิโคน 4 ขนาด สาย USB-C']},
+ {id:'s2',n:'PLIEW Sound 2',c:'ear',cat:'หูฟังไร้สาย',p:1290,op:1490,sp:'ตัวเล็ก 4.3 กรัม · ฟังรวมเคส 32 ชม. · IPX5',col:[['กราไฟต์','#2b2b2d',['sound2-hero','sound2-wood']]],eng:1,
+  d:'หูฟังทรงเม็ดถั่วที่เล็กที่สุดของเรา ใส่นอนตะแคงได้ ไมค์ตัดเสียงลมตอนคุยโทรศัพท์ เหมาะกับใช้ทุกวัน',
+  f:['ตัวเล็ก หนักข้างละ 4.3 กรัม','ฟัง 8 ชม. / รวมเคส 32 ชม.','ไมค์ ENC ตัดเสียงลมขณะคุยสาย','เชื่อม 2 เครื่องพร้อมกัน','กันเหงื่อและน้ำ IPX5']},
+ {id:'lite',n:'PLIEW Sound Lite',c:'ear',cat:'หูฟังไร้สาย',p:690,sp:'หูฟังไร้สายตัวแรก · ฟังรวมเคส 24 ชม.',col:[['ดำ','#141414',['sound2-white']]],eng:0,
+  d:'รุ่นเริ่มต้นสำหรับคนเพิ่งเปลี่ยนจากหูฟังมีสาย เชื่อมต่อเร็ว ปุ่มกดชัด ไม่ต้องลงแอป',
+  f:['ฟัง 6 ชม. / รวมเคส 24 ชม.','ปุ่มกดจริง ไม่ต้องแตะซ้ำ','กันเหงื่อ IPX4','ชาร์จผ่าน USB-C']},
+ {id:'halo',n:'PLIEW Halo',c:'head',cat:'หูฟังครอบหู · ตัดเสียง ANC',p:3490,sp:'ฟัง 60 ชม. · ANC -38 dB · พับเก็บได้',col:[['ขาวนม','#efeee9',['halo-white']],['ทรายเบจ','#d8cfc4',['halo-sand']]],eng:1,isNew:1,
+  d:'หูฟังครอบหูน้ำหนัก 248 กรัม ฟองน้ำเมมโมรีโฟมหุ้มหนังเทียมนุ่ม ไม่บีบขมับ ใส่ประชุมหรือดูซีรีส์ได้ทั้งวัน',
+  f:['ANC -38 dB และโหมดฟังเสียงรอบข้าง','ฟังได้ 60 ชม. ต่อการชาร์จ','ชาร์จ 5 นาที ฟังได้ 4 ชม.','ไดรเวอร์ 40 มม.','ในกล่อง: ถุงผ้า สาย AUX 3.5 มม. สาย USB-C']},
+ {id:'volt',n:'PLIEW Volt 20K',c:'power',cat:'พาวเวอร์แบงก์',p:1590,sp:'20,000 mAh · 65W · 6 พอร์ต',col:[['ดำ','#1c1c1c',['volt']]],eng:0,
+  d:'แบตสำรองที่ชาร์จโน้ตบุ๊ก USB-C ได้ มี 6 พอร์ต ชาร์จพร้อมกันได้ 3 เครื่อง หน้าจอบอกแบตเป็นตัวเลข',
+  f:['ความจุ 20,000 mAh (74 Wh) ถือขึ้นเครื่องได้','USB-C PD สูงสุด 65W','6 พอร์ต ชาร์จพร้อมกัน 3 เครื่อง','มี มอก. และระบบตัดไฟเมื่อร้อนเกิน']},
+ {id:'hub',n:'PLIEW Hub 7-in-1',c:'acc',cat:'อุปกรณ์ต่อพ่วง',p:1190,sp:'HDMI 4K · USB-A ×3 · SD/microSD · PD 100W',col:[['เทาสเปซ','#5b5c5e',['hub']]],eng:0,
+  d:'ฮับอะลูมิเนียมสำหรับโน้ตบุ๊กที่มีแต่พอร์ต USB-C ต่อจอ ต่อแฟลชไดรฟ์ อ่านการ์ดกล้อง และชาร์จไปพร้อมกัน',
+  f:['HDMI 4K 30Hz','USB-A 3.0 สามช่อง','ช่องอ่าน SD และ microSD','ชาร์จผ่าน USB-C PD 100W','สายถักยาว 15 ซม.']}
+];
+const CATS=[['all','ทั้งหมด'],['ear','หูฟังไร้สาย'],['head','หูฟังครอบหู'],['power','พาวเวอร์แบงก์'],['acc','อุปกรณ์ต่อพ่วง']];
+let filter='all', cart=[];
+
+function renderGrid(){
+ $('#tabs').innerHTML=CATS.map(t=>`<button class="${filter===t[0]?'on':''}" onclick="filt('${t[0]}')">${t[1]}</button>`).join('');
+ $('#grid').innerHTML=P.filter(p=>filter==='all'||p.c===filter).map(p=>`<div class="card" onclick="openP('${p.id}')" tabindex="0" onkeydown="if(event.key==='Enter')openP('${p.id}')"><div class="im"><img src="img/${p.col[0][2][0]}.jpg" alt="${p.n}" loading="lazy">${p.isNew?'<span class="new">ใหม่</span>':''}</div><div class="b"><span class="cat">${p.cat}</span><h4>${p.n}</h4><p class="sp">${p.sp}</p><div class="row"><div class="dots">${p.col.map(c=>`<i style="background:${c[1]}" title="${c[0]}"></i>`).join('')}</div><span class="pr">${fmt(p.p)}${p.op?`<s>${fmt(p.op)}</s>`:''}</span></div></div></div>`).join('');
+}
+function filt(f){filter=f;renderGrid()}
+
+/* compare */
+const SPEC={lite:['ไม่มี','6 / 24 ชม.','IPX4','ไม่มี','ไม่มี','4.1 ก./ข้าง'],s2:['ENC ตอนคุยสาย','8 / 32 ชม.','IPX5','ไม่มี','มี','4.3 ก./ข้าง'],pro:['-42 dB','9 / 36 ชม.','IPX5','มี','มี','4.8 ก./ข้าง'],halo:['-38 dB','60 ชม.','ไม่มี','ไม่มี','มี','248 ก.']};
+const SL=['ตัดเสียงรบกวน','เวลาฟัง (หูฟัง / รวมเคส)','กันน้ำ','ชาร์จไร้สาย','เชื่อม 2 เครื่อง','น้ำหนัก'];
+let cmpSel=['s2','pro','halo'];
+function renderCmp(){
+ const ids=['lite','s2','pro','halo'];
+ $('#cmp').innerHTML=cmpSel.map((id,k)=>{const p=P.find(x=>x.id===id);return `<div class="cmpcol"><select aria-label="เลือกรุ่นที่ ${k+1}" onchange="cmpSel[${k}]=this.value;renderCmp()">${ids.map(i=>`<option value="${i}" ${i===id?'selected':''}>${P.find(x=>x.id===i).n.replace('PLIEW ','')}</option>`).join('')}</select><div class="cim"><img src="img/${p.col[0][2][0]}.jpg" alt="${p.n}" loading="lazy"></div><h4>${p.n.replace('PLIEW ','')}</h4><div class="cp">${fmt(p.p)}</div><button class="pill" onclick="openP('${id}')">ซื้อ</button><div class="spec">${SPEC[id].map((v,j)=>`<div>${v==='มี'?CK.replace('class="i"',''):`<b class="${v==='ไม่มี'?'no':''}">${v==='ไม่มี'?'—':v}</b>`}<small>${SL[j]}</small></div>`).join('')}</div></div>`}).join('');
+}
+
+/* product page */
+let cur=null;
+function openP(id,ci=0){const p=P.find(x=>x.id===id);cur={p,ci,q:1,img:0,eng:''};drawP();const pg=$('#pdp');pg.scrollTop=0;pg.classList.add('on');document.body.style.overflow='hidden'}
+function drawP(){const {p,ci,q}=cur;const imgs=p.col[ci][2];
+ $('#pdpBody').innerHTML=`<div class="gal"><div class="main"><img id="mainImg" src="img/${imgs[cur.img]||imgs[0]}.jpg" alt="${p.n} สี${p.col[ci][0]}"></div>${imgs.length>1?`<div class="thumbs">${imgs.map((m,i)=>`<button class="${i===cur.img?'on':''}" onclick="cur.img=${i};drawP()" aria-label="รูปที่ ${i+1}"><img src="img/${m}.jpg" alt=""></button>`).join('')}</div>`:''}</div>
+ <div class="pinfo"><span class="cat">${p.cat}</span><h2>${p.n}</h2><div class="pp">${fmt(p.p)}${p.op?` <s style="color:#999;font-size:15px">${fmt(p.op)}</s>`:''}<small>${p.p>=3000?`หรือผ่อน 0% ${fmt(Math.ceil(p.p/6))}/เดือน นาน 6 เดือน`:'จ่ายด้วยพร้อมเพย์ได้ทันที'}</small></div><p class="desc">${p.d}</p>
+ <div class="lab">สี <span>· ${p.col[ci][0]}</span></div><div class="sw">${p.col.map((c,i)=>`<button class="${i===ci?'on':''}" style="background:${c[1]}" onclick="cur.ci=${i};cur.img=0;drawP()" aria-label="สี${c[0]}"></button>`).join('')}</div>
+ ${p.eng?`<div class="lab">สลักชื่อฟรี <span>· ไม่บังคับ</span></div><label class="eng"><input type="text" maxlength="12" placeholder="เช่น ต้นข้าว หรือ NOON" value="${cur.eng}" oninput="cur.eng=this.value;this.nextElementSibling.textContent=this.value.length+'/12'"><small>${cur.eng.length}/12</small></label>`:''}
+ <div class="buyrow"><div class="qty"><button onclick="cur.q=Math.max(1,cur.q-1);drawP()" aria-label="ลด">−</button><span>${q}</span><button onclick="cur.q++;drawP()" aria-label="เพิ่ม">+</button></div><button class="big" onclick="addCur()">ใส่ตะกร้า · ${fmt(p.p*q)}</button></div>
+ <div class="mini"><svg class="i" viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/></svg>สั่งก่อน 14:00 น. ส่งออกวันนี้ · รับประกัน 12 เดือน</div>
+ <ul class="feat">${p.f.map(x=>`<li>${CK}${x}</li>`).join('')}</ul></div>`}
+function addCur(){const {p,ci,q,eng}=cur;const c=p.col[ci][0];const ex=cart.find(i=>i.id===p.id&&i.c===c&&i.e===eng);ex?ex.q+=q:cart.push({id:p.id,c,q,e:eng.trim()});renderCart();closePage('pdp');openCart()}
+function closePage(id){$('#'+id).classList.remove('on');if(!document.querySelector('.page.on'))document.body.style.overflow=''}
+
+/* cart */
+const prod=id=>P.find(p=>p.id===id);
+function subtotal(){return cart.reduce((a,i)=>a+i.q*prod(i.id).p,0)}
+function renderCart(){const n=cart.reduce((a,i)=>a+i.q,0),sub=subtotal();$('#cc').textContent=n||'';
+ const left=990-sub;$('#shipbar').innerHTML=(left>0?`อีก <b>${fmt(left)}</b> ได้ส่งฟรี`:'ยอดนี้ <b>ส่งฟรี</b> ทั่วไทย')+`<div class="pb"><i style="width:${Math.min(100,sub/9.9)}%"></i></div>`;
+ $('#items').innerHTML=cart.length?cart.map((i,k)=>{const p=prod(i.id);return `<div class="it"><img src="img/${p.col.find(c=>c[0]===i.c)[2][0]}.jpg" alt=""><div><h5>${p.n}</h5><small>สี${i.c}${i.e?` · สลัก “${i.e}”`:''}</small><div class="qty"><button onclick="cq(${k},-1)" aria-label="ลด">−</button><span>${i.q}</span><button onclick="cq(${k},1)" aria-label="เพิ่ม">+</button></div></div><div class="r">${fmt(p.p*i.q)}<button class="rm" onclick="cq(${k},-99)">ลบ</button></div></div>`}).join(''):'<div class="empty">ตะกร้ายังว่างอยู่<br><a href="#shop" style="color:#c9441c" onclick="closeAll()">เลือกซื้อสินค้า</a></div>';
+ $('#sub').textContent=fmt(sub);$('#inst').textContent=sub>=3000?`ผ่อน 0% ได้ ${fmt(Math.ceil(sub/6))}/เดือน นาน 6 เดือน`:sub?'ยอดตั้งแต่ ฿3,000 ผ่อน 0% ได้':'';}
+function cq(k,d){cart[k].q+=d;if(cart[k].q<1)cart.splice(k,1);renderCart()}
+function openCart(){$('#cart').classList.add('on');$('#scrim').classList.add('on')}
+function closeAll(){$('#cart').classList.remove('on');$('#scrim').classList.remove('on')}
+function toggleM(){$('#mnav').classList.toggle('on')}
+addEventListener('keydown',e=>{if(e.key==='Escape'){closeAll();closePage('pdp');closePage('co')}});
+
+/* checkout */
+let ship='std',pay='pp',mon=6;
+const SHIPS={std:['ส่งมาตรฐาน (2–3 วัน)',45],exp:['ส่งด่วนพิเศษ กรุงเทพฯ ได้รับวันนี้ (สั่งก่อน 14:00)',120]};
+function totals(){const sub=subtotal();const sh=ship==='std'&&sub>=990?0:SHIPS[ship][1];return{sub,sh,tot:sub+sh}}
+function qrSVG(){let r='',s=11;for(let y=0;y<25;y++)for(let x=0;x<25;x++){s=(s*9301+49297)%233280;const f=(x<7&&y<7)||(x>17&&y<7)||(x<7&&y>17);if(f){const a=x%18,b=y%18;if(a===0||a===6||b===0||b===6||(a>1&&a<5&&b>1&&b<5))r+=`<rect x="${x}" y="${y}" width="1" height="1"/>`}else if(s/233280>.52)r+=`<rect x="${x}" y="${y}" width="1" height="1"/>`}return `<svg viewBox="0 0 25 25" aria-label="QR พร้อมเพย์ตัวอย่าง">${r}</svg>`}
+function openCheckout(){if(!cart.length){toast('ตะกร้ายังว่างอยู่');return}closeAll();drawCo();const pg=$('#co');pg.scrollTop=0;pg.classList.add('on');document.body.style.overflow='hidden'}
+function drawCo(){const t=totals();const canInst=t.sub>=3000;if(!canInst&&pay==='inst')pay='pp';
+ $('#coBody').innerHTML=`<div class="co"><form onsubmit="event.preventDefault();place()">
+ <h3>ข้อมูลผู้รับ</h3><div class="fl"><input required placeholder="ชื่อ-นามสกุล" id="nm" autocomplete="name"><input required placeholder="เบอร์โทร 08x-xxx-xxxx" id="tel" inputmode="tel"><textarea class="w" required rows="2" placeholder="ที่อยู่ บ้านเลขที่ ถนน ตำบล/แขวง"></textarea><input required placeholder="เขต/อำเภอ, จังหวัด" id="prov"><input required placeholder="รหัสไปรษณีย์" inputmode="numeric" maxlength="5"><input class="w" placeholder="ต้องการใบกำกับภาษี: ชื่อบริษัท / เลขผู้เสียภาษี (ถ้ามี)"></div>
+ <h3>การจัดส่ง</h3>${Object.entries(SHIPS).map(([k,v])=>`<label class="opt ${ship===k?'on':''}"><input type="radio" name="sh" ${ship===k?'checked':''} onchange="ship='${k}';drawCo()">${v[0]}<b>${k==='std'&&t.sub>=990?'ฟรี':fmt(v[1])}</b></label>`).join('')}
+ <h3>ชำระเงิน</h3>
+ <label class="opt ${pay==='pp'?'on':''}"><input type="radio" name="pm" ${pay==='pp'?'checked':''} onchange="pay='pp';drawCo()">พร้อมเพย์ (สแกน QR)</label><div class="payx ${pay==='pp'?'on':''}"><div class="qr">${qrSVG()}<div>สแกนด้วยแอปธนาคารใดก็ได้<br>ยอดชำระ <b>${fmt(t.tot)}</b><br><span style="color:#888">QR นี้เป็นตัวอย่าง สแกนแล้วไม่มีการตัดเงิน</span></div></div></div>
+ <label class="opt ${pay==='inst'?'on':''}" style="${canInst?'':'opacity:.5'}"><input type="radio" name="pm" ${pay==='inst'?'checked':''} ${canInst?'':'disabled'} onchange="pay='inst';drawCo()">ผ่อน 0% ผ่านบัตรเครดิต${canInst?'':' (ยอดตั้งแต่ ฿3,000)'}</label><div class="payx ${pay==='inst'?'on':''}"><div class="months">${[3,6].map(m=>`<button type="button" class="${mon===m?'on':''}" onclick="mon=${m};drawCo()"><b>${fmt(Math.ceil(t.tot/m))}</b>/เดือน × ${m} เดือน</button>`).join('')}</div><div class="fl" style="margin-top:10px"><input class="w" placeholder="หมายเลขบัตร" inputmode="numeric"><input placeholder="ดด/ปป"><input placeholder="CVV" inputmode="numeric"></div></div>
+ <label class="opt ${pay==='cod'?'on':''}"><input type="radio" name="pm" ${pay==='cod'?'checked':''} onchange="pay='cod';drawCo()">เก็บเงินปลายทาง<b>+฿30</b></label>
+ <button class="big" style="margin-top:22px">ยืนยันคำสั่งซื้อ · ${fmt(t.tot+(pay==='cod'?30:0))}</button>
+ <p style="font-size:12.5px;color:#888;margin-top:10px">นี่คือเว็บไซต์ตัวอย่าง ไม่มีการส่งข้อมูลหรือตัดเงินจริง</p></form>
+ <div class="sum"><h3>สรุปคำสั่งซื้อ</h3>${cart.map(i=>{const p=prod(i.id);return `<div class="li"><img src="img/${p.col.find(c=>c[0]===i.c)[2][0]}.jpg" alt=""><div>${p.n}<br><span style="color:#888">สี${i.c}${i.e?` · สลัก “${i.e}”`:''} · ×${i.q}</span></div><span>${fmt(p.p*i.q)}</span></div>`}).join('')}
+ <div class="tr"><span>ยอดสินค้า</span><span>${fmt(t.sub)}</span></div><div class="tr"><span>ค่าจัดส่ง</span><span>${t.sh?fmt(t.sh):'ฟรี'}</span></div>${pay==='cod'?'<div class="tr"><span>ค่าเก็บเงินปลายทาง</span><span>฿30</span></div>':''}<div class="tr t"><span>ยอดชำระ</span><span>${fmt(t.tot+(pay==='cod'?30:0))}</span></div></div></div>`;
+ ['nm','tel','prov'].forEach(k=>{const v=sessionStorage.getItem('pl_'+k);if(v)$('#'+k).value=v;$('#'+k).addEventListener('input',e=>sessionStorage.setItem('pl_'+k,e.target.value))})}
+function place(){const t=totals();const cod=pay==='cod'?30:0;const no='PL-'+(70123+Math.floor(Math.random()*800));
+ const lines=cart.map(i=>{const p=prod(i.id);return `- ${p.n} (${i.c}${i.e?`, สลัก "${i.e}"`:''}) ×${i.q} = ${fmt(p.p*i.q)}`}).join('\n');
+ const pm={pp:'พร้อมเพย์ (รอตรวจยอด)',inst:`ผ่อน 0% ${mon} เดือน`,cod:'เก็บเงินปลายทาง'}[pay];
+ $('#coBody').innerHTML=`<div class="done"><div class="ok"><svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg></div><h2>ส่งคำสั่งซื้อแล้ว (ตัวอย่าง)</h2><p>หมายเลขคำสั่งซื้อ ${no} · เราจะส่งเลขพัสดุทาง SMS เมื่อแพ็กเสร็จ</p>
+ <div class="line"><div class="lh"><i>LINE</i>ตัวอย่างข้อความที่ร้านได้รับใน LINE กลุ่ม “ออเดอร์ PLIEW”</div><div class="bubble">[ออเดอร์ใหม่] ${no}
+ลูกค้า: ${$('#nm').value} · ${$('#tel').value}
+จัดส่ง: ${SHIPS[ship][0].split(' (')[0]} → ${$('#prov').value}
+${lines}
+ค่าส่ง: ${t.sh?fmt(t.sh):'ฟรี'}${cod?'\nค่าเก็บเงินปลายทาง: ฿30':''}
+ยอดรวม: ${fmt(t.tot+cod)}
+ชำระ: ${pm}${cart.some(i=>i.e)?'\n** มีงานสลักชื่อ ส่งเข้าคิวเลเซอร์ก่อนแพ็ก':''}</div><small>${new Date().toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'})} น.</small></div>
+ <button class="pill" style="margin-top:28px" onclick="cart=[];renderCart();closePage('co')">กลับไปหน้าร้าน</button></div>`;$('#co').scrollTop=0}
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),1900)}
+
+/* stars */
+$('#st5').innerHTML=Array(5).fill('<svg viewBox="0 0 24 24"><path d="m12 3 2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></svg>').join('');
+
+/* word reveal */
+const rv=$('#reveal');rv.innerHTML=rv.textContent.split('|').map(w=>`<span class="${/PLIEW|12 เดือน/.test(w)?'acc':''}">${w}</span>`).join(' ');
+const words=rv.querySelectorAll('span');
+
+/* scroll effects */
+const steps=$$('.step'),dots=$$('.prog i'),sc=$('.scrolly'),zimg=$('#zimg'),hero=$('#heroImg'),life=$('#lifeImg');
+function onScroll(){const vh=innerHeight;
+ /* hero image grows slightly as you scroll */
+ const hy=Math.min(1,scrollY/vh);hero.style.setProperty('--s',(1+hy*.12).toFixed(3));
+ /* pinned story */
+ const r=sc.getBoundingClientRect();const p=Math.min(1,Math.max(0,-r.top/(r.height-vh)));
+ zimg.style.setProperty('--z',(1.25-p*.3).toFixed(3));
+ const k=Math.min(3,Math.floor(p*4));steps.forEach((s,i)=>s.classList.toggle('on',i===k));dots.forEach((d,i)=>d.classList.toggle('on',i===k));
+ /* words */
+ const wr=rv.getBoundingClientRect();const wp=Math.min(1,Math.max(0,(vh*.85-wr.top)/(wr.height+vh*.3)));const lit=Math.round(wp*words.length);words.forEach((w,i)=>w.classList.toggle('lit',i<lit));
+ /* parallax */
+ const lr=life.parentNode.getBoundingClientRect();if(lr.top<vh&&lr.bottom>0)life.style.setProperty('--py',((lr.top/vh)*-40).toFixed(1)+'px');
+}
+addEventListener('scroll',()=>requestAnimationFrame(onScroll),{passive:true});addEventListener('resize',onScroll);
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+$$('.rv').forEach(el=>io.observe(el));
+renderGrid();renderCmp();renderCart();onScroll();
+</script>
+</body>
+</html>

@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>เรือนลำดวน สปา · Ruen Lamduan Thai Spa</title>
+<meta name="claude:search" content="เว็บไซต์ร้านสปาและนวดไทยในบ้านไม้ โทนน้ำตาลไม้สักและทองหม่น ภาพเต็มจอ เมนูทรีตเมนต์พร้อมราคาและเวลา แพ็กเกจสปา เลือกหมอนวด และระบบจองคิวเลือกวันเวลาในหน้าเดียว">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Prata&family=Noto+Serif+Thai:wght@400;500;600&family=Noto+Sans+Thai:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;
+--bg:#f5eeec;--paper:#faf7f6;--ink:#2a1e17;--mute:#7a685a;--teak:#3b2a20;--teak2:#2a1d16;--gold:#b08a4e;--gold2:#d6b77f;--line:#e5d4ce;--leaf:#6b4a50}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.8 "Noto Sans Thai",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:"Noto Serif Thai",serif;font-weight:500;margin:0;line-height:1.35}
+h2{font-size:clamp(30px,3.8vw,46px)}
+p{margin:0 0 14px}
+a{color:inherit}
+img{display:block;max-width:100%;height:auto}
+button,input,select,textarea{font:inherit;color:inherit}
+.in{max-width:1200px;margin:0 auto}
+.band{padding:clamp(64px,9vw,124px) max(5vw,18px)}
+.en{font-family:"Prata",serif;font-size:15px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:14px}
+.orn{display:block;width:54px;height:14px;margin:0 0 18px;color:var(--gold)}
+.c{text-align:center}.c .orn{margin-inline:auto}
+.lead{color:var(--mute);font-size:19px;max-width:34em}
+
+.demo{position:relative;z-index:70;background:#17110d;color:#cbbba6;font-size:13px;text-align:center;padding:6px 16px;height:32px;line-height:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.demo b{color:#ffffff;font-weight:500}
+
+/* top strip + nav */
+.strip{background:var(--teak2);color:#d9cab4;font-size:14px;padding:0 max(5vw,18px)}
+.strip .in{display:flex;justify-content:space-between;gap:20px;height:40px;align-items:center;white-space:nowrap}
+.strip span{display:inline-flex;align-items:center;gap:8px}
+.strip svg{width:15px;height:15px;color:var(--gold2)}
+.strip .mid{color:var(--gold2)}
+nav{position:sticky;top:0;z-index:50;background:rgba(42,29,22,.96);backdrop-filter:blur(8px);color:#f0e7e4;padding:0 max(5vw,18px);border-bottom:1px solid rgba(214,183,127,.25)}
+nav .in{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:78px}
+nav .l{display:flex;gap:28px;font-size:16px}
+nav .l a,nav .r a:not(.btn){text-decoration:none;opacity:.88}
+nav .l a:hover{color:var(--gold2);opacity:1}
+nav .r{display:flex;justify-content:flex-end;align-items:center;gap:20px;font-size:16px}
+.logo{display:flex;flex-direction:column;align-items:center;text-decoration:none;line-height:1.1}
+.logo svg{width:30px;height:30px;color:var(--gold2);margin-bottom:4px}
+.logo b{font-family:"Prata",serif;font-weight:400;font-size:21px;letter-spacing:.16em}
+.logo small{font-size:12px;letter-spacing:.12em;color:#bfae95}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:10px 26px;font-size:16px;text-decoration:none;border:1px solid var(--gold);color:var(--ink);background:transparent;cursor:pointer;letter-spacing:.02em;transition:background .25s,color .25s,border-color .25s}
+.btn:hover{background:var(--gold);color:#ffffff}
+.btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.btn.gold{background:var(--gold);color:#ffffff}
+.btn.gold:hover{background:#9a773f;border-color:#9a773f}
+.btn.light{color:#f0e7e4;border-color:var(--gold2)}
+.btn.light:hover{background:var(--gold2);color:var(--teak2)}
+.btn.line{background:#8a5a3c;border-color:#8a5a3c;color:#ffffff}
+.btn.line:hover{background:#7e303d}
+.btn svg{width:18px;height:18px;flex:none}
+
+/* hero */
+.hero{position:relative;min-height:min(86vh,820px);display:flex;align-items:flex-end;color:#f4ecea;padding:0 max(5vw,18px) clamp(40px,6vw,72px);isolation:isolate}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 40%;z-index:-2}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(23,15,10,.86) 0%,rgba(23,15,10,.55) 45%,rgba(23,15,10,.08) 80%),linear-gradient(0deg,rgba(23,15,10,.7),transparent 45%)}
+.hero .in{width:100%}
+.hero .en{color:var(--gold2)}
+.hero h1{font-size:clamp(38px,5.4vw,72px);line-height:1.25;max-width:12em;margin-bottom:20px}
+.hero p{font-size:20px;max-width:30em;color:#e7d7d2;margin-bottom:36px}
+.quick{display:grid;grid-template-columns:1.4fr 1fr 1fr auto;background:rgba(250,247,246,.97);color:var(--ink);max-width:980px;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.quick label{display:block;padding:12px 20px;border-right:1px solid var(--line)}
+.quick label span{display:block;font-size:13px;color:var(--mute);letter-spacing:.04em}
+.quick select{width:100%;border:0;background:transparent;padding:2px 0;font-size:17px;cursor:pointer}
+.quick .btn{min-height:100%;border:0;padding-inline:32px}
+
+/* intro */
+.intro .in{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(36px,6vw,96px);align-items:center}
+.intro .pics{position:relative;padding:0 0 70px 0}
+.intro .pics img{width:78%;aspect-ratio:4/5;object-fit:cover}
+.intro .pics img+img{position:absolute;right:0;bottom:0;width:52%;aspect-ratio:1;border:10px solid var(--bg)}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);margin-top:34px;border-top:1px solid var(--line)}
+.facts div{padding:20px 12px 0 0}
+.facts b{display:block;font-family:"Prata",serif;font-weight:400;font-size:38px;color:var(--teak);line-height:1.2}
+.facts span{font-size:15px;color:var(--mute)}
+
+/* menu */
+.menu{background:var(--teak);color:#ede2de}
+.menu .lead{color:#c8b59c}
+.menu h2{color:#f4ecea}
+.menu-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-bottom:40px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs button{border:1px solid rgba(214,183,127,.4);background:transparent;padding:8px 18px;font-size:15px;cursor:pointer;color:#e7d7d2}
+.tabs button[aria-selected=true]{background:var(--gold2);color:var(--teak2);border-color:var(--gold2)}
+.menu-body{display:grid;grid-template-columns:1fr 420px;gap:clamp(30px,5vw,72px);align-items:start}
+.mlist{border-top:1px solid rgba(214,183,127,.3)}
+.mi{display:grid;grid-template-columns:1fr auto;gap:8px 24px;padding:24px 0;border-bottom:1px solid rgba(214,183,127,.3)}
+.mi h3{font-size:23px;color:#f4ecea}
+.mi p{grid-column:1/-1;margin:0;color:#c8b59c;font-size:16px;max-width:40em}
+.mi .tag{font-size:13px;color:var(--gold2);letter-spacing:.04em;margin-left:10px;font-family:"Noto Sans Thai",sans-serif;vertical-align:middle}
+.dur{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:6px}
+.dur button{border:1px solid rgba(214,183,127,.45);background:transparent;color:#ede2de;padding:6px 14px;cursor:pointer;font-size:15px;line-height:1.5}
+.dur button b{font-weight:500;color:var(--gold2);margin-left:6px}
+.dur button:hover{background:rgba(214,183,127,.14)}
+.mpic{position:sticky;top:110px}
+.mpic img{width:100%;aspect-ratio:4/5;object-fit:cover;transition:opacity .35s}
+.mpic small{display:block;margin-top:12px;color:#c8b59c;font-size:14px}
+
+/* packages */
+.pk-grid{display:grid;grid-template-columns:1.25fr 1fr;grid-template-rows:auto auto;gap:24px;margin-top:44px}
+.pk{position:relative;background:var(--paper);border:1px solid var(--line);display:grid}
+.pk.big{grid-row:span 2;grid-template-rows:auto 1fr}
+.pk.big img{aspect-ratio:16/11;width:100%;object-fit:cover}
+.pk.sm{grid-template-columns:200px 1fr}
+.pk.sm img{width:100%;height:100%;object-fit:cover;min-height:220px}
+.pk .tx{padding:26px 28px}
+.pk h3{font-size:25px;margin-bottom:6px}
+.pk .pr{font-family:"Prata",serif;font-size:28px;color:var(--gold);margin:6px 0 10px}
+.pk .pr small{font-family:"Noto Sans Thai",sans-serif;font-size:15px;color:var(--mute);margin-left:6px}
+.pk ol{margin:0 0 18px;padding-left:20px;color:var(--mute);font-size:16px}
+.pk ol li{padding:2px 0}
+.ribbon{position:absolute;top:18px;left:18px;background:var(--teak2);color:var(--gold2);font-size:13px;padding:4px 12px;letter-spacing:.06em}
+
+/* therapists */
+.thx{background:var(--paper);border-block:1px solid var(--line)}
+.th-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:44px;border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.tp{padding:26px 26px 24px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);display:grid;grid-template-columns:64px 1fr;gap:4px 18px;align-items:start}
+.av{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-family:"Noto Serif Thai",serif;font-size:24px;color:#ffffff;grid-row:span 3}
+.tp h3{font-size:21px}
+.tp .lv{font-size:14px;color:var(--gold)}
+.tp p{margin:4px 0 0;font-size:15px;color:var(--mute)}
+.tp .meta{grid-column:2;display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin-top:8px}
+.tp .meta span{border:1px solid var(--line);padding:1px 10px}
+
+/* booking */
+.book .in{display:grid;grid-template-columns:1fr 380px;gap:clamp(28px,4vw,56px);align-items:start}
+.step{border-top:1px solid var(--line);padding:26px 0 30px}
+.step h3{font-size:22px;display:flex;align-items:baseline;gap:14px;margin-bottom:16px}
+.step h3 i{font-style:normal;font-family:"Prata",serif;color:var(--gold);font-size:18px}
+.field{display:block;margin-bottom:14px}
+.field>span{display:block;font-size:14px;color:var(--mute);margin-bottom:6px}
+.field select,.field input,.field textarea{width:100%;border:1px solid var(--line);background:var(--paper);padding:12px 14px;font-size:17px;border-radius:0}
+.field textarea{min-height:90px;resize:vertical}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:var(--paper);padding:8px 16px;cursor:pointer;font-size:16px;line-height:1.5}
+.chip[aria-pressed=true]{background:var(--teak);color:#f4ecea;border-color:var(--teak)}
+.chip:disabled{opacity:.38;cursor:not-allowed;text-decoration:line-through}
+.tsel{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.tsel .chip{display:flex;align-items:center;gap:10px;text-align:left}
+.tsel .chip .av{width:34px;height:34px;font-size:15px;grid-row:auto;flex:none}
+.tsel .chip small{display:block;font-size:12px;opacity:.75;line-height:1.3}
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;scrollbar-width:thin}
+.day{flex:none;width:68px;border:1px solid var(--line);background:var(--paper);padding:8px 0;text-align:center;cursor:pointer;line-height:1.35}
+.day small{display:block;font-size:12px;color:var(--mute)}
+.day b{display:block;font-family:"Prata",serif;font-weight:400;font-size:22px}
+.day[aria-pressed=true]{background:var(--teak);color:#f4ecea;border-color:var(--teak)}
+.day[aria-pressed=true] small{color:var(--gold2)}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:8px;margin-top:16px}
+.slots .chip{text-align:center;padding:8px 0}
+.hint{font-size:14px;color:var(--mute);margin-top:10px}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:15px;color:var(--mute);margin:6px 0}
+.check input{margin-top:6px;accent-color:var(--gold)}
+.sum{position:sticky;top:104px;background:var(--teak2);color:#ede2de;padding:30px 28px}
+.sum:has(.ok.show){position:static}
+.sum h3{color:#f4ecea;font-size:22px;margin-bottom:14px}
+.sum dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:10px 16px;font-size:15px}
+.sum dt{color:#bfae95}
+.sum dd{margin:0;text-align:right}
+.sum .tot{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid rgba(214,183,127,.3);margin-top:18px;padding-top:16px}
+.sum .tot b{font-family:"Prata",serif;font-weight:400;font-size:30px;color:var(--gold2)}
+.sum .btn{width:100%;margin-top:18px}
+.sum .note{font-size:13px;color:#a8977f;margin:14px 0 0}
+.err{color:#e7a08a;font-size:14px;margin-top:10px;min-height:1em}
+.ok{display:none;margin-top:18px;background:#f4ecea;color:var(--ink);padding:18px;font-size:15px}
+.ok.show{display:block}
+.ok b{color:var(--leaf)}
+.lm{margin-top:10px;background:#f6e9ea;border-left:3px solid #8a5a3c;padding:12px 14px;white-space:pre-line;font-size:14px;line-height:1.7}
+
+/* gallery */
+.gal{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:260px 260px;gap:10px;margin-top:40px}
+.gal img{width:100%;height:100%;object-fit:cover}
+.gal img:first-child{grid-row:span 2}
+.gal img:nth-child(4){grid-column:span 2}
+
+/* know + reviews */
+.two .in{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,6vw,90px)}
+.know li{display:grid;grid-template-columns:28px 1fr;gap:12px;padding:16px 0;border-bottom:1px solid var(--line);font-size:17px}
+.know ul{list-style:none;margin:24px 0 0;padding:0}
+.know svg{width:22px;height:22px;color:var(--gold);margin-top:5px}
+.know b{font-weight:500}
+.rv{padding:24px 0;border-bottom:1px solid var(--line)}
+.rv q{display:block;font-family:"Noto Serif Thai",serif;font-size:19px;line-height:1.75;quotes:none}
+.rv .who{display:flex;align-items:center;gap:12px;margin-top:14px;font-size:15px;color:var(--mute)}
+.rv .who .av{width:40px;height:40px;font-size:16px;grid-row:auto}
+.stars{color:var(--gold);letter-spacing:2px;font-size:14px}
+.score{display:flex;align-items:baseline;gap:14px;margin-top:20px}
+.score b{font-family:"Prata",serif;font-weight:400;font-size:52px;color:var(--teak);line-height:1}
+
+/* voucher */
+.vou{position:relative;color:#f4ecea;isolation:isolate;text-align:center}
+.vou>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.vou::after{content:"";position:absolute;inset:0;background:rgba(30,20,14,.72);z-index:-1}
+.vou h2{max-width:16em;margin:0 auto 14px}
+.vou p{color:#e0d2bd;max-width:34em;margin:0 auto 28px}
+.vou .en{color:var(--gold2)}
+
+/* contact */
+.contact .in{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(30px,5vw,72px);align-items:start}
+.hrs{list-style:none;padding:0;margin:20px 0 26px}
+.hrs li{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
+.hrs li span:last-child{color:var(--mute)}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.map{position:relative;aspect-ratio:5/4;background:#ece0dc;border:1px solid var(--line);overflow:hidden}
+.map svg{width:100%;height:100%;display:block}
+.map .pin{position:absolute;left:55%;top:44%;transform:translate(-22px,-100%);background:var(--teak2);color:#f4ecea;padding:10px 14px;font-size:14px;line-height:1.4;white-space:nowrap;box-shadow:0 8px 20px rgba(0,0,0,.2)}
+.map .pin::after{content:"";position:absolute;left:14px;bottom:-8px;border:8px solid transparent;border-bottom:0;border-top-color:var(--teak2)}
+.map .pin small{display:block;color:var(--gold2);font-size:12px}
+
+footer{background:var(--teak2);color:#bfae95;padding:48px max(5vw,18px);font-size:15px}
+footer .in{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center}
+footer .logo{align-items:flex-start;color:#f0e7e4}
+.mbar{display:none}
+
+@media(max-width:1020px){
+  nav .l{display:none}
+  nav .in{grid-template-columns:auto 1fr}
+  .logo{align-items:flex-start}
+  .menu-body{grid-template-columns:1fr}
+  .mpic{display:none}
+  .th-grid{grid-template-columns:1fr 1fr}
+  .book .in{grid-template-columns:1fr}
+  .sum{position:static}
+}
+@media(max-width:760px){
+  body{font-size:17px}
+  .strip .l2,.strip .mid{display:none}
+  .strip .in{justify-content:center}
+  nav .in{height:66px}
+  nav .r .tel{display:none}
+  nav .r .btn{min-height:42px;padding:6px 16px}
+  .logo b{font-size:17px}.logo svg{width:24px;height:24px}
+  .hero{min-height:auto;padding-top:180px}
+  .hero::after{background:linear-gradient(0deg,rgba(23,15,10,.92) 0%,rgba(23,15,10,.65) 55%,rgba(23,15,10,.25))}
+  .hero p{font-size:17px}
+  .quick{grid-template-columns:1fr 1fr}
+  .quick label:first-child{grid-column:1/-1;border-right:0;border-bottom:1px solid var(--line)}
+  .quick label:nth-child(3){border-right:0}
+  .quick .btn{grid-column:1/-1;min-height:52px}
+  .intro .in,.two .in,.contact .in{grid-template-columns:1fr}
+  .facts b{font-size:30px}
+  .pk-grid{grid-template-columns:1fr}
+  .pk.big{grid-row:auto}
+  .pk.sm{grid-template-columns:1fr}
+  .pk.sm img{aspect-ratio:16/10;min-height:0}
+  .th-grid{grid-template-columns:1fr}
+  .row2{grid-template-columns:1fr}
+  .gal{grid-template-columns:1fr 1fr;grid-template-rows:200px 140px 140px}
+  .gal img:first-child{grid-row:auto;grid-column:span 2}
+  .gal img:nth-child(4){grid-column:span 2}
+  .mi h3{font-size:20px}
+  .mi .tag{display:block;margin:4px 0 0}
+  .mbar{display:grid;grid-template-columns:1fr 1fr 1.4fr;position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--teak2);border-top:1px solid rgba(214,183,127,.35)}
+  .mbar a{display:flex;align-items:center;justify-content:center;gap:8px;height:58px;text-decoration:none;color:#f0e7e4;font-size:15px}
+  .mbar a+a{border-left:1px solid rgba(214,183,127,.25)}
+  .mbar a.b{background:var(--gold);color:#ffffff}
+  .mbar svg{width:18px;height:18px}
+  .demo{font-size:12px}
+  footer{padding-bottom:96px}
+}
+</style>
+</head>
+<body>
+<div class="demo">เว็บไซต์ตัวอย่างโดย <b>ทีม SBL</b> · ข้อมูลสมมติ · ระบบจองทดลองกดได้ แต่ไม่มีการส่งจริง</div>
+
+<div class="strip"><div class="in">
+  <span class="l2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>ย่านอารีย์ · เดิน 4 นาทีจาก BTS</span>
+  <span class="mid">จองผ่านเว็บล่วงหน้า 1 วัน ลด 10% ทุกทรีตเมนต์ (จ.-พฤ.)</span>
+  <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>เปิดทุกวัน 10:00 – 22:00</span>
+</div></div>
+
+<nav aria-label="เมนูหลัก"><div class="in">
+  <div class="l"><a href="#menu">เมนูนวด</a><a href="#packages">สปาแพ็กเกจ</a><a href="#therapists">หมอนวด</a><a href="#contact">ติดต่อ</a></div>
+  <a class="logo" href="#top" aria-label="เรือนลำดวน สปา หน้าแรก">
+    <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M16 4c2.6 3.4 2.6 7.6 0 11-2.6-3.4-2.6-7.6 0-11z"/><path d="M16 15c4.2-.6 7.7 1.4 9.6 5-4.2.6-7.7-1.4-9.6-5z"/><path d="M16 15c-4.2-.6-7.7 1.4-9.6 5 4.2.6 7.7-1.4 9.6-5z"/><path d="M16 15v13M11 28h10"/></svg>
+    <b>RUEN LAMDUAN</b><small>เรือนลำดวน สปา &amp; นวดไทย</small>
+  </a>
+  <div class="r"><a class="tel" href="tel:08x-xxx-xxxx">08x-xxx-xxxx</a><a class="btn light" href="#booking">จองคิว</a></div>
+</div></nav>
+
+<header class="hero" id="top">
+  <!-- pexels 6187850 -->
+  <img src="img/hero.jpg" alt="หมอนวดในชุดผ้าไทยกำลังประคบลูกประคบสมุนไพรให้ลูกค้า" width="1800" height="1200" fetchpriority="high">
+  <div class="in">
+    <span class="en">Thai Massage · Herbal Spa · Since 2015</span>
+    <h1>นวดไทยแบบดั้งเดิม ในเรือนไม้กลางซอยอารีย์</h1>
+    <p>หมอนวด 14 คน ผ่านหลักสูตรนวดไทย 372 ชั่วโมงขึ้นไป ลูกประคบตำเองทุกเช้าจากสมุนไพรสด เลือกหมอนวดคนที่ชอบ และจองเวลาได้เองในหน้านี้</p>
+    <form class="quick" id="quick" aria-label="ดูคิวว่างแบบด่วน">
+      <label><span>ทรีตเมนต์</span><select id="qT"></select></label>
+      <label><span>วัน</span><select id="qD"></select></label>
+      <label><span>ช่วงเวลา</span><select id="qP"><option value="any">ทั้งวัน</option><option value="am">10:00–13:00</option><option value="pm">13:00–17:00</option><option value="ev">17:00–20:30</option></select></label>
+      <button class="btn gold" type="submit">ดูคิวว่าง</button>
+    </form>
+  </div>
+</header>
+
+<section class="band intro"><div class="in">
+  <div class="pics">
+    <!-- pexels 6560252 --><img src="img/herbs.jpg" alt="ลูกประคบ ตะไคร้ มะกรูด และเทียนหอมบนถาดไม้" width="1100" height="733" loading="lazy">
+    <!-- pexels 5480035 --><img src="img/mortar.jpg" alt="สมุนไพรแห้งในครกหินสำหรับทำลูกประคบ" width="1100" height="733" loading="lazy">
+  </div>
+  <div>
+    <span class="en">Our House</span>
+    <svg class="orn" viewBox="0 0 54 14" fill="none" stroke="currentColor"><path d="M0 7h20M34 7h20"/><path d="M27 1l5 6-5 6-5-6z"/></svg>
+    <h2>บ้านไม้สักอายุ 40 ปี ที่เราปรับเป็นสปา 9 ห้อง</h2>
+    <p class="lead">คุณแม่ของเราเป็นหมอนวดมา 30 ปี เราจึงเก็บท่านวดแบบที่ท่านสอนไว้ทุกท่า ไม่ลัดขั้นตอน ห้องนวดไทยปูฟูกบนพื้นไม้ ห้องน้ำมันแยกเป็นสัดส่วน และมีห้องคู่ 2 ห้องสำหรับมาด้วยกัน</p>
+    <p class="lead">ก่อนเริ่มนวด หมอจะถามจุดที่ปวดและแรงที่ชอบทุกครั้ง ถ้ามีโรคประจำตัว ตั้งครรภ์ หรือเพิ่งผ่าตัด แจ้งได้ในฟอร์มจอง เราจะปรับท่าให้เหมาะ</p>
+    <div class="facts">
+      <div><b>14</b><span>หมอนวดประจำ</span></div>
+      <div><b>9</b><span>ห้องนวด (ห้องคู่ 2)</span></div>
+      <div><b>4.9</b><span>คะแนนรีวิว 1,280 รีวิว</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band menu" id="menu"><div class="in">
+  <div class="menu-head">
+    <div><span class="en">Treatment Menu</span><h2>เมนูนวดและราคา</h2><p class="lead" style="margin:10px 0 0">ราคารวมชาสมุนไพรและผ้าเย็นแล้ว กดเวลาที่ต้องการเพื่อเลือกเข้าฟอร์มจองได้ทันที</p></div>
+    <div class="tabs" role="tablist" id="tabs"></div>
+  </div>
+  <div class="menu-body">
+    <div class="mlist" id="mlist" role="tabpanel"></div>
+    <figure class="mpic" style="margin:0"><!-- pexels 6188129 (รูปเปลี่ยนตามเมนู: 6187848, 3760262, 6188032, 6187652, 3760270) --><img id="mimg" src="img/thai.jpg" alt="" width="1100" height="733" loading="lazy"><small id="mcap"></small></figure>
+  </div>
+</div></section>
+
+<section class="band" id="packages"><div class="in">
+  <div class="c"><span class="en">Spa Packages</span><svg class="orn" viewBox="0 0 54 14" fill="none" stroke="currentColor"><path d="M0 7h20M34 7h20"/><path d="M27 1l5 6-5 6-5-6z"/></svg><h2>สปาแพ็กเกจ ครบในครั้งเดียว</h2></div>
+  <div class="pk-grid">
+    <article class="pk big">
+      <!-- pexels 6187848 --><img src="img/compress.jpg" alt="ลูกประคบสมุนไพรอุ่นวางบนหลังลูกค้า" width="1100" height="733" loading="lazy">
+      <span class="ribbon">ขายดีที่สุด</span>
+      <div class="tx">
+        <h3>ครึ่งวันที่เรือนลำดวน</h3>
+        <div class="pr">2,690 <small>บาท / 3 ชั่วโมง</small></div>
+        <ol><li>แช่เท้าน้ำอุ่นใบเตยและเกลือ 15 นาที</li><li>ขัดผิวมะขามน้ำผึ้ง 30 นาที</li><li>นวดไทยประคบสมุนไพร 90 นาที</li><li>นวดศีรษะและหน้า 30 นาที</li><li>ชาตะไคร้กับขนมไทย 1 ชุด</li></ol>
+        <button class="btn gold" data-pick="half-day|180">เลือกแพ็กเกจนี้</button>
+      </div>
+    </article>
+    <article class="pk sm">
+      <!-- pexels 18120174 --><img src="img/couple.jpg" alt="ห้องนวดคู่ หมอนวดสองคนนวดพร้อมกัน" width="1100" height="733" loading="lazy">
+      <div class="tx">
+        <h3>นวดคู่ ห้องเดียวกัน</h3>
+        <div class="pr">3,400 <small>บาท / 2 คน / 2 ชม.</small></div>
+        <ol><li>นวดไทยหรือนวดน้ำมัน เลือกได้คนละแบบ</li><li>อบสมุนไพรห้องคู่ 15 นาที</li></ol>
+        <button class="btn" data-pick="couple|120">เลือกแพ็กเกจนี้</button>
+      </div>
+    </article>
+    <article class="pk sm">
+      <!-- pexels 3760270 --><img src="img/head.jpg" alt="ลูกค้านอนผ่อนคลายระหว่างนวดศีรษะ" width="1100" height="733" loading="lazy">
+      <div class="tx">
+        <h3>หลังเลิกงาน</h3>
+        <div class="pr">990 <small>บาท / 90 นาที</small></div>
+        <ol><li>นวดคอ บ่า ไหล่ ศีรษะ 45 นาที</li><li>นวดฝ่าเท้า 45 นาที · เฉพาะ 17:00 เป็นต้นไป</li></ol>
+        <button class="btn" data-pick="after-work|90">เลือกแพ็กเกจนี้</button>
+      </div>
+    </article>
+  </div>
+</div></section>
+
+<section class="band thx" id="therapists"><div class="in">
+  <div style="display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;align-items:flex-end">
+    <div><span class="en">Our Therapists</span><h2>เลือกหมอนวดที่ถูกใจ</h2></div>
+    <p class="lead" style="margin:0;max-width:30em">ทุกคนมีใบประกาศนียบัตรนวดไทย ถ้ายังไม่มีคนประจำ เลือก "หมอคนไหนก็ได้" แล้วระบบจะจัดคนที่ว่างและถนัดทรีตเมนต์นั้นให้</p>
+  </div>
+  <div class="th-grid" id="thgrid"></div>
+</div></section>
+
+<section class="band book" id="booking"><div class="in">
+  <form id="bform" novalidate>
+    <span class="en">Book a Treatment</span>
+    <h2 style="margin-bottom:26px">จองคิวนวด</h2>
+    <div class="step"><h3><i>01</i>ทรีตเมนต์และเวลา</h3>
+      <div class="row2">
+        <label class="field"><span>ทรีตเมนต์</span><select id="fT"></select></label>
+        <label class="field"><span>ระยะเวลา</span><select id="fDur"></select></label>
+      </div>
+      <div class="field" style="margin:0"><span>จำนวนคน</span><div class="chips" id="fPax"><button type="button" class="chip" data-v="1" aria-pressed="true">1 คน</button><button type="button" class="chip" data-v="2" aria-pressed="false">2 คน</button><button type="button" class="chip" data-v="3" aria-pressed="false">3 คน</button></div></div>
+    </div>
+    <div class="step"><h3><i>02</i>หมอนวด</h3><div class="tsel" id="fTh"></div><p class="hint" id="thHint"></p></div>
+    <div class="step"><h3><i>03</i>วันและเวลา</h3><div class="days" id="fDays"></div><div class="slots" id="fSlots"></div><p class="hint">ช่องที่ขีดฆ่า = มีคิวแล้ว · เวลาเริ่มนวดรอบสุดท้าย 20:30</p></div>
+    <div class="step"><h3><i>04</i>ข้อมูลผู้จอง</h3>
+      <div class="row2">
+        <label class="field"><span>ชื่อ-นามสกุล *</span><input id="fName" autocomplete="name" placeholder="เช่น สมใจ ใจดี"></label>
+        <label class="field"><span>เบอร์โทร *</span><input id="fTel" type="tel" autocomplete="tel" placeholder="08x-xxx-xxxx"></label>
+      </div>
+      <div class="field"><span>แรงนวดที่ชอบ</span><div class="chips" id="fPress"><button type="button" class="chip" data-v="เบา" aria-pressed="false">เบา</button><button type="button" class="chip" data-v="กลาง" aria-pressed="true">กลาง</button><button type="button" class="chip" data-v="หนัก" aria-pressed="false">หนัก</button></div></div>
+      <label class="field"><span>จุดที่อยากเน้น / ข้อมูลสุขภาพที่ควรรู้</span><textarea id="fNote" placeholder="เช่น ปวดบ่าข้างขวา, ตั้งครรภ์ 5 เดือน, ความดันสูง"></textarea></label>
+      <label class="check"><input type="checkbox" id="fAgree"> ฉันรับทราบว่าถ้ามาสายเกิน 15 นาที เวลานวดจะลดลงตามจริง และยกเลิกฟรีได้ก่อนเวลานัด 3 ชั่วโมง</label>
+    </div>
+  </form>
+  <aside class="sum" aria-live="polite">
+    <h3>สรุปการจอง</h3>
+    <dl id="sumDl"></dl>
+    <div class="tot"><span>ยอดชำระที่ร้าน</span><b id="sumTot">0</b></div>
+    <button class="btn gold" type="submit" form="bform" id="send">ยืนยันการจอง</button>
+    <div class="err" id="err" role="alert"></div>
+    <div class="ok" id="ok" role="status"><b>ส่งคำขอจองแล้ว (ตัวอย่าง)</b><br>ร้านได้รับข้อความนี้ทาง LINE และจะโทรยืนยันภายใน 15 นาที:<div class="lm" id="lm"></div></div>
+    <p class="note">ไม่ต้องโอนมัดจำ ชำระที่ร้านด้วยเงินสด บัตร หรือพร้อมเพย์</p>
+  </aside>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="in">
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap"><div><span class="en">Inside the House</span><h2>บรรยากาศในเรือน</h2></div><p class="lead" style="margin:0">ห้องนวดไทย 4 · ห้องน้ำมัน 3 · ห้องคู่ 2 · มีห้องอาบน้ำทุกห้อง</p></div>
+  <div class="gal">
+    <!-- pexels 6188129 --><img src="img/thai.jpg" alt="ห้องนวดไทยผ้าม่านสีแดง หมอนวดกำลังยืดขาให้ลูกค้า" width="1100" height="733" loading="lazy">
+    <!-- pexels 6560308 --><img src="img/room.jpg" alt="ห้องนวดน้ำมันพร้อมอ่างล้างหน้าและแสงจากบานเกล็ด" width="1100" height="733" loading="lazy">
+    <!-- pexels 6560348 --><img src="img/bowl.jpg" alt="เทียนหอมและลูกประคบในถาดไม้แกะสลัก" width="900" height="600" loading="lazy">
+    <!-- pexels 6187652 --><img src="img/stone.jpg" alt="หมอนวดวางหินร้อนบนหลังลูกค้า" width="1100" height="733" loading="lazy">
+  </div>
+</div></section>
+
+<section class="band two" style="background:var(--paper);border-top:1px solid var(--line)"><div class="in">
+  <div class="know">
+    <span class="en">Before You Come</span>
+    <h2>ข้อควรรู้ก่อนมา</h2>
+    <ul>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span><b>มาก่อนเวลา 10 นาที</b> เพื่อเปลี่ยนชุดและแช่เท้า</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3h12v18H6z"/><path d="M9 8h6M9 12h6"/></svg><span><b>เว้นหลังมื้ออาหาร 1 ชั่วโมง</b> นวดไทยจะสบายตัวกว่า</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21s-7-4.5-7-11a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 6.5-7 11-7 11z"/></svg><span><b>ตั้งครรภ์ ความดันสูง หรือเพิ่งผ่าตัด</b> แจ้งก่อนนวด หมอจะงดบางท่าให้ นวดของเราเพื่อการผ่อนคลาย ไม่ใช่การรักษาโรค</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 7h16v12H4z"/><path d="M8 7V5h8v2"/></svg><span><b>มีชุดนวด ล็อกเกอร์ และห้องอาบน้ำ</b> ไม่ต้องเตรียมอะไรมา</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg><span><b>จอดรถได้ 6 คัน</b> ในซอย ฟรี 3 ชั่วโมง</span></li>
+    </ul>
+  </div>
+  <div>
+    <span class="en">Guest Notes</span>
+    <h2>ลูกค้าพูดถึงเรา</h2>
+    <div class="score"><b>4.9</b><span><span class="stars">★★★★★</span><br><small style="color:var(--mute)">จาก 1,280 รีวิว Google และ LINE</small></span></div>
+    <div class="rv"><q>จองหมอนกทุกเดือน ลูกประคบหอมตะไคร้มาก ร้อนกำลังดี กลับไปนอนหลับยาว</q><div class="who"><span class="av" style="background:#8a6a45">พ</span><span><b style="color:var(--ink);font-weight:500">พลอย</b> · มาประจำ 2 ปี</span></div></div>
+    <div class="rv"><q>ทำงานหน้าคอมทั้งวัน แพ็กเกจหลังเลิกงานคุ้มมาก จองผ่านเว็บแล้วได้ส่วนลด เลือกเวลาได้เองไม่ต้องโทร</q><div class="who"><span class="av" style="background:#6b4a50">ต</span><span><b style="color:var(--ink);font-weight:500">ต้นข้าว</b> · พนักงานออฟฟิศ</span></div></div>
+    <div class="rv"><q>พาคุณแม่มานวดคู่ ห้องเงียบ สะอาด หมอถามเรื่องความดันก่อนนวดทุกครั้ง แม่ชอบมาก</q><div class="who"><span class="av" style="background:#9a5b44">น</span><span><b style="color:var(--ink);font-weight:500">นุ่น</b> · แพ็กเกจนวดคู่</span></div></div>
+  </div>
+</div></section>
+
+<section class="band vou">
+  <!-- pexels 6629525 --><img src="img/voucher.jpg" alt="" width="1600" height="1067" loading="lazy">
+  <span class="en">Gift Voucher</span>
+  <h2>บัตรของขวัญ ให้คนที่คุณห่วง</h2>
+  <p>มูลค่า 1,000 / 2,000 / 3,000 บาท หรือเลือกเป็นทรีตเมนต์ ใช้ได้ 1 ปี ส่งเป็นการ์ดกระดาษสาถึงบ้าน หรือส่งเป็นรูปทาง LINE ภายในวัน</p>
+  <a class="btn light" href="https://line.me/" target="_blank" rel="noopener">สั่งบัตรของขวัญทาง LINE</a>
+</section>
+
+<section class="band contact" id="contact"><div class="in">
+  <div>
+    <span class="en">Visit Us</span>
+    <h2>เวลาเปิดและการเดินทาง</h2>
+    <p class="lead" style="margin-top:14px">ซอยอารีย์ (ที่อยู่สมมติ) เดินจาก BTS 4 นาที เรือนไม้หลังที่ 3 ทางซ้าย มีต้นลำดวนหน้าบ้าน</p>
+    <ul class="hrs"><li><span>ทุกวัน (รวมวันหยุดนักขัตฤกษ์)</span><span>10:00 – 22:00</span></li><li><span>รับคิวรอบสุดท้าย</span><span>20:30</span></li><li><span>ลูกค้าเดินเข้ามา ไม่ได้จอง</span><span>รับตามคิวว่าง</span></li></ul>
+    <div class="btns">
+      <a class="btn line" href="https://line.me/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5 1.1-.5 5.9-3.5 8-6C21.4 14.3 22 12.7 22 11c0-4.4-4.5-8-10-8z"/></svg>แชทกับร้านทาง LINE</a>
+      <a class="btn" href="tel:08x-xxx-xxxx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>โทร 08x-xxx-xxxx</a>
+      <a class="btn" href="https://maps.google.com/" target="_blank" rel="noopener">เปิด Google Maps</a>
+    </div>
+  </div>
+  <div class="map" aria-label="แผนที่จำลอง">
+    <svg viewBox="0 0 500 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <rect width="500" height="400" fill="#ece0dc"/>
+      <path d="M0 120h500M0 290h500" stroke="#faf7f6" stroke-width="26"/>
+      <path d="M150 0v400M360 0v400" stroke="#faf7f6" stroke-width="16"/>
+      <path d="M270 120v170" stroke="#faf7f6" stroke-width="10"/>
+      <path d="M0 120h500" stroke="#c9b48f" stroke-width="4" stroke-dasharray="2 10"/>
+      <rect x="40" y="150" width="90" height="120" fill="#ddd0bb"/><rect x="175" y="150" width="80" height="60" fill="#ddd0bb"/><rect x="285" y="200" width="60" height="70" fill="#d5bfc3"/><rect x="380" y="150" width="90" height="120" fill="#ddd0bb"/><rect x="175" y="230" width="80" height="40" fill="#ddd0bb"/>
+      <rect x="120" y="96" width="70" height="48" rx="4" fill="#3b2a20"/><text x="155" y="125" fill="#f0e7e4" font-size="15" text-anchor="middle" font-family="sans-serif">BTS</text>
+      <text x="420" y="112" fill="#7a685a" font-size="13" font-family="sans-serif">ถ.พหลโยธิน</text>
+      <text x="262" y="240" fill="#7a685a" font-size="12" font-family="sans-serif" transform="rotate(-90 262 240)">ซอยอารีย์</text>
+      <circle cx="275" cy="190" r="9" fill="#b08a4e" stroke="#ffffff" stroke-width="3"/>
+    </svg>
+    <div class="pin">เรือนลำดวน สปา<small>เรือนไม้หลังที่ 3</small></div>
+  </div>
+</div></section>
+
+<footer><div class="in">
+  <a class="logo" href="#top"><b>RUEN LAMDUAN</b><small>เรือนลำดวน สปา &amp; นวดไทย</small></a>
+  <span>© 2570 Ruen Lamduan Thai Spa (ชื่อสมมติ) · เว็บไซต์ตัวอย่างโดยทีม SBL</span>
+</div></footer>
+
+<div class="mbar">
+  <a href="tel:08x-xxx-xxxx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>โทร</a>
+  <a href="https://line.me/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5 1.1-.5 5.9-3.5 8-6C21.4 14.3 22 12.7 22 11c0-4.4-4.5-8-10-8z"/></svg>LINE</a>
+  <a class="b" href="#booking">จองคิวนวด</a>
+</div>
+
+<script>
+const IMG={thai:['img/thai.jpg','นวดไทยแผนโบราณ บนฟูกในห้องนวดไทย'],compress:['img/compress.jpg','ลูกประคบตำเองทุกเช้า ใช้ไพล ขมิ้นชัน ตะไคร้ ใบมะขาม'],oil:['img/oil.jpg','นวดน้ำมันในห้องแยก มีห้องอาบน้ำในตัว'],foot:['img/foot.jpg','นวดฝ่าเท้าบนเก้าอี้ปรับเอน'],stone:['img/stone.jpg','หินบะซอลต์อุ่น วางตามแนวหลังและฝ่ามือ'],head:['img/head.jpg','นวดศีรษะ คอ บ่า ไหล่ สำหรับคนทำงาน']};
+/* [id, cat, name, tag, desc, [[min,price]], img] */
+const T=[
+ ['thai','นวดไทย','นวดไทยแผนโบราณ','ท่านวดครบ 4 ส่วน','กดจุดตามเส้นพลังงานทั้งตัว ยืดเหยียดข้อต่อ แรงนวดปรับได้ตามที่บอก ใส่ชุดนวดผ้าฝ้าย',[[60,450],[90,650],[120,850]],'thai'],
+ ['compress','นวดไทย','นวดไทยประคบสมุนไพร','ลูกประคบตำเองทุกเช้า','นวดไทย 60 นาทีแล้วประคบร้อนตามจุดที่เมื่อยด้วยลูกประคบไพล ขมิ้นชัน ตะไคร้ ใบมะขาม',[[90,850],[120,1050]],'compress'],
+ ['neck','นวดไทย','นวดคอ บ่า ไหล่ ศีรษะ','เหมาะกับคนนั่งทำงาน','นั่งเก้าอี้ ไม่ต้องเปลี่ยนชุด เน้นบ่า สะบัก และฐานกะโหลก',[[30,300],[60,500]],'head'],
+ ['aroma','นวดน้ำมัน','นวดน้ำมันอโรมา','เลือกกลิ่นได้ 4 กลิ่น','ลงน้ำหนักแบบลูบยาว กลิ่นตะไคร้ มะลิ ส้มเขียวหวาน หรือไม่มีกลิ่น',[[60,750],[90,1000],[120,1300]],'oil'],
+ ['stone','นวดน้ำมัน','นวดน้ำมันหินร้อน','ห้องอุ่น 28 องศา','นวดน้ำมันร่วมกับหินบะซอลต์อุ่น วางตามแนวหลัง ฝ่ามือ และฝ่าเท้า',[[90,1300],[120,1600]],'stone'],
+ ['foot','นวดเท้า','นวดฝ่าเท้ากดจุด','รวมแช่เท้าใบเตย','แช่เท้าน้ำอุ่น 10 นาที แล้วนวดกดจุดฝ่าเท้าและน่องด้วยครีมสมุนไพร',[[30,250],[60,400],[90,550]],'foot'],
+ ['half-day','สปาแพ็กเกจ','ครึ่งวันที่เรือนลำดวน','ขายดีที่สุด','แช่เท้า ขัดผิวมะขาม นวดไทยประคบ นวดศีรษะและหน้า ชาและขนมไทย',[[180,2690]],'compress'],
+ ['couple','สปาแพ็กเกจ','นวดคู่ ห้องเดียวกัน','ราคาสำหรับ 2 คน','เลือกนวดไทยหรือนวดน้ำมันคนละแบบได้ อบสมุนไพรห้องคู่ 15 นาที',[[120,3400]],'oil'],
+ ['after-work','สปาแพ็กเกจ','หลังเลิกงาน','17:00 เป็นต้นไป','นวดคอ บ่า ไหล่ ศีรษะ 45 นาที ต่อด้วยนวดฝ่าเท้า 45 นาที',[[90,990]],'head']
+];
+/* [id, name, initial, color, gender, level, years, skills(ids), off(day 0-6), note] */
+const TH=[
+ ['nok','หมอนก','น','#8a6a45','หญิง','หัวหน้าหมอนวด',15,['thai','compress','half-day','couple'],1,'ถนัดประคบและนวดแรง ลูกค้าประจำเยอะ'],
+ ['ann','หมอแอน','อ','#9a5b44','หญิง','หมอนวดอาวุโส',12,['thai','compress','neck','foot','after-work','half-day','couple'],2,'กดจุดคอ บ่า ไหล่ แม่นมาก'],
+ ['ton','หมอต้น','ต','#5b3f44','ชาย','หมอนวดอาวุโส',10,['thai','compress','neck','couple'],3,'ลงน้ำหนักได้หนัก เหมาะกับคนชอบนวดแรง'],
+ ['ple','หมอเปิ้ล','ป','#6e5a7a','หญิง','หมอนวดน้ำมัน',8,['aroma','stone','couple','half-day'],4,'นวดน้ำมันมือนุ่ม จังหวะช้า'],
+ ['kaew','หมอแก้ว','ก','#3f5f66','หญิง','หมอนวดน้ำมัน',9,['aroma','stone','foot','after-work'],0,'ดูแลทรีตเมนต์หินร้อนทั้งหมด'],
+ ['joy','หมอจอย','จ','#a07b3a','หญิง','หมอนวดเท้า',6,['foot','neck','after-work','thai'],5,'นวดเท้าและน่อง เหมาะกับคนยืนทั้งวัน']
+];
+const DN=['อา.','จ.','อ.','พ.','พฤ.','ศ.','ส.'],DNF=['อาทิตย์','จันทร์','อังคาร','พุธ','พฤหัสบดี','ศุกร์','เสาร์'],MN=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+const $=s=>document.querySelector(s),fmt=n=>n.toLocaleString('th-TH');
+const days=[...Array(14)].map((_,i)=>{const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()+i+1);return d});
+const dLabel=d=>`${DN[d.getDay()]} ${d.getDate()} ${MN[d.getMonth()]} ${String(d.getFullYear()+543).slice(2)}`;
+const S={t:'compress',dur:90,pax:1,th:'any',day:0,time:'',press:'กลาง'};
+const tById=id=>T.find(x=>x[0]===id);
+
+/* menu */
+const cats=[...new Set(T.map(t=>t[1]))];
+$('#tabs').innerHTML=cats.map((c,i)=>`<button role="tab" aria-selected="${i===0}" data-c="${c}">${c}</button>`).join('');
+function renderMenu(c){
+  $('#mlist').innerHTML=T.filter(t=>t[1]===c).map(t=>`<div class="mi" data-img="${t[6]}"><h3>${t[2]}<span class="tag">${t[3]}</span></h3><p>${t[4]}</p><div class="dur">${t[5].map(([m,p])=>`<button type="button" data-pick="${t[0]}|${m}">${m>=120&&m%60===0?m/60+' ชม.':m+' นาที'}<b>${fmt(p)}.-</b></button>`).join('')}</div></div>`).join('');
+  setImg(T.find(t=>t[1]===c)[6]);
+}
+function setImg(k){const m=$('#mimg');if(m.dataset.k===k)return;m.dataset.k=k;m.style.opacity=0;setTimeout(()=>{m.src=IMG[k][0];$('#mcap').textContent=IMG[k][1];m.style.opacity=1},180)}
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('#tabs').querySelectorAll('button').forEach(x=>x.setAttribute('aria-selected',x===b));renderMenu(b.dataset.c)});
+$('#mlist').addEventListener('mouseover',e=>{const r=e.target.closest('.mi');if(r)setImg(r.dataset.img)});
+renderMenu(cats[0]);
+
+/* therapists grid */
+const thAvail=id=>T.filter(t=>TH.find(h=>h[0]===id)[7].includes(t[0])).map(t=>t[2]);
+$('#thgrid').innerHTML=TH.map(h=>`<div class="tp"><span class="av" style="background:${h[3]}">${h[2]}</span><h3>${h[1]}</h3><span class="lv">${h[5]} · ${h[6]} ปี</span><p>${h[9]}</p><div class="meta"><span>${h[4]}</span><span>หยุดวัน${DNF[h[8]]}</span></div></div>`).join('');
+
+/* quick bar */
+$('#qT').innerHTML=T.map(t=>`<option value="${t[0]}">${t[2]}</option>`).join('');
+$('#qT').value='compress';
+$('#qD').innerHTML=days.map((d,i)=>`<option value="${i}">${i===0?'พรุ่งนี้ · ':''}${dLabel(d)}</option>`).join('');
+$('#quick').addEventListener('submit',e=>{e.preventDefault();const t=tById($('#qT').value);S.t=t[0];S.dur=t[5][0][0];S.day=+$('#qD').value;S.time='';S.period=$('#qP').value;syncAll();$('#booking').scrollIntoView()});
+
+/* booking */
+$('#fT').innerHTML=cats.map(c=>`<optgroup label="${c}">${T.filter(t=>t[1]===c).map(t=>`<option value="${t[0]}">${t[2]}</option>`).join('')}</optgroup>`).join('');
+const base=()=>{const t=tById(S.t);const p=(t[5].find(x=>x[0]===S.dur)||t[5][0])[1];return t[0]==='couple'?p*Math.ceil(S.pax/2):p*S.pax};
+const disc=()=>{const w=days[S.day].getDay();return w>=1&&w<=4?Math.round(base()*0.1):0};
+const price=()=>base()-disc();
+const isOff=(h,d)=>h[8]===d.getDay();
+function seedBusy(day,th,time){let s=0;const k=day+'|'+th+'|'+time;for(const c of k)s=(s*31+c.charCodeAt(0))%997;return s%4===0}
+function slotList(){const out=[];for(let h=10;h<=20;h++){out.push(h+':00',h+':30')}return out}
+function renderTh(){
+  const d=days[S.day];
+  const ok=TH.filter(h=>h[7].includes(S.t));
+  if(S.th!=='any'&&(!ok.find(h=>h[0]===S.th)||isOff(ok.find(h=>h[0]===S.th),d)))S.th='any';
+  $('#fTh').innerHTML=`<button type="button" class="chip" data-v="any" aria-pressed="${S.th==='any'}"><span class="av" style="background:#b08a4e">?</span><span>คนไหนก็ได้<small>ระบบจัดให้</small></span></button>`+
+   ok.map(h=>`<button type="button" class="chip" data-v="${h[0]}" aria-pressed="${S.th===h[0]}" ${isOff(h,d)?'disabled title="วันหยุด"':''}><span class="av" style="background:${h[3]}">${h[2]}</span><span>${h[1]}<small>${isOff(h,d)?'หยุดวันนี้':h[4]+' · '+h[6]+' ปี'}</small></span></button>`).join('');
+  $('#thHint').textContent=`แสดงเฉพาะหมอที่ทำ "${tById(S.t)[2]}" ได้ (${ok.length} คน)`;
+}
+function renderDays(){$('#fDays').innerHTML=days.map((d,i)=>`<button type="button" class="day" data-i="${i}" aria-pressed="${S.day===i}"><small>${DN[d.getDay()]}</small><b>${d.getDate()}</b><small>${MN[d.getMonth()]}</small></button>`).join('')}
+function renderSlots(){
+  const all=slotList(),dd=S.day,tid=S.th,t=tById(S.t);
+  const range={am:[10,13],pm:[13,17],ev:[17,21]}[S.period]||[0,24];
+  const lastStart=22*60-S.dur; /* close 22:00 */
+  const html=all.map(x=>{const [h,m]=x.split(':').map(Number),mins=h*60+m;
+    let busy=seedBusy(dd,tid,x)||mins>lastStart||(t[0]==='after-work'&&h<17);
+    if(h<range[0]||h>=range[1])return '';
+    if(busy&&S.time===x)S.time='';
+    return `<button type="button" class="chip" data-v="${x}" aria-pressed="${S.time===x}" ${busy?'disabled':''}>${x}</button>`}).join('');
+  const free=(html.match(/<button(?![^>]*disabled)/g)||[]).length;
+  $('#fSlots').innerHTML=html+(free?'':`<p class="hint" style="grid-column:1/-1">ช่วงเวลานี้ไม่มีคิวว่าง${t[0]==='after-work'?' (แพ็กเกจนี้เริ่ม 17:00)':''} <button type="button" class="chip" id="allDay" style="margin-left:6px">ดูทั้งวัน</button></p>`);
+}
+function renderDur(){const t=tById(S.t);if(!t[5].find(x=>x[0]===S.dur))S.dur=t[5][0][0];$('#fDur').innerHTML=t[5].map(([m,p])=>`<option value="${m}">${m} นาที · ${fmt(p)} บาท${t[0]==='couple'?' / 2 คน':''}</option>`).join('');$('#fDur').value=S.dur;$('#fT').value=S.t}
+function renderSum(){
+  const t=tById(S.t),h=TH.find(x=>x[0]===S.th);
+  $('#sumDl').innerHTML=`<dt>ทรีตเมนต์</dt><dd>${t[2]}</dd><dt>ระยะเวลา</dt><dd>${S.dur} นาที</dd><dt>จำนวน</dt><dd>${S.pax} คน</dd><dt>หมอนวด</dt><dd>${h?h[1]:'ร้านจัดให้'}</dd><dt>วัน</dt><dd>${dLabel(days[S.day])}</dd><dt>เวลา</dt><dd>${S.time||'ยังไม่เลือก'}</dd><dt>ราคาปกติ</dt><dd>${fmt(base())} ฿</dd>${disc()?`<dt>ลดจองเว็บ จ.-พฤ.</dt><dd>-${fmt(disc())} ฿</dd>`:''}`;
+  $('#sumTot').textContent=fmt(price())+' ฿';
+}
+function syncAll(){renderDur();renderTh();renderDays();renderSlots();renderSum();$('#ok').classList.remove('show')}
+function pressGroup(el,cb){el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;cb(b.dataset.v);})}
+$('#fT').addEventListener('change',e=>{S.t=e.target.value;syncAll()});
+$('#fDur').addEventListener('change',e=>{S.dur=+e.target.value;renderSlots();renderSum()});
+pressGroup($('#fPax'),v=>{S.pax=+v;$('#fPax').querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.v===v));renderSum()});
+pressGroup($('#fPress'),v=>{S.press=v;$('#fPress').querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.v===v))});
+pressGroup($('#fTh'),v=>{S.th=v;renderTh();renderSlots();renderSum()});
+$('#fDays').addEventListener('click',e=>{const b=e.target.closest('.day');if(!b)return;S.day=+b.dataset.i;S.period='any';renderTh();renderDays();renderSlots();renderSum()});
+$('#fSlots').addEventListener('click',e=>{if(e.target.id==='allDay'){S.period='any';renderSlots()}});
+pressGroup($('#fSlots'),v=>{if(!v)return;S.time=v;renderSlots();renderSum();$('#err').textContent=''});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-pick]');if(!b)return;const [id,m]=b.dataset.pick.split('|');S.t=id;S.dur=+m;S.period='any';syncAll();$('#booking').scrollIntoView()});
+$('#bform').addEventListener('submit',e=>{
+  e.preventDefault();const err=$('#err');const name=$('#fName').value.trim(),tel=$('#fTel').value.trim();
+  if(!S.time){err.textContent='กรุณาเลือกเวลา';$('#fSlots').scrollIntoView({block:'center'});return}
+  if(!name||tel.replace(/\D/g,'').length<9&&!/x/i.test(tel)){err.textContent='กรุณากรอกชื่อและเบอร์โทรให้ครบ';$('#fName').focus();return}
+  if(!$('#fAgree').checked){err.textContent='กรุณาติ๊กรับทราบเงื่อนไขการมาสายและการยกเลิก';return}
+  err.textContent='';const t=tById(S.t),h=TH.find(x=>x[0]===S.th),note=$('#fNote').value.trim();
+  $('#lm').textContent=`จองคิวใหม่จากเว็บไซต์ #RL${String(Math.floor(Math.random()*9000)+1000)}
+บริการ: ${t[2]} ${S.dur} นาที × ${S.pax} คน
+หมอนวด: ${h?h[1]:'ร้านจัดให้'}
+วัน: ${dLabel(days[S.day])} เวลา ${S.time} น.
+ลูกค้า: ${name} โทร ${tel}
+แรงนวด: ${S.press}${note?'\nหมายเหตุ: '+note:''}
+ยอดชำระที่ร้าน: ${fmt(price())} บาท${disc()?' (ลดจองเว็บ 10% แล้ว)':''}`;
+  $('#ok').classList.add('show');
+});
+syncAll();
+</script>
+</body>
+</html>

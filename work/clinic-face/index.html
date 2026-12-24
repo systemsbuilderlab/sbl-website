@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lumora Face Clinic · ลูโมร่า เฟซ คลินิก</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--bk:#0A0A0A;--bk2:#141312;--gold:#C3A864;--gold2:#8E7841;--gold3:#E4D3A4;--ink:#F1ECE2;--mut:#A39C8F;--line:rgba(195,168,100,.28);--ease:cubic-bezier(.22,.8,.24,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{overflow-x:clip;scroll-behavior:smooth;scroll-padding-top:120px}
+body{font-family:"IBM Plex Sans Thai",sans-serif;background:var(--bk);color:var(--ink);font-size:16px;line-height:1.75;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+.wrap{max-width:1240px;margin:0 auto;padding:0 32px}
+.pf{font-family:"Playfair Display",serif}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+.demo{position:relative;z-index:90;background:#262320;color:#CFC6B6;font-size:13px;text-align:center;padding:6px 16px;height:32px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-bottom:1px solid #3a352d}
+.demo b{color:#fff;font-weight:500}
+
+/* header */
+header{position:sticky;top:0;z-index:60;background:var(--bk);border-top:2px solid var(--gold2);transition:background .4s,box-shadow .4s}
+header.solid{background:rgba(10,10,10,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.top{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:84px;border-bottom:1px solid #262421;transition:height .4s var(--ease)}
+header.solid .top{height:62px}
+.tl{font-size:13px;color:var(--mut);display:flex;gap:18px;align-items:center}
+.tl svg{width:15px;height:15px;color:var(--gold)}
+.tl span{display:inline-flex;gap:6px;align-items:center}
+.logo{display:flex;align-items:center;gap:12px;justify-self:center}
+.mono{width:44px;height:44px;position:relative;transition:transform .4s var(--ease)}
+header.solid .mono{transform:scale(.82)}
+.logo b{font-family:"Playfair Display",serif;font-weight:500;font-size:25px;letter-spacing:.14em;color:#fff;line-height:1}
+.logo small{display:block;font-size:9.5px;letter-spacing:.42em;color:var(--gold);margin-top:5px}
+.tr{display:flex;justify-content:flex-end;align-items:center;gap:8px}
+.soc{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#1d1b19;color:var(--gold);transition:background .3s,color .3s}
+.soc:hover{background:var(--gold);color:#000}
+.soc svg{width:13px;height:13px}
+.lang{margin-left:12px;padding-left:14px;border-left:1px solid #333;font-size:13px;color:var(--mut)}
+.lang b{color:var(--gold);font-weight:500}
+.nav{display:flex;justify-content:center;gap:58px;height:50px;align-items:center;font-size:14.5px}
+.nav a{position:relative;color:#DCD5C8;transition:color .3s}
+.nav a.on,.nav a:hover{color:var(--gold)}
+.nav a::after{content:"";position:absolute;left:0;right:0;bottom:-15px;height:2px;background:var(--gold);transform:scaleX(0);transition:transform .35s var(--ease)}
+.nav a.on::after,.nav a:hover::after{transform:none}
+.burger{display:none;width:40px;height:40px;place-items:center}
+.burger i{display:block;width:22px;height:1.5px;background:var(--gold);box-shadow:0 -7px 0 var(--gold),0 7px 0 var(--gold)}
+.drawer{position:fixed;inset:0;z-index:95;overflow:hidden;visibility:hidden;transition:opacity .35s,visibility .35s;background:rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:opacity .35s}
+.drawer.open{opacity:1;pointer-events:auto;visibility:visible}
+.drawer aside{position:absolute;right:0;top:0;bottom:0;width:min(360px,86vw);background:#111;border-left:1px solid var(--line);padding:30px 30px;transform:translateX(100%);transition:transform .45s var(--ease);display:flex;flex-direction:column}
+.drawer.open aside{transform:none}
+.drawer .x{align-self:flex-end;font-size:30px;color:var(--gold);line-height:1}
+.drawer aside a{padding:14px 0;border-bottom:1px solid #252320;font-size:18px}
+.drawer .bk{margin-top:26px;text-align:center;border:0;background:var(--gold);color:#000;border-radius:99px;padding:12px;font-weight:500}
+
+/* hero slider */
+.hero{position:relative;height:min(640px,72vh);min-height:460px;overflow:hidden;background:#111}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity 1.1s ease;display:flex;align-items:center}
+.slide.on{opacity:1;z-index:2}
+.slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.08);transition:transform 7s ease-out}
+.slide.on img{transform:scale(1)}
+.slide::before{content:"";position:absolute;inset:0;z-index:1}
+.s1::before{background:linear-gradient(90deg,rgba(8,8,8,.92) 0%,rgba(8,8,8,.75) 36%,rgba(8,8,8,0) 66%)}
+.s1 img{object-position:80% 30%}
+.s2::before{background:linear-gradient(270deg,rgba(15,12,8,.9) 0%,rgba(15,12,8,.6) 40%,rgba(15,12,8,0) 70%)}
+.s2 img{object-position:20% 25%}
+.s3{background:linear-gradient(115deg,#F3ECE2 0%,#E9DCC6 55%,#D9C49A 100%)}
+.s3 img{left:auto;right:9%;top:44px;bottom:0;height:auto;width:min(380px,30vw);object-fit:cover;object-position:50% 12%;border-radius:220px 220px 0 0;border:2px solid #CDB27A;border-bottom:0;box-shadow:0 0 0 12px rgba(255,255,255,.35)}
+.sc{position:relative;z-index:3;width:100%}
+.sc .in{max-width:560px}
+.s2 .in{margin-left:auto;text-align:right}
+.kick{font-family:"Playfair Display",serif;font-style:italic;color:var(--gold);font-size:20px;letter-spacing:.02em}
+.hero h1,.hero h2{font-family:"Playfair Display",serif;font-weight:500;font-size:clamp(40px,5.4vw,74px);line-height:1.04;color:#fff;margin:10px 0 18px}
+.hero h1 em,.hero h2 em{font-style:italic;color:var(--gold3)}
+.hero p{font-size:18px;color:#DAD3C6;max-width:460px}
+.s2 p{margin-left:auto}
+.s3 h2{color:#1d1a15}.s3 h2 em{color:var(--gold2)}.s3 p{color:#4a4134}.s3 .kick{color:var(--gold2)}
+.price{display:inline-flex;align-items:baseline;gap:10px;margin-top:22px;background:var(--gold);color:#000;border-radius:6px;padding:6px 18px}
+.price small{font-size:14px}.price b{font-family:"Playfair Display",serif;font-size:34px;font-weight:600;line-height:1.2}
+.reveal-h{opacity:0;transform:translateY(26px);transition:opacity .9s var(--ease) .25s,transform .9s var(--ease) .25s}
+.slide.on .reveal-h{opacity:1;transform:none}
+.slide.on .reveal-h.d2{transition-delay:.45s}.slide.on .reveal-h.d3{transition-delay:.65s}
+.dots{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);z-index:5;display:flex;gap:8px}
+.dots button{width:8px;height:8px;border-radius:99px;background:rgba(255,255,255,.45);transition:width .4s,background .4s}
+.dots button.on{width:26px;background:var(--gold)}
+.harr{position:absolute;top:50%;z-index:5;width:46px;height:46px;margin-top:-23px;border-radius:50%;border:1px solid rgba(255,255,255,.35);color:#fff;display:grid;place-items:center;transition:background .3s}
+.harr:hover{background:var(--gold);border-color:var(--gold);color:#000}
+.harr.p{left:22px}.harr.n{right:22px}
+
+/* floating contacts */
+.float{position:fixed;right:18px;bottom:22px;z-index:70;display:flex;flex-direction:column;gap:10px;align-items:flex-end}
+.fb{display:flex;align-items:center;gap:8px;border-radius:99px;padding:6px 16px 6px 6px;font-size:13.5px;font-weight:500;box-shadow:0 8px 22px rgba(0,0,0,.4);transition:transform .3s var(--ease)}
+.fb:hover{transform:translateX(-4px)}
+.fb i{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.22)}
+.fb svg{width:18px;height:18px}
+.fb.line{background:#06C755;color:#fff}
+.fb.doc{background:var(--gold);color:#111}
+.fb.tel{background:#fff;color:#111;padding:6px}
+.fb.tel i{background:#111;color:var(--gold)}
+
+/* about */
+.sec{padding:110px 0;position:relative}
+.dust{background:radial-gradient(1200px 500px at 85% 0%,rgba(195,168,100,.10),transparent 60%),radial-gradient(800px 400px at 0% 100%,rgba(195,168,100,.07),transparent 60%),var(--bk)}
+.dust::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(228,211,164,.5) .7px,transparent .8px);background-size:22px 22px;opacity:.10;pointer-events:none;-webkit-mask:linear-gradient(180deg,transparent,#000 30%,#000 70%,transparent);mask:linear-gradient(180deg,transparent,#000 30%,#000 70%,transparent)}
+.about{display:grid;grid-template-columns:420px 1fr;gap:90px;align-items:center;position:relative}
+.oval{position:relative;width:360px;height:500px;margin-left:30px}
+.oval::before{content:"";position:absolute;inset:-14px;border:1px solid var(--gold);border-radius:50%}
+.oval img{width:100%;height:100%;object-fit:cover;border-radius:50%;object-position:50% 30%}
+.spin{position:absolute;right:-56px;top:-26px;width:132px;height:132px}
+.spin svg.t{width:100%;height:100%;animation:rot 18s linear infinite}
+@keyframes rot{to{transform:rotate(360deg)}}
+.spin .pl{position:absolute;inset:0;display:grid;place-items:center;color:var(--gold)}
+.spin .pl span{width:44px;height:44px;border-radius:50%;background:var(--bk);border:1px solid var(--line);display:grid;place-items:center}
+.ab h2{font-family:"Playfair Display",serif;font-weight:400;font-size:clamp(36px,4vw,52px);color:var(--gold);line-height:1.15}
+.ab h3{font-size:clamp(20px,1.9vw,25px);font-weight:600;color:#fff;line-height:1.5;margin:16px 0 14px}
+.ab .g{color:var(--gold);font-size:16.5px}
+.ab p{color:var(--mut);margin-top:16px;max-width:620px}
+.facts{display:flex;gap:44px;margin-top:30px;padding-top:26px;border-top:1px solid #24211d;max-width:620px}
+.facts b{display:block;font-family:"Playfair Display",serif;font-size:36px;color:#fff;font-weight:500;line-height:1.1}
+.facts span{font-size:13px;color:var(--mut)}
+.btn{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(180deg,#9c8549,#7c6834);color:#fff;border-radius:99px;padding:9px 26px;margin-top:30px;font-size:15px;border:1px solid #b49a5a;transition:gap .3s,filter .3s}
+.btn:hover{gap:16px;filter:brightness(1.12)}
+.btn.ol{background:none;border-color:var(--gold);color:var(--gold)}
+
+/* section heads */
+.sh{text-align:center;position:relative;margin-bottom:40px;overflow:hidden;padding:44px 0 20px}
+.sh .ghost{position:absolute;left:50%;top:50%;transform:translate(-50%,-56%);font-family:"Playfair Display",serif;font-weight:600;font-size:clamp(60px,9.5vw,132px);white-space:nowrap;color:transparent;-webkit-text-stroke:1px rgba(195,168,100,.13);background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,0));-webkit-background-clip:text;background-clip:text;pointer-events:none;letter-spacing:.02em}
+.sh .en{position:relative;font-family:"Playfair Display",serif;font-size:19px;color:#E8E1D3}
+.sh h2{position:relative;font-size:clamp(28px,3vw,36px);font-weight:500;color:var(--gold);line-height:1.4}
+
+/* services carousel */
+.car{position:relative}
+.track{display:flex;gap:26px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:6px 2px 10px}
+.track::-webkit-scrollbar{display:none}
+.svc{flex:0 0 calc((100% - 78px)/4);scroll-snap-align:start;text-align:center}
+.arch{position:relative;aspect-ratio:3/4;border-radius:200px 200px 14px 14px;overflow:hidden;border:1px solid var(--line);padding:7px;background:#111}
+.arch img{width:100%;height:100%;object-fit:cover;border-radius:194px 194px 9px 9px;transition:transform .8s var(--ease)}
+.svc:hover .arch img{transform:scale(1.06)}
+.arch .tag{position:absolute;left:18px;right:18px;bottom:18px;background:rgba(10,10,10,.82);backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:13px;color:var(--mut);opacity:0;transform:translateY(10px);transition:.45s var(--ease)}
+.svc:hover .tag{opacity:1;transform:none}
+.tag b{color:var(--gold);font-family:"Playfair Display",serif;font-size:19px;font-weight:500}
+.svc h3{font-size:17px;font-weight:500;margin-top:16px;color:#fff}
+.svc small{display:block;font-size:13.5px;color:var(--gold)}
+.carr{position:absolute;top:42%;width:42px;height:42px;display:grid;place-items:center;color:var(--gold);z-index:3}
+.carr.p{left:-48px}.carr.n{right:-48px}
+.carr svg{width:22px;height:22px}
+.cdots{display:flex;justify-content:center;gap:8px;margin-top:30px}
+.cdots i{width:7px;height:7px;border-radius:99px;background:#3a3631;transition:.35s}
+.cdots i.on{background:var(--gold);width:22px}
+
+/* team banner */
+.team{position:relative;border-radius:18px;overflow:hidden;background:radial-gradient(ellipse at 50% 0%,#fff6ec,#F2D9C6 55%,#E5C4AE);padding:150px 40px 0;height:560px;display:flex;justify-content:center;align-items:flex-end;gap:22px}
+.team::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 15% 30%,rgba(255,255,255,.8) 0 3px,transparent 4px),radial-gradient(circle at 80% 20%,rgba(255,255,255,.7) 0 2px,transparent 3px),radial-gradient(circle at 60% 60%,rgba(255,255,255,.5) 0 2px,transparent 3px);background-size:180px 160px}
+.dr{position:relative;width:250px;height:330px;border-radius:200px 200px 0 0;border:2px solid #CDB27A;overflow:hidden;background:linear-gradient(180deg,#fff,#f2e7dc)}
+.dr.mid{width:290px;height:400px}
+.dr img{width:100%;height:100%;object-fit:cover;object-position:50% 15%}
+.dr figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 10px 14px;text-align:center;background:linear-gradient(0deg,rgba(25,20,12,.85),transparent);color:#fff;font-size:14px;line-height:1.4}
+.dr figcaption b{display:block;font-size:15.5px;font-weight:600}
+.dr figcaption span{color:var(--gold3);font-size:12.5px}
+.team .ttl{position:absolute;left:0;right:0;top:34px;text-align:center;z-index:3;pointer-events:none}
+.team .ttl b{display:block;line-height:1.15;font-family:"Playfair Display",serif;font-weight:600;font-size:clamp(30px,4vw,54px);letter-spacing:.06em;background:linear-gradient(180deg,#f4e5b8,#a7873f 70%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}
+.team .ttl i{font-family:"Playfair Display",serif;font-size:clamp(18px,2.2vw,26px);color:#8E7841}
+
+/* promos */
+.promo{flex:0 0 calc((100% - 52px)/3);scroll-snap-align:start;position:relative;border-radius:6px;overflow:hidden;aspect-ratio:1/1;background:#191714;border:1px solid #2a2620}
+.promo img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.promo:hover img{transform:scale(1.05)}
+.promo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 38%,rgba(0,0,0,.86))}
+.promo .pc{position:absolute;left:24px;right:24px;bottom:22px;z-index:2}
+.promo .hl{display:inline-block;background:#fff;color:#111;font-weight:700;font-size:13px;padding:2px 10px;border-radius:3px;margin-bottom:8px}
+.promo h3{font-size:25px;font-weight:700;line-height:1.25;color:#fff}
+.promo p{font-size:14px;color:#cfc7b8;margin-top:4px}
+.promo .pp{display:flex;align-items:center;justify-content:space-between;margin-top:14px}
+.promo .pp b{font-family:"Playfair Display",serif;font-size:30px;font-weight:600;color:var(--gold3)}
+.promo .pp s{font-size:14px;color:#8b8476;margin-left:8px}
+.promo .pp a{font-size:13px;border:1px solid var(--gold);color:var(--gold);padding:5px 14px;border-radius:99px;transition:.3s}
+.promo .pp a:hover{background:var(--gold);color:#000}
+.badge{position:absolute;top:16px;right:16px;z-index:2;font-family:"Playfair Display",serif;font-size:12px;letter-spacing:.2em;color:var(--gold3);border:1px solid rgba(228,211,164,.5);border-radius:99px;padding:3px 10px;background:rgba(0,0,0,.35)}
+
+/* article feature */
+.feat{margin-top:56px;display:grid;grid-template-columns:1.05fr 1fr;gap:44px;align-items:center;border:1px solid #3a3528;border-radius:10px 90px 10px 10px;padding:16px;background:linear-gradient(135deg,#151412,#0d0d0c)}
+.feat img{width:100%;aspect-ratio:16/11;object-fit:cover;border-radius:6px}
+.feat .d{display:flex;gap:8px;align-items:center;font-size:13.5px;color:#d6cfc2}
+.feat .d svg{width:15px;height:15px;color:var(--gold)}
+.feat h3{font-size:clamp(20px,2vw,26px);color:var(--gold);font-weight:500;line-height:1.5;margin:12px 0}
+.feat p{color:var(--mut);max-width:480px}
+.feat a.more{display:inline-block;margin-top:16px;color:#fff;border-bottom:1px solid var(--gold);padding-bottom:2px}
+
+/* reviews */
+.rv{flex:0 0 calc((100% - 4*18px)/5);scroll-snap-align:start;background:#121110;border:1px solid #2a2620;border-radius:8px;padding:22px 20px;display:flex;flex-direction:column;gap:12px}
+.rv .who{display:flex;align-items:center;gap:12px}
+.av{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:600;color:#111;background:var(--gold);font-size:17px;flex:none}
+.av.b{background:#E4D3A4}.av.c{background:#8E7841;color:#fff}.av.d{background:#2b2721;color:var(--gold);border:1px solid var(--gold)}
+.rv .who b{display:block;font-weight:500;font-size:15px;line-height:1.3}
+.rv .who span{font-size:12.5px;color:var(--mut)}
+.st{color:var(--gold);letter-spacing:2px;font-size:13px}
+.rv p{font-size:14.5px;color:#cdc6b9;line-height:1.7;flex:1}
+.rv .proc{font-size:12px;color:var(--gold);border:1px solid var(--line);border-radius:99px;padding:2px 10px;align-self:flex-start}
+.rvh{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-top:44px;padding-top:28px;border-top:1px solid #24211d}
+.rvh h2{font-size:clamp(22px,2.2vw,28px);font-weight:500;color:var(--gold)}
+.score{display:flex;align-items:center;gap:14px;color:var(--mut);font-size:14px}
+.score b{font-family:"Playfair Display",serif;font-size:42px;color:#fff;font-weight:500;line-height:1}
+
+/* articles */
+.arts{display:grid;grid-template-columns:1fr 1fr;gap:34px;margin-top:10px}
+.art{display:block}
+.art .im{aspect-ratio:16/8.5;border-radius:6px;overflow:hidden;background:#141210}
+.art img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.art:hover img{transform:scale(1.04)}
+.art small{display:block;margin-top:16px;font-size:13px;color:var(--gold)}
+.art h3{font-size:19px;font-weight:500;color:#fff;margin-top:4px;line-height:1.5}
+
+/* booking */
+.book{display:grid;grid-template-columns:.85fr 1.15fr;gap:60px;align-items:start}
+.bk-l h2{font-family:"Playfair Display",serif;font-weight:400;font-size:clamp(34px,3.6vw,48px);color:var(--gold);line-height:1.15}
+.bk-l h3{font-size:22px;font-weight:500;color:#fff;margin:10px 0 16px}
+.bk-l p{color:var(--mut)}
+.steps{list-style:none;margin-top:28px;display:grid;gap:16px}
+.steps li{display:flex;gap:16px;align-items:flex-start;font-size:15px;color:#d4cdc0}
+.steps li b{flex:none;width:34px;height:34px;border-radius:50%;border:1px solid var(--gold);display:grid;place-items:center;font-family:"Playfair Display",serif;color:var(--gold);font-weight:500}
+.hours{margin-top:30px;border:1px solid #2a2620;border-radius:8px;overflow:hidden}
+.hours div{display:flex;justify-content:space-between;padding:11px 18px;font-size:14.5px;border-bottom:1px solid #22201c}
+.hours div:last-child{border:0}
+.hours span{color:var(--mut)}
+form.bf{background:#121110;border:1px solid #3a3528;border-radius:14px;padding:32px}
+.fl{font-size:13.5px;color:var(--gold);margin:0 0 10px;display:block;font-weight:500}
+.grp{margin-bottom:24px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid #3a3528;border-radius:8px;padding:8px 14px;font-size:14px;color:#d6cfc2;transition:.25s;background:#0d0d0c}
+.chip:hover{border-color:var(--gold)}
+.chip.on{background:var(--gold);color:#111;border-color:var(--gold);font-weight:500}
+.chip:disabled{opacity:.35;text-decoration:line-through;cursor:not-allowed}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+.day{border:1px solid #3a3528;border-radius:8px;padding:8px 4px;text-align:center;font-size:12.5px;color:var(--mut);background:#0d0d0c;transition:.25s;line-height:1.35}
+.day b{display:block;font-family:"Playfair Display",serif;font-size:21px;color:#fff;font-weight:500}
+.day:hover{border-color:var(--gold)}
+.day.on{background:var(--gold);border-color:var(--gold);color:#3a2f12}.day.on b{color:#111}
+.day:disabled{opacity:.35;cursor:not-allowed}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.inp{width:100%;background:#0d0d0c;border:1px solid #3a3528;border-radius:8px;padding:12px 14px;font-size:15px;color:#fff;transition:border-color .25s}
+.inp:focus{outline:0;border-color:var(--gold)}
+.inp::placeholder{color:#6b655b}
+.submit{width:100%;margin-top:6px;background:linear-gradient(180deg,#d1b878,#a8904f);color:#111;border-radius:99px;padding:14px;font-weight:600;font-size:16px;transition:filter .3s}
+.submit:hover{filter:brightness(1.08)}
+.note{font-size:12.5px;color:#7d776c;margin-top:12px;text-align:center}
+.err{color:#e6907a;font-size:13.5px;margin-top:10px;display:none}
+.ok{display:none;text-align:left}
+.ok.show{display:block;animation:up .6s var(--ease)}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.ok h3{font-size:22px;color:var(--gold);font-weight:500}
+.ok>p{color:var(--mut);font-size:14.5px;margin:4px 0 18px}
+.lm{background:#8CABD8;border-radius:12px;padding:16px}
+.lm .hd{display:flex;align-items:center;gap:8px;font-size:12.5px;color:#163056;margin-bottom:10px}
+.lm .hd i{width:26px;height:26px;border-radius:50%;background:#06C755;display:grid;place-items:center;color:#fff;font-style:normal;font-weight:700;font-size:11px}
+.bub{background:#fff;color:#222;border-radius:4px 16px 16px 16px;padding:12px 16px;font-size:14px;line-height:1.7;max-width:92%;white-space:pre-line}
+.lm time{display:block;font-size:11px;color:#253f66;margin-top:6px}
+.again{margin-top:16px;font-size:14px;color:var(--gold);border-bottom:1px solid var(--gold)}
+
+/* cta */
+.cta{position:relative;overflow:hidden;background:linear-gradient(100deg,#F6F1E8 0%,#EFE4D1 50%,#D9C298 100%);color:#1a1712}
+.cta::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(142,120,65,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(142,120,65,.09) 1px,transparent 1px);background-size:44px 44px;-webkit-mask:linear-gradient(90deg,transparent 35%,#000);mask:linear-gradient(90deg,transparent 35%,#000)}
+.cta .wrap{position:relative;display:grid;grid-template-columns:1.1fr .9fr;align-items:end;min-height:400px}
+.cta .ct{padding:60px 0}
+.cta .ct small{font-size:14px;color:#6b5d40}
+.cta h2{font-family:"Playfair Display",serif;font-weight:600;font-size:clamp(40px,5.2vw,72px);line-height:1;color:#1f1a12;margin:14px 0 12px;letter-spacing:-.01em}
+.cta h2 em{color:var(--gold2)}
+.cta p{color:#4d4434;font-size:17px}
+.cta .mi{display:inline-block;margin-top:26px;background:#1f1a12;color:var(--gold3);padding:10px 26px;font-weight:600;letter-spacing:.08em;font-size:15px;transition:background .3s}
+.cta .mi:hover{background:var(--gold2);color:#fff}
+.br{display:flex;gap:36px;margin-top:30px;font-size:13.5px;color:#4d4434}
+.br b{display:block;color:#1f1a12;font-weight:600}
+.cta .ci{align-self:end;height:400px;display:flex;justify-content:flex-end}
+.cta .ci img{height:360px;width:290px;object-fit:cover;object-position:50% 10%;border-radius:200px 200px 0 0;border:2px solid #b49a5a;border-bottom:0;box-shadow:0 0 0 12px rgba(255,255,255,.4)}
+
+/* footer */
+footer{background:#060606;padding:64px 0 0;border-top:1px solid #1d1b18;font-size:14.5px}
+.ft{display:flex;justify-content:space-between;align-items:center;padding-bottom:30px;border-bottom:1px solid #221f1b}
+.cc{display:flex;align-items:center;gap:10px;font-size:13px;letter-spacing:.12em;color:#eee}
+.cc svg{width:22px;height:22px;color:var(--gold)}
+.cc b{font-family:"Playfair Display",serif;font-style:italic;font-size:21px;color:var(--gold);letter-spacing:0;font-weight:500}
+.fg{display:grid;grid-template-columns:1.3fr 1fr 1fr .7fr;gap:40px;padding:36px 0 50px}
+.fg p{color:#c8c1b4;line-height:1.9}
+.fg .ln{display:flex;gap:10px;align-items:center;margin-top:10px;color:#c8c1b4}
+.fg .ln svg{width:16px;height:16px;color:var(--gold);flex:none}
+.fg h4{color:var(--gold);font-weight:500;font-size:14.5px;margin-bottom:10px}
+.fg ul{list-style:none}
+.fg li{padding:3px 0;color:#c8c1b4}
+.fg li a:hover{color:var(--gold)}
+.fg .socs{display:flex;gap:8px;margin-top:18px}
+.fbar{background:linear-gradient(90deg,#8E7841,#B39A5C,#8E7841);color:#fff;font-size:13px}
+.fbar .wrap{display:flex;justify-content:space-between;gap:16px;padding-top:10px;padding-bottom:10px;flex-wrap:wrap}
+
+/* reveal on scroll */
+.rv-up{opacity:0;transform:translateY(34px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.rv-up.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv-up{opacity:1;transform:none}}
+
+/* responsive */
+@media (max-width:1100px){
+  .nav{gap:30px}
+  .svc{flex-basis:calc((100% - 52px)/3)}
+  .rv{flex-basis:calc((100% - 36px)/3)}
+  .carr.p{left:-8px}.carr.n{right:-8px}
+  .about{grid-template-columns:340px 1fr;gap:60px}.oval{width:300px;height:420px;margin-left:10px}
+}
+@media (max-width:860px){
+  .wrap{padding:0 20px}
+  .tl,.nav,.tr .soc,.lang{display:none}
+  .top{grid-template-columns:1fr auto;height:64px}
+  header.solid .top{height:58px}
+  .logo{justify-self:start}.logo b{font-size:21px}.mono{width:38px;height:38px}
+  .burger{display:grid}
+  .hero{height:auto;min-height:0;aspect-ratio:auto}
+  .slide{position:absolute}
+  .hero{height:560px}
+  .s1::before{background:linear-gradient(0deg,rgba(8,8,8,.95) 0%,rgba(8,8,8,.7) 42%,rgba(8,8,8,0) 70%)}
+  .s2::before{background:linear-gradient(0deg,rgba(15,12,8,.95) 0%,rgba(15,12,8,.6) 45%,rgba(15,12,8,0) 72%)}
+  .slide{align-items:flex-end;padding-bottom:62px}
+  .s2 .in{text-align:left;margin-left:0}.s2 p{margin-left:0}
+  .s3 img{right:50%;transform:translateX(50%)!important;width:160px;top:22px;bottom:auto;height:200px;border-bottom:2px solid #CDB27A;border-radius:120px 120px 12px 12px}
+  .s3{align-items:flex-end}
+  .hero p{font-size:15.5px}
+  .harr{display:none}
+  .sec{padding:76px 0}
+  .about{grid-template-columns:1fr;gap:44px}
+  .oval{width:min(260px,70vw);height:min(360px,96vw);margin:0 auto}
+  .spin{right:-40px;width:104px;height:104px}
+  .facts{gap:24px;flex-wrap:wrap}
+  .svc{flex-basis:68%}
+  .carr{display:none}
+  .team{height:auto;padding:36px 14px 0;gap:8px}
+  .dr{width:31%;height:200px}.dr.mid{width:36%;height:250px}
+  .dr figcaption{padding:24px 4px 8px;font-size:11px}.dr figcaption b{font-size:12px}.dr figcaption span{display:none}
+  .team{padding-top:96px}
+  .team .ttl{top:20px}
+  .promo{flex-basis:84%}
+  .feat{grid-template-columns:1fr;gap:20px;border-radius:10px 50px 10px 10px}
+  .rv{flex-basis:80%}
+  .rvh{flex-direction:column;align-items:flex-start}
+  .arts{grid-template-columns:1fr}
+  .book{grid-template-columns:1fr;gap:36px}
+  form.bf{padding:22px 18px}
+  .days{grid-template-columns:repeat(4,1fr)}
+  .two{grid-template-columns:1fr}
+  .cta .wrap{grid-template-columns:1fr;min-height:0}
+  .cta .ct{padding:52px 0 10px}
+  .cta .ci{height:300px;justify-content:center}
+  .cta .ci img{height:290px;width:230px}
+  .br{flex-direction:column;gap:12px}
+  .ft{flex-direction:column;align-items:flex-start;gap:18px}
+  .fg{grid-template-columns:1fr 1fr;gap:28px}
+  .fg>div:first-child{grid-column:1/-1}
+  .fb span{display:none}.fb{padding:6px}
+  .float{right:12px;bottom:14px}
+  .fbar .wrap{padding-right:76px;padding-bottom:16px}
+}
+</style>
+</head>
+<body>
+<div class="demo">เว็บไซต์ตัวอย่างโดย <b>ทีม SBL</b> · ข้อมูลสมมติ</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-fb" viewBox="0 0 24 24"><path fill="currentColor" d="M14 8V6.2c0-.8.2-1.2 1.4-1.2H17V2h-2.6C11.3 2 10.5 3.6 10.5 6v2H8v3h2.5v11H14V11h2.6l.4-3z"/></symbol>
+  <symbol id="i-ig" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></g></symbol>
+  <symbol id="i-tt" viewBox="0 0 24 24"><path fill="currentColor" d="M16.5 2h-3.3v13.3a2.9 2.9 0 1 1-2.1-2.8V9.1a6.3 6.3 0 1 0 5.4 6.2V8.6a7.7 7.7 0 0 0 4.5 1.4V6.7a4.5 4.5 0 0 1-4.5-4.7z"/></symbol>
+  <symbol id="i-yt" viewBox="0 0 24 24"><path fill="currentColor" d="M22 8.2c-.2-1.6-1-2.7-2.7-2.9C16.6 5 12 5 12 5s-4.6 0-7.3.3C3 5.5 2.2 6.6 2 8.2 1.8 10 1.8 12 1.8 12s0 2 .2 3.8c.2 1.6 1 2.7 2.7 2.9C7.4 19 12 19 12 19s4.6 0 7.3-.3c1.7-.2 2.5-1.3 2.7-2.9.2-1.8.2-3.8.2-3.8s0-2-.2-3.8zM10 15V9l5.2 3z"/></symbol>
+  <symbol id="i-line" viewBox="0 0 24 24"><path fill="currentColor" d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.6 1.1-.5 6-3.5 8.2-6 1.5-1.7 1.8-3.3 1.8-4.9C22 6.6 17.5 3 12 3zM8.3 13.4H6.4a.5.5 0 0 1-.5-.5V9.1a.5.5 0 0 1 1 0v3.3h1.4a.5.5 0 0 1 0 1zm2-.5a.5.5 0 0 1-1 0V9.1a.5.5 0 0 1 1 0zm4.6 0a.5.5 0 0 1-.9.3l-1.9-2.6v2.3a.5.5 0 0 1-1 0V9.1a.5.5 0 0 1 .9-.3l1.9 2.6V9.1a.5.5 0 0 1 1 0zm3.1-2.4a.5.5 0 0 1 0 1h-1.4v.9H18a.5.5 0 0 1 0 1h-1.9a.5.5 0 0 1-.5-.5V9.1c0-.3.2-.5.5-.5H18a.5.5 0 0 1 0 1h-1.4v.9z"/></symbol>
+  <symbol id="i-tel" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></g></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></g></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></g></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 6 10 7 10-7"/></g></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 3v6a4 4 0 0 0 8 0V3"/><path d="M10 13v3a5 5 0 0 0 10 0v-2"/><circle cx="20" cy="12" r="2"/></g></symbol>
+  <symbol id="i-l" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M15 4 7 12l8 8"/></symbol>
+  <symbol id="i-r" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" d="m9 4 8 8-8 8"/></symbol>
+  <symbol id="i-head" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="2.5" y="13" width="4" height="6" rx="1.5"/><rect x="17.5" y="13" width="4" height="6" rx="1.5"/><path d="M20 19c0 1.5-2 2.5-5 2.5"/></g></symbol>
+  <symbol id="mono" viewBox="0 0 48 48"><g fill="none" stroke="#C3A864" stroke-width="1.3"><path d="M10 40 L22 6 L34 40"/><path d="M15 26 H29"/><path d="M26 40 V12 L40 40 V8"/></g></symbol>
+</svg>
+
+<header id="hd">
+  <div class="wrap top">
+    <div class="tl">
+      <span><svg><use href="#i-pin"/></svg>อารีย์ · นครปฐม</span>
+      <span><svg><use href="#i-clock"/></svg>เปิด 11:00–20:00 (ปิดวันพุธ)</span>
+    </div>
+    <a href="#" class="logo" aria-label="Lumora Face Clinic">
+      <svg class="mono"><use href="#mono"/></svg>
+      <span><b>LUMORA</b><small>FACE CLINIC</small></span>
+    </a>
+    <div class="tr">
+      <a class="soc" href="#" aria-label="Facebook"><svg><use href="#i-fb"/></svg></a>
+      <a class="soc" href="#" aria-label="Instagram"><svg><use href="#i-ig"/></svg></a>
+      <a class="soc" href="#" aria-label="YouTube"><svg><use href="#i-yt"/></svg></a>
+      <a class="soc" href="#" aria-label="TikTok"><svg><use href="#i-tt"/></svg></a>
+      <a class="soc" href="#" aria-label="LINE"><svg><use href="#i-line"/></svg></a>
+      <span class="lang"><b>TH</b> / EN</span>
+      <button class="burger" id="burger" aria-label="เปิดเมนู"><i></i></button>
+    </div>
+  </div>
+  <nav class="nav wrap" aria-label="เมนูหลัก">
+    <a href="#" class="on">หน้าแรก</a>
+    <a href="#about">เกี่ยวกับเรา</a>
+    <a href="#services">บริการของเรา</a>
+    <a href="#promo">ข่าวสารและโปรโมชัน</a>
+    <a href="#articles">บทความ</a>
+    <a href="#reviews">รีวิว</a>
+    <a href="#booking">นัดปรึกษาแพทย์</a>
+  </nav>
+</header>
+
+<div class="drawer" id="drawer">
+  <aside>
+    <button class="x" id="dx" aria-label="ปิดเมนู">&times;</button>
+    <a href="#about">เกี่ยวกับเรา</a>
+    <a href="#services">บริการของเรา</a>
+    <a href="#promo">ข่าวสารและโปรโมชัน</a>
+    <a href="#articles">บทความ</a>
+    <a href="#reviews">รีวิว</a>
+    <a href="#contact">ติดต่อเรา</a>
+    <a href="#booking" class="bk">นัดปรึกษาแพทย์</a>
+  </aside>
+</div>
+
+<section class="hero" id="hero" aria-roledescription="carousel">
+  <div class="slide s1 on">
+    <img src="img/hero1.jpg" alt="ผู้หญิงผิวกระจ่างใส วางมือใต้คาง">
+    <div class="sc wrap"><div class="in">
+      <div class="kick reveal-h">The Art of Natural Face</div>
+      <h1 class="reveal-h d2">สวยแบบ<br><em>เป็นตัวเอง</em></h1>
+      <p class="reveal-h d3">ศัลยกรรมเฉพาะส่วนใบหน้าและลำคอ โดยแพทย์เฉพาะทาง หู คอ จมูก ออกแบบรูปหน้าทีละคน ไม่ใช้แม่แบบเดียวกัน</p>
+    </div></div>
+  </div>
+  <div class="slide s2">
+    <img src="img/hero2.jpg" alt="ผู้หญิงผิวฉ่ำโกลว์ แตะคางเบาๆ">
+    <div class="sc wrap"><div class="in">
+      <div class="kick reveal-h">December Privilege</div>
+      <h2 class="reveal-h d2">เติมใต้ตา<br><em>หน้าสดใส</em></h2>
+      <p class="reveal-h d3">ฟิลเลอร์ใต้ตา 1 cc แบรนด์มี อย. ตรวจล็อตต่อหน้าได้ ฟรีนัดติดตามผล 2 สัปดาห์</p>
+      <div class="price reveal-h d3"><small>เริ่มต้น</small><b>8,900.-</b></div>
+    </div></div>
+  </div>
+  <div class="slide s3">
+    <img src="img/hero3.jpg" alt="แพทย์หญิงในเสื้อกาวน์ยืนยิ้ม">
+    <div class="sc wrap"><div class="in">
+      <div class="kick reveal-h">Free Consultation</div>
+      <h2 class="reveal-h d2">ปรึกษาหมอ<br><em>ฟรี</em> ก่อนตัดสินใจ</h2>
+      <p class="reveal-h d3">คุยกับแพทย์ตัวจริง 30 นาที วัดสัดส่วนใบหน้า ประเมินราคาชัดเจนก่อนทำ ไม่มีค่าใช้จ่ายแอบแฝง</p>
+      <a href="#booking" class="btn reveal-h d3" style="margin-top:22px">นัดปรึกษาแพทย์</a>
+    </div></div>
+  </div>
+  <button class="harr p" data-d="-1" aria-label="สไลด์ก่อนหน้า"><svg width="20" height="20"><use href="#i-l"/></svg></button>
+  <button class="harr n" data-d="1" aria-label="สไลด์ถัดไป"><svg width="20" height="20"><use href="#i-r"/></svg></button>
+  <div class="dots" id="dots"><button class="on" aria-label="สไลด์ 1"></button><button aria-label="สไลด์ 2"></button><button aria-label="สไลด์ 3"></button></div>
+</section>
+
+<div class="float">
+  <a class="fb doc" href="#booking"><i><svg><use href="#i-doc"/></svg></i><span>ปรึกษาหมอฟรี</span></a>
+  <a class="fb line" href="#booking"><i><svg><use href="#i-line"/></svg></i><span>หมอตอบเองครับ</span></a>
+  <a class="fb tel" href="tel:08xxxxxxxx" aria-label="โทร"><i><svg><use href="#i-tel"/></svg></i></a>
+</div>
+
+<section class="sec dust" id="about">
+  <div class="wrap about">
+    <div class="oval rv-up">
+      <img src="img/about.jpg" alt="ผู้หญิงผิวเรียบเนียนแตะแก้มเบาๆ">
+      <div class="spin" aria-hidden="true">
+        <svg class="t" viewBox="0 0 120 120"><defs><path id="cp" d="M60 60 m-46 0 a46 46 0 1 1 92 0 a46 46 0 1 1 -92 0"/></defs><text font-family="Playfair Display" font-size="11.2" letter-spacing="3.1" fill="#C3A864"><textPath href="#cp">LUMORA FACE CLINIC · BANGKOK · SINCE 2018 ·</textPath></text></svg>
+        <div class="pl"><span><svg width="12" height="12" viewBox="0 0 10 10"><path d="M2 1l7 4-7 4z" fill="currentColor"/></svg></span></div>
+      </div>
+    </div>
+    <div class="ab rv-up">
+      <h2>Lumora Face Clinic</h2>
+      <h3>คลินิกศัลยกรรมเฉพาะส่วน ศีรษะ ใบหน้าและลำคอ โดยแพทย์เฉพาะทางสาขา หู คอ จมูก</h3>
+      <div class="g">ดูแลรูปหน้าให้กลมกลืนกับโครงกระดูกเดิม โดย พญ.ณิชา วรเวทย์ (หมอณิชา) และทีมแพทย์ 3 ท่าน</div>
+      <p>เราเริ่มจากห้องตรวจเล็กๆ ย่านอารีย์ในปี 2561 ทุกเคสต้องคุยกับแพทย์ผู้ทำหัตถการเองก่อนเสมอ ไม่มีพนักงานขายคอร์ส งานหลักคือ โบท็อก ฟิลเลอร์ ร้อยไหม เสริมจมูก เสริมคาง และดึงหน้าแผลเล็ก ห้องผ่าตัดผ่านมาตรฐานสถานพยาบาล มีวิสัญญีแพทย์ดูแลทุกเคสที่ต้องดมยา</p>
+      <div class="facts">
+        <div><b>12,400+</b><span>เคสตั้งแต่เปิดคลินิก</span></div>
+        <div><b>3</b><span>แพทย์เฉพาะทาง</span></div>
+        <div><b>2</b><span>สาขา กรุงเทพฯ · นครปฐม</span></div>
+      </div>
+      <a href="#services" class="btn">ดูรายละเอียด <svg width="14" height="14"><use href="#i-r"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="services" style="padding-top:40px">
+  <div class="wrap">
+    <div class="sh rv-up">
+      <div class="ghost" aria-hidden="true">LUMORA CLINIC</div>
+      <div class="en">Our Services</div>
+      <h2>บริการของเรา</h2>
+    </div>
+    <div class="car" data-car>
+      <button class="carr p" aria-label="ก่อนหน้า"><svg><use href="#i-l"/></svg></button>
+      <div class="track">
+        <article class="svc"><div class="arch"><img src="img/s-undereye.jpg" alt="แพทย์ฉีดฟิลเลอร์บริเวณใต้ตา" loading="lazy"><div class="tag">1 cc · อยู่ได้ 9–12 เดือน<br><b>8,900.-</b></div></div><h3>เติมใต้ตา</h3><small>Under-eye Filler</small></article>
+        <article class="svc"><div class="arch"><img src="img/s-cheek.jpg" alt="แพทย์ฉีดฟิลเลอร์ที่ร่องแก้ม" loading="lazy"><div class="tag">2 cc · เติมร่องแก้มลึก<br><b>15,900.-</b></div></div><h3>เสริมร่องแก้ม</h3><small>Nasolabial Filler</small></article>
+        <article class="svc"><div class="arch"><img src="img/s-facelift.jpg" alt="แพทย์วัดสัดส่วนเปลือกตาก่อนผ่าตัด" loading="lazy"><div class="tag">พักฟื้น 7–10 วัน<br><b>89,000.-</b></div></div><h3>ผ่าตัดดึงหน้าแผลเล็ก</h3><small>Mini Facelift</small></article>
+        <article class="svc"><div class="arch"><img src="img/s-lip.jpg" alt="ฉีดฟิลเลอร์ปาก" loading="lazy"><div class="tag">ปากกระจับ ทรงบิกินี่<br><b>25,000.-</b></div></div><h3>ปากกระจับ</h3><small>Lip Reshaping</small></article>
+        <article class="svc"><div class="arch"><img src="img/s-botox.jpg" alt="ฉีดโบท็อกที่หน้าผาก" loading="lazy"><div class="tag">กราม / หน้าผาก 50 ยูนิต<br><b>3,900.-</b></div></div><h3>โบท็อก</h3><small>Botulinum Toxin</small></article>
+        <article class="svc"><div class="arch"><img src="img/s-thread.jpg" alt="แพทย์ทำหัตถการร้อยไหมบนใบหน้า" loading="lazy"><div class="tag">ไหม PDO 20 เส้น<br><b>6,900.-</b></div></div><h3>ร้อยไหมยกหน้า</h3><small>Thread Lift</small></article>
+        <article class="svc"><div class="arch"><img src="img/s-meso.jpg" alt="ฉีดเมโสหน้าใส" loading="lazy"><div class="tag">ผิวฉ่ำ รูขุมขนกระชับ<br><b>1,900.-</b></div></div><h3>เมโสหน้าใส</h3><small>Meso Glow</small></article>
+        <article class="svc"><div class="arch"><img src="img/s-consult.jpg" alt="แพทย์ประเมินรูปจมูกของคนไข้" loading="lazy"><div class="tag">ซิลิโคน + กระดูกอ่อนหู<br><b>35,000.-</b></div></div><h3>เสริมจมูก</h3><small>Rhinoplasty</small></article>
+      </div>
+      <button class="carr n" aria-label="ถัดไป"><svg><use href="#i-r"/></svg></button>
+      <div class="cdots"></div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap rv-up" aria-label="ทีมแพทย์">
+  <div class="team">
+    <figure class="dr"><img src="img/dr1.jpg" alt="แพทย์หญิงในเสื้อกาวน์" loading="lazy"><figcaption><b>พญ.ปวีณ์ธิดา ศรีสกุล</b><span>เวชศาสตร์ความงาม</span></figcaption></figure>
+    <figure class="dr mid"><img src="img/dr2.jpg" alt="แพทย์หญิงหัวหน้าคลินิก" loading="lazy"><figcaption><b>พญ.ณิชา วรเวทย์</b><span>ศัลยแพทย์ หู คอ จมูก · ผู้ก่อตั้ง</span></figcaption></figure>
+    <figure class="dr"><img src="img/dr3.jpg" alt="แพทย์หญิงนั่งในห้องตรวจ" loading="lazy"><figcaption><b>พญ.กชกร อินทรสุวรรณ</b><span>ศัลยกรรมตกแต่ง</span></figcaption></figure>
+    <div class="ttl"><b>LUMORA FACE CLINIC</b><i>The Art of Surgery</i></div>
+  </div>
+</section>
+
+<section class="sec" id="promo">
+  <div class="wrap">
+    <div class="sh rv-up">
+      <div class="en">News &amp; Promotions</div>
+      <h2>ข่าวสารและโปรโมชัน</h2>
+    </div>
+    <div class="car" data-car>
+      <button class="carr p" aria-label="ก่อนหน้า"><svg><use href="#i-l"/></svg></button>
+      <div class="track">
+        <article class="promo"><img src="img/promo1.jpg" alt="ผู้หญิงหน้าเรียวแต่งหน้าบางเบา" loading="lazy"><span class="badge">LUMORA</span><div class="pc"><span class="hl">ร้อยไหม</span><h3>ยกหน้า หย่อนคล้อย<br>ให้กลับมาวีเชฟ</h3><p>ไหม PDO 20 เส้น ทำโดยแพทย์ ไม่ต้องพักฟื้น</p><div class="pp"><span><b>6,900.-</b><s>9,500</s></span><a href="#booking">จองสิทธิ์</a></div></div></article>
+        <article class="promo"><img src="img/promo2.jpg" alt="ด้านข้างใบหน้าผู้หญิงผิวสวย" loading="lazy"><span class="badge">LUMORA</span><div class="pc"><span class="hl">ฟิลเลอร์ ซื้อ 3 ฟรี 1</span><h3>เติมร่องแก้ม<br>หน้าแก่มีร่องลึก</h3><p>แถมฟรี โบท็อกกราม 50 ยูนิต + HIFU 300 shot</p><div class="pp"><span><b>26,900.-</b></span><a href="#booking">จองสิทธิ์</a></div></div></article>
+        <article class="promo"><img src="img/promo3.jpg" alt="ผู้หญิงหลับตา ผิวหน้าใส" loading="lazy"><span class="badge">LUMORA</span><div class="pc"><span class="hl">เซลล์บำบัด</span><h3>ลดอายุผิว หน้าเด็ก<br>กระชากวัย</h3><p>12 ล้านเซลล์ แถมฟรี 2 ล้านเซลล์ · ผิวใส เนียนเด้ง</p><div class="pp"><span><b>39,000.-</b><s>52,000</s></span><a href="#booking">จองสิทธิ์</a></div></div></article>
+        <article class="promo"><img src="img/s-meso.jpg" alt="ฉีดเมโสบำรุงผิวหน้า" loading="lazy"><span class="badge">LUMORA</span><div class="pc"><span class="hl">สมาชิกใหม่</span><h3>เมโสหน้าใส<br>ครั้งแรกลด 40%</h3><p>เฉพาะลูกค้าใหม่ แอด LINE แล้วแจ้งโค้ด LUMORA40</p><div class="pp"><span><b>1,140.-</b><s>1,900</s></span><a href="#booking">จองสิทธิ์</a></div></div></article>
+      </div>
+      <button class="carr n" aria-label="ถัดไป"><svg><use href="#i-r"/></svg></button>
+    </div>
+
+    <article class="feat rv-up">
+      <img src="img/art1.jpg" alt="ผิวหน้าเรียบเนียนระยะใกล้" loading="lazy">
+      <div>
+        <div class="d"><svg><use href="#i-cal"/></svg>12 ธันวาคม 2569</div>
+        <h3>ฟิลเลอร์ใต้ตา กับ เลเซอร์ใต้ตา ต่างกันอย่างไร แบบไหนเหมาะกับรอยคล้ำของคุณ</h3>
+        <p>ใต้ตาคล้ำมี 3 แบบ คือ คล้ำจากเม็ดสี คล้ำจากเส้นเลือด และคล้ำจากร่องลึก หมอณิชาอธิบายวิธีดูด้วยตัวเองหน้ากระจก และบอกว่าแบบไหนฉีดฟิลเลอร์แล้วได้ผล แบบไหนควรเริ่มที่เลเซอร์</p>
+        <a href="#articles" class="more">อ่านต่อ</a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="sec dust" id="reviews" style="padding-top:60px">
+  <div class="wrap">
+    <div class="car" data-car>
+      <div class="track">
+        <article class="rv"><div class="who"><span class="av">ป</span><div><b>คุณปุ้ย</b><span>พนักงานออฟฟิศ · 34 ปี</span></div></div><div class="st">★★★★★</div><p>เติมใต้ตาไป 1 cc ตอนแรกกลัวเป็นก้อน หมอบอกจุดที่จะฉีดก่อนทุกจุด ผ่านไป 2 อาทิตย์เพื่อนที่ทำงานถามว่านอนพอขึ้นเหรอ</p><span class="proc">เติมใต้ตา</span></article>
+        <article class="rv"><div class="who"><span class="av b">ต</span><div><b>คุณต้น</b><span>เจ้าของร้านอาหาร · 41 ปี</span></div></div><div class="st">★★★★★</div><p>ผู้ชายมาทำครั้งแรก เขินมาก แต่ห้องตรวจเป็นห้องส่วนตัว ไม่ต้องนั่งรอหน้าเคาน์เตอร์ โบท็อกกรามแล้วหน้าเรียวลงจริง</p><span class="proc">โบท็อกกราม</span></article>
+        <article class="rv"><div class="who"><span class="av c">ม</span><div><b>คุณมายด์</b><span>ครีเอเตอร์ · 27 ปี</span></div></div><div class="st">★★★★★</div><p>ทำจมูกที่นี่เพราะชอบทรงธรรมชาติ หมอไม่ยอมทำปลายพุ่งตามรูปที่เอาไปให้ดู อธิบายว่าจะเสี่ยงทะลุ สุดท้ายชอบทรงที่หมอออกแบบมากกว่า</p><span class="proc">เสริมจมูก</span></article>
+        <article class="rv"><div class="who"><span class="av d">น</span><div><b>คุณน้อย</b><span>ข้าราชการเกษียณ · 58 ปี</span></div></div><div class="st">★★★★★</div><p>ดึงหน้าแผลเล็กที่สาขานครปฐม ใกล้บ้าน พักฟื้น 9 วันก็ออกไปตลาดได้ แผลซ่อนในไรผม ลูกสาวไม่รู้จนต้องบอกเอง</p><span class="proc">Mini Facelift</span></article>
+        <article class="rv"><div class="who"><span class="av">เ</span><div><b>คุณเฟิร์น</b><span>พยาบาล · 30 ปี</span></div></div><div class="st">★★★★☆</div><p>ร้อยไหมแล้วหน้ายกขึ้นชัด มีช้ำนิดหน่อย 3 วัน คลินิกโทรมาถามอาการวันรุ่งขึ้น ที่จอดรถน้อยไปหน่อยถ้ามาเย็นวันศุกร์</p><span class="proc">ร้อยไหม</span></article>
+        <article class="rv"><div class="who"><span class="av b">จ</span><div><b>คุณจูน</b><span>นักศึกษา · 22 ปี</span></div></div><div class="st">★★★★★</div><p>ปากกระจับทรงบิกินี่ หมอฉีดน้อยกว่าที่ขอ บอกว่ามาเติมทีหลังได้ ผ่านไปเดือนนึงรู้สึกว่าพอดีแล้ว ไม่ต้องเติม</p><span class="proc">ปากกระจับ</span></article>
+      </div>
+    </div>
+    <div class="rvh rv-up">
+      <h2>รีวิวผลลัพธ์ที่ชัดเจนของลูกค้าจริง</h2>
+      <div class="score"><b>4.9</b><span>คะแนนเฉลี่ยจาก<br>1,862 รีวิว</span><span class="st" style="font-size:18px">★★★★★</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="articles" style="padding-top:20px">
+  <div class="wrap">
+    <div class="sh rv-up" style="margin-bottom:40px">
+      <div class="en">Articles</div>
+      <h2>บทความจากคุณหมอ</h2>
+    </div>
+    <div class="arts">
+      <a href="#" class="art rv-up"><div class="im"><img src="img/room.jpg" alt="ห้องทำหัตถการในคลินิก" loading="lazy"></div><small>ศัลยกรรม · อ่าน 4 นาที</small><h3>3 สิ่งต้องรู้ก่อนเสริมหน้าผาก ซิลิโคนหรือไขมันตัวเองดีกว่ากัน</h3></a>
+      <a href="#" class="art rv-up"><div class="im"><img src="img/art2.jpg" alt="ผู้หญิงผิวหน้าเปล่งปลั่ง" loading="lazy"></div><small>ผิวและฟิลเลอร์ · อ่าน 6 นาที</small><h3>ใบหน้าสวยใส แลดูอ่อนเยาว์ด้วยการเติมเต็ม ต้องใช้ฟิลเลอร์กี่ cc ถึงพอดี</h3></a>
+    </div>
+  </div>
+</section>
+
+<section class="sec dust" id="booking">
+  <div class="wrap book">
+    <div class="bk-l rv-up">
+      <h2>Book a Consultation</h2>
+      <h3>นัดปรึกษาแพทย์ ฟรี</h3>
+      <p>เลือกบริการ สาขา วันและเวลาที่สะดวก เจ้าหน้าที่ยืนยันนัดทาง LINE ภายใน 15 นาทีในเวลาทำการ ถ้าต้องผ่าตัด แพทย์จะนัดตรวจเลือดก่อนอีกครั้ง</p>
+      <ol class="steps">
+        <li><b>1</b><span>เลือกวันเวลา รับข้อความยืนยันทาง LINE</span></li>
+        <li><b>2</b><span>พบแพทย์ 30 นาที วัดสัดส่วนใบหน้า ถ่ายรูปก่อนทำ</span></li>
+        <li><b>3</b><span>รับใบเสนอราคา ตัดสินใจทีหลังได้ ไม่มีมัดจำ</span></li>
+      </ol>
+      <div class="hours">
+        <div><span>สาขาอารีย์ (กรุงเทพฯ)</span><b>11:00–20:00</b></div>
+        <div><span>สาขานครปฐม</span><b>10:00–19:00</b></div>
+        <div><span>วันหยุด</span><b>ทุกวันพุธ</b></div>
+      </div>
+    </div>
+    <form class="bf rv-up" id="bf" novalidate>
+      <div id="fbody">
+        <div class="grp"><span class="fl">1. บริการที่สนใจ</span>
+          <div class="chips" data-one="svc">
+            <button type="button" class="chip on">ปรึกษาทั่วไป</button><button type="button" class="chip">ฟิลเลอร์</button><button type="button" class="chip">โบท็อก</button><button type="button" class="chip">ร้อยไหม</button><button type="button" class="chip">เสริมจมูก</button><button type="button" class="chip">ดึงหน้า</button>
+          </div></div>
+        <div class="grp"><span class="fl">2. สาขา</span>
+          <div class="chips" data-one="br"><button type="button" class="chip on">อารีย์ (กรุงเทพฯ)</button><button type="button" class="chip">นครปฐม</button></div></div>
+        <div class="grp"><span class="fl">3. เลือกวัน</span><div class="days" id="days"></div></div>
+        <div class="grp"><span class="fl">4. เลือกเวลา</span><div class="chips" id="times"></div></div>
+        <div class="grp"><span class="fl">5. ข้อมูลติดต่อ</span>
+          <div class="two"><input class="inp" id="nm" placeholder="ชื่อเล่น" autocomplete="nickname"><input class="inp" id="ph" placeholder="เบอร์โทร" inputmode="tel" autocomplete="tel"></div>
+          <input class="inp" id="nt" placeholder="อยากให้หมอดูเรื่องไหนเป็นพิเศษ (ไม่บังคับ)" style="margin-top:14px">
+        </div>
+        <button class="submit" type="submit">ยืนยันนัดปรึกษา</button>
+        <div class="err" id="err" role="alert"></div>
+        <p class="note">ตัวอย่างระบบ ข้อมูลไม่ถูกส่งไปที่ใด</p>
+      </div>
+      <div class="ok" id="ok" role="status">
+        <h3>ส่งแล้ว (ตัวอย่าง)</h3>
+        <p>คลินิกได้รับข้อความนี้ทาง LINE ทันที และเจ้าหน้าที่ตอบกลับเพื่อยืนยันนัด</p>
+        <div class="lm"><div class="hd"><i>L</i>LINE OA · Lumora Face Clinic</div><div class="bub" id="lm"></div><time id="lt"></time></div>
+        <button type="button" class="again" id="again">จองอีกครั้ง</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<section class="cta" id="contact">
+  <div class="wrap">
+    <div class="ct rv-up">
+      <small>ลูโมร่า เฟซ คลินิก</small>
+      <h2>FOR YOUR<br><em>BETTER FACE</em></h2>
+      <p>ทุกความตั้งใจที่คุณหมอและทีมงานลูโมร่ายินดีมอบให้</p>
+      <a href="#booking" class="mi">MORE INFO</a>
+      <div class="br">
+        <span><b>08x-xxx-xxxx</b>Call Center</span>
+        <span><b>สาขากรุงเทพฯ</b>ซอยอารีย์ ใกล้ BTS อารีย์</span>
+        <span><b>สาขานครปฐม</b>ถนนเพชรเกษม ใกล้องค์พระปฐมเจดีย์</span>
+      </div>
+    </div>
+    <div class="ci"><img src="img/cta.jpg" alt="แพทย์หญิงถือแฟ้มเอกสาร" loading="lazy"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="ft">
+      <a href="#" class="logo" style="justify-self:start"><svg class="mono"><use href="#mono"/></svg><span><b>LUMORA</b><small>FACE CLINIC</small></span></a>
+      <div class="cc"><svg><use href="#i-head"/></svg>CALL CENTER. <b>08x-xxx-xxxx</b></div>
+    </div>
+    <div class="fg">
+      <div>
+        <p>ลูโมร่า เฟซ คลินิก (ข้อมูลสมมติ)<br>ซอยอารีย์ ถนนพหลโยธิน เขตพญาไท กรุงเทพฯ</p>
+        <div class="ln"><svg><use href="#i-tel"/></svg>โทร. 08x-xxx-xxxx</div>
+        <div class="ln"><svg><use href="#i-line"/></svg>LINE @lumoraface</div>
+        <div class="ln"><svg><use href="#i-mail"/></svg>hello@lumora-demo.co</div>
+        <div class="socs"><a class="soc" href="#" aria-label="Facebook"><svg><use href="#i-fb"/></svg></a><a class="soc" href="#" aria-label="Instagram"><svg><use href="#i-ig"/></svg></a><a class="soc" href="#" aria-label="YouTube"><svg><use href="#i-yt"/></svg></a><a class="soc" href="#" aria-label="TikTok"><svg><use href="#i-tt"/></svg></a><a class="soc" href="#" aria-label="LINE"><svg><use href="#i-line"/></svg></a></div>
+      </div>
+      <div><h4>บริการของเรา</h4><ul><li><a href="#services">เสริมคางซิลิโคน</a></li><li><a href="#services">ร้อยไหม</a></li><li><a href="#services">ฉีดสลายไขมัน</a></li><li><a href="#services">เสริมขมับ</a></li></ul></div>
+      <div><h4>&nbsp;</h4><ul><li><a href="#services">เมโสหน้าใส</a></li><li><a href="#services">โบท็อก</a></li><li><a href="#services">เติมใต้ตา</a></li><li><a href="#services">เสริมจมูก</a></li></ul></div>
+      <div><ul><li><a href="#about">เกี่ยวกับเรา</a></li><li><a href="#promo">ข่าวสารและกิจกรรม</a></li><li><a href="#promo">โปรโมชัน</a></li><li><a href="#articles">บทความ</a></li><li><a href="#reviews">รีวิว</a></li><li><a href="#booking">ติดต่อเรา</a></li></ul></div>
+    </div>
+  </div>
+  <div class="fbar"><div class="wrap"><span>ภาพจาก Pexels และวิดีโอจาก Mixkit</span><span>© 2569 Lumora Face Clinic · เว็บไซต์ตัวอย่าง ข้อมูลสมมติ</span></div></div>
+</footer>
+
+<script>
+(()=>{
+  // header shrink + drawer
+  const hd=document.getElementById('hd');
+  const onS=()=>hd.classList.toggle('solid',scrollY>80);onS();addEventListener('scroll',onS,{passive:true});
+  const dr=document.getElementById('drawer');
+  document.getElementById('burger').onclick=()=>dr.classList.add('open');
+  document.getElementById('dx').onclick=()=>dr.classList.remove('open');
+  dr.addEventListener('click',e=>{if(e.target===dr||e.target.tagName==='A')dr.classList.remove('open')});
+
+  // hero slider
+  const sl=[...document.querySelectorAll('.slide')],dots=[...document.querySelectorAll('#dots button')];let cur=0,tm;
+  const go=i=>{cur=(i+sl.length)%sl.length;sl.forEach((s,k)=>s.classList.toggle('on',k===cur));dots.forEach((d,k)=>d.classList.toggle('on',k===cur));clearInterval(tm);tm=setInterval(()=>go(cur+1),6000)};
+  dots.forEach((d,k)=>d.onclick=()=>go(k));
+  document.querySelectorAll('.harr').forEach(b=>b.onclick=()=>go(cur+ +b.dataset.d));
+  go(0);
+  let sx=0;const hero=document.getElementById('hero');
+  hero.addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});
+  hero.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>40)go(cur+(d<0?1:-1))});
+
+  // carousels
+  document.querySelectorAll('[data-car]').forEach(c=>{
+    const t=c.querySelector('.track'),p=c.querySelector('.carr.p'),n=c.querySelector('.carr.n'),dd=c.querySelector('.cdots');
+    const step=()=>t.firstElementChild.getBoundingClientRect().width+parseFloat(getComputedStyle(t).gap);
+    if(p)p.onclick=()=>t.scrollBy({left:-step(),behavior:'smooth'});
+    if(n)n.onclick=()=>t.scrollBy({left:step(),behavior:'smooth'});
+    if(dd){const pages=()=>Math.max(1,Math.round(t.scrollWidth/t.clientWidth));
+      const draw=()=>{const k=pages();dd.innerHTML='<i></i>'.repeat(k);upd()};
+      const upd=()=>{const k=dd.children.length,i=Math.round(t.scrollLeft/(t.scrollWidth-t.clientWidth||1)*(k-1));[...dd.children].forEach((x,j)=>x.classList.toggle('on',j===i))};
+      t.addEventListener('scroll',upd,{passive:true});addEventListener('resize',draw);draw();}
+  });
+
+  // reveal
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+  document.querySelectorAll('.rv-up').forEach(el=>io.observe(el));
+
+  // booking
+  document.querySelectorAll('[data-one]').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b||b.disabled)return;g.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));b.classList.add('on')}));
+  const TH=['อา.','จ.','อ.','พ.','พฤ.','ศ.','ส.'],MO=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+  const days=document.getElementById('days'),times=document.getElementById('times');let selDay=null,selTime=null;
+  const today=new Date();
+  for(let i=1;i<=14;i++){const d=new Date(today);d.setDate(d.getDate()+i);
+    const b=document.createElement('button');b.type='button';b.className='day';b.innerHTML=`${TH[d.getDay()]}<b>${d.getDate()}</b>${MO[d.getMonth()]}`;
+    if(d.getDay()===3){b.disabled=true;b.title='ปิดทุกวันพุธ'}
+    b.onclick=()=>{days.querySelectorAll('.day').forEach(x=>x.classList.remove('on'));b.classList.add('on');selDay=d;drawTimes(d)};
+    days.appendChild(b)}
+  const SLOTS=['11:00','12:00','13:30','14:30','15:30','16:30','17:30','18:30'];
+  function drawTimes(d){times.innerHTML='';selTime=null;const seed=d.getDate();
+    SLOTS.forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=s;
+      if((seed*7+i*3)%5===0){b.disabled=true;b.title='เต็มแล้ว'}
+      b.onclick=()=>{times.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));b.classList.add('on');selTime=s};times.appendChild(b)})}
+  times.innerHTML='<span style="font-size:14px;color:#7d776c">เลือกวันก่อน แล้วเวลาที่ว่างจะขึ้นตรงนี้</span>';
+  const f=document.getElementById('bf'),err=document.getElementById('err'),ok=document.getElementById('ok'),body=document.getElementById('fbody');
+  f.addEventListener('submit',e=>{e.preventDefault();
+    const nm=document.getElementById('nm').value.trim(),ph=document.getElementById('ph').value.trim(),nt=document.getElementById('nt').value.trim();
+    const msg=!selDay?'กรุณาเลือกวัน':!selTime?'กรุณาเลือกเวลา':!nm?'กรุณากรอกชื่อเล่น':!/^[0-9\- ]{9,12}$/.test(ph)?'กรุณากรอกเบอร์โทรให้ถูกต้อง':'';
+    if(msg){err.textContent=msg;err.style.display='block';return}
+    err.style.display='none';
+    const svc=f.querySelector('[data-one=svc] .on').textContent,br=f.querySelector('[data-one=br] .on').textContent;
+    document.getElementById('lm').textContent=`นัดปรึกษาใหม่ (จากเว็บไซต์)\nชื่อ: คุณ${nm}\nโทร: ${ph}\nบริการ: ${svc}\nสาขา: ${br}\nวันที่: ${TH[selDay.getDay()]} ${selDay.getDate()} ${MO[selDay.getMonth()]} เวลา ${selTime} น.`+(nt?`\nหมายเหตุ: ${nt}`:'');
+    const n=new Date();document.getElementById('lt').textContent=`${String(n.getHours()).padStart(2,'0')}:${String(n.getMinutes()).padStart(2,'0')} · อ่านแล้ว`;
+    body.style.display='none';ok.classList.add('show')});
+  document.getElementById('again').onclick=()=>{ok.classList.remove('show');body.style.display='';f.reset()};
+})();
+</script>
+</body>
+</html>

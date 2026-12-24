@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>ทิศทาง พาร์ทเนอร์ส · ที่ปรึกษาธุรกิจและ HR สำหรับองค์กรขนาดกลาง</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--g:#0F3B33;--g2:#0A2B25;--ink:#16211F;--body:#4B5754;--br:#B9822A;--br2:#D9A048;--sand:#F5F2EB;--line:#E3E0D8;--ease:cubic-bezier(.22,.8,.24,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{font-family:Inter,"Noto Sans Thai",sans-serif;color:var(--ink);background:#fff;font-size:16px;line-height:1.75;overflow-x:clip}
+img,video{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+:focus-visible{outline:2px solid var(--br);outline-offset:3px}
+
+.demo{position:relative;z-index:90;background:#0B1714;color:#C7D0CD;font-size:13px;text-align:center;padding:6px 16px;height:32px;line-height:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.demo b{color:#fff;font-weight:500}
+
+header{position:fixed;left:0;right:0;top:32px;z-index:60;color:#fff;transition:background .4s,top .3s,color .4s,box-shadow .4s}
+header.solid{top:0;background:#fff;color:var(--ink);box-shadow:0 1px 0 var(--line)}
+.nav{display:flex;align-items:center;gap:34px;height:80px}
+.logo{display:flex;align-items:center;gap:12px;flex:none}
+.logo svg{width:38px;height:38px}
+.logo b{display:block;font-weight:700;font-size:18px;letter-spacing:.14em;line-height:1}
+.logo small{display:block;font-size:11px;letter-spacing:.06em;opacity:.75;margin-top:5px}
+nav.mn{display:flex;gap:26px;font-size:15px;font-weight:500;margin-left:auto}
+nav.mn a{opacity:.88;position:relative;padding:4px 0}
+nav.mn a:hover{opacity:1}
+nav.mn a::after{content:"";position:absolute;left:0;bottom:-2px;height:1.5px;width:0;background:var(--br2);transition:width .3s var(--ease)}
+nav.mn a:hover::after{width:100%}
+.lang{font-size:13px;letter-spacing:.06em;opacity:.8}
+.lang b{opacity:1}
+.cta{display:inline-flex;align-items:center;gap:10px;background:var(--br);color:#fff;border-radius:99px;padding:10px 20px;font-weight:600;font-size:14.5px;white-space:nowrap;transition:background .25s,gap .25s}
+.cta:hover{background:var(--g);gap:14px}
+header.solid .cta:hover{background:var(--g)}
+.cta svg{width:16px;height:16px}
+.burger{display:none;width:42px;height:42px;place-items:center;border-radius:50%;border:1px solid currentColor}
+.burger svg{width:20px;height:20px}
+.drawer{position:fixed;inset:0;z-index:95;background:rgba(8,20,17,.6);opacity:0;pointer-events:none;transition:opacity .35s}
+.drawer.open{opacity:1;pointer-events:auto}
+.drawer aside{position:absolute;right:0;top:0;bottom:0;width:min(360px,86vw);background:var(--g);color:#fff;padding:28px;display:flex;flex-direction:column;gap:2px;transform:translateX(100%);transition:transform .45s var(--ease)}
+.drawer.open aside{transform:none}
+.drawer aside a{font-size:20px;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.14)}
+.drawer .x{align-self:flex-end;font-size:30px;width:40px;height:40px;color:#fff}
+
+/* hero */
+.hero{position:relative;height:100svh;min-height:680px;color:#fff;overflow:hidden;display:flex;align-items:center}
+.hero video,.hero .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,26,22,.92) 0%,rgba(8,26,22,.72) 42%,rgba(8,26,22,.25) 100%),linear-gradient(0deg,rgba(8,26,22,.6),transparent 40%)}
+.hero .wrap{position:relative;z-index:2;width:100%}
+.hk{display:flex;align-items:center;gap:12px;font-size:14px;letter-spacing:.04em;color:var(--br2);font-weight:600;margin-bottom:20px}
+.hk::before{content:"";width:28px;height:1.5px;background:currentColor}
+.hero h1{font-size:clamp(36px,4.6vw,64px);font-weight:700;line-height:1.22;max-width:760px;letter-spacing:-.01em}
+.hero h1 em{font-style:normal;color:var(--br2)}
+.hero p.l{max-width:560px;font-size:18px;color:#D6E0DD;margin:20px 0 34px}
+.hb{display:flex;gap:14px;flex-wrap:wrap}
+.ghost{display:inline-flex;align-items:center;gap:10px;border:1px solid rgba(255,255,255,.5);border-radius:99px;padding:10px 22px;font-weight:500;font-size:14.5px;transition:background .25s,color .25s}
+.ghost:hover{background:#fff;color:var(--g)}
+.ghost svg{width:18px;height:18px}
+.hfacts{position:absolute;z-index:2;left:0;right:0;bottom:0;border-top:1px solid rgba(255,255,255,.16);background:rgba(8,26,22,.35);backdrop-filter:blur(8px)}
+.hfacts .wrap{display:grid;grid-template-columns:repeat(3,1fr) auto;align-items:center;height:84px;gap:20px}
+.hfacts div{font-size:14px;color:#C9D6D2;line-height:1.45}
+.hfacts b{display:block;color:#fff;font-size:15.5px;font-weight:600}
+.sd{font-size:12px;letter-spacing:.2em;display:flex;align-items:center;gap:10px;color:#C9D6D2}
+.sd i{width:1px;height:34px;background:rgba(255,255,255,.4);position:relative;overflow:hidden}
+.sd i::after{content:"";position:absolute;left:0;top:-12px;width:1px;height:12px;background:#fff;animation:sdn 1.8s infinite}
+@keyframes sdn{to{top:34px}}
+
+/* about + stats */
+.sec{padding:110px 0;position:relative}
+.lab{display:flex;align-items:center;gap:10px;font-size:13.5px;font-weight:600;letter-spacing:.02em;color:var(--br);text-transform:uppercase;margin-bottom:12px}
+.lab::before{content:"";width:22px;height:1.5px;background:currentColor}
+h2{font-size:clamp(28px,3vw,40px);line-height:1.3;font-weight:700;color:var(--g);letter-spacing:-.005em}
+h2 span{color:var(--br)}
+.ab{display:grid;grid-template-columns:1.1fr 1fr;gap:80px;align-items:start}
+.ab p{color:var(--body);margin-top:18px;max-width:520px}
+.ab .more{display:inline-flex;align-items:center;gap:10px;margin-top:26px;font-weight:600;color:var(--g);border-bottom:1.5px solid var(--br);padding-bottom:3px}
+.ab .more svg{width:16px;height:16px;transition:transform .3s}
+.ab .more:hover svg{transform:translateX(4px)}
+.st{display:grid;grid-template-columns:1fr 1fr;gap:36px 40px}
+.st b{display:block;font-size:clamp(44px,5vw,66px);font-weight:700;color:var(--br);line-height:1;letter-spacing:-.02em}
+.st span{display:block;font-size:15px;color:var(--body);margin-top:10px;max-width:220px}
+.st div:first-child{grid-column:span 2}
+.divider{height:1px;background:var(--line);margin:90px 0 70px}
+.advh{display:grid;grid-template-columns:1fr 1.2fr;gap:60px;align-items:end;margin-bottom:34px}
+.advh p{color:var(--body)}
+.adv{display:flex;gap:6px;height:430px;border-radius:6px;overflow:hidden}
+.adv a{position:relative;flex:1;overflow:hidden;transition:flex .7s var(--ease);color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:28px}
+.adv a:hover,.adv a.on{flex:1.9}
+.adv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}
+.adv a:hover img{transform:scale(1.04)}
+.adv a::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(10,43,37,.05) 30%,rgba(10,43,37,.88))}
+.adv a>*:not(img){position:relative;z-index:2}
+.adv .ic{width:46px;height:46px;border:1.5px solid rgba(255,255,255,.6);border-radius:50%;display:grid;place-items:center;margin-bottom:14px}
+.adv .ic svg{width:22px;height:22px}
+.adv h3{font-size:21px;font-weight:600;line-height:1.35}
+.adv p{font-size:14.5px;color:#D3DEDA;max-height:0;opacity:0;overflow:hidden;transition:max-height .6s var(--ease),opacity .5s}
+.adv a:hover p,.adv a.on p{max-height:120px;opacity:1;margin-top:8px}
+
+/* services dark */
+.svc{background:var(--g);color:#fff;overflow:hidden}
+.svc::before{content:"";position:absolute;right:-180px;top:-180px;width:560px;height:560px;border-radius:50%;border:1px solid rgba(217,160,72,.25);box-shadow:0 0 0 80px rgba(255,255,255,.015),0 0 0 160px rgba(255,255,255,.012)}
+.svc h2{color:#fff}
+.svc .intro{color:#B9CBC5;max-width:760px;margin-top:14px}
+.big{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin:48px 0 34px}
+.bc{display:grid;grid-template-columns:200px 1fr;gap:24px;align-items:start}
+.bc img{width:200px;height:200px;object-fit:cover;border-radius:16px}
+.bc h3{font-size:22px;font-weight:600;color:#fff;margin-bottom:8px}
+.bc p{font-size:15px;color:#B9CBC5}
+.bc .pr{display:inline-block;margin-top:12px;font-size:13.5px;color:var(--br2);border:1px solid rgba(217,160,72,.5);border-radius:99px;padding:3px 12px}
+.pills{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.pills button{display:flex;align-items:center;gap:10px;border:1px solid rgba(255,255,255,.22);border-radius:12px;padding:12px 14px;font-size:14px;font-weight:500;color:#E3ECE9;text-align:left;line-height:1.35;transition:all .25s}
+.pills button svg{width:22px;height:22px;flex:none;color:var(--br2)}
+.pills button:hover{border-color:rgba(255,255,255,.55)}
+.pills button.on{background:#fff;color:var(--g);border-color:#fff}
+.sd-panel{margin-top:18px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:30px 34px;display:grid;grid-template-columns:1.2fr 1fr auto;gap:40px;align-items:start}
+.sd-panel h4{font-size:22px;font-weight:600;line-height:1.35}
+.sd-panel p{color:#B9CBC5;font-size:15px;margin-top:8px}
+.sd-panel ul{list-style:none;font-size:14.5px;color:#DCE6E3}
+.sd-panel li{padding:7px 0 7px 24px;position:relative;border-bottom:1px solid rgba(255,255,255,.1)}
+.sd-panel li::before{content:"";position:absolute;left:2px;top:15px;width:10px;height:6px;border-left:2px solid var(--br2);border-bottom:2px solid var(--br2);transform:rotate(-45deg)}
+.sd-panel .meta{min-width:190px}
+.sd-panel .meta small{display:block;font-size:12.5px;color:#93AAA3;letter-spacing:.04em}
+.sd-panel .meta b{display:block;font-size:20px;font-weight:600;margin-bottom:14px}
+.sd-panel .meta b.p{color:var(--br2);font-size:26px}
+.fade{animation:fd .5s var(--ease)}
+@keyframes fd{from{opacity:0;transform:translateY(10px)}}
+
+/* process */
+.proc{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:50px;position:relative}
+.proc::before{content:"";position:absolute;left:0;right:0;top:27px;height:1px;background:var(--line)}
+.proc div{position:relative;padding-right:28px}
+.proc i{display:grid;place-items:center;width:54px;height:54px;border-radius:50%;background:#fff;border:1.5px solid var(--g);font-style:normal;font-weight:700;color:var(--g);font-size:16px;margin-bottom:22px;transition:background .3s,color .3s}
+.proc div:hover i{background:var(--g);color:#fff}
+.proc small{font-size:12.5px;font-weight:600;color:var(--br);letter-spacing:.06em}
+.proc h4{font-size:19px;font-weight:600;color:var(--g);margin:2px 0 6px}
+.proc p{font-size:14.5px;color:var(--body)}
+
+/* cases */
+.cases{background:var(--sand)}
+.ch{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-bottom:36px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips button{border:1px solid #D5D0C4;border-radius:99px;padding:7px 16px;font-size:14px;font-weight:500;background:#fff;transition:all .2s}
+.chips button.on{background:var(--g);color:#fff;border-color:var(--g)}
+.cg{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.cc{background:#fff;border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .35s,transform .35s var(--ease)}
+.cc:hover{box-shadow:0 20px 44px rgba(15,59,51,.1);transform:translateY(-4px)}
+.cc.hide{display:none}
+.cc .im{aspect-ratio:16/10;overflow:hidden}
+.cc img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.cc:hover img{transform:scale(1.05)}
+.cc .b{padding:22px 24px 24px;display:flex;flex-direction:column;flex:1}
+.cc .ind{font-size:12.5px;font-weight:600;color:var(--br);letter-spacing:.04em}
+.cc h3{font-size:18.5px;font-weight:600;color:var(--g);line-height:1.45;margin:6px 0 4px}
+.cc .per{font-size:13.5px;color:#7A8582}
+.res{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.res b{display:block;font-size:24px;font-weight:700;color:var(--g);line-height:1.15}
+.res span{font-size:12.5px;color:var(--body);line-height:1.4;display:block}
+.cc details{font-size:14.5px;color:var(--body);margin-top:auto}
+.cc summary{cursor:pointer;font-weight:600;color:var(--g);list-style:none;display:flex;align-items:center;gap:8px}
+.cc summary::-webkit-details-marker{display:none}
+.cc summary i{width:22px;height:22px;border-radius:50%;background:var(--sand);display:grid;place-items:center;font-style:normal;transition:transform .3s}
+.cc details[open] summary i{transform:rotate(45deg)}
+.cc details ul{margin:10px 0 0 18px}
+.cc details li{padding:2px 0}
+
+/* team */
+.tm{display:grid;grid-template-columns:1fr 1.7fr;gap:50px;align-items:start}
+.tm .ph{position:sticky;top:110px}
+.tm .ph img{border-radius:14px;aspect-ratio:4/3.4;object-fit:cover;width:100%}
+.tm .ph p{color:var(--body);margin-top:16px;font-size:15px}
+.people{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.pp{border:1px solid var(--line);border-radius:14px;padding:22px;display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:start;transition:border-color .25s,background .25s}
+.pp:hover{border-color:var(--g);background:#FBFAF7}
+.mono{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:600;font-size:20px;letter-spacing:.02em}
+.pp b{display:block;font-size:16.5px;font-weight:600;color:var(--g);line-height:1.35}
+.pp .role{font-size:13.5px;color:var(--br);font-weight:500}
+.pp p{font-size:14px;color:var(--body);margin-top:6px;line-height:1.6}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tags span{font-size:12px;background:var(--sand);border-radius:6px;padding:2px 8px;color:#55605D}
+
+/* quotes */
+.qt{background:var(--g2);color:#fff}
+.qwrap{display:grid;grid-template-columns:auto 1fr;gap:50px;align-items:center}
+.qmark{font-size:150px;line-height:.7;color:var(--br2);font-family:Georgia,serif;height:90px}
+.slides{position:relative;min-height:220px}
+.sl{position:absolute;inset:0;opacity:0;transform:translateX(20px);transition:opacity .6s,transform .6s var(--ease);pointer-events:none}
+.sl.on{opacity:1;transform:none;pointer-events:auto;position:relative}
+.sl q{display:block;font-size:clamp(19px,2vw,25px);line-height:1.65;quotes:none;font-weight:400;max-width:860px}
+.who{display:flex;align-items:center;gap:14px;margin-top:26px}
+.who .mono{width:48px;height:48px;font-size:17px}
+.who b{display:block;font-size:16px}
+.who span{font-size:13.5px;color:#9FB5AE}
+.qnav{display:flex;gap:10px;margin-top:30px;align-items:center}
+.qnav button{width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.3);display:grid;place-items:center;color:#fff;transition:background .2s}
+.qnav button:hover{background:rgba(255,255,255,.12)}
+.qnav svg{width:18px;height:18px}
+.qnav .dots{display:flex;gap:6px;margin-left:10px}
+.qnav .dots i{width:7px;height:7px;border-radius:99px;background:rgba(255,255,255,.3);transition:width .3s,background .3s}
+.qnav .dots i.on{width:24px;background:var(--br2)}
+.logos{margin-top:70px;padding-top:34px;border-top:1px solid rgba(255,255,255,.12);overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.logos div{display:flex;gap:56px;width:max-content;animation:mq 38s linear infinite}
+.logos span{font-weight:700;font-size:17px;letter-spacing:.12em;color:#7F9A92;white-space:nowrap}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* news */
+.ng{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.nc{border:1px solid var(--line);border-radius:12px;padding:20px;display:grid;grid-template-columns:1fr auto;gap:14px;background:#fff;transition:box-shadow .3s}
+.nc:hover{box-shadow:0 14px 34px rgba(15,59,51,.08)}
+.nc .im{grid-column:1;aspect-ratio:16/11;overflow:hidden;border-radius:10px}
+.nc img{width:100%;height:100%;object-fit:cover}
+.nc time{grid-column:2;grid-row:1;writing-mode:vertical-rl;font-size:13.5px;font-weight:600;color:var(--br);letter-spacing:.04em}
+.nc .t{grid-column:1/-1}
+.nc .tp{font-size:12px;font-weight:600;color:var(--g);background:var(--sand);border-radius:6px;padding:2px 8px;display:inline-block}
+.nc h3{font-size:17px;font-weight:600;line-height:1.5;margin:8px 0 12px;color:var(--ink)}
+.nc .rd{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--g);color:var(--g);border-radius:99px;padding:4px 6px 4px 14px;font-size:13.5px;font-weight:600;transition:background .2s,color .2s}
+.nc .rd:hover{background:var(--g);color:#fff}
+.nc .rd i{width:22px;height:22px;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center;font-style:normal}
+.nc .rd i svg{width:12px;height:12px}
+
+/* split */
+.split{display:grid;grid-template-columns:1fr 1fr}
+.sp{position:relative;min-height:420px;color:#fff;padding:64px 56px;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.sp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.sp:hover img{transform:scale(1.04)}
+.sp::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(10,43,37,.9),rgba(10,43,37,.45))}
+.sp.r::before{background:linear-gradient(90deg,rgba(22,33,31,.88),rgba(22,33,31,.4))}
+.sp>*:not(img){position:relative;z-index:2}
+.sp h3{font-size:34px;font-weight:700}
+.sp p{color:#D3DEDA;max-width:400px;margin:8px 0 22px}
+.sp .ghost{align-self:flex-start}
+
+/* careers */
+.jobs{display:grid;gap:12px;margin-top:36px}
+.job{border:1px solid var(--line);border-radius:14px;background:#fff;overflow:hidden}
+.job summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:1fr auto auto 40px;gap:24px;align-items:center;padding:20px 24px}
+.job summary::-webkit-details-marker{display:none}
+.job summary b{font-size:17.5px;font-weight:600;color:var(--g)}
+.job summary span{font-size:14px;color:var(--body);white-space:nowrap}
+.job summary i{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-style:normal;font-size:20px;transition:transform .3s,background .3s}
+.job[open] summary i{transform:rotate(45deg);background:var(--g);color:#fff;border-color:var(--g)}
+.job .jb{padding:0 24px 24px;display:grid;grid-template-columns:1fr 1fr auto;gap:30px;font-size:14.5px;color:var(--body)}
+.job .jb h5{font-size:14px;color:var(--ink);margin-bottom:6px}
+.job .jb ul{margin-left:18px}
+.apply{align-self:end;display:inline-flex;align-items:center;gap:8px;background:var(--g);color:#fff;border-radius:99px;padding:10px 20px;font-weight:600;white-space:nowrap}
+.apply:hover{background:var(--br)}
+
+/* contact */
+.ctc{background:var(--sand)}
+.cgd{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:start}
+.info p{color:var(--body);margin-top:14px}
+.info dl{margin-top:30px;display:grid;gap:18px}
+.info dt{font-size:13px;font-weight:600;letter-spacing:.02em;color:var(--br);text-transform:uppercase}
+.info dd{font-size:16px;color:var(--ink);margin-top:2px}
+form{background:#fff;border-radius:18px;padding:34px;display:grid;gap:16px;box-shadow:0 18px 44px rgba(15,59,51,.07)}
+form h3{font-size:22px;font-weight:700;color:var(--g)}
+form .sub{font-size:14px;color:var(--body);margin-top:-10px}
+form label,.fl{font-size:13.5px;font-weight:500;color:#3C4845;display:grid;gap:6px}
+form input,form select,form textarea{font-size:15.5px;border:1px solid #D9D5CB;border-radius:10px;padding:11px 14px;background:#FCFBF8;font-weight:400}
+form input:focus,form select:focus,form textarea:focus{outline:none;border-color:var(--g)}
+form textarea{min-height:80px;resize:vertical}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg label{display:block}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg span{display:inline-block;border:1px solid #D9D5CB;border-radius:10px;padding:8px 14px;font-size:14px;cursor:pointer;transition:all .2s;font-weight:500}
+.seg input:checked+span{background:var(--g);border-color:var(--g);color:#fff}
+.seg input:focus-visible+span{outline:2px solid var(--br);outline-offset:2px}
+.days{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.days button{border:1px solid #D9D5CB;border-radius:10px;padding:8px 4px;text-align:center;line-height:1.3;font-size:13px;transition:all .2s}
+.days button b{display:block;font-size:18px;font-weight:700}
+.days button.on{background:var(--g);border-color:var(--g);color:#fff}
+.slots{display:flex;gap:8px;flex-wrap:wrap}
+.slots button{border:1px solid #D9D5CB;border-radius:99px;padding:6px 14px;font-size:14px;transition:all .2s}
+.slots button.on{background:var(--br);border-color:var(--br);color:#fff}
+.slots button:disabled{opacity:.4;text-decoration:line-through;cursor:not-allowed}
+form .cta{justify-content:center;padding:14px;border-radius:12px;font-size:15.5px}
+.ok{display:none;background:#F0FAF4;border:1px solid #BFE6CB;border-radius:12px;padding:16px 18px;font-size:14.5px}
+.ok.show{display:block;animation:fd .5s var(--ease)}
+.ok .lm{margin-top:10px;background:#fff;border-radius:10px;padding:12px 14px;border-left:4px solid #06C755;font-size:13.5px;white-space:pre-line;line-height:1.65}
+
+footer{background:var(--g2);color:#A5BAB3;padding:64px 0 28px;font-size:14.5px}
+footer .g{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:36px}
+footer h5{color:#fff;font-size:15px;font-weight:600;margin-bottom:12px}
+footer li{list-style:none;padding:3px 0}
+footer a:hover{color:#fff}
+footer .logo{color:#fff}
+footer .cp{border-top:1px solid rgba(255,255,255,.1);margin-top:44px;padding-top:20px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;color:#7C948C}
+
+.rv{opacity:0;transform:translateY(30px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+
+@media (max-width:1100px){
+  nav.mn,.lang{display:none}.burger{display:grid}.nav{gap:16px}.nav .cta{margin-left:auto}
+  .pills{grid-template-columns:repeat(3,1fr)}
+  .big{grid-template-columns:1fr}
+  .sd-panel{grid-template-columns:1fr 1fr}.sd-panel .meta{grid-column:1/-1;display:flex;gap:40px;flex-wrap:wrap}
+}
+@media (max-width:900px){
+  .ab,.advh,.tm,.cgd,.qwrap{grid-template-columns:1fr;gap:40px}
+  .cg,.ng{grid-template-columns:1fr 1fr}
+  .proc{grid-template-columns:1fr 1fr;gap:30px 0}.proc::before{display:none}
+  .tm .ph{position:static}
+  .split{grid-template-columns:1fr}
+  .adv{flex-direction:column;height:auto}.adv a{min-height:200px}.adv a p{max-height:none;opacity:1;margin-top:6px}
+  .qmark{height:60px;font-size:110px}
+  footer .g{grid-template-columns:1fr 1fr}
+  .hfacts .wrap{grid-template-columns:1fr 1fr 1fr}.sd{display:none}
+}
+@media (max-width:640px){
+  html{scroll-padding-top:70px}
+  .wrap{padding:0 20px}
+  .nav{height:68px}
+  .logo svg{width:32px;height:32px}.logo b{font-size:15.5px}.logo small{font-size:10px}
+  .nav .cta{display:none}.burger{margin-left:auto}
+  .slides{min-height:0}.qwrap{gap:10px}.qmark{height:50px}
+  .hero{min-height:720px;align-items:flex-start;padding-top:150px}
+  .hero::after{background:linear-gradient(180deg,rgba(8,26,22,.82),rgba(8,26,22,.7) 60%,rgba(8,26,22,.9))}
+  .hero p.l{font-size:16px}
+  .hfacts .wrap{grid-template-columns:1fr;height:auto;padding-top:14px;padding-bottom:14px;gap:8px}
+  .hfacts div{display:flex;gap:8px;align-items:baseline;font-size:13px}.hfacts b{display:inline;font-size:14px}
+  .sec{padding:76px 0}
+  .st{gap:26px 20px}
+  .divider{margin:60px 0 50px}
+  .bc{grid-template-columns:1fr}.bc img{width:100%;height:200px}
+  .pills{grid-template-columns:1fr 1fr}
+  .sd-panel{grid-template-columns:1fr;padding:24px 20px;gap:22px}
+  .cg,.ng,.people{grid-template-columns:1fr}
+  .proc{grid-template-columns:1fr}
+  .sp{padding:50px 24px;min-height:340px}.sp h3{font-size:28px}
+  .job summary{grid-template-columns:1fr 36px;gap:6px 14px}
+  .job summary span{grid-column:1;white-space:normal}
+  .job summary i{grid-row:1/span 3;grid-column:2}
+  .job .jb{grid-template-columns:1fr;gap:16px}
+  form{padding:24px 18px}
+  .two{grid-template-columns:1fr}
+  .days{grid-template-columns:repeat(5,1fr);gap:5px}.days button{font-size:11.5px;padding:7px 2px}.days button b{font-size:16px}
+  footer .g{grid-template-columns:1fr}
+  .demo{font-size:12px}
+}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.logos div{animation:none}}
+</style>
+</head>
+<body>
+<div class="demo">เว็บไซต์ตัวอย่างโดย <b>ทีม SBL</b> · ข้อมูลสมมติ</div>
+
+<header id="hd">
+  <div class="wrap nav">
+    <a class="logo" href="#top" aria-label="ทิศทาง พาร์ทเนอร์ส หน้าแรก">
+      <svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="18" stroke="currentColor" stroke-width="1.6"/><path d="M20 6v4M20 30v4M6 20h4M30 20h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="m26 14-4 8-8 4 4-8z" fill="#D9A048"/></svg>
+      <span><b>THITTANG</b><small>PARTNERS · ทิศทาง พาร์ทเนอร์ส</small></span>
+    </a>
+    <nav class="mn" aria-label="เมนูหลัก"><a href="#about">เกี่ยวกับเรา</a><a href="#services">บริการ</a><a href="#cases">กรณีศึกษา</a><a href="#team">ทีมที่ปรึกษา</a><a href="#news">บทความ</a><a href="#careers">ร่วมงานกับเรา</a></nav>
+    <span class="lang"><b>TH</b> | EN</span>
+    <a class="cta" href="#contact">นัดคุยฟรี 30 นาที <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <button class="burger" id="mb" aria-label="เปิดเมนู"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8h16M4 16h16"/></svg></button>
+  </div>
+</header>
+<div class="drawer" id="dr" aria-hidden="true"><aside><button class="x" id="dx" aria-label="ปิดเมนู">×</button><a href="#about">เกี่ยวกับเรา</a><a href="#services">บริการ</a><a href="#cases">กรณีศึกษา</a><a href="#team">ทีมที่ปรึกษา</a><a href="#news">บทความและสัมมนา</a><a href="#careers">ร่วมงานกับเรา</a><a href="#contact">ติดต่อเรา</a></aside></div>
+
+<main id="top">
+  <section class="hero">
+    <!-- pexels video 7643438 (poster = first frame) -->
+    <img class="poster" src="img/hero.jpg" alt="">
+    <video autoplay muted loop playsinline poster="img/hero.jpg"><source src="img/hero.mp4" type="video/mp4"></video>
+    <div class="wrap">
+      <p class="hk rv">ที่ปรึกษาธุรกิจและ HR สำหรับองค์กร 50–500 คน</p>
+      <h1 class="rv d1">วางคน วางระบบ<br>ให้บริษัท<em>โตต่อได้</em><br>โดยไม่ต้องรอเจ้าของ<span style="white-space:nowrap">ทุกเรื่อง</span></h1>
+      <p class="l rv d2">เราทำงานร่วมกับผู้บริหารและทีมของคุณ ตั้งแต่โครงสร้างองค์กร ระบบประเมินผล โครงสร้างเงินเดือน ไปจนถึงแผนสืบทอดธุรกิจครอบครัว วัดผลได้ทุก 90 วัน</p>
+      <div class="hb rv d3"><a class="cta" href="#contact">นัดคุยฟรี 30 นาที <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="ghost" href="#cases">ดูกรณีศึกษา</a></div>
+    </div>
+    <div class="hfacts">
+      <div class="wrap">
+        <div><b>260+ องค์กร</b>ที่ไว้ใจให้เราดูแลตั้งแต่ปี 2555</div>
+        <div><b>ตอบกลับใน 1 วันทำการ</b>ทั้งทางโทรศัพท์และอีเมล</div>
+        <div><b>สัญญาเป็นเฟส</b>ไม่ผูกมัดระยะยาว</div>
+        <span class="sd">SCROLL<i></i></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="about">
+    <div class="wrap">
+      <div class="ab">
+        <div class="rv">
+          <p class="lab">เกี่ยวกับเรา</p>
+          <h2>บริษัท ทิศทาง พาร์ทเนอร์ส จำกัด<br><span>ที่ปรึกษาที่ลงมือทำกับคุณ</span></h2>
+          <p>ก่อตั้งปี 2555 โดยอดีตผู้บริหารฝ่ายบุคคลและที่ปรึกษากลยุทธ์ เราเชี่ยวชาญองค์กรขนาดกลางที่กำลังเปลี่ยนผ่าน จากบริษัทที่เจ้าของตัดสินใจทุกเรื่อง ไปสู่องค์กรที่มีระบบ มีหัวหน้าที่ตัดสินใจได้ และมีข้อมูลให้ผู้บริหารดู</p>
+          <p>ทุกโครงการมีที่ปรึกษาอาวุโสดูแลเองตั้งแต่วันแรกถึงวันส่งมอบ ไม่ส่งต่อให้ทีมจูเนียร์</p>
+          <a class="more" href="#team">รู้จักทีมที่ปรึกษา <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+        <div class="st rv d1">
+          <div><b data-n="14">0</b><span>ปีที่ทำงานกับองค์กรไทยทั้งธุรกิจครอบครัวและบริษัทที่กำลังขยาย</span></div>
+          <div><b data-n="260" data-s="+">0</b><span>องค์กรลูกค้า ใน 19 กลุ่มธุรกิจ</span></div>
+          <div><b data-n="38">0</b><span>ที่ปรึกษาประจำ ประสบการณ์เฉลี่ย 15 ปี</span></div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="advh">
+        <div class="rv"><p class="lab">จุดเด่น</p><h2>ทำไมลูกค้า<span>ต่อสัญญากับเรา</span> 72%</h2></div>
+        <p class="rv d1">เราไม่ส่งรายงานหนา 200 หน้าแล้วจบงาน ทุกเฟสมีสิ่งที่ทีมคุณใช้ได้จริงในวันจันทร์ถัดไป ทั้งแบบฟอร์ม คู่มือ และการโค้ชหัวหน้างาน</p>
+      </div>
+      <div class="adv rv">
+        <a class="on" href="#services"><!-- pexels 7643856 --><img src="img/adv-1.jpg" alt="ทีมผู้บริหารประชุมรอบโต๊ะในห้องประชุม" loading="lazy"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.4"/><path d="M3 19c.5-3.5 3-5.5 6-5.5s5.5 2 6 5.5M15 14c3 0 5 1.6 5.6 4.5"/></svg></span><h3>ลงมือทำกับทีมคุณ</h3><p>เวิร์กช็อปกับหัวหน้างานทุกระดับ ให้คนที่ต้องใช้ระบบเป็นคนช่วยออกแบบ ระบบจึงไม่ถูกทิ้งหลังที่ปรึกษากลับ</p></a>
+        <a href="#process"><!-- pexels 8279300 --><img src="img/adv-2.jpg" alt="ทีมงานระดมความคิดด้วยกระดาษโน้ตบนกระจก" loading="lazy"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><h3>ข้อมูลก่อนความเห็น</h3><p>เริ่มทุกงานด้วยข้อมูลจริง ทั้งอัตราลาออก ค่าจ้างเทียบตลาด และแบบสอบถามพนักงาน ก่อนเสนอทางแก้</p></a>
+        <a href="#cases"><!-- pexels 7643894 --><img src="img/adv-3.jpg" alt="ที่ปรึกษาคุยกับผู้บริหารที่โต๊ะทำงาน" loading="lazy"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span><h3>วัดผลทุก 90 วัน</h3><p>ตั้งตัวชี้วัดร่วมกันตั้งแต่วันเซ็นสัญญา และรายงานต่อผู้บริหารทุกไตรมาส ถ้าไม่ถึงเป้า เราเข้าไปแก้โดยไม่คิดค่าใช้จ่ายเพิ่ม</p></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec svc" id="services">
+    <div class="wrap" style="position:relative">
+      <p class="lab rv" style="color:var(--br2)">Our Services</p>
+      <h2 class="rv">บริการของเรา</h2>
+      <p class="intro rv">สองงานหลักที่องค์กรขนาดกลางต้องการมากที่สุด คือทิศทางธุรกิจที่ชัด และระบบคนที่รองรับการเติบโต เลือกบริการแยกเป็นเรื่อง หรือทำต่อเนื่องเป็นแผน 12 เดือนก็ได้</p>
+      <div class="big">
+        <div class="bc rv"><!-- pexels 8518733 --><img src="img/svc-strategy.jpg" alt="ที่ปรึกษาอธิบายแผนงานบนไวท์บอร์ดให้ทีมฟัง" loading="lazy"><div><h3>กลยุทธ์และโครงสร้างองค์กร</h3><p>วางแผนธุรกิจ 3 ปี ออกแบบผังองค์กร กำหนดอำนาจอนุมัติ และกระจายงานจากเจ้าของสู่ผู้บริหาร เหมาะกับบริษัทที่ยอดขายโตเร็วกว่าระบบ</p><span class="pr">เริ่มต้น 180,000 บาท / เฟส</span></div></div>
+        <div class="bc rv d1"><!-- pexels 7643874 --><img src="img/svc-hr.jpg" alt="ผู้บริหารสองคนอ่านเอกสารในห้องประชุม" loading="lazy"><div><h3>ระบบบริหารคน (HR System)</h3><p>ตั้งแต่ Job Grading ระบบประเมินผล โครงสร้างเงินเดือน ไปจนถึงการสรรหาผู้บริหาร ออกแบบให้ฝ่ายบุคคลของคุณดูแลต่อได้เอง</p><span class="pr">เริ่มต้น 120,000 บาท / ระบบ</span></div></div>
+      </div>
+      <div class="pills rv" id="pills" role="tablist"></div>
+      <div class="sd-panel" id="spanel" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="sec" id="process">
+    <div class="wrap">
+      <p class="lab rv">วิธีทำงาน</p>
+      <h2 class="rv">4 ขั้น <span>จากวันแรกถึงวันส่งมอบ</span></h2>
+      <div class="proc">
+        <div class="rv"><i>01</i><small>2–3 สัปดาห์</small><h4>วินิจฉัย</h4><p>สัมภาษณ์ผู้บริหาร 6–10 คน สำรวจพนักงาน และอ่านข้อมูล HR ย้อนหลัง 2 ปี</p></div>
+        <div class="rv d1"><i>02</i><small>4–6 สัปดาห์</small><h4>ออกแบบ</h4><p>เวิร์กช็อปร่วมกับหัวหน้างาน ทำร่างระบบ ทดลองกับ 1 แผนกก่อนใช้ทั้งบริษัท</p></div>
+        <div class="rv d2"><i>03</i><small>8–12 สัปดาห์</small><h4>ลงมือใช้จริง</h4><p>อบรมหัวหน้า สื่อสารพนักงาน ทำคู่มือและแบบฟอร์ม พร้อมคลินิกตอบคำถามทุกสัปดาห์</p></div>
+        <div class="rv d3"><i>04</i><small>ทุก 90 วัน</small><h4>ทบทวนผล</h4><p>รายงานตัวชี้วัดต่อผู้บริหาร ปรับระบบตามข้อมูลจริง และส่งมอบให้ทีมดูแลต่อ</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec cases" id="cases">
+    <div class="wrap">
+      <div class="ch">
+        <div><p class="lab rv">Case Studies</p><h2 class="rv">กรณีศึกษา<span> ที่วัดผลได้</span></h2></div>
+        <div class="chips rv" id="chips"><button class="on" data-f="all">ทั้งหมด</button><button data-f="retail">ค้าปลีก</button><button data-f="health">คลินิกและสุขภาพ</button><button data-f="family">ธุรกิจครอบครัว</button><button data-f="tech">เทคโนโลยี</button></div>
+      </div>
+      <div class="cg" id="cg">
+        <article class="cc rv" data-f="retail"><div class="im"><!-- pexels 7652188 --><img src="img/case-1.jpg" alt="ทีมงานประชุมหารือหน้าแล็ปท็อป" loading="lazy"></div><div class="b"><span class="ind">ค้าปลีก · 420 คน · 38 สาขา</span><h3>ลดอัตราลาออกพนักงานหน้าร้าน ด้วยเส้นทางเติบโตที่ชัด</h3><span class="per">ระยะเวลาโครงการ: มี.ค. 2569 – ก.ย. 2569</span><div class="res"><div><b>32% → 14%</b><span>อัตราลาออกต่อปี</span></div><div><b>11 วัน</b><span>เวลาหาคนแทนเฉลี่ย (เดิม 34 วัน)</span></div></div><details><summary><i>+</i>สิ่งที่เราทำ</summary><ul><li>ออกแบบ Career Path พนักงานขาย 4 ขั้น</li><li>โครงสร้างเงินเดือนและค่าคอมใหม่</li><li>อบรมผู้จัดการสาขา 38 คน</li></ul></details></div></article>
+        <article class="cc rv d1" data-f="health"><div class="im"><!-- pexels 8101846 --><img src="img/case-2.jpg" alt="ทีมงานนั่งประชุมในห้องที่มีหน้าต่างกระจกบานใหญ่" loading="lazy"></div><div class="b"><span class="ind">คลินิกและสุขภาพ · 160 คน · 6 สาขา</span><h3>วางระบบ KPI ทั้งองค์กร ให้แพทย์และพนักงานใช้ชุดเดียวกัน</h3><span class="per">ระยะเวลาโครงการ: ม.ค. 2569 – มิ.ย. 2569</span><div class="res"><div><b>+18%</b><span>รายได้ต่อสาขา หลัง 2 ไตรมาส</span></div><div><b>4.4/5</b><span>ความพึงพอใจต่อระบบประเมิน</span></div></div><details><summary><i>+</i>สิ่งที่เราทำ</summary><ul><li>KPI 3 ระดับ องค์กร–สาขา–บุคคล</li><li>แดชบอร์ดผลงานรายเดือน</li><li>เชื่อมผลประเมินกับโบนัสปลายปี</li></ul></details></div></article>
+        <article class="cc rv d2" data-f="family"><div class="im"><!-- pexels 7964413 --><img src="img/case-3.jpg" alt="ผู้บริหารสามคนหารือเอกสารบนโต๊ะประชุม" loading="lazy"></div><div class="b"><span class="ind">ธุรกิจครอบครัว · รุ่นที่ 2 · 280 คน</span><h3>ธรรมนูญครอบครัวและแผนส่งต่อธุรกิจสู่ทายาทรุ่นสาม</h3><span class="per">ระยะเวลาโครงการ: มิ.ย. 2568 – ก.พ. 2569</span><div class="res"><div><b>9 ครั้ง</b><span>ประชุมสภาครอบครัวจนได้ข้อตกลง</span></div><div><b>3 ปี</b><span>แผนส่งต่อตำแหน่งที่ทุกคนลงนาม</span></div></div><details><summary><i>+</i>สิ่งที่เราทำ</summary><ul><li>ธรรมนูญครอบครัว และกติกาการเข้าทำงานของทายาท</li><li>แยกบทบาทผู้ถือหุ้นกับผู้บริหาร</li><li>โค้ชทายาท 2 คนเป็นรายบุคคล 12 เดือน</li></ul></details></div></article>
+        <article class="cc rv hide" data-f="tech"><div class="im"><!-- pexels 8518840 --><img src="img/careers.jpg" alt="ทีมคนรุ่นใหม่ช่วยกันดูงานบนแล็ปท็อป" loading="lazy"></div><div class="b"><span class="ind">เทคโนโลยี · 95 คน · สตาร์ทอัพซีรีส์ B</span><h3>Job Grading และช่วงเงินเดือนก่อนขยายทีมเท่าตัว</h3><span class="per">ระยะเวลาโครงการ: ก.ค. 2569 – พ.ย. 2569</span><div class="res"><div><b>7 ระดับ</b><span>ตำแหน่งงานจาก 41 ชื่อตำแหน่งเดิม</span></div><div><b>−22%</b><span>ข้อร้องเรียนเรื่องเงินเดือนไม่เป็นธรรม</span></div></div><details><summary><i>+</i>สิ่งที่เราทำ</summary><ul><li>ประเมินค่างาน 41 ตำแหน่ง</li><li>เทียบค่าจ้างกับตลาด 3 แหล่ง</li><li>เกณฑ์เลื่อนระดับที่โปร่งใส</li></ul></details></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="team">
+    <div class="wrap">
+      <p class="lab rv">ทีมที่ปรึกษา</p>
+      <h2 class="rv" style="margin-bottom:44px">คนที่จะเข้าไปทำงาน<span>กับทีมของคุณ</span></h2>
+      <div class="tm">
+        <div class="ph rv"><!-- pexels 34823909 --><img src="img/office.jpg" alt="ห้องประชุมกระจกในสำนักงานที่มีแสงธรรมชาติ" loading="lazy"><p>สำนักงานย่านสาทร มีห้องเวิร์กช็อป 2 ห้อง รองรับครั้งละ 30 คน ลูกค้าใช้จัดประชุมผู้บริหารนอกสถานที่ได้ฟรี</p></div>
+        <div class="people">
+          <div class="pp rv"><span class="mono" style="background:#0F3B33">วศ</span><div><b>วรางคณา ศรีวัฒน์</b><span class="role">Managing Partner</span><p>อดีตผู้อำนวยการฝ่ายทรัพยากรบุคคลกลุ่มค้าปลีก 22 ปี</p><div class="tags"><span>โครงสร้างองค์กร</span><span>ธุรกิจครอบครัว</span></div></div></div>
+          <div class="pp rv d1"><span class="mono" style="background:#B9822A">ธก</span><div><b>ธนกร กิตติพันธ์</b><span class="role">Partner · Strategy</span><p>ที่ปรึกษากลยุทธ์ 16 ปี ดูแลแผนธุรกิจและการควบรวมกิจการ</p><div class="tags"><span>แผนธุรกิจ 3 ปี</span><span>OKR</span></div></div></div>
+          <div class="pp rv"><span class="mono" style="background:#5E7A6F">ปน</span><div><b>ปิยนุช นาคสุวรรณ</b><span class="role">Principal · Compensation</span><p>ผู้เชี่ยวชาญโครงสร้างค่าตอบแทน ทำงานกับองค์กรมาแล้วกว่า 90 แห่ง</p><div class="tags"><span>Job Grading</span><span>เงินเดือน</span></div></div></div>
+          <div class="pp rv d1"><span class="mono" style="background:#7B5A3C">ชพ</span><div><b>ชยพล พรหมมา</b><span class="role">Principal · Performance</span><p>ออกแบบระบบประเมินผลและ KPI ให้ธุรกิจบริการและคลินิก</p><div class="tags"><span>KPI</span><span>แดชบอร์ด HR</span></div></div></div>
+          <div class="pp rv"><span class="mono" style="background:#3E5C76">อส</span><div><b>อรอุมา สุขสวัสดิ์</b><span class="role">Senior Consultant · Leadership</span><p>โค้ชผู้บริหารที่ได้รับการรับรอง ดูแลหลักสูตรหัวหน้างานรุ่นใหม่</p><div class="tags"><span>Leadership</span><span>Coaching</span></div></div></div>
+          <div class="pp rv d1"><span class="mono" style="background:#8A6E9A">กจ</span><div><b>กฤษดา จันทร์เพ็ญ</b><span class="role">Head of Executive Search</span><p>สรรหาผู้บริหารระดับ C-level และผู้จัดการทั่วไป 11 ปี</p><div class="tags"><span>Executive Search</span><span>Assessment</span></div></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec qt">
+    <div class="wrap">
+      <div class="qwrap">
+        <div class="qmark rv" aria-hidden="true">“</div>
+        <div class="rv d1">
+          <div class="slides" id="slides">
+            <div class="sl on"><q>ก่อนหน้านี้ทุกเรื่องต้องมาจบที่ผม ตอนนี้ผู้จัดการ 6 คนอนุมัติงานในวงเงินของตัวเองได้ ปีนี้ผมลาพักร้อนได้สองสัปดาห์เป็นครั้งแรกในรอบ 10 ปี</q><div class="who"><span class="mono" style="background:#B9822A">ส</span><div><b>คุณสุรชัย</b><span>กรรมการผู้จัดการ ธุรกิจค้าปลีกวัสดุก่อสร้าง</span></div></div></div>
+            <div class="sl"><q>ทีมทิศทางไม่ได้มาบอกว่าเราผิดตรงไหน แต่มานั่งทำแบบประเมินกับหัวหน้าทุกแผนกจนทุกคนเข้าใจ ปีแรกที่ใช้ไม่มีใครค้านผลประเมินเลย</q><div class="who"><span class="mono" style="background:#5E7A6F">น</span><div><b>คุณนภา</b><span>ผู้อำนวยการฝ่ายบุคคล กลุ่มคลินิกทันตกรรม</span></div></div></div>
+            <div class="sl"><q>เรื่องในครอบครัวคุยยากที่สุด คุณวรางคณาช่วยให้พี่น้องสามคนคุยกันบนโต๊ะเดียวกันได้ จนได้ธรรมนูญที่ทุกคนเซ็น</q><div class="who"><span class="mono" style="background:#3E5C76">ภ</span><div><b>คุณภัทร</b><span>ทายาทรุ่นที่ 3 ธุรกิจอาหารแปรรูป</span></div></div></div>
+          </div>
+          <div class="qnav"><button id="qp" aria-label="ก่อนหน้า"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 6-6 6 6 6"/></svg></button><button id="qn" aria-label="ถัดไป"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></button><span class="dots" id="dots"><i class="on"></i><i></i><i></i></span></div>
+        </div>
+      </div>
+      <div class="logos" aria-label="ลูกค้าบางส่วน (ชื่อสมมติ)"><div><span>SIAMWELL RETAIL</span><span>NAKORN DENTAL GROUP</span><span>BAAN PHRAI FOODS</span><span>LUMEN SOFTWARE</span><span>CHAOPRAYA HOMEPRO SUPPLY</span><span>PRIMA CARE CLINIC</span><span>RATTANA HOLDINGS</span><span>SIAMWELL RETAIL</span><span>NAKORN DENTAL GROUP</span><span>BAAN PHRAI FOODS</span><span>LUMEN SOFTWARE</span><span>CHAOPRAYA HOMEPRO SUPPLY</span><span>PRIMA CARE CLINIC</span><span>RATTANA HOLDINGS</span></div></div>
+    </div>
+  </section>
+
+  <section class="sec" id="news">
+    <div class="wrap">
+      <div class="ch"><div><p class="lab rv">Latest Update</p><h2 class="rv">บทความ<span>และสัมมนา</span></h2></div><a class="rv" href="#news" style="margin:0;display:inline-flex;gap:10px;font-weight:600;color:var(--g);border-bottom:1.5px solid var(--br)">ดูทั้งหมด</a></div>
+      <div class="ng">
+        <article class="nc rv"><div class="im"><!-- pexels 8518733 --><img src="img/svc-strategy.jpg" alt="วิทยากรบรรยายหน้าไวท์บอร์ด" loading="lazy"></div><time>20 ก.พ. 2570</time><div class="t"><span class="tp">สัมมนา · รับ 30 ที่</span><h3>เวิร์กช็อป 1 วัน: ทำโครงสร้างเงินเดือนด้วยตัวเองสำหรับบริษัท 50–300 คน</h3><a class="rd" href="#contact" data-topic="สมัครเวิร์กช็อปโครงสร้างเงินเดือน 20 ก.พ. 2570">ลงทะเบียน <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a></div></article>
+        <article class="nc rv d1"><div class="im"><!-- pexels 7643874 --><img src="img/svc-hr.jpg" alt="ผู้บริหารอ่านเอกสารในห้องประชุม" loading="lazy"></div><time>8 ม.ค. 2570</time><div class="t"><span class="tp">บทความ</span><h3>งบขึ้นเงินเดือนปี 2570 ควรตั้งเท่าไร: ข้อมูลจากลูกค้า 84 องค์กรของเรา</h3><a class="rd" href="#news">อ่านต่อ <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a></div></article>
+        <article class="nc rv d2"><div class="im"><!-- pexels 7643856 --><img src="img/adv-1.jpg" alt="ทีมผู้บริหารประชุมรอบโต๊ะ" loading="lazy"></div><time>15 ธ.ค. 2569</time><div class="t"><span class="tp">บทความ</span><h3>5 สัญญาณว่าบริษัทของคุณโตเร็วกว่าโครงสร้างองค์กร และควรแก้อะไรก่อน</h3><a class="rd" href="#news">อ่านต่อ <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="split">
+    <a class="sp" href="#contact"><!-- pexels 36483736 --><img src="img/city.jpg" alt="เส้นขอบฟ้าอาคารสูงในกรุงเทพฯ เหนือสวนสาธารณะ" loading="lazy"><h3>ติดต่อเรา</h3><p>สำนักงานกรุงเทพฯ ย่านสาทร และทีมที่ปรึกษาที่เดินทางไปหาลูกค้าทั่วประเทศ</p><span class="ghost">นัดคุยกับที่ปรึกษา</span></a>
+    <a class="sp r" href="#careers"><!-- pexels 8518840 --><img src="img/careers.jpg" alt="ทีมคนรุ่นใหม่ช่วยกันดูงานบนแล็ปท็อป" loading="lazy"><h3>ร่วมงานกับเรา</h3><p>เปิดรับ 3 ตำแหน่งในปี 2570 ทำงานไฮบริด 3 วันต่อสัปดาห์ พร้อมงบพัฒนาตัวเอง 40,000 บาทต่อปี</p><span class="ghost">ดูตำแหน่งที่เปิดรับ</span></a>
+  </section>
+
+  <section class="sec" id="careers">
+    <div class="wrap">
+      <p class="lab rv">Careers</p>
+      <h2 class="rv">ตำแหน่งที่เปิดรับ<span> ปี 2570</span></h2>
+      <div class="jobs">
+        <details class="job rv" open><summary><b>Senior HR Consultant</b><span>ประสบการณ์ 7 ปีขึ้นไป</span><span>ไฮบริด · กรุงเทพฯ</span><i>+</i></summary><div class="jb"><div><h5>สิ่งที่จะทำ</h5><ul><li>ดูแลโครงการระบบ HR 2–3 โครงการพร้อมกัน</li><li>นำเวิร์กช็อปกับผู้บริหารลูกค้า</li></ul></div><div><h5>ที่เรามองหา</h5><ul><li>เคยทำ Job Grading หรือโครงสร้างเงินเดือน</li><li>นำเสนอต่อผู้บริหารได้อย่างมั่นใจ</li></ul></div><a class="apply" href="#contact" data-topic="สมัครงาน: Senior HR Consultant">สมัครตำแหน่งนี้</a></div></details>
+        <details class="job rv d1"><summary><b>Business Analyst (Strategy)</b><span>ประสบการณ์ 2–4 ปี</span><span>ไฮบริด · กรุงเทพฯ</span><i>+</i></summary><div class="jb"><div><h5>สิ่งที่จะทำ</h5><ul><li>วิเคราะห์ข้อมูลการเงินและตลาดของลูกค้า</li><li>ทำแบบจำลองแผนธุรกิจ 3 ปี</li></ul></div><div><h5>ที่เรามองหา</h5><ul><li>ใช้ Excel / Google Sheets คล่อง</li><li>เขียนสรุปภาษาไทยและอังกฤษได้ดี</li></ul></div><a class="apply" href="#contact" data-topic="สมัครงาน: Business Analyst">สมัครตำแหน่งนี้</a></div></details>
+        <details class="job rv d2"><summary><b>นักศึกษาฝึกงาน (HR / Strategy)</b><span>ฝึก 4–6 เดือน · มีเบี้ยเลี้ยง</span><span>เริ่ม มิ.ย. 2570</span><i>+</i></summary><div class="jb"><div><h5>สิ่งที่จะทำ</h5><ul><li>ช่วยทีมเก็บข้อมูลและทำแบบสำรวจพนักงาน</li><li>เข้าร่วมเวิร์กช็อปกับลูกค้าจริง</li></ul></div><div><h5>ที่เรามองหา</h5><ul><li>นักศึกษาปี 3–4 สาขาบริหาร จิตวิทยา หรือเศรษฐศาสตร์</li></ul></div><a class="apply" href="#contact" data-topic="สมัครฝึกงาน HR / Strategy">สมัครฝึกงาน</a></div></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec ctc" id="contact">
+    <div class="wrap cgd">
+      <div class="info rv">
+        <p class="lab">ติดต่อเรา</p>
+        <h2>นัดคุยกับที่ปรึกษา<br><span>ฟรี 30 นาที</span></h2>
+        <p>เล่าสถานการณ์ของบริษัทให้เราฟัง ที่ปรึกษาอาวุโสจะบอกว่าควรเริ่มจากเรื่องไหน และงานแบบนี้ใช้เวลากับงบประมาณประมาณเท่าไร ไม่มีข้อผูกมัด</p>
+        <dl>
+          <div><dt>สำนักงาน</dt><dd>ย่านสาทร กรุงเทพฯ (ใกล้ BTS)</dd></div>
+          <div><dt>โทรศัพท์</dt><dd>08x-xxx-xxxx · จันทร์–ศุกร์ 08:30–17:30</dd></div>
+          <div><dt>LINE Official</dt><dd>@thittang.partners</dd></div>
+          <div><dt>อีเมล</dt><dd>hello@thittang-partners.example</dd></div>
+        </dl>
+      </div>
+      <form id="bf" class="rv d1">
+        <h3>จองเวลาคุยกับที่ปรึกษา</h3>
+        <p class="sub">คุยผ่าน Google Meet หรือที่สำนักงาน</p>
+        <label>เรื่องที่อยากปรึกษา<select name="topic" id="topic"><option>โครงสร้างองค์กรและแผนธุรกิจ</option><option>ระบบประเมินผล KPI / OKR</option><option>โครงสร้างเงินเดือน / Job Grading</option><option>สรรหาผู้บริหาร</option><option>หลักสูตรพัฒนาหัวหน้างาน</option><option>ธรรมนูญครอบครัว / แผนสืบทอด</option></select></label>
+        <div class="fl">จำนวนพนักงาน<div class="seg"><label><input type="radio" name="size" value="ต่ำกว่า 50 คน"><span>&lt; 50</span></label><label><input type="radio" name="size" value="50–150 คน" checked><span>50–150</span></label><label><input type="radio" name="size" value="150–500 คน"><span>150–500</span></label><label><input type="radio" name="size" value="500 คนขึ้นไป"><span>500+</span></label></div></div>
+        <div class="fl">เลือกวัน<div class="days" id="days"></div></div>
+        <div class="fl">เลือกเวลา<div class="slots" id="slots"></div></div>
+        <div class="two"><label>ชื่อ–นามสกุล<input name="n" required value="คุณพิมพ์ชนก"></label><label>บริษัท<input name="co" required value="บริษัท ตัวอย่างค้าปลีก จำกัด"></label></div>
+        <div class="two"><label>เบอร์โทร<input name="tel" required value="08x-xxx-xxxx"></label><label>คุยผ่าน<select name="via"><option>Google Meet</option><option>ที่สำนักงาน สาทร</option><option>โทรศัพท์</option></select></label></div>
+        <label>เล่าสถานการณ์สั้น ๆ<textarea name="note">พนักงาน 120 คน กำลังเปิดสาขาที่ 9 อยากวางโครงสร้างผู้จัดการเขต</textarea></label>
+        <button class="cta" type="submit">ยืนยันนัดหมาย</button>
+        <div class="ok" id="ok" role="status"><b>จองแล้ว (ตัวอย่าง)</b><br>ทีมที่ปรึกษาได้รับข้อความนี้ทาง LINE:<div class="lm" id="lm"></div></div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="g">
+      <div><a class="logo" href="#top"><svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="18" stroke="currentColor" stroke-width="1.6"/><path d="M20 6v4M20 30v4M6 20h4M30 20h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="m26 14-4 8-8 4 4-8z" fill="#D9A048"/></svg><span><b>THITTANG</b><small>PARTNERS · ทิศทาง พาร์ทเนอร์ส</small></span></a><p style="margin-top:16px;max-width:300px">บริษัท ทิศทาง พาร์ทเนอร์ส จำกัด (ชื่อสมมติ) ที่ปรึกษาธุรกิจและการบริหารคนสำหรับองค์กรขนาดกลาง</p></div>
+      <div><h5>บริการ</h5><ul><li><a href="#services">กลยุทธ์และโครงสร้างองค์กร</a></li><li><a href="#services">ระบบประเมินผล</a></li><li><a href="#services">โครงสร้างเงินเดือน</a></li><li><a href="#services">สรรหาผู้บริหาร</a></li></ul></div>
+      <div><h5>บริษัท</h5><ul><li><a href="#about">เกี่ยวกับเรา</a></li><li><a href="#cases">กรณีศึกษา</a></li><li><a href="#team">ทีมที่ปรึกษา</a></li><li><a href="#careers">ร่วมงานกับเรา</a></li></ul></div>
+      <div><h5>ติดต่อ</h5><ul><li>ย่านสาทร กรุงเทพฯ</li><li>08x-xxx-xxxx</li><li>LINE @thittang.partners</li><li>จันทร์–ศุกร์ 08:30–17:30</li></ul></div>
+    </div>
+    <div class="cp"><span>© 2570 Thittang Partners (ชื่อสมมติ)</span><span>เว็บไซต์ตัวอย่างโดยทีม SBL</span></div>
+  </div>
+</footer>
+
+<script>
+const hd=document.getElementById('hd');
+const onS=()=>hd.classList.toggle('solid',scrollY>60);addEventListener('scroll',onS,{passive:true});onS();
+const dr=document.getElementById('dr');const tog=o=>{dr.classList.toggle('open',o);dr.setAttribute('aria-hidden',!o)};
+document.getElementById('mb').onclick=()=>tog(true);document.getElementById('dx').onclick=()=>tog(false);
+dr.onclick=e=>{if(e.target===dr||e.target.tagName==='A')tog(false)};
+
+/* reveal + counters */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');io.unobserve(e.target);
+  e.target.querySelectorAll('[data-n]').forEach(b=>{const to=+b.dataset.n,s=b.dataset.s||'',t0=performance.now();const step=t=>{const k=Math.min(1,(t-t0)/1500);b.textContent=Math.round(to*(1-Math.pow(1-k,3)))+s;if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)})}),{threshold:.15});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+/* advantage hover (touch: tap toggles) */
+const advs=[...document.querySelectorAll('.adv a')];
+advs.forEach(a=>a.addEventListener('mouseenter',()=>advs.forEach(x=>x.classList.toggle('on',x===a))));
+
+/* services */
+const ic=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+const S=[
+ {n:'ผังองค์กรและอำนาจอนุมัติ',i:ic('<rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M6 16v-4h12v4"/>'),d:'ออกแบบผังองค์กรที่รองรับการขยายอีก 3 ปี แบ่งหน้าที่ชัด และกำหนดวงเงินอนุมัติให้ผู้จัดการแต่ละระดับ',o:['ผังองค์กรปัจจุบันและเป้าหมาย','Job Description ทุกตำแหน่งหลัก','ตารางอำนาจอนุมัติ (DOA)','แผนสื่อสารพนักงาน'],t:'8–12 สัปดาห์',p:'฿180,000'},
+ {n:'KPI / OKR และการประเมินผล',i:ic('<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'),d:'ระบบตั้งเป้าและประเมินผลที่เชื่อมเป้าบริษัทถึงตัวบุคคล ใช้งานง่ายพอที่หัวหน้าทำเองได้ทุกไตรมาส',o:['KPI 3 ระดับ องค์กร–ทีม–บุคคล','แบบฟอร์มและปฏิทินประเมิน','อบรมหัวหน้าเรื่องการให้ฟีดแบ็ก','เชื่อมผลประเมินกับโบนัส'],t:'10–14 สัปดาห์',p:'฿150,000'},
+ {n:'โครงสร้างเงินเดือน และ Job Grading',i:ic('<rect x="3" y="6" width="18" height="13" rx="2"/><circle cx="12" cy="12.5" r="2.5"/><path d="M3 10h2M19 15h2"/>'),d:'ประเมินค่างาน จัดระดับตำแหน่ง และวางช่วงเงินเดือนที่แข่งขันได้ในตลาด พร้อมเกณฑ์ขึ้นเงินเดือนที่โปร่งใส',o:['ประเมินค่างานทุกตำแหน่ง','เทียบค่าจ้างกับตลาด 3 แหล่ง','ตารางช่วงเงินเดือน 7–9 ระดับ','งบประมาณปรับเงินเดือน 3 ปี'],t:'8–10 สัปดาห์',p:'฿120,000'},
+ {n:'สรรหาผู้บริหาร (Executive Search)',i:ic('<circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5M11 8v6M8 11h6"/>'),d:'หาผู้บริหารระดับผู้จัดการทั่วไปถึง C-level ด้วยการประเมินสมรรถนะและสัมภาษณ์เชิงพฤติกรรม รับประกันการแทนที่ 6 เดือน',o:['Shortlist 3–5 คนภายใน 6 สัปดาห์','แบบประเมินสมรรถนะผู้สมัคร','ตรวจสอบประวัติการทำงาน','ติดตามผล 90 วันแรก'],t:'6–10 สัปดาห์',p:'25% ของเงินเดือนปีแรก'},
+ {n:'หลักสูตรพัฒนาหัวหน้างาน',i:ic('<path d="M3 9 12 4l9 5-9 5z"/><path d="M7 11v5c3 2 7 2 10 0v-5"/>'),d:'หลักสูตร 6 เดือนสำหรับหัวหน้าใหม่ เรียนเป็นรุ่น 15–20 คน มีงานจริงให้ทำระหว่างเรียนและโค้ชรายบุคคล',o:['เวิร์กช็อป 6 ครั้ง ครั้งละครึ่งวัน','โค้ชรายบุคคล 3 ครั้ง','แบบประเมิน 360 องศา ก่อน–หลัง','รายงานผลต่อผู้บริหาร'],t:'6 เดือน / รุ่น',p:'฿240,000 / รุ่น'},
+ {n:'ธรรมนูญครอบครัวและแผนสืบทอด',i:ic('<path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/>'),d:'สำหรับธุรกิจครอบครัวรุ่น 2–3 แยกเรื่องครอบครัว ผู้ถือหุ้น และการบริหาร พร้อมแผนเตรียมทายาท',o:['สัมภาษณ์สมาชิกครอบครัวรายบุคคล','ร่างธรรมนูญครอบครัว','กติกาการเข้าทำงานของทายาท','แผนส่งต่อตำแหน่ง 3–5 ปี'],t:'6–9 เดือน',p:'฿350,000'}
+];
+const pills=document.getElementById('pills'),panel=document.getElementById('spanel');
+pills.innerHTML=S.map((s,i)=>`<button role="tab" data-i="${i}" class="${i?'':'on'}">${s.i}${s.n}</button>`).join('');
+function showS(i){const s=S[i];panel.innerHTML=`<div class="fade"><h4>${s.n}</h4><p>${s.d}</p></div><ul class="fade">${s.o.map(x=>`<li>${x}</li>`).join('')}</ul><div class="meta fade"><div><small>ระยะเวลา</small><b>${s.t}</b></div><div><small>ราคาเริ่มต้น</small><b class="p">${s.p}</b></div></div>`;
+  pills.querySelectorAll('button').forEach(b=>b.classList.toggle('on',+b.dataset.i===i))}
+pills.onclick=e=>{const b=e.target.closest('button');if(b)showS(+b.dataset.i)};showS(0);
+
+/* case filter */
+document.getElementById('chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;const f=b.dataset.f;
+  document.querySelectorAll('#chips button').forEach(x=>x.classList.toggle('on',x===b));
+  document.querySelectorAll('.cc').forEach(c=>{const show=f==='all'?c.dataset.f!=='tech':c.dataset.f===f;c.classList.toggle('hide',!show);if(show)c.classList.add('in')})};
+
+/* testimonials */
+const sls=[...document.querySelectorAll('.sl')],dots=[...document.querySelectorAll('#dots i')];let si=0,timer;
+const go=i=>{si=(i+sls.length)%sls.length;sls.forEach((s,k)=>s.classList.toggle('on',k===si));dots.forEach((d,k)=>d.classList.toggle('on',k===si))};
+const auto=()=>{clearInterval(timer);timer=setInterval(()=>go(si+1),7000)};
+document.getElementById('qp').onclick=()=>{go(si-1);auto()};document.getElementById('qn').onclick=()=>{go(si+1);auto()};auto();
+
+/* booking */
+const f=document.getElementById('bf'),daysEl=document.getElementById('days'),slotsEl=document.getElementById('slots');
+const TH=['อา.','จ.','อ.','พ.','พฤ.','ศ.','ส.'],MO=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+let d0=new Date(2027,0,6),days=[];while(days.length<5){if(d0.getDay()%6)days.push(new Date(d0));d0.setDate(d0.getDate()+1)}
+let selD=0,selT='';
+const times=['09:30','11:00','13:30','15:00','16:30'];
+function renderDays(){daysEl.innerHTML=days.map((d,i)=>`<button type="button" class="${i===selD?'on':''}" data-i="${i}">${TH[d.getDay()]}<b>${d.getDate()}</b>${MO[d.getMonth()]}</button>`).join('');
+  const busy=[[1,3],[0],[2,4],[],[1]][selD];
+  slotsEl.innerHTML=times.map((t,i)=>`<button type="button" data-t="${t}" ${busy.includes(i)?'disabled':''} class="${t===selT&&!busy.includes(i)?'on':''}">${t}</button>`).join('');
+  if(!slotsEl.querySelector('.on')){const b=slotsEl.querySelector('button:not(:disabled)');b.classList.add('on');selT=b.dataset.t}}
+daysEl.onclick=e=>{const b=e.target.closest('button');if(b){selD=+b.dataset.i;renderDays()}};
+slotsEl.onclick=e=>{const b=e.target.closest('button');if(b&&!b.disabled){selT=b.dataset.t;renderDays()}};
+renderDays();
+document.querySelectorAll('[data-topic]').forEach(a=>a.addEventListener('click',()=>{f.note.value=a.dataset.topic+(a.classList.contains('apply')?' — ขอคุยกับทีม HR ก่อนส่ง CV':' — ขอรายละเอียดค่าลงทะเบียนสำหรับ 2 ท่าน')}));
+f.onsubmit=e=>{e.preventDefault();const d=days[selD];
+  document.getElementById('lm').textContent=`[เว็บไซต์] นัดคุยกับที่ปรึกษา (ใหม่)\nวัน: ${TH[d.getDay()]} ${d.getDate()} ${MO[d.getMonth()]} 2570 เวลา ${selT} น.\nช่องทาง: ${f.via.value}\nเรื่อง: ${f.topic.value}\nบริษัท: ${f.co.value} (${f.size.value})\nผู้ติดต่อ: ${f.n.value} · ${f.tel.value}\nรายละเอียด: ${f.note.value}`;
+  document.getElementById('ok').classList.add('show')};
+</script>
+</body>
+</html>

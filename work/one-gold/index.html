@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ห้างทองกิมหลงเส็ง · ทองคำแท้ 96.5% ชั่งต่อหน้า</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Thai:wght@400;500;600;700&family=IBM+Plex+Sans+Thai:wght@300;400;500;600&family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--lac:#4A0910;--lac2:#5E0D16;--red:#9E1622;--gold:#C9A24A;--gold2:#E8CF8E;--gold3:#F6EACB;--paper:#FBF6EC;--paper2:#F3EADA;--ink:#1F1513;--muted:#6E625C;--line:#E4D6BE;--up:#1F7A43;--down:#B3261E;--ease:cubic-bezier(.22,.8,.24,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{font-family:"IBM Plex Sans Thai",sans-serif;color:var(--ink);background:var(--paper);font-size:17px;line-height:1.75;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+input,select{font:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 32px}
+.sf{font-family:"Noto Serif Thai",serif}
+.num{font-variant-numeric:tabular-nums}
+[class],b,.v{font-variant-numeric:lining-nums}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+.demo{position:relative;z-index:70;background:#160C0A;color:#CDBFB0;font-size:13px;text-align:center;padding:6px 16px;height:32px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.demo b{color:#fff;font-weight:500}
+
+/* ticker */
+.tick{background:#0F0807;color:var(--gold2);font-size:13.5px;height:34px;overflow:hidden;border-bottom:1px solid rgba(201,162,74,.25)}
+.tick div{display:flex;gap:48px;white-space:nowrap;line-height:34px;animation:tk 38s linear infinite;width:max-content}
+.tick span b{color:#fff;font-weight:500;margin:0 6px}
+.tick .u{color:#5FD08A}.tick .d{color:#FF8A80}
+@keyframes tk{to{transform:translateX(-50%)}}
+
+/* header */
+header{position:sticky;top:0;z-index:60;background:var(--lac);color:var(--gold3);border-bottom:1px solid rgba(201,162,74,.35)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:84px;gap:24px}
+.logo{display:flex;align-items:center;gap:14px}
+.seal{width:52px;height:52px;flex:none}
+.logo b{display:block;font-family:"Noto Serif Thai",serif;font-weight:700;font-size:22px;line-height:1.1;color:var(--gold2)}
+.logo small{display:block;font-family:"Cormorant Garamond",serif;font-size:13px;letter-spacing:.28em;color:var(--gold);margin-top:3px}
+.menu{display:flex;gap:30px;font-size:15.5px}
+.menu a{opacity:.85;position:relative}
+.menu a:hover{opacity:1}
+.menu a::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:1px;background:var(--gold);transform:scaleX(0);transition:transform .3s}
+.menu a:hover::after{transform:none}
+.acts{display:flex;gap:10px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:4px;padding:12px 20px;font-weight:500;font-size:15.5px;white-space:nowrap;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-1px)}
+.btn svg{width:18px;height:18px;flex:none}
+.btn.line{background:#06C755;color:#fff}
+.btn.gold{background:linear-gradient(180deg,#E8CF8E,#C9A24A);color:#2A1508}
+.btn.ghost{border:1px solid rgba(232,207,142,.5);color:var(--gold3)}
+.btn.dark{background:var(--lac);color:var(--gold3)}
+.burger{display:none;width:44px;height:44px;place-items:center}
+.burger svg{width:26px;height:26px}
+
+.drawer{position:fixed;inset:0;z-index:80;background:rgba(15,8,7,.55);opacity:0;pointer-events:none;transition:opacity .35s}
+.drawer.open{opacity:1;pointer-events:auto}
+.drawer aside{position:absolute;right:0;top:0;bottom:0;width:min(360px,86vw);background:var(--lac);color:var(--gold3);padding:28px 30px;transform:translateX(100%);transition:transform .45s var(--ease);display:flex;flex-direction:column}
+.drawer.open aside{transform:none}
+.drawer aside a{font-family:"Noto Serif Thai",serif;font-size:21px;padding:14px 0;border-bottom:1px solid rgba(201,162,74,.22)}
+.drawer .x{align-self:flex-end;font-size:32px;line-height:1;margin-bottom:10px;color:var(--gold2)}
+.drawer .btn{margin-top:22px}
+
+/* hero */
+.hero{background:radial-gradient(120% 90% at 85% 10%,#6E1019 0%,var(--lac) 55%,#2C0509 100%);color:var(--gold3);position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Cpath d='M32 4a28 28 0 0 1 0 56M32 4a28 28 0 0 0 0 56M4 32h56' fill='none' stroke='%23C9A24A' stroke-opacity='.07'/%3E%3C/svg%3E");pointer-events:none}
+.hgrid{position:relative;display:grid;grid-template-columns:1.12fr .88fr;gap:64px;padding:72px 0 88px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:12px;font-size:14px;letter-spacing:.08em;color:var(--gold)}
+.eyebrow::before{content:"";width:34px;height:1px;background:var(--gold)}
+.hero h1{font-family:"Noto Serif Thai",serif;font-weight:600;font-size:clamp(40px,5.2vw,70px);line-height:1.22;margin:18px 0 20px;color:#FFF4DC}
+.hero h1 em{font-style:normal;background:linear-gradient(180deg,#F6E3AE,#C9A24A 70%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{font-size:18px;color:#E7D7C0;max-width:540px}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+
+.board{margin-top:44px;background:var(--paper);color:var(--ink);border-radius:6px;box-shadow:0 30px 60px rgba(0,0,0,.35);overflow:hidden;max-width:600px;border:1px solid var(--gold)}
+.bhead{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 20px;background:var(--paper2);border-bottom:1px solid var(--line);font-size:14px}
+.bhead b{font-family:"Noto Serif Thai",serif;font-size:17px;white-space:nowrap}
+.live{display:inline-flex;align-items:center;gap:7px;color:var(--muted);white-space:nowrap}
+.live i{width:8px;height:8px;border-radius:50%;background:#2DB45B;box-shadow:0 0 0 0 rgba(45,180,91,.6);animation:pl 1.8s infinite}
+@keyframes pl{70%{box-shadow:0 0 0 8px rgba(45,180,91,0)}100%{box-shadow:0 0 0 0 rgba(45,180,91,0)}}
+.brow{display:grid;grid-template-columns:1.3fr 1fr 1fr;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line)}
+.brow:last-of-type{border-bottom:0}
+.brow.th{padding:10px 20px;font-size:13px;color:var(--muted);background:#fff}
+.brow .k{font-weight:500}
+.brow .k small{display:block;font-size:12.5px;color:var(--muted);font-weight:400}
+.brow .v{text-align:right;font-family:"Cormorant Garamond",serif;font-weight:600;font-size:30px;line-height:1}
+.brow .v.s{color:var(--red)}
+.bfoot{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 20px;background:var(--lac);color:var(--gold2);font-size:13.5px;flex-wrap:wrap}
+.chg{display:inline-flex;align-items:center;gap:4px;color:#7FE0A2;font-weight:500}
+
+.harch{position:relative;justify-self:end;width:100%;max-width:440px}
+.harch .fr{border-radius:220px 220px 6px 6px;overflow:hidden;border:1px solid var(--gold);padding:10px;background:rgba(0,0,0,.15)}
+.harch img{border-radius:210px 210px 3px 3px;width:100%;height:auto;aspect-ratio:3/4.3;object-fit:cover}
+.harch .tag{position:absolute;left:-36px;bottom:56px;background:var(--paper);color:var(--ink);padding:14px 18px;border-radius:4px;box-shadow:0 14px 30px rgba(0,0,0,.3);font-size:14px;line-height:1.5}
+.harch .tag b{display:block;font-family:"Noto Serif Thai",serif;font-size:17px}
+.harch .tag span{color:var(--red);font-weight:600}
+.harch .stamp{position:absolute;right:-18px;top:40px;width:108px;height:108px;animation:rot 30s linear infinite}
+@keyframes rot{to{transform:rotate(360deg)}}
+
+/* trust strip */
+.trust{background:#120A08;color:#D9C8AE;border-top:1px solid rgba(201,162,74,.3)}
+.trust .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.trust div div{display:flex;gap:14px;align-items:center;padding:24px 20px;border-right:1px solid rgba(201,162,74,.15);font-size:15px;line-height:1.45}
+.trust div div:last-child{border-right:0}
+.trust svg{width:30px;height:30px;color:var(--gold);flex:none}
+.trust b{display:block;color:#fff;font-weight:500}
+
+/* section heads */
+section{position:relative}
+.sec{padding:110px 0}
+.sh{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-bottom:48px}
+.sh h2{font-family:"Noto Serif Thai",serif;font-weight:600;font-size:clamp(32px,3.6vw,48px);line-height:1.3}
+.sh p{max-width:420px;color:var(--muted)}
+.kick{font-family:"Cormorant Garamond",serif;font-size:15px;letter-spacing:.3em;color:var(--red);text-transform:uppercase;display:block;margin-bottom:10px}
+
+/* collection mosaic */
+.mos{display:grid;grid-template-columns:1.25fr 1fr 1fr;grid-template-rows:300px 300px;gap:18px}
+.tile{position:relative;overflow:hidden;border-radius:4px;color:#fff;isolation:isolate}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease);z-index:-2}
+.tile:hover img{transform:scale(1.05)}
+.tile::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(20,6,6,.82));z-index:-1}
+.tile .cap{position:absolute;left:24px;right:24px;bottom:22px}
+.tile h3{font-family:"Noto Serif Thai",serif;font-weight:600;font-size:24px;line-height:1.3}
+.tile p{font-size:14.5px;color:#EADBC6;margin-top:4px}
+.tile .pr{display:inline-block;margin-top:10px;font-size:13.5px;background:rgba(246,234,203,.16);border:1px solid rgba(246,234,203,.35);padding:4px 12px;border-radius:99px;backdrop-filter:blur(4px)}
+.t1{grid-row:span 2}
+.t5{background:var(--lac);color:var(--gold3);padding:28px;display:flex;flex-direction:column;justify-content:space-between}
+.t5::after{display:none}
+.t5 h3{color:var(--gold2)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chips span{font-size:13.5px;border:1px solid rgba(201,162,74,.45);padding:5px 12px;border-radius:99px;color:#F1E3C4}
+.t5 a{color:var(--gold2);font-size:15px;display:inline-flex;gap:8px;align-items:center}
+
+/* calculator */
+.calc{background:var(--lac);color:var(--gold3);overflow:hidden}
+.calc::before{content:"金";position:absolute;right:-40px;top:-80px;font-family:"Noto Serif Thai",serif;font-size:520px;line-height:1;color:rgba(201,162,74,.05);pointer-events:none}
+.calc .sh h2{color:#FFF1D6}.calc .sh p{color:#D8C4A6}.calc .kick{color:var(--gold)}
+.cgrid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;position:relative}
+.cpanel{background:rgba(0,0,0,.18);border:1px solid rgba(201,162,74,.28);border-radius:6px;padding:32px}
+.lbl{font-size:14px;color:var(--gold);letter-spacing:.05em;margin:0 0 12px}
+.lbl:not(:first-child){margin-top:28px}
+.opts{display:flex;flex-wrap:wrap;gap:10px}
+.opt{border:1px solid rgba(232,207,142,.35);border-radius:4px;padding:10px 16px;font-size:15px;color:#F1E3C4;transition:all .2s;min-height:44px}
+.opt:hover{border-color:var(--gold2)}
+.opt[aria-pressed="true"]{background:linear-gradient(180deg,#E8CF8E,#C9A24A);color:#2A1508;border-color:transparent;font-weight:500}
+.opt small{display:block;font-size:12px;opacity:.75;line-height:1.3}
+.receipt{background:var(--paper);color:var(--ink);border-radius:6px;padding:30px 30px 26px;position:relative;box-shadow:0 30px 60px rgba(0,0,0,.3)}
+.receipt::after{content:"";position:absolute;left:0;right:0;bottom:-10px;height:10px;background:radial-gradient(circle at 10px -2px,transparent 9px,var(--paper) 10px) 0 0/20px 10px repeat-x}
+.receipt h3{font-family:"Noto Serif Thai",serif;font-size:20px;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.receipt h3 small{font-family:"IBM Plex Sans Thai";font-size:13px;color:var(--muted);font-weight:400}
+.rl{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px dashed var(--line);font-size:15.5px}
+.rl span:last-child{font-weight:500;white-space:nowrap}
+.rt{display:flex;justify-content:space-between;align-items:baseline;padding:18px 0 6px;gap:10px}
+.rt span{font-size:15px}
+.rt b{font-family:"Cormorant Garamond",serif;font-size:46px;line-height:1;color:var(--red)}
+.sell{background:var(--paper2);border-radius:4px;padding:12px 14px;font-size:14.5px;margin:14px 0 18px;display:flex;justify-content:space-between;gap:10px}
+.sell b{color:var(--up)}
+.note{font-size:13px;color:var(--muted);margin-top:12px}
+
+/* services ledger */
+.ledger{border-top:1px solid var(--ink)}
+.lrow{display:grid;grid-template-columns:90px 1.1fr 1.4fr 220px;gap:32px;padding:34px 0;border-bottom:1px solid var(--line);align-items:start}
+.lrow .n{font-family:"Cormorant Garamond",serif;font-size:44px;line-height:1;color:var(--gold)}
+.lrow h3{font-family:"Noto Serif Thai",serif;font-weight:600;font-size:26px;line-height:1.35}
+.lrow h3 small{display:block;font-family:"IBM Plex Sans Thai";font-size:14px;color:var(--red);font-weight:500;margin-top:4px}
+.lrow ul{list-style:none;color:#4A3F3A;font-size:16px}
+.lrow li{padding-left:20px;position:relative;margin-bottom:6px}
+.lrow li::before{content:"";position:absolute;left:0;top:12px;width:8px;height:1px;background:var(--red)}
+.lrow .big{text-align:right}
+.lrow .big b{display:block;font-family:"Cormorant Garamond",serif;font-size:40px;line-height:1.1;color:var(--ink)}
+.lrow .big span{font-size:14px;color:var(--muted)}
+
+/* promo */
+.promo{background:var(--paper2)}
+.pgrid{display:grid;grid-template-columns:.85fr 1.15fr;border-radius:6px;overflow:hidden;background:var(--red);color:#FFF1D6;box-shadow:0 30px 60px rgba(94,13,22,.18)}
+.pimg{position:relative;min-height:520px}
+.pimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pbody{padding:56px 56px 48px;position:relative;background:radial-gradient(90% 80% at 100% 0%,#B52230,var(--red) 60%,#7E0F19)}
+.pbody .kick{color:var(--gold2)}
+.pbody h2{font-family:"Noto Serif Thai",serif;font-size:clamp(30px,3.2vw,44px);line-height:1.3;font-weight:600}
+.pbody>p{color:#F5D9C8;margin:14px 0 26px;max-width:520px}
+.cd{display:flex;gap:12px;margin-bottom:28px}
+.cd div{background:rgba(0,0,0,.2);border:1px solid rgba(232,207,142,.35);border-radius:4px;padding:10px 16px;text-align:center;min-width:84px}
+.cd b{display:block;font-family:"Cormorant Garamond",serif;font-size:40px;line-height:1;color:var(--gold2)}
+.cd span{font-size:13px}
+.deals{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(232,207,142,.3);border:1px solid rgba(232,207,142,.3);border-radius:4px;overflow:hidden;margin-bottom:28px}
+.deals div{background:#8E131E;padding:16px 18px;font-size:14.5px;line-height:1.5}
+.deals b{display:block;font-family:"Noto Serif Thai",serif;font-size:18px;color:var(--gold2)}
+
+/* story */
+.story{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.simg{position:relative}
+.simg img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:4px}
+.simg .yr{position:absolute;right:-28px;bottom:-28px;background:var(--lac);color:var(--gold2);padding:22px 26px;border-radius:4px;font-family:"Cormorant Garamond",serif;font-size:16px;letter-spacing:.12em;line-height:1.3}
+.simg .yr b{display:block;font-size:54px;letter-spacing:0;line-height:1}
+.story h2{font-family:"Noto Serif Thai",serif;font-weight:600;font-size:clamp(30px,3.4vw,44px);line-height:1.35;margin-bottom:22px}
+.story p{color:#4A3F3A;margin-bottom:16px}
+.tl{margin-top:30px;border-left:1px solid var(--gold);padding-left:24px}
+.tl div{position:relative;padding-bottom:18px;font-size:15.5px}
+.tl div::before{content:"";position:absolute;left:-29px;top:9px;width:9px;height:9px;border-radius:50%;background:var(--paper);border:1px solid var(--red)}
+.tl b{font-family:"Cormorant Garamond",serif;font-size:21px;color:var(--red);margin-right:10px}
+
+/* reviews */
+.rev{display:grid;grid-template-columns:1.35fr 1fr;gap:24px}
+.rq{background:#fff;border:1px solid var(--line);border-radius:4px;padding:34px}
+.rq.big{grid-row:span 2;background:var(--lac);color:var(--gold3);border:0;display:flex;flex-direction:column;justify-content:space-between;padding:48px}
+.rq blockquote{font-size:17px;color:#3E3430}
+.rq.big blockquote{font-family:"Noto Serif Thai",serif;font-size:clamp(22px,2.2vw,28px);line-height:1.6;color:#FFF1D6}
+.rq.big .qm{font-family:"Cormorant Garamond",serif;font-size:110px;line-height:.6;color:var(--gold);height:46px}
+.who{display:flex;align-items:center;gap:14px;margin-top:22px;font-size:14.5px;line-height:1.4}
+.who i{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:600;background:var(--gold3);color:var(--lac);flex:none}
+.rq.big .who i{background:var(--gold);color:var(--lac)}
+.who b{display:block;font-weight:500}
+.who span{color:var(--muted)}
+.rq.big .who span{color:#CDB89A}
+.stars{color:var(--gold);letter-spacing:2px;font-size:14px}
+
+/* faq + alert */
+.fa{display:grid;grid-template-columns:1.2fr .8fr;gap:64px;align-items:start}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;padding:22px 0;font-family:"Noto Serif Thai",serif;font-size:19px;font-weight:500}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary i{flex:none;width:28px;height:28px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;transition:transform .3s;font-style:normal;color:var(--red)}
+.faq details[open] summary i{transform:rotate(45deg)}
+.faq details p{padding:0 50px 22px 0;color:#4A3F3A}
+.alert{background:#fff;border:1px solid var(--gold);border-radius:6px;padding:32px;position:sticky;top:110px}
+.alert h3{font-family:"Noto Serif Thai",serif;font-size:23px;line-height:1.35;margin-bottom:6px}
+.alert>p{color:var(--muted);font-size:15px;margin-bottom:20px}
+.fld{display:block;margin-bottom:14px}
+.fld span{display:block;font-size:14px;margin-bottom:6px;color:#4A3F3A}
+.fld input,.fld select{width:100%;height:48px;border:1px solid var(--line);border-radius:4px;padding:0 14px;background:var(--paper);color:var(--ink)}
+.fld input:focus,.fld select:focus{outline:none;border-color:var(--gold)}
+.alert .btn{width:100%;margin-top:6px}
+
+/* visit */
+.visit{background:#120A08;color:#E5D6BE}
+.vgrid{display:grid;grid-template-columns:1fr 1.1fr;gap:0;border:1px solid rgba(201,162,74,.3);border-radius:6px;overflow:hidden}
+.vinfo{padding:52px}
+.vinfo h2{font-family:"Noto Serif Thai",serif;font-size:clamp(30px,3.2vw,42px);font-weight:600;color:#FFF1D6;line-height:1.3;margin-bottom:26px}
+.hrs{width:100%;border-collapse:collapse;font-size:15.5px;margin-bottom:26px}
+.hrs td{padding:10px 0;border-bottom:1px solid rgba(201,162,74,.18)}
+.hrs td:last-child{text-align:right;color:#fff}
+.hrs tr.today td{color:var(--gold2)}
+.vinfo .ct{display:flex;gap:10px;flex-wrap:wrap}
+.vinfo .ad{font-size:15px;color:#CDBBA0;margin-bottom:22px}
+.map{position:relative;background:#1C1210;min-height:460px}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.pin{position:absolute;left:54%;top:44%;transform:translate(-50%,-100%);text-align:center}
+.pin div{background:var(--gold);color:#2A1508;font-weight:600;font-size:14px;padding:8px 14px;border-radius:4px;white-space:nowrap;box-shadow:0 10px 24px rgba(0,0,0,.4)}
+.pin i{display:block;width:2px;height:26px;background:var(--gold);margin:0 auto}
+.pin s{display:block;width:14px;height:14px;border-radius:50%;background:var(--gold);margin:-2px auto 0;box-shadow:0 0 0 8px rgba(201,162,74,.25)}
+.map .lg{position:absolute;left:16px;bottom:14px;background:rgba(18,10,8,.8);padding:4px 10px;border-radius:3px;font-size:13px;color:#A8957A;line-height:1.6}
+
+footer{background:#0B0605;color:#8E7E6A;font-size:14px;padding:34px 0}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+/* modal */
+.ok{position:fixed;inset:0;z-index:90;background:rgba(15,8,7,.6);display:grid;place-items:center;padding:20px;opacity:0;pointer-events:none;transition:opacity .3s}
+.ok.show{opacity:1;pointer-events:auto}
+.okb{background:var(--paper);border-radius:8px;max-width:420px;width:100%;padding:30px;transform:translateY(16px);transition:transform .35s var(--ease)}
+.ok.show .okb{transform:none}
+.okb h3{font-family:"Noto Serif Thai",serif;font-size:22px;display:flex;align-items:center;gap:10px}
+.okb h3 svg{width:26px;height:26px;color:var(--up)}
+.okb>p{font-size:14.5px;color:var(--muted);margin:6px 0 16px}
+.lchat{background:#8CABD8;border-radius:8px;padding:14px}
+.lchat .lh{display:flex;align-items:center;gap:8px;font-size:13px;color:#fff;margin-bottom:10px}
+.lchat .lh i{width:26px;height:26px;border-radius:50%;background:var(--lac);display:grid;place-items:center;color:var(--gold2);font-style:normal;font-size:12px;font-family:"Noto Serif Thai"}
+.bub{background:#fff;border-radius:4px 14px 14px 14px;padding:12px 14px;font-size:14px;white-space:pre-line;line-height:1.6;color:#222}
+.okb .btn{width:100%;margin-top:18px}
+
+.fab{display:none}
+
+.rv{opacity:0;transform:translateY(26px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rv.in{opacity:1;transform:none}
+
+@media (max-width:1080px){
+  .menu{display:none}.burger{display:grid}
+  .acts .btn.ghost{display:none}
+  .hgrid{grid-template-columns:1fr;gap:56px;padding:56px 0 72px}
+  .harch{justify-self:center}
+  .mos{grid-template-columns:1fr 1fr;grid-template-rows:auto}
+  .tile{min-height:300px}
+  .t1{grid-row:auto;grid-column:span 2;min-height:420px}
+  .cgrid,.story,.fa,.vgrid,.pgrid{grid-template-columns:1fr}
+  .story{gap:56px}
+  .lrow{grid-template-columns:60px 1fr;gap:10px 22px}
+  .lrow ul,.lrow .big{grid-column:2}
+  .lrow .big{text-align:left}
+  .rev{grid-template-columns:1fr}
+  .rq.big{grid-row:auto}
+  .alert{position:static}
+  .pimg{min-height:340px}
+  .trust .wrap{grid-template-columns:1fr 1fr}
+  .trust div div:nth-child(2){border-right:0}
+  .trust div div:nth-child(-n+2){border-bottom:1px solid rgba(201,162,74,.15)}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  .wrap{padding:0 20px}
+  .demo{font-size:12px}
+  .nav{height:70px}
+  .seal{width:42px;height:42px}
+  .logo b{font-size:18px}.logo small{font-size:11px;letter-spacing:.2em}
+  .acts .btn.line{padding:10px 12px}
+  .acts .btn.line span{display:none}
+  .hero h1{font-size:38px}
+  .board{margin-top:34px}
+  .brow{grid-template-columns:1.1fr 1fr 1fr;padding:14px 14px}
+  .brow.th{padding:8px 14px}
+  .brow .v{font-size:23px}
+  .bhead,.bfoot{padding:12px 14px}
+  .harch{max-width:330px}
+  .harch img{aspect-ratio:3/3.9}
+  .live{font-size:12.5px}
+  .live .lx{display:none}
+  .harch .tag{left:-6px;bottom:30px}
+  .harch .stamp{right:-6px;width:86px;height:86px}
+  .trust .wrap{grid-template-columns:1fr}
+  .trust div div{border-right:0!important;border-bottom:1px solid rgba(201,162,74,.15);padding:18px 4px}
+  .sec{padding:76px 0}
+  .sh{flex-direction:column;align-items:flex-start;gap:14px;margin-bottom:34px}
+  .mos{grid-template-columns:1fr}
+  .t1{grid-column:auto;min-height:380px}
+  .cpanel{padding:22px}
+  .receipt{padding:24px 20px 20px}
+  .rt b{font-size:38px}
+  .pbody{padding:36px 22px}
+  .deals{grid-template-columns:1fr}
+  .cd div{min-width:0;flex:1;padding:10px 6px}
+  .simg .yr{right:10px;bottom:-24px}
+  .rq,.rq.big{padding:28px 22px}
+  .vinfo{padding:34px 22px}
+  .map{min-height:340px}
+  .fab{display:flex;position:fixed;right:16px;bottom:16px;z-index:55;width:58px;height:58px;border-radius:50%;background:#06C755;color:#fff;align-items:center;justify-content:center;box-shadow:0 10px 24px rgba(0,0,0,.3)}
+  .fab svg{width:30px;height:30px}
+}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.tick div,.harch .stamp,.live i{animation:none}}
+</style>
+</head>
+<body>
+<div class="demo">เว็บไซต์ตัวอย่างโดย <b>ทีม SBL</b> · ข้อมูลสมมติ</div>
+
+<div class="tick" aria-label="ราคาทองล่าสุด"><div id="tk"></div></div>
+
+<header>
+  <div class="wrap nav">
+    <a href="#top" class="logo" aria-label="ห้างทองกิมหลงเส็ง หน้าแรก">
+      <svg class="seal" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="25" fill="#C9A24A"/><circle cx="26" cy="26" r="21.5" fill="none" stroke="#4A0910" stroke-width="1"/><circle cx="26" cy="26" r="19" fill="#4A0910"/><text x="26" y="34" text-anchor="middle" font-family="Noto Serif Thai,serif" font-size="22" font-weight="700" fill="#E8CF8E">金</text></svg>
+      <span><b>ห้างทองกิมหลงเส็ง</b><small>KIM LONG SENG · 2512</small></span>
+    </a>
+    <nav class="menu" aria-label="เมนูหลัก">
+      <a href="#price">ราคาทองวันนี้</a><a href="#items">สินค้าในตู้</a><a href="#calc">คิดราคา</a><a href="#svc">ซื้อ · ขาย · ออม</a><a href="#visit">เดินทางมาร้าน</a>
+    </nav>
+    <div class="acts">
+      <a class="btn ghost" href="tel:08x-xxx-xxxx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>08x-xxx-xxxx</a>
+      <a class="btn line" href="#alert"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 .9l-.1.9c0 .3-.2 1 .9.5s6-3.5 8.2-6.1c1.5-1.6 2.2-3.2 2.2-4.7C22 6.6 17.5 3 12 3Z"/></svg><span>แอดไลน์ร้าน</span></a>
+      <button class="burger" id="mb" aria-label="เปิดเมนู"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 7h16M4 12h16M10 17h10"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<div class="drawer" id="dr" aria-hidden="true">
+  <aside>
+    <button class="x" id="dx" aria-label="ปิดเมนู">×</button>
+    <a href="#price">ราคาทองวันนี้</a><a href="#items">สินค้าในตู้</a><a href="#calc">คิดราคา</a><a href="#svc">ซื้อ · ขาย · ออม</a><a href="#promo">โปรตรุษจีน</a><a href="#visit">เดินทางมาร้าน</a>
+    <a class="btn gold" href="tel:08x-xxx-xxxx" style="font-family:inherit;font-size:16px;border:0">โทร 08x-xxx-xxxx</a>
+  </aside>
+</div>
+
+<main id="top">
+<section class="hero" id="price">
+  <div class="wrap hgrid">
+    <div>
+      <span class="eyebrow">ห้างทองรุ่นที่ 3 · ตลาดเก่านครปฐม</span>
+      <h1>ทองแท้ <em>96.5%</em><br>ชั่งให้ดูต่อหน้า<br>ทุกเส้น ทุกวง</h1>
+      <p class="lead">ขายทองรูปพรรณและทองคำแท่งตามราคาสมาคมค้าทองคำ ออกใบรับประกันทุกชิ้น รับซื้อคืนและเปลี่ยนลายได้ทุกวัน</p>
+      <div class="cta">
+        <a class="btn gold" href="#calc">คิดราคาก่อนมาร้าน</a>
+        <a class="btn ghost" href="#alert">ตั้งแจ้งเตือนราคาทาง LINE</a>
+      </div>
+
+      <div class="board" role="region" aria-label="ราคาทองวันนี้">
+        <div class="bhead"><b>ราคาทองวันนี้</b><span class="live"><i></i>ศ. 15 ม.ค. 2570<span class="lx"> · ครั้งที่ 3</span> · 09:41 น.</span></div>
+        <div class="brow th"><span>ทองคำ 96.5%</span><span style="text-align:right">รับซื้อ (บาท)</span><span style="text-align:right">ขายออก (บาท)</span></div>
+        <div class="brow"><span class="k">ทองคำแท่ง<small>น้ำหนัก 1 บาท</small></span><span class="v num" id="bb">57,650</span><span class="v s num" id="bs">57,750</span></div>
+        <div class="brow"><span class="k">ทองรูปพรรณ<small>ยังไม่รวมค่ากำเหน็จ</small></span><span class="v num" id="ob">56,575</span><span class="v s num" id="os">58,250</span></div>
+        <div class="bfoot"><span class="chg"><svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor"><path d="M6 2l5 7H1z"/></svg>+100 จากเมื่อวาน</span><span>อ้างอิงประกาศสมาคมค้าทองคำ</span></div>
+      </div>
+    </div>
+
+    <div class="harch rv">
+      <div class="fr"><img src="img/hero.jpg" alt="สร้อยคอทองคำลายเกลียวหลายเส้นบนหุ่นโชว์ในร้าน" width="900" height="1290"><!-- pexels 29013500 --></div>
+      <div class="tag"><b>สร้อยลายสี่เสา</b>น้ำหนัก 2 บาท · ค่ากำเหน็จ <span>1,450.-</span></div>
+      <svg class="stamp" viewBox="0 0 120 120" aria-hidden="true"><defs><path id="cp" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs><circle cx="60" cy="60" r="58" fill="#FBF6EC"/><text font-size="11.5" letter-spacing="2.4" fill="#4A0910" font-family="IBM Plex Sans Thai,sans-serif"><textPath href="#cp">ชั่งต่อหน้า · มีใบรับประกัน · รับซื้อคืน ·</textPath></text><text x="60" y="70" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="30" font-weight="600" fill="#9E1622">96.5</text></svg>
+    </div>
+  </div>
+
+  <div class="trust">
+    <div class="wrap">
+      <div><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M16 4v24M6 28h20M6 9h20M6 9l-4 9h8zM26 9l-4 9h8z"/></svg><span><b>ชั่งต่อหน้าลูกค้า</b>ตาชั่งดิจิทัลผ่านการตรวจรับรอง</span></div>
+      <div><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="6" y="4" width="20" height="24" rx="2"/><path d="M11 11h10M11 16h10M11 21h6"/></svg><span><b>ใบรับประกันทุกชิ้น</b>ระบุน้ำหนัก ลาย และเปอร์เซ็นต์ทอง</span></div>
+      <div><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M6 12a10 10 0 0 1 18-4l2 3M26 20a10 10 0 0 1-18 4l-2-3"/><path d="M26 5v6h-6M6 27v-6h6"/></svg><span><b>รับซื้อคืนทุกร้าน</b>ตรวจด้วยเครื่อง XRF ใน 3 นาที</span></div>
+      <div><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 26V12l8-6 8 6v14z"/><path d="M13 26v-7h6v7"/></svg><span><b>เปิดมาตั้งแต่ 2512</b>58 ปี ในย่านตลาดเก่า</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="items">
+  <div class="wrap">
+    <div class="sh rv">
+      <div><span class="kick">In the showcase</span><h2 class="sf">สินค้าในตู้ เลือกตามงาน<br>ไม่ต้องเลือกตามแฟชั่น</h2></div>
+      <p>ทองทุกชิ้นในร้านเป็นทอง 96.5% ผลิตโดยช่างในเยาวราช มีลายให้เลือกกว่า 120 แบบ น้ำหนักตั้งแต่ครึ่งสลึงถึง 10 บาท</p>
+    </div>
+    <div class="mos">
+      <a class="tile t1 rv" href="#calc" data-type="bangle">
+        <img src="img/bangle.jpg" alt="กำไลทองคำสองวงวางในกล่องกำมะหยี่สีแดง" loading="lazy"><!-- pexels 38765152 -->
+        <div class="cap"><h3>กำไลเกลี้ยง · กำไลลายมังกร</h3><p>ใส่ทุกวันได้ ไม่ดำ ไม่ลอก ขายคืนได้ราคาดีที่สุดในบรรดาทองรูปพรรณ</p><span class="pr">1 – 5 บาท · ค่ากำเหน็จเริ่ม 900.-</span></div>
+      </a>
+      <a class="tile rv" href="#calc" data-type="set">
+        <img src="img/wedding.jpg" alt="ผู้ใหญ่สวมสร้อยคอทองให้เจ้าสาวในพิธีแต่งงาน" loading="lazy"><!-- pexels 6028343 -->
+        <div class="cap"><h3>ชุดทองหมั้น · สินสอด</h3><p>จัดเซ็ตตามงบ พร้อมพานและถุงแดง</p><span class="pr">เซ็ต 5 บาท เริ่ม 2.9 แสน</span></div>
+      </a>
+      <a class="tile rv" href="#calc" data-type="baby">
+        <img src="img/baby.jpg" alt="ข้อมือทองคำสลักชื่อบนข้อมือเด็กแรกเกิด" loading="lazy"><!-- pexels 37903997 -->
+        <div class="cap"><h3>ทองรับขวัญเด็ก</h3><p>ข้อมือ ข้อเท้า สลักชื่อฟรี รอ 20 นาที</p><span class="pr">ครึ่งสลึง – 1 สลึง</span></div>
+      </a>
+      <a class="tile rv" href="#calc" data-type="ring">
+        <img src="img/ring.jpg" alt="มือสวมแหวนทองคำเกลี้ยงสองวง" loading="lazy"><!-- pexels 18344078 -->
+        <div class="cap"><h3>แหวนทอง</h3><p>ปรับไซซ์ฟรีภายใน 30 วัน</p><span class="pr">ครึ่งสลึง เริ่ม 4,190.-</span></div>
+      </a>
+      <div class="tile t5 rv">
+        <div>
+          <h3>สร้อยคอ 12 ลายขายดี</h3>
+          <div class="chips"><span>สี่เสา</span><span>โซ่ฝรั่ง</span><span>เบนซ์</span><span>กระดูกงู</span><span>ผ่าหวาย</span><span>สมอ</span><span>ถักซีตรอง</span><span>ทาโร่</span><span>คชกริช</span><span>โซ่ล้อ</span><span>ห่วงคู่</span><span>บิด</span></div>
+        </div>
+        <a href="#calc">ลองคิดราคาสร้อยคอ <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec calc" id="calc">
+  <div class="wrap">
+    <div class="sh rv">
+      <div><span class="kick">Price calculator</span><h2>คิดราคาก่อนออกจากบ้าน</h2></div>
+      <p>เลือกชนิดและน้ำหนัก ระบบจะคิดจากราคาทองรูปพรรณขายออกวันนี้ บวกค่ากำเหน็จจริงของร้าน ไม่มีค่าใช้จ่ายแอบแฝง</p>
+    </div>
+    <div class="cgrid">
+      <div class="cpanel rv">
+        <p class="lbl">1 · ชนิดทอง</p>
+        <div class="opts" id="tp">
+          <button class="opt" data-v="chain" aria-pressed="true">สร้อยคอ</button>
+          <button class="opt" data-v="bangle" aria-pressed="false">กำไล</button>
+          <button class="opt" data-v="bracelet" aria-pressed="false">สร้อยข้อมือ</button>
+          <button class="opt" data-v="ring" aria-pressed="false">แหวน</button>
+          <button class="opt" data-v="baby" aria-pressed="false">ข้อมือเด็ก</button>
+          <button class="opt" data-v="bar" aria-pressed="false">ทองคำแท่ง</button>
+        </div>
+        <p class="lbl">2 · น้ำหนัก</p>
+        <div class="opts" id="wt"></div>
+        <p class="lbl">3 · ลาย (ไม่บังคับ)</p>
+        <div class="opts" id="pt"></div>
+        <p class="note" style="color:#CDB89A">1 บาท = 15.244 กรัม (รูปพรรณ) · 1 สลึง = ¼ บาท</p>
+      </div>
+      <div class="rv">
+        <div class="receipt" aria-live="polite">
+          <h3><span id="rn">สร้อยคอ 1 บาท</span><small>15 ม.ค. 70</small></h3>
+          <div class="rl"><span>ราคาทอง <small id="rr" style="color:var(--muted)"></small></span><span id="rg" class="num"></span></div>
+          <div class="rl"><span>ค่ากำเหน็จ</span><span id="rk" class="num"></span></div>
+          <div class="rl"><span>ใบรับประกัน + ถุงแดง</span><span>ฟรี</span></div>
+          <div class="rt"><span>ราคาโดยประมาณ</span><b id="rtot" class="num"></b></div>
+          <div class="sell"><span>ถ้าขายคืนที่ร้านวันนี้ ได้ประมาณ</span><b id="rs" class="num"></b></div>
+          <button class="btn dark" id="hold" style="width:100%">ให้ร้านเก็บชิ้นนี้ไว้ให้ 24 ชม.</button>
+          <p class="note">ราคาจริงขึ้นกับน้ำหนักชั่งที่ร้าน ทองรูปพรรณน้ำหนักอาจคลาดเคลื่อน ±0.02 กรัม</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="svc">
+  <div class="wrap">
+    <div class="sh rv">
+      <div><span class="kick">Buy · Sell · Save</span><h2 class="sf">มาร้านทองได้ 3 แบบ</h2></div>
+      <p>ไม่ว่าจะซื้อเป็นของขวัญ ขายตอนต้องใช้เงิน หรือค่อยๆ เก็บทีละเดือน ทำได้ที่เคาน์เตอร์เดียวกัน</p>
+    </div>
+    <div class="ledger">
+      <div class="lrow rv">
+        <span class="n">01</span>
+        <h3>ซื้อทอง<small>รูปพรรณ · ทองคำแท่ง</small></h3>
+        <ul><li>ราคาตามประกาศสมาคมฯ ณ เวลาที่ชำระเงิน</li><li>จ่ายได้ทั้งเงินสด โอน และบัตรเครดิต (บวก 2.5%)</li><li>ซื้อตั้งแต่ 2 บาทขึ้นไป ผ่อน 0% นาน 6 เดือน กับบัตรที่ร่วมรายการ</li></ul>
+        <div class="big"><b>0%</b><span>ผ่อนนาน 6 เดือน</span></div>
+      </div>
+      <div class="lrow rv">
+        <span class="n">02</span>
+        <h3>ขาย · เปลี่ยนลาย<small>รับทองทุกร้าน</small></h3>
+        <ul><li>ไม่มีใบรับประกันก็รับ ตรวจเปอร์เซ็นต์ทองด้วยเครื่อง XRF ต่อหน้า</li><li>เปลี่ยนลายจ่ายแค่ส่วนต่างน้ำหนักและค่ากำเหน็จใหม่</li><li>รับเงินสดหรือโอนทันที ไม่ต้องรอ</li></ul>
+        <div class="big"><b>3 นาที</b><span>ตรวจทองเสร็จ</span></div>
+      </div>
+      <div class="lrow rv">
+        <span class="n">03</span>
+        <h3>ออมทอง<small>เก็บทีละนิด ได้ทองจริง</small></h3>
+        <ul><li>เริ่มเดือนละ 500 บาท เก็บเป็นกรัมตามราคาวันที่ฝาก</li><li>ครบ 1 สลึง รับเป็นทองรูปพรรณ ยกเว้นค่ากำเหน็จ 50%</li><li>เช็คยอดออมทาง LINE ได้ทุกเมื่อ ไม่มีค่าธรรมเนียมรายปี</li></ul>
+        <div class="big"><b>500.-</b><span>ต่อเดือน เริ่มต้น</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec promo" id="promo">
+  <div class="wrap">
+    <div class="pgrid rv">
+      <div class="pimg"><img src="img/envelope.jpg" alt="มือถืออั่งเปาสีแดงสองซอง" loading="lazy"><!-- pexels 7364182 --></div>
+      <div class="pbody">
+        <span class="kick">Chinese New Year 2570</span>
+        <h2>ทองมงคลรับตรุษจีน<br>ลดค่ากำเหน็จทุกชิ้น</h2>
+        <p>25 ม.ค. – 10 ก.พ. 2570 วันจ่าย (4 ก.พ.) ร้านเปิดเร็วตั้งแต่ 07:00 น. แนะนำจองทางไลน์ล่วงหน้า มารับได้เลยไม่ต้องรอคิว</p>
+        <div class="cd" id="cd" aria-label="นับถอยหลังถึงวันตรุษจีน"><div><b id="cdd">--</b><span>วัน</span></div><div><b id="cdh">--</b><span>ชั่วโมง</span></div><div><b id="cdm">--</b><span>นาที</span></div></div>
+        <div class="deals">
+          <div><b>ลด 300.-</b>ค่ากำเหน็จ ทุกชิ้น 1 บาทขึ้นไป</div>
+          <div><b>ฟรีซองอั่งเปา</b>ปั๊มทองลายมังกร เมื่อซื้อครบ 2 สลึง</div>
+          <div><b>จี้ปี่เซียะ</b>ครึ่งสลึง ราคาพิเศษ 3,990.-</div>
+          <div><b>ทองแท่ง 1 สลึง</b>บวกจากราคาสมาคมเพียง 150.-</div>
+        </div>
+        <a class="btn gold" href="#alert">จองทองตรุษจีนทาง LINE</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap story">
+    <div class="simg rv">
+      <img src="img/shop.jpg" alt="ตู้โชว์สร้อยคอและสร้อยข้อมือทองคำในร้าน" loading="lazy"><!-- pexels 29043373 -->
+      <div class="yr">SINCE<b>2512</b></div>
+    </div>
+    <div class="rv">
+      <span class="kick">Three generations</span>
+      <h2>จากแผงทองหน้าตลาด<br>สู่ร้านที่ลูกค้ามาซื้อ 3 รุ่น</h2>
+      <p>อากงเริ่มจากตู้กระจกใบเดียวหน้าตลาดเก่า ขายแหวนครึ่งสลึงให้แม่ค้าในตลาด ทุกวันนี้ลูกหลานยังยืนที่เคาน์เตอร์เดิม ชั่งทองต่อหน้าแบบเดิม และยังจำชื่อลูกค้าประจำได้</p>
+      <p>ลูกค้าหลายบ้านซื้อทองหมั้นที่นี่ แล้วกลับมาซื้อทองรับขวัญหลาน เราเลยถือว่าทุกชิ้นที่ออกจากร้านต้องขายคืนได้ราคาดีเสมอ</p>
+      <div class="tl">
+        <div><b>2512</b>อากงเปิดแผงทองหน้าตลาดเก่า</div>
+        <div><b>2538</b>ย้ายเข้าตึกแถว 2 คูหา เพิ่มตู้ทองคำแท่ง</div>
+        <div><b>2562</b>นำเครื่อง XRF มาตรวจทองให้ลูกค้าดูต่อหน้า</div>
+        <div><b>2569</b>เปิดออมทองและเช็คยอดผ่าน LINE</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:20px">
+  <div class="wrap">
+    <div class="sh rv"><div><span class="kick">From our customers</span><h2 class="sf">เสียงจากลูกค้าประจำ</h2></div><p>คะแนนเฉลี่ย 4.9 จาก 1,280 รีวิว</p></div>
+    <div class="rev">
+      <div class="rq big rv">
+        <div><div class="qm">“</div><blockquote>ซื้อทองหมั้นที่นี่ตั้งแต่สมัยพ่อแม่ วันนี้มาซื้อข้อมือรับขวัญหลานคนแรก เจ๊ยังชั่งให้ดูทีละชิ้น อธิบายใบรับประกันให้ฟังเหมือนเดิม</blockquote></div>
+        <div class="who"><i>นก</i><span><b>คุณนก</b>ลูกค้าตั้งแต่ปี 2541</span></div>
+      </div>
+      <div class="rq rv">
+        <div class="stars">★★★★★</div>
+        <blockquote>เอาสร้อยเก่าที่ไม่มีใบมาขาย ร้านตรวจด้วยเครื่องให้ดูหน้าจอเลย ได้ราคาตามป้าย ไม่กดราคา</blockquote>
+        <div class="who"><i>ต้น</i><span><b>คุณต้น</b>ขายทองเก่า · ธ.ค. 2569</span></div>
+      </div>
+      <div class="rq rv">
+        <div class="stars">★★★★★</div>
+        <blockquote>ออมทองเดือนละ 1,000 ครบปีได้สร้อย 1 บาท เช็คยอดในไลน์ได้ตลอด สะดวกกว่าที่คิด</blockquote>
+        <div class="who"><i>แอน</i><span><b>คุณแอน</b>สมาชิกออมทอง</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" style="background:var(--paper2)">
+  <div class="wrap fa">
+    <div class="faq rv">
+      <span class="kick">Questions</span>
+      <h2 class="sf" style="font-size:clamp(30px,3.2vw,42px);font-weight:600;margin-bottom:18px">คำถามที่ถามบ่อยที่เคาน์เตอร์</h2>
+      <details open><summary>ทอง 96.5% ต่างจากทอง 99.99% ยังไง<i>+</i></summary><p>ทองไทยมาตรฐานคือ 96.5% ผสมโลหะอื่นเล็กน้อยให้แข็งพอทำลวดลายได้ ส่วน 99.99% เป็นทองบริสุทธิ์ นิยมทำทองแท่งเพื่อลงทุน ร้านเราขายทั้งสองแบบ</p></details>
+      <details><summary>ค่ากำเหน็จคืออะไร ทำไมแต่ละลายไม่เท่ากัน<i>+</i></summary><p>คือค่าแรงช่างทำลาย ลายที่ซับซ้อนหรือชิ้นเล็กใช้เวลาทำนานกว่า ค่ากำเหน็จจึงสูงกว่า เราแจ้งค่ากำเหน็จแยกในใบเสร็จทุกครั้ง</p></details>
+      <details><summary>ขายทองคืนแล้วจะได้เงินเท่าไหร่<i>+</i></summary><p>ทองรูปพรรณคิดจากราคารับซื้อของวันนั้นคูณน้ำหนักจริง ค่ากำเหน็จจะไม่ได้คืน ทองคำแท่งรับซื้อเต็มราคาประกาศ</p></details>
+      <details><summary>ไม่มีใบรับประกัน ขายได้ไหม<i>+</i></summary><p>ได้ ขอบัตรประชาชนตัวจริงและตรวจเปอร์เซ็นต์ทองก่อน ใช้เวลาประมาณ 3 นาที</p></details>
+      <details><summary>จองทองทางไลน์แล้ว ราคาจะล็อกไหม<i>+</i></summary><p>ร้านเก็บชิ้นไว้ให้ 24 ชั่วโมง ราคาคิดตามประกาศ ณ เวลาที่ชำระเงิน ถ้าต้องการล็อกราคา โอนมัดจำ 20% ได้</p></details>
+    </div>
+
+    <form class="alert rv" id="alert" novalidate>
+      <span class="kick">LINE price alert</span>
+      <h3>ให้ร้านทักไลน์ตอนราคาถึงที่ตั้งไว้</h3>
+      <p>เหมาะกับคนที่รอจังหวะซื้อหรือขาย ร้านจะส่งข้อความหาคุณครั้งเดียวเมื่อราคาถึง</p>
+      <label class="fld"><span>ชื่อเล่น</span><input name="n" required placeholder="เช่น คุณนก"></label>
+      <label class="fld"><span>อยากได้แจ้งเมื่อ</span><select name="m"><option value="buy">ราคาขายออกลดลงถึง</option><option value="sell">ราคารับซื้อขึ้นไปถึง</option></select></label>
+      <label class="fld"><span>ราคา (บาท / บาททองคำ)</span><input name="p" inputmode="numeric" value="57,000"></label>
+      <label class="fld"><span>LINE ID หรือเบอร์โทร</span><input name="c" required placeholder="08x-xxx-xxxx"></label>
+      <button class="btn line" type="submit"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 .9l-.1.9c0 .3-.2 1 .9.5s6-3.5 8.2-6.1c1.5-1.6 2.2-3.2 2.2-4.7C22 6.6 17.5 3 12 3Z"/></svg>ตั้งแจ้งเตือน</button>
+    </form>
+  </div>
+</section>
+
+<section class="sec visit" id="visit">
+  <div class="wrap">
+    <div class="vgrid rv">
+      <div class="vinfo">
+        <span class="kick" style="color:var(--gold)">Visit the shop</span>
+        <h2>ร้านอยู่หัวมุมตลาดเก่า<br>ตรงข้ามศาลเจ้า</h2>
+        <p class="ad">ตึกแถวสีแดง 2 คูหา ป้ายทองตัวใหญ่ · จอดรถฟรีลานหลังร้าน 8 คัน (แจ้งพนักงาน)</p>
+        <table class="hrs" id="hrs">
+          <tr data-d="1"><td>จันทร์ – ศุกร์</td><td>08:30 – 17:30</td></tr>
+          <tr data-d="6"><td>เสาร์</td><td>08:30 – 18:00</td></tr>
+          <tr data-d="0"><td>อาทิตย์</td><td>09:00 – 15:00</td></tr>
+          <tr><td>วันจ่ายตรุษจีน 4 ก.พ. 70</td><td>07:00 – 19:00</td></tr>
+        </table>
+        <div class="ct">
+          <a class="btn gold" href="tel:08x-xxx-xxxx">โทร 08x-xxx-xxxx</a>
+          <a class="btn line" href="#alert"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 .9l-.1.9c0 .3-.2 1 .9.5s6-3.5 8.2-6.1c1.5-1.6 2.2-3.2 2.2-4.7C22 6.6 17.5 3 12 3Z"/></svg>LINE @kimlongseng</a>
+        </div>
+      </div>
+      <div class="map" role="img" aria-label="แผนที่จำลองตำแหน่งร้าน">
+        <svg viewBox="0 0 600 460" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect width="600" height="460" fill="#1C1210"/>
+          <g fill="#25191600" stroke="#2E211C" stroke-width="1">
+            <rect x="20" y="30" width="170" height="120" fill="#231714"/><rect x="220" y="30" width="110" height="160" fill="#231714"/><rect x="360" y="30" width="220" height="90" fill="#231714"/>
+            <rect x="20" y="190" width="170" height="110" fill="#231714"/><rect x="360" y="150" width="90" height="110" fill="#231714"/><rect x="480" y="150" width="100" height="140" fill="#231714"/>
+            <rect x="20" y="340" width="260" height="100" fill="#231714"/><rect x="310" y="300" width="140" height="140" fill="#231714"/><rect x="480" y="320" width="100" height="120" fill="#231714"/>
+          </g>
+          <path d="M0 170h600M200 0v460M340 0v460M0 318h600M465 130v330" stroke="#3A2A23" stroke-width="16"/>
+          <path d="M0 170h600M200 0v460M340 0v460M0 318h600M465 130v330" stroke="#4A372E" stroke-width="1" stroke-dasharray="6 8"/>
+          <path d="M-20 420C120 380 180 440 300 410S520 360 620 390" stroke="#2D3E4A" stroke-width="26" fill="none"/>
+          <rect x="230" y="200" width="90" height="100" fill="#3A1E1A" stroke="#6E4A2E"/>
+          <text x="275" y="255" text-anchor="middle" font-size="12" fill="#8E7A60" font-family="IBM Plex Sans Thai">ตลาดเก่า</text>
+          <rect x="368" y="160" width="74" height="60" fill="#2C2018" stroke="#5A4630"/>
+          <text x="405" y="195" text-anchor="middle" font-size="11" fill="#8E7A60" font-family="IBM Plex Sans Thai">ศาลเจ้า</text>
+          <text x="420" y="160" text-anchor="middle" font-size="11" fill="#6E5E4A" font-family="IBM Plex Sans Thai">ถ.ตลาดเก่า</text>
+          <text x="300" y="398" text-anchor="middle" font-size="11" fill="#6E8796" font-family="IBM Plex Sans Thai">ริมคลอง</text>
+        </svg>
+        <div class="pin" style="left:57%;top:41%"><div>กิมหลงเส็ง</div><i></i><s></s></div>
+        <div class="lg">แผนที่จำลอง · กดเปิด Google Maps ได้ในเว็บจริง</div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>© 2570 ห้างทองกิมหลงเส็ง · ทองคำแท้ 96.5%</span><span>ใบอนุญาตค้าทองเลขที่ xxx/2538 (สมมติ)</span></div></footer>
+
+<a class="fab" href="#alert" aria-label="แอดไลน์ร้าน"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 .9l-.1.9c0 .3-.2 1 .9.5s6-3.5 8.2-6.1c1.5-1.6 2.2-3.2 2.2-4.7C22 6.6 17.5 3 12 3Z"/></svg></a>
+
+<div class="ok" id="ok" role="dialog" aria-modal="true" aria-labelledby="okt">
+  <div class="okb">
+    <h3 id="okt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6"/></svg>ส่งแล้ว (ตัวอย่าง)</h3>
+    <p>ในเว็บจริง ข้อความนี้จะเด้งเข้า LINE ของร้านทันที</p>
+    <div class="lchat"><div class="lh"><i>金</i>LINE · ห้างทองกิมหลงเส็ง</div><div class="bub" id="lm"></div></div>
+    <button class="btn gold" id="okx">ปิด</button>
+  </div>
+</div>
+
+<script>
+const P={bb:57650,bs:57750,ob:56575,os:58250};
+const fmt=n=>n.toLocaleString('th-TH',{maximumFractionDigits:0});
+
+// ticker
+const tk=[['ทองคำแท่ง ขายออก',P.bs,'+100','u'],['ทองคำแท่ง รับซื้อ',P.bb,'+100','u'],['ทองรูปพรรณ ขายออก',P.os,'+100','u'],['Gold Spot','2,912.40 USD','-3.10','d'],['เงินบาท','34.82 / USD','+0.05','u'],['ออมทองวันนี้','1 กรัม = 3,822 บาท','','']];
+const one=tk.map(t=>`<span>${t[0]}<b>${typeof t[1]==='number'?fmt(t[1]):t[1]}</b><em class="${t[3]}" style="font-style:normal">${t[2]}</em></span>`).join('');
+document.getElementById('tk').innerHTML=one+one;
+
+// drawer
+const dr=document.getElementById('dr');
+const tog=o=>{dr.classList.toggle('open',o);dr.setAttribute('aria-hidden',!o)};
+document.getElementById('mb').onclick=()=>tog(true);
+document.getElementById('dx').onclick=()=>tog(false);
+dr.onclick=e=>{if(e.target===dr||e.target.tagName==='A')tog(false)};
+
+// reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+// calculator
+const T={
+  chain:{n:'สร้อยคอ',w:[[.25,'1 สลึง'],[.5,'2 สลึง'],[1,'1 บาท'],[2,'2 บาท'],[5,'5 บาท']],k:{.25:650,.5:800,1:1000,2:1450,5:3200},p:['สี่เสา','โซ่ฝรั่ง','เบนซ์','กระดูกงู','ผ่าหวาย'],pk:[0,0,100,150,300]},
+  bangle:{n:'กำไล',w:[[1,'1 บาท'],[2,'2 บาท'],[3,'3 บาท'],[5,'5 บาท']],k:{1:900,2:1300,3:1800,5:2800},p:['เกลี้ยง','มังกร','จิกเพชร'],pk:[0,600,400]},
+  bracelet:{n:'สร้อยข้อมือ',w:[[.25,'1 สลึง'],[.5,'2 สลึง'],[1,'1 บาท'],[2,'2 บาท']],k:{.25:650,.5:800,1:1050,2:1500},p:['สี่เสา','ทาโร่','ห่วงคู่'],pk:[0,100,150]},
+  ring:{n:'แหวน',w:[[.125,'ครึ่งสลึง'],[.25,'1 สลึง'],[.5,'2 สลึง']],k:{.125:550,.25:650,.5:800},p:['เกลี้ยง','โปร่งลาย','หัวโปร่ง'],pk:[0,200,300]},
+  baby:{n:'ข้อมือเด็ก',w:[[.125,'ครึ่งสลึง'],[.25,'1 สลึง']],k:{.125:650,.25:800},p:['สลักชื่อ','กระดิ่ง'],pk:[0,150]},
+  bar:{n:'ทองคำแท่ง',w:[[.25,'1 สลึง'],[.5,'2 สลึง'],[1,'1 บาท'],[5,'5 บาท'],[10,'10 บาท']],k:{.25:150,.5:130,1:0,5:0,10:0},p:[],pk:[]}
+};
+let st={t:'chain',w:1,p:0};
+const wt=document.getElementById('wt'),pt=document.getElementById('pt');
+function chips(el,items,cur,fn){el.innerHTML=items.map((x,i)=>`<button class="opt" data-i="${i}" aria-pressed="${i===cur}">${x}</button>`).join('');
+  el.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{fn(+b.dataset.i);});}
+function render(){
+  const t=T[st.t];
+  const wi=t.w.findIndex(x=>x[0]===st.w);
+  chips(wt,t.w.map(x=>x[1]),wi,i=>{st.w=t.w[i][0];render()});
+  if(t.p.length){pt.parentElement.querySelectorAll('.lbl')[2].style.display='';pt.style.display='';chips(pt,t.p.map((x,i)=>x+(t.pk[i]?` <small>+${t.pk[i]}.-</small>`:'')),st.p,i=>{st.p=i;render()})}
+  else{pt.style.display='none';pt.parentElement.querySelectorAll('.lbl')[2].style.display='none'}
+  const isBar=st.t==='bar';
+  const rate=isBar?P.bs:P.os;
+  const gold=Math.round(rate*st.w);
+  const k=(t.k[st.w]||0)+(t.pk[st.p]||0);
+  const wl=t.w[wi][1];
+  document.getElementById('rn').textContent=`${t.n}${t.p.length?' ลาย'+t.p[st.p]:''} ${wl}`;
+  document.getElementById('rr').textContent=`(${fmt(rate)} × ${st.w} บาท)`;
+  document.getElementById('rg').textContent=fmt(gold)+' บาท';
+  document.getElementById('rk').textContent=isBar?(k?fmt(k)+' บาท':'ไม่มี'):fmt(k)+' บาท';
+  document.getElementById('rtot').textContent=fmt(gold+k)+'.-';
+  document.getElementById('rs').textContent=fmt(Math.round((isBar?P.bb:P.ob)*st.w))+' บาท';
+}
+document.querySelectorAll('#tp .opt').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('#tp .opt').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  st.t=b.dataset.v;const t=T[st.t];st.w=(t.w.find(x=>x[0]===1)||t.w[0])[0];st.p=0;render();
+});
+document.querySelectorAll('.tile[data-type]').forEach(a=>a.addEventListener('click',()=>{
+  const map={bangle:'bangle',set:'chain',baby:'baby',ring:'ring'};const b=document.querySelector(`#tp .opt[data-v="${map[a.dataset.type]}"]`);if(b)b.click();
+}));
+render();
+
+// modal
+const ok=document.getElementById('ok'),lm=document.getElementById('lm');
+const show=t=>{lm.textContent=t;ok.classList.add('show');document.getElementById('okx').focus()};
+document.getElementById('okx').onclick=()=>ok.classList.remove('show');
+ok.onclick=e=>{if(e.target===ok)ok.classList.remove('show')};
+addEventListener('keydown',e=>{if(e.key==='Escape'){ok.classList.remove('show');tog(false)}});
+
+document.getElementById('hold').onclick=()=>{
+  show(`ขอให้ร้านเก็บทองไว้ให้ 24 ชม.\nรายการ: ${document.getElementById('rn').textContent}\nราคาโดยประมาณ: ${document.getElementById('rtot').textContent}\nจะเข้าไปรับที่ร้านภายในพรุ่งนี้ค่ะ/ครับ`);
+};
+const af=document.getElementById('alert');
+af.onsubmit=e=>{e.preventDefault();
+  if(!af.n.value.trim()){af.n.focus();af.n.style.borderColor='#B3261E';return}
+  if(!af.c.value.trim()){af.c.focus();af.c.style.borderColor='#B3261E';return}
+  const m=af.m.value==='buy'?'ราคาขายออกลดลงถึง':'ราคารับซื้อขึ้นไปถึง';
+  show(`ตั้งแจ้งเตือนราคาทองใหม่\nชื่อ: ${af.n.value}\nเงื่อนไข: ${m} ${af.p.value} บาท\nติดต่อกลับ: ${af.c.value}`);
+};
+['n','c'].forEach(k=>af[k].addEventListener('input',()=>af[k].style.borderColor=''));
+
+// countdown to CNY 6 Feb 2027 (Bangkok)
+const cny=new Date('2027-02-06T00:00:00+07:00');
+function cdt(){let s=Math.max(0,(cny-Date.now())/1000);
+  document.getElementById('cdd').textContent=Math.floor(s/86400);
+  document.getElementById('cdh').textContent=String(Math.floor(s%86400/3600)).padStart(2,'0');
+  document.getElementById('cdm').textContent=String(Math.floor(s%3600/60)).padStart(2,'0');}
+cdt();setInterval(cdt,30000);
+
+// highlight today's hours
+const d=new Date().getDay();const row=document.querySelector(`#hrs tr[data-d="${d===0?0:d===6?6:1}"]`);if(row)row.classList.add('today');
+</script>
+</body>
+</html>

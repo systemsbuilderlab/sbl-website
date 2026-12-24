@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Noree Skin Clinic · โนรี สกิน คลินิก รักษาสิว หลุมสิว</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600&family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet">
+<style>
+:root{--hd:#3D3935;--br:#6F6153;--br2:#8A7A69;--ink:#3A3A3A;--mut:#8C8C8C;--line:#E6E2DD;--bg2:#F7F5F2;--ease:cubic-bezier(.22,.8,.24,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{overflow-x:clip;scroll-behavior:smooth;scroll-padding-top:90px}
+body{font-family:"Prompt",sans-serif;font-weight:300;color:var(--ink);background:#fff;font-size:15.5px;line-height:1.75;overflow-x:clip}
+img,video{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+.ms{font-family:"Montserrat",sans-serif}
+:focus-visible{outline:2px solid var(--br);outline-offset:3px}
+b,strong{font-weight:500}
+
+.demo{position:relative;z-index:90;background:#1f1d1b;color:#cfc8bf;font-size:13px;text-align:center;padding:6px 16px;height:32px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.demo b{color:#fff}
+
+/* header */
+header{position:sticky;top:0;z-index:60;background:var(--hd);color:#E9E4DE;transition:background .4s,box-shadow .4s}
+header.solid{background:rgba(52,48,45,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.hrow{display:flex;align-items:center;justify-content:space-between;height:78px;transition:height .35s var(--ease)}
+header.solid .hrow{height:62px}
+.plate{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;padding:7px 16px;border-radius:2px;background:linear-gradient(135deg,#6b6258 0%,#b9ad9c 22%,#7d7266 45%,#cfc4b3 68%,#857a6d 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35),inset 0 0 0 4px rgba(0,0,0,.12),inset 0 0 0 5px rgba(255,255,255,.3);color:#fff;text-shadow:0 1px 1px rgba(0,0,0,.35);line-height:1}
+.plate b{font-family:"Montserrat",sans-serif;font-weight:600;font-size:15px;letter-spacing:.24em}
+.plate small{font-family:"Montserrat",sans-serif;font-size:6.5px;letter-spacing:.34em;margin-top:4px;opacity:.95}
+.plate.lg{padding:18px 40px}.plate.lg b{font-size:30px}.plate.lg small{font-size:10px;margin-top:8px}
+nav.main{display:flex;align-items:center;gap:26px;font-size:14px}
+nav.main>a,nav.main .dd>button{opacity:.85;transition:opacity .25s;display:inline-flex;align-items:center;gap:4px}
+nav.main>a:hover,nav.main>a.on,nav.main .dd:hover>button{opacity:1}
+nav.main>a.on{color:#fff;font-weight:400}
+.dd{position:relative}
+.dd>button svg{width:10px;height:10px}
+.ddm{position:absolute;top:100%;left:-16px;margin-top:22px;background:#fff;color:var(--ink);border-radius:4px;box-shadow:0 14px 34px rgba(0,0,0,.15);padding:10px 0;min-width:220px;opacity:0;pointer-events:none;transform:translateY(8px);transition:.3s var(--ease)}
+.dd:hover .ddm,.dd:focus-within .ddm{opacity:1;pointer-events:auto;transform:none}
+.ddm a{display:block;padding:7px 20px;font-size:14px}
+.ddm a:hover{background:var(--bg2);color:var(--br)}
+.ddm::before{content:"";position:absolute;left:0;right:0;top:-24px;height:24px}
+.socs{display:flex;gap:6px;margin-left:6px}
+.soc{width:22px;height:22px;border-radius:50%;background:#C9BFB2;color:var(--hd);display:grid;place-items:center;transition:background .25s}
+.soc:hover{background:#fff}
+.soc svg{width:12px;height:12px}
+.burger{display:none;width:40px;height:40px;place-items:center}
+.burger i{display:block;width:22px;height:2px;background:#fff;box-shadow:0 -7px 0 #fff,0 7px 0 #fff}
+.drawer{position:fixed;inset:0;z-index:95;background:rgba(0,0,0,.45);opacity:0;visibility:hidden;overflow:hidden;transition:opacity .3s,visibility .3s}
+.drawer.open{opacity:1;visibility:visible}
+.drawer aside{position:absolute;right:0;top:0;bottom:0;width:min(340px,86vw);background:#fff;padding:24px 26px;transform:translateX(100%);transition:transform .4s var(--ease);display:flex;flex-direction:column}
+.drawer.open aside{transform:none}
+.drawer .x{align-self:flex-end;font-size:30px;line-height:1;color:var(--br)}
+.drawer aside a{padding:12px 0;border-bottom:1px solid var(--line);font-size:16px}
+.drawer aside a.sub{padding-left:16px;font-size:14.5px;color:var(--mut)}
+
+/* hero */
+.hero{padding:22px 0 0}
+.stage{position:relative;overflow:hidden;background:linear-gradient(180deg,#5f5955 0%,#77706a 38%,#9c958e 70%,#6e6862 100%);border-radius:2px;padding:44px 34px 56px}
+.stage::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,rgba(255,255,255,.22),transparent 60%)}
+.stage h1{position:relative;text-align:center;font-family:"Montserrat",sans-serif;font-weight:300;font-style:italic;color:#fff;font-size:clamp(26px,4.2vw,52px);letter-spacing:.04em;line-height:1.15}
+.stage .sub{position:relative;text-align:center;color:#EEE8E1;margin-top:8px;font-size:15px}
+.sl{position:relative;margin-top:34px}
+.sp{display:none;grid-template-columns:repeat(4,1fr);gap:22px}
+.sp.on{display:grid;animation:fade .8s var(--ease)}
+@keyframes fade{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.post{background:#fff;border-radius:2px;overflow:hidden;box-shadow:0 14px 30px rgba(0,0,0,.25);display:flex;flex-direction:column;transition:transform .45s var(--ease)}
+.post:hover{transform:translateY(-6px)}
+.post .ph{position:relative;aspect-ratio:4/3.1;overflow:hidden}
+.post .ph img{width:100%;height:100%;object-fit:cover}
+.post .lab{background:linear-gradient(90deg,#8a7350,#d8c08b 40%,#a38a5c);color:#fff;padding:9px 14px 8px;font-family:"Montserrat",sans-serif;line-height:1.25}
+.post .lab b{display:block;font-weight:600;font-size:14.5px;text-shadow:0 1px 1px rgba(0,0,0,.25)}
+.post .lab small{font-size:11px;letter-spacing:.06em;opacity:.95}
+.post ul{list-style:none;padding:12px 16px 4px;font-size:13px;color:#555;flex:1}
+.post li{padding:3px 0 3px 16px;position:relative;line-height:1.5}
+.post li::before{content:"";position:absolute;left:0;top:9px;width:7px;height:7px;border-radius:50%;background:#c3a46c}
+.post .ft{display:flex;align-items:center;justify-content:space-between;padding:10px 16px 14px;font-size:12px;color:var(--mut);border-top:1px dashed var(--line);margin:8px 16px 0;padding-left:0;padding-right:0}
+.post .ft b{color:var(--br);font-family:"Montserrat";font-weight:600;font-size:16px}
+.post .mini{position:absolute;top:10px;right:10px;transform:scale(.72);transform-origin:top right}
+.sdots{display:flex;justify-content:center;gap:9px;margin-top:22px}
+.sdots button{width:9px;height:9px;border-radius:50%;background:#c4c0bb;transition:.3s}
+.sdots button.on{background:#5f5955}
+
+/* video */
+.sec{padding:96px 0}
+.ttl{text-align:center;font-size:clamp(20px,2.2vw,26px);font-weight:500;color:#4e4a46;margin-bottom:26px}
+.ttl span{color:var(--br)}
+.vid{position:relative;max-width:840px;margin:0 auto;aspect-ratio:16/9;background:#000;overflow:hidden;cursor:pointer}
+.vid video{width:100%;height:100%;object-fit:cover}
+.vid .ov{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:22px 26px;background:linear-gradient(180deg,rgba(0,0,0,.45),transparent 30%,transparent 65%,rgba(0,0,0,.55));color:#fff;transition:opacity .4s}
+.vid.playing .ov{opacity:0}
+.vid .ov .top{display:flex;align-items:center;gap:12px;font-size:14px}
+.vid .ov .top .plate{transform:scale(.8);transform-origin:left center}
+.vid .pb{position:absolute;left:50%;top:50%;width:76px;height:52px;margin:-26px 0 0 -38px;border-radius:14px;background:rgba(30,28,26,.8);display:grid;place-items:center;transition:background .3s,transform .3s}
+.vid:hover .pb{background:var(--br);transform:scale(1.06)}
+.vid .pb::after{content:"";border-left:18px solid #fff;border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:4px}
+.vid .ov .bt{font-size:13px;opacity:.9}
+.vchips{display:flex;justify-content:center;gap:28px;margin-top:22px;font-size:14px;color:var(--mut);flex-wrap:wrap}
+.vchips b{display:block;font-family:"Montserrat";font-size:26px;color:var(--br);font-weight:500;line-height:1.2;text-align:center}
+.vchips span{text-align:center}
+
+/* split articles */
+.split{display:grid;grid-template-columns:1fr 1.18fr;gap:24px;align-items:start}
+.split h2{font-family:"Montserrat","Prompt",sans-serif;font-weight:400;font-size:clamp(22px,2.3vw,28px);line-height:1.35;color:#5b5550;margin-bottom:14px}
+.split .tall{aspect-ratio:3/3.4;width:100%;object-fit:cover}
+.split .cap{font-size:13.5px;color:var(--mut);margin-top:10px}
+.alist article{padding:0 0 22px;margin-bottom:22px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:1fr 120px;gap:20px;align-items:start}
+.alist article:last-child{border:0}
+.alist h3{font-size:18.5px;font-weight:500;color:var(--br);line-height:1.45}
+.alist h3 a:hover{text-decoration:underline;text-underline-offset:4px}
+.alist p{font-size:14px;color:#6b6b6b;margin-top:6px}
+.alist p a{color:var(--br);font-weight:400}
+.alist img{width:120px;height:96px;object-fit:cover;border-radius:2px}
+.alist .meta{font-size:12px;color:var(--mut);margin-top:6px}
+
+/* program archive */
+.gray{background:var(--bg2)}
+.crumb{font-size:13px;color:var(--mut)}
+.crumb a:hover{color:var(--br)}
+.arch-h{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;border-bottom:1px solid var(--line);padding-bottom:20px;margin-bottom:28px;flex-wrap:wrap}
+.arch-h h2{font-size:clamp(24px,2.6vw,32px);font-weight:400;color:#9a948e;margin-top:4px}
+.fil{display:flex;gap:8px;flex-wrap:wrap}
+.fil button{border:1px solid #d6d0c9;border-radius:99px;padding:6px 16px;font-size:13.5px;background:#fff;transition:.25s}
+.fil button:hover{border-color:var(--br)}
+.fil button.on{background:var(--br);border-color:var(--br);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:34px 26px}
+.pc{display:flex;flex-direction:column;transition:opacity .35s,transform .35s}
+.pc.hide{display:none}
+.pc .im{position:relative;aspect-ratio:1/1;overflow:hidden;background:#ddd}
+.pc .im img{width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease)}
+.pc:hover .im img{transform:scale(1.05)}
+.pc .im .mini{position:absolute;top:10px;right:10px;transform:scale(.62);transform-origin:top right}
+.pc .im .nm{position:absolute;left:0;bottom:16px;background:rgba(255,255,255,.93);padding:6px 14px 6px 12px;font-family:"Montserrat";font-weight:600;font-size:13px;color:var(--br);letter-spacing:.03em;line-height:1.3;max-width:85%}
+.pc .im .nm small{display:block;font-weight:400;font-size:10.5px;color:#a0886a}
+.pc h3{font-size:17px;font-weight:600;color:#2f2f2f;line-height:1.45;margin-top:14px}
+.pc .tg{font-size:12.5px;color:#b0aaa4;margin-top:4px;line-height:1.5}
+.pc p{font-size:14px;color:#555;margin-top:12px;flex:1}
+.pc .pr{display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:13px;color:var(--mut)}
+.pc .pr b{font-family:"Montserrat";font-weight:600;color:var(--br);font-size:17px}
+.pc .pr a{color:var(--br);font-weight:400;border-bottom:1px solid currentColor}
+.empty{display:none;color:var(--mut);padding:30px 0}
+
+/* consult form */
+.cons{display:grid;grid-template-columns:1fr 1.1fr;gap:0;box-shadow:0 20px 50px rgba(61,57,53,.12);background:#fff}
+.cons .pic{position:relative;min-height:100%}
+.cons .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cons .pic .q{position:absolute;left:24px;right:24px;bottom:24px;background:rgba(61,57,53,.88);color:#eee8e1;padding:18px 20px;font-size:14px;line-height:1.7}
+.cons .pic .q b{display:block;color:#fff;font-size:15.5px;margin-bottom:4px}
+.cons .fm{padding:44px 44px 40px}
+.cons h2{font-size:clamp(22px,2.3vw,28px);font-weight:500;color:#3a3633}
+.cons .ld{font-size:14.5px;color:#6b6b6b;margin:6px 0 24px}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fld{display:flex;flex-direction:column;gap:6px;margin-bottom:14px;font-size:13.5px;color:#5b5550}
+.fld input,.fld select,.fld textarea{border:1px solid #d9d3cc;border-radius:3px;padding:11px 12px;font-size:15px;background:#fff;color:#333;font-weight:300;transition:border-color .25s}
+.fld input:focus,.fld select:focus,.fld textarea:focus{outline:0;border-color:var(--br)}
+.probs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.probs label{cursor:pointer}
+.probs input{position:absolute;opacity:0;pointer-events:none}
+.probs span{display:inline-block;border:1px solid #d9d3cc;border-radius:99px;padding:5px 14px;font-size:13.5px;transition:.2s}
+.probs input:checked+span{background:var(--br);color:#fff;border-color:var(--br)}
+.probs input:focus-visible+span{outline:2px solid var(--br);outline-offset:2px}
+.up{display:flex;align-items:center;gap:12px;border:1px dashed #c9c1b7;border-radius:3px;padding:12px 14px;font-size:13.5px;color:#6b6b6b;cursor:pointer;margin-bottom:16px;transition:border-color .25s}
+.up:hover{border-color:var(--br)}
+.up svg{width:22px;height:22px;color:var(--br);flex:none}
+.up input{display:none}
+.sbtn{display:inline-flex;align-items:center;gap:10px;background:#8D8781;color:#fff;border-radius:99px;padding:11px 28px;font-size:15px;font-weight:400;transition:background .3s,gap .3s}
+.sbtn:hover{background:var(--br);gap:16px}
+.err{color:#b4533e;font-size:13.5px;margin-top:10px;display:none}
+.note{font-size:12px;color:#aaa;margin-top:10px}
+.ok{display:none}
+.ok.show{display:block;animation:fade .6s var(--ease)}
+.ok h3{font-size:22px;font-weight:500;color:var(--br)}
+.ok>p{font-size:14px;color:#6b6b6b;margin:4px 0 16px}
+.lm{background:#8CABD8;border-radius:12px;padding:16px}
+.lm .hd{display:flex;align-items:center;gap:8px;font-size:12.5px;color:#163056;margin-bottom:10px}
+.lm .hd i{width:26px;height:26px;border-radius:50%;background:#06C755;display:grid;place-items:center;color:#fff;font-style:normal;font-weight:600;font-size:11px}
+.bub{background:#fff;color:#222;border-radius:4px 16px 16px 16px;padding:12px 16px;font-size:14px;line-height:1.7;white-space:pre-line;max-width:94%}
+.lm time{display:block;font-size:11px;color:#253f66;margin-top:6px}
+.again{margin-top:14px;font-size:14px;color:var(--br);border-bottom:1px solid currentColor}
+
+/* footer */
+footer{background:#4A4643;color:#d9d3cc;padding:60px 0 0;font-size:14px}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:start}
+.fg .info{margin-top:20px;display:grid;grid-template-columns:auto auto;gap:4px 40px;color:#b9b1a8;font-size:13.5px;justify-content:start}
+.fg .pol{margin-top:22px;display:flex;flex-direction:column;gap:2px;font-size:12.5px}
+.fg .pol a{text-decoration:underline;text-underline-offset:3px;color:#cfc8bf}
+.nl h4{font-weight:400;font-size:16px;color:#fff;margin-bottom:12px}
+.nlf{display:flex;gap:10px;align-items:center}
+.nlf input{flex:1;min-width:0;border:0;border-radius:99px;padding:11px 18px;font-size:14px;background:#fff;color:#333}
+.nlf button{background:#8D8781;color:#fff;border-radius:99px;padding:10px 20px;font-size:13.5px;white-space:nowrap;display:inline-flex;gap:8px;align-items:center;transition:background .3s}
+.nlf button:hover{background:#a99c8d}
+.nlok{font-size:13px;color:#e4d7c3;margin-top:8px;min-height:20px}
+.fsoc{display:flex;gap:14px;margin-top:14px}
+.fsoc a{color:#fff;opacity:.85}.fsoc a:hover{opacity:1}
+.fsoc svg{width:17px;height:17px}
+.copy{text-align:center;font-size:12.5px;color:#cfc8bf;padding:34px 0 18px}
+.copy .cr{display:block;color:#a69e95;margin-top:4px}
+.bl{border-top:1px solid #6a6560;margin:0 auto;max-width:1120px}
+.fline{height:26px}
+
+.chat{position:fixed;right:18px;bottom:20px;z-index:70;width:52px;height:52px;border-radius:50%;background:#9C8FC7;color:#fff;display:grid;place-items:center;box-shadow:0 8px 22px rgba(0,0,0,.25);transition:transform .3s}
+.chat:hover{transform:scale(1.07)}
+.chat svg{width:24px;height:24px}
+.lang{position:fixed;left:14px;bottom:20px;z-index:70;background:#fff;border-radius:4px;box-shadow:0 4px 16px rgba(0,0,0,.18);padding:6px 10px;font-size:13px;font-weight:500;display:flex;align-items:center;gap:6px}
+.lang i{width:20px;height:13px;background:linear-gradient(#A51931 0 16.6%,#F4F5F8 16.6% 33.3%,#2D2A4A 33.3% 66.6%,#F4F5F8 66.6% 83.3%,#A51931 83.3%);border-radius:1px}
+
+.up-in{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.up-in.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.up-in{opacity:1;transform:none}}
+
+@media (max-width:1060px){
+  nav.main{gap:16px;font-size:13.5px}
+  .socs{display:none}
+  .grid{grid-template-columns:repeat(3,1fr)}
+}
+@media (max-width:860px){
+  .wrap{padding:0 18px}
+  nav.main{display:none}
+  .burger{display:grid}
+  .hrow{height:64px}
+  .stage{padding:30px 16px 40px}
+  .sp.on{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;scrollbar-width:none;margin:0 -16px;padding:0 16px 10px}
+  .sp.on::-webkit-scrollbar{display:none}
+  .post{flex:0 0 74%;scroll-snap-align:center}
+  .sec{padding:64px 0}
+  .split{grid-template-columns:1fr}
+  .split .tall{aspect-ratio:16/11}
+  .alist article{grid-template-columns:1fr 92px;gap:14px}
+  .alist img{width:92px;height:80px}
+  .alist h3{font-size:16.5px}
+  .grid{grid-template-columns:1fr 1fr;gap:28px 14px}
+  .pc h3{font-size:15px}
+  .pc p{font-size:13px}
+  .pc .pr{flex-direction:column;align-items:flex-start;gap:4px}
+  .pc .im .nm{font-size:11px;padding:4px 10px}
+  .cons{grid-template-columns:1fr}
+  .cons .pic{height:260px}
+  .cons .fm{padding:28px 20px}
+  .f2{grid-template-columns:1fr}
+  .fg{grid-template-columns:1fr;gap:34px}
+  .fg .info{grid-template-columns:1fr}
+  .vchips{gap:18px}
+  .lang{bottom:16px}
+  .chat{bottom:16px;right:14px}
+  .copy{padding-bottom:70px}
+}
+</style>
+</head>
+<body>
+<div class="demo">เว็บไซต์ตัวอย่างโดย <b>ทีม SBL</b> · ข้อมูลสมมติ</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-fb" viewBox="0 0 24 24"><path fill="currentColor" d="M14 8V6.2c0-.8.2-1.2 1.4-1.2H17V2h-2.6C11.3 2 10.5 3.6 10.5 6v2H8v3h2.5v11H14V11h2.6l.4-3z"/></symbol>
+  <symbol id="i-ig" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></g></symbol>
+  <symbol id="i-yt" viewBox="0 0 24 24"><path fill="currentColor" d="M22 8.2c-.2-1.6-1-2.7-2.7-2.9C16.6 5 12 5 12 5s-4.6 0-7.3.3C3 5.5 2.2 6.6 2 8.2 1.8 10 1.8 12 1.8 12s0 2 .2 3.8c.2 1.6 1 2.7 2.7 2.9C7.4 19 12 19 12 19s4.6 0 7.3-.3c1.7-.2 2.5-1.3 2.7-2.9.2-1.8.2-3.8.2-3.8s0-2-.2-3.8zM10 15V9l5.2 3z"/></symbol>
+  <symbol id="i-line" viewBox="0 0 24 24"><path fill="currentColor" d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.6 1.1-.5 6-3.5 8.2-6 1.5-1.7 1.8-3.3 1.8-4.9C22 6.6 17.5 3 12 3z"/></symbol>
+  <symbol id="i-dn" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-ar" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="13" rx="3"/><path d="M8 17v4l4-4M8 10h8"/></g></symbol>
+  <symbol id="i-cam" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8a2 2 0 0 1 2-2h2l2-2h6l2 2h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3.5"/></g></symbol>
+</svg>
+
+<header id="hd">
+  <div class="wrap hrow">
+    <a href="#" class="plate" aria-label="Noree Skin Clinic"><b>NOREE</b><small>SKIN &amp; LASER CLINIC</small></a>
+    <nav class="main" aria-label="เมนูหลัก">
+      <a href="#" class="on">หน้าหลัก</a>
+      <a href="#about">เกี่ยวกับ</a>
+      <div class="dd"><button type="button">โปรแกรมการรักษา <svg><use href="#i-dn"/></svg></button>
+        <div class="ddm"><a href="#programs" data-go="acne">รักษาสิว หลุมสิว</a><a href="#programs" data-go="melasma">ฝ้า กระ จุดด่างดำ</a><a href="#programs" data-go="bright">ผิวหมองคล้ำ ผิวโทรม</a><a href="#programs" data-go="all">ดูโปรแกรมทั้งหมด</a></div></div>
+      <a href="#programs">U-Lift</a>
+      <a href="#about">สาระน่ารู้</a>
+      <a href="#about">ข่าวสาร</a>
+      <a href="#video">รีวิว</a>
+      <a href="#consult">ติดต่อเรา</a>
+      <span class="socs"><a class="soc" href="#" aria-label="Facebook"><svg><use href="#i-fb"/></svg></a><a class="soc" href="#" aria-label="Instagram"><svg><use href="#i-ig"/></svg></a><a class="soc" href="#" aria-label="YouTube"><svg><use href="#i-yt"/></svg></a></span>
+    </nav>
+    <button class="burger" id="burger" aria-label="เปิดเมนู"><i></i></button>
+  </div>
+</header>
+
+<div class="drawer" id="drawer"><aside>
+  <button class="x" id="dx" aria-label="ปิดเมนู">&times;</button>
+  <a href="#about">เกี่ยวกับ</a>
+  <a href="#programs">โปรแกรมการรักษา</a>
+  <a href="#programs" class="sub" data-go="acne">รักษาสิว หลุมสิว</a>
+  <a href="#programs" class="sub" data-go="melasma">ฝ้า กระ จุดด่างดำ</a>
+  <a href="#programs" class="sub" data-go="bright">ผิวหมองคล้ำ ผิวโทรม</a>
+  <a href="#about">สาระน่ารู้</a>
+  <a href="#video">รีวิว</a>
+  <a href="#consult">ติดต่อเรา</a>
+</aside></div>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="stage">
+      <h1 id="sh1">SIGNATURE ACNE PROGRAMS</h1>
+      <p class="sub" id="ssub">4 โปรแกรมที่คนไข้เลือกมากที่สุดในปี 2569 ออกแบบโดยแพทย์ผิวหนัง</p>
+      <div class="sl" id="sl">
+        <div class="sp on" data-h="SIGNATURE ACNE PROGRAMS" data-s="4 โปรแกรมที่คนไข้เลือกมากที่สุดในปี 2569 ออกแบบโดยแพทย์ผิวหนัง">
+          <article class="post"><div class="ph"><img src="img/p-laser.jpg" alt="คนไข้สวมแว่นป้องกันขณะทำเลเซอร์หน้า"><span class="plate mini"><b>NOREE</b><small>SKIN &amp; LASER</small></span></div><div class="lab"><b>LASER CLEAR PROGRAM</b><small>FOR ACNE SCARS · หลุมสิว</small></div><ul><li>เลเซอร์ Fractional 1,550 nm</li><li>ลดหลุมสิวตื้น รอยแดง รอยดำ</li><li>พักหน้า 2–3 วัน</li></ul><div class="ft">5 ครั้ง / คอร์ส<b>24,900.-</b></div></article>
+          <article class="post"><div class="ph"><img src="img/p-radiance.jpg" alt="ผู้หญิงหยดเซรั่มบำรุงผิวหน้า"><span class="plate mini"><b>NOREE</b><small>SKIN &amp; LASER</small></span></div><div class="lab"><b>SKIN RADIANCE</b><small>HYDRATION · ผิวฉ่ำวาว</small></div><ul><li>สกินบูสเตอร์ไฮยาลูรอน</li><li>เติมน้ำให้ผิวหลังรักษาสิว</li><li>ผิวเด้ง เรียบขึ้นใน 2 สัปดาห์</li></ul><div class="ft">3 ครั้ง / คอร์ส<b>15,900.-</b></div></article>
+          <article class="post"><div class="ph"><img src="img/p-ulift.jpg" alt="เครื่องอัลตราซาวด์ยกกระชับผิวหน้า"><span class="plate mini"><b>NOREE</b><small>SKIN &amp; LASER</small></span></div><div class="lab"><b>U-LIFT FOR ACNE SCAR</b><small>ULTRASOUND · ผิวอิ่มฟู</small></div><ul><li>กระตุ้นคอลลาเจนชั้นลึก</li><li>หลุมสิวตื้นขึ้น ผิวแน่นขึ้น</li><li>ไม่ต้องพักฟื้น</li></ul><div class="ft">400 shot<b>19,900.-</b></div></article>
+          <article class="post"><div class="ph"><img src="img/p-acu.jpg" alt="ผู้หญิงเอเชียแตะแก้มที่ผิวเรียบเนียน"><span class="plate mini"><b>NOREE</b><small>SKIN &amp; LASER</small></span></div><div class="lab"><b>ACU PROGRAM</b><small>SKIN NUTRITION · ผิวใส</small></div><ul><li>อาหารผิวสูตรเฉพาะ 6 สูตร</li><li>เลือกตามผลวิเคราะห์ผิว</li><li>เหมาะกับผิวแพ้ง่าย</li></ul><div class="ft">6 ครั้ง / คอร์ส<b>12,900.-</b></div></article>
+        </div>
+        <div class="sp" data-h="CASE NOTES FROM OUR DOCTORS" data-s="ตัวอย่างแผนการรักษาจริงที่หมอใช้บ่อย บอกจำนวนครั้งและระยะเวลาชัดเจน">
+          <article class="post"><div class="ph"><img src="img/a-acne.jpg" alt="ผู้หญิงชี้สิวอักเสบบนแก้ม"></div><div class="lab"><b>CASE 01 · สิวอักเสบเรื้อรัง</b><small>อายุ 24 ปี · 10 สัปดาห์</small></div><ul><li>ยาทา + ยากิน ตามแพทย์สั่ง</li><li>กดสิวโดยพยาบาล 4 ครั้ง</li><li>ACU 4 ครั้ง</li></ul><div class="ft">ค่าใช้จ่ายรวม<b>≈ 9,800.-</b></div></article>
+          <article class="post"><div class="ph"><img src="img/a-serum.jpg" alt="ผู้หญิงหยดเซรั่มบนผิวที่มีรอยสิว"></div><div class="lab"><b>CASE 02 · รอยแดงหลังสิว</b><small>อายุ 29 ปี · 8 สัปดาห์</small></div><ul><li>เลเซอร์ลดรอยแดง 4 ครั้ง</li><li>ครีมกันแดดเฉพาะผิว</li><li>นัดติดตามผลทุก 2 สัปดาห์</li></ul><div class="ft">ค่าใช้จ่ายรวม<b>≈ 11,600.-</b></div></article>
+          <article class="post"><div class="ph"><img src="img/p-multilaser.jpg" alt="ผู้ให้บริการทำเลเซอร์ให้คนไข้"></div><div class="lab"><b>CASE 03 · หลุมสิวลึก</b><small>อายุ 33 ปี · 6 เดือน</small></div><ul><li>Subcision 2 ครั้ง</li><li>Laser Clear 5 ครั้ง</li><li>Skin Radiance 3 ครั้ง</li></ul><div class="ft">ค่าใช้จ่ายรวม<b>≈ 48,500.-</b></div></article>
+          <article class="post"><div class="ph"><img src="img/p-multi.jpg" alt="ทรีตเมนต์ทำความสะอาดผิวหน้า"></div><div class="lab"><b>CASE 04 · สิวอุดตันทั้งหน้า</b><small>อายุ 19 ปี · 6 สัปดาห์</small></div><ul><li>Multi Treatment 3 ครั้ง</li><li>ปรับสกินแคร์ใหม่ทั้งชุด</li><li>ไม่ใช้ยากิน</li></ul><div class="ft">ค่าใช้จ่ายรวม<b>≈ 6,400.-</b></div></article>
+        </div>
+      </div>
+      <div class="sdots" id="sdots"><button class="on" aria-label="ชุดที่ 1"></button><button aria-label="ชุดที่ 2"></button></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="video">
+  <div class="wrap">
+    <h2 class="ttl up-in">จบทุกปัญหาสิว ที่ <span>Noree Skin Clinic</span></h2>
+    <div class="vid up-in" id="vid" role="button" tabindex="0" aria-label="เล่นวิดีโอ">
+      <video id="v" muted loop playsinline preload="metadata" poster="img/clinic-poster.jpg"><source src="img/clinic.mp4" type="video/mp4"></video>
+      <div class="ov"><div class="top"><span class="plate"><b>NOREE</b><small>SKIN &amp; LASER CLINIC</small></span><span>ทำเลเซอร์ลดรอยสิว 1 รอบ ใช้เวลาเท่าไร?</span></div><span class="pb" aria-hidden="true"></span><div class="bt">0:09 · คลิปจากห้องทำหัตถการ</div></div>
+    </div>
+    <div class="vchips up-in"><span><b>9 ปี</b>ดูแลผิวสิวเฉพาะทาง</span><span><b>4</b>แพทย์ผิวหนัง</span><span><b>38,000+</b>เคสรักษาสิว</span><span><b>4.8/5</b>รีวิวจาก Google</span></div>
+  </div>
+</section>
+
+<section class="sec" id="about" style="padding-top:20px">
+  <div class="wrap split">
+    <div class="up-in">
+      <h2>Noree Skin Clinic เราเป็นทั้งคุณหมอ และเพื่อนของคุณ</h2>
+      <img class="tall" src="img/about.jpg" alt="แพทย์ตรวจวิเคราะห์ผิวด้วยกล้องขยาย" loading="lazy">
+      <p class="cap">ทุกเคสเริ่มจากถ่ายภาพผิว 3 มุมด้วยกล้องวิเคราะห์ผิว แล้วหมอนั่งอธิบายผลให้ฟังเอง</p>
+    </div>
+    <div class="alist">
+      <article class="up-in"><div><h3><a href="#">Multi Laser เลเซอร์ตัวไหนที่ใช่สำหรับคุณ</a></h3><p>มลพิษเป็นสิ่งที่เราไม่สามารถหลีกเลี่ยงได้ ทำให้ผิวเกิดปัญหาได้หลายแบบ การรักษาที่ดีที่สุดคือเลือกเลเซอร์ให้ตรงกับปัญหา ไม่ใช่ทำทุกตัว <a href="#">คลิกอ่านต่อ...</a></p><div class="meta">8 ธ.ค. 2569 · พญ.ศิรินทร์</div></div><img src="img/p-multilaser.jpg" alt="" loading="lazy"></article>
+      <article class="up-in"><div><h3><a href="#">Multi Treatment ทรีตเมนต์ตัวไหน ที่ใช่สำหรับผิวคุณ</a></h3><p>ทุกวันนี้การใช้สกินแคร์เพียงอย่างเดียวอาจไม่เพียงพอ ทรีตเมนต์ที่คลินิกช่วยเร่งผลได้ แต่ต้องเลือกให้เหมาะกับสภาพผิวตอนนั้น <a href="#">คลิกอ่านต่อ...</a></p><div class="meta">27 พ.ย. 2569 · ทีมพยาบาล</div></div><img src="img/a-guasha.jpg" alt="" loading="lazy"></article>
+      <article class="up-in"><div><h3><a href="#">รักษาสิวแบบเฉพาะบุคคล ต่างจากซื้อคอร์สอย่างไร</a></h3><p>สิวแต่ละคนเกิดจากสาเหตุต่างกัน ทั้งฮอร์โมน อาหาร และสกินแคร์ แผนรักษาที่ดีต้องปรับทุก 2–4 สัปดาห์ตามผลที่เห็นจริง <a href="#">คลิกอ่านต่อ...</a></p><div class="meta">14 พ.ย. 2569 · นพ.ธนกฤต</div></div><img src="img/a-scope.jpg" alt="" loading="lazy"></article>
+      <article class="up-in"><div><h3><a href="#">Filler คืออะไร ใช้เติมหลุมสิวได้จริงไหม?</a></h3><p>Filler คือสารเติมเต็มที่ร่างกายสลายได้เอง ใช้เติมหลุมสิวแบบกว้างได้ผลดี แต่หลุมแบบแคบลึกควรเริ่มที่ Subcision หรือเลเซอร์ก่อน <a href="#">คลิกอ่านต่อ...</a></p><div class="meta">2 พ.ย. 2569 · พญ.ศิรินทร์</div></div><img src="img/skin.jpg" alt="" loading="lazy"></article>
+    </div>
+  </div>
+</section>
+
+<section class="sec gray" id="programs">
+  <div class="wrap">
+    <div class="arch-h">
+      <div><div class="crumb"><a href="#">หน้าหลัก</a> / <a href="#programs">โปรแกรมการรักษา</a> / <span id="crumbNow">รักษาสิว หลุมสิว</span></div><h2 id="catT">รักษาสิว หลุมสิว</h2></div>
+      <div class="fil" id="fil" role="tablist">
+        <button data-c="all">ทั้งหมด</button><button data-c="acne" class="on">รักษาสิว หลุมสิว</button><button data-c="melasma">ฝ้า กระ</button><button data-c="bright">ผิวหมองคล้ำ</button>
+      </div>
+    </div>
+    <div class="grid" id="grid">
+      <article class="pc" data-c="acne"><div class="im"><img src="img/p-laser.jpg" alt="ทำเลเซอร์หน้า" loading="lazy"><span class="plate mini"><b>NOREE</b><small>SKIN &amp; LASER</small></span><span class="nm">LASER CLEAR<small>for acne scars</small></span></div><h3>LASER Clear Program</h3><div class="tg">รักษาสิว หลุมสิว, โปรแกรมการรักษา</div><p>โปรแกรมเลเซอร์แบบ Non-ablative fractional ความยาวคลื่น 1,550 nm ส่งพลังงานลงใต้ผิว กระตุ้นคอลลาเจน ลดหลุมสิวตื้นและรอยดำ ผิวไม่เปิดแผล</p><div class="pr"><span>5 ครั้ง</span><b>24,900.-</b></div></article>
+      <article class="pc" data-c="acne bright"><div class="im"><img src="img/p-radiance.jpg" alt="หยดเซรั่มบนผิวหน้า" loading="lazy"><span class="plate mini"><b>NOREE</b><small>SKIN &amp; LASER</small></span><span class="nm">SKIN RADIANCE<small>program</small></span></div><h3>Skin Radiance บอกลาหน้าโทรม คืนผิวฉ่ำวาว</h3><div class="tg">ผิวหมองคล้ำ, รักษาสิว หลุมสิว</div><p>ฉีดสกินบูสเตอร์ไฮยาลูรอนแบบจุดเล็ก ช่วยเติมน้ำให้ผิวที่แห้งจากยารักษาสิว ผิวดูอิ่ม เรียบเนียน ได้ผลชัดหลังครั้งที่ 2</p><div class="pr"><span>3 ครั้ง</span><b>15,900.-</b></div></article>
+      <article class="pc" data-c="acne"><div class="im"><img src="img/p-ulift.jpg" alt="เครื่องอัลตราซาวด์ยกกระชับ" loading="lazy"><span class="plate mini"><b>NOREE</b><small>SKIN &amp; LASER</small></span><span class="nm">U-LIFT<small>for acne scar</small></span></div><h3>U-Lift for Acne Scar รักษาหลุมสิว พร้อมผิวอิ่มฟู</h3><div class="tg">รักษาสิว หลุมสิว, ยกกระชับ</div><p>ใช้อัลตราซาวด์โฟกัสพลังงานในชั้นผิวลึก ทำให้ผิวรอบหลุมสิวตึงขึ้น หลุมดูตื้นลง เหมาะกับคนที่ไม่สะดวกพักหน้าหลังเลเซอร์</p><div class="pr"><span>400 shot</span><b>19,900.-</b></div></article>
+      <article class="pc" data-c="acne bright"><div class="im"><img src="img/p-acu.jpg" alt="ผู้หญิงแตะแก้ม ผิวเรียบเนียน" loading="lazy"><span class="plate mini"><b>NOREE</b><small>SKIN &amp; LASER</small></span><span class="nm">ACU<small>skin nutrition</small></span></div><h3>ACU ผิวใส หน้าเด็ก ด้วยอาหารผิวจาก Noree</h3><div class="tg">ผิวหมองคล้ำ, รักษาสิว หลุมสิว, ผิวแพ้ง่าย</div><p>เลือกอาหารผิวจาก 6 สูตรตามผลวิเคราะห์ผิว ผลักวิตามินเข้าผิวด้วยเครื่องโดยไม่ใช้เข็ม ทำได้ทุก 2 สัปดาห์</p><div class="pr"><span>6 ครั้ง</span><b>12,900.-</b></div></article>
+      <article class="pc" data-c="acne"><div class="im"><img src="img/p-multi.jpg" alt="ทรีตเมนต์ทำความสะอาดผิว" loading="lazy"><span class="plate mini"><b>NOREE</b><small>SKIN &amp; LASER</small></span><span class="nm">MULTI TREATMENT<small>balance program</small></span></div><h3>Multi Treatment Program สร้างสมดุลเพื่อผิวแข็งแรง</h3><div class="tg">ผิวแข็งแรง, รักษาสิว หลุมสิว</div><p>ทรีตเมนต์ที่ช่วยเสริมผิวให้แข็งแรง กดสิว พอกหน้าลดการอักเสบ แล้วปิดด้วยแสง LED เหมาะกับสิวอุดตันทั้งหน้า</p><div class="pr"><span>ต่อครั้ง</span><b>1,900.-</b></div></article>
+      <article class="pc" data-c="acne melasma"><div class="im"><img src="img/p-multilaser.jpg" alt="ทำเลเซอร์ในห้องทรีตเมนต์" loading="lazy"><span class="plate mini"><b>NOREE</b><small>SKIN &amp; LASER</small></span><span class="nm">MULTI LASER<small>program</small></span></div><h3>Multi Laser Program ผิวแข็งแรงสร้างได้</h3><div class="tg">ฝ้า กระ, รักษาสิว หลุมสิว</div><p>โปรแกรมผสมเลเซอร์ 2–3 ชนิดในครั้งเดียว แพทย์ปรับพลังงานตามปัญหาที่เห็นในวันนั้น ทั้งรอยแดง รอยดำ และกระตื้น</p><div class="pr"><span>4 ครั้ง</span><b>21,500.-</b></div></article>
+      <article class="pc" data-c="melasma"><div class="im"><img src="img/skin.jpg" alt="ผู้หญิงทาครีมบำรุงผิวหน้า" loading="lazy"><span class="plate mini"><b>NOREE</b><small>SKIN &amp; LASER</small></span><span class="nm">MELA CLEAR<small>pico program</small></span></div><h3>Mela Clear ลดฝ้าลึก ด้วยพิโคเลเซอร์</h3><div class="tg">ฝ้า กระ, จุดด่างดำ</div><p>พิโคเลเซอร์พลังงานต่ำ ทำซ้ำทุก 2 สัปดาห์ คู่กับยาทาลดฝ้าที่แพทย์สั่ง ลดโอกาสฝ้ากลับมาเข้มขึ้นหลังทำ</p><div class="pr"><span>6 ครั้ง</span><b>29,900.-</b></div></article>
+      <article class="pc" data-c="bright"><div class="im"><img src="img/a-guasha.jpg" alt="ผู้หญิงนวดหน้าด้วยกัวซา" loading="lazy"><span class="plate mini"><b>NOREE</b><small>SKIN &amp; LASER</small></span><span class="nm">GLOW DETOX<small>facial</small></span></div><h3>Glow Detox ผิวสดใสก่อนวันสำคัญ</h3><div class="tg">ผิวหมองคล้ำ, ทรีตเมนต์</div><p>ทรีตเมนต์ 75 นาที ผลัดเซลล์ผิว มาส์กวิตามินซี และนวดยกกระชับ เหมาะทำก่อนงานแต่งหรือถ่ายรูป 3–5 วัน</p><div class="pr"><span>ต่อครั้ง</span><b>2,500.-</b></div></article>
+    </div>
+    <p class="empty" id="empty">ยังไม่มีโปรแกรมในหมวดนี้</p>
+  </div>
+</section>
+
+<section class="sec" id="consult">
+  <div class="wrap">
+    <div class="cons up-in">
+      <div class="pic"><img src="img/contact.jpg" alt="ผู้เชี่ยวชาญทำทรีตเมนต์ผิวหน้าในห้องตรวจ" loading="lazy"><div class="q"><b>ส่งรูปให้หมอดูก่อน ไม่มีค่าใช้จ่าย</b>หมอผิวหนังตอบใน LINE ภายในวัน ว่าปัญหาผิวของคุณควรเริ่มรักษาแบบไหน และประมาณกี่ครั้ง</div></div>
+      <form class="fm" id="cf" novalidate>
+        <div id="fb">
+          <h2>ปรึกษาปัญหาผิวกับแพทย์</h2>
+          <p class="ld">เปิดทุกวัน 11:00–20:00 น. · สาขาสยาม และ สาขาบางนา</p>
+          <span style="font-size:13.5px;color:#5b5550">ปัญหาที่อยากปรึกษา (เลือกได้หลายข้อ)</span>
+          <div class="probs" style="margin-top:8px">
+            <label><input type="checkbox" value="สิวอักเสบ" checked><span>สิวอักเสบ</span></label>
+            <label><input type="checkbox" value="หลุมสิว"><span>หลุมสิว</span></label>
+            <label><input type="checkbox" value="รอยแดง รอยดำ"><span>รอยแดง รอยดำ</span></label>
+            <label><input type="checkbox" value="ฝ้า กระ"><span>ฝ้า กระ</span></label>
+            <label><input type="checkbox" value="ผิวหมองคล้ำ"><span>ผิวหมองคล้ำ</span></label>
+          </div>
+          <div class="f2">
+            <label class="fld">ชื่อเล่น<input id="nm" autocomplete="nickname"></label>
+            <label class="fld">เบอร์โทร<input id="ph" inputmode="tel" autocomplete="tel" placeholder="08x-xxx-xxxx"></label>
+          </div>
+          <div class="f2">
+            <label class="fld">สาขาที่สะดวก<select id="br"><option>สาขาสยาม</option><option>สาขาบางนา</option></select></label>
+            <label class="fld">ช่วงเวลาให้ติดต่อกลับ<select id="tm"><option>11:00–14:00</option><option>14:00–17:00</option><option>17:00–20:00</option></select></label>
+          </div>
+          <label class="up" id="upl"><svg><use href="#i-cam"/></svg><span id="upt">แนบรูปผิวหน้า (ไม่บังคับ) · ถ่ายในที่แสงธรรมชาติ ไม่แต่งหน้า</span><input type="file" id="file" accept="image/*"></label>
+          <button class="sbtn" type="submit">ส่งให้หมอดู <svg width="16" height="16"><use href="#i-ar"/></svg></button>
+          <div class="err" id="err" role="alert"></div>
+          <p class="note">ตัวอย่างระบบ ข้อมูลและรูปไม่ถูกส่งไปที่ใด</p>
+        </div>
+        <div class="ok" id="ok" role="status">
+          <h3>ส่งแล้ว (ตัวอย่าง)</h3>
+          <p>คลินิกได้รับข้อความนี้ทาง LINE และแพทย์จะตอบกลับในช่วงเวลาที่คุณเลือก</p>
+          <div class="lm"><div class="hd"><i>L</i>LINE OA · Noree Skin Clinic</div><div class="bub" id="lm"></div><time id="lt"></time></div>
+          <button type="button" class="again" id="again">ส่งอีกครั้ง</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap fg">
+    <div>
+      <span class="plate lg"><b>NOREE</b><small>SKIN &amp; LASER CLINIC</small></span>
+      <div class="info"><span>สาขาสยาม ชั้น 4 (ข้อมูลสมมติ)</span><span>สาขาบางนา ชั้น 2 (ข้อมูลสมมติ)</span><span>โทร 08x-xxx-xxxx</span><span>โทร 08x-xxx-xxxx</span><span>เปิดทุกวัน 11:00–20:00</span><span>LINE @noreeskin</span></div>
+      <div class="pol"><a href="#">นโยบายความเป็นส่วนตัวสำหรับผู้รับบริการ</a><a href="#">นโยบายความเป็นส่วนตัวสำหรับผู้เข้าร่วมกิจกรรม</a><a href="#">นโยบายความเป็นส่วนตัว สำหรับพันธมิตรทางธุรกิจและ/หรือคู่ค้า</a></div>
+    </div>
+    <div class="nl">
+      <h4>รับบทความดูแลผิวจากคุณหมอ เดือนละ 2 ครั้ง</h4>
+      <form class="nlf" id="nlf" novalidate><input type="email" id="em" placeholder="E-mail" aria-label="อีเมล"><button type="submit">ลงทะเบียน <svg width="14" height="14"><use href="#i-ar"/></svg></button></form>
+      <div class="nlok" id="nlok" role="status"></div>
+      <div class="fsoc"><a href="#" aria-label="Facebook"><svg><use href="#i-fb"/></svg></a><a href="#" aria-label="Instagram"><svg><use href="#i-ig"/></svg></a><a href="#" aria-label="YouTube"><svg><use href="#i-yt"/></svg></a><a href="#" aria-label="LINE"><svg><use href="#i-line"/></svg></a></div>
+    </div>
+  </div>
+  <div class="copy">© 2569 NOREE SKIN CLINIC . All Rights Reserved<span class="cr">ภาพจาก Pexels และวิดีโอจาก Mixkit · เว็บไซต์ตัวอย่าง ข้อมูลสมมติ</span></div>
+  <div class="bl"></div><div class="fline"></div>
+</footer>
+
+<a href="#consult" class="chat" aria-label="แชทกับคลินิก"><svg><use href="#i-chat"/></svg></a>
+<div class="lang"><i></i>TH</div>
+
+<script>
+(()=>{
+  const hd=document.getElementById('hd');const s=()=>hd.classList.toggle('solid',scrollY>60);s();addEventListener('scroll',s,{passive:true});
+  const dr=document.getElementById('drawer');document.getElementById('burger').onclick=()=>dr.classList.add('open');
+  document.getElementById('dx').onclick=()=>dr.classList.remove('open');dr.addEventListener('click',e=>{if(e.target===dr||e.target.tagName==='A')dr.classList.remove('open')});
+
+  // hero slider
+  const sp=[...document.querySelectorAll('.sp')],dots=[...document.querySelectorAll('#sdots button')],h1=document.getElementById('sh1'),sub=document.getElementById('ssub');let cur=0,tm;
+  const go=i=>{cur=i%sp.length;sp.forEach((x,k)=>x.classList.toggle('on',k===cur));dots.forEach((x,k)=>x.classList.toggle('on',k===cur));h1.textContent=sp[cur].dataset.h;sub.textContent=sp[cur].dataset.s;clearInterval(tm);tm=setInterval(()=>go(cur+1),7000)};
+  dots.forEach((d,k)=>d.onclick=()=>go(k));go(0);
+  document.getElementById('sl').addEventListener('mouseenter',()=>clearInterval(tm));
+  document.getElementById('sl').addEventListener('mouseleave',()=>go(cur));
+
+  // video: autoplay when visible, click toggles
+  const box=document.getElementById('vid'),v=document.getElementById('v');let user=false;
+  const play=()=>{v.play().then(()=>box.classList.add('playing')).catch(()=>{})};
+  const pause=()=>{v.pause();box.classList.remove('playing')};
+  new IntersectionObserver(es=>es.forEach(e=>{if(user)return;e.isIntersecting?play():pause()}),{threshold:.5}).observe(box);
+  const tog=()=>{user=true;v.paused?play():pause()};box.onclick=tog;box.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tog()}};
+
+  // reveal
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+  document.querySelectorAll('.up-in').forEach(el=>io.observe(el));
+
+  // program filter
+  const names={all:'โปรแกรมทั้งหมด',acne:'รักษาสิว หลุมสิว',melasma:'ฝ้า กระ จุดด่างดำ',bright:'ผิวหมองคล้ำ ผิวโทรม'};
+  const fil=document.getElementById('fil'),cards=[...document.querySelectorAll('.pc')];
+  const setC=c=>{fil.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.c===c));let n=0;
+    cards.forEach(x=>{const show=c==='all'||x.dataset.c.split(' ').includes(c);x.classList.toggle('hide',!show);if(show)n++});
+    document.getElementById('catT').textContent=names[c];document.getElementById('crumbNow').textContent=names[c];document.getElementById('empty').style.display=n?'none':'block'};
+  fil.onclick=e=>{const b=e.target.closest('button');if(b)setC(b.dataset.c)};
+  document.querySelectorAll('[data-go]').forEach(a=>a.addEventListener('click',()=>setC(a.dataset.go)));
+  setC('acne');
+
+  // consult form
+  const file=document.getElementById('file');file.onchange=()=>{document.getElementById('upt').textContent=file.files[0]?'แนบแล้ว: '+file.files[0].name:'แนบรูปผิวหน้า (ไม่บังคับ)'};
+  const f=document.getElementById('cf'),err=document.getElementById('err');
+  f.addEventListener('submit',e=>{e.preventDefault();
+    const nm=document.getElementById('nm').value.trim(),ph=document.getElementById('ph').value.trim();
+    const pr=[...f.querySelectorAll('.probs input:checked')].map(x=>x.value);
+    const m=!pr.length?'กรุณาเลือกปัญหาผิวอย่างน้อย 1 ข้อ':!nm?'กรุณากรอกชื่อเล่น':!/^[0-9\- ]{9,12}$/.test(ph)?'กรุณากรอกเบอร์โทรให้ถูกต้อง':'';
+    if(m){err.textContent=m;err.style.display='block';return}err.style.display='none';
+    document.getElementById('lm').textContent=`ขอคำปรึกษาผิว (จากเว็บไซต์)\nชื่อ: คุณ${nm}\nโทร: ${ph}\nปัญหา: ${pr.join(', ')}\nสาขา: ${document.getElementById('br').value}\nให้ติดต่อกลับ: ${document.getElementById('tm').value} น.\nรูปผิวหน้า: ${file.files[0]?'แนบมา 1 รูป':'ไม่ได้แนบ'}`;
+    const n=new Date();document.getElementById('lt').textContent=`${String(n.getHours()).padStart(2,'0')}:${String(n.getMinutes()).padStart(2,'0')} · อ่านแล้ว`;
+    document.getElementById('fb').style.display='none';document.getElementById('ok').classList.add('show')});
+  document.getElementById('again').onclick=()=>{document.getElementById('ok').classList.remove('show');document.getElementById('fb').style.display='';f.reset();document.getElementById('upt').textContent='แนบรูปผิวหน้า (ไม่บังคับ) · ถ่ายในที่แสงธรรมชาติ ไม่แต่งหน้า'};
+
+  // newsletter
+  document.getElementById('nlf').addEventListener('submit',e=>{e.preventDefault();const v=document.getElementById('em').value.trim();
+    document.getElementById('nlok').textContent=/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)?'ลงทะเบียนแล้ว (ตัวอย่าง) ฉบับแรกจะส่งถึงคุณวันที่ 1 ของเดือน':'กรุณากรอกอีเมลให้ถูกต้อง'});
+})();
+</script>
+</body>
+</html>

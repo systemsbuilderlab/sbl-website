@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+<title>หลักสูตรวิศวกรรมชีวการแพทย์ มหาวิทยาลัยลานสัก · Lansak BME Graduate Program</title>
+<meta name="description" content="หลักสูตรปริญญาโท-เอก วิศวกรรมชีวการแพทย์ บัณฑิตวิทยาลัย มหาวิทยาลัยลานสัก เปิดรับสมัครภาคการศึกษาที่ 1/2570 ทุนผู้ช่วยวิจัย 12 ทุน">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--nv:#0E2A47;--nv2:#173E66;--nvd:#0A1D33;--li:#C9E04A;--li2:#EEF5C8;--co:#E8613C;--pa:#F4F5F0;--pa2:#E9EBE3;--ink:#18222E;--mu:#5A6573;--ln:#D9DDD2;--w:#fff;--r:18px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Noto Sans Thai',sans-serif;color:var(--ink);background:var(--w);line-height:1.7;font-size:16px;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+h1,h2,h3,h4,.bj{font-family:'Bai Jamjuree',sans-serif;line-height:1.3;font-weight:600}
+.wrap{max-width:1220px;margin:0 auto;padding-left:28px;padding-right:28px}
+.demo{height:32px;background:#070F1A;color:#D8DEE6;font-size:13px;display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden;position:relative;z-index:70}
+.demo b{color:#fff;margin:0 4px}
+svg.i{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* utility strip */
+.util{background:var(--nvd);color:#B9C6D6;font-size:13px}
+.util .wrap{display:flex;align-items:center;justify-content:space-between;height:40px;gap:20px}
+.util .l{display:flex;gap:22px;white-space:nowrap}
+.util a:hover{color:#fff}
+.util .r{display:flex;align-items:center;gap:14px}
+.srch{display:flex;align-items:center;background:rgba(255,255,255,.08);border-radius:30px;padding:0 6px 0 14px;height:28px}
+.srch input{background:none;border:0;outline:0;color:#fff;width:190px;font-size:13px}
+.srch input::placeholder{color:#8D9BAE}
+.lang{display:flex;border:1px solid rgba(255,255,255,.2);border-radius:30px;overflow:hidden;font-size:12px}
+.lang span{padding:2px 10px}.lang .on{background:var(--li);color:var(--nvd);font-weight:600}
+
+/* header */
+header{position:sticky;top:0;z-index:60;background:var(--w);transition:box-shadow .3s;overflow-x:clip}
+header.sc{box-shadow:0 8px 30px rgba(14,42,71,.12)}
+.hd{display:flex;align-items:stretch;height:86px;transition:height .3s}
+header.sc .hd{height:68px}
+.logo{display:flex;align-items:center;gap:12px;padding-right:28px;flex:none}
+.logo svg{width:48px;height:48px;flex:none}
+.logo b{display:block;font-family:'Bai Jamjuree';font-size:19px;color:var(--nv);line-height:1.15;white-space:nowrap}
+.logo small{display:block;font-size:11.5px;color:var(--mu);letter-spacing:.08em;white-space:nowrap;text-transform:uppercase}
+.navband{flex:1;background:var(--nv);display:flex;align-items:center;justify-content:flex-end;padding:0 0 0 34px;border-radius:0 0 0 46px;position:relative}
+.navband:after{content:"";position:absolute;left:100%;top:0;bottom:0;width:50vw;background:var(--nv)}
+nav ul{display:flex;list-style:none;gap:2px}
+nav a{display:block;white-space:nowrap;padding:8px 13px;color:#DCE5EF;font-size:15px;font-weight:500;border-radius:30px;transition:.2s}
+nav a:hover,nav a.on{color:var(--nvd);background:var(--li)}
+.apply{margin-left:14px;background:var(--co);color:#fff;padding:9px 20px;border-radius:30px;font-weight:600;white-space:nowrap;font-size:15px;transition:transform .2s}
+.apply:hover{transform:translateY(-2px)}
+.burger{display:none;width:44px;height:44px;border-radius:50%;background:var(--li);align-items:center;justify-content:center;margin-left:auto}
+.burger span,.burger span:before,.burger span:after{display:block;width:20px;height:2px;background:var(--nvd);position:relative}
+.burger span:before,.burger span:after{content:"";position:absolute;left:0}
+.burger span:before{top:-6px}.burger span:after{top:6px}
+.drawer{position:fixed;inset:0;z-index:90;background:rgba(7,15,26,.55);opacity:0;visibility:hidden;transition:.3s}
+.drawer.op{opacity:1;visibility:visible}
+.drawer .pn{position:absolute;right:0;top:0;bottom:0;width:min(330px,86vw);background:var(--nv);color:#fff;padding:26px;transform:translateX(100%);transition:.35s;display:flex;flex-direction:column;gap:4px}
+.drawer.op .pn{transform:none}
+.drawer .pn a{padding:12px 4px;border-bottom:1px solid rgba(255,255,255,.1);font-size:17px}
+.drawer .x{align-self:flex-end;color:#fff;font-size:28px;line-height:1;margin-bottom:10px}
+
+/* hero carousel */
+.hero{background:var(--pa);position:relative;overflow:hidden;padding:46px 0 30px}
+.hero:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(14,42,71,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(14,42,71,.06) 1px,transparent 1px);background-size:32px 32px;mask-image:linear-gradient(180deg,#000,transparent 85%)}
+.frame{position:relative;border:2px solid var(--nv);border-radius:28px;padding:10px;background:transparent;isolation:isolate}
+.frame:before{content:"";position:absolute;inset:-9px 9px 9px -9px;border:2px solid var(--li);border-radius:30px;z-index:-1}
+.slides{position:relative;border-radius:20px;overflow:hidden;background:var(--w);height:440px}
+.slide{position:absolute;inset:0;display:grid;grid-template-columns:1.05fr 1fr;opacity:0;visibility:hidden;transition:opacity .7s,visibility .7s}
+.slide.on{opacity:1;visibility:visible}
+.slide .tx{padding:46px 48px;display:flex;flex-direction:column;justify-content:center}
+.tag{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;background:var(--li2);color:var(--nv);font-weight:600;font-size:13.5px;padding:5px 14px;border-radius:30px;margin-bottom:18px}
+.tag i{width:8px;height:8px;border-radius:50%;background:var(--co);animation:bl 1.6s infinite}
+@keyframes bl{50%{opacity:.25}}
+.slide h1,.slide h2{font-size:42px;color:var(--nv);font-weight:700;margin-bottom:14px;letter-spacing:-.01em}
+.slide h1 em,.slide h2 em{font-style:normal;background:linear-gradient(transparent 62%,var(--li) 62%)}
+.slide p{color:var(--mu);font-size:17px;max-width:470px}
+.slide .ph{position:relative;overflow:hidden}
+.slide .ph img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);transition:transform 6s ease}
+.slide.on .ph img{transform:scale(1)}
+.slide .ph .chip{position:absolute;left:22px;bottom:22px;background:rgba(10,29,51,.86);color:#fff;border-radius:14px;padding:12px 16px;font-size:14px;line-height:1.45;backdrop-filter:blur(6px)}
+.slide .ph .chip b{display:block;font-family:'Bai Jamjuree';font-size:22px;color:var(--li)}
+.slide .tx>*{opacity:0;transform:translateY(16px);transition:.6s}
+.slide.on .tx>*{opacity:1;transform:none}
+.slide.on .tx>*:nth-child(2){transition-delay:.12s}.slide.on .tx>*:nth-child(3){transition-delay:.24s}.slide.on .tx>*:nth-child(4){transition-delay:.36s}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 24px;border-radius:40px;font-weight:600;white-space:nowrap;transition:.2s}
+.btn.nv{background:var(--nv);color:#fff}.btn.nv:hover{background:var(--nv2)}
+.btn.co{background:var(--co);color:#fff}.btn.co:hover{background:#d24f2b}
+.btn.ol{border:1.5px solid var(--nv);color:var(--nv)}.btn.ol:hover{background:var(--nv);color:#fff}
+.btn.li{background:var(--li);color:var(--nvd)}
+.arw{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;background:var(--nv);color:#fff;display:flex;align-items:center;justify-content:center;z-index:3;box-shadow:0 8px 20px rgba(14,42,71,.25);transition:.2s}
+.arw:hover{background:var(--co)}
+.arw.p{left:-23px}.arw.n{right:-23px}
+.dots{display:flex;justify-content:center;gap:10px;margin-top:24px}
+.dots button{width:10px;height:10px;border-radius:10px;background:#B7BFC9;transition:.3s}
+.dots button.on{width:34px;background:var(--nv)}
+
+/* deadline bar */
+.dl{background:var(--nv);color:#fff}
+.dl .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+.dl .c{padding:22px 24px;border-left:1px solid rgba(255,255,255,.12)}
+.dl .c:first-child{border-left:0;padding-left:0}
+.dl small{display:block;color:#9FB2C8;font-size:13px}
+.dl b{font-family:'Bai Jamjuree';font-size:19px;font-weight:600}
+.dl .cd b{color:var(--li);font-size:28px}
+
+/* section head (pill) */
+.pad{padding:96px 0}
+.sh{display:flex;align-items:center;gap:18px;margin-bottom:40px}
+.pill{position:relative;flex:none;font-family:'Bai Jamjuree';font-weight:600;font-size:26px;color:#fff;background:var(--nv);padding:6px 26px;border-radius:12px}
+.pill:after{content:"";position:absolute;inset:5px -6px -6px 5px;border:2px solid var(--li);border-radius:12px;z-index:-1}
+.sh .ln{flex:1;height:2px;background:linear-gradient(90deg,var(--li),var(--ln))}
+.sh .more{flex:none;display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--nv);color:var(--nv);border-radius:30px;padding:5px 16px;font-size:14px;font-weight:500;white-space:nowrap}
+.sh .more:hover{background:var(--nv);color:#fff}
+.lead{color:var(--mu);font-size:17px;max-width:720px;margin:-18px 0 38px}
+.eb{font-size:13px;letter-spacing:.16em;color:var(--co);font-weight:600;text-transform:uppercase;font-family:'Bai Jamjuree'}
+
+/* about */
+.about{display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:center}
+.dbox{position:relative;border:1.5px solid var(--nv);border-radius:20px;padding:40px 38px}
+.dbox:before{content:"";position:absolute;inset:8px -10px -10px 8px;border:1.5px solid var(--li);border-radius:20px;z-index:-1}
+.dbox h2{font-size:32px;color:var(--nv);margin:8px 0 16px}
+.dbox p{color:#3C4756;margin-bottom:14px}
+.dbox ul{list-style:none;margin:18px 0 6px;display:grid;gap:10px}
+.dbox li{display:flex;gap:10px;align-items:flex-start}
+.dbox li svg{color:var(--co);margin-top:4px}
+.aph{position:relative}
+.aph .a1{border-radius:22px;width:100%;aspect-ratio:4/3;object-fit:cover}
+.aph .a2{position:absolute;right:-18px;bottom:-34px;width:44%;border-radius:18px;border:6px solid #fff;aspect-ratio:1;object-fit:cover;box-shadow:0 20px 40px rgba(14,42,71,.18)}
+.stat{position:absolute;left:-22px;top:28px;background:var(--li);color:var(--nvd);border-radius:16px;padding:14px 18px;font-size:13.5px;line-height:1.35;box-shadow:0 14px 30px rgba(14,42,71,.18)}
+.stat b{display:block;font-family:'Bai Jamjuree';font-size:30px}
+.nums{display:grid;grid-template-columns:repeat(4,1fr);margin-top:80px;border-top:1px solid var(--ln)}
+.nums div{padding:26px 10px 0;border-left:1px solid var(--ln);padding-left:24px}
+.nums div:first-child{border-left:0;padding-left:0}
+.nums b{font-family:'Bai Jamjuree';font-size:42px;color:var(--nv);display:block;line-height:1.1}
+.nums span{color:var(--mu);font-size:14.5px}
+
+/* programs */
+.prog{background:var(--pa)}
+.ptabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.ptabs button{padding:10px 20px;border-radius:30px;border:1.5px solid var(--ln);background:#fff;font-weight:500;transition:.2s;white-space:nowrap}
+.ptabs button.on{background:var(--nv);color:#fff;border-color:var(--nv)}
+.pp{display:none;grid-template-columns:1.25fr 1fr;gap:0;background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 18px 50px rgba(14,42,71,.08)}
+.pp.on{display:grid;animation:fu .45s}
+@keyframes fu{from{opacity:0;transform:translateY(12px)}}
+.pp .m{padding:40px 42px}
+.pp .deg{font-family:'Bai Jamjuree';color:var(--co);font-weight:600;font-size:14px;letter-spacing:.06em}
+.pp h3{font-size:28px;color:var(--nv);margin:6px 0 4px}
+.pp .en{color:var(--mu);font-size:14.5px;margin-bottom:18px}
+.kv{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0}
+.kv div{background:var(--pa);border-radius:14px;padding:14px 16px}
+.kv small{display:block;color:var(--mu);font-size:12.5px}
+.kv b{font-family:'Bai Jamjuree';font-size:19px;color:var(--nv)}
+.pp h4{font-size:16px;margin:18px 0 8px;color:var(--nv)}
+.pp ul{padding-left:20px;color:#3C4756}
+.pp ul li{margin-bottom:4px}
+.pp .side{background:var(--nv);color:#DCE5EF;padding:40px 36px;position:relative;overflow:hidden}
+.pp .side img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.22}
+.pp .side>*{position:relative}
+.plan{border-bottom:1px dashed rgba(255,255,255,.2);padding:14px 0}
+.plan:last-of-type{border-bottom:0}
+.plan b{display:flex;justify-content:space-between;gap:10px;color:#fff;font-family:'Bai Jamjuree';font-size:17px}
+.plan b span{color:var(--li);white-space:nowrap}
+.plan p{font-size:14px;color:#AFC0D3}
+.side .btn{margin-top:22px}
+
+/* course finder */
+.filt{background:var(--pa);border:1.5px solid var(--ln);border-radius:20px;padding:22px;display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:12px;margin-bottom:26px}
+.filt label{display:block;font-size:12.5px;color:var(--mu);margin:0 0 4px 6px}
+.filt input,.filt select{width:100%;height:46px;border-radius:30px;border:1.5px solid var(--ln);background:#fff;padding:0 18px;outline:0;font-size:15px}
+.filt input:focus,.filt select:focus{border-color:var(--nv)}
+.cnt{font-size:14px;color:var(--mu);margin-bottom:14px}
+.cnt b{color:var(--nv)}
+.clist{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.crs{border:1.5px solid var(--ln);border-radius:18px;padding:20px 22px;background:#fff;display:flex;flex-direction:column;transition:.25s;position:relative}
+.crs:hover{border-color:var(--nv);transform:translateY(-3px);box-shadow:0 14px 30px rgba(14,42,71,.1)}
+.crs .cd{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.crs .code{font-family:'Bai Jamjuree';font-weight:700;background:var(--nv);color:#fff;font-size:13px;padding:3px 10px;border-radius:8px;letter-spacing:.04em}
+.crs .cr{font-size:13px;color:var(--mu)}
+.crs h4{font-size:17.5px;color:var(--ink);margin-bottom:4px}
+.crs .tch{font-size:13.5px;color:var(--mu);display:flex;align-items:center;gap:6px}
+.crs .tg{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.crs .tg span{font-size:12px;padding:2px 10px;border-radius:30px;background:var(--li2);color:#3C4A12}
+.crs .tg span.lv{background:#E3EBF4;color:var(--nv)}
+.crs .tg span.sm{background:#FBE6DF;color:#9A3519}
+.empty{display:none;text-align:center;padding:40px;color:var(--mu);border:1.5px dashed var(--ln);border-radius:18px}
+
+/* research */
+.res{background:var(--nvd);color:#DCE5EF;position:relative;overflow:hidden}
+.res .pill{background:var(--li);color:var(--nvd)}
+.res .pill:after{border-color:#fff}
+.res .sh .ln{background:linear-gradient(90deg,var(--li),rgba(255,255,255,.1))}
+.res .lead{color:#A9B9CB}
+.groups{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-bottom:56px}
+.grp{text-align:center;cursor:pointer}
+.grp .ring{width:128px;height:128px;margin:0 auto 14px;border-radius:50%;padding:6px;border:2px solid rgba(255,255,255,.18);transition:.3s}
+.grp .ring span{display:flex;width:100%;height:100%;border-radius:50%;align-items:center;justify-content:center;background:var(--nv2);color:var(--li);transition:.3s}
+.grp .ring svg{width:46px;height:46px;stroke-width:1.5}
+.grp b{display:block;font-family:'Bai Jamjuree';color:#fff;font-size:16.5px;line-height:1.35}
+.grp small{color:#8FA3B9;font-size:13px}
+.grp:hover .ring,.grp.on .ring{border-color:var(--li)}
+.grp.on .ring span{background:var(--li);color:var(--nvd)}
+.rfeat{display:grid;grid-template-columns:1.1fr 1fr;gap:0;background:var(--nv);border-radius:22px;overflow:hidden;min-height:380px}
+.rfeat .im{position:relative}
+.rfeat .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .4s}
+.rfeat .bd{padding:40px 42px}
+.rfeat h3{font-size:26px;color:#fff;margin:6px 0 12px}
+.rfeat p{color:#B7C6D7;margin-bottom:16px}
+.proj{list-style:none;display:grid;gap:10px;margin:18px 0}
+.proj li{display:flex;gap:12px;background:rgba(255,255,255,.05);border-radius:12px;padding:12px 14px;font-size:14.5px}
+.proj li b{color:var(--li);font-family:'Bai Jamjuree';white-space:nowrap}
+.rmeta{display:flex;gap:26px;flex-wrap:wrap;font-size:14px;color:#9FB2C8}
+.rmeta b{display:block;color:#fff;font-family:'Bai Jamjuree';font-size:22px}
+
+/* faculty */
+.fac{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.fm{border-radius:18px;padding:22px;background:var(--pa);display:flex;gap:14px;align-items:flex-start;transition:.25s}
+.fm:hover{background:#fff;box-shadow:0 14px 34px rgba(14,42,71,.1)}
+.av{width:54px;height:54px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-family:'Bai Jamjuree';font-weight:700;font-size:19px;color:#fff;background:var(--nv)}
+.av.l{background:var(--li);color:var(--nvd)}.av.c{background:var(--co)}.av.s{background:#5D7A94}
+.fm b{display:block;font-size:15.5px;line-height:1.35;color:var(--ink)}
+.fm .ro{font-size:12.5px;color:var(--co);font-weight:600;margin:2px 0 6px}
+.fm p{font-size:13.5px;color:var(--mu);line-height:1.55}
+.fm.big{background:var(--nv);color:#fff}
+.fm.big b{color:#fff}.fm.big p{color:#B7C6D7}
+.fm.big:hover{background:var(--nv2)}
+
+/* news */
+.news{background:var(--pa)}
+.ngrid{display:grid;grid-template-columns:1.3fr 1fr;gap:26px}
+.ncards{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.nc{background:#fff;border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:.25s}
+.nc:hover{transform:translateY(-4px);box-shadow:0 16px 34px rgba(14,42,71,.12)}
+.nc .im{position:relative;aspect-ratio:16/10;overflow:hidden}
+.nc .im img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.nc:hover .im img{transform:scale(1.05)}
+.nc .ttl{position:absolute;left:0;right:0;bottom:0;background:rgba(14,42,71,.92);color:#fff;padding:10px 16px;font-family:'Bai Jamjuree';font-weight:600;font-size:15.5px;line-height:1.4}
+.nc .ft{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;font-size:13px;color:var(--mu)}
+.nc .ft a{border:1.5px solid var(--nv);color:var(--nv);padding:2px 14px;border-radius:30px;font-weight:500}
+.nc.wide{grid-column:span 2}
+.nc.wide .im{aspect-ratio:16/7}
+.nc.wide .ttl{font-size:19px;padding:14px 20px}
+.sem{background:#fff;border-radius:18px;padding:26px 26px 10px}
+.sem h3{font-size:20px;color:var(--nv);margin-bottom:6px;display:flex;align-items:center;gap:8px}
+.sem>p{font-size:14px;color:var(--mu);margin-bottom:10px}
+.ev{display:grid;grid-template-columns:64px 1fr;gap:16px;padding:16px 0;border-top:1px solid var(--ln)}
+.ev .d{text-align:center;border-radius:14px;background:var(--pa);padding:6px 0;line-height:1.15}
+.ev .d b{display:block;font-family:'Bai Jamjuree';font-size:26px;color:var(--nv)}
+.ev .d small{font-size:12px;color:var(--mu)}
+.ev h4{font-size:15.5px;line-height:1.45;font-family:'Noto Sans Thai';font-weight:600}
+.ev p{font-size:13px;color:var(--mu);margin-top:2px}
+.ev .k{display:inline-block;font-size:11.5px;padding:1px 8px;border-radius:20px;background:var(--li2);color:#3C4A12;margin-right:6px}
+.ev button{font-size:13px;color:var(--co);font-weight:600;margin-top:4px}
+.ev button.dn{color:#3C7A2A}
+
+/* scholarships */
+.sch{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px}
+.sc{border-radius:22px;padding:30px;position:relative;overflow:hidden;border:1.5px solid var(--ln)}
+.sc .am{font-family:'Bai Jamjuree';font-size:38px;font-weight:700;color:var(--nv);line-height:1.1;margin:12px 0 2px}
+.sc .am small{font-size:15px;font-weight:500;color:var(--mu)}
+.sc h3{font-size:20px;color:var(--nv)}
+.sc .q{display:inline-block;font-size:12.5px;font-weight:600;background:var(--pa);padding:3px 12px;border-radius:30px;color:var(--nv)}
+.sc ul{list-style:none;margin-top:16px;display:grid;gap:8px;font-size:14.5px;color:#3C4756}
+.sc li{display:flex;gap:8px}.sc li svg{color:var(--co);margin-top:4px;width:16px;height:16px}
+.sc.hi{background:var(--nv);border-color:var(--nv);color:#DCE5EF}
+.sc.hi h3,.sc.hi .am{color:#fff}.sc.hi .am small{color:#A9B9CB}
+.sc.hi .q{background:var(--li);color:var(--nvd)}.sc.hi ul{color:#C9D5E2}.sc.hi li svg{color:var(--li)}
+.sc .pct{position:absolute;right:-14px;top:-24px;font-family:'Bai Jamjuree';font-size:120px;font-weight:700;color:rgba(14,42,71,.05);line-height:1}
+.sc.hi .pct{color:rgba(201,224,74,.12)}
+
+/* admission */
+.adm{background:var(--pa)}
+.agrid{display:grid;grid-template-columns:1fr 1.15fr;gap:46px;align-items:start}
+.tl{list-style:none;position:relative;padding-left:30px}
+.tl:before{content:"";position:absolute;left:9px;top:8px;bottom:8px;width:2px;background:var(--ln)}
+.tl li{position:relative;padding-bottom:22px}
+.tl li:before{content:"";position:absolute;left:-27px;top:6px;width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--nv)}
+.tl li.now:before{background:var(--li);border-color:var(--nv);box-shadow:0 0 0 5px rgba(201,224,74,.35)}
+.tl small{color:var(--co);font-weight:600;font-size:13.5px;font-family:'Bai Jamjuree'}
+.tl b{display:block;font-size:16.5px;color:var(--nv)}
+.tl p{font-size:14px;color:var(--mu)}
+.docs{background:#fff;border-radius:18px;padding:22px 24px;margin-top:8px}
+.docs h4{color:var(--nv);margin-bottom:8px}
+.docs ol{padding-left:20px;font-size:14.5px;color:#3C4756}
+.form{background:#fff;border-radius:24px;padding:34px;box-shadow:0 20px 50px rgba(14,42,71,.08);position:relative}
+.form h3{font-size:24px;color:var(--nv)}
+.form>p{color:var(--mu);font-size:14.5px;margin-bottom:18px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:0;background:var(--pa);border-radius:30px;padding:4px;margin-bottom:18px}
+.seg button{padding:9px;border-radius:30px;font-weight:600;font-size:14.5px;color:var(--mu)}
+.seg button.on{background:var(--nv);color:#fff}
+.fr{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fg{margin-bottom:12px}
+.fg label{display:block;font-size:13px;color:var(--mu);margin-bottom:4px}
+.fg input,.fg select,.fg textarea{width:100%;border:1.5px solid var(--ln);border-radius:12px;padding:11px 14px;outline:0;background:#fff;font-size:15px}
+.fg textarea{resize:vertical;min-height:84px}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--nv)}
+.fg.err input,.fg.err select{border-color:var(--co)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{margin:0;cursor:pointer}
+.chips input{display:none}
+.chips span{display:inline-block;font-size:13.5px;padding:6px 12px;border-radius:30px;border:1.5px solid var(--ln);color:var(--ink);transition:.2s}
+.chips input:checked+span{background:var(--li2);border-color:#A8BE2C;color:#2F3A0C}
+.form .btn{width:100%;justify-content:center;margin-top:6px;padding:14px}
+.note{font-size:12.5px;color:var(--mu);margin-top:10px;text-align:center}
+.done{display:none}
+.done.on{display:block;animation:fu .45s}
+.ok{display:flex;gap:12px;align-items:center;background:#EAF4DC;color:#2C5214;padding:12px 16px;border-radius:14px;font-weight:600;margin-bottom:16px}
+.line{background:#8CABD9;border-radius:18px;padding:16px;font-size:14px}
+.line .lh{display:flex;align-items:center;gap:8px;color:#fff;font-size:13px;margin-bottom:10px}
+.line .lh i{width:26px;height:26px;border-radius:50%;background:#06C755;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:700;font-size:11px}
+.bub{background:#fff;border-radius:4px 16px 16px 16px;padding:12px 14px;white-space:pre-line;line-height:1.6;color:#222;max-width:92%}
+.line .tm{color:#EEF3FA;font-size:11px;margin-top:4px}
+
+/* alumni */
+.alum{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:20px}
+.q1{border-radius:22px;padding:30px;background:var(--pa);display:flex;flex-direction:column}
+.q1 .mk{font-family:'Bai Jamjuree';font-size:60px;line-height:.6;color:var(--li);font-weight:700;height:30px}
+.q1 p{font-size:16px;color:#2E3946;flex:1}
+.q1 .who{display:flex;gap:12px;align-items:center;margin-top:18px}
+.q1 .who .av{width:46px;height:46px;font-size:16px}
+.q1 .who b{display:block;font-size:15px}.q1 .who small{color:var(--mu);font-size:13px}
+.q1.big{background:var(--nv);color:#fff}
+.q1.big p{color:#E3EAF2;font-size:19px;font-family:'Bai Jamjuree';font-weight:500;line-height:1.6}
+.q1.big .who small{color:#9FB2C8}
+.where{margin-top:36px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.where span{font-size:14px;color:var(--mu);margin-right:6px}
+.where i{font-style:normal;border:1.5px solid var(--ln);border-radius:30px;padding:5px 14px;font-size:14px;font-family:'Bai Jamjuree';font-weight:500;color:var(--nv)}
+
+/* partners */
+.part{padding:64px 0;border-top:1px solid var(--ln)}
+.part h4{text-align:center;font-size:15px;color:var(--mu);font-weight:500;font-family:'Noto Sans Thai';margin-bottom:26px}
+.logos{display:flex;flex-wrap:wrap;justify-content:center;gap:16px 46px;align-items:center}
+.logos span{font-family:'Bai Jamjuree';font-size:20px;font-weight:600;color:#8592A1;letter-spacing:.01em;white-space:nowrap;transition:.2s}
+.logos span:hover{color:var(--nv)}
+.logos span em{font-style:normal;font-weight:400}
+
+/* contact + footer */
+footer{background:var(--nvd);color:#A9B9CB;padding:70px 0 0;font-size:14.5px}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:36px}
+footer h5{font-family:'Bai Jamjuree';color:#fff;font-size:16px;margin-bottom:14px;font-weight:600}
+footer ul{list-style:none;display:grid;gap:8px}
+footer a:hover{color:var(--li)}
+footer .logo b{color:#fff}footer .logo small{color:#8FA3B9}
+footer .ct{display:flex;gap:10px;margin-bottom:10px}
+footer .ct svg{color:var(--li);margin-top:3px}
+.lbtn{display:inline-flex;align-items:center;gap:8px;background:#06C755;color:#fff;border-radius:30px;padding:9px 18px;font-weight:600;margin-top:10px}
+.copy{border-top:1px solid rgba(255,255,255,.08);margin-top:50px;padding:20px 0;display:flex;justify-content:space-between;gap:16px;font-size:13px;color:#7D8FA4}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s,transform .8s}
+.rv.in{opacity:1;transform:none}
+
+/* responsive */
+@media(max-width:1180px){
+ nav a{padding:8px 9px;font-size:14px}
+ .groups{grid-template-columns:repeat(5,1fr)}
+ .grp .ring{width:108px;height:108px}
+}
+@media(max-width:1020px){
+ nav,.apply{display:none}
+ .burger{display:flex}
+ .navband{background:none;padding:0}.navband:after{display:none}
+ .util .l a:nth-child(n+3){display:none}
+ .slide{grid-template-columns:1fr}
+ .slide .ph{position:absolute;inset:0}
+ .slide .ph:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,29,51,.15),rgba(10,29,51,.9))}
+ .slide .tx{position:relative;z-index:2;justify-content:flex-end;padding:30px}
+ .slide h1,.slide h2{color:#fff}.slide p{color:#DCE5EF}
+ .slide h1 em,.slide h2 em{background:none;color:var(--li)}
+ .slide .ph .chip{display:none}
+ .slide .btn.ol{border-color:#fff;color:#fff}
+ .about,.agrid,.ngrid,.rfeat,.pp.on{grid-template-columns:1fr}
+ .aph{margin:10px 18px 30px}
+ .clist,.fac{grid-template-columns:1fr 1fr}
+ .sch,.alum{grid-template-columns:1fr}
+ .groups{grid-template-columns:repeat(3,1fr);row-gap:28px}
+ .rfeat .im{min-height:260px}
+ .fgrid{grid-template-columns:1fr 1fr}
+ .dl .wrap{grid-template-columns:1fr 1fr}
+ .dl .c:nth-child(3){border-left:0;padding-left:0}
+ .dl .c{border-top:1px solid rgba(255,255,255,.1)}
+ .dl .c:nth-child(-n+2){border-top:0}
+ .filt{grid-template-columns:1fr 1fr}
+ .filt .q{grid-column:span 2}
+}
+@media(max-width:640px){
+ .wrap{padding-left:18px;padding-right:18px}
+ .util .l{display:none}.srch input{width:130px}
+ .util .wrap{justify-content:flex-end}
+ .hd{height:70px}
+ .logo{padding-right:0}
+ .logo svg{width:40px;height:40px}
+ .logo b{font-size:16px}.logo small{font-size:10px;letter-spacing:.04em}
+ .hero{padding:26px 0 20px}
+ .frame{padding:6px;border-radius:22px}
+ .frame:before{inset:-6px 6px 6px -6px;border-radius:24px}
+ .slides{height:500px;border-radius:16px}
+ .slide .tx{padding:24px 22px}
+ .slide h1,.slide h2{font-size:28px}
+ .slide p{font-size:15px}
+ .cta .btn{padding:11px 18px;font-size:14.5px}
+ .arw{width:38px;height:38px;top:auto;bottom:-50px;transform:none}
+ .arw.p{left:0}.arw.n{right:0}
+ .dots{margin-top:28px}
+ .dl .c{padding:16px 12px 16px 0}
+ .dl b{font-size:16px}.dl .cd b{font-size:24px}
+ .pad{padding:68px 0}
+ .sh{flex-wrap:wrap;gap:12px;margin-bottom:30px}
+ .pill{font-size:21px;padding:5px 18px}
+ .sh .ln{display:none}
+ .sh .more{margin-left:auto}
+ .lead{margin-top:-8px;font-size:15.5px}
+ .dbox{padding:28px 22px}
+ .dbox h2{font-size:25px}
+ .stat{left:-10px;top:14px;padding:10px 14px}.stat b{font-size:24px}
+ .aph .a2{right:-10px;bottom:-24px}
+ .nums{grid-template-columns:1fr 1fr;margin-top:56px}
+ .nums div:nth-child(3){border-left:0;padding-left:0}
+ .nums b{font-size:32px}
+ .pp .m,.pp .side{padding:26px 22px}
+ .pp h3{font-size:23px}
+ .kv{grid-template-columns:1fr 1fr}
+ .ptabs button{padding:8px 14px;font-size:14px}
+ .filt{grid-template-columns:1fr;padding:16px}
+ .filt .q{grid-column:auto}
+ .clist,.fac,.ncards{grid-template-columns:1fr}
+ .nc.wide{grid-column:auto}.nc.wide .im{aspect-ratio:16/10}
+ .nc .im{display:flex;flex-direction:column;aspect-ratio:auto}.nc .im img{aspect-ratio:16/10;height:auto}.nc .ttl{position:static}.nc.wide .ttl{font-size:16.5px;padding:12px 16px}
+ .groups{grid-template-columns:1fr 1fr}
+ .grp .ring{width:96px;height:96px}.grp .ring svg{width:36px;height:36px}
+ .grp b{font-size:15px}
+ .rfeat .bd{padding:26px 22px}
+ .rfeat h3{font-size:22px}
+ .form{padding:24px 18px}
+ .fr{grid-template-columns:1fr;gap:0}
+ .fgrid{grid-template-columns:1fr}
+ .copy{flex-direction:column}
+ .logos{gap:12px 26px}.logos span{font-size:16.5px}
+ .q1.big p{font-size:17px}
+}
+</style>
+</head>
+<body>
+<div class="demo">เว็บไซต์ตัวอย่างโดย <b>ทีม SBL</b> · ข้อมูลสมมติ</div>
+
+<div class="util">
+ <div class="wrap">
+  <div class="l">
+   <a href="#admission">ระบบรับสมัครออนไลน์</a>
+   <a href="#news">ปฏิทินการศึกษา 2570</a>
+   <a href="#contact">อีเมลนักศึกษา</a>
+   <a href="#contact">ห้องสมุดวิศวกรรม</a>
+  </div>
+  <div class="r">
+   <form class="srch" onsubmit="event.preventDefault();goSearch(this.q.value)">
+    <input name="q" placeholder="ค้นหารายวิชา" aria-label="ค้นหา">
+    <button aria-label="ค้นหา" style="color:#B9C6D6;display:flex"><svg class="i" viewBox="0 0 24 24" style="width:15px;height:15px"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+   </form>
+   <div class="lang"><span class="on">TH</span><span>EN</span></div>
+  </div>
+ </div>
+</div>
+
+<header id="hd">
+ <div class="wrap hd">
+  <a class="logo" href="#top" aria-label="หน้าแรก">
+   <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3 42 13.5v21L24 45 6 34.5v-21Z" fill="#0E2A47"/><path d="M24 8.5 37.5 16.3v15.4L24 39.5 10.5 31.7V16.3Z" fill="none" stroke="#C9E04A" stroke-width="1.6"/><path d="M11 25h7l2.5-6 4 12 3-9 2 3H37" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+   <span><b>วิศวกรรมชีวการแพทย์</b><small>Lansak University · Graduate School</small></span>
+  </a>
+  <div class="navband">
+   <nav aria-label="เมนูหลัก"><ul>
+    <li><a href="#about" class="on">เกี่ยวกับหลักสูตร</a></li>
+    <li><a href="#programs">หลักสูตร</a></li>
+    <li><a href="#courses">รายวิชา</a></li>
+    <li><a href="#research">งานวิจัย</a></li>
+    <li><a href="#faculty">อาจารย์</a></li>
+    <li><a href="#news">ข่าว/สัมมนา</a></li>
+    <li><a href="#scholar">ทุน</a></li>
+   </ul></nav>
+   <a href="#admission" class="apply">สมัครเรียน</a>
+   <button class="burger" aria-label="เปิดเมนู" onclick="dr(1)"><span></span></button>
+  </div>
+ </div>
+</header>
+
+<div class="drawer" id="drawer" onclick="if(event.target===this)dr(0)">
+ <div class="pn">
+  <button class="x" onclick="dr(0)" aria-label="ปิดเมนู">&times;</button>
+  <a href="#about" onclick="dr(0)">เกี่ยวกับหลักสูตร</a>
+  <a href="#programs" onclick="dr(0)">หลักสูตร ป.โท / ป.เอก</a>
+  <a href="#courses" onclick="dr(0)">ค้นหารายวิชา</a>
+  <a href="#research" onclick="dr(0)">กลุ่มวิจัย</a>
+  <a href="#faculty" onclick="dr(0)">คณาจารย์</a>
+  <a href="#news" onclick="dr(0)">ข่าวและสัมมนา</a>
+  <a href="#scholar" onclick="dr(0)">ทุนการศึกษา</a>
+  <a href="#admission" onclick="dr(0)" class="btn co" style="justify-content:center;margin-top:18px;border:0">สมัคร / สอบถาม</a>
+ </div>
+</div>
+
+<main id="top">
+<!-- HERO: announcement carousel -->
+<section class="hero" aria-label="ประกาศ">
+ <div class="wrap">
+  <div class="frame">
+   <button class="arw p" aria-label="สไลด์ก่อนหน้า" onclick="go(-1)"><svg class="i" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button>
+   <button class="arw n" aria-label="สไลด์ถัดไป" onclick="go(1)"><svg class="i" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button>
+   <div class="slides" id="slides">
+    <div class="slide on">
+     <div class="tx">
+      <span class="tag"><i></i>เปิดรับสมัคร ภาคการศึกษาที่ 1/2570</span>
+      <h1>ปริญญาโท–เอก <em>วิศวกรรมชีวการแพทย์</em> สร้างเครื่องมือที่หมอใช้ได้จริง</h1>
+      <p>รอบที่ 1 สมัครออนไลน์ 4 ม.ค. – 15 มี.ค. 2570 รับ ป.โท 24 คน ป.เอก 8 คน ทำวิทยานิพนธ์ร่วมกับโรงพยาบาลคู่ความร่วมมือ 6 แห่ง</p>
+      <div class="cta"><a href="#admission" class="btn co">สมัคร / สอบถาม</a><a href="#programs" class="btn ol">ดูโครงสร้างหลักสูตร</a></div>
+     </div>
+     <div class="ph"><!-- pexels 6754850 --><img src="img/hero-bench.jpg" alt="นักศึกษาวิศวกรรมกำลังต่อวงจรที่โต๊ะทดลอง"><div class="chip"><b>32</b>ที่นั่ง รอบที่ 1</div></div>
+    </div>
+    <div class="slide">
+     <div class="tx">
+      <span class="tag"><i></i>BME Open House 2570</span>
+      <h2>เปิดแล็บให้เข้าชม <em>เสาร์ 23 ม.ค. 2570</em></h2>
+      <p>09:00–15:00 น. อาคารวิศวกรรม 4 ชั้น 6 ทดลองใช้เครื่องวัดคลื่นไฟฟ้ากล้ามเนื้อ ดูแขนกลที่นักศึกษาพิมพ์ 3 มิติ และคุยหัวข้อวิทยานิพนธ์กับอาจารย์ตัวจริง</p>
+      <div class="cta"><a href="#news" class="btn nv">ลงทะเบียนเข้าชม</a><a href="#research" class="btn ol">ดูกลุ่มวิจัย</a></div>
+     </div>
+     <div class="ph"><!-- pexels 3912959 --><img src="img/rehab-fit.jpg" alt="การทดลองสวมแขนเทียมในห้องปฏิบัติการ"><div class="chip"><b>5</b>ห้องปฏิบัติการเปิดให้ชม</div></div>
+    </div>
+    <div class="slide">
+     <div class="tx">
+      <span class="tag"><i></i>ทุนผู้ช่วยวิจัย ปี 2570</span>
+      <h2>ทุนเต็มจำนวน <em>12 ทุน</em> ค่าเล่าเรียน + เงินเดือน</h2>
+      <p>ผู้ช่วยวิจัย ป.โท 12,000 บาท/เดือน ป.เอก 18,000 บาท/เดือน ตลอดหลักสูตร ยื่นพร้อมใบสมัครรอบที่ 1 ได้เลย</p>
+      <div class="cta"><a href="#scholar" class="btn li">ดูเงื่อนไขทุน</a><a href="#admission" class="btn ol">ถามเรื่องทุน</a></div>
+     </div>
+     <div class="ph"><!-- pexels 4031524 --><img src="img/lab-team.jpg" alt="นักวิจัยสองคนคุยผลการทดลองในห้องแล็บ"><div class="chip"><b>18,000</b>บาท/เดือน สำหรับ ป.เอก</div></div>
+    </div>
+   </div>
+  </div>
+  <div class="dots" id="dots"></div>
+ </div>
+</section>
+
+<div class="dl">
+ <div class="wrap">
+  <div class="c cd"><small>ปิดรับสมัครรอบที่ 1 อีก</small><b id="cdn">—</b></div>
+  <div class="c"><small>สอบสัมภาษณ์</small><b>ส. 3 เม.ย. 2570</b></div>
+  <div class="c"><small>ประกาศผล</small><b>อ. 20 เม.ย. 2570</b></div>
+  <div class="c"><small>เปิดภาคการศึกษา</small><b>จ. 9 ส.ค. 2570</b></div>
+ </div>
+</div>
+
+<!-- ABOUT -->
+<section class="pad" id="about">
+ <div class="wrap">
+  <div class="about">
+   <div class="dbox rv">
+    <span class="eb">About the program</span>
+    <h2>วิศวกรที่คุยภาษาเดียวกับแพทย์</h2>
+    <p>หลักสูตรวิศวกรรมชีวการแพทย์ บัณฑิตวิทยาลัย มหาวิทยาลัยลานสัก เปิดสอนตั้งแต่ปี 2556 รับผู้จบวิศวกรรมศาสตร์ วิทยาศาสตร์ เทคนิคการแพทย์ กายภาพบำบัด และสาขาใกล้เคียง</p>
+    <p>นักศึกษาทุกคนต้องลงพื้นที่โรงพยาบาลอย่างน้อย 120 ชั่วโมง ก่อนเลือกหัวข้อวิทยานิพนธ์ เพื่อให้โจทย์มาจากปัญหาจริงของผู้ป่วยและบุคลากร ไม่ใช่จากตำราอย่างเดียว</p>
+    <ul>
+     <li><svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>เรียนเฉพาะเย็นวันธรรมดาและวันเสาร์ได้ (ภาคพิเศษ)</li>
+     <li><svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>ห้องปฏิบัติการ 5 ห้อง เปิดให้นักศึกษาใช้ 7:00–22:00 น.</li>
+     <li><svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>ตีพิมพ์ผลงานกับอาจารย์ที่ปรึกษา เฉลี่ย 2.4 บทความต่อคน</li>
+    </ul>
+   </div>
+   <div class="aph rv">
+    <!-- pexels 4031321 --><img class="a1" src="img/lab-micro.jpg" alt="นักศึกษาส่องกล้องจุลทรรศน์ในห้องปฏิบัติการ">
+    <!-- pexels 31137459 --><img class="a2" src="img/printer.jpg" alt="เครื่องพิมพ์สามมิติในห้อง Makerspace">
+    <div class="stat"><b>94%</b>ได้งานหรือเรียนต่อ<br>ภายใน 6 เดือน</div>
+   </div>
+  </div>
+  <div class="nums rv">
+   <div><b data-n="412">0</b><span>มหาบัณฑิตและดุษฎีบัณฑิต</span></div>
+   <div><b data-n="21">0</b><span>อาจารย์ประจำหลักสูตร</span></div>
+   <div><b data-n="6">0</b><span>โรงพยาบาลคู่ความร่วมมือ</span></div>
+   <div><b data-n="38">0</b><span>สิทธิบัตร/อนุสิทธิบัตร</span></div>
+  </div>
+ </div>
+</section>
+
+<!-- PROGRAMS -->
+<section class="pad prog" id="programs">
+ <div class="wrap">
+  <div class="sh"><span class="pill">หลักสูตรที่เปิดสอน</span><span class="ln"></span><a class="more" href="#admission">ขอเล่มหลักสูตร (PDF)</a></div>
+  <div class="ptabs" role="tablist">
+   <button class="on" data-p="0">ป.โท ภาคปกติ</button>
+   <button data-p="1">ป.โท ภาคพิเศษ</button>
+   <button data-p="2">ป.เอก</button>
+  </div>
+
+  <div class="pp on">
+   <div class="m">
+    <span class="deg">M.Eng. · วศ.ม.</span>
+    <h3>วิศวกรรมศาสตรมหาบัณฑิต สาขาวิศวกรรมชีวการแพทย์</h3>
+    <div class="en">Master of Engineering in Biomedical Engineering · เรียนวันจันทร์–ศุกร์</div>
+    <div class="kv"><div><small>ระยะเวลา</small><b>2 ปี</b></div><div><small>หน่วยกิต</small><b>36</b></div><div><small>ค่าเล่าเรียน</small><b>32,000/ภาค</b></div></div>
+    <h4>คุณสมบัติผู้สมัคร</h4>
+    <ul><li>ปริญญาตรีวิศวกรรมศาสตร์ วิทยาศาสตร์ หรือวิทยาศาสตร์สุขภาพ GPAX ไม่ต่ำกว่า 2.50</li><li>คะแนนภาษาอังกฤษ TOEIC 500 / IELTS 5.0 หรือสอบของมหาวิทยาลัย</li><li>ผู้จบสายสุขภาพเรียนปรับพื้นฐานคณิตศาสตร์-วงจร 1 ภาคฤดูร้อน (ไม่นับหน่วยกิต)</li></ul>
+   </div>
+   <div class="side">
+    <!-- pexels 4031688 --><img src="img/lab-pair.jpg" alt="">
+    <h4 style="color:#fff;margin:0 0 6px">แผนการเรียน</h4>
+    <div class="plan"><b>แผน ก1 <span>วิจัยล้วน</span></b><p>วิทยานิพนธ์ 36 หน่วยกิต เหมาะกับผู้ได้ทุนผู้ช่วยวิจัย</p></div>
+    <div class="plan"><b>แผน ก2 <span>นิยมที่สุด</span></b><p>รายวิชา 24 + วิทยานิพนธ์ 12 หน่วยกิต ตีพิมพ์ในที่ประชุมวิชาการ 1 เรื่อง</p></div>
+    <div class="plan"><b>ตลอดหลักสูตร <span>≈ 128,000 บาท</span></b><p>รวมค่าแล็บและประกันอุบัติเหตุแล้ว ผ่อนชำระได้ 2 งวดต่อภาค</p></div>
+    <a href="#admission" class="btn li">สมัคร ป.โท ภาคปกติ</a>
+   </div>
+  </div>
+
+  <div class="pp">
+   <div class="m">
+    <span class="deg">M.Eng. (Weekend) · วศ.ม. ภาคพิเศษ</span>
+    <h3>ป.โท ภาคพิเศษ สำหรับคนทำงานในโรงพยาบาลและบริษัทเครื่องมือแพทย์</h3>
+    <div class="en">เรียน อ./พฤ. 18:00–21:00 น. และวันเสาร์ 09:00–16:00 น.</div>
+    <div class="kv"><div><small>ระยะเวลา</small><b>2 ปี</b></div><div><small>หน่วยกิต</small><b>36</b></div><div><small>ค่าเล่าเรียน</small><b>55,000/ภาค</b></div></div>
+    <h4>เหมาะกับ</h4>
+    <ul><li>วิศวกรชีวการแพทย์ในโรงพยาบาลที่ดูแลเครื่องมือแพทย์และต้องการขึ้นตำแหน่งหัวหน้า</li><li>ฝ่ายขาย ฝ่ายเทคนิค และฝ่ายขึ้นทะเบียน อย. ของบริษัทเครื่องมือแพทย์</li><li>ทำค้นคว้าอิสระ (แผน ข) จากปัญหาในที่ทำงานของตัวเองได้</li></ul>
+   </div>
+   <div class="side">
+    <!-- pexels 8460088 --><img src="img/ecg.jpg" alt="">
+    <h4 style="color:#fff;margin:0 0 6px">แผนการเรียน</h4>
+    <div class="plan"><b>แผน ก2 <span>วิทยานิพนธ์</span></b><p>รายวิชา 24 + วิทยานิพนธ์ 12 หน่วยกิต</p></div>
+    <div class="plan"><b>แผน ข <span>ค้นคว้าอิสระ</span></b><p>รายวิชา 30 + ค้นคว้าอิสระ 6 หน่วยกิต สอบประมวลความรู้</p></div>
+    <div class="plan"><b>ตลอดหลักสูตร <span>≈ 220,000 บาท</span></b><p>ออกใบเสร็จในนามบริษัทได้ สำหรับองค์กรที่ส่งพนักงานมาเรียน</p></div>
+    <a href="#admission" class="btn li">สมัคร ป.โท ภาคพิเศษ</a>
+   </div>
+  </div>
+
+  <div class="pp">
+   <div class="m">
+    <span class="deg">Ph.D. · ปร.ด.</span>
+    <h3>ปรัชญาดุษฎีบัณฑิต สาขาวิศวกรรมชีวการแพทย์</h3>
+    <div class="en">Doctor of Philosophy in Biomedical Engineering · รับทั้งผู้จบ ป.ตรีเกียรตินิยม และ ป.โท</div>
+    <div class="kv"><div><small>ระยะเวลา</small><b>3–5 ปี</b></div><div><small>หน่วยกิต</small><b>48–72</b></div><div><small>ค่าเล่าเรียน</small><b>45,000/ภาค</b></div></div>
+    <h4>เงื่อนไขสำเร็จการศึกษา</h4>
+    <ul><li>ตีพิมพ์วารสารนานาชาติฐาน Scopus Q1–Q2 อย่างน้อย 1 เรื่อง</li><li>สอบวัดคุณสมบัติ (QE) ภายในปีที่ 2</li><li>ไปทำวิจัยต่างประเทศ 3–6 เดือน กับมหาวิทยาลัยเครือข่าย (มีทุนสนับสนุน)</li></ul>
+   </div>
+   <div class="side">
+    <!-- pexels 8442106 --><img src="img/cleanroom.jpg" alt="">
+    <h4 style="color:#fff;margin:0 0 6px">แบบการศึกษา</h4>
+    <div class="plan"><b>แบบ 1.1 <span>จบ ป.โท</span></b><p>วิทยานิพนธ์ 48 หน่วยกิต ระยะเวลา 3 ปี</p></div>
+    <div class="plan"><b>แบบ 2.1 <span>จบ ป.โท</span></b><p>รายวิชา 12 + วิทยานิพนธ์ 36 หน่วยกิต</p></div>
+    <div class="plan"><b>แบบ 2.2 <span>จบ ป.ตรี</span></b><p>รายวิชา 24 + วิทยานิพนธ์ 48 หน่วยกิต ระยะเวลา 5 ปี</p></div>
+    <a href="#admission" class="btn li">สมัคร ป.เอก</a>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- COURSES -->
+<section class="pad" id="courses">
+ <div class="wrap">
+  <div class="sh"><span class="pill">ค้นหารายวิชา</span><span class="ln"></span><a class="more" href="#admission">ตารางสอนภาค 1/2570</a></div>
+  <p class="lead">รายวิชาที่เปิดสอนในปีการศึกษา 2570 กรองตามระดับ กลุ่มวิชา และภาคเรียน หรือพิมพ์รหัสวิชา/ชื่ออาจารย์</p>
+  <div class="filt">
+   <div class="q"><label for="fq">ค้นหา</label><input id="fq" placeholder="เช่น สัญญาณ, BME 60, ณัฐธิดา"></div>
+   <div><label for="fl">ระดับ</label><select id="fl"><option value="">ทุกระดับ</option><option value="โท">ปริญญาโท</option><option value="เอก">ปริญญาเอก</option></select></div>
+   <div><label for="fg">กลุ่มวิชา</label><select id="fg"><option value="">ทุกกลุ่ม</option><option>บังคับ</option><option>สัญญาณชีวภาพ</option><option>ภาพทางการแพทย์</option><option>ชีววัสดุ</option><option>วิศวกรรมฟื้นฟู</option><option>เครื่องมือแพทย์</option></select></div>
+   <div><label for="fs">ภาคเรียน</label><select id="fs"><option value="">ทุกภาค</option><option value="1">ภาค 1</option><option value="2">ภาค 2</option></select></div>
+  </div>
+  <div class="cnt">พบ <b id="cc">0</b> รายวิชา</div>
+  <div class="clist" id="clist"></div>
+  <div style="text-align:center;margin-top:20px"><button class="btn ol" id="cmore" style="display:none" onclick="cAll=1;renderC()">แสดงทั้งหมด</button></div>
+  <div class="empty" id="empty">ไม่พบรายวิชาที่ตรงกับเงื่อนไข ลองล้างตัวกรองหรือพิมพ์คำอื่น</div>
+ </div>
+</section>
+
+<!-- RESEARCH -->
+<section class="pad res" id="research">
+ <div class="wrap">
+  <div class="sh"><span class="pill">กลุ่มวิจัย</span><span class="ln"></span></div>
+  <p class="lead">5 กลุ่มวิจัย 5 ห้องปฏิบัติการ เลือกกลุ่มเพื่อดูโครงการที่กำลังรับนักศึกษาในปี 2570</p>
+  <div class="groups" id="groups"></div>
+  <div class="rfeat rv">
+   <div class="im"><img id="rimg" src="img/biosignal.jpg" alt=""><!-- pexels 10699355 / 8442640 / 4031321 / 6153356 / 8460088 (สลับตามกลุ่ม) --></div>
+   <div class="bd">
+    <span class="eb" id="rlab" style="color:var(--li)"></span>
+    <h3 id="rt"></h3>
+    <p id="rd"></p>
+    <ul class="proj" id="rp"></ul>
+    <div class="rmeta" id="rm"></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- FACULTY -->
+<section class="pad" id="faculty">
+ <div class="wrap">
+  <div class="sh"><span class="pill">คณาจารย์</span><span class="ln"></span><a class="more" href="#contact">ทั้งหมด 21 ท่าน</a></div>
+  <div class="fac">
+   <div class="fm big rv"><span class="av l">กว</span><div><div class="ro" style="color:var(--li)">ประธานหลักสูตร</div><b>รศ.ดร.กิตติพงษ์ วงศ์ทองดี</b><p>สัญญาณไฟฟ้ากล้ามเนื้อ (EMG) และระบบควบคุมกายอุปกรณ์ · รับ ป.เอก 2 คน ปี 2570</p></div></div>
+   <div class="fm rv"><span class="av c">ณธ</span><div><div class="ro">ภาพทางการแพทย์และ AI</div><b>ผศ.ดร.ณัฐธิดา แก้วประเสริฐ</b><p>Deep learning สำหรับภาพอัลตราซาวด์และ X-ray ทรวงอก</p></div></div>
+   <div class="fm rv"><span class="av">สภ</span><div><div class="ro">ชีววัสดุ</div><b>ศ.ดร.สมเกียรติ ภูมิพันธ์</b><p>วัสดุทดแทนกระดูกจากเปลือกหอยและไฮดรอกซีอะพาไทต์</p></div></div>
+   <div class="fm rv"><span class="av s">ชอ</span><div><div class="ro">วิศวกรรมฟื้นฟู</div><b>ผศ.ดร.ชลธิชา อินทรสุข</b><p>ชีวกลศาสตร์การเดิน อุปกรณ์ช่วยเดินสำหรับผู้สูงอายุ</p></div></div>
+   <div class="fm rv"><span class="av l">ภศ</span><div><div class="ro">เครื่องมือแพทย์</div><b>อ.ดร.ภาคิน ศรีวิไล</b><p>มาตรฐาน ISO 13485 / IEC 60601 การขึ้นทะเบียน อย.</p></div></div>
+   <div class="fm rv"><span class="av c">วธ</span><div><div class="ro">วิศวกรรมเนื้อเยื่อ</div><b>รศ.ดร.วรรณา ธนากร</b><p>โครงร่างเลี้ยงเซลล์พิมพ์ 3 มิติ แผลเบาหวาน</p></div></div>
+   <div class="fm rv"><span class="av">ธส</span><div><div class="ro">อุปกรณ์สวมใส่</div><b>ผศ.ดร.ธีรวัฒน์ แสงจันทร์</b><p>เซนเซอร์ยืดหยุ่น วัดชีพจรและออกซิเจนต่อเนื่อง</p></div></div>
+   <div class="fm rv"><span class="av s">ปม</span><div><div class="ro">ข้อมูลทางคลินิก</div><b>อ.ดร.ปิยะนุช มณีรัตน์</b><p>สถิติและการออกแบบงานวิจัยทางคลินิกสำหรับวิศวกร</p></div></div>
+  </div>
+ </div>
+</section>
+
+<!-- NEWS + SEMINARS -->
+<section class="pad news" id="news">
+ <div class="wrap">
+  <div class="sh"><span class="pill">ข่าวและสัมมนา</span><span class="ln"></span><a class="more" href="#news">ข่าวทั้งหมด</a></div>
+  <div class="ngrid">
+   <div class="ncards">
+    <article class="nc wide rv">
+     <div class="im"><!-- pexels 6153356 --><img src="img/prosthetic.jpg" alt="แขนเทียมแบบกลไกที่ใช้ในงานวิจัย"><div class="ttl">ทีมนักศึกษา ป.โท คว้ารางวัลที่ 1 ประกวดนวัตกรรมกายอุปกรณ์ระดับประเทศ จากมือเทียมต้นทุน 9,800 บาท</div></div>
+     <div class="ft"><span>8 ม.ค. 2570 · รางวัล</span><a href="#news">อ่านต่อ</a></div>
+    </article>
+    <article class="nc rv">
+     <div class="im"><!-- pexels 8442640 --><img src="img/corridor.jpg" alt="นักวิจัยเดินจดบันทึกในอาคารปฏิบัติการ"><div class="ttl">ลงนามความร่วมมือ รพ.ศูนย์ลานสัก ใช้ข้อมูลภาพอัลตราซาวด์เพื่องานวิจัย</div></div>
+     <div class="ft"><span>15 ม.ค. 2570</span><a href="#news">อ่านต่อ</a></div>
+    </article>
+    <article class="nc rv">
+     <div class="im"><!-- pexels 8533094 --><img src="img/night-lab.jpg" alt="นักศึกษาสองคนทำการทดลองในห้องแล็บ"><div class="ttl">ประกาศรายชื่อผู้ได้ทุนผู้ช่วยวิจัย รอบพิเศษ ภาค 2/2569</div></div>
+     <div class="ft"><span>2 ม.ค. 2570</span><a href="#news">อ่านต่อ</a></div>
+    </article>
+   </div>
+   <aside class="sem rv">
+    <h3><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>สัมมนาและกิจกรรม</h3>
+    <p>เปิดให้บุคคลภายนอกเข้าฟังฟรี กดสำรองที่นั่งได้ทันที</p>
+    <div class="ev"><div class="d"><b>23</b><small>ม.ค. 70</small></div><div><span class="k">Open House</span><h4>BME Open House 2570 เปิดห้องปฏิบัติการทั้ง 5 ห้อง</h4><p>09:00–15:00 · อาคารวิศวกรรม 4 ชั้น 6 · รับ 120 คน</p><button onclick="rsv(this)">สำรองที่นั่ง</button></div></div>
+    <div class="ev"><div class="d"><b>12</b><small>ก.พ. 70</small></div><div><span class="k">Seminar #41</span><h4>AI อ่านภาพอัลตราซาวด์ตับ: จากแล็บสู่ห้องตรวจจริง</h4><p>13:30–15:30 · ห้อง EN4-601 และ Zoom</p><button onclick="rsv(this)">สำรองที่นั่ง</button></div></div>
+    <div class="ev"><div class="d"><b>6</b><small>มี.ค. 70</small></div><div><span class="k">Workshop</span><h4>ออกแบบอุปกรณ์การแพทย์ให้ผ่านมาตรฐาน IEC 60601 ใน 1 วัน</h4><p>09:00–16:00 · ค่าลงทะเบียน 1,500 บาท · รับ 40 คน</p><button onclick="rsv(this)">สำรองที่นั่ง</button></div></div>
+    <div class="ev"><div class="d"><b>24</b><small>เม.ย. 70</small></div><div><span class="k">Thesis Day</span><h4>นำเสนอความก้าวหน้าวิทยานิพนธ์ ป.เอก ประจำปี</h4><p>08:30–17:00 · หอประชุมคณะวิศวกรรมศาสตร์</p><button onclick="rsv(this)">สำรองที่นั่ง</button></div></div>
+   </aside>
+  </div>
+ </div>
+</section>
+
+<!-- SCHOLARSHIPS -->
+<section class="pad" id="scholar">
+ <div class="wrap">
+  <div class="sh"><span class="pill">ทุนการศึกษา</span><span class="ln"></span></div>
+  <p class="lead">ปีการศึกษา 2570 มีทุนรวม 31 ทุน ยื่นขอได้พร้อมใบสมัคร ไม่ต้องสมัครแยก</p>
+  <div class="sch">
+   <div class="sc rv"><span class="pct">50</span><span class="q">10 ทุน</span><div class="am">50% <small>ของค่าเล่าเรียน</small></div><h3>ทุนเรียนดี</h3><ul><li><svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>GPAX ป.ตรี 3.25 ขึ้นไป</li><li><svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>ต่อทุนทุกภาค ถ้าเกรดเฉลี่ยไม่ต่ำกว่า 3.50</li><li><svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>ใช้ได้ทั้ง ป.โท ภาคปกติ และ ป.เอก</li></ul></div>
+   <div class="sc hi rv"><span class="pct">RA</span><span class="q">12 ทุน · ยอดนิยม</span><div class="am">12,000–18,000 <small>บาท/เดือน</small></div><h3>ทุนผู้ช่วยวิจัย (RA)</h3><ul><li><svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>ยกเว้นค่าเล่าเรียนเต็มจำนวน</li><li><svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>ทำงานในโครงการวิจัยของอาจารย์ 20 ชม./สัปดาห์</li><li><svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>ค่าเดินทางไปนำเสนอผลงานต่างประเทศ 1 ครั้ง</li></ul></div>
+   <div class="sc rv"><span class="pct">TA</span><span class="q">9 ทุน</span><div class="am">8,000 <small>บาท/เดือน</small></div><h3>ทุนผู้ช่วยสอน (TA)</h3><ul><li><svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>ช่วยสอนปฏิบัติการวิชาป.ตรี 2 วิชา/ภาค</li><li><svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>ลดค่าเล่าเรียน 30%</li><li><svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>เหมาะกับคนที่อยากเป็นอาจารย์</li></ul></div>
+  </div>
+ </div>
+</section>
+
+<!-- ADMISSION -->
+<section class="pad adm" id="admission">
+ <div class="wrap">
+  <div class="sh"><span class="pill">สมัครเรียน / สอบถาม</span><span class="ln"></span></div>
+  <div class="agrid">
+   <div class="rv">
+    <ol class="tl">
+     <li class="now"><small>4 ม.ค. – 15 มี.ค. 2570</small><b>สมัครออนไลน์ รอบที่ 1</b><p>ค่าสมัคร 800 บาท ชำระผ่านพร้อมเพย์หรือบัตรเครดิต</p></li>
+     <li><small>23 มี.ค. 2570</small><b>ประกาศรายชื่อผู้มีสิทธิ์สัมภาษณ์</b><p>แจ้งทางอีเมลและ LINE OA ของหลักสูตร</p></li>
+     <li><small>ส. 3 เม.ย. 2570</small><b>สอบสัมภาษณ์ + นำเสนอแนวคิดวิจัย 10 นาที</b><p>สัมภาษณ์ออนไลน์ได้สำหรับผู้อยู่ต่างจังหวัด</p></li>
+     <li><small>20 เม.ย. 2570</small><b>ประกาศผล และยืนยันสิทธิ์</b><p>รอบที่ 2 เปิดรับ 1 เม.ย. – 31 พ.ค. 2570 (ถ้ามีที่ว่าง)</p></li>
+     <li><small>9 ส.ค. 2570</small><b>เปิดภาคการศึกษาที่ 1/2570</b><p>ปฐมนิเทศ 6 ส.ค. 2570</p></li>
+    </ol>
+    <div class="docs">
+     <h4>เอกสารที่ต้องใช้</h4>
+     <ol><li>ใบแสดงผลการเรียน (Transcript) ฉบับภาษาอังกฤษ</li><li>ผลสอบภาษาอังกฤษ (ถ้ามี ส่งภายหลังได้)</li><li>แนวคิดงานวิจัย 1–2 หน้า</li><li>หนังสือรับรอง 2 ฉบับ (ป.เอก)</li></ol>
+    </div>
+   </div>
+   <div class="form rv" id="formbox">
+    <div id="fwrap">
+     <div class="seg"><button class="on" data-m="q" type="button">สอบถามข้อมูล</button><button data-m="a" type="button">ขอเริ่มสมัคร</button></div>
+     <h3 id="ft">สอบถามเจ้าหน้าที่หลักสูตร</h3>
+     <p id="fp">ตอบกลับภายใน 1 วันทำการ ทางโทรศัพท์หรืออีเมล</p>
+     <form id="frm" novalidate>
+      <div class="fr"><div class="fg"><label>ชื่อ–นามสกุล</label><input name="name" required></div><div class="fg"><label>เบอร์โทร</label><input name="tel" required inputmode="tel" placeholder="08x-xxx-xxxx"></div></div>
+      <div class="fr"><div class="fg"><label>อีเมล</label><input name="mail" type="email" required></div><div class="fg"><label>หลักสูตรที่สนใจ</label><select name="prog" required><option value="">เลือก</option><option>ป.โท ภาคปกติ</option><option>ป.โท ภาคพิเศษ</option><option>ป.เอก</option></select></div></div>
+      <div class="fr" id="appx" style="display:none"><div class="fg"><label>จบการศึกษาสาขา</label><input name="deg" placeholder="เช่น วศ.บ. ไฟฟ้า"></div><div class="fg"><label>GPAX</label><input name="gpa" inputmode="decimal" placeholder="3.12"></div></div>
+      <div class="fg"><label>กลุ่มวิจัยที่สนใจ (เลือกได้หลายข้อ)</label>
+       <div class="chips">
+        <label><input type="checkbox" name="g" value="สัญญาณชีวภาพ"><span>สัญญาณชีวภาพ</span></label>
+        <label><input type="checkbox" name="g" value="ภาพทางการแพทย์/AI"><span>ภาพทางการแพทย์/AI</span></label>
+        <label><input type="checkbox" name="g" value="ชีววัสดุ"><span>ชีววัสดุ</span></label>
+        <label><input type="checkbox" name="g" value="วิศวกรรมฟื้นฟู"><span>วิศวกรรมฟื้นฟู</span></label>
+        <label><input type="checkbox" name="g" value="เครื่องมือแพทย์"><span>เครื่องมือแพทย์</span></label>
+        <label><input type="checkbox" name="g" value="สนใจทุน RA"><span>สนใจทุน RA</span></label>
+       </div>
+      </div>
+      <div class="fg"><label>คำถาม</label><textarea name="msg" placeholder="เช่น จบเทคนิคการแพทย์ สมัคร ป.โท ภาคปกติได้ไหม ต้องเรียนปรับพื้นฐานอะไรบ้าง"></textarea></div>
+      <button class="btn co" type="submit">ส่งข้อมูล</button>
+      <p class="note">ตัวอย่างเท่านั้น ข้อมูลไม่ถูกส่งออกจากหน้านี้</p>
+     </form>
+    </div>
+    <div class="done" id="done">
+     <div class="ok"><svg class="i" viewBox="0 0 24 24" style="width:22px;height:22px"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>ส่งแล้ว (ตัวอย่าง)</div>
+     <p style="font-size:14px;color:var(--mu);margin-bottom:10px">ข้อความที่เจ้าหน้าที่หลักสูตรจะได้รับทาง LINE:</p>
+     <div class="line"><div class="lh"><i>LINE</i>BME Lansak · งานรับสมัคร</div><div class="bub" id="lmsg"></div><div class="tm" id="ltm"></div></div>
+     <button class="btn ol" style="margin-top:16px" onclick="resetF()">ส่งอีกครั้ง</button>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- ALUMNI -->
+<section class="pad" id="alumni">
+ <div class="wrap">
+  <div class="sh"><span class="pill">ศิษย์เก่าเล่า</span><span class="ln"></span></div>
+  <div class="alum">
+   <div class="q1 big rv"><div class="mk">“</div><p>วิทยานิพนธ์ผมคือเครื่องวัดแรงบีบมือราคาถูกสำหรับผู้ป่วยหลอดเลือดสมอง ตอนนี้ใช้จริงในหอผู้ป่วยกายภาพ 3 โรงพยาบาล อาจารย์ช่วยตั้งแต่เขียนโจทย์ยันยื่นอนุสิทธิบัตร</p><div class="who"><span class="av l">ภู</span><div><b>ภูมิ · ป.โท รุ่น 2565</b><small>วิศวกรชีวการแพทย์ โรงพยาบาลเอกชน</small></div></div></div>
+   <div class="q1 rv"><div class="mk">“</div><p>จบเทคนิคการแพทย์มา กลัวเรื่องวงจรมาก แต่มีคอร์สปรับพื้นฐานช่วงซัมเมอร์ เรียนจบภายใน 2 ปีพอดี</p><div class="who"><span class="av c">มน</span><div><b>มิ้น · ป.โท รุ่น 2566</b><small>Clinical Specialist บริษัทเครื่องมือแพทย์</small></div></div></div>
+   <div class="q1 rv"><div class="mk">“</div><p>ได้ทุน RA ตลอด 4 ปี ไปทำแล็บที่ญี่ปุ่น 5 เดือน ตีพิมพ์ Q1 สองเรื่องก่อนจบ</p><div class="who"><span class="av">ตน</span><div><b>ต้น · ป.เอก รุ่น 2564</b><small>อาจารย์มหาวิทยาลัย</small></div></div></div>
+  </div>
+  <div class="where"><span>ศิษย์เก่าทำงานที่</span><i>โรงพยาบาลรัฐ 41%</i><i>บริษัทเครื่องมือแพทย์ 27%</i><i>มหาวิทยาลัย/สถาบันวิจัย 18%</i><i>สตาร์ทอัพ HealthTech 9%</i><i>เรียนต่อ 5%</i></div>
+ </div>
+</section>
+
+<div class="part">
+ <div class="wrap">
+  <h4>โรงพยาบาลและองค์กรคู่ความร่วมมือ</h4>
+  <div class="logos">
+   <span>รพ.ศูนย์ลานสัก</span><span>Kesorn <em>Biotech</em></span><span>PULSECRAFT</span><span>ศูนย์ฟื้นฟูบ้านไร่</span><span>NaraScan <em>Imaging</em></span><span>รพ.บึงทองเวชการ</span><span>Orthoplus <em>Lab</em></span>
+  </div>
+ </div>
+</div>
+</main>
+
+<footer id="contact">
+ <div class="wrap">
+  <div class="fgrid">
+   <div>
+    <a class="logo" href="#top"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3 42 13.5v21L24 45 6 34.5v-21Z" fill="#173E66"/><path d="M24 8.5 37.5 16.3v15.4L24 39.5 10.5 31.7V16.3Z" fill="none" stroke="#C9E04A" stroke-width="1.6"/><path d="M11 25h7l2.5-6 4 12 3-9 2 3H37" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>วิศวกรรมชีวการแพทย์</b><small>Lansak University</small></span></a>
+    <p style="margin-top:16px">หลักสูตรบัณฑิตศึกษา คณะวิศวกรรมศาสตร์ มหาวิทยาลัยลานสัก ป.โท 2 หลักสูตร ป.เอก 1 หลักสูตร</p>
+    <a class="lbtn" href="#admission"><svg class="i" viewBox="0 0 24 24"><path d="M21 11.5c0 4.1-4 7.5-9 7.5-1 0-2-.1-2.9-.4L5 20l1-3.3C4.2 15.3 3 13.5 3 11.5 3 7.4 7 4 12 4s9 3.4 9 7.5Z"/></svg>แอด LINE หลักสูตร</a>
+   </div>
+   <div><h5>หลักสูตร</h5><ul><li><a href="#programs">ป.โท ภาคปกติ</a></li><li><a href="#programs">ป.โท ภาคพิเศษ</a></li><li><a href="#programs">ป.เอก</a></li><li><a href="#courses">รายวิชา</a></li><li><a href="#scholar">ทุนการศึกษา</a></li></ul></div>
+   <div><h5>นักศึกษาปัจจุบัน</h5><ul><li><a href="#news">ปฏิทินการศึกษา</a></li><li><a href="#news">แบบฟอร์มวิทยานิพนธ์</a></li><li><a href="#research">จองห้องปฏิบัติการ</a></li><li><a href="#news">ข่าวสัมมนา</a></li></ul></div>
+   <div><h5>ติดต่องานบัณฑิตศึกษา</h5>
+    <div class="ct"><svg class="i" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg>อาคารวิศวกรรม 4 ชั้น 6 ห้อง EN4-608</div>
+    <div class="ct"><svg class="i" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>08x-xxx-xxxx</div>
+    <div class="ct"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>จ.–ศ. 08:30–16:30 น. · ส. 09:00–12:00 น.</div>
+   </div>
+  </div>
+  <div class="copy"><span>© 2570 หลักสูตรวิศวกรรมชีวการแพทย์ มหาวิทยาลัยลานสัก (สถาบันสมมติ)</span><span>ตัวอย่างงานออกแบบเว็บไซต์</span></div>
+ </div>
+</footer>
+
+<script>
+// header shrink
+const hd=document.getElementById('hd');
+addEventListener('scroll',()=>hd.classList.toggle('sc',scrollY>60),{passive:true});
+function dr(o){document.getElementById('drawer').classList.toggle('op',!!o)}
+
+// hero carousel
+const sl=[...document.querySelectorAll('.slide')],dots=document.getElementById('dots');let cur=0,tmr;
+sl.forEach((_,i)=>{const b=document.createElement('button');b.setAttribute('aria-label','สไลด์ '+(i+1));b.onclick=()=>show(i);dots.appendChild(b)});
+function show(i){cur=(i+sl.length)%sl.length;sl.forEach((s,k)=>s.classList.toggle('on',k===cur));[...dots.children].forEach((d,k)=>d.classList.toggle('on',k===cur));clearInterval(tmr);tmr=setInterval(()=>show(cur+1),6500)}
+function go(d){show(cur+d)}
+show(0);
+
+// countdown to 15 Mar 2027 23:59
+(function(){const end=new Date(2027,2,15,23,59);const d=Math.ceil((end-new Date())/864e5);document.getElementById('cdn').textContent=d>0?d+' วัน':'ปิดรับแล้ว'})();
+
+// program tabs
+document.querySelectorAll('.ptabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.ptabs button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.pp').forEach((p,i)=>p.classList.toggle('on',i==b.dataset.p))});
+
+// courses
+const C=[
+['BME 6001','สรีรวิทยาสำหรับวิศวกร','3(3-0-6)','โท','บังคับ','1','อ.ดร.ปิยะนุช มณีรัตน์'],
+['BME 6012','การประมวลผลสัญญาณชีวภาพ','3(2-3-5)','โท','สัญญาณชีวภาพ','1','รศ.ดร.กิตติพงษ์ วงศ์ทองดี'],
+['BME 6014','อุปกรณ์สวมใส่และเซนเซอร์ยืดหยุ่น','3(2-3-5)','โท','สัญญาณชีวภาพ','2','ผศ.ดร.ธีรวัฒน์ แสงจันทร์'],
+['BME 6023','ชีววัสดุและการตอบสนองของเนื้อเยื่อ','3(3-0-6)','โท','ชีววัสดุ','2','ศ.ดร.สมเกียรติ ภูมิพันธ์'],
+['BME 6031','หลักการสร้างภาพทางการแพทย์','3(3-0-6)','โท','ภาพทางการแพทย์','1','ผศ.ดร.ณัฐธิดา แก้วประเสริฐ'],
+['BME 6045','วิศวกรรมฟื้นฟูและอุปกรณ์ช่วยเหลือ','3(2-3-5)','โท','วิศวกรรมฟื้นฟู','2','ผศ.ดร.ชลธิชา อินทรสุข'],
+['BME 6052','การออกแบบเครื่องมือแพทย์ตามมาตรฐาน ISO 13485','3(2-3-5)','โท','เครื่องมือแพทย์','2','อ.ดร.ภาคิน ศรีวิไล'],
+['BME 6061','การเรียนรู้ของเครื่องสำหรับข้อมูลทางการแพทย์','3(2-3-5)','โท','ภาพทางการแพทย์','2','ผศ.ดร.ณัฐธิดา แก้วประเสริฐ'],
+['BME 6073','ชีวกลศาสตร์ระบบกระดูกและกล้ามเนื้อ','3(3-0-6)','โท','วิศวกรรมฟื้นฟู','1','ผศ.ดร.ชลธิชา อินทรสุข'],
+['BME 6090','สัมมนาวิศวกรรมชีวการแพทย์','1(0-2-1)','โท','บังคับ','1','คณาจารย์หลักสูตร'],
+['BME 7011','หัวข้อขั้นสูงในวิศวกรรมเนื้อเยื่อ','3(3-0-6)','เอก','ชีววัสดุ','1','รศ.ดร.วรรณา ธนากร'],
+['BME 7020','ระเบียบวิธีวิจัยทางคลินิกสำหรับวิศวกร','3(3-0-6)','เอก','บังคับ','2','อ.ดร.ปิยะนุช มณีรัตน์'],
+['BME 7032','การแบ่งส่วนภาพทางการแพทย์ขั้นสูง','3(2-3-5)','เอก','ภาพทางการแพทย์','1','ผศ.ดร.ณัฐธิดา แก้วประเสริฐ'],
+['BME 7041','ระบบควบคุมกายอุปกรณ์ด้วยสัญญาณ EMG','3(2-3-5)','เอก','สัญญาณชีวภาพ','2','รศ.ดร.กิตติพงษ์ วงศ์ทองดี'],
+['BME 7055','การประเมินความปลอดภัยทางไฟฟ้า IEC 60601','3(2-3-5)','เอก','เครื่องมือแพทย์','1','อ.ดร.ภาคิน ศรีวิไล']];
+const fq=document.getElementById('fq'),fl=document.getElementById('fl'),fgp=document.getElementById('fg'),fs=document.getElementById('fs'),cl=document.getElementById('clist');
+const ic='<svg class="i" viewBox="0 0 24 24" style="width:14px;height:14px"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>';
+let cAll=0;
+function renderC(){const q=fq.value.trim().toLowerCase();const r=C.filter(c=>(!fl.value||c[3]===fl.value)&&(!fgp.value||c[4]===fgp.value)&&(!fs.value||c[5]===fs.value)&&(!q||c.join(' ').toLowerCase().includes(q)));
+const lim=(!cAll&&innerWidth<700&&r.length>6)?6:r.length;document.getElementById('cmore').style.display=lim<r.length?'inline-flex':'none';document.getElementById('cmore').textContent='แสดงทั้งหมด '+r.length+' รายวิชา';
+cl.innerHTML=r.slice(0,lim).map(c=>`<div class="crs"><div class="cd"><span class="code">${c[0]}</span><span class="cr">${c[2]} หน่วยกิต</span></div><h4>${c[1]}</h4><div class="tch">${ic}${c[6]}</div><div class="tg"><span class="lv">ป.${c[3]}</span><span>${c[4]}</span><span class="sm">ภาค ${c[5]}/2570</span></div></div>`).join('');
+document.getElementById('cc').textContent=r.length;document.getElementById('empty').style.display=r.length?'none':'block'}
+[fq,fl,fgp,fs].forEach(e=>e.addEventListener('input',renderC));renderC();
+function goSearch(v){fq.value=v;renderC();document.getElementById('courses').scrollIntoView({behavior:'smooth'})}
+
+// research groups
+const svg=p=>`<svg class="i" viewBox="0 0 24 24">${p}</svg>`;
+const G=[
+{n:'สัญญาณชีวภาพและอุปกรณ์สวมใส่',s:'Biosignal Lab · EN4-602',i:'<path d="M2 12h4l2-6 4 12 3-8 2 2h5"/>',img:'img/biosignal.jpg',d:'ออกแบบวงจรวัด EMG, ECG และ PPG ที่ใช้พลังงานต่ำ สำหรับติดตามผู้ป่วยที่บ้าน ทำงานร่วมกับหอผู้ป่วยอายุรกรรม รพ.ศูนย์ลานสัก',p:[['RA 2 ทุน','สายรัดข้อมือวัดภาวะหัวใจห้องบนสั่นพลิ้วแบบต่อเนื่อง 14 วัน'],['ป.โท','ปลอกแขนเซนเซอร์สำหรับฝึกกล้ามเนื้อหลังผ่าตัดไหล่']],m:[['14','บทความ ปี 2569'],['3','อนุสิทธิบัตร'],['9','นักศึกษา']]},
+{n:'ภาพทางการแพทย์และ AI',s:'Imaging & AI Lab · EN4-604',i:'<rect x="3" y="4" width="18" height="14" rx="2"/><circle cx="12" cy="11" r="3.5"/><path d="M8 21h8"/>',img:'img/corridor.jpg',d:'สร้างโมเดลตรวจหารอยโรคจากภาพอัลตราซาวด์และ X-ray ด้วยข้อมูลจริงที่ผ่านคณะกรรมการจริยธรรมแล้วกว่า 60,000 ภาพ',p:[['RA 3 ทุน','AI คัดกรองไขมันพอกตับจากอัลตราซาวด์สำหรับ รพ.ชุมชน'],['ป.เอก','แบ่งส่วนก้อนในต่อมไทรอยด์แบบ 3 มิติ']],m:[['21','บทความ ปี 2569'],['60K','ภาพในฐานข้อมูล'],['12','นักศึกษา']]},
+{n:'ชีววัสดุและวิศวกรรมเนื้อเยื่อ',s:'Biomaterials Lab · EN4-605',i:'<path d="M9 3h6M10 3v6L5 19a1.5 1.5 0 0 0 1.3 2h11.4a1.5 1.5 0 0 0 1.3-2L14 9V3"/><path d="M7.5 14h9"/>',img:'img/lab-micro.jpg',d:'พัฒนาวัสดุทดแทนกระดูกจากวัตถุดิบในประเทศ และโครงร่างเลี้ยงเซลล์พิมพ์ 3 มิติ สำหรับรักษาแผลเรื้อรัง',p:[['RA 2 ทุน','แผ่นปิดแผลไฮโดรเจลผสมสารสกัดขมิ้นชันสำหรับแผลเบาหวาน'],['ป.โท','ไฮดรอกซีอะพาไทต์จากเปลือกหอยแครง']],m:[['11','บทความ ปี 2569'],['2','สิทธิบัตร'],['7','นักศึกษา']]},
+{n:'วิศวกรรมฟื้นฟูและกายอุปกรณ์',s:'Rehab Engineering Lab · EN4-606',i:'<path d="M7 11V6.5a1.5 1.5 0 0 1 3 0V11M10 10V5a1.5 1.5 0 0 1 3 0v5M13 10V6a1.5 1.5 0 0 1 3 0v6c0 4-2.5 8-6.5 8S4 17 4 14v-2.5a1.5 1.5 0 0 1 3 0"/>',img:'img/prosthetic.jpg',d:'ออกแบบมือเทียม อุปกรณ์ช่วยเดิน และระบบวิเคราะห์การเดินราคาเข้าถึงได้ ร่วมกับศูนย์ฟื้นฟูบ้านไร่',p:[['RA 3 ทุน','มือเทียมควบคุมด้วย EMG ต้นทุนไม่เกิน 10,000 บาท'],['ป.โท','ไม้เท้าอัจฉริยะแจ้งเตือนการล้มสำหรับผู้สูงอายุ']],m:[['9','บทความ ปี 2569'],['6','อนุสิทธิบัตร'],['10','นักศึกษา']]},
+{n:'เครื่องมือแพทย์และมาตรฐาน',s:'Medical Device Lab · EN4-607',i:'<path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6Z"/><path d="m9 12 2 2 4-4"/>',img:'img/ecg.jpg',d:'ทดสอบความปลอดภัยทางไฟฟ้าตาม IEC 60601 และให้คำปรึกษาการขึ้นทะเบียน อย. แก่ผู้ผลิตเครื่องมือแพทย์ไทย',p:[['RA 2 ทุน','ระบบสอบเทียบเครื่องวัดความดันอัตโนมัติสำหรับ รพ.สต.'],['ภาคพิเศษ','คู่มือบริหารความเสี่ยง ISO 14971 สำหรับ SME']],m:[['46','งานทดสอบ/ปี'],['8','บริษัทลูกค้า'],['6','นักศึกษา']]}];
+const gw=document.getElementById('groups'),rimg=document.getElementById('rimg');
+gw.innerHTML=G.map((g,i)=>`<div class="grp" data-i="${i}" tabindex="0" role="button"><div class="ring"><span>${svg(g.i)}</span></div><b>${g.n}</b><small>${g.s.split(' · ')[0]}</small></div>`).join('');
+function selG(i){const g=G[i];[...gw.children].forEach((e,k)=>e.classList.toggle('on',k==i));rimg.style.opacity=0;setTimeout(()=>{rimg.src=g.img;rimg.alt=g.n;rimg.style.opacity=1},200);
+document.getElementById('rlab').textContent=g.s;document.getElementById('rt').textContent=g.n;document.getElementById('rd').textContent=g.d;
+document.getElementById('rp').innerHTML=g.p.map(p=>`<li><b>${p[0]}</b><span>${p[1]}</span></li>`).join('');
+document.getElementById('rm').innerHTML=g.m.map(m=>`<div><b>${m[0]}</b>${m[1]}</div>`).join('')}
+gw.querySelectorAll('.grp').forEach(e=>{e.onclick=()=>selG(e.dataset.i);e.onkeydown=k=>{if(k.key==='Enter')selG(e.dataset.i)}});selG(0);
+
+// seminar reserve
+function rsv(b){if(b.classList.contains('dn'))return;b.classList.add('dn');b.textContent='สำรองที่นั่งแล้ว (ตัวอย่าง)'}
+
+// form
+let mode='q';
+document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{mode=b.dataset.m;document.querySelectorAll('.seg button').forEach(x=>x.classList.toggle('on',x===b));
+document.getElementById('appx').style.display=mode==='a'?'grid':'none';
+document.getElementById('ft').textContent=mode==='a'?'เริ่มใบสมัครรอบที่ 1/2570':'สอบถามเจ้าหน้าที่หลักสูตร';
+document.getElementById('fp').textContent=mode==='a'?'กรอกข้อมูลเบื้องต้น เจ้าหน้าที่จะส่งลิงก์ระบบสมัครและเช็คลิสต์เอกสารให้ทางอีเมล':'ตอบกลับภายใน 1 วันทำการ ทางโทรศัพท์หรืออีเมล'});
+const frm=document.getElementById('frm');
+frm.onsubmit=e=>{e.preventDefault();let ok=true;
+frm.querySelectorAll('[required]').forEach(el=>{const bad=!el.value.trim()||(el.type==='email'&&!/^\S+@\S+\.\S+$/.test(el.value));el.parentElement.classList.toggle('err',bad);if(bad)ok=false});
+if(!ok)return;const f=new FormData(frm);const gs=f.getAll('g');
+const now=new Date();const t=now.toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'});
+let m=(mode==='a'?'[ขอเริ่มสมัคร รอบ 1/2570]':'[สอบถามข้อมูล]')+'\nชื่อ: '+f.get('name')+'\nโทร: '+f.get('tel')+'\nอีเมล: '+f.get('mail')+'\nหลักสูตร: '+f.get('prog');
+if(mode==='a')m+='\nจบ: '+(f.get('deg')||'-')+' · GPAX '+(f.get('gpa')||'-');
+if(gs.length)m+='\nสนใจ: '+gs.join(', ');
+if(f.get('msg').trim())m+='\nคำถาม: '+f.get('msg').trim();
+document.getElementById('lmsg').textContent=m;document.getElementById('ltm').textContent='วันนี้ '+t+' น.';
+document.getElementById('fwrap').style.display='none';document.getElementById('done').classList.add('on')};
+function resetF(){frm.reset();document.getElementById('fwrap').style.display='';document.getElementById('done').classList.remove('on')}
+
+// reveal + counters
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');e.target.querySelectorAll('[data-n]').forEach(n=>{const to=+n.dataset.n;let s=null;const st=ts=>{if(!s)s=ts;const p=Math.min((ts-s)/1400,1);n.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(st)};requestAnimationFrame(st)});io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+
+// active nav on scroll
+const secs=['about','programs','courses','research','faculty','news','scholar'].map(id=>document.getElementById(id));
+addEventListener('scroll',()=>{let a=secs[0];secs.forEach(s=>{if(s.getBoundingClientRect().top<160)a=s});document.querySelectorAll('nav a').forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+a.id))},{passive:true});
+</script>
+</body>
+</html>

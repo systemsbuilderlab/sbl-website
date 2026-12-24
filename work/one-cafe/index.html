@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>บ้านคั่ว Baan Kua Roasters · คาเฟ่และโรงคั่วกาแฟ เจริญกรุง</title>
+<meta name="description" content="คาเฟ่และโรงคั่วกาแฟเล็กๆ ย่านเจริญกรุง คั่วเองทุกอังคารและศุกร์ เมล็ดจากดอยในไทย สั่งเมล็ดคั่วผ่าน LINE และคลาสชงกาแฟที่บ้าน 2570">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Pridi:wght@400;600&family=Niramit:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--esp:#2A1C15;--esp2:#3A2A21;--oat:#EFE5D5;--paper:#F7F1E7;--teal:#4F7F7A;--crema:#C9A27A;--mute:#7A6B5E;--line:#DCCFBB}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Niramit',sans-serif;background:var(--paper);color:var(--esp);font-size:16.5px;line-height:1.75;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.demo{position:relative;z-index:70;background:#120B08;color:#B9AA98;font-size:13px;text-align:center;padding:6px 16px;height:32px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.demo b{color:#fff}
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+.gl{font-family:'Gloock',serif;font-weight:400;letter-spacing:-.01em}
+.pr{font-family:'Pridi',serif;font-weight:600}
+.mono{font-family:'DM Mono',monospace;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+.lab{display:flex;align-items:center;gap:12px;color:var(--teal)}
+.lab::before{content:'';width:28px;height:1px;background:currentColor}
+h2{font-family:'Pridi';font-weight:600;font-size:clamp(30px,3.6vw,44px);line-height:1.3;margin:14px 0 16px}
+h2 .gl{display:block;font-size:1.25em;line-height:1.05;margin-bottom:6px;color:var(--teal)}
+.lead{color:var(--mute);max-width:540px}
+.btn{display:inline-flex;align-items:center;gap:10px;height:50px;padding:0 24px;border-radius:4px;font-weight:600;font-size:15px;transition:.25s}
+.btn svg{width:18px;height:18px}
+.bd{background:var(--esp);color:var(--oat)}.bd:hover{background:var(--teal)}
+.bl{border:1px solid currentColor}.bl:hover{background:var(--oat);color:var(--esp)}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .9s,transform .9s}
+.rv.in{opacity:1;transform:none}
+
+/* header */
+header{position:absolute;left:0;right:0;top:32px;z-index:60;color:var(--oat)}
+.hb{display:flex;align-items:center;justify-content:space-between;height:86px}
+.logo{display:flex;align-items:center;gap:12px}
+.logo svg{width:40px;height:40px}
+.logo b{font-family:'Pridi';font-weight:600;font-size:22px;line-height:1;display:block}
+.logo small{display:block;font-family:'DM Mono';font-size:10.5px;letter-spacing:.2em;opacity:.8;margin-top:3px}
+nav{display:flex;gap:34px;font-size:15px}
+nav a{opacity:.85}nav a:hover{opacity:1}
+.hcta{display:flex;align-items:center;gap:16px}
+.opn{display:flex;align-items:center;gap:8px;font-size:13px}
+.opn i{width:8px;height:8px;border-radius:50%;background:#7FC29B}
+.hcta .btn{height:44px;background:var(--oat);color:var(--esp)}
+.mb{display:none;width:46px;height:46px;border:1px solid rgba(239,229,213,.5);border-radius:50%;align-items:center;justify-content:center}
+.mb svg{width:20px}
+.sticky{position:fixed;top:0;left:0;right:0;z-index:65;background:rgba(247,241,231,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);transform:translateY(-100%);transition:transform .35s}
+.sticky.on{transform:none}
+.sticky .hb{height:64px}
+.sticky .logo,.sticky nav{color:var(--esp)}
+.sticky .btn{height:40px;background:var(--esp);color:var(--oat)}
+.sticky .mb{border-color:var(--line);color:var(--esp)}
+.dr{position:fixed;inset:0;z-index:80;background:var(--esp);color:var(--oat);padding:26px;display:flex;flex-direction:column;justify-content:center;gap:6px;opacity:0;visibility:hidden;transition:.35s}
+.dr.open{opacity:1;visibility:visible}
+.dr .dx{position:absolute;right:22px;top:22px;width:46px;height:46px;border:1px solid rgba(239,229,213,.4);border-radius:50%;display:flex;align-items:center;justify-content:center}
+.dr .dx svg{width:20px}
+.dr a{font-family:'Pridi';font-size:30px;padding:8px 0;border-bottom:1px solid rgba(239,229,213,.12)}
+
+/* hero triptych */
+.hero{position:relative;height:calc(100vh - 32px);min-height:640px;max-height:920px;background:var(--esp);color:var(--oat);overflow:hidden}
+.tri{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:6px}
+.tri figure{position:relative;overflow:hidden}
+.tri img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);animation:rise 2.2s cubic-bezier(.2,.7,.2,1) forwards}
+.tri figure:nth-child(2) img{animation-delay:.15s}
+.tri figure:nth-child(3) img{animation-delay:.3s}
+@keyframes rise{to{transform:scale(1)}}
+.tri figcaption{position:absolute;left:20px;top:140px;font-family:'DM Mono';font-size:11px;letter-spacing:.16em;text-transform:uppercase;opacity:.85;writing-mode:vertical-rl}
+.hero::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(42,28,21,.55) 0%,rgba(42,28,21,0) 28%,rgba(42,28,21,.15) 50%,rgba(42,28,21,.92) 100%)}
+.hcopy{position:absolute;left:0;right:0;bottom:56px;z-index:3}
+.hcopy .wrap{display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:end}
+.hero h1{font-family:'Gloock';font-weight:400;font-size:clamp(56px,7.4vw,112px);line-height:.95;letter-spacing:-.02em}
+.hero h1{text-shadow:0 2px 30px rgba(20,12,8,.55)}
+.hero h1 em{font-style:normal;color:#E2BF97}
+.hero .th{font-family:'Pridi';font-size:clamp(20px,2vw,26px);margin-top:16px}
+.hside p{opacity:.85;font-size:15.5px}
+.roastline{margin-top:20px;display:flex;gap:14px;align-items:center;border-top:1px solid rgba(239,229,213,.25);padding-top:16px}
+.roastline svg{width:28px;height:28px;color:var(--crema);flex:none}
+.roastline b{display:block;font-family:'Pridi';font-weight:600}
+.roastline span{font-size:13.5px;opacity:.8}
+
+/* intro */
+.sec{padding:120px 0}
+.intro{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.istats{display:grid;grid-template-columns:repeat(3,1fr);margin-top:36px;border-top:1px solid var(--line)}
+.istats div{padding:22px 0 0}
+.istats b{font-family:'Gloock';font-size:44px;font-weight:400;line-height:1;display:block}
+.istats span{font-size:14px;color:var(--mute)}
+.ipair{position:relative;height:560px}
+.ipair img{position:absolute;object-fit:cover}
+.ipair .a{left:0;top:0;width:62%;height:82%}
+.ipair .b{right:0;bottom:0;width:48%;height:58%;border:10px solid var(--paper)}
+.ipair .stamp{position:absolute;right:6%;top:6%;width:120px;height:120px;border-radius:50%;border:1px solid var(--esp);display:flex;align-items:center;justify-content:center;text-align:center;font-family:'DM Mono';font-size:11px;letter-spacing:.1em;line-height:1.5}
+
+/* beans */
+.beans{background:var(--oat)}
+.bwrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:60px;margin-top:50px;align-items:start}
+.blist{border-top:1px solid var(--esp)}
+.bean{width:100%;display:grid;grid-template-columns:44px 1fr auto;gap:16px;align-items:center;text-align:left;padding:20px 8px;border-bottom:1px solid var(--line);transition:background .25s}
+.bean:hover{background:rgba(255,255,255,.4)}
+.bean .n{font-family:'DM Mono';font-size:13px;color:var(--mute)}
+.bean b{font-family:'Pridi';font-weight:600;font-size:20px;display:block;line-height:1.3}
+.bean small{color:var(--mute);font-size:14px}
+.bean .p{font-family:'DM Mono';font-size:15px}
+.bean[aria-selected=true]{background:var(--esp);color:var(--oat)}
+.bean[aria-selected=true] small,.bean[aria-selected=true] .n{color:var(--crema)}
+.bcard{background:var(--paper);display:grid;grid-template-columns:1fr 1fr;min-height:520px;position:sticky;top:90px}
+.bcard .bi{position:relative;overflow:hidden}
+.bcard .bi img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.bcard .bi .tagx{position:absolute;left:16px;top:16px;background:var(--paper);padding:4px 10px}
+.bc{padding:30px 28px;display:flex;flex-direction:column}
+.bc h3{font-family:'Pridi';font-weight:600;font-size:26px;line-height:1.3}
+.bc .org{font-size:14px;color:var(--mute);margin:4px 0 14px}
+.notes{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
+.notes span{font-size:13px;padding:2px 10px;border:1px solid var(--line);border-radius:999px}
+.bars{display:grid;gap:10px;margin-bottom:18px}
+.bar{display:grid;grid-template-columns:90px 1fr;gap:10px;align-items:center;font-size:13.5px}
+.bar i{display:block;height:6px;background:var(--line);position:relative;border-radius:3px;overflow:hidden}
+.bar i::after{content:'';position:absolute;left:0;top:0;bottom:0;width:var(--w);background:var(--teal);transition:width .6s}
+.meta{font-size:13.5px;color:var(--mute);display:grid;gap:2px;margin-bottom:18px}
+.meta b{color:var(--esp);font-weight:600}
+.buy{margin-top:auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.sz{display:flex;border:1px solid var(--esp)}
+.sz button{height:42px;padding:0 12px;font-family:'DM Mono';font-size:13px}
+.sz button[aria-pressed=true]{background:var(--esp);color:var(--oat)}
+.buy .btn{height:44px;padding:0 18px;flex:1;justify-content:center;white-space:nowrap;min-width:170px}
+.bagline{margin-top:14px;font-size:13.5px;color:var(--teal);min-height:22px}
+
+/* menu board */
+.board{background:var(--esp);color:var(--oat)}
+.board .lab{color:var(--crema)}
+.board h2 .gl{color:var(--crema)}
+.btop{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap}
+.toggle{display:flex;border:1px solid rgba(239,229,213,.4);border-radius:999px;padding:4px}
+.toggle button{height:42px;padding:0 22px;border-radius:999px;font-size:14px;font-weight:600}
+.toggle button[aria-pressed=true]{background:var(--oat);color:var(--esp)}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:56px;margin-top:56px}
+.col h3{font-family:'DM Mono';font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--crema);padding-bottom:12px;border-bottom:1px solid rgba(239,229,213,.25);margin-bottom:6px;font-weight:500}
+.mi{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px dashed rgba(239,229,213,.14)}
+.mi b{font-family:'Pridi';font-weight:600;font-size:18px;display:block;line-height:1.35}
+.mi small{font-size:13px;opacity:.65}
+.mi .p{font-family:'DM Mono';font-size:15px;white-space:nowrap;color:var(--crema)}
+.mi .p.na{opacity:.4;font-size:12px}
+.bphotos{display:grid;grid-template-columns:2fr 1fr 1fr;gap:6px;margin-top:70px;height:300px}
+.bphotos img{width:100%;height:100%;object-fit:cover}
+
+/* brew */
+.brew{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.methods{display:flex;gap:6px;flex-wrap:wrap;margin:26px 0}
+.methods button{height:44px;padding:0 18px;border:1px solid var(--line);font-size:14.5px;font-weight:600;border-radius:4px}
+.methods button[aria-selected=true]{background:var(--esp);color:var(--oat);border-color:var(--esp)}
+.recipe{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--esp);border-bottom:1px solid var(--esp)}
+.recipe div{padding:18px 14px 16px;border-left:1px solid var(--line)}
+.recipe div:first-child{border-left:0;padding-left:0}
+.recipe small{display:block;font-family:'DM Mono';font-size:11px;letter-spacing:.12em;color:var(--mute);text-transform:uppercase}
+.recipe b{font-family:'Gloock';font-weight:400;font-size:28px;line-height:1.2}
+.steps{margin-top:22px;padding-left:20px;color:var(--mute)}
+.steps li{margin-bottom:6px}
+.timer{display:flex;align-items:center;gap:16px;margin-top:22px}
+.timer .btn{height:46px}
+.timer output{font-family:'Gloock';font-size:44px;line-height:1;min-width:110px}
+.bimg2{position:relative}
+.bimg2 img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.bimg2 .cap{position:absolute;left:-30px;bottom:40px;background:var(--paper);padding:16px 20px;max-width:240px;font-size:14px;box-shadow:0 20px 40px -20px rgba(42,28,21,.4)}
+
+/* class */
+.klass{background:var(--oat)}
+.kg{display:grid;grid-template-columns:1fr 1.1fr;gap:70px;align-items:start}
+.kimg{position:relative}
+.kimg img{width:100%;aspect-ratio:4/4.6;object-fit:cover}
+.kfacts{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:26px;border-top:1px solid var(--esp)}
+.kfacts div{padding:14px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.kfacts b{display:block;font-family:'Pridi';font-weight:600}
+form{background:var(--paper);padding:34px}
+.dates{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:6px 0 20px}
+.dates button{border:1px solid var(--line);padding:12px 8px;text-align:center;line-height:1.3;background:#fff}
+.dates button b{display:block;font-family:'Gloock';font-weight:400;font-size:26px}
+.dates button small{font-size:12px;color:var(--mute)}
+.dates button em{display:block;font-style:normal;font-family:'DM Mono';font-size:11px;color:var(--teal);margin-top:2px}
+.dates button[aria-pressed=true]{background:var(--esp);color:var(--oat);border-color:var(--esp)}
+.dates button[aria-pressed=true] small,.dates button[aria-pressed=true] em{color:var(--crema)}
+.dates button:disabled{opacity:.45;cursor:not-allowed}
+.dates button:disabled em{color:#B2513F}
+label{display:block;font-size:13px;font-weight:600;color:var(--mute);margin-bottom:6px}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fi{margin-bottom:14px}
+input,select{width:100%;height:50px;border:1px solid var(--line);background:#fff;padding:0 14px;font:inherit;font-size:15.5px;color:var(--esp);border-radius:2px}
+input:focus,select:focus{outline:none;border-color:var(--teal)}
+.sum{display:flex;justify-content:space-between;align-items:baseline;padding:14px 0;margin:4px 0 16px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.sum b{font-family:'Gloock';font-size:32px;font-weight:400}
+form .btn{width:100%;justify-content:center}
+
+/* reviews + visit */
+.rvg{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:50px}
+.rc{border-top:1px solid var(--esp);padding-top:24px}
+.rc q{font-family:'Pridi';font-size:19px;line-height:1.6;quotes:none;display:block}
+.who{display:flex;align-items:center;gap:12px;margin-top:18px;font-size:14px}
+.who i{width:40px;height:40px;border-radius:50%;background:var(--teal);color:#fff;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:600}
+.who span{display:block;color:var(--mute);font-size:13px}
+.visit{background:var(--esp);color:var(--oat);display:grid;grid-template-columns:1fr 1fr}
+.vmap{min-height:460px;background:#33241C;position:relative}
+.vmap svg{position:absolute;inset:0;width:100%;height:100%}
+.vinfo{padding:80px 64px}
+.vinfo .lab{color:var(--crema)}
+.vinfo h2{color:var(--oat)}
+.hours{margin:20px 0 28px;border-top:1px solid rgba(239,229,213,.2)}
+.hours div{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid rgba(239,229,213,.12);font-size:15px}
+.hours div.today{color:var(--crema);font-weight:600}
+.vbtn{display:flex;gap:12px;flex-wrap:wrap}
+.vbtn .bd{background:var(--oat);color:var(--esp)}
+footer{background:#1D130E;color:#A8988A;padding:40px 0;font-size:13.5px}
+.fb{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+/* drawer bag */
+.bagbtn{position:fixed;right:22px;bottom:22px;z-index:55;height:54px;padding:0 20px;border-radius:999px;background:var(--esp);color:var(--oat);display:flex;align-items:center;gap:10px;font-weight:600;box-shadow:0 12px 30px -10px rgba(0,0,0,.5);transform:translateY(120px);transition:transform .35s;visibility:hidden}
+.bagbtn.on{transform:none;visibility:visible}
+.bagbtn svg{width:20px;height:20px}
+.bagbtn i{font-style:normal;background:var(--crema);color:var(--esp);min-width:24px;height:24px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:13px}
+
+.ok{position:fixed;inset:0;z-index:95;background:rgba(18,11,8,.65);display:none;align-items:center;justify-content:center;padding:20px}
+.ok.show{display:flex}
+.okb{background:var(--paper);max-width:420px;width:100%;padding:30px;text-align:center}
+.okb .tk{width:54px;height:54px;border-radius:50%;background:var(--teal);color:#fff;display:flex;align-items:center;justify-content:center;margin:0 auto 12px}
+.okb .tk svg{width:26px}
+.okb h3{font-family:'Pridi';font-weight:600;font-size:23px}
+.okb>p{font-size:14px;color:var(--mute);margin:4px 0 16px}
+.lchat{background:#8CABD9;border-radius:14px;padding:12px;text-align:left}
+.lh{display:flex;align-items:center;gap:8px;font-size:12.5px;color:#fff;font-weight:600;margin-bottom:10px}
+.lh i{width:26px;height:26px;border-radius:50%;background:var(--esp);display:flex;align-items:center;justify-content:center;font-style:normal;font-size:11px}
+.bub{background:#fff;border-radius:4px 14px 14px 14px;padding:12px 14px;font-size:14px;white-space:pre-line;line-height:1.6;max-height:46vh;overflow:auto}
+.okb .btn{margin-top:18px;width:100%;justify-content:center}
+
+@media(max-width:1020px){
+  nav,.opn{display:none}
+  .mb{display:flex}
+  .hcta .btn{display:none}
+  .hcopy .wrap,.intro,.bwrap,.brew,.kg{grid-template-columns:1fr}
+  .hside{display:none}
+  .bcard{position:static}
+  .cols{grid-template-columns:1fr 1fr}
+  .rvg{grid-template-columns:1fr}
+  .visit{grid-template-columns:1fr}
+  .vmap{min-height:300px}
+}
+@media(max-width:640px){
+  .demo{font-size:12px}
+  .wrap{padding:0 20px}
+  header{top:32px}
+  .hb{height:70px}
+  .logo b{font-size:19px}
+  .hero{min-height:600px;height:86vh}
+  .tri{grid-template-columns:1fr 1.6fr 1fr;gap:4px}
+  .tri figcaption{display:none}
+  .hcopy{bottom:34px}
+  .sec{padding:80px 0}
+  .ipair{height:400px}
+  .istats b{font-size:34px}
+  .bcard{grid-template-columns:1fr}
+  .bcard .bi{height:240px}
+  .bc{padding:24px 20px}
+  .bean{grid-template-columns:32px 1fr auto;gap:10px;padding:16px 4px}
+  .bean b{font-size:17px}
+  .cols{grid-template-columns:1fr;gap:36px}
+  .bphotos{grid-template-columns:1fr 1fr;height:auto}
+  .bphotos img{height:180px}
+  .bphotos img:first-child{grid-column:1/-1;height:220px}
+  .recipe{grid-template-columns:1fr 1fr}
+  .recipe div:nth-child(3){border-left:0;padding-left:0;border-top:1px solid var(--line)}
+  .recipe div:nth-child(4){border-top:1px solid var(--line)}
+  .bimg2 .cap{left:12px;right:12px;bottom:12px;max-width:none}
+  form{padding:24px 18px}
+  .dates{grid-template-columns:1fr 1fr}
+  .f2{grid-template-columns:1fr}
+  .vinfo{padding:60px 20px}
+  .bagbtn{right:14px;bottom:14px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.tri img{transform:none}}
+</style>
+</head>
+<body>
+<div class="demo">เว็บไซต์ตัวอย่างโดย <b>ทีม SBL</b> · ข้อมูลสมมติ</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="6.5" ry="9" transform="rotate(30 12 12)" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8.5 5.5c3 3 .5 6.5 3.5 9.5s2.5 4 2.5 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="flame" viewBox="0 0 24 24"><path d="M12 22c4 0 7-2.8 7-6.8C19 10 14 8 14 2c-3 2-6 5.5-6 9-1-1-1.5-2-1.5-3C5 9.5 5 12 5 15.2 5 19.2 8 22 12 22Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  <symbol id="bag" viewBox="0 0 24 24"><path d="M6 7h12l1 14H5L6 7Zm3 0V5a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="line" viewBox="0 0 24 24"><path fill="currentColor" d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5s5.9-3.5 8-6C21.4 14.2 22 12.7 22 11c0-4.4-4.5-8-10-8Z"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="M8 5v14l11-7Z" fill="currentColor"/></symbol>
+  <symbol id="menu" viewBox="0 0 24 24"><path d="M4 8h16M4 16h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="logo" viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="none" stroke="currentColor" stroke-width="1.4"/><ellipse cx="20" cy="20" rx="7" ry="11" transform="rotate(30 20 20)" fill="currentColor"/><path d="M16 11c3.5 3.5 0 7 4 10.5s3 6 3 6" fill="none" stroke="var(--logobg,#2A1C15)" stroke-width="1.6" stroke-linecap="round"/></symbol>
+</svg>
+
+<header id="top">
+  <div class="wrap hb">
+    <a href="#top" class="logo" style="--logobg:#2A1C15"><svg><use href="#logo"/></svg><span><b>บ้านคั่ว</b><small>BAAN KUA ROASTERS</small></span></a>
+    <nav aria-label="เมนูหลัก"><a href="#beans">เมล็ดกาแฟ</a><a href="#menu">เมนู</a><a href="#brew">ชงที่บ้าน</a><a href="#class">คลาส 2570</a><a href="#visit">เวลาเปิด</a></nav>
+    <div class="hcta"><span class="opn"><i></i><span id="openTxt">เปิด 07:30–18:00</span></span><a class="btn" href="#beans">สั่งเมล็ดคั่ว</a><button class="mb" data-open aria-label="เปิดเมนู"><svg><use href="#menu"/></svg></button></div>
+  </div>
+</header>
+<div class="sticky" id="sticky">
+  <div class="wrap hb">
+    <a href="#top" class="logo" style="--logobg:#F7F1E7"><svg><use href="#logo"/></svg><span><b>บ้านคั่ว</b><small>BAAN KUA ROASTERS</small></span></a>
+    <nav aria-label="เมนูหลัก"><a href="#beans">เมล็ดกาแฟ</a><a href="#menu">เมนู</a><a href="#brew">ชงที่บ้าน</a><a href="#class">คลาส 2570</a><a href="#visit">เวลาเปิด</a></nav>
+    <div class="hcta"><a class="btn" href="#beans">สั่งเมล็ดคั่ว</a><button class="mb" data-open aria-label="เปิดเมนู"><svg><use href="#menu"/></svg></button></div>
+  </div>
+</div>
+<div class="dr" id="dr" aria-hidden="true">
+  <button class="dx" id="dx" aria-label="ปิดเมนู"><svg><use href="#x"/></svg></button>
+  <a href="#beans">เมล็ดกาแฟ</a><a href="#menu">เมนู</a><a href="#brew">ชงที่บ้าน</a><a href="#class">คลาส 2570</a><a href="#visit">เวลาเปิด</a>
+</div>
+
+<main>
+<section class="hero">
+  <div class="tri">
+    <figure><!-- pexels 19723762 --><img src="img/pour.jpg" alt="รินน้ำร้อนชงกาแฟดริป"><figcaption>Slow bar · 07:30</figcaption></figure>
+    <figure><!-- pexels 15801079 --><img src="img/latte.jpg" alt="บาริสต้าเทลาเต้อาร์ต"><figcaption>Espresso · ดอยช้าง</figcaption></figure>
+    <figure><!-- pexels 4820734 --><img src="img/roast.jpg" alt="เมล็ดกาแฟคั่วใหม่ไหลออกจากเครื่องคั่ว"><figcaption>Roasted Tue &amp; Fri</figcaption></figure>
+  </div>
+  <div class="hcopy">
+    <div class="wrap">
+      <div class="rv">
+        <span class="mono" style="color:var(--crema)">Coffee roasters · เจริญกรุง · since 2562</span>
+        <h1>Roasted <em>next door,</em><br>poured slow.</h1>
+        <p class="th">คาเฟ่ห้องแถว 2 คูหา หน้าร้านชงกาแฟ หลังร้านคั่วเมล็ดเอง</p>
+      </div>
+      <div class="hside rv">
+        <p>เมล็ดทั้งหมดมาจากดอยในไทย 5 แหล่ง คั่วล็อตละ 12 กิโลกรัม ขายในร้านและส่งให้คาเฟ่อีก 18 แห่ง</p>
+        <div class="roastline"><svg><use href="#flame"/></svg><div><b>ล็อตล่าสุด: ศุกร์ 8 ม.ค. 2570</b><span>คั่วรอบหน้า อังคาร 12 ม.ค. 07:00 น.</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap intro">
+    <div class="rv">
+      <span class="mono lab">เรื่องของเรา</span>
+      <h2><span class="gl">Small batch,</span>คั่วทีละน้อย ให้สดทุกแก้ว</h2>
+      <p class="lead">เราเริ่มจากเครื่องคั่ว 1 กิโลในห้องแถวเก่าของอากง วันนี้ใช้เครื่อง 12 กิโล แต่ยังคั่วสัปดาห์ละ 2 ครั้งเหมือนเดิม เพราะกาแฟอร่อยที่สุดในช่วง 7–21 วันหลังคั่ว เราไม่เก็บเมล็ดเกิน 3 สัปดาห์</p>
+      <div class="istats"><div><b>5</b><span>ดอยที่ซื้อตรง</span></div><div><b>12 kg</b><span>ต่อล็อตคั่ว</span></div><div><b>21</b><span>วัน เมล็ดสดสุด</span></div></div>
+    </div>
+    <div class="ipair rv">
+      <!-- pexels 22679458 --><img class="a" src="img/bags.jpg" alt="ตักเมล็ดกาแฟคั่วใส่ถุง" loading="lazy">
+      <!-- pexels 33216070 --><img class="b" src="img/flat.jpg" alt="แฟลตไวท์ในแก้วใส" loading="lazy">
+      <div class="stamp">ROAST<br>DATE ON<br>EVERY BAG</div>
+    </div>
+  </div>
+</section>
+
+<section class="sec beans" id="beans">
+  <div class="wrap">
+    <div class="rv"><span class="mono lab">เมล็ดคั่ว · ม.ค. 2570</span><h2><span class="gl">The bean shelf</span>เลือกเมล็ดไปชงที่บ้าน</h2><p class="lead">กดชื่อเมล็ดเพื่อดูรสชาติ แล้วเลือกขนาดใส่ถุง ส่งทั่วประเทศทุกวันพุธและเสาร์ ค่าส่ง 50 บาท สั่งครบ 3 ถุงส่งฟรี</p></div>
+    <div class="bwrap">
+      <div class="blist rv" role="tablist" id="blist"></div>
+      <div class="bcard rv" id="bcard">
+        <div class="bi"><!-- pexels 7541875 --><img src="img/bag.jpg" alt="ถุงเมล็ดกาแฟคั่วเปิดออก" loading="lazy"><span class="tagx mono" id="broast">Medium</span></div>
+        <div class="bc">
+          <h3 id="bname"></h3><div class="org" id="borg"></div>
+          <div class="notes" id="bnotes"></div>
+          <div class="bars" id="bbars"></div>
+          <div class="meta" id="bmeta"></div>
+          <div class="buy">
+            <div class="sz" id="sz"><button aria-pressed="true" data-g="250">250g</button><button aria-pressed="false" data-g="500">500g</button><button aria-pressed="false" data-g="1000">1kg</button></div>
+            <button class="btn bd" id="addBean"><svg><use href="#bag"/></svg><span id="bprice">ใส่ถุง</span></button>
+          </div>
+          <div class="bagline" id="bagline" role="status"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec board" id="menu">
+  <div class="wrap">
+    <div class="btop rv">
+      <div><span class="mono lab">หน้าร้าน</span><h2><span class="gl">Menu board</span>เมนูในร้าน</h2></div>
+      <div class="toggle" id="tg"><button aria-pressed="false" data-m="h">ร้อน</button><button aria-pressed="true" data-m="i">เย็น</button></div>
+    </div>
+    <div class="cols">
+      <div class="col rv"><h3>Espresso bar</h3>
+        <div class="mi"><div><b>เอสเปรสโซ</b><small>ดับเบิลช็อต เมล็ดเฮาส์เบลนด์</small></div><span class="p" data-h="65" data-i=""></span></div>
+        <div class="mi"><div><b>อเมริกาโน</b><small>เปลี่ยนเป็นเมล็ดซิงเกิล +20</small></div><span class="p" data-h="70" data-i="80"></span></div>
+        <div class="mi"><div><b>ลาเต้ / คาปูชิโน</b><small>นมวัวจากฟาร์มมวกเหล็ก</small></div><span class="p" data-h="85" data-i="95"></span></div>
+        <div class="mi"><div><b>แฟลตไวท์</b><small>ริสเตรตโต 2 ช็อต นมน้อย</small></div><span class="p" data-h="90" data-i=""></span></div>
+        <div class="mi"><div><b>ดอร์ตี้</b><small>ช็อตร้อนบนนมเย็น</small></div><span class="p" data-h="" data-i="100"></span></div>
+      </div>
+      <div class="col rv"><h3>Slow bar</h3>
+        <div class="mi"><div><b>ดริปเมล็ดประจำสัปดาห์</b><small>เปลี่ยนทุกวันจันทร์</small></div><span class="p" data-h="120" data-i="130"></span></div>
+        <div class="mi"><div><b>ดริปเมล็ดพิเศษ</b><small>ล็อตจำกัด ถามบาริสต้า</small></div><span class="p" data-h="160" data-i="170"></span></div>
+        <div class="mi"><div><b>โคลด์บรูว์ 18 ชม.</b><small>เพิ่มโทนิก +25</small></div><span class="p" data-h="" data-i="95"></span></div>
+        <div class="mi"><div><b>ชุดชิม 3 ดอย</b><small>ดริป 3 แก้วเล็ก เทียบกัน</small></div><span class="p" data-h="220" data-i=""></span></div>
+      </div>
+      <div class="col rv"><h3>Not coffee · ขนม</h3>
+        <div class="mi"><div><b>ชาไทยชักมือ</b><small>ชาจากเชียงราย</small></div><span class="p" data-h="70" data-i="75"></span></div>
+        <div class="mi"><div><b>โกโก้ 70%</b><small>โกโก้จันทบุรี</small></div><span class="p" data-h="85" data-i="90"></span></div>
+        <div class="mi"><div><b>ครัวซองต์เนยสด</b><small>อบเช้า หมดประมาณ 11 โมง</small></div><span class="p" data-h="75" data-i="75"></span></div>
+        <div class="mi"><div><b>บานาน่าเบรด</b><small>กล้วยหอมทอง วอลนัท</small></div><span class="p" data-h="65" data-i="65"></span></div>
+      </div>
+    </div>
+    <div class="bphotos rv">
+      <!-- pexels 31767942 --><img src="img/tamp.jpg" alt="บาริสต้ากดผงกาแฟในด้ามชง" loading="lazy">
+      <!-- pexels 997670 --><img src="img/cup.jpg" alt="คาปูชิโนในแก้วสีดำ" loading="lazy">
+      <!-- pexels 3806365 --><img src="img/croissant.jpg" alt="ครัวซองต์กับกาแฟ" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="brew">
+  <div class="wrap brew">
+    <div class="rv">
+      <span class="mono lab">สูตรชงที่บ้าน</span>
+      <h2><span class="gl">Brew guide</span>ชงให้เหมือนที่ร้าน</h2>
+      <p class="lead">สูตรที่บาริสต้าเราใช้จริง เลือกอุปกรณ์ที่มี แล้วกดจับเวลาได้เลย</p>
+      <div class="methods" id="methods" role="tablist"></div>
+      <div class="recipe"><div><small>กาแฟ</small><b id="rc">15 g</b></div><div><small>น้ำ</small><b id="rw">250 ml</b></div><div><small>บด</small><b id="rg">กลาง</b></div><div><small>เวลา</small><b id="rt">2:45</b></div></div>
+      <ol class="steps" id="rsteps"></ol>
+      <div class="timer"><button class="btn bd" id="tbtn"><svg><use href="#play"/></svg><span>เริ่มจับเวลา</span></button><output id="tout">0:00</output></div>
+    </div>
+    <div class="bimg2 rv"><!-- pexels 31723346 --><img src="img/pour2.jpg" alt="ชงกาแฟดริปด้วยกาคอห่าน" loading="lazy"><div class="cap"><b>เคล็ดลับ:</b> น้ำ 92–94 องศา ถ้าไม่มีเทอร์โมมิเตอร์ ต้มเดือดแล้วพักไว้ 45 วินาที</div></div>
+  </div>
+</section>
+
+<section class="sec klass" id="class">
+  <div class="wrap kg">
+    <div class="rv">
+      <span class="mono lab">คลาสเล็ก 6 คน</span>
+      <h2><span class="gl">Home brewing class</span>คลาสชงกาแฟที่บ้าน 2570</h2>
+      <p class="lead">3 ชั่วโมงในห้องคั่วหลังร้าน ชิมเมล็ด 5 ดอย ฝึกดริปกับบาริสต้า กลับบ้านพร้อมเมล็ด 250 กรัมและสูตรที่ชงเองได้</p>
+      <div class="kfacts"><div><b>3 ชั่วโมง</b>เสาร์ 09:30–12:30</div><div><b>6 คน/รอบ</b>มีอุปกรณ์ให้ครบ</div><div><b>1,890 บาท</b>รวมเมล็ด 250g</div><div><b>มาคู่ลด 10%</b>คนละ 1,700 บาท</div></div>
+      <div class="kimg" style="margin-top:30px"><!-- pexels 16682442 --><img src="img/beans.jpg" alt="เมล็ดกาแฟคั่วบนพื้นสีเข้ม" loading="lazy" style="aspect-ratio:16/9"></div>
+    </div>
+    <form id="kf" class="rv" novalidate>
+      <label>เลือกรอบ (ทุกวันเสาร์)</label>
+      <div class="dates" id="dates"></div>
+      <div class="f2">
+        <div class="fi"><label for="kn">ชื่อ</label><input id="kn" placeholder="เช่น คุณเมย์" autocomplete="name"></div>
+        <div class="fi"><label for="kc">เบอร์โทรหรือ LINE</label><input id="kc" placeholder="08x-xxx-xxxx"></div>
+      </div>
+      <div class="fi"><label for="kp">จำนวนคน</label><select id="kp"><option value="1">1 คน</option><option value="2">2 คน (มาคู่ ลด 10%)</option><option value="3">3 คน</option></select></div>
+      <div class="sum"><span>ค่าคลาส</span><b id="kt">1,890.-</b></div>
+      <button class="btn bd" type="submit"><svg><use href="#line"/></svg>จองที่นั่ง</button>
+      <p style="font-size:12.5px;color:var(--mute);text-align:center;margin-top:10px">ตัวอย่างเท่านั้น ข้อมูลไม่ถูกส่งไปที่ใด</p>
+    </form>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="rv"><span class="mono lab">คนที่มาประจำ</span><h2><span class="gl">Regulars</span>ลูกค้าพูดถึงเรา</h2></div>
+    <div class="rvg">
+      <div class="rc rv"><q>สั่งเมล็ดดอยช้างทุกเดือน ถุงมีวันคั่วชัดเจน มาถึงไม่เกิน 4 วันหลังคั่ว ชงดริปที่บ้านได้รสเดียวกับที่ร้าน</q><div class="who"><i>อ</i><div><b>อ้น</b><span>ลูกค้าสั่งเมล็ด 2 ปี</span></div></div></div>
+      <div class="rc rv"><q>ไปคลาสเสาร์เช้ากับแฟน ได้รู้ว่าที่ชงขมเพราะบดละเอียดเกินไป ตอนนี้ชงเองทุกวัน</q><div class="who"><i>ม</i><div><b>เมย์</b><span>คลาส พ.ย. 2569</span></div></div></div>
+      <div class="rc rv"><q>นั่งทำงานได้ทั้งเช้า ปลั๊กเยอะ ไม่เร่ง ได้กลิ่นคั่วกาแฟตอนสายๆ วันอังคาร ชอบมาก</q><div class="who"><i>ภ</i><div><b>ภูมิ</b><span>ฟรีแลนซ์ ย่านเจริญกรุง</span></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="visit" id="visit">
+  <div class="vmap"><svg viewBox="0 0 600 460" preserveAspectRatio="xMidYMid slice" role="img" aria-label="แผนที่จำลองที่ตั้งร้าน">
+    <rect width="600" height="460" fill="#33241C"/>
+    <path d="M0 330C120 300 200 360 330 320S520 260 600 280" stroke="#2A4645" stroke-width="60" fill="none"/>
+    <g stroke="#4A382D" stroke-width="16" fill="none"><path d="M60 0V460"/><path d="M0 170H600"/><path d="M380 0 420 460"/><path d="M220 0V300"/></g>
+    <g fill="#3D2D24"><rect x="80" y="30" width="120" height="120"/><rect x="240" y="30" width="125" height="120"/><rect x="80" y="190" width="120" height="90"/><rect x="240" y="190" width="125" height="90"/><rect x="430" y="30" width="150" height="120"/></g>
+    <circle cx="300" cy="170" r="16" fill="#C9A27A"/><circle cx="300" cy="170" r="5" fill="#2A1C15"/>
+    <text x="320" y="200" fill="#EFE5D5" font-family="Pridi" font-size="16">บ้านคั่ว</text>
+    <text x="440" y="300" fill="#7FA9A4" font-family="Niramit" font-size="13">แม่น้ำเจ้าพระยา</text>
+    <text x="70" y="162" fill="#A8988A" font-family="Niramit" font-size="12">ถ.เจริญกรุง</text>
+    <text x="230" y="420" fill="#A8988A" font-family="Niramit" font-size="12">ท่าเรือ เดิน 6 นาที</text>
+  </svg></div>
+  <div class="vinfo rv">
+    <span class="mono lab">มาที่ร้าน</span>
+    <h2>ซอยเล็กริมถนนเจริญกรุง<br>ห้องแถวประตูไม้สีฟ้า</h2>
+    <div class="hours" id="hours">
+      <div data-d="1"><span>จันทร์</span><span>หยุด (วันคั่วพิเศษ)</span></div>
+      <div data-d="2"><span>อังคาร–ศุกร์</span><span>07:30–18:00</span></div>
+      <div data-d="6"><span>เสาร์–อาทิตย์</span><span>08:00–19:00</span></div>
+    </div>
+    <div class="vbtn"><a class="btn bd" href="#beans">สั่งเมล็ดผ่าน LINE</a><a class="btn bl" href="tel:08x-xxx-xxxx">โทร 08x-xxx-xxxx</a></div>
+    <p style="margin-top:22px;font-size:14px;opacity:.7">LINE @baankua.roasters · ที่จอดรถ 2 คันหน้าร้าน แนะนำมาเรือหรือ MRT</p>
+  </div>
+</section>
+</main>
+<footer><div class="wrap fb"><span>© 2570 บ้านคั่ว Baan Kua Roasters</span><span>คั่วเองทุกอังคารและศุกร์ · ส่งเมล็ดทุกพุธและเสาร์</span></div></footer>
+
+<button class="bagbtn" id="bagbtn"><svg><use href="#bag"/></svg>ส่งออร์เดอร์เมล็ด<i id="bagn">0</i></button>
+
+<div class="ok" id="ok" role="dialog" aria-modal="true" aria-labelledby="okt">
+  <div class="okb">
+    <div class="tk"><svg><use href="#check"/></svg></div>
+    <h3 id="okt">ส่งแล้ว (ตัวอย่าง)</h3>
+    <p>ข้อความนี้จะเข้า LINE ของร้าน แล้วร้านส่งยอดโอนกลับไป</p>
+    <div class="lchat"><div class="lh"><i>BK</i>LINE · บ้านคั่ว</div><div class="bub" id="lm"></div></div>
+    <button class="btn bd" id="okx">ปิด</button>
+  </div>
+</div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);const fmt=n=>n.toLocaleString('th-TH');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08});
+$$('.rv').forEach(el=>io.observe(el));
+const st=$('#sticky');addEventListener('scroll',()=>st.classList.toggle('on',scrollY>innerHeight*.7),{passive:true});
+const dr=$('#dr');const tog=o=>{dr.classList.toggle('open',o);dr.setAttribute('aria-hidden',!o)};
+$$('[data-open]').forEach(b=>b.onclick=()=>tog(true));$('#dx').onclick=()=>tog(false);dr.onclick=e=>{if(e.target.closest('a'))tog(false)};
+
+// beans
+const B=[
+ {n:'ดอยช้าง',o:'อ.แม่สรวย เชียงราย · 1,400 ม.',r:'Medium',p:'Washed',notes:['ช็อกโกแลตนม','คาราเมล','อัลมอนด์'],v:[2,4,4],brew:'ดริป / มอคค่าพ็อต',price:320},
+ {n:'ปางขอน',o:'อ.เมือง เชียงราย · 1,250 ม.',r:'Medium-light',p:'Honey',notes:['น้ำผึ้ง','ส้มเขียวหวาน','ชาดำ'],v:[3,3,5],brew:'ดริป / แอโรเพรส',price:360},
+ {n:'แม่จันใต้',o:'อ.แม่สรวย เชียงราย · 1,600 ม.',r:'Light',p:'Natural',notes:['สตรอว์เบอร์รี','ไวน์แดง','ดอกไม้'],v:[5,2,4],brew:'ดริปร้อน / ดริปเย็น',price:420},
+ {n:'ขุนช่างเคี่ยน',o:'อ.เมือง เชียงใหม่ · 1,300 ม.',r:'Medium-dark',p:'Washed',notes:['โกโก้','น้ำตาลอ้อย','เครื่องเทศ'],v:[1,5,3],brew:'เอสเปรสโซ / เฟรนช์เพรส',price:300},
+ {n:'House Blend No.3',o:'ดอยช้าง 60% · ขุนช่างเคี่ยน 40%',r:'Medium-dark',p:'Blend',notes:['ช็อกโกแลตเข้ม','ถั่วคั่ว','ครีมมี่'],v:[1,5,4],brew:'เอสเปรสโซ / ใส่นม',price:280}];
+const SZ={250:1,500:1.9,1000:3.6};let bi=0,g=250;const bag=[];
+const bl=$('#blist');B.forEach((b,i)=>{const e=document.createElement('button');e.className='bean';e.setAttribute('role','tab');
+ e.innerHTML=`<span class="n">0${i+1}</span><span><b>${b.n}</b><small>${b.notes.join(' · ')}</small></span><span class="p">${b.price}.-</span>`;e.onclick=()=>pickB(i);bl.appendChild(e)});
+function price(){return Math.round(B[bi].price*SZ[g]/10)*10}
+function pickB(i){bi=i;const b=B[i];[...bl.children].forEach((e,j)=>e.setAttribute('aria-selected',i===j));
+ $('#bname').textContent=b.n;$('#borg').textContent=b.o;$('#broast').textContent=b.r+' roast';
+ $('#bnotes').innerHTML=b.notes.map(x=>`<span>${x}</span>`).join('');
+ $('#bbars').innerHTML=[['ความเปรี้ยว',b.v[0]],['บอดี้',b.v[1]],['ความหวาน',b.v[2]]].map(([k,v])=>`<div class="bar"><span>${k}</span><i style="--w:${v*20}%"></i></div>`).join('');
+ $('#bmeta').innerHTML=`<span>โพรเซส: <b>${b.p}</b></span><span>เหมาะกับ: <b>${b.brew}</b></span><span>คั่วล่าสุด: <b>ศ. 8 ม.ค. 2570</b></span>`;
+ $('#bprice').textContent=`ใส่ถุง · ${fmt(price())}.-`}
+$$('#sz button').forEach(x=>x.onclick=()=>{g=+x.dataset.g;$$('#sz button').forEach(y=>y.setAttribute('aria-pressed',y===x));pickB(bi)});
+pickB(0);
+$('#addBean').onclick=()=>{bag.push({n:B[bi].n,g,p:price()});const t=bag.reduce((a,b)=>a+b.p,0);
+ $('#bagline').textContent=`ใส่ถุงแล้ว ${bag.length} ถุง · รวม ${fmt(t)} บาท${bag.length>=3?' · ส่งฟรี':' · อีก '+(3-bag.length)+' ถุงส่งฟรี'}`;
+ $('#bagn').textContent=bag.length;$('#bagbtn').classList.add('on')};
+$('#bagbtn').onclick=()=>{const t=bag.reduce((a,b)=>a+b.p,0);const ship=bag.length>=3?0:50;
+ show(`สั่งเมล็ดคั่ว (ส่งพัสดุ)\n`+bag.map((b,i)=>`${i+1}. ${b.n} ${b.g>=1000?'1kg':b.g+'g'}  ${fmt(b.p)}`).join('\n')+`\nค่าส่ง ${ship?ship:'ฟรี'}\nรวม ${fmt(t+ship)} บาท\n\nรอบส่งถัดไป: พุธ 13 ม.ค. 2570\nกรุณาแจ้งชื่อ ที่อยู่ และเบอร์โทร`)};
+
+// menu toggle
+let mode='i';function menu(){$$('.mi .p').forEach(p=>{const v=p.dataset[mode];p.textContent=v?v+'.-':'ไม่มี';p.classList.toggle('na',!v)})}
+$$('#tg button').forEach(b=>b.onclick=()=>{mode=b.dataset.m;$$('#tg button').forEach(x=>x.setAttribute('aria-pressed',x===b));menu()});menu();
+
+// brew
+const M={
+ 'ดริป':{c:'15 g',w:'250 ml',g:'กลาง',t:165,s:['รินน้ำ 40 ml ให้ผงกาแฟพองตัว รอ 30 วินาที','รินเป็นวงจากกลางออกนอก จนครบ 150 ml','รินต่อจนครบ 250 ml ให้น้ำหยดหมดที่ 2:45']},
+ 'มอคค่าพ็อต':{c:'18 g',w:'180 ml',g:'ละเอียด',t:300,s:['ใส่น้ำร้อนในหม้อล่างถึงใต้วาล์ว','เกลี่ยผงให้เรียบ ไม่ต้องกด','ไฟกลาง ยกลงทันทีเมื่อเริ่มมีเสียงฟู่']},
+ 'เฟรนช์เพรส':{c:'20 g',w:'320 ml',g:'หยาบ',t:240,s:['เทน้ำร้อนทั้งหมด คนเบาๆ 3 รอบ','ปิดฝา รอ 4 นาที','กดช้าๆ แล้วรินออกทันที']},
+ 'โคลด์บรูว์':{c:'60 g',w:'600 ml',g:'หยาบมาก',t:0,s:['ผสมผงกาแฟกับน้ำเย็นในโหล','แช่ตู้เย็น 16–18 ชั่วโมง','กรองด้วยผ้าขาวบาง ผสมน้ำแข็ง 1:1']}};
+let mk='ดริป',tm=null,tl=0;const ms=$('#methods');
+Object.keys(M).forEach(k=>{const b=document.createElement('button');b.setAttribute('role','tab');b.textContent=k;b.onclick=()=>pickM(k);ms.appendChild(b)});
+const mmss=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
+function stopT(){clearInterval(tm);tm=null;$('#tbtn span').textContent='เริ่มจับเวลา'}
+function pickM(k){mk=k;const m=M[k];[...ms.children].forEach(b=>b.setAttribute('aria-selected',b.textContent===k));
+ $('#rc').textContent=m.c;$('#rw').textContent=m.w;$('#rg').textContent=m.g;$('#rt').textContent=m.t?mmss(m.t):'18 ชม.';
+ $('#rsteps').innerHTML=m.s.map(x=>`<li>${x}</li>`).join('');stopT();tl=0;$('#tout').textContent=m.t?'0:00':'—';$('#tbtn').disabled=!m.t;$('#tbtn').style.opacity=m.t?1:.4}
+pickM('ดริป');
+$('#tbtn').onclick=()=>{if(tm){stopT();return}const m=M[mk];tl=0;$('#tbtn span').textContent='หยุด';
+ tm=setInterval(()=>{tl++;$('#tout').textContent=mmss(tl);if(tl>=m.t){stopT();$('#tout').textContent='เสร็จ!'}},1000)};
+
+// class
+const D=[[9,'ม.ค.',0],[16,'ม.ค.',2],[23,'ม.ค.',6],[30,'ม.ค.',4],[6,'ก.พ.',1],[13,'ก.พ.',5],[20,'ก.พ.',3],[27,'ก.พ.',6]];
+let di=1;const dt=$('#dates');
+D.forEach(([d,m,s],i)=>{const b=document.createElement('button');b.type='button';const left=6-s;
+ b.innerHTML=`<small>เสาร์</small><b>${d}</b><small>${m} 2570</small><em>${left?'ว่าง '+left+' ที่':'เต็มแล้ว'}</em>`;
+ if(!left)b.disabled=true;b.onclick=()=>{di=i;draw()};dt.appendChild(b)});
+function draw(){[...dt.children].forEach((b,i)=>b.setAttribute('aria-pressed',i===di));kt()}
+function kt(){const n=+$('#kp').value;const t=n===2?3400:1890*n;$('#kt').textContent=fmt(t)+'.-';return t}
+$('#kp').onchange=kt;draw();
+$('#kf').onsubmit=e=>{e.preventDefault();for(const id of ['kn','kc']){const f=$('#'+id);if(!f.value.trim()){f.focus();f.style.borderColor='#B2513F';return}}
+ const [d,m]=D[di];show(`จองคลาสชงกาแฟที่บ้าน\nรอบ: เสาร์ ${d} ${m} 2570 เวลา 09:30–12:30\nชื่อ: ${$('#kn').value}\nจำนวน: ${$('#kp').value} คน\nค่าคลาส: ${fmt(kt())} บาท\nติดต่อ: ${$('#kc').value}\n\nร้านจะส่งเลขบัญชีให้โอนมัดจำ 50%`)};
+['kn','kc'].forEach(id=>$('#'+id).addEventListener('input',e=>e.target.style.borderColor=''));
+
+// hours highlight today
+const wd=new Date().getDay();const row=wd===1?1:(wd===0||wd===6)?6:2;const h=$(`#hours [data-d="${row}"]`);if(h)h.classList.add('today');
+
+// modal
+const ok=$('#ok');function show(t){$('#lm').textContent=t;ok.classList.add('show');$('#okx').focus()}
+const close=()=>ok.classList.remove('show');$('#okx').onclick=close;ok.onclick=e=>{if(e.target===ok)close()};
+addEventListener('keydown',e=>{if(e.key==='Escape'){close();tog(false)}});
+</script>
+</body>
+</html>

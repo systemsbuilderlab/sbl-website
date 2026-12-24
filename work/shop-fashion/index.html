@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ฝ้ายฟ้า Fai Fah Studio · เสื้อผ้าผ้าฝ้ายและลินิน ตัดเย็บที่เชียงใหม่</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cardo:ital,wght@0,400;0,700;1,400&family=Figtree:wght@400;500;600&family=Noto+Serif+Thai:wght@300;400&family=Anuphan:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#212121;--muted:#6d6a63;--cream:#faf8f2;--sand:#ecebe4;--olive:#7a7334;--olive2:#a79a3e;--line:#e4e1d8;--red:#b23a2e}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Figtree","Anuphan",sans-serif;color:var(--ink);background:#fff;font-size:15px;line-height:1.6;overflow-x:clip}
+.serif{font-family:"Cardo","Noto Serif Thai",serif;font-weight:400}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--olive);outline-offset:2px}
+.demo{position:relative;z-index:80;background:#1c1c1a;color:#d8d6cf;font-size:13px;text-align:center;padding:6px 16px;height:32px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.demo b{color:#fff;font-weight:500}
+
+/* announcement marquee */
+.ann{background:var(--sand);height:44px;overflow:hidden;position:relative;z-index:61;font-size:13px}
+.ann .track{display:flex;width:max-content;animation:mq 38s linear infinite;height:100%;align-items:center}
+.ann span{padding:0 56px;white-space:nowrap}
+.ann u{text-underline-offset:3px}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* header (overlays hero, turns white on scroll) */
+header{position:sticky;top:0;z-index:60;margin-bottom:-118px;color:#fff;transition:background .35s,color .35s,box-shadow .35s}
+header.solid{background:#fff;color:var(--ink);box-shadow:0 1px 0 var(--line)}
+.hrow{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:72px;padding:0 32px}
+.soc{display:flex;gap:18px}
+.soc svg,.tools svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.4}
+.logo{text-align:center;line-height:1}
+.logo small{display:block;font-size:11px;letter-spacing:.12em;margin-bottom:3px;font-family:"Anuphan"}
+.logo b{font-weight:400;font-size:17px;letter-spacing:.28em;font-family:"Figtree"}
+.tools{display:flex;gap:22px;justify-content:flex-end;align-items:center}
+.lang{font-size:13px;display:flex;gap:6px;align-items:center}
+.cartb{position:relative}
+.cartb i{position:absolute;top:-6px;right:-9px;background:var(--olive);color:#fff;font-style:normal;font-size:10px;min-width:17px;height:17px;border-radius:9px;display:grid;place-items:center;padding:0 4px}
+nav.main{display:flex;justify-content:center;gap:30px;height:46px;align-items:flex-start;font-size:14px}
+nav.main a{padding-bottom:3px;border-bottom:1px solid transparent}
+nav.main a:hover{border-color:currentColor}
+nav.main a.sale{color:#ff9d8f}
+header.solid nav.main a.sale{color:var(--red)}
+.burger{display:none}
+
+/* hero */
+.hero{position:relative;height:calc(100vh - 76px);min-height:620px;max-height:980px;display:grid;grid-template-columns:1fr 1fr;color:#fff}
+.hero img{width:100%;height:100%;object-fit:cover}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.32),rgba(0,0,0,.05) 30%,rgba(0,0,0,.12) 60%,rgba(0,0,0,.35))}
+.hero .cap{position:absolute;inset:auto 0 0 0;top:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;z-index:2;padding:120px 20px 0}
+.hero h1{font-size:clamp(44px,5.4vw,76px);line-height:1.1;font-weight:400}
+.hero p{font-style:italic;font-family:"Cardo","Noto Serif Thai";font-size:19px;margin:14px 0 30px}
+.hero .btns{display:flex;gap:26px;flex-wrap:wrap;justify-content:center}
+.btn{display:inline-block;background:var(--olive);color:#fff;padding:15px 26px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;transition:background .2s}
+.btn:hover{background:#5f5926}
+.up{opacity:0;transform:translateY(24px);animation:up 1s cubic-bezier(.2,.7,.2,1) forwards}
+.d1{animation-delay:.25s}.d2{animation-delay:.5s}
+@keyframes up{to{opacity:1;transform:none}}
+
+.rv{opacity:0;transform:translateY(26px);transition:opacity .9s,transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+/* since */
+.since{background:var(--cream);text-align:center;padding:58px 20px 62px}
+.since small{font-size:12px;letter-spacing:.2em}
+.since p{font-size:23px;line-height:1.55;margin-top:16px}
+
+/* lookbook slider */
+.look{padding:28px 0 60px}
+.slider{display:flex;gap:28px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 32px;scrollbar-width:none}
+.slider::-webkit-scrollbar{display:none}
+.lk{flex:0 0 calc((100% - 3*28px)/3.6);scroll-snap-align:start}
+.lk .ph{position:relative;aspect-ratio:3/4;overflow:hidden}
+.lk img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s}
+.lk:hover img{transform:scale(1.04)}
+.lk .ph span{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:28px;text-shadow:0 1px 14px rgba(0,0,0,.3);background:linear-gradient(transparent 40%,rgba(0,0,0,.18))}
+.ul{display:inline-block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;border-bottom:1px solid currentColor;padding-bottom:2px;margin-top:22px}
+.lk .ul{display:table;margin:22px auto 0}
+
+/* reviews */
+.rev{margin:0 32px;background:var(--cream);padding:34px 46px 30px}
+.rev .top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:14px}
+.stars{color:var(--olive);letter-spacing:2px;font-size:15px}
+.arrows{display:flex;gap:14px}
+.arrows button{width:30px;height:30px;display:grid;place-items:center}
+.arrows svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.5}
+.rtrack{display:flex;gap:40px;overflow-x:auto;scroll-behavior:smooth;scrollbar-width:none;padding-top:22px}
+.rtrack::-webkit-scrollbar{display:none}
+.rc{flex:0 0 calc((100% - 80px)/3);display:grid;grid-template-columns:56px 1fr;gap:16px}
+.av{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-family:"Cardo";font-size:20px;color:#fff}
+.rc .meta{display:flex;gap:12px;align-items:center;font-size:13px;color:var(--muted)}
+.rc h4{font-weight:600;font-size:14px;margin:6px 0 4px}
+.rc p{font-size:13.5px;color:#4a4843;line-height:1.55}
+.rc em{display:block;font-style:normal;font-size:13px;margin-top:8px;font-weight:500}
+.rev .all{text-align:right;margin-top:18px;font-size:12px}
+.rev .all a{border-bottom:1px solid}
+
+/* featured product */
+.feat{display:grid;grid-template-columns:1fr 1fr;gap:80px;max-width:1240px;margin:0 auto;padding:90px 32px}
+.feat .img{aspect-ratio:4/5;overflow:hidden;background:var(--sand)}
+.feat .img img{width:100%;height:100%;object-fit:cover}
+.crumb{font-size:12.5px;color:var(--muted)}
+.crumb i{display:inline-block;width:4px;height:4px;border-radius:50%;background:#bbb;margin:0 8px;vertical-align:middle}
+.pd h2,.pd h3{font-size:34px;line-height:1.2;margin:8px 0 10px}
+.pd .rate{font-size:14px;color:var(--muted);display:flex;gap:10px;align-items:center}
+.pd .price{font-size:18px;margin:16px 0 18px}
+.pd .price s{color:#999;font-size:15px;margin-left:8px}
+.pd .note{font-size:13px;color:var(--muted);line-height:1.7}
+.pd .note u{text-underline-offset:3px}
+.pd .box{display:flex;gap:12px;background:var(--cream);padding:10px 14px;font-size:13px;margin:16px 0 22px}
+.pd .box svg{flex:none;width:16px;height:16px;stroke:var(--olive);fill:none;stroke-width:2;margin-top:3px}
+.optl{display:flex;justify-content:space-between;font-size:14px;margin-bottom:4px}
+.optl span{color:var(--muted);font-size:13px}
+.optl button{text-decoration:underline;text-underline-offset:3px;font-size:13px}
+.sw{display:flex;gap:9px;flex-wrap:wrap;margin:8px 0 22px}
+.sw button{width:42px;height:42px;border:1px solid var(--line);outline-offset:2px;position:relative}
+.sw button.on{outline:1.5px solid var(--ink)}
+.sz{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 22px}
+.sz button{min-width:52px;height:40px;border:1px solid #cfcbc0;font-size:13px;padding:0 12px}
+.sz button.on{background:var(--olive);border-color:var(--olive);color:#fff}
+.sz button:disabled{color:#bbb;background:linear-gradient(to top right,transparent 49%,#d8d5cc 50%,transparent 51%);cursor:not-allowed}
+.buy{display:flex;gap:10px}
+.qty{display:flex;border:1px solid #cfcbc0;height:46px}
+.qty button{width:38px;font-size:17px}
+.qty span{width:30px;display:grid;place-items:center;font-size:14px}
+.add{flex:1;background:var(--olive);color:#fff;font-size:13px;letter-spacing:.08em;text-transform:uppercase;height:46px;transition:background .2s}
+.add:hover{background:#5f5926}
+.acc{margin-top:26px;border-top:1px solid var(--line)}
+.acc details{border-bottom:1px solid var(--line)}
+.acc summary{list-style:none;cursor:pointer;padding:14px 0;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;display:flex;justify-content:space-between}
+.acc summary:after{content:"+";font-size:16px}
+.acc details[open] summary:after{content:"–"}
+.acc .in{padding:0 0 16px;font-size:13.5px;color:#4a4843}
+.acc li{margin-left:18px}
+table.chart{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px}
+table.chart th,table.chart td{border:1px solid var(--line);padding:7px 6px;text-align:center}
+table.chart th{background:var(--cream);font-weight:500}
+
+/* split fabric */
+.split{display:grid;grid-template-columns:1fr 1fr;min-height:680px}
+.split .txt{background:var(--sand);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:60px 30px}
+.split h2{font-size:42px;font-weight:400;line-height:1.2}
+.split p{font-style:italic;font-family:"Cardo","Noto Serif Thai";margin-top:10px;font-size:16px}
+.split img{width:100%;height:100%;object-fit:cover}
+
+/* features */
+.feats{max-width:1440px;margin:0 auto;padding:90px 32px 80px;display:grid;grid-template-columns:repeat(4,1fr);gap:40px;background:var(--cream)}
+.feats svg{width:26px;height:26px;stroke:var(--ink);fill:none;stroke-width:1.2}
+.feats h3{font-size:30px;line-height:1.22;margin:18px 0 12px;font-weight:400}
+.feats p{font-size:13.5px;color:#46443f;line-height:1.65}
+.feats b{font-weight:600}
+
+/* favourites */
+.fav{position:relative;display:grid;grid-template-columns:1fr 1fr;height:900px;max-height:100vh;color:#fff}
+.fav img{width:100%;height:100%;object-fit:cover}
+.fav .cap{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:rgba(0,0,0,.14)}
+.fav h2{font-size:44px;font-weight:400;text-shadow:0 1px 20px rgba(0,0,0,.25)}
+.fav .ul{margin-top:12px}
+
+/* payment strip */
+.pays{text-align:center;padding:30px 20px 40px;border-bottom:1px solid var(--line)}
+.pays small{font-size:12px;letter-spacing:.2em;text-transform:uppercase}
+.pays .row{display:flex;justify-content:center;gap:64px;flex-wrap:wrap;margin-top:20px;font-size:21px;color:#2b2b2b}
+.pays .row span:nth-child(odd){font-family:"Cardo","Noto Serif Thai";font-style:italic}
+.pays .row span:nth-child(even){font-weight:600;letter-spacing:.04em}
+
+.quote{background:var(--cream);text-align:center;padding:64px 20px;font-size:20px;line-height:1.6}
+
+/* shop */
+.shop{max-width:1440px;margin:0 auto;padding:80px 32px 40px}
+.shop>h2{text-align:center;font-size:40px;font-weight:400;margin-bottom:34px}
+.cats{display:grid;grid-template-columns:repeat(4,1fr);gap:32px}
+.cat{text-align:center;cursor:pointer}
+.cat .ph{aspect-ratio:4/5;overflow:hidden}
+.cat img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s}
+.cat:hover img{transform:scale(1.04)}
+.bar{display:flex;justify-content:space-between;align-items:center;margin:80px 0 0;border-bottom:1px solid var(--line);padding-bottom:16px;gap:20px;flex-wrap:wrap}
+.bar h3{font-size:30px;font-weight:400}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs button{font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;padding:7px 14px;border:1px solid transparent}
+.tabs button.on{border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:40px 24px;padding-top:30px}
+.card{cursor:pointer}
+.card .ph{position:relative;aspect-ratio:3/4;overflow:hidden;background:var(--sand)}
+.card img{width:100%;height:100%;object-fit:cover;transition:transform 1s}
+.card:hover img{transform:scale(1.04)}
+.tag{position:absolute;top:12px;left:12px;background:#fff;font-size:11px;letter-spacing:.08em;padding:4px 8px;text-transform:uppercase}
+.tag.s{background:var(--red);color:#fff}
+.quick{position:absolute;left:12px;right:12px;bottom:12px;background:rgba(255,255,255,.94);text-align:center;padding:11px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;opacity:0;transform:translateY(8px);transition:.3s}
+.card:hover .quick{opacity:1;transform:none}
+.card h4{font-weight:400;font-size:14.5px;margin-top:14px}
+.card .pr{font-size:14px;margin-top:2px}
+.card .pr s{color:#999;margin-left:6px}
+.dots{display:flex;gap:6px;margin-top:8px}
+.dots i{width:12px;height:12px;border-radius:50%;border:1px solid rgba(0,0,0,.15)}
+
+/* instagram */
+.ig{text-align:center;padding:60px 0 0}
+.ig h2{font-size:28px;font-weight:400}
+.ig p{font-size:14px;margin-bottom:20px}
+.igrow{display:grid;grid-template-columns:repeat(7,1fr)}
+.igrow a{aspect-ratio:1;overflow:hidden;position:relative}
+.igrow img{width:100%;height:100%;object-fit:cover;transition:opacity .3s}
+.igrow a:hover img{opacity:.8}
+
+/* newsletter */
+.news{background:var(--olive2);color:#fff;text-align:center;padding:56px 20px 50px;margin-top:80px}
+.news h2{font-size:34px;font-weight:400}
+.news p{font-size:14px;max-width:440px;margin:8px auto 22px;opacity:.92}
+.news form{max-width:420px;margin:0 auto;display:grid;gap:10px}
+.news input{border:0;padding:13px 14px;font-size:14px;background:#fffdf7;color:var(--ink)}
+.news button{background:#3f3d38;color:#fff;padding:13px;font-size:14px}
+.news small{display:block;font-size:12px;margin-top:12px;opacity:.85}
+
+footer{background:var(--sand);padding:60px 32px 30px;margin-top:80px;font-size:14px}
+.fg{display:grid;grid-template-columns:2fr 1fr 1fr;gap:60px;max-width:1440px;margin:0 auto}
+footer h4{font-family:"Cardo","Noto Serif Thai";font-weight:400;font-size:22px;margin-bottom:14px}
+footer p{color:#3e3c37;font-size:13.5px;text-align:justify;margin-bottom:12px}
+footer li{list-style:none;margin-bottom:10px;font-size:13.5px}
+footer li a:hover{text-decoration:underline}
+.fb{max-width:1440px;margin:40px auto 0;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;font-size:12.5px;color:#55524b}
+.badges{display:flex;gap:6px;flex-wrap:wrap}
+.badges span{background:#fff;border:1px solid #d9d6cc;border-radius:3px;padding:3px 8px;font-size:11px;font-weight:600;color:#333}
+
+/* overlays */
+.scrim{position:fixed;inset:0;background:rgba(20,20,18,.42);z-index:90;opacity:0;pointer-events:none;transition:opacity .35s}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:#fff;z-index:95;transform:translateX(100%);transition:transform .45s cubic-bezier(.2,.7,.2,1);display:flex;flex-direction:column}
+.drawer.on{transform:none}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:20px 24px;border-bottom:1px solid var(--line)}
+.dh h3{font-family:"Cardo","Noto Serif Thai";font-weight:400;font-size:24px}
+.x{width:32px;height:32px;display:grid;place-items:center;font-size:22px;line-height:1}
+.ship{padding:14px 24px;font-size:13px;background:var(--cream)}
+.ship .pb{height:3px;background:#e2ded2;margin-top:8px}
+.ship .pb i{display:block;height:100%;background:var(--olive);transition:width .4s}
+.items{flex:1;overflow:auto;padding:8px 24px}
+.it{display:grid;grid-template-columns:84px 1fr auto;gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}
+.it img{width:84px;height:108px;object-fit:cover}
+.it h5{font-weight:500;font-size:14px}
+.it small{display:block;color:var(--muted);font-size:12.5px;margin:2px 0 8px}
+.it .qty{height:32px;width:max-content}
+.it .qty button{width:30px}
+.it .r{text-align:right;font-size:14px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-end}
+.it .rm{font-size:12px;color:var(--muted);text-decoration:underline}
+.empty{text-align:center;color:var(--muted);padding:60px 10px}
+.df{border-top:1px solid var(--line);padding:18px 24px 24px}
+.df .t{display:flex;justify-content:space-between;font-size:16px;margin-bottom:4px}
+.df small{display:block;color:var(--muted);font-size:12.5px;margin-bottom:14px}
+.df .add{width:100%}
+
+.page{position:fixed;inset:0;z-index:100;background:#fff;overflow:auto;opacity:0;pointer-events:none;transform:translateY(16px);transition:opacity .35s,transform .35s}
+.page.on{opacity:1;pointer-events:auto;transform:none}
+.ph-top{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;height:64px;padding:0 32px;z-index:2}
+.back{font-size:13px;display:flex;gap:8px;align-items:center}
+.pdp{display:grid;grid-template-columns:1.1fr 1fr;gap:70px;max-width:1300px;margin:0 auto;padding:40px 32px 80px}
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gal img{width:100%;aspect-ratio:3/4;object-fit:cover}
+.gal img:first-child{grid-column:1/-1;aspect-ratio:4/5}
+.pdp .pd{position:sticky;top:90px;align-self:start}
+
+.co{display:grid;grid-template-columns:1.2fr 1fr;max-width:1180px;margin:0 auto;min-height:calc(100vh - 64px)}
+.co .f{padding:40px 50px 60px 32px}
+.co .s{background:var(--cream);padding:40px 32px;border-left:1px solid var(--line)}
+.co h3{font-family:"Cardo","Noto Serif Thai";font-weight:400;font-size:24px;margin:26px 0 12px}
+.co h3:first-child{margin-top:0}
+.fl{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fl .w{grid-column:1/-1}
+.co input,.co select,.co textarea{width:100%;border:1px solid #d3cfc4;padding:12px;font-size:14px;background:#fff;font-family:inherit}
+.opt{display:flex;align-items:center;gap:12px;border:1px solid #d3cfc4;padding:13px 14px;margin-bottom:-1px;cursor:pointer;font-size:14px;background:#fff}
+.opt.on{border-color:var(--ink);position:relative;z-index:1}
+.opt input{width:auto;accent-color:var(--olive)}
+.opt b{margin-left:auto;font-weight:500}
+.payx{border:1px solid #d3cfc4;border-top:0;padding:16px;font-size:13.5px;background:#fbfaf6;display:none}
+.payx.on{display:block}
+.qr{display:flex;gap:18px;align-items:center}
+.qr svg{width:120px;height:120px;flex:none;background:#fff;padding:6px;border:1px solid #ddd}
+.sum .li{display:grid;grid-template-columns:60px 1fr auto;gap:12px;align-items:center;margin-bottom:14px;font-size:13.5px}
+.sum .li img{width:60px;height:76px;object-fit:cover}
+.sum .tr{display:flex;justify-content:space-between;font-size:14px;margin:8px 0}
+.sum .tot{border-top:1px solid var(--line);padding-top:14px;font-size:18px}
+.done{max-width:760px;margin:0 auto;padding:60px 24px 80px;text-align:center}
+.done .ok{width:58px;height:58px;border-radius:50%;background:var(--olive);display:grid;place-items:center;margin:0 auto 18px}
+.done .ok svg{width:26px;height:26px;stroke:#fff;fill:none;stroke-width:2.4}
+.done h2{font-family:"Cardo","Noto Serif Thai";font-weight:400;font-size:34px}
+.done p{color:var(--muted);margin-top:6px}
+.line{margin:34px auto 0;max-width:420px;text-align:left;background:#8cabd9;border-radius:14px;padding:16px;font-size:13.5px}
+.line .lh{display:flex;align-items:center;gap:10px;color:#fff;font-size:13px;margin-bottom:12px}
+.line .lh i{width:30px;height:30px;border-radius:50%;background:#06c755;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:11px}
+.bubble{background:#fff;border-radius:4px 16px 16px 16px;padding:12px 14px;white-space:pre-line;line-height:1.6;color:#222}
+.line small{display:block;color:#eef3fb;font-size:11px;margin-top:6px;text-align:right}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:#222;color:#fff;padding:11px 18px;font-size:13.5px;z-index:120;opacity:0;transition:.3s;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.mnav{position:fixed;top:0;left:0;bottom:0;width:min(320px,86%);background:#fff;z-index:96;transform:translateX(-100%);transition:transform .4s;padding:22px 26px}
+.mnav.on{transform:none}
+.mnav a{display:block;padding:13px 0;border-bottom:1px solid var(--line);font-size:16px}
+
+@media (max-width:1000px){
+  .feat,.pdp{grid-template-columns:1fr;gap:34px}
+  .pdp .pd{position:static}
+  .feats{grid-template-columns:1fr 1fr}
+  .grid{grid-template-columns:repeat(3,1fr)}
+  .rc{flex-basis:calc((100% - 40px)/2)}
+  .co{grid-template-columns:1fr}.co .s{border-left:0}
+}
+@media (max-width:760px){
+  body{font-size:14.5px}
+  .demo{font-size:12px}
+  .ann{height:36px;font-size:12px}
+  header{margin-bottom:-60px}
+  .hrow{height:60px;padding:0 16px;grid-template-columns:1fr auto 1fr}
+  .soc,.lang,.tools .acct,nav.main{display:none}
+  .burger{display:block}
+  .burger svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.5}
+  .tools{gap:18px}
+  .logo b{font-size:14px;letter-spacing:.22em}
+  .hero{grid-template-columns:1fr;height:78vh;min-height:520px}
+  .hero img+img{display:none}
+  .hero p{font-size:16px}
+  .hero .btns{flex-direction:column;gap:10px;width:100%;max-width:280px}
+  .since p{font-size:18px}
+  .slider{gap:14px;padding:0 16px}
+  .lk{flex-basis:72%}
+  .rev{margin:0 16px;padding:24px 18px}
+  .rc{flex-basis:100%}
+  .feat{padding:60px 16px}
+  .pd h2,.pd h3{font-size:28px}
+  .split{grid-template-columns:1fr;min-height:0}
+  .split .txt{padding:60px 20px}
+  .split h2,.fav h2{font-size:32px}
+  .split img{aspect-ratio:1}
+  .feats{grid-template-columns:1fr;padding:60px 20px;gap:34px}
+  .fav{height:560px}
+  .pays .row{gap:14px 28px;font-size:17px}
+  .shop{padding:60px 16px 20px}
+  .shop>h2{font-size:30px}
+  .cats{grid-template-columns:1fr 1fr;gap:18px 12px}
+  .grid{grid-template-columns:1fr 1fr;gap:28px 12px}
+  .quick{display:none}
+  .igrow{grid-template-columns:repeat(4,1fr)}
+  .igrow a:nth-child(n+5){display:none}
+  .fg{grid-template-columns:1fr 1fr;gap:30px}
+  .fg>div:first-child{grid-column:1/-1}
+  footer{padding:44px 20px 24px}
+  .ph-top{padding:0 16px}
+  .pdp{padding:20px 16px 60px}
+  .co .f{padding:28px 16px}
+  .co .s{padding:28px 16px}
+  .fl{grid-template-columns:1fr}
+  .secure{display:none}
+  .ph-top .logo b{letter-spacing:.14em}
+}
+/* Thai text: keep letter-spacing tight */
+.ul,.btn,.add,.since small,.acc summary,.tabs button,.tag,.pays small,.quick{letter-spacing:.03em}
+.ul{font-size:13px}.btn,.add{font-size:14px}
+</style>
+</head>
+<body>
+<div class="demo">เว็บไซต์ตัวอย่างโดย <b>ทีม SBL</b> · ข้อมูลสมมติ</div>
+
+<div class="ann" aria-label="ประกาศ"><div class="track">
+  <span>ส่งฟรีทั่วไทยเมื่อช้อปครบ 1,500 บาท</span><span>เปลี่ยนไซซ์ฟรีภายใน 14 วัน</span><span><u>สมัครรับข่าวสาร รับโค้ดลด 10%</u></span><span>สั่งก่อน 14:00 น. ส่งออกวันเดียวกัน (จ.–ศ.)</span>
+  <span>ส่งฟรีทั่วไทยเมื่อช้อปครบ 1,500 บาท</span><span>เปลี่ยนไซซ์ฟรีภายใน 14 วัน</span><span><u>สมัครรับข่าวสาร รับโค้ดลด 10%</u></span><span>สั่งก่อน 14:00 น. ส่งออกวันเดียวกัน (จ.–ศ.)</span>
+</div></div>
+
+<header id="hd">
+  <div class="hrow">
+    <div>
+      <button class="burger" aria-label="เมนู" onclick="openM()"><svg viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
+      <div class="soc">
+        <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/></svg></a>
+        <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8z"/></svg></a>
+        <a href="#" aria-label="LINE"><svg viewBox="0 0 24 24"><path d="M12 3C6.5 3 2.5 6.6 2.5 10.9c0 3.9 3.2 7 7.6 7.7.6.1.5.6.4 1.6 0 .4-.3 1.4 1.1.8 1.4-.6 7.6-4.4 9.1-7.6.6-1.1.8-1.9.8-2.5C21.5 6.6 17.5 3 12 3z"/></svg></a>
+      </div>
+    </div>
+    <a class="logo" href="#top"><small>ฝ้ายฟ้า</small><b>FAI FAH STUDIO</b></a>
+    <div class="tools">
+      <span class="lang">TH · บาท</span>
+      <a href="#" class="acct" aria-label="บัญชี"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.5-6 8-6s7 2 8 6"/></svg></a>
+      <a href="#shop" aria-label="ค้นหา"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+      <button class="cartb" aria-label="ตะกร้า" onclick="openCart()"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 11h11.2L21 7H6.2"/><circle cx="9" cy="19.5" r="1.3"/><circle cx="17" cy="19.5" r="1.3"/></svg><i id="cc">0</i></button>
+    </div>
+  </div>
+  <nav class="main">
+    <a href="#shop" onclick="filt('new')">สินค้าใหม่</a>
+    <a href="#shop" class="sale" onclick="filt('sale')">ลดราคา</a>
+    <a href="#shop" onclick="filt('dress')">เดรส</a>
+    <a href="#shop" onclick="filt('top')">เสื้อ &amp; เชิ้ต</a>
+    <a href="#shop" onclick="filt('skirt')">กระโปรง</a>
+    <a href="#shop" onclick="filt('pants')">กางเกง</a>
+    <a href="#fabric">ผ้าของเรา</a>
+    <a href="#about">เกี่ยวกับเรา</a>
+  </nav>
+</header>
+
+<main id="top">
+<section class="hero">
+  <!-- pexels 27018602 --><img src="img/hero1.jpg" alt="หญิงสาวในเดรสผ้าฝ้ายสีขาวนวลในสวน">
+  <!-- pexels 27073257 --><img src="img/hero2.jpg" alt="เดรสฝ้ายแขนพองสีขาวนวล">
+  <div class="cap">
+    <h1 class="serif up">ฝ้ายหน้าหนาว</h1>
+    <p class="up d1">คอลเลกชันใหม่ ผ้าฝ้ายทอมือเนื้อหนาขึ้นนิด ใส่สบายตลอดวัน</p>
+    <div class="btns up d2"><a class="btn" href="#shop" onclick="filt('new')">ดูคอลเลกชันใหม่</a><a class="btn" href="#shop" onclick="filt('all')">ช้อปลินินใส่ทุกวัน</a></div>
+  </div>
+</section>
+
+<section class="since" id="about">
+  <small class="rv">SINCE 2018 · เชียงใหม่</small>
+  <p class="serif rv">ผ้าฝ้ายทอมือจากน่านและลินินฟอกนุ่ม<br>ตัดเย็บทีละตัวโดยช่างประจำห้องเย็บของเรา</p>
+</section>
+
+<section class="look">
+  <div class="slider">
+    <a class="lk rv" href="#shop" onclick="filt('dress')"><div class="ph"><!-- pexels 11417218 --><img src="img/look1.jpg" alt="เดรสคอบัวแขนยาว" loading="lazy"><span class="serif">ลำดวน คอลเลกชัน</span></div><span class="ul">ดูลุคบุ๊ก</span></a>
+    <a class="lk rv" href="#shop" onclick="filt('new')"><div class="ph"><!-- pexels 4008492 --><img src="img/look2.jpg" alt="เดรสสีขาวในทุ่งหญ้า" loading="lazy"><span class="serif">สินค้าใหม่</span></div><span class="ul">ช้อปสินค้าใหม่</span></a>
+    <a class="lk rv" href="#shop" onclick="filt('top')"><div class="ph"><!-- pexels 17427594 --><img src="img/look3.jpg" alt="เสื้อเชิ้ตสีครีม" loading="lazy"><span class="serif">เชิ้ตใส่ทำงาน</span></div><span class="ul">ช้อปเสื้อและเชิ้ต</span></a>
+    <a class="lk rv" href="#shop" onclick="filt('skirt')"><div class="ph"><!-- pexels 3045389 --><img src="img/look4.jpg" alt="กระโปรงยาวบนดอย" loading="lazy"><span class="serif">เที่ยวดอย</span></div><span class="ul">ช้อปกระโปรง</span></a>
+    <a class="lk rv" href="#fabric"><div class="ph"><!-- pexels 8769361 --><img src="img/studio.jpg" alt="ช่างกำลังวางแพตเทิร์นในห้องเย็บ" loading="lazy"><span class="serif">ห้องเย็บของเรา</span></div><span class="ul">อ่านเรื่องของเรา</span></a>
+  </div>
+</section>
+
+<section class="rev rv" aria-label="รีวิวจากลูกค้า">
+  <div class="top"><div><span class="stars">★★★★★</span> &nbsp;<span style="font-size:14px">4.9 จาก 2,184 รีวิว</span></div>
+    <div class="arrows"><button aria-label="ก่อนหน้า" onclick="rs(-1)"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button><button aria-label="ถัดไป" onclick="rs(1)"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button></div></div>
+  <div class="rtrack" id="rtrack"></div>
+  <div class="all"><a href="#">อ่านรีวิวทั้งหมด</a></div>
+</section>
+
+<section class="feat" id="feat">
+  <div class="img rv"><!-- pexels 25565823 --><img src="img/feat.jpg" alt="เดรสสายเดี่ยวลินินสีครีม" loading="lazy"></div>
+  <div class="pd rv" id="featPd"></div>
+</section>
+
+<section class="split" id="fabric">
+  <div class="txt rv"><h2 class="serif">ฝ้ายทอมือ<br>จากเมืองน่าน</h2><p>เนื้อผ้า ลายทอ และความอุ่นที่พอดีกับหน้าหนาวบ้านเรา</p><a class="ul" href="#feats">ดูว่าเราเลือกผ้าอย่างไร</a></div>
+  <!-- pexels 6461401 --><img src="img/fabric.jpg" alt="ผ้าลินินพับซ้อนหลายสี" loading="lazy">
+</section>
+
+<section class="feats" id="feats">
+  <div class="rv"><svg viewBox="0 0 24 24"><path d="M12 21c-5-3-8-7-8-11a8 8 0 0 1 16 0c0 4-3 8-8 11z"/><path d="M12 21V9"/></svg><h3 class="serif">ฝ้ายธรรมชาติ<br>จากกลุ่มทอผ้าน่าน</h3><p>เราซื้อผ้าฝ้ายตรงจาก <b>กลุ่มทอผ้า 3 หมู่บ้านในอำเภอปัว</b> ย้อมด้วยสีที่ผ่านการทดสอบว่าปลอดภัยต่อผิว ไม่มีสารฟอร์มาลดีไฮด์ ซักแล้วสีไม่ตก</p></div>
+  <div class="rv"><svg viewBox="0 0 24 24"><path d="M7 18a5 5 0 0 1 1-9.9A6 6 0 0 1 19 9a4.5 4.5 0 0 1-1 9H7z"/></svg><h3 class="serif">ลินินฟอกนุ่ม<br>ไม่ต้องรีด</h3><p>ลินินทุกผืนผ่านการ <b>Stone wash</b> 2 รอบก่อนตัด ผ้านุ่มตั้งแต่วันแรก ไม่หดหลังซัก ยับนิดๆ แบบเป็นธรรมชาติ ใส่ไปทำงานได้โดยไม่ต้องรีด</p></div>
+  <div class="rv"><svg viewBox="0 0 24 24"><path d="M6 3v18M18 3v18M6 8h12M6 16h12"/></svg><h3 class="serif">ช่างประจำ<br>ตัดเย็บทีละตัว</h3><p>ช่าง 7 คนในห้องเย็บที่ <b>อำเภอสันกำแพง</b> ดูแลชุดหนึ่งตัวตั้งแต่ตัดจนรีดพับ ตะเข็บทุกเส้นเก็บริมแบบเฟรนช์ซีม ใส่ได้หลายปี</p></div>
+  <div class="rv"><svg viewBox="0 0 24 24"><path d="m12 3 2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z"/></svg><h3 class="serif">สั่งตัดตามสัดส่วน<br>เพิ่มเพียง 200 บาท</h3><p>ส่งรอบอก เอว สะโพก และความยาวที่ต้องการทาง LINE <b>เราตัดให้พอดีตัว</b> ใช้เวลา 7–10 วันทำการ ทุกตัวเลือกสีที่มีในคลังผ้าได้</p></div>
+</section>
+
+<section class="fav">
+  <!-- pexels 7578742 --><img src="img/fav1.jpg" alt="เสื้อดำกับกระโปรงลินินสีครีม" loading="lazy">
+  <!-- pexels 7578398 --><img src="img/fav2.jpg" alt="ลุคมินิมอลเสื้อดำกระโปรงสีเบจ" loading="lazy">
+  <div class="cap rv"><h2 class="serif">ตัวโปรดที่ลูกค้าสั่งซ้ำ</h2><a class="ul" href="#shop" onclick="filt('best')">ดูสินค้าขายดี</a></div>
+</section>
+
+<section class="pays">
+  <small>ชำระเงินได้หลายทาง</small>
+  <div class="row"><span>พร้อมเพย์</span><span>โอนผ่านธนาคาร</span><span>บัตรเครดิต / เดบิต</span><span>เก็บเงินปลายทาง</span></div>
+</section>
+
+<section class="quote serif rv">ผ้าฝ้ายกับลินินไม่ได้เรียบตึงเสมอไป และนั่นคือเสน่ห์ของมัน<br>ยับนิดๆ นุ่มขึ้นทุกครั้งที่ซัก และดูเป็นคุณมากขึ้นทุกวันที่ใส่</section>
+
+<section class="shop" id="shop">
+  <h2 class="serif rv">ช้อปเสื้อผ้าผู้หญิง</h2>
+  <div class="cats">
+    <div class="cat rv" onclick="filt('dress',1)"><div class="ph"><!-- pexels 12042265 --><img src="img/cat-dress.jpg" alt="เดรส" loading="lazy"></div><span class="ul">เดรสทั้งหมด</span></div>
+    <div class="cat rv" onclick="filt('top',1)"><div class="ph"><!-- pexels 4972985 --><img src="img/cat-top.jpg" alt="เสื้อและเชิ้ต" loading="lazy"></div><span class="ul">เสื้อและเชิ้ต</span></div>
+    <div class="cat rv" onclick="filt('skirt',1)"><div class="ph"><!-- pexels 5975811 --><img src="img/cat-skirt.jpg" alt="กระโปรง" loading="lazy"></div><span class="ul">กระโปรง</span></div>
+    <div class="cat rv" onclick="filt('pants',1)"><div class="ph"><!-- pexels 19738573 --><img src="img/cat-pants.jpg" alt="กางเกง" loading="lazy"></div><span class="ul">กางเกง</span></div>
+  </div>
+  <div class="bar" id="list"><h3 class="serif" id="lt">สินค้าทั้งหมด</h3>
+    <div class="tabs" id="tabs"></div></div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section class="ig">
+  <h2 class="serif">@faifah.studio</h2><p>ผู้ติดตาม 48.2k</p>
+  <div class="igrow">
+    <a href="#"><!-- pexels 17281873 --><img src="img/ig1.jpg" alt="เชิ้ตลินินบนราว" loading="lazy"></a>
+    <a href="#"><!-- pexels 6461477 --><img src="img/ig2.jpg" alt="เสื้อลินินหลายสี" loading="lazy"></a>
+    <a href="#"><!-- pexels 7232405 --><img src="img/ig3.jpg" alt="เนื้อผ้าลินิน" loading="lazy"></a>
+    <a href="#"><!-- pexels 18797320 --><img src="img/ig4.jpg" alt="ราวแขวนเสื้อในสตูดิโอ" loading="lazy"></a>
+    <a href="#"><!-- pexels 8483478 --><img src="img/ig5.jpg" alt="เชิ้ตลินินโทนพาสเทล" loading="lazy"></a>
+    <a href="#"><!-- pexels 2761223 --><img src="img/ig6.jpg" alt="ลุคกระโปรงยาวสีเขียวขี้ม้า" loading="lazy"></a>
+    <a href="#"><!-- pexels 8769335 --><img src="img/ig7.jpg" alt="ช่างวาดแพตเทิร์น" loading="lazy"></a>
+  </div>
+</section>
+
+<section class="news">
+  <h2 class="serif">รับข่าวสารก่อนใคร</h2>
+  <p>สมัครรับอีเมล รับโค้ดลด 10% สำหรับออเดอร์แรก และรู้ก่อนเมื่อคอลเลกชันใหม่หรือรอบลดราคาเปิด</p>
+  <form onsubmit="event.preventDefault();this.innerHTML='<p style=\'margin:0\'>ขอบคุณค่ะ โค้ด <b>FAIFAH10</b> ส่งไปที่อีเมลแล้ว (ตัวอย่าง)</p>'">
+    <input type="email" required placeholder="อีเมลของคุณ" aria-label="อีเมล"><button>สมัครรับข่าวสาร</button>
+  </form>
+  <small>ยกเลิกได้ทุกเมื่อ อ่านนโยบายความเป็นส่วนตัวของเรา</small>
+</section>
+</main>
+
+<footer>
+  <div class="fg">
+    <div><h4>เกี่ยวกับฝ้ายฟ้า</h4>
+      <p>ฝ้ายฟ้าเริ่มจากจักรเย็บผ้าหนึ่งตัวในห้องแถวที่เชียงใหม่เมื่อปี 2561 วันนี้เรามีช่าง 7 คน และทำงานกับกลุ่มทอผ้าในจังหวัดน่านโดยตรง ทุกตัวตัดเย็บจำนวนน้อยตามรอบ เพื่อไม่ให้เหลือผ้าทิ้ง</p>
+      <p>หน้าร้านเปิดให้ลองชุดที่ ถ.เจริญราษฎร์ อ.เมือง เชียงใหม่ ทุกวันพุธ–อาทิตย์ 10:00–18:00 น. · โทร 08x-xxx-xxxx · LINE @faifah.studio</p></div>
+    <div><h4>บริษัท</h4><ul><li><a href="#about">เรื่องของเรา</a></li><li><a href="#fabric">ผ้าที่เราใช้</a></li><li><a href="#">หน้าร้านเชียงใหม่</a></li><li><a href="#">ร่วมงานกับเรา</a></li></ul></div>
+    <div><h4>ช่วยเหลือ</h4><ul><li><a href="#" onclick="openChart();return false">ตารางไซซ์</a></li><li><a href="#">การจัดส่ง</a></li><li><a href="#">เปลี่ยนไซซ์และคืนสินค้า</a></li><li><a href="#">วิธีดูแลผ้าฝ้ายและลินิน</a></li><li><a href="#">ติดต่อเรา</a></li></ul></div>
+  </div>
+  <div class="fb"><span>© 2569 ฝ้ายฟ้า สตูดิโอ (ชื่อสมมติ) · เว็บไซต์ตัวอย่างโดยทีม SBL</span>
+    <div class="badges"><span>พร้อมเพย์</span><span>โอนธนาคาร</span><span>VISA</span><span>Mastercard</span><span>JCB</span><span>เก็บเงินปลายทาง</span></div></div>
+</footer>
+
+<!-- mobile nav -->
+<div class="mnav" id="mnav"><div class="dh" style="padding:0 0 12px"><span class="logo" style="text-align:left"><small>ฝ้ายฟ้า</small><b style="font-size:14px">FAI FAH STUDIO</b></span><button class="x" onclick="closeAll()" aria-label="ปิด">×</button></div>
+  <a href="#shop" onclick="filt('new');closeAll()">สินค้าใหม่</a><a href="#shop" onclick="filt('sale');closeAll()" style="color:var(--red)">ลดราคา</a><a href="#shop" onclick="filt('dress');closeAll()">เดรส</a><a href="#shop" onclick="filt('top');closeAll()">เสื้อ &amp; เชิ้ต</a><a href="#shop" onclick="filt('skirt');closeAll()">กระโปรง</a><a href="#shop" onclick="filt('pants');closeAll()">กางเกง</a><a href="#fabric" onclick="closeAll()">ผ้าของเรา</a><a href="#about" onclick="closeAll()">เกี่ยวกับเรา</a></div>
+
+<div class="scrim" id="scrim" onclick="closeAll()"></div>
+
+<!-- cart drawer -->
+<aside class="drawer" id="cart" aria-label="ตะกร้าสินค้า">
+  <div class="dh"><h3>ตะกร้าของคุณ</h3><button class="x" onclick="closeAll()" aria-label="ปิด">×</button></div>
+  <div class="ship" id="shipbar"></div>
+  <div class="items" id="items"></div>
+  <div class="df"><div class="t"><span>ยอดรวม</span><b id="sub">฿0</b></div><small>ค่าส่งคำนวณในขั้นตอนชำระเงิน</small><button class="add" onclick="openCheckout()">ชำระเงิน</button></div>
+</aside>
+
+<!-- product page -->
+<div class="page" id="pdp" role="dialog" aria-label="หน้าสินค้า">
+  <div class="ph-top"><button class="back" onclick="closePage('pdp')">← กลับไปหน้าร้าน</button><a class="logo" href="#" onclick="closePage('pdp');return false"><small>ฝ้ายฟ้า</small><b style="font-size:14px">FAI FAH STUDIO</b></a><button class="cartb" onclick="openCart()" aria-label="ตะกร้า"><svg viewBox="0 0 24 24" style="width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.4"><path d="M3 4h2l2.4 11h11.2L21 7H6.2"/><circle cx="9" cy="19.5" r="1.3"/><circle cx="17" cy="19.5" r="1.3"/></svg><i class="cc2">0</i></button></div>
+  <div class="pdp"><div class="gal" id="gal"></div><div class="pd" id="pdpPd"></div></div>
+</div>
+
+<!-- checkout -->
+<div class="page" id="co" role="dialog" aria-label="ชำระเงิน">
+  <div class="ph-top"><button class="back" onclick="closePage('co')">← กลับไปตะกร้า</button><span class="logo"><small>ฝ้ายฟ้า</small><b style="font-size:14px">FAI FAH STUDIO</b></span><span class="secure" style="font-size:12.5px;color:var(--muted)">ชำระเงินปลอดภัย</span></div>
+  <div id="coBody"></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const IMG='img/';
+/* product photos reuse the images above (pexels IDs in the HTML comments); shirt = pexels 22441297 */
+const P=[
+ {id:'p1',n:'เดรสฝ้ายแขนพอง รุ่นมะลิ',c:'dress',p:1890,img:['hero2','hero1','cat-dress'],col:[['ขาวนวล','#f1ece0'],['เขียวมะกอก','#76744a'],['น้ำตาลดิน','#8b5d45']],out:['XL'],tag:'new',r:4.9,rn:312,d:'เดรสผ้าฝ้ายทอมือเนื้อกลาง แขนพองจับจีบเล็กน้อย กระโปรงสองชั้นบานพอดี มีกระเป๋าข้างทั้งสองฝั่ง',best:1},
+ {id:'p2',n:'เดรสคอบัวแขนยาว รุ่นลำดวน',c:'dress',p:2190,img:['look1','studio','ig7'],col:[['ขาวนวล','#f1ece0'],['ฟ้าหม่น','#9fb0bf']],out:[],tag:'new',r:4.8,rn:96,d:'เดรสคอบัวผ้าฝ้ายลายดอบบี้ กระดุมหน้าถึงเอว ปลายแขนจั๊มยางยืดนุ่ม ใส่ช่วงหน้าหนาวกำลังดี'},
+ {id:'p3',n:'เดรสสายเดี่ยวลินิน รุ่นแก้ว',c:'dress',p:1590,op:1890,img:['feat','look2','ig3'],col:[['ครีม','#efe5cf'],['ดำ','#2a2a28'],['เขียวใบชา','#9aa77b']],out:['XS'],tag:'sale',r:4.9,rn:418,d:'เดรสสายเดี่ยวผ้าลินินฟอกนุ่ม ปรับความยาวสายได้ ซับในผ้าฝ้ายบาง ใส่เดี่ยวหรือซ้อนเชิ้ตก็ได้',best:1},
+ {id:'p4',n:'เชิ้ตลินินคอจีน รุ่นพุด',c:'top',p:1290,img:['shirt'/* pexels 22441297 */,'ig1','ig5'],col:[['ขาวนวล','#efeadc'],['เทาหิน','#a6a39b'],['เขียวมะกอก','#76744a']],out:[],r:4.8,rn:205,d:'เชิ้ตคอจีนผ้าลินิน 100% กระดุมผ้าผูกปม ทรงหลวมเล็กน้อย ใส่ได้ทั้งผู้หญิงและผู้ชาย',best:1},
+ {id:'p5',n:'เชิ้ตฝ้ายโอเวอร์ไซซ์ รุ่นจำปี',c:'top',p:1390,img:['cat-top','ig2','ig4'],col:[['ขาว','#f6f5f0'],['ครามอ่อน','#7f93ad']],out:['XS','XL'],tag:'new',r:4.7,rn:64,d:'เชิ้ตทรงโอเวอร์ไซซ์ ผ้าฝ้ายทอแน่นแต่บาง ระบายอากาศดี ไหล่ตก แขนยาวพับได้'},
+ {id:'p6',n:'เสื้อเชิ้ตแขนยาว รุ่นชบา',c:'top',p:1190,op:1450,img:['look3','ig5','ig1'],col:[['ครีม','#efe5cf'],['ชมพูกลีบบัว','#e1c3b8']],out:[],tag:'sale',r:4.8,rn:151,d:'เชิ้ตผ้าฝ้ายผสมลินิน ปกเชิ้ตคลาสสิก ทรงพอดีตัว ใส่ไปทำงานได้ทุกวัน'},
+ {id:'p7',n:'กระโปรงยาวลินินเอวยาง รุ่นปีบ',c:'skirt',p:1450,img:['cat-skirt','fav2','fav1'],col:[['เบจ','#d7c9ad'],['ดำ','#2a2a28'],['น้ำตาลดิน','#8b5d45']],out:['XL'],r:4.9,rn:287,d:'กระโปรงลินินยาวคลุมข้อเท้า เอวยางยืดด้านหลัง มีกระเป๋าล้วงข้าง ผ้าทิ้งตัวสวย',best:1},
+ {id:'p8',n:'กางเกงขากว้างลินิน รุ่นรำเพย',c:'pants',p:1350,img:['cat-pants','ig4','ig3'],col:[['ครีม','#efe5cf'],['เทาหิน','#a6a39b']],out:[],tag:'new',r:4.8,rn:173,d:'กางเกงขากว้างเอวสูง ผ้าลินินฟอกนุ่ม จีบหน้าสองจีบ ขอบเอวยางด้านหลัง ยาวคลุมตาตุ่ม'},
+ {id:'p9',n:'กระโปรงพลีทฝ้าย รุ่นกาสะลอง',c:'skirt',p:1490,img:['look4','ig6','ig2'],col:[['ดำ','#2a2a28'],['เขียวขี้ม้า','#6b6a4b']],out:['XS'],r:4.7,rn:58,d:'กระโปรงพลีทผ้าฝ้ายเนื้อหนาพิเศษสำหรับหน้าหนาว ยาวครึ่งแข้ง ซิปซ่อนด้านข้าง'},
+ {id:'p10',n:'เชิ้ตแขนสั้นทรงกล่อง รุ่นนิล',c:'top',p:1150,img:['fav2','fav1','ig2'],col:[['ดำ','#2a2a28'],['ขาวนวล','#efeadc']],out:[],r:4.8,rn:122,d:'เชิ้ตแขนสั้นทรงกล่องผ้าฝ้ายทอแน่น ปกตั้งเล็ก กระดุมซ่อน ใส่คู่กับกระโปรงหรือกางเกงขากว้างก็เข้ากัน',best:1},
+ {id:'p11',n:'กระโปรงลินินทรงเอ รุ่นพะยอม',c:'skirt',p:1290,img:['ig6','look4','ig3'],col:[['เขียวขี้ม้า','#6b6a4b'],['เบจ','#d7c9ad']],out:['XS'],tag:'new',r:4.7,rn:41,d:'กระโปรงทรงเอผ้าลินินเนื้อหนา ยาวคลุมเข่า กระดุมไม้มะพร้าวด้านหน้า มีกระเป๋าปะสองข้าง'},
+ {id:'p12',n:'เดรสระบายแขนสั้น รุ่นแสงจันทร์',c:'dress',p:1790,img:['look2','look1','ig4'],col:[['ขาว','#f6f5f0'],['ฟ้าหม่น','#9fb0bf']],out:['XL'],r:4.8,rn:77,d:'เดรสผ้าฝ้ายบางเบา แขนระบายสองชั้น ผูกโบว์ด้านหลังปรับเอวได้ ยาวเหนือเข่าเล็กน้อย'},
+];
+const SIZES=['XS','S','M','L','XL'];
+const CHART=`<table class="chart"><tr><th>ไซซ์</th><th>อก (นิ้ว)</th><th>เอว (นิ้ว)</th><th>สะโพก (นิ้ว)</th><th>ส่วนสูงแนะนำ</th></tr>
+<tr><td>XS</td><td>32</td><td>25</td><td>34</td><td>150–155</td></tr><tr><td>S</td><td>34</td><td>27</td><td>36</td><td>155–160</td></tr><tr><td>M</td><td>36</td><td>29</td><td>38</td><td>158–165</td></tr><tr><td>L</td><td>38</td><td>31</td><td>40</td><td>160–168</td></tr><tr><td>XL</td><td>41</td><td>34</td><td>43</td><td>163–170</td></tr></table>
+<p style="font-size:12.5px;margin-top:8px;color:#777">นางแบบสูง 163 ซม. ใส่ไซซ์ S · วัดแบบวางราบ คลาดเคลื่อนได้ ±0.5 นิ้ว</p>`;
+const REV=[
+ ['น้ำหวาน','ใส่ไปทำงานทุกวันเลย','เดรสมะลิผ้านุ่มมาก ซักไปสามรอบแล้วไม่หด สีไม่ตก ไซซ์ S พอดีตัว สูง 158 ค่ะ','#8b8a52','14/12/69'],
+ ['พี่แอน','สั่งตัดตามสัดส่วนได้จริง','ตัวเล็กหาชุดยากมาก ส่งสัดส่วนทาง LINE ไป 9 วันได้ของ พอดีเป๊ะ ตะเข็บเรียบร้อยสุด','#a5785f','09/12/69'],
+ ['มิ้นท์','ลินินไม่ต้องรีดจริง','กางเกงรำเพยใส่ขึ้นเครื่องไปเชียงใหม่ ยับนิดเดียวดูเป็นธรรมชาติ สั่งเพิ่มอีกสีแล้ว','#6f7f8d','02/12/69'],
+ ['ปุ๊ก','แพ็กของน่ารักมาก','ห่อด้วยกระดาษสาพร้อมการ์ดเขียนมือ ส่ง Kerry วันเดียวถึงกรุงเทพฯ ประทับใจค่ะ','#9b8f6a','28/11/69'],
+ ['เจน','เปลี่ยนไซซ์ง่าย','เชิ้ตพุดสั่ง M แล้วใหญ่ไป ทักแอดมินขอเปลี่ยนเป็น S ไม่เสียค่าส่งเพิ่ม ได้ของใหม่ใน 3 วัน','#7a6f5c','21/11/69'],
+];
+let cart=[], filter='all';
+const $=s=>document.querySelector(s), fmt=n=>'฿'+n.toLocaleString('th-TH');
+
+/* header solid on scroll */
+const hd=$('#hd');
+const onS=()=>hd.classList.toggle('solid',scrollY>40);addEventListener('scroll',onS,{passive:true});onS();
+/* reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+const obs=()=>document.querySelectorAll('.rv:not(.in)').forEach(el=>io.observe(el));
+
+/* reviews */
+$('#rtrack').innerHTML=REV.map(r=>`<div class="rc"><div class="av" style="background:${r[3]}">${r[0][0]}</div><div><div class="meta"><span class="stars">★★★★★</span>${r[4]}</div><h4>${r[1]}</h4><p>${r[2]}</p><em>${r[0]} · ซื้อแล้ว</em></div></div>`).join('');
+function rs(d){const t=$('#rtrack');t.scrollLeft+=d*t.clientWidth*.6}
+
+/* product detail block (used for featured + pdp) */
+function pdHTML(p,key,h){
+  return `<div class="crumb">หน้าแรก<i></i>${({dress:'เดรส',top:'เสื้อ & เชิ้ต',skirt:'กระโปรง',pants:'กางเกง'})[p.c]}</div>
+  <${h} class="serif">${p.n}</${h}>
+  <div class="rate"><span class="stars">★★★★★</span>${p.r} · ${p.rn} รีวิว</div>
+  <div class="price">${fmt(p.p)}${p.op?`<s>${fmt(p.op)}</s>`:''}</div>
+  <p class="note">${p.d}<br>พร้อมส่ง จัดส่งภายใน 1–2 วันทำการ · <u>สั่งตัดตามสัดส่วน +฿200</u></p>
+  <div class="box"><svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg><span>ส่งฟรีทั่วไทยเมื่อช้อปครบ 1,500 บาท<br>เปลี่ยนไซซ์ฟรีภายใน 14 วัน (สินค้ายังไม่ผ่านการซัก)</span></div>
+  <div class="optl">สี <span id="${key}cn">${p.col[0][0]}</span></div>
+  <div class="sw" id="${key}sw">${p.col.map((c,i)=>`<button class="${i?'':'on'}" style="background:${c[1]}" aria-label="${c[0]}" onclick="pick('${key}','sw',this,'${c[0]}')"></button>`).join('')}</div>
+  <div class="optl">ไซซ์ <button onclick="openChart()">ตารางไซซ์</button></div>
+  <div class="sz" id="${key}sz">${SIZES.map(s=>`<button ${p.out.includes(s)?'disabled title="หมด"':''} onclick="pick('${key}','sz',this)">${s}</button>`).join('')}</div>
+  <div class="buy"><div class="qty"><button onclick="q('${key}',-1)" aria-label="ลด">−</button><span id="${key}q">1</span><button onclick="q('${key}',1)" aria-label="เพิ่ม">+</button></div>
+  <button class="add" onclick="addFrom('${key}','${p.id}')">ใส่ตะกร้า · ${fmt(p.p)}</button></div>
+  <div class="acc"><details open><summary>รายละเอียด</summary><div class="in"><ul><li>${p.c==='top'||p.id==='p3'||p.id==='p8'||p.id==='p7'?'ผ้าลินิน 100% ฟอกนุ่ม':'ผ้าฝ้ายทอมือ 100% จากจังหวัดน่าน'}</li><li>ตัดเย็บที่เชียงใหม่ เก็บตะเข็บแบบเฟรนช์ซีม</li><li>ซักมือหรือซักเครื่องโหมดถนอมผ้า น้ำเย็น ห้ามปั่นแห้ง</li></ul></div></details>
+  <details><summary>ตารางไซซ์</summary><div class="in">${CHART}</div></details>
+  <details><summary>การจัดส่งและการเปลี่ยนคืน</summary><div class="in">Kerry / Flash Express ค่าส่ง 50 บาท · EMS 60 บาท · ส่งฟรีเมื่อครบ 1,500 บาท<br>กรุงเทพฯ และปริมณฑล 1–2 วัน ต่างจังหวัด 2–3 วัน<br>เปลี่ยนไซซ์หรือสีได้ภายใน 14 วันหลังได้รับสินค้า ทัก LINE @faifah.studio</div></details></div>`;
+}
+const sel={};
+function initSel(key,p){sel[key]={c:p.col[0][0],s:null,q:1}}
+function pick(key,t,el,name){el.parentNode.querySelectorAll('button').forEach(b=>b.classList.remove('on'));el.classList.add('on');if(t==='sw'){sel[key].c=name;$('#'+key+'cn').textContent=name}else sel[key].s=el.textContent}
+function q(key,d){sel[key].q=Math.max(1,sel[key].q+d);$('#'+key+'q').textContent=sel[key].q}
+function addFrom(key,id){const s=sel[key];if(!s.s){toast('กรุณาเลือกไซซ์ก่อน');$('#'+key+'sz').animate([{transform:'translateX(-4px)'},{transform:'translateX(4px)'},{transform:'none'}],{duration:240});return}
+  const p=P.find(x=>x.id===id);const ex=cart.find(i=>i.id===id&&i.c===s.c&&i.s===s.s);ex?ex.q+=s.q:cart.push({id,c:s.c,s:s.s,q:s.q});renderCart();openCart()}
+
+const feat=P.find(p=>p.id==='p3');$('#featPd').innerHTML=pdHTML(feat,'f','h2');initSel('f',feat);
+
+/* grid */
+const TABS=[['all','ทั้งหมด'],['new','สินค้าใหม่'],['dress','เดรส'],['top','เสื้อ & เชิ้ต'],['skirt','กระโปรง'],['pants','กางเกง'],['sale','ลดราคา']];
+function renderGrid(){
+  $('#tabs').innerHTML=TABS.map(t=>`<button class="${filter===t[0]?'on':''}" onclick="filt('${t[0]}')">${t[1]}</button>`).join('');
+  const L=P.filter(p=>filter==='all'||p.c===filter||p.tag===filter||(filter==='best'&&p.best));
+  $('#lt').textContent=filter==='best'?'สินค้าขายดี':(TABS.find(t=>t[0]===filter)||TABS[0])[1]==='ทั้งหมด'?'สินค้าทั้งหมด':TABS.find(t=>t[0]===filter)[1];
+  $('#grid').innerHTML=L.map(p=>`<div class="card rv" onclick="openP('${p.id}')"><div class="ph"><img src="${IMG+p.img[0]}.jpg" alt="${p.n}" loading="lazy">${p.tag?`<span class="tag ${p.tag==='sale'?'s':''}">${p.tag==='sale'?'ลดราคา':'ใหม่'}</span>`:''}<span class="quick">ดูสินค้า</span></div><h4>${p.n}</h4><div class="pr">${fmt(p.p)}${p.op?`<s>${fmt(p.op)}</s>`:''}</div><div class="dots">${p.col.map(c=>`<i style="background:${c[1]}"></i>`).join('')}</div></div>`).join('');
+  obs();
+}
+function filt(f,scroll){filter=f;renderGrid();if(scroll)$('#list').scrollIntoView({behavior:'smooth',block:'start'})}
+
+/* pages */
+function openP(id){const p=P.find(x=>x.id===id);$('#gal').innerHTML=p.img.map(i=>`<img src="${IMG+i}.jpg" alt="${p.n}">`).join('');$('#pdpPd').innerHTML=pdHTML(p,'d','h3');initSel('d',p);const pg=$('#pdp');pg.scrollTop=0;pg.classList.add('on');document.body.style.overflow='hidden'}
+function closePage(id){$('#'+id).classList.remove('on');if(!document.querySelector('.page.on'))document.body.style.overflow=''}
+function openChart(){const p=P[0];openP(p.id);setTimeout(()=>{const d=document.querySelectorAll('#pdpPd details')[1];d.open=true;d.scrollIntoView({block:'center'})},350)}
+
+/* cart */
+function renderCart(){
+  const n=cart.reduce((a,i)=>a+i.q,0), sub=cart.reduce((a,i)=>a+i.q*P.find(p=>p.id===i.id).p,0);
+  $('#cc').textContent=n;document.querySelectorAll('.cc2').forEach(e=>e.textContent=n);
+  const left=1500-sub;
+  $('#shipbar').innerHTML=(left>0?`อีก <b>${fmt(left)}</b> ได้ส่งฟรี`:'ยอดนี้ <b>ส่งฟรี</b> ทั่วไทย')+`<div class="pb"><i style="width:${Math.min(100,sub/15)}%"></i></div>`;
+  $('#items').innerHTML=cart.length?cart.map((i,k)=>{const p=P.find(x=>x.id===i.id);return `<div class="it"><img src="${IMG+p.img[0]}.jpg" alt=""><div><h5>${p.n}</h5><small>${i.c} · ไซซ์ ${i.s}</small><div class="qty"><button onclick="cq(${k},-1)" aria-label="ลด">−</button><span>${i.q}</span><button onclick="cq(${k},1)" aria-label="เพิ่ม">+</button></div></div><div class="r"><b style="font-weight:500">${fmt(p.p*i.q)}</b><button class="rm" onclick="cq(${k},-99)">ลบ</button></div></div>`}).join(''):'<div class="empty">ยังไม่มีสินค้าในตะกร้า<br><a class="ul" href="#shop" onclick="closeAll()">เลือกซื้อสินค้า</a></div>';
+  $('#sub').textContent=fmt(sub);
+}
+function cq(k,d){cart[k].q+=d;if(cart[k].q<1)cart.splice(k,1);renderCart()}
+function openCart(){closePage('pdp');$('#cart').classList.add('on');$('#scrim').classList.add('on')}
+function openM(){$('#mnav').classList.add('on');$('#scrim').classList.add('on')}
+function closeAll(){['#cart','#mnav','#scrim'].forEach(s=>$(s).classList.remove('on'))}
+addEventListener('keydown',e=>{if(e.key==='Escape'){closeAll();closePage('pdp')}});
+
+/* checkout */
+let ship='kerry',pay='pp';
+const SHIPS={kerry:['Kerry Express (1–2 วัน)',50],flash:['Flash Express (1–3 วัน)',50],ems:['ไปรษณีย์ไทย EMS (1–3 วัน)',60]};
+function totals(){const sub=cart.reduce((a,i)=>a+i.q*P.find(p=>p.id===i.id).p,0);const sh=sub>=1500?0:SHIPS[ship][1];return{sub,sh,tot:sub+sh}}
+function qrSVG(){let r='';let s=7;for(let y=0;y<25;y++)for(let x=0;x<25;x++){s=(s*9301+49297)%233280;const f=(x<7&&y<7)||(x>17&&y<7)||(x<7&&y>17);if(f){const e=(x%18===0||x%18===6||y%18===0||y%18===6)||((x%18>1&&x%18<5)&&(y%18>1&&y%18<5));if(e)r+=`<rect x="${x}" y="${y}" width="1" height="1"/>`}else if(s/233280>.52)r+=`<rect x="${x}" y="${y}" width="1" height="1"/>`}return `<svg viewBox="0 0 25 25" aria-label="QR พร้อมเพย์ตัวอย่าง">${r}</svg>`}
+function openCheckout(){if(!cart.length){toast('ตะกร้ายังว่างอยู่');return}closeAll();drawCo();const pg=$('#co');pg.scrollTop=0;pg.classList.add('on');document.body.style.overflow='hidden'}
+function drawCo(){const t=totals();
+ $('#coBody').innerHTML=`<div class="co"><form class="f" onsubmit="event.preventDefault();place()">
+  <h3>ข้อมูลผู้รับ</h3><div class="fl"><input required placeholder="ชื่อ-นามสกุล" id="nm"><input required placeholder="เบอร์โทร 08x-xxx-xxxx" id="tel"><input class="w" placeholder="อีเมล (สำหรับใบเสร็จ)"><textarea class="w" required rows="2" placeholder="ที่อยู่ บ้านเลขที่ ถนน ตำบล" id="addr"></textarea><input required placeholder="อำเภอ / จังหวัด" id="prov"><input required placeholder="รหัสไปรษณีย์" inputmode="numeric"></div>
+  <h3>การจัดส่ง</h3>${Object.entries(SHIPS).map(([k,v])=>`<label class="opt ${ship===k?'on':''}"><input type="radio" name="sh" ${ship===k?'checked':''} onchange="ship='${k}';updCo()">${v[0]}<b>${t.sub>=1500?'ฟรี':fmt(v[1])}</b></label>`).join('')}
+  <h3>ชำระเงิน</h3>
+  <label class="opt ${pay==='pp'?'on':''}"><input type="radio" name="pm" ${pay==='pp'?'checked':''} onchange="pay='pp';updCo()">พร้อมเพย์ (สแกน QR)</label><div class="payx ${pay==='pp'?'on':''}"><div class="qr">${qrSVG()}<div>สแกนด้วยแอปธนาคารใดก็ได้<br>ยอดชำระ <b class="tt">${fmt(t.tot)}</b><br><span style="color:#777">QR นี้เป็นตัวอย่าง สแกนแล้วจะไม่มีการตัดเงิน</span></div></div></div>
+  <label class="opt ${pay==='bank'?'on':''}"><input type="radio" name="pm" ${pay==='bank'?'checked':''} onchange="pay='bank';updCo()">โอนผ่านธนาคาร แล้วแนบสลิป</label><div class="payx ${pay==='bank'?'on':''}">ธนาคารกสิกรไทย · บจก. ฝ้ายฟ้า สตูดิโอ<br>เลขบัญชี xxx-x-xxxxx-x<br><input type="file" style="margin-top:10px;border:0;padding:0" aria-label="แนบสลิป"></div>
+  <label class="opt ${pay==='card'?'on':''}"><input type="radio" name="pm" ${pay==='card'?'checked':''} onchange="pay='card';updCo()">บัตรเครดิต / เดบิต</label><div class="payx ${pay==='card'?'on':''}"><div class="fl"><input class="w" placeholder="หมายเลขบัตร" inputmode="numeric"><input placeholder="ดด/ปป"><input placeholder="CVV" inputmode="numeric"></div></div>
+  <button class="add" style="width:100%;margin-top:26px;height:52px">ยืนยันการสั่งซื้อ · <span class="tt">${fmt(t.tot)}</span></button>
+  <p style="font-size:12.5px;color:#888;margin-top:10px">นี่คือเว็บไซต์ตัวอย่าง ไม่มีการส่งข้อมูลหรือตัดเงินจริง</p>
+ </form><div class="s sum"><h3>สรุปคำสั่งซื้อ</h3>${cart.map(i=>{const p=P.find(x=>x.id===i.id);return `<div class="li"><img src="${IMG+p.img[0]}.jpg" alt=""><div>${p.n}<br><span style="color:#777">${i.c} · ${i.s} · x${i.q}</span></div><span>${fmt(p.p*i.q)}</span></div>`}).join('')}
+  <div class="tr"><span>ยอดสินค้า</span><span>${fmt(t.sub)}</span></div><div class="tr"><span>ค่าจัดส่ง</span><span id="shv">${t.sh?fmt(t.sh):'ฟรี'}</span></div><div class="tr tot"><span>ยอดชำระ</span><b class="tt">${fmt(t.tot)}</b></div></div></div>`}
+function updCo(){const t=totals();document.querySelectorAll('#co .opt').forEach(o=>o.classList.toggle('on',o.querySelector('input').checked));
+ document.querySelectorAll('#co .payx').forEach(x=>{const o=x.previousElementSibling;x.classList.toggle('on',o.querySelector('input').checked)});
+ document.querySelectorAll('#co .tt').forEach(e=>e.textContent=fmt(t.tot));$('#shv').textContent=t.sh?fmt(t.sh):'ฟรี'}
+function place(){const t=totals();const no='FF-'+(691222+Math.floor(Math.random()*900));const nm=$('#nm').value,tel=$('#tel').value,prov=$('#prov').value;
+ const lines=cart.map(i=>{const p=P.find(x=>x.id===i.id);return `- ${p.n} (${i.c}/${i.s}) x${i.q} = ${fmt(p.p*i.q)}`}).join('\n');
+ const pm={pp:'พร้อมเพย์',bank:'โอนธนาคาร (รอตรวจสลิป)',card:'บัตรเครดิต'}[pay];
+ $('#coBody').innerHTML=`<div class="done"><div class="ok"><svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg></div><h2>สั่งซื้อแล้ว (ตัวอย่าง)</h2><p>หมายเลขคำสั่งซื้อ ${no} · เราจะแจ้งเลขพัสดุทาง SMS ภายใน 1–2 วันทำการ</p>
+  <div class="line"><div class="lh"><i>LINE</i>ตัวอย่างข้อความที่ร้านได้รับใน LINE กลุ่ม "ออเดอร์ ฝ้ายฟ้า"</div><div class="bubble">[ออเดอร์ใหม่] ${no}
+ลูกค้า: ${nm} · ${tel}
+จัดส่ง: ${SHIPS[ship][0].split(' (')[0]} → ${prov}
+${lines}
+ค่าส่ง: ${t.sh?fmt(t.sh):'ฟรี'}
+ยอดรวม: ${fmt(t.tot)}
+ชำระ: ${pm}</div><small>${new Date().toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'})} น.</small></div>
+  <button class="btn" style="margin-top:30px" onclick="cart=[];renderCart();closePage('co')">กลับไปหน้าร้าน</button></div>`;$('#co').scrollTop=0}
+
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),1800)}
+renderGrid();renderCart();obs();
+</script>
+</body>
+</html>

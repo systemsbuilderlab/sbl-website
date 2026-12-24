@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>เรือนแต่ง อินทีเรีย | ออกแบบตกแต่งภายใน รีโนเวท บิ้วอิน</title>
+<meta name="description" content="เรือนแต่ง อินทีเรีย รับออกแบบตกแต่งภายใน บิ้วอิน รีโนเวท และต่อเติมบ้าน ทาวน์โฮม คอนโด ร้านค้า ราคาตาม BOQ ไม่บานปลาย">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%230E0E0F%22/%3E%3Cpath d=%22M8 24V8h9l-9 16h16V14%22 fill=%22none%22 stroke=%22%23E2432A%22 stroke-width=%222.6%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&family=Prompt:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--bk:#0E0E0F;--bk2:#161618;--bk3:#202023;--red:#E2432A;--red2:#B8321E;--tx:#EDEBE8;--mu:#A3A09B;--ln:rgba(255,255,255,.12)}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{font-family:'Prompt',sans-serif;background:var(--bk);color:var(--tx);font-weight:300;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+h1,h2,h3,h4{font-family:'Kanit',sans-serif;font-weight:500;line-height:1.2}
+.w{max-width:1200px;margin:0 auto;padding:0 32px}
+
+.demo{position:relative;z-index:90;height:32px;line-height:32px;background:#000;color:#9C9A96;font-size:13px;text-align:center;padding:0 16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.demo b{color:#fff;font-weight:500}
+
+/* header */
+.hd{position:absolute;top:32px;left:0;right:0;z-index:60;transition:background .3s}
+.hd.fix{position:fixed;top:0;background:rgba(14,14,15,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--ln)}
+.hd .row1{display:flex;align-items:center;justify-content:space-between;height:66px;border-bottom:1px solid rgba(255,255,255,.28);transition:height .3s}
+.hd.fix .row1{height:0;overflow:hidden;border:0}
+.logo{display:flex;align-items:center;gap:10px}
+.logo svg{width:38px;height:38px}
+.logo b{font-family:'Kanit';font-weight:600;font-size:19px;letter-spacing:.04em;display:block;line-height:1}
+.logo small{display:block;font-size:10.5px;letter-spacing:.2em;color:var(--mu);margin-top:3px}
+.soc{display:flex;gap:6px}
+.soc a{width:32px;height:32px;display:grid;place-items:center;border-radius:50%;transition:background .2s}
+.soc a:hover{background:rgba(255,255,255,.12)}
+.soc svg{width:17px;height:17px}
+.hd .row2{display:flex;align-items:center;justify-content:space-between;height:56px}
+.hd .mini{display:none}
+.hd.fix .mini{display:flex}
+.nav{display:flex;gap:4px}
+.nav a{position:relative;padding:8px 14px;font-size:15px;font-weight:400;transition:color .2s}
+.nav a::after{content:"";position:absolute;left:14px;right:14px;bottom:2px;height:2px;background:var(--red);transform:scaleX(0);transition:transform .25s}
+.nav a:hover::after,.nav a.on::after{transform:scaleX(1)}
+.nav a.on{color:#fff}
+.call{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:500;letter-spacing:.02em}
+.call .btn{padding:9px 18px}
+.burger{display:none;width:42px;height:42px;place-items:center}
+.burger svg{width:24px;height:24px}
+
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--red);color:#fff;font-family:'Kanit';font-weight:500;font-size:15px;padding:12px 26px;border-radius:2px;transition:background .2s,transform .2s;white-space:nowrap}
+.btn:hover{background:var(--red2)}
+.btn.ol{background:transparent;border:1px solid rgba(255,255,255,.5)}
+.btn.ol:hover{background:#fff;color:var(--bk)}
+.btn svg{width:16px;height:16px}
+
+/* hero */
+.hero{position:relative;height:min(100svh,880px);min-height:620px;display:grid;grid-template-columns:1fr 290px;overflow:hidden}
+.slides{position:relative;overflow:hidden}
+.sl{position:absolute;inset:0;opacity:0;transition:opacity 1.1s ease}
+.sl.on{opacity:1}
+.sl img{width:100%;height:100%;object-fit:cover;transform:scale(1.12);transition:transform 7s linear}
+.sl.on img{transform:scale(1)}
+.slides::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.72) 0%,rgba(0,0,0,.35) 55%,rgba(0,0,0,.15)),linear-gradient(180deg,rgba(0,0,0,.55),transparent 30%)}
+.hcap{position:absolute;left:0;right:0;bottom:120px;z-index:3;padding-left:max(32px,calc((100vw - 1200px)/2 + 32px))}
+.hcap .tag{display:inline-flex;align-items:center;gap:10px;font-size:13.5px;letter-spacing:.18em;color:#fff;font-weight:400}
+.hcap .tag::before{content:"";width:34px;height:2px;background:var(--red)}
+.hcap h1{font-size:64px;font-weight:600;margin-top:14px;max-width:760px;letter-spacing:-.005em;line-height:1.12}
+.hcap h1 em{font-style:normal;color:var(--red)}
+.hcap p{font-size:17px;color:#D8D5D0;margin-top:14px;max-width:520px}
+.hcap .acts{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+.hcap>*{opacity:0;transform:translateY(26px);animation:up .9s cubic-bezier(.2,.7,.2,1) forwards}
+.hcap h1{animation-delay:.12s}.hcap p{animation-delay:.24s}.hcap .acts{animation-delay:.36s}
+@keyframes up{to{opacity:1;transform:none}}
+.hcap.swap>*{animation:none;opacity:0;transform:translateY(16px);transition:.35s}
+.side{position:relative;border-left:6px solid var(--bk);overflow:hidden}
+.side img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.7)}
+.side .nx{position:absolute;left:22px;right:22px;bottom:118px;z-index:2}
+.side .nx small{display:block;font-size:12px;letter-spacing:.2em;color:#D3D0CB}
+.side .nx b{display:block;font-family:'Kanit';font-weight:500;font-size:19px;margin-top:4px;line-height:1.3}
+.dots{position:absolute;left:max(32px,calc((100vw - 1200px)/2 + 32px));bottom:52px;z-index:4;display:flex;align-items:center;gap:14px;font-family:'Kanit';font-size:14px}
+.dots button{width:44px;height:3px;background:rgba(255,255,255,.3);position:relative;overflow:hidden}
+.dots button i{position:absolute;inset:0;background:var(--red);transform:scaleX(0);transform-origin:left}
+.dots button.on i{animation:bar 6s linear forwards}
+@keyframes bar{to{transform:scaleX(1)}}
+.dots .ct{color:var(--mu);margin-left:6px}
+.dots .ct b{color:#fff;font-weight:500}
+.arw{position:absolute;right:20px;bottom:40px;z-index:4;display:flex;gap:8px}
+.arw button{width:46px;height:46px;border:1px solid rgba(255,255,255,.45);display:grid;place-items:center;border-radius:50%;transition:.2s;background:rgba(0,0,0,.25)}
+.arw button:hover{background:var(--red);border-color:var(--red)}
+.arw svg{width:18px;height:18px}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(30px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+/* about */
+.about{display:grid;grid-template-columns:1fr 1fr;background:#000}
+.about .ph{position:relative;min-height:560px}
+.about .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.about .ph .yr{position:absolute;right:0;bottom:44px;background:var(--red);padding:18px 26px;font-family:'Kanit';line-height:1.1}
+.about .ph .yr b{display:block;font-size:46px;font-weight:600}
+.about .ph .yr span{font-size:14px;font-weight:400}
+.about .tx{padding:90px 8vw 80px 72px;display:flex;flex-direction:column;justify-content:center}
+.big{font-family:'Kanit';font-weight:700;font-size:96px;line-height:.9;letter-spacing:-.01em;color:transparent;-webkit-text-stroke:1.2px rgba(255,255,255,.35)}
+.about h2{font-size:32px;margin-top:20px}
+.about p{color:var(--mu);margin-top:14px;font-size:15.5px;line-height:1.85;max-width:520px}
+.about ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:10px 24px;margin-top:22px;font-size:14.5px}
+.about li{display:flex;gap:10px;align-items:flex-start}
+.about li svg{width:18px;height:18px;flex:none;color:var(--red);margin-top:3px}
+.about .btn{margin-top:30px;align-self:flex-start}
+
+/* section heading */
+.sh{text-align:center}
+.sh small{display:block;font-size:13px;letter-spacing:.22em;color:var(--red);font-weight:500;text-transform:uppercase}
+.sh h2{font-size:40px;margin-top:8px}
+.sh .bar{width:60px;height:3px;background:var(--red);margin:16px auto 0}
+.sh p{color:var(--mu);margin:14px auto 0;max-width:560px}
+
+/* services tabs */
+.svc{position:relative;padding:100px 0;background:var(--bk2);overflow:hidden}
+.svc::before{content:"";position:absolute;inset:0;background:radial-gradient(800px 400px at 85% 0%,rgba(226,67,42,.10),transparent 70%)}
+.tabs{position:relative;display:flex;justify-content:center;gap:6px;margin-top:34px;flex-wrap:wrap}
+.tabs button{padding:12px 26px;font-family:'Kanit';font-size:16px;font-weight:400;color:var(--mu);border-bottom:2px solid transparent;transition:.2s}
+.tabs button:hover{color:#fff}
+.tabs button.on{color:#fff;border-color:var(--red)}
+.motto{position:relative;text-align:center;margin-top:26px;font-family:'Kanit';font-size:32px;font-weight:500}
+.motto q{quotes:none}
+.motto q::before,.motto q::after{font-size:70px;line-height:0;color:var(--red);vertical-align:-24px;font-family:Georgia,serif;margin:0 10px}
+.motto q::before{content:"\201C"}.motto q::after{content:"\201D"}
+.motto small{display:block;font-size:15px;letter-spacing:.35em;color:var(--mu);font-family:'Prompt';font-weight:300;margin-top:8px}
+.pane{position:relative;display:none;grid-template-columns:1.1fr 1fr;gap:56px;align-items:center;margin-top:50px}
+.pane.on{display:grid;animation:fade .5s ease}
+@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.pane .ph{position:relative;aspect-ratio:16/11;overflow:hidden}
+.pane .ph img{width:100%;height:100%;object-fit:cover}
+.pane .ph .pr{position:absolute;left:0;bottom:0;background:#000;padding:14px 20px;font-size:13px;color:var(--mu)}
+.pane .ph .pr b{display:block;font-family:'Kanit';font-size:24px;color:#fff;font-weight:500}
+.pane h3{font-size:30px}
+.pane h3 span{color:var(--red)}
+.pane>div>p{color:var(--mu);margin-top:12px;line-height:1.8}
+.pane ol{list-style:none;margin-top:22px;border-top:1px solid var(--ln);counter-reset:i}
+.pane ol li{counter-increment:i;display:grid;grid-template-columns:40px 1fr auto;gap:10px;padding:13px 0;border-bottom:1px solid var(--ln);font-size:15px}
+.pane ol li::before{content:counter(i,decimal-leading-zero);color:var(--red);font-family:'Kanit';font-weight:500}
+.pane ol li span{color:var(--mu);font-size:13.5px;white-space:nowrap}
+.pane .btn{margin-top:26px}
+
+/* works */
+.works{padding:100px 0 90px;background:#000;position:relative}
+.cats{display:flex;align-items:center;gap:14px;margin-top:44px}
+.cats .trk{display:flex;gap:28px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:6px 4px 10px;flex:1}
+.cats .trk::-webkit-scrollbar{display:none}
+.cat{flex:0 0 auto;width:178px;text-align:center;scroll-snap-align:start}
+.cat .c{display:block;margin:0 auto;width:178px;height:178px;border-radius:50%;overflow:hidden;border:3px solid #fff;transition:border-color .25s,transform .25s;position:relative}
+.cat .c img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.cat:hover .c img{transform:scale(1.08)}
+.cat.on .c{border-color:var(--red)}
+.cat b{display:block;font-family:'Kanit';font-weight:400;font-size:16px;margin-top:12px}
+.cat small{display:block;font-size:12.5px;color:var(--mu)}
+.cats .nb{width:42px;height:42px;flex:none;border-radius:50%;border:1px solid var(--ln);display:grid;place-items:center}
+.cats .nb:hover{border-color:#fff}
+.cats .nb svg{width:16px;height:16px}
+.wk{display:grid;grid-template-columns:1.5fr 1fr;gap:28px;margin-top:46px;align-items:stretch}
+.ba{position:relative;aspect-ratio:16/10;overflow:hidden;user-select:none;touch-action:pan-y;cursor:ew-resize;background:#222}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.ba .bf{position:absolute;inset:0;clip-path:inset(0 50% 0 0)}
+.ba .hd2{position:absolute;top:0;bottom:0;left:50%;width:2px;background:#fff;transform:translateX(-1px)}
+.ba .hd2 i{position:absolute;top:50%;left:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:var(--red);display:grid;place-items:center;box-shadow:0 6px 20px rgba(0,0,0,.4)}
+.ba .hd2 svg{width:20px;height:20px}
+.ba .lb{position:absolute;top:16px;background:rgba(0,0,0,.7);font-size:12.5px;letter-spacing:.14em;padding:5px 12px;font-family:'Kanit'}
+.ba .lb.l{left:16px}.ba .lb.r{right:16px;background:var(--red)}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.wk .info{background:var(--bk2);padding:32px;display:flex;flex-direction:column}
+.wk .info small{font-size:12.5px;letter-spacing:.2em;color:var(--red)}
+.wk .info h3{font-size:24px;margin-top:6px}
+.wk .info p{color:var(--mu);font-size:14.5px;margin-top:10px;line-height:1.75}
+.wk dl{display:grid;grid-template-columns:auto 1fr;gap:8px 18px;margin-top:20px;font-size:14px;border-top:1px solid var(--ln);padding-top:18px}
+.wk dt{color:var(--mu)}
+.wk dd{text-align:right;font-weight:400}
+.wk .info .btn{margin-top:auto;align-self:flex-start}
+.wk .info .sp{height:22px}
+
+/* why */
+.why{position:relative;padding:64px 0;overflow:hidden}
+.why .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) brightness(.32)}
+.why .g{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.why .it{display:flex;gap:16px;align-items:flex-start}
+.why svg{width:46px;height:46px;flex:none;color:#fff}
+.why h4{font-size:19px}
+.why p{font-size:13.5px;color:#C7C4BF;margin-top:4px;line-height:1.6}
+
+/* promo */
+.promo{padding:90px 0;background:var(--bk)}
+.pg{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.pc{position:relative;overflow:hidden;padding:40px 40px 36px;min-height:420px;display:flex;flex-direction:column}
+.pc.a{background:var(--bk3)}
+.pc.b{background:linear-gradient(135deg,#2A0F0A,#121212 60%)}
+.pc .rib{position:absolute;left:-10px;top:40px;background:var(--red);transform:skewY(-4deg);padding:10px 40px 12px 50px;font-family:'Kanit';font-weight:700;font-size:30px;line-height:1.1;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.pc .rib span{display:block;transform:skewY(4deg)}
+.pc .ct{margin-top:96px}
+.pc ol{list-style:none;counter-reset:p}
+.pc ol li{counter-increment:p;display:flex;gap:12px;padding:7px 0;font-size:15.5px}
+.pc ol li::before{content:counter(p)".";font-family:'Kanit';font-weight:600;color:var(--red);min-width:18px}
+.pc ol ul{list-style:none;margin:6px 0 0;color:var(--mu);font-size:14px}
+.pc ol ul li{padding:2px 0;counter-increment:none}
+.pc ol ul li::before{content:"–";color:var(--mu);font-weight:300}
+.pc .note{margin-top:auto;padding-top:18px;color:#F2C14E;font-size:14px;font-weight:400}
+.pc .price{font-family:'Kanit';font-weight:700;font-size:100px;line-height:1;letter-spacing:-.02em}
+.pc .price small{font-size:30px;font-weight:500;margin-left:8px}
+.pc .price s{display:block;font-size:16px;color:var(--mu);font-weight:300;text-decoration:line-through;letter-spacing:0}
+.pc.b p{color:#D8D5D0;font-size:15.5px;line-height:1.8;margin-top:14px;max-width:420px}
+.pc.b .btn{margin-top:24px;align-self:flex-start}
+.pc.b .stamp{position:absolute;right:28px;bottom:28px;width:120px;height:120px;border:2px solid var(--red);border-radius:50%;display:grid;place-items:center;text-align:center;font-family:'Kanit';font-size:13px;line-height:1.25;color:var(--red);transform:rotate(-12deg);font-weight:500}
+.pc.b .stamp b{display:block;font-size:26px}
+
+/* estimator */
+.est{padding:96px 0;background:var(--bk2)}
+.eg{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:46px;border:1px solid var(--ln)}
+.ef{padding:34px}
+.ef label{display:block;font-size:13.5px;color:var(--mu);margin-top:20px}
+.ef label:first-child{margin-top:0}
+.seg{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.seg label{margin:0!important;position:relative}
+.seg input{position:absolute;opacity:0;width:1px;height:1px}
+.seg span{display:block;padding:12px 14px;border:1px solid var(--ln);font-size:14.5px;color:var(--tx);cursor:pointer;transition:.2s;line-height:1.35}
+.seg span small{display:block;font-size:12px;color:var(--mu)}
+.seg input:checked+span{border-color:var(--red);background:rgba(226,67,42,.12)}
+.seg input:focus-visible+span{outline:2px solid #fff;outline-offset:2px}
+.rng{display:flex;align-items:center;gap:16px;margin-top:10px}
+.rng input{flex:1;accent-color:var(--red)}
+.rng output{font-family:'Kanit';font-size:22px;min-width:100px;text-align:right}
+.lv{display:flex;gap:8px;margin-top:8px}
+.lv label{flex:1;margin:0}
+.res{background:#000;padding:34px;display:flex;flex-direction:column}
+.res small{font-size:12.5px;letter-spacing:.2em;color:var(--red)}
+.res .v{font-family:'Kanit';font-size:46px;font-weight:600;margin-top:6px;line-height:1.1}
+.res .v span{font-size:18px;font-weight:400;color:var(--mu)}
+.res p{color:var(--mu);font-size:14px;margin-top:10px}
+.res table{width:100%;border-collapse:collapse;margin-top:20px;font-size:14px}
+.res td{padding:9px 0;border-bottom:1px solid var(--ln)}
+.res td:last-child{text-align:right;color:#fff}
+.res .btn{margin-top:auto;align-self:flex-start}
+.res .gap{height:24px}
+
+/* reviews */
+.rvw{padding:96px 0;background:var(--bk)}
+.rg{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:20px;margin-top:46px}
+.rc{background:var(--bk2);padding:28px;border-top:3px solid transparent}
+.rc:first-child{border-color:var(--red);background:var(--bk3)}
+.rc .st{color:#F2C14E;letter-spacing:3px;font-size:15px}
+.rc p{margin-top:12px;font-size:15px;line-height:1.85;color:#DCD9D4}
+.rc:first-child p{font-size:17px}
+.rc .who{display:flex;align-items:center;gap:12px;margin-top:20px;font-size:13.5px;color:var(--mu)}
+.rc .who i{width:42px;height:42px;border-radius:50%;background:var(--red);display:grid;place-items:center;font-style:normal;font-family:'Kanit';font-weight:500;color:#fff;font-size:16px;flex:none}
+.rc .who b{display:block;color:#fff;font-weight:400;font-size:14.5px}
+
+/* news */
+.news{padding:90px 0;background:#000}
+.nt{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:46px}
+.nc{position:relative;aspect-ratio:4/3.4;overflow:hidden;border-radius:12px;background:#222}
+.nc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.nc:hover img{transform:scale(1.06)}
+.nc .o{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 35%,rgba(0,0,0,.88));display:flex;flex-direction:column;justify-content:flex-end;padding:22px}
+.nc .d{display:inline-block;align-self:flex-start;background:var(--red);font-size:12px;padding:3px 10px;font-family:'Kanit';letter-spacing:.06em}
+.nc h4{font-size:19px;margin-top:10px;line-height:1.35}
+.nc p{font-size:13.5px;color:#CFCBC5;margin-top:6px;line-height:1.6}
+
+/* contact */
+.ctc{padding:96px 0 90px;background:var(--bk)}
+.cg{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:stretch}
+.map{position:relative;min-height:440px;background:#1B1B1E;overflow:hidden;border:1px solid var(--ln)}
+.map svg.m{position:absolute;inset:0;width:100%;height:100%}
+.map .pin{position:absolute;left:54%;top:44%;transform:translate(-50%,-100%)}
+.map .pin svg{width:44px;height:44px;color:var(--red);filter:drop-shadow(0 6px 10px rgba(0,0,0,.5));animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.map .card{position:absolute;left:18px;top:18px;background:#fff;color:#222;padding:14px 16px;font-size:13px;line-height:1.55;max-width:250px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.map .card b{display:block;font-family:'Kanit';font-weight:500;font-size:15px}
+.map .card a{display:inline-flex;margin-top:8px;background:#1A73E8;color:#fff;padding:5px 12px;border-radius:3px;font-size:12.5px}
+.fm h2{font-size:36px}
+.fm>p{color:var(--mu);margin-top:6px}
+.fm form{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
+.fm .full{grid-column:1/-1}
+.fm input,.fm select,.fm textarea{width:100%;background:#2A2A2D;border:1px solid transparent;color:#fff;font:inherit;font-size:15px;padding:12px 14px;border-radius:3px;outline:none;transition:border .2s}
+.fm select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,#aaa 50%),linear-gradient(135deg,#aaa 50%,transparent 50%);background-position:calc(100% - 18px) 50%,calc(100% - 13px) 50%;background-size:5px 5px;background-repeat:no-repeat}
+.fm textarea{height:110px;resize:vertical}
+.fm input:focus,.fm select:focus,.fm textarea:focus{border-color:var(--red)}
+.fm input::placeholder,.fm textarea::placeholder{color:#8A8782}
+.fm .lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.fm .sub{display:flex;align-items:center;gap:16px}
+.fm .sub small{font-size:12.5px;color:var(--mu)}
+.ok{display:none;margin-top:22px;background:var(--bk2);border-left:3px solid var(--red);padding:22px}
+.ok.on{display:block}
+.ok b{font-family:'Kanit';font-weight:500;font-size:18px}
+.ok>p{color:var(--mu);font-size:14px;margin-top:2px}
+.lm{margin-top:14px;background:#E9F7EC;color:#173A20;border-radius:14px 14px 14px 4px;padding:14px 16px;font-size:13.5px;line-height:1.7;white-space:pre-line}
+.lm .from{display:block;font-size:11.5px;color:#3E8A50;font-weight:500;margin-bottom:2px}
+.again{margin-top:12px;font-size:13.5px;color:var(--mu);text-decoration:underline}
+
+/* footer */
+.ft{position:relative;background:linear-gradient(120deg,#000 30%,#3A0D07 85%,#5A140A);padding:64px 0 0;overflow:hidden}
+.ft::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 120px,rgba(255,255,255,.025) 120px 121px)}
+.fg{position:relative;display:grid;grid-template-columns:1.4fr 1fr 1.2fr 1fr;gap:36px}
+.fg h5{font-family:'Kanit';font-size:17px;font-weight:500;margin-bottom:14px}
+.fg p,.fg a{font-size:14px;color:#D2CEC8}
+.fg .lk a{display:block;padding:4px 0}
+.fg .lk a:hover{color:#fff}
+.fg .ci{display:flex;gap:12px;align-items:center;padding:5px 0}
+.fg .ci svg{width:20px;height:20px;flex:none}
+.qr{width:120px;height:120px;background:#fff;padding:8px;border-radius:6px;margin-top:12px}
+.qr svg{width:100%;height:100%}
+.fb{position:relative;border-top:1px solid var(--ln);margin-top:48px;padding:18px 0;font-size:12.5px;color:#8F8B85;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+/* line fab */
+.fab{position:fixed;right:20px;bottom:20px;z-index:70;display:flex;align-items:center;gap:8px;background:#06C755;color:#fff;border-radius:999px;padding:12px 18px;font-family:'Kanit';font-weight:500;font-size:15px;box-shadow:0 10px 28px rgba(0,0,0,.4);transform:translateY(120px);transition:transform .35s}
+.fab.on{transform:none}
+.fab svg{width:22px;height:22px}
+
+/* mobile menu */
+.mm{position:fixed;inset:0;z-index:95;background:rgba(10,10,10,.98);padding:90px 28px 30px;display:flex;flex-direction:column;gap:4px;transform:translateY(-100%);transition:transform .4s cubic-bezier(.3,.7,.2,1);visibility:hidden}
+body.mo .mm{transform:none;visibility:visible}
+.mm a{font-family:'Kanit';font-size:24px;padding:10px 0;border-bottom:1px solid var(--ln)}
+.mm .x{position:absolute;top:24px;right:20px;width:44px;height:44px;display:grid;place-items:center}
+.mm .x svg{width:24px;height:24px}
+.mm .btn{margin-top:22px;justify-content:center;font-size:17px}
+
+@media (max-width:1080px){
+  .nav a{padding:8px 10px;font-size:14px}
+  .call .num{display:none}
+  .hero{grid-template-columns:1fr}
+  .side,.arw{display:none}
+  .why .g{grid-template-columns:1fr 1fr;row-gap:30px}
+}
+@media (max-width:900px){
+  .w{padding:0 20px}
+  .hd .row1{height:60px}
+  .hd .row2{display:none}
+  .hd.fix .row1{height:60px;overflow:visible;border-bottom:0}
+  .soc{display:none}
+  .burger{display:grid}
+  .hcap{bottom:110px;padding:0 20px}
+  .hcap h1{font-size:40px}
+  .hcap p{font-size:15.5px}
+  .dots{left:20px;bottom:44px}
+  .about{grid-template-columns:minmax(0,1fr)}
+  .big{font-size:52px}
+  .about .ph{min-height:0;aspect-ratio:4/3}
+  .about .tx{padding:56px 20px 64px}
+  .big{font-size:64px}
+  .about ul{grid-template-columns:1fr}
+  .svc,.works,.est,.rvw,.ctc{padding:72px 0}
+  .sh h2{font-size:30px}
+  .motto{font-size:24px}
+  .tabs button{padding:10px 14px;font-size:15px}
+  .pane{grid-template-columns:1fr;gap:26px;margin-top:34px}
+  .pane ol li{grid-template-columns:34px 1fr}
+  .pane ol li span{grid-column:2}
+  .cats .nb{display:none}
+  .cat,.cat .c{width:130px}.cat .c{height:130px}
+  .cats .trk{gap:16px}
+  .wk{grid-template-columns:1fr}
+  .pg,.eg,.cg,.wk{grid-template-columns:minmax(0,1fr)}
+  .pc{padding:30px 24px;min-height:0}
+  .pc .rib{font-size:24px}
+  .pc .ct{margin-top:80px}
+  .pc .price{font-size:72px}
+  .pc.b .stamp{position:static;margin-top:24px;transform:rotate(-8deg)}
+  .ef,.res{padding:24px 20px}
+  .res .v{font-size:36px}
+  .rg,.nt{grid-template-columns:1fr}
+  .map{min-height:320px}
+  .map .pin{top:72%}
+  .fg{grid-template-columns:1fr 1fr}
+  .fm form{grid-template-columns:1fr}
+  .fm .sub{flex-direction:column;align-items:stretch}
+  .fm .sub .btn{justify-content:center}
+}
+@media (max-width:520px){
+  .demo{font-size:12px}
+  .hcap h1{font-size:34px}
+  .why .g{grid-template-columns:1fr}
+  .seg{grid-template-columns:1fr}
+  .fg{grid-template-columns:1fr}
+  .fab span{display:none}
+  .fab{padding:13px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv,.hcap>*{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="demo">เว็บไซต์ตัวอย่างโดย <b>ทีม SBL</b> · ข้อมูลสมมติ</div>
+
+<header class="hd" id="hd">
+  <div class="w">
+    <div class="row1">
+      <a class="logo" href="#home" aria-label="เรือนแต่ง อินทีเรีย หน้าแรก">
+        <svg viewBox="0 0 40 40" fill="none"><rect x="1" y="1" width="38" height="38" stroke="#fff" stroke-opacity=".35"/><path d="M9 31V9h12L9 31h22V18" stroke="#E2432A" stroke-width="3"/></svg>
+        <span><b>RUEANTAENG</b><small>INTERIOR · RENOVATE</small></span>
+      </a>
+      <div class="soc">
+        <a href="#contact" aria-label="LINE"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5s5.9-3.5 8.1-6C21.4 14.3 22 12.7 22 11c0-4.4-4.5-8-10-8Zm-3.6 10.4H6.5a.5.5 0 0 1-.5-.5V9.1a.5.5 0 0 1 1 0v3.3h1.4a.5.5 0 0 1 0 1Zm2.1-.5a.5.5 0 0 1-1 0V9.1a.5.5 0 0 1 1 0Zm4.6 0a.5.5 0 0 1-.9.3l-1.9-2.6v2.3a.5.5 0 0 1-1 0V9.1a.5.5 0 0 1 .9-.3l1.9 2.6V9.1a.5.5 0 0 1 1 0Zm3.1-2.4a.5.5 0 0 1 0 1h-1.4v.9h1.4a.5.5 0 0 1 0 1h-1.9a.5.5 0 0 1-.5-.5V9.1a.5.5 0 0 1 .5-.5h1.9a.5.5 0 0 1 0 1h-1.4v.9Z"/></svg></a>
+        <a href="#news" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7.5H16l.4-3h-2.9V8.6c0-.9.3-1.4 1.5-1.4h1.5V4.5c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.3H8v3h2.6V21Z"/></svg></a>
+        <a href="#news" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8ZM10 15V9l5.2 3Z"/></svg></a>
+        <a href="#contact" aria-label="อีเมล"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="m3.5 6 8.5 7 8.5-7"/></svg></a>
+      </div>
+      <button class="burger" id="burger" aria-label="เปิดเมนู"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
+    </div>
+    <div class="row2">
+      <nav class="nav" id="nav" aria-label="เมนูหลัก">
+        <a href="#home" class="on">หน้าแรก</a>
+        <a href="#about">เกี่ยวกับเรา</a>
+        <a href="#services">บริการ</a>
+        <a href="#works">ผลงาน</a>
+        <a href="#estimate">ประเมินราคา</a>
+        <a href="#reviews">รีวิว</a>
+        <a href="#news">อัปเดตหน้างาน</a>
+        <a href="#contact">ติดต่อเรา</a>
+      </nav>
+      <div class="call"><span class="num">โทร 08x-xxx-xxxx</span><a class="btn mini" href="#contact">นัดสำรวจหน้างาน</a></div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="slides" id="slides">
+      <div class="sl on"><!-- pexels 14545173 --><img src="img/h1.jpg" alt="ห้องนั่งเล่นโทนเข้ม ชั้นวางบิ้วอินเต็มผนัง"></div>
+      <div class="sl"><!-- pexels 15220866 --><img src="img/h2.jpg" alt="ครัวบิ้วอินลายไม้ ตู้สูงชนฝ้า พร้อมเตาอบในตัว" loading="lazy"></div>
+      <div class="sl"><!-- pexels 40317536 --><img src="img/h3.jpg" alt="มุมโถงทางเข้า ตู้คอนโซลหินอ่อนดำกับโคมไฟตั้งโต๊ะ" loading="lazy"></div>
+    </div>
+    <div class="hcap" id="hcap">
+      <div class="tag" id="htag">INTERIOR &amp; RENOVATION</div>
+      <h1 id="hh">รีโนเวทบ้านเก่า<br>ให้เหมือน<em>ได้บ้านใหม่</em></h1>
+      <p id="hp">ออกแบบตกแต่งภายใน บิ้วอิน รีโนเวท ต่อเติม ทาวน์โฮม บ้านเดี่ยว คอนโด และร้านค้า ทีมเดียวจบตั้งแต่แบบจนส่งมอบ</p>
+      <div class="acts"><a class="btn" href="#contact">นัดสำรวจหน้างาน <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><a class="btn ol" href="#works">ดูผลงานก่อน–หลัง</a></div>
+    </div>
+    <aside class="side" aria-hidden="true">
+      <!-- pexels 7535012 -->
+      <img src="img/side.jpg" alt="">
+      <div class="nx"><small>ผลงานล่าสุด</small><b>ห้องแต่งตัว Walk-in บ้านเดี่ยว บางกรวย</b></div>
+    </aside>
+    <div class="dots" id="dots"><button class="on" aria-label="สไลด์ 1"><i></i></button><button aria-label="สไลด์ 2"><i></i></button><button aria-label="สไลด์ 3"><i></i></button><span class="ct"><b id="ctn">01</b> / 03</span></div>
+    <div class="arw"><button id="prev" aria-label="ก่อนหน้า"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M11 3 5 9l6 6"/></svg></button><button id="next" aria-label="ถัดไป"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m7 3 6 6-6 6"/></svg></button></div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div class="ph rv">
+      <!-- pexels 30767888 -->
+      <img src="img/about.jpg" alt="ห้องนอนลอฟต์ ผนังปูนเปลือยและผนังอิฐ หลังรีโนเวท" loading="lazy">
+      <div class="yr"><b>14</b><span>ปี ในงานรีโนเวท</span></div>
+    </div>
+    <div class="tx">
+      <div class="big rv">ABOUT US</div>
+      <h2 class="rv">จากช่างไม้ 3 คน สู่ทีมรีโนเวท 46 คน</h2>
+      <p class="rv">เรือนแต่ง เริ่มจากรับทำตู้บิ้วอินในย่านนนทบุรีเมื่อปี 2556 วันนี้เรามีโรงงานเฟอร์นิเจอร์ของตัวเองที่บางบัวทอง ทำงานรีโนเวทมาแล้วกว่า 380 หลัง เราคุมเองทั้งงานแบบ งานโครงสร้าง และงานไม้ จึงคุมเวลาและราคาได้จริง</p>
+      <ul class="rv">
+        <li><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 4 4 8-9"/></svg>โรงงานบิ้วอินของตัวเอง 1,200 ตร.ม.</li>
+        <li><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 4 4 8-9"/></svg>สถาปนิกและมัณฑนากร 7 คน</li>
+        <li><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 4 4 8-9"/></svg>ใช้ไม้ HMR กันชื้น ทุกงานตู้</li>
+        <li><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 4 4 8-9"/></svg>รับประกันงาน 1 ปี บิ้วอิน 3 ปี</li>
+      </ul>
+      <a class="btn rv" href="#services">ดูบริการทั้งหมด</a>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="svc" id="services">
+    <div class="w">
+      <div class="sh rv"><small>Our services</small><h2>รับเหมาออกแบบตกแต่งภายใน</h2></div>
+      <div class="tabs rv" role="tablist">
+        <button class="on" role="tab" aria-selected="true" data-t="t1">Built-in</button>
+        <button role="tab" aria-selected="false" data-t="t2">รีโนเวท</button>
+        <button role="tab" aria-selected="false" data-t="t3">ต่อเติม</button>
+        <button role="tab" aria-selected="false" data-t="t4">ออกแบบครบวงจร</button>
+      </div>
+      <div class="motto rv"><q>ทีมช่างประจำ ไม่จ้างต่อ</q><small>สวย · ครบ · จบที่เดียว</small></div>
+
+      <div class="pane on" id="t1" role="tabpanel">
+        <div class="ph"><!-- pexels 39829582 --><img src="img/s-builtin.jpg" alt="ครัวบิ้วอินโทนเทาอุ่น เคาน์เตอร์หินอ่อน" loading="lazy"><div class="pr">เริ่มต้น<b>18,000 บ./เมตร</b></div></div>
+        <div><h3>งาน<span>บิ้วอิน</span> ผลิตจากโรงงานเราเอง</h3><p>ตู้ครัว ตู้เสื้อผ้า ห้องแต่งตัว ผนังทีวี และเคาน์เตอร์ร้าน วัดหน้างานด้วยเลเซอร์ ผลิตด้วยเครื่อง CNC ติดตั้งเสร็จใน 1 วันต่อห้อง</p>
+          <ol><li>ตู้ครัวบน–ล่าง ท็อปควอตซ์<span>เริ่ม 22,000 บ./ม.</span></li><li>ตู้เสื้อผ้าบานเปิด–บานเลื่อน<span>เริ่ม 18,000 บ./ม.</span></li><li>ห้องแต่งตัว Walk-in<span>เริ่ม 85,000 บ.</span></li><li>ผนังทีวีพร้อมไฟซ่อน<span>เริ่ม 26,000 บ.</span></li></ol>
+          <a class="btn" href="#estimate">ประเมินราคาบิ้วอิน</a></div>
+      </div>
+      <div class="pane" id="t2" role="tabpanel">
+        <div class="ph"><!-- pexels 15124970 --><img src="img/s-renovate.jpg" alt="ห้องครัวระหว่างรีโนเวท ช่างติดตั้งตู้และฝ้า" loading="lazy"><div class="pr">เริ่มต้น<b>6,500 บ./ตร.ม.</b></div></div>
+        <div><h3>งาน<span>รีโนเวท</span> บ้าน ทาวน์โฮม คอนโด</h3><p>รื้อของเดิม เดินไฟและประปาใหม่ ยกระดับพื้นกันน้ำท่วม เปลี่ยนฝ้า ปูพื้น ทาสี ทำห้องน้ำใหม่ เหมาะบ้านอายุ 15 ปีขึ้นไป</p>
+          <ol><li>รีโนเวทคอนโดทั้งห้อง<span>6,500–9,000 บ./ตร.ม.</span></li><li>รีโนเวททาวน์โฮม 2–3 ชั้น<span>เริ่ม 850,000 บ.</span></li><li>ทำห้องน้ำใหม่ทั้งห้อง<span>เริ่ม 75,000 บ.</span></li><li>เดินสายไฟใหม่ทั้งหลัง<span>เริ่ม 65,000 บ.</span></li></ol>
+          <a class="btn" href="#estimate">ประเมินราคารีโนเวท</a></div>
+      </div>
+      <div class="pane" id="t3" role="tabpanel">
+        <div class="ph"><!-- pexels 4692281 --><img src="img/s-extend.jpg" alt="งานต่อเติมหลังบ้าน ก่อผนังบล็อกและเทพื้น" loading="lazy"><div class="pr">เริ่มต้น<b>9,500 บ./ตร.ม.</b></div></div>
+        <div><h3>งาน<span>ต่อเติม</span> ครัวหลังบ้าน โรงจอดรถ ชั้นลอย</h3><p>ตอกเสาเข็มแยกโครงสร้าง ป้องกันบ้านทรุดแยก มีวิศวกรเซ็นแบบ ยื่นขออนุญาตให้ในกรณีที่กฎหมายกำหนด</p>
+          <ol><li>ต่อเติมครัวหลังบ้าน<span>เริ่ม 180,000 บ.</span></li><li>หลังคาโรงจอดรถ 2 คัน<span>เริ่ม 95,000 บ.</span></li><li>ห้องกระจกริมสวน<span>เริ่ม 260,000 บ.</span></li><li>ชั้นลอยโครงเหล็ก<span>เริ่ม 7,500 บ./ตร.ม.</span></li></ol>
+          <a class="btn" href="#estimate">ประเมินราคาต่อเติม</a></div>
+      </div>
+      <div class="pane" id="t4" role="tabpanel">
+        <div class="ph"><!-- pexels 6580561 --><img src="img/s-design.jpg" alt="ตัวอย่างวัสดุ กระเบื้อง สีทา และผ้าม่าน สำหรับงานออกแบบ" loading="lazy"><div class="pr">ค่าออกแบบ<b>650 บ./ตร.ม.</b></div></div>
+        <div><h3>ออกแบบ<span>ครบวงจร</span> จบในทีมเดียว</h3><p>มัณฑนากรออกแบบพร้อมภาพ 3D เลือกวัสดุจริงที่โชว์รูม ถอดแบบเป็น BOQ ทุกรายการ ค่าออกแบบหักคืน 50% เมื่อจ้างก่อสร้างกับเรา</p>
+          <ol><li>ภาพ 3D ทุกมุม แก้ได้ 2 ครั้ง<span>3–4 สัปดาห์</span></li><li>แบบก่อสร้างและแบบไฟฟ้า<span>2 สัปดาห์</span></li><li>BOQ แยกวัสดุ–ค่าแรง<span>1 สัปดาห์</span></li><li>คุมงานโดยสถาปนิกเจ้าของแบบ<span>ตลอดโครงการ</span></li></ol>
+          <a class="btn" href="#contact">นัดคุยกับมัณฑนากร</a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORKS -->
+  <section class="works" id="works">
+    <div class="w">
+      <div class="sh rv"><small>Portfolio</small><h2>ผลงานของเรา</h2><div class="bar"></div></div>
+      <div class="cats rv">
+        <button class="nb" id="cl" aria-label="เลื่อนซ้าย"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 3 5 8l5 5"/></svg></button>
+        <div class="trk" id="trk">
+          <button class="cat on" data-w="0"><span class="c"><!-- pexels 41491708 --><img src="img/after.jpg" alt="" loading="lazy"></span><b>บ้าน / คอนโด</b><small>142 งาน</small></button>
+          <button class="cat" data-w="1"><span class="c"><!-- pexels 34558064 --><img src="img/c-kitchen.jpg" alt="" loading="lazy"></span><b>ครัวบิ้วอิน</b><small>96 งาน</small></button>
+          <button class="cat" data-w="2"><span class="c"><!-- pexels 8135505 --><img src="img/c-bedroom.jpg" alt="" loading="lazy"></span><b>ห้องนอน</b><small>74 งาน</small></button>
+          <button class="cat" data-w="3"><span class="c"><!-- pexels 20342119 --><img src="img/c-cafe.jpg" alt="" loading="lazy"></span><b>ร้านกาแฟ / ร้านค้า</b><small>38 งาน</small></button>
+          <button class="cat" data-w="4"><span class="c"><!-- pexels 36631701 --><img src="img/c-office.jpg" alt="" loading="lazy"></span><b>สำนักงาน</b><small>21 งาน</small></button>
+          <button class="cat" data-w="5"><span class="c"><!-- pexels 12939823 --><img src="img/c-living.jpg" alt="" loading="lazy"></span><b>โซนทานอาหาร</b><small>33 งาน</small></button>
+        </div>
+        <button class="nb" id="cr" aria-label="เลื่อนขวา"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m6 3 5 5-5 5"/></svg></button>
+      </div>
+
+      <div class="wk rv">
+        <div class="ba" id="ba">
+          <!-- pexels 41491708 -->
+          <img id="baA" src="img/after.jpg" alt="หลังรีโนเวท: ห้องนั่งเล่นผนังโค้งไม้วอลนัท โซฟาสีครีม">
+          <div class="bf" id="bf"><!-- pexels 36035073 --><img id="baB" src="img/before.jpg" alt="ก่อนรีโนเวท: ห้องว่างระหว่างรื้อผนังและฝ้า"></div>
+          <div class="hd2" id="bh"><i><svg viewBox="0 0 20 20" fill="none" stroke="#fff" stroke-width="1.8"><path d="M7 5 2 10l5 5M13 5l5 5-5 5"/></svg></i></div>
+          <span class="lb l">BEFORE</span><span class="lb r">AFTER</span>
+          <input type="range" min="0" max="100" value="50" id="bar" aria-label="เลื่อนเทียบก่อนและหลังรีโนเวท">
+        </div>
+        <div class="info">
+          <small id="wkc">บ้าน / คอนโด</small>
+          <h3 id="wkt">คอนโด 2 ห้องนอน · พระราม 9</h3>
+          <p id="wkd">ห้องอายุ 16 ปี รื้อฝ้าและผนังเดิมทั้งหมด ทำผนังโค้งบุไม้วอลนัท ซ่อนไฟ LED เปลี่ยนพื้นเป็นกระเบื้องลายหิน 60×120</p>
+          <dl id="wkl"><dt>พื้นที่</dt><dd>78 ตร.ม.</dd><dt>ระยะเวลา</dt><dd>52 วัน</dd><dt>งบประมาณ</dt><dd>612,000 บาท</dd><dt>ส่งมอบ</dt><dd>พ.ย. 2569</dd></dl>
+          <div class="sp"></div>
+          <a class="btn" href="#contact">อยากได้แบบนี้</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY -->
+  <section class="why">
+    <!-- pexels 15124970 -->
+    <img class="bg" src="img/s-renovate.jpg" alt="" loading="lazy">
+    <div class="w g">
+      <div class="it rv"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6"><ellipse cx="20" cy="12" rx="12" ry="4"/><path d="M8 12v6c0 2.2 5.4 4 12 4s12-1.8 12-4v-6M8 18v6c0 2.2 5.4 4 12 4M8 24v6c0 2.2 5.4 4 12 4M8 30v6c0 2.2 5.4 4 12 4"/><circle cx="34" cy="33" r="9"/><path d="m30 33 3 3 5-6"/></svg><div><h4>ราคาไม่บานปลาย</h4><p>ยึดตาม BOQ ที่เซ็น งานเพิ่มต้องตกลงเป็นลายลักษณ์อักษรก่อน</p></div></div>
+      <div class="it rv"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="8" y="8" width="32" height="34" rx="2"/><path d="M16 4v8M32 4v8M8 18h32M15 27l5 5 12-11"/></svg><div><h4>ไม่ทิ้งงาน</h4><p>แบ่งจ่าย 5 งวดตามงานจริง ไม่เก็บเงินล่วงหน้าเกินงาน</p></div></div>
+      <div class="it rv"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M24 42S6 31 6 18a9 9 0 0 1 18-2 9 9 0 0 1 18 2c0 13-18 24-18 24Z"/><path d="M16 22h5l2-4 3 8 2-4h4"/></svg><div><h4>เราใส่ใจ</h4><p>ปูแผ่นกันพื้น กั้นฝุ่น เก็บขยะทุกวัน แจ้งเพื่อนบ้านก่อนเริ่มงาน</p></div></div>
+      <div class="it rv"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="24" cy="19" r="12"/><path d="m18 19 4 4 8-8M16 29l-4 14 12-6 12 6-4-14"/></svg><div><h4>ทีมเชี่ยวชาญ</h4><p>ช่างประจำทุกสาย ไฟ ประปา ไม้ สี กระเบื้อง ไม่จ้างเหมาช่วง</p></div></div>
+    </div>
+  </section>
+
+  <!-- PROMO -->
+  <section class="promo">
+    <div class="w pg">
+      <div class="pc a rv">
+        <div class="rib"><span>สิ่งที่ลูกค้าจะได้รับ</span></div>
+        <div class="ct">
+          <ol>
+            <li><div>เข้าดูหน้างานจริง และให้คำปรึกษาเรื่องรีโนเวท ต่อเติม ออกแบบภายใน</div></li>
+            <li><div>ใบเสนอราคาแบบละเอียด (BOQ) ประกอบด้วย
+              <ul><li>ใบสรุปราคารวม แยกตามห้อง</li><li>รายการวัสดุ ยี่ห้อ รุ่น และค่าแรงทุกบรรทัด</li><li>แบบแปลนเบื้องต้นโดยสถาปนิก</li><li>ตัวอย่างวัสดุจริงที่ใช้ตามใบเสนอราคา</li></ul></div></li>
+            <li><div>หนังสือรับประกันงานจากบริษัท</div></li>
+          </ol>
+          <p class="note">ค่าสำรวจหักคืน 100% เมื่อเซ็นสัญญาภายใน 30 วัน</p>
+        </div>
+      </div>
+      <div class="pc b rv">
+        <div class="rib"><span>สำรวจหน้างาน + วัดพื้นที่</span></div>
+        <div class="ct">
+          <div class="price">2,500<small>บาท</small><s>ปกติ 4,000 บาท</s></div>
+          <p>งานรีโนเวทต้องดูสภาพจริงก่อนตีราคา ทีมสถาปนิกและหัวหน้าช่างลงพื้นที่พร้อมกัน วัดด้วยเลเซอร์ ตรวจรอยร้าว ระบบไฟ ระบบน้ำ แล้วส่ง BOQ ภายใน 7 วัน</p>
+          <a class="btn" href="#contact" data-job="สำรวจหน้างาน">จองคิวสำรวจ</a>
+        </div>
+        <div class="stamp"><div><b>ฟรี</b>ในกรุงเทพฯ<br>งานเกิน 1 ล้าน</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ESTIMATE -->
+  <section class="est" id="estimate">
+    <div class="w">
+      <div class="sh rv"><small>Price estimator</small><h2>ประเมินงบเบื้องต้นใน 30 วินาที</h2><p>ราคาจริงขึ้นกับหน้างาน ใช้ตัวเลขนี้คุยงบกับครอบครัวก่อนนัดสำรวจได้</p></div>
+      <div class="eg rv">
+        <form class="ef" id="ef">
+          <label>ประเภทงาน</label>
+          <div class="seg" id="segT">
+            <label><input type="radio" name="t" value="condo" checked><span>รีโนเวทคอนโด<small>6,500–9,000 บ./ตร.ม.</small></span></label>
+            <label><input type="radio" name="t" value="house"><span>รีโนเวทบ้าน/ทาวน์โฮม<small>7,500–12,000 บ./ตร.ม.</small></span></label>
+            <label><input type="radio" name="t" value="shop"><span>ร้านค้า / ร้านกาแฟ<small>9,000–15,000 บ./ตร.ม.</small></span></label>
+            <label><input type="radio" name="t" value="ext"><span>ต่อเติม<small>9,500–14,000 บ./ตร.ม.</small></span></label>
+          </div>
+          <label for="area">พื้นที่ทำงาน (ตร.ม.)</label>
+          <div class="rng"><input type="range" id="area" min="20" max="300" step="5" value="60"><output id="ao">60 ตร.ม.</output></div>
+          <label>ระดับวัสดุ</label>
+          <div class="seg lv" id="segL">
+            <label><input type="radio" name="l" value="0"><span>มาตรฐาน</span></label>
+            <label><input type="radio" name="l" value="1" checked><span>พรีเมียม</span></label>
+            <label><input type="radio" name="l" value="2"><span>ลักชัวรี</span></label>
+          </div>
+          <label><input type="checkbox" id="bi" checked style="accent-color:var(--red);margin-right:8px">รวมงานบิ้วอิน (ครัว + ตู้เสื้อผ้า)</label>
+        </form>
+        <div class="res" aria-live="polite">
+          <small>งบประมาณโดยประมาณ</small>
+          <div class="v" id="rv">0 <span>บาท</span></div>
+          <p id="rn">ระยะเวลาประมาณ — วัน</p>
+          <table><tbody id="rt"></tbody></table>
+          <div class="gap"></div>
+          <a class="btn" href="#contact" id="rq">ส่งตัวเลขนี้ให้ทีมประเมิน</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section class="rvw" id="reviews">
+    <div class="w">
+      <div class="sh rv"><small>Reviews</small><h2>เสียงจากลูกค้า</h2><div class="bar"></div></div>
+      <div class="rg">
+        <div class="rc rv"><div class="st" aria-label="5 ดาว">★★★★★</div><p>"ทาวน์โฮม 30 ปีของพ่อแม่ เดิมน้ำท่วมทุกปี ทีมยกพื้นขึ้น 40 ซม. เดินไฟใหม่ทั้งหลัง ทำครัวบิ้วอินให้ด้วย เสร็จตามสัญญา 95 วัน งบเกินไปแค่ค่าก๊อกน้ำที่เราขอเปลี่ยนเอง"</p><div class="who"><i>ก</i><span><b>คุณก้อย</b>รีโนเวททาวน์โฮม · แจ้งวัฒนะ</span></div></div>
+        <div class="rc rv"><div class="st" aria-label="5 ดาว">★★★★★</div><p>"ส่งรูปหน้างานใน LINE ทุกเย็น ไม่ต้องลางานไปดู ตู้เสื้อผ้าเนียนมาก ขอบตู้ชนฝ้าพอดี"</p><div class="who"><i>อ</i><span><b>คุณอาร์ต</b>คอนโด 1 ห้องนอน · อารีย์</span></div></div>
+        <div class="rc rv"><div class="st" aria-label="5 ดาว">★★★★★</div><p>"ทำร้านกาแฟ 64 ตร.ม. ปิดร้านเดิมแค่ 21 วันก็เปิดขายได้ เคาน์เตอร์บาร์ออกแบบตามขั้นตอนชงจริง"</p><div class="who"><i>ม</i><span><b>คุณมุก</b>ร้านกาแฟ · ปากเกร็ด</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWS -->
+  <section class="news" id="news">
+    <div class="w">
+      <div class="sh rv"><small>News &amp; Activities</small><h2>อัปเดตหน้างาน</h2><div class="bar"></div></div>
+      <div class="nt">
+        <a class="nc rv" href="#contact"><!-- pexels 11806490 --><img src="img/n1.jpg" alt="ช่างปูกระเบื้องแผ่นใหญ่ ใช้ตัวปรับระดับ" loading="lazy"><div class="o"><span class="d">8 ม.ค. 2570</span><h4>เริ่มงานปูกระเบื้อง 60×120 บ้านเดี่ยว ราชพฤกษ์</h4><p>ใช้ระบบปรับระดับกระเบื้อง พื้นเรียบ ไม่มีโพรง</p></div></a>
+        <a class="nc rv" href="#contact"><!-- pexels 6474471 --><img src="img/n2.jpg" alt="ช่างทาสีรองพื้นผนังห้องที่กำลังรีโนเวท" loading="lazy"><div class="o"><span class="d">15 ม.ค. 2570</span><h4>ทาสีรองพื้นกันชื้น คอนโด 2 ห้องนอน พระราม 9</h4><p>ผนังเดิมมีคราบชื้น ขูดออกแล้วรองพื้นกันเชื้อรา 2 รอบ</p></div></a>
+        <a class="nc rv" href="#contact"><!-- pexels 15798781 --><img src="img/n3.jpg" alt="ทาวน์โฮมระหว่างรื้อผนังและก่ออิฐใหม่" loading="lazy"><div class="o"><span class="d">22 ม.ค. 2570</span><h4>Kick-off รีโนเวททาวน์โฮม 3 ชั้น แจ้งวัฒนะ</h4><p>รื้อผนังชั้นล่างเปิดเป็นห้องโถงโล่ง กำหนดส่งมอบ เม.ย. 2570</p></div></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="ctc" id="contact">
+    <div class="w cg">
+      <div class="map rv" role="img" aria-label="แผนที่ตำแหน่งโชว์รูม (ภาพประกอบ)">
+        <svg class="m" viewBox="0 0 600 460" preserveAspectRatio="xMidYMid slice" fill="none">
+          <rect width="600" height="460" fill="#1B1B1E"/>
+          <path d="M-20 300C120 270 200 330 320 280S520 180 640 210" stroke="#26476B" stroke-width="22" opacity=".8"/>
+          <g stroke="#2E2E33" stroke-width="1"><path d="M0 60h600M0 140h600M0 220h600M0 380h600M80 0v460M190 0v460M300 0v460M420 0v460M520 0v460"/></g>
+          <g stroke="#3A3A40" stroke-width="7"><path d="M-10 170C150 160 260 190 610 120"/><path d="M330 -10C320 120 330 300 300 470"/></g>
+          <g stroke="#6B5A2E" stroke-width="4"><path d="M-10 420C200 380 360 400 610 340"/></g>
+          <g fill="#24242A"><rect x="96" y="76" width="70" height="46"/><rect x="206" y="236" width="74" height="30"/><rect x="438" y="240" width="60" height="70"/><rect x="350" y="60" width="54" height="40"/><rect x="120" y="320" width="50" height="40"/></g>
+        </svg>
+        <div class="card"><b>เรือนแต่ง อินทีเรีย (โชว์รูม)</b>บางบัวทอง นนทบุรี · เปิด จ.–ส. 08.00–17.00 น.<br><a href="#contact">เปิดในแผนที่</a></div>
+        <div class="pin"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg></div>
+      </div>
+      <div class="fm rv">
+        <h2>ติดต่อเรา</h2>
+        <p>ตอบกลับภายใน 2 ชั่วโมงในเวลาทำการ</p>
+        <form id="cf" novalidate>
+          <label class="lbl" for="f1">ชื่อ</label><input id="f1" name="n" placeholder="ชื่อ" value="คุณสุพัตรา" required>
+          <label class="lbl" for="f2">เบอร์โทร</label><input id="f2" name="p" placeholder="เบอร์โทร" value="08x-xxx-xxxx" required inputmode="tel">
+          <label class="lbl" for="f3">ประเภทงาน</label>
+          <select id="f3" name="j" class="full"><option>รีโนเวทคอนโด</option><option selected>รีโนเวทบ้าน / ทาวน์โฮม</option><option>บิ้วอิน</option><option>ต่อเติม</option><option>ร้านค้า / ร้านกาแฟ</option><option>สำรวจหน้างาน</option></select>
+          <label class="lbl" for="f4">ข้อความ</label><textarea id="f4" name="m" class="full" placeholder="เล่ารายละเอียดงาน เช่น ขนาดพื้นที่ ย่าน งบประมาณ">ทาวน์โฮม 3 ชั้น 160 ตร.ม. ย่านนนทบุรี อยากยกพื้นและทำครัวใหม่</textarea>
+          <div class="sub full"><button class="btn" type="submit">ส่งข้อความ</button><small>หรือแอด LINE @rueantaeng ส่งรูปหน้างานได้เลย</small></div>
+        </form>
+        <div class="ok" id="ok" role="status" aria-live="polite"><b>ส่งแล้ว (ตัวอย่าง)</b><p>ในเว็บจริง ทีมจะได้รับข้อความนี้ทาง LINE ทันที</p><div class="lm" id="lm"></div><button class="again" id="again" type="button">ส่งข้อความใหม่</button></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="ft">
+  <div class="w fg">
+    <div>
+      <a class="logo" href="#home"><svg viewBox="0 0 40 40" fill="none"><rect x="1" y="1" width="38" height="38" stroke="#fff" stroke-opacity=".35"/><path d="M9 31V9h12L9 31h22V18" stroke="#E2432A" stroke-width="3"/></svg><span><b>RUEANTAENG</b><small>INTERIOR · RENOVATE</small></span></a>
+      <p style="margin-top:18px">บริษัท เรือนแต่ง อินทีเรีย จำกัด<br>โชว์รูมและโรงงาน บางบัวทอง นนทบุรี</p>
+      <p style="margin-top:12px">เวลาเปิด–ปิด จ.–ส. 08.00–17.00 น.</p>
+    </div>
+    <div class="lk"><h5>เมนู</h5><a href="#home">หน้าแรก</a><a href="#about">เกี่ยวกับเรา</a><a href="#services">บริการ</a><a href="#works">ผลงาน</a><a href="#reviews">รีวิว</a><a href="#contact">ติดต่อเรา</a></div>
+    <div><h5>ติดต่อเรา</h5>
+      <div class="ci"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M5 2.5h3l1.5 4-2 1.2a9 9 0 0 0 4.8 4.8l1.2-2 4 1.5v3a1.5 1.5 0 0 1-1.6 1.5A14.5 14.5 0 0 1 3.5 4.1 1.5 1.5 0 0 1 5 2.5Z"/></svg><p>08x-xxx-xxxx (ฝ่ายขาย · คุณเอ)</p></div>
+      <div class="ci"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M5 2.5h3l1.5 4-2 1.2a9 9 0 0 0 4.8 4.8l1.2-2 4 1.5v3a1.5 1.5 0 0 1-1.6 1.5A14.5 14.5 0 0 1 3.5 4.1 1.5 1.5 0 0 1 5 2.5Z"/></svg><p>08x-xxx-xxxx (หัวหน้าช่าง · คุณบอย)</p></div>
+      <div class="ci"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2.5" y="4.5" width="15" height="11" rx="1"/><path d="m3 5 7 6 7-6"/></svg><p>hello@rueantaeng.example</p></div>
+    </div>
+    <div><h5>แอด LINE ส่งรูปหน้างาน</h5>
+      <div class="qr" aria-label="QR code ตัวอย่าง">
+        <svg viewBox="0 0 21 21" shape-rendering="crispEdges"><path fill="#111" d="M0 0h7v7H0zM14 0h7v7h-7zM0 14h7v7H0z"/><path fill="#fff" d="M1 1h5v5H1zM15 1h5v5h-5zM1 15h5v5H1z"/><path fill="#111" d="M2 2h3v3H2zM16 2h3v3h-3zM2 16h3v3H2zM8 0h1v2H8zM10 1h2v1h-2zM9 3h3v1H9zM8 5h1v3H8zM10 6h1v2h-1zM12 5h1v4h-1zM0 8h2v1H0zM3 9h3v1H3zM7 9h2v2H7zM10 9h1v1h-1zM14 8h2v1h-2zM17 9h3v1h-3zM1 11h2v1H1zM4 11h1v2H4zM9 11h3v1H9zM13 10h1v3h-1zM15 11h2v1h-2zM18 11h3v1h-3zM6 12h2v1H6zM10 13h2v2h-2zM14 13h1v1h-1zM16 13h3v2h-3zM8 14h1v3H8zM12 15h2v1h-2zM15 16h1v2h-1zM17 16h2v1h-2zM10 17h2v1h-2zM13 17h1v4h-1zM19 18h2v1h-2zM9 19h3v1H9zM16 19h2v2h-2z"/></svg>
+      </div>
+      <p style="margin-top:8px">LINE @rueantaeng</p>
+    </div>
+  </div>
+  <div class="w fb"><span>© 2570 เรือนแต่ง อินทีเรีย · สงวนลิขสิทธิ์</span><span>นโยบายความเป็นส่วนตัว · เงื่อนไขการรับประกัน</span></div>
+</footer>
+
+<a class="fab" id="fab" href="#contact" aria-label="แชท LINE"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5s5.9-3.5 8.1-6C21.4 14.3 22 12.7 22 11c0-4.4-4.5-8-10-8Z"/></svg><span>ปรึกษาฟรีทาง LINE</span></a>
+
+<nav class="mm" id="mm" aria-label="เมนูมือถือ">
+  <button class="x" id="mx" aria-label="ปิดเมนู"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+  <a href="#home">หน้าแรก</a><a href="#about">เกี่ยวกับเรา</a><a href="#services">บริการ</a><a href="#works">ผลงาน</a><a href="#estimate">ประเมินราคา</a><a href="#reviews">รีวิว</a><a href="#contact">ติดต่อเรา</a>
+  <a class="btn" href="#contact">นัดสำรวจหน้างาน · 2,500 บาท</a>
+</nav>
+
+<script>
+(function(){
+  var $=function(s){return document.querySelector(s)}, $$=function(s){return [].slice.call(document.querySelectorAll(s))};
+  var fmt=function(n){return Math.round(n).toLocaleString('en-US')};
+
+  // header fix + fab + active nav
+  var hd=$('#hd'), fab=$('#fab'), heroH=$('#home').offsetHeight;
+  function onScroll(){var y=scrollY; hd.classList.toggle('fix',y>heroH-120); fab.classList.toggle('on',y>500);
+    var cur='home'; $$('main section[id]').forEach(function(s){if(s.getBoundingClientRect().top<140)cur=s.id});
+    $$('#nav a').forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+cur)});}
+  addEventListener('scroll',onScroll,{passive:true}); addEventListener('resize',function(){heroH=$('#home').offsetHeight}); onScroll();
+
+  // reveal
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15});
+  $$('.rv').forEach(function(el,i){el.style.transitionDelay=((i%4)*0.08)+'s';io.observe(el)});
+
+  // hero slider
+  var S=[
+    {tag:'INTERIOR & RENOVATION',h:'รีโนเวทบ้านเก่า<br>ให้เหมือน<em>ได้บ้านใหม่</em>',p:'ออกแบบตกแต่งภายใน บิ้วอิน รีโนเวท ต่อเติม ทาวน์โฮม บ้านเดี่ยว คอนโด และร้านค้า ทีมเดียวจบตั้งแต่แบบจนส่งมอบ'},
+    {tag:'BUILT-IN FACTORY',h:'ครัวบิ้วอิน<br>ผลิตจาก<em>โรงงานเราเอง</em>',p:'ไม้ HMR กันชื้น ท็อปควอตซ์ บานพับระบบปิดนุ่ม ติดตั้งเสร็จใน 1 วัน เริ่มต้นเมตรละ 22,000 บาท'},
+    {tag:'DESIGN & BUILD',h:'ออกแบบจริงจัง<br><em>ราคาไม่บานปลาย</em>',p:'ภาพ 3D ทุกมุมก่อนเริ่มงาน ถอดแบบเป็น BOQ ทุกรายการ ค่าออกแบบหักคืน 50% เมื่อจ้างก่อสร้าง'}
+  ];
+  var sl=$$('.sl'), db=$$('#dots button'), cap=$('#hcap'), k=0, tm;
+  function go(n){
+    n=(n+S.length)%S.length; if(n===k)return;
+    sl[k].classList.remove('on'); db[k].classList.remove('on'); k=n;
+    sl[k].classList.add('on'); void db[k].offsetWidth; db[k].classList.add('on');
+    $('#ctn').textContent='0'+(k+1);
+    cap.classList.add('swap');
+    setTimeout(function(){ $('#htag').textContent=S[k].tag; $('#hh').innerHTML=S[k].h; $('#hp').textContent=S[k].p;
+      [].forEach.call(cap.children,function(c){c.style.animation='none';void c.offsetWidth;c.style.animation='';}); cap.classList.remove('swap'); },350);
+    rs();
+  }
+  function rs(){clearInterval(tm); tm=setInterval(function(){go(k+1)},6000)}
+  db.forEach(function(b,i){b.onclick=function(){go(i)}});
+  $('#prev').onclick=function(){go(k-1)}; $('#next').onclick=function(){go(k+1)};
+  rs();
+
+  // mobile menu
+  $('#burger').onclick=function(){document.body.classList.add('mo')};
+  $('#mx').onclick=function(){document.body.classList.remove('mo')};
+  $$('#mm a').forEach(function(a){a.addEventListener('click',function(){document.body.classList.remove('mo')})});
+
+  // service tabs
+  $$('.tabs button').forEach(function(b){b.onclick=function(){
+    $$('.tabs button').forEach(function(x){x.classList.remove('on');x.setAttribute('aria-selected','false')});
+    $$('.pane').forEach(function(p){p.classList.remove('on')});
+    b.classList.add('on'); b.setAttribute('aria-selected','true'); $('#'+b.dataset.t).classList.add('on');
+  }});
+
+  // before/after
+  var bar=$('#bar');
+  function ba(v){$('#bf').style.clipPath='inset(0 '+(100-v)+'% 0 0)'; $('#bh').style.left=v+'%';}
+  bar.addEventListener('input',function(){ba(bar.value)}); ba(50);
+
+  // works categories
+  var W=[
+    ['บ้าน / คอนโด','คอนโด 2 ห้องนอน · พระราม 9','ห้องอายุ 16 ปี รื้อฝ้าและผนังเดิมทั้งหมด ทำผนังโค้งบุไม้วอลนัท ซ่อนไฟ LED เปลี่ยนพื้นเป็นกระเบื้องลายหิน 60×120','img/after.jpg','78 ตร.ม.','52 วัน','612,000 บาท','พ.ย. 2569'],
+    ['ครัวบิ้วอิน','ครัวไทย–ฝรั่ง ทาวน์โฮม · บางใหญ่','ย้ายครัวจากหลังบ้านเข้ามาในตัวบ้าน ตู้บนสีน้ำเงินกรมท่า ท็อปควอตซ์ขาว ฝั่งครัวไทยแยกด้วยกระจกบานเลื่อน','img/c-kitchen.jpg','18 ตร.ม.','21 วัน','248,000 บาท','ก.ย. 2569'],
+    ['ห้องนอน','ห้องนอนมาสเตอร์ · บ้านเดี่ยว ราชพฤกษ์','หัวเตียงบุผ้ากำมะหยี่สูงชนฝ้า ม่านจีบสองชั้น ซ่อนไฟอ่านหนังสือ ตู้เสื้อผ้าบานกระจกชาดำ','img/c-bedroom.jpg','32 ตร.ม.','18 วัน','286,000 บาท','ส.ค. 2569'],
+    ['ร้านกาแฟ / ร้านค้า','ร้านกาแฟ 2 คูหา · ปากเกร็ด','ผนังปูนฉาบเปิดผิวเก่า เคาน์เตอร์ไม้สักเก่า ออกแบบบาร์ตามขั้นตอนชงจริง ปิดร้านเพียง 21 วัน','img/c-cafe.jpg','64 ตร.ม.','21 วัน','735,000 บาท','ต.ค. 2569'],
+    ['สำนักงาน','สำนักงานบริษัทบัญชี · แจ้งวัฒนะ','โต๊ะทำงาน 24 ที่นั่ง ห้องประชุม 2 ห้อง ผนังกระจกเก็บเสียง งานเดินสายแลนใต้พื้นยก','img/c-office.jpg','210 ตร.ม.','45 วัน','1,640,000 บาท','มิ.ย. 2569'],
+    ['โซนทานอาหาร','ห้องทานอาหาร + แพนทรี · นนทบุรี','รื้อผนังกั้นครัวเดิม ทำไอส์แลนด์หินพ่นทรายยาว 2.8 ม. ตู้สูงสีดำด้านเก็บของได้ทั้งผนัง','img/c-living.jpg','36 ตร.ม.','28 วัน','398,000 บาท','ก.ค. 2569']
+  ];
+  $$('.cat').forEach(function(c){c.onclick=function(){
+    $$('.cat').forEach(function(x){x.classList.remove('on')}); c.classList.add('on');
+    var d=W[+c.dataset.w];
+    $('#wkc').textContent=d[0]; $('#wkt').textContent=d[1]; $('#wkd').textContent=d[2];
+    var a=$('#baA'); a.src=d[3]; a.alt='หลังรีโนเวท: '+d[1];
+    $('#wkl').innerHTML='<dt>พื้นที่</dt><dd>'+d[4]+'</dd><dt>ระยะเวลา</dt><dd>'+d[5]+'</dd><dt>งบประมาณ</dt><dd>'+d[6]+'</dd><dt>ส่งมอบ</dt><dd>'+d[7]+'</dd>';
+    bar.value=50; ba(50);
+  }});
+  var trk=$('#trk');
+  $('#cl').onclick=function(){trk.scrollBy({left:-220,behavior:'smooth'})};
+  $('#cr').onclick=function(){trk.scrollBy({left:220,behavior:'smooth'})};
+
+  // estimator
+  var R={condo:[6500,9000,'รีโนเวทคอนโด',0.9],house:[7500,12000,'รีโนเวทบ้าน/ทาวน์โฮม',1.1],shop:[9000,15000,'ร้านค้า / ร้านกาแฟ',0.7],ext:[9500,14000,'ต่อเติม',1]};
+  var LV=[0,.5,1], LVN=['มาตรฐาน','พรีเมียม','ลักชัวรี'], last='';
+  function calc(){
+    var t=$('#ef').elements.t.value, l=+$('#ef').elements.l.value, a=+$('#area').value, r=R[t];
+    $('#ao').textContent=a+' ตร.ม.';
+    var per=r[0]+(r[1]-r[0])*LV[l], base=per*a, bi=$('#bi').checked?(t==='ext'?0:Math.max(1,Math.round(a/30))*4.2*20000):0;
+    var design=a*650, tot=base+bi+design, lo=tot*0.92, hi=tot*1.1;
+    var days=Math.round((20+a*0.55)*r[3]+(bi?7:0));
+    $('#rv').innerHTML=hi>=1e6?(lo/1e6).toFixed(2)+' – '+(hi/1e6).toFixed(2)+' <span>ล้านบาท</span>':fmt(lo/1000)+',000 – '+fmt(hi/1000)+',000 <span>บาท</span>';
+    $('#rn').textContent='ระยะเวลาประมาณ '+days+' วัน · วัสดุระดับ'+LVN[l];
+    $('#rt').innerHTML='<tr><td>'+r[2]+' '+a+' ตร.ม. × '+fmt(per)+'</td><td>'+fmt(base)+'</td></tr>'+
+      (bi?'<tr><td>บิ้วอินครัว + ตู้เสื้อผ้า (ประมาณ '+fmt(bi/20000)+' ม.)</td><td>'+fmt(bi)+'</td></tr>':'')+
+      '<tr><td>ค่าออกแบบ 650 บ./ตร.ม. (หักคืน 50%)</td><td>'+fmt(design)+'</td></tr>';
+    last=r[2]+' '+a+' ตร.ม. ระดับ'+LVN[l]+(bi?' + บิ้วอิน':'')+' งบประมาณ '+fmt(lo)+'–'+fmt(hi)+' บาท';
+  }
+  $('#ef').addEventListener('input',calc); $('#ef').addEventListener('change',calc); calc();
+  $('#rq').addEventListener('click',function(){$('#f4').value='ขอประเมินจากเว็บ: '+last;});
+  $$('[data-job]').forEach(function(a){a.addEventListener('click',function(){$('#f3').value=a.dataset.job})});
+
+  // contact form
+  var f=$('#cf'), ok=$('#ok');
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  f.addEventListener('submit',function(e){
+    e.preventDefault(); var good=true;
+    ['n','p'].forEach(function(n){var el=f.elements[n]; if(!el.value.trim()){el.style.borderColor='#E2432A';good=false}else el.style.borderColor=''});
+    if(!good)return;
+    $('#lm').innerHTML='<span class="from">LINE OA · เรือนแต่ง อินทีเรีย · งานใหม่</span>'+esc('ลูกค้าติดต่อจากเว็บไซต์\nชื่อ: '+f.elements.n.value+'\nโทร: '+f.elements.p.value+'\nประเภทงาน: '+f.elements.j.value+'\nรายละเอียด: '+(f.elements.m.value||'-')+'\n→ มอบหมายฝ่ายขายโทรกลับภายใน 2 ชม.');
+    f.style.display='none'; ok.classList.add('on');
+  });
+  $('#again').onclick=function(){ok.classList.remove('on');f.style.display=''};
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>ศรีอรุณ ฟู้ดเซอร์วิส · อุปกรณ์ครัวร้านอาหาร นำเข้าและจัดจำหน่าย</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#13222A;--ink2:#1E3440;--steel:#5D6E77;--bg:#F1F3F2;--line:#DCE2E1;--or:#E4572E;--or2:#C8431D;--cream:#FBF7F2;--ease:cubic-bezier(.22,.8,.24,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:150px}
+body{font-family:"IBM Plex Sans Thai",sans-serif;color:var(--ink);background:#fff;font-size:16px;line-height:1.7;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+.wrap{max-width:1240px;margin:0 auto;padding:0 28px}
+.mono{font-family:"IBM Plex Mono",monospace;letter-spacing:.02em}
+:focus-visible{outline:2px solid var(--or);outline-offset:3px}
+svg.i{width:20px;height:20px;flex:none}
+
+.demo{position:relative;z-index:90;background:#0B1418;color:#C9D2D5;font-size:13px;text-align:center;padding:6px 16px;height:32px;line-height:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.demo b{color:#fff;font-weight:500}
+
+/* top utility */
+.util{background:var(--ink);color:#B8C5CA;font-size:13.5px}
+.util .wrap{display:flex;justify-content:space-between;align-items:center;height:38px;gap:16px}
+.util span{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.util .r{display:flex;gap:22px}
+.util b{color:#fff;font-weight:500}
+.util svg{width:15px;height:15px}
+
+/* header */
+header{position:sticky;top:0;z-index:60;background:#fff;box-shadow:0 1px 0 var(--line)}
+header.sh{box-shadow:0 8px 28px rgba(19,34,42,.08)}
+.hd{display:flex;align-items:center;gap:28px;height:76px}
+.logo{display:flex;align-items:center;gap:11px;flex:none}
+.logo .mk{width:42px;height:42px;border-radius:10px;background:var(--ink);display:grid;place-items:center}
+.logo .mk svg{width:24px;height:24px}
+.logo b{display:block;font-size:20px;font-weight:700;letter-spacing:.06em;line-height:1}
+.logo small{display:block;font-size:10.5px;letter-spacing:.2em;color:var(--steel);margin-top:5px;font-weight:500}
+.srch{flex:1;max-width:460px;position:relative}
+.srch input{width:100%;height:46px;border:1.5px solid var(--line);border-radius:99px;padding:0 54px 0 20px;background:var(--bg);font-size:15px;transition:border .2s,background .2s}
+.srch input:focus{outline:none;border-color:var(--ink);background:#fff}
+.srch button{position:absolute;right:5px;top:5px;width:36px;height:36px;border-radius:50%;background:var(--or);color:#fff;display:grid;place-items:center}
+.srch button svg{width:17px;height:17px}
+.mnav{display:flex;gap:24px;font-weight:500;font-size:15px;margin-left:auto}
+.mnav a{position:relative;padding:6px 0;white-space:nowrap}
+.mnav a::after{content:"";position:absolute;left:0;right:100%;bottom:0;height:2px;background:var(--or);transition:right .3s var(--ease)}
+.mnav a:hover::after{right:0}
+.qbtn{display:inline-flex;align-items:center;gap:9px;background:var(--ink);color:#fff;border-radius:99px;padding:10px 18px 10px 16px;font-weight:500;font-size:15px;white-space:nowrap;transition:background .25s}
+.qbtn:hover{background:var(--or)}
+.qbtn em{font-style:normal;background:var(--or);color:#fff;border-radius:99px;min-width:22px;height:22px;display:grid;place-items:center;font-size:12.5px;padding:0 6px;transition:transform .3s}
+.qbtn:hover em{background:#fff;color:var(--or)}
+.qbtn em.pop{animation:pop .45s var(--ease)}
+@keyframes pop{40%{transform:scale(1.45)}}
+.burger{display:none;width:42px;height:42px;border-radius:10px;border:1px solid var(--line);place-items:center}
+.burger svg{width:22px;height:22px}
+.sub{background:var(--bg);border-top:1px solid var(--line)}
+.sub .wrap{display:flex;gap:6px;height:44px;align-items:center;overflow-x:auto;scrollbar-width:none}
+.sub .wrap::-webkit-scrollbar{display:none}
+.sub button{font-size:14px;color:#3B4C54;padding:6px 14px;border-radius:99px;white-space:nowrap;transition:background .2s,color .2s}
+.sub button:hover{background:#fff;color:var(--ink)}
+
+/* drawer */
+.drawer{position:fixed;inset:0;z-index:95;background:rgba(10,18,22,.55);opacity:0;pointer-events:none;transition:opacity .35s}
+.drawer.open{opacity:1;pointer-events:auto}
+.drawer aside{position:absolute;right:0;top:0;bottom:0;width:min(360px,86vw);background:#fff;padding:26px 26px;transform:translateX(100%);transition:transform .45s var(--ease);display:flex;flex-direction:column;gap:4px;overflow:auto}
+.drawer.open aside{transform:none}
+.drawer aside a{font-size:19px;padding:12px 0;border-bottom:1px solid var(--line);font-weight:500}
+.drawer .x{align-self:flex-end;width:40px;height:40px;font-size:28px;line-height:1}
+.drawer .srch{max-width:none;margin:6px 0 10px}
+
+/* hero */
+.hero{padding:26px 0 0;background:linear-gradient(180deg,var(--bg) 0,var(--bg) 62%,#fff 62%)}
+.hgrid{display:grid;grid-template-columns:1.85fr 1fr;gap:18px}
+.banner{position:relative;border-radius:22px;overflow:hidden;min-height:470px;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:44px 46px}
+.banner>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.04);animation:kb 14s ease-out forwards}
+@keyframes kb{to{transform:scale(1)}}
+.banner::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(12,22,27,.9) 0%,rgba(12,22,27,.66) 45%,rgba(12,22,27,.08) 80%)}
+.banner>*:not(img){position:relative;z-index:2}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:500;letter-spacing:.04em;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px);border-radius:99px;padding:5px 14px;align-self:flex-start;margin-bottom:18px}
+.eyebrow i{width:7px;height:7px;border-radius:50%;background:#4ADE80;box-shadow:0 0 0 4px rgba(74,222,128,.25)}
+.banner h1{font-size:clamp(32px,3.6vw,50px);line-height:1.22;font-weight:700;max-width:600px;letter-spacing:-.005em}
+.banner h1 span{color:#FF8A5C}
+.banner p.lead{font-size:17px;color:#D5DEE1;max-width:520px;margin:14px 0 24px}
+.chips{display:flex;flex-wrap:wrap;gap:10px 22px;font-size:14px;color:#E4EAEC;margin-bottom:28px}
+.chips span{display:inline-flex;align-items:center;gap:7px}
+.chips svg{width:17px;height:17px;color:#FF8A5C}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.b1,.b2{display:inline-flex;align-items:center;gap:10px;border-radius:99px;padding:13px 24px;font-weight:600;font-size:15.5px;transition:background .25s,gap .25s,color .25s}
+.b1{background:var(--or);color:#fff}.b1:hover{background:var(--or2);gap:15px}
+.b2{background:#fff;color:var(--ink)}.b2:hover{background:var(--ink);color:#fff}
+.b1 svg,.b2 svg{width:18px;height:18px}
+.side{display:grid;grid-template-rows:1fr 1fr;gap:18px}
+.promo{position:relative;border-radius:22px;overflow:hidden;padding:26px 26px;display:flex;flex-direction:column;justify-content:space-between;min-height:226px;transition:transform .4s var(--ease)}
+.promo:hover{transform:translateY(-4px)}
+.promo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.promo:hover img{transform:scale(1.05)}
+.promo>*:not(img){position:relative;z-index:2}
+.promo.p1{color:#fff}.promo.p1::before{content:"";position:absolute;inset:0;background:linear-gradient(200deg,rgba(19,34,42,.2),rgba(19,34,42,.88) 75%);z-index:1}
+.promo.p2{background:var(--or);color:#fff}
+.promo.p2 img{left:auto;width:48%;clip-path:polygon(22% 0,100% 0,100% 100%,0 100%)}
+.promo .tg{font-size:12.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;opacity:.85}
+.promo h3{font-size:23px;line-height:1.3;font-weight:600;max-width:270px}
+.promo h3 b{display:block;font-size:30px;font-weight:700}
+.promo.p2 h3{max-width:200px}
+.promo .lk{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14.5px;border-bottom:1.5px solid currentColor;align-self:flex-start;padding-bottom:2px}
+.promo .lk svg{width:16px;height:16px;transition:transform .3s}
+.promo:hover .lk svg{transform:translateX(4px)}
+
+/* categories */
+.cats{display:grid;grid-template-columns:repeat(8,1fr);gap:12px;margin-top:22px;padding-bottom:12px}
+.cat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 10px 14px;text-align:center;transition:border-color .25s,transform .35s var(--ease),box-shadow .35s}
+.cat:hover,.cat.on{border-color:var(--ink);transform:translateY(-3px);box-shadow:0 12px 26px rgba(19,34,42,.08)}
+.cat .ic{width:54px;height:54px;margin:0 auto 10px;border-radius:14px;background:var(--bg);display:grid;place-items:center;color:var(--ink);transition:background .25s,color .25s}
+.cat:hover .ic,.cat.on .ic{background:var(--or);color:#fff}
+.cat .ic svg{width:28px;height:28px}
+.cat b{display:block;font-size:14.5px;font-weight:600;line-height:1.35;white-space:nowrap}
+.cat small{display:block;font-size:12.5px;color:var(--steel);margin-top:3px}
+
+/* sections */
+.sec{padding:96px 0}
+.sh2{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:34px;flex-wrap:wrap}
+.kick{display:inline-flex;align-items:center;gap:10px;color:var(--or);font-weight:600;font-size:14px;letter-spacing:.06em;margin-bottom:10px}
+.kick::before{content:"";width:26px;height:2px;background:currentColor}
+h2{font-size:clamp(27px,2.8vw,38px);line-height:1.3;font-weight:700;letter-spacing:-.005em}
+h2 .mut{color:var(--steel);font-weight:500}
+.lede{color:#4A5A62;max-width:560px;margin-top:10px}
+
+/* catalog */
+.tabs{display:flex;gap:6px;background:var(--bg);padding:5px;border-radius:99px;flex-wrap:wrap}
+.tabs button{padding:8px 18px;border-radius:99px;font-size:14.5px;font-weight:500;color:#45565E;transition:background .25s,color .25s}
+.tabs button.on{background:var(--ink);color:#fff}
+.tw{position:relative}
+.track{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:6px 2px 26px}
+.track::-webkit-scrollbar{display:none}
+.pc{flex:0 0 calc((100% - 54px)/4);scroll-snap-align:start;background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .35s,transform .35s var(--ease)}
+.pc:hover{box-shadow:0 18px 40px rgba(19,34,42,.1);transform:translateY(-4px)}
+.pc .ph{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--bg)}
+.pc .ph img{width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease)}
+.pc:hover .ph img{transform:scale(1.06)}
+.bdg{position:absolute;left:12px;top:12px;font-size:12px;font-weight:600;border-radius:7px;padding:3px 9px;background:#fff;color:var(--ink)}
+.bdg.g{background:#DCFCE7;color:#166534}.bdg.o{background:#FFEDD5;color:#9A3412}.bdg.b{background:var(--ink);color:#fff}
+.pc .bd{padding:16px 18px 18px;display:flex;flex-direction:column;flex:1}
+.pc .code{font-size:12px;color:var(--steel)}
+.pc h4{font-size:16.5px;font-weight:600;line-height:1.4;margin:3px 0 8px}
+.pc ul{list-style:none;font-size:13.5px;color:#55656C;flex:1}
+.pc li{padding-left:14px;position:relative;line-height:1.6}
+.pc li::before{content:"";position:absolute;left:0;top:.68em;width:5px;height:5px;border-radius:50%;background:var(--line);box-shadow:inset 0 0 0 5px #B5C0C2}
+.pr{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:14px 0 12px;border-top:1px dashed var(--line);padding-top:12px}
+.pr b{font-size:21px;font-weight:700}
+.pr small{font-size:12px;color:var(--steel)}
+.add{display:flex;align-items:center;justify-content:center;gap:8px;border:1.5px solid var(--ink);border-radius:12px;padding:9px;font-weight:600;font-size:14.5px;transition:background .25s,color .25s,border-color .25s}
+.add:hover{background:var(--ink);color:#fff}
+.add.in{background:var(--or);border-color:var(--or);color:#fff}
+.add svg{width:17px;height:17px}
+.arw{position:absolute;top:34%;width:44px;height:44px;border-radius:50%;background:#fff;box-shadow:0 6px 18px rgba(19,34,42,.16);display:grid;place-items:center;z-index:2;transition:background .2s,color .2s}
+.arw:hover{background:var(--ink);color:#fff}
+.arw svg{width:20px;height:20px}
+.arw.p{left:-20px}.arw.n{right:-20px}
+.empty{display:none;padding:46px;text-align:center;border:1.5px dashed var(--line);border-radius:18px;color:#55656C}
+.empty.show{display:block}
+.empty a{color:var(--or);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.catnote{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--steel);margin-top:4px}
+.catnote a{color:var(--ink);font-weight:600;display:inline-flex;align-items:center;gap:6px}
+.catnote svg{width:16px;height:16px}
+
+/* why */
+.why{background:var(--ink);color:#fff;position:relative;overflow:hidden}
+.why::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 1px,transparent 1px 96px);pointer-events:none}
+.why .wrap{position:relative;display:grid;grid-template-columns:1fr 1.35fr;gap:70px;align-items:center}
+.why h2{color:#fff}
+.why .lede{color:#A9B8BE}
+.why .ph2{margin-top:34px;border-radius:18px;overflow:hidden;position:relative}
+.why .ph2 img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.why .ph2 span{position:absolute;left:16px;bottom:16px;background:rgba(19,34,42,.82);backdrop-filter:blur(6px);border-radius:10px;padding:8px 14px;font-size:13.5px}
+.nums{display:grid;grid-template-columns:repeat(2,1fr);border-top:1px solid rgba(255,255,255,.14)}
+.nums div{padding:28px 26px 26px 0;border-bottom:1px solid rgba(255,255,255,.14)}
+.nums div:nth-child(odd){border-right:1px solid rgba(255,255,255,.14)}
+.nums div:nth-child(even){padding-left:28px}
+.nums b{display:block;font-size:44px;font-weight:700;line-height:1.1;color:#FF8A5C;letter-spacing:-.01em}
+.nums b small{font-size:20px;color:#fff;font-weight:600;margin-left:4px}
+.nums h4{font-size:17px;font-weight:600;margin:8px 0 4px}
+.nums p{font-size:14px;color:#A9B8BE;line-height:1.6}
+
+/* packages */
+.pkwrap{display:grid;grid-template-columns:1.05fr 1fr;gap:0;border:1px solid var(--line);border-radius:24px;overflow:hidden;background:#fff}
+.pkimg{position:relative;min-height:520px}
+.pkimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .5s}
+.pkimg .tagp{position:absolute;left:20px;top:20px;background:#fff;border-radius:99px;padding:6px 14px;font-size:13px;font-weight:600}
+.pkbody{padding:38px 40px}
+.pktabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px}
+.pktabs button{border:1.5px solid var(--line);border-radius:99px;padding:7px 16px;font-size:14.5px;font-weight:500;transition:all .25s}
+.pktabs button.on{border-color:var(--or);background:var(--or);color:#fff}
+.pkbody h3{font-size:25px;font-weight:700;line-height:1.35}
+.pkbody .for{color:var(--steel);font-size:14.5px;margin-top:4px}
+.inc{list-style:none;margin:20px 0;display:grid;grid-template-columns:1fr 1fr;gap:0 24px}
+.inc li{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.inc li span{color:var(--steel);white-space:nowrap}
+.pkprice{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap;margin:22px 0 6px}
+.pkprice b{font-size:40px;font-weight:700;line-height:1}
+.pkprice small{color:var(--steel);font-size:14px}
+.pkmeta{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;color:#41535B;margin:14px 0 24px}
+.pkmeta span{display:inline-flex;align-items:center;gap:7px}
+.pkmeta svg{width:17px;height:17px;color:var(--or)}
+.fade{animation:fd .5s var(--ease)}
+@keyframes fd{from{opacity:0;transform:translateY(8px)}}
+
+/* projects */
+.pj{display:grid;grid-template-columns:1.5fr 1fr;grid-template-rows:auto auto;gap:18px}
+.pjc{position:relative;border-radius:20px;overflow:hidden;color:#fff;min-height:280px;display:flex;flex-direction:column;justify-content:flex-end;padding:24px 26px}
+.pjc:first-child{grid-row:span 2;min-height:578px}
+.pjc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}
+.pjc:hover img{transform:scale(1.04)}
+.pjc::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(10,18,22,.88));z-index:1}
+.pjc>*:not(img){position:relative;z-index:2}
+.pjc .yr{font-size:13px;font-weight:600;color:#FFB08F;letter-spacing:.04em}
+.pjc h3{font-size:22px;font-weight:600;line-height:1.35;margin:4px 0 12px}
+.pjc:first-child h3{font-size:28px}
+.spec{display:flex;flex-wrap:wrap;gap:8px}
+.spec span{font-size:13px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(4px);border-radius:8px;padding:3px 10px}
+
+/* dealers */
+.dl{display:grid;grid-template-columns:1.5fr 1fr;gap:28px;align-items:start}
+.regs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.regs button{border-radius:10px;padding:8px 16px;font-size:14.5px;font-weight:500;background:var(--bg);transition:all .2s}
+.regs button.on{background:var(--ink);color:#fff}
+.regs button em{font-style:normal;font-size:12px;opacity:.7;margin-left:4px}
+.dlist{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.dc{border:1px solid var(--line);border-radius:16px;padding:16px 18px;display:flex;gap:14px;align-items:flex-start;background:#fff;animation:fd .45s var(--ease) both}
+.dc .pin{width:40px;height:40px;border-radius:12px;background:#FFF1EB;color:var(--or);display:grid;place-items:center;flex:none}
+.dc .pin svg{width:20px;height:20px}
+.dc b{display:block;font-size:15.5px;font-weight:600;line-height:1.4}
+.dc span{display:block;font-size:13.5px;color:var(--steel)}
+.dc .lv{display:inline-block;margin-top:6px;font-size:11.5px;font-weight:600;border-radius:6px;padding:1px 8px;background:var(--bg);color:#41535B}
+.dc .lv.gold{background:#FEF3C7;color:#92400E}
+.join{background:var(--cream);border:1px solid #EFE3D3;border-radius:22px;padding:32px 30px;position:sticky;top:150px}
+.join h3{font-size:23px;font-weight:700;line-height:1.35}
+.join p{color:#55656C;font-size:14.5px;margin:8px 0 18px}
+.tier{display:grid;gap:10px;margin-bottom:22px}
+.tier div{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;background:#fff;border-radius:12px;padding:11px 14px;font-size:14px}
+.tier div i{width:10px;height:10px;border-radius:50%}
+.tier div b{font-size:16px;font-weight:700;color:var(--or)}
+
+/* service steps */
+.svc{display:grid;grid-template-columns:1fr 1.2fr;gap:64px;align-items:center}
+.svc .im{position:relative}
+.svc .im img{border-radius:22px;width:100%;aspect-ratio:4/4.3;object-fit:cover}
+.svc .im .badge{position:absolute;right:-18px;bottom:36px;background:#fff;border-radius:16px;padding:16px 20px;box-shadow:0 16px 36px rgba(19,34,42,.14);display:flex;gap:12px;align-items:center}
+.svc .im .badge b{font-size:30px;font-weight:700;color:var(--or);line-height:1}
+.svc .im .badge span{font-size:13.5px;line-height:1.4;color:#41535B}
+.steps{list-style:none;margin-top:28px;counter-reset:s}
+.steps li{display:grid;grid-template-columns:52px 1fr;gap:16px;padding:16px 0;border-bottom:1px solid var(--line);counter-increment:s}
+.steps li::before{content:counter(s,decimal-leading-zero);font-family:"IBM Plex Mono",monospace;font-size:15px;color:var(--or);border:1.5px solid var(--or);border-radius:12px;height:42px;display:grid;place-items:center}
+.steps b{display:block;font-size:16.5px;font-weight:600}
+.steps span{font-size:14.5px;color:#55656C}
+
+/* reviews */
+.rv-g{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.rc{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px 22px 20px;display:flex;flex-direction:column}
+.rc .top{display:flex;gap:12px;align-items:center}
+.av{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:600;font-size:18px;flex:none}
+.rc .top b{display:block;font-size:15.5px;line-height:1.3}
+.rc .top small{color:var(--steel);font-size:12.5px}
+.stars{display:flex;gap:2px;color:#F59E0B;margin:14px 0 8px}
+.stars svg{width:16px;height:16px}
+.rc q{font-size:14.5px;color:#3F4F57;quotes:none;flex:1}
+.rc .bought{margin-top:14px;font-size:12.5px;color:var(--steel);border-top:1px dashed var(--line);padding-top:10px}
+
+/* line banner */
+.lineb{display:flex;align-items:center;justify-content:space-between;gap:24px;background:#EAFBF1;border:1px solid #C3EFD4;border-radius:22px;padding:24px 30px;margin-top:50px;flex-wrap:wrap}
+.lineb .l{display:flex;gap:16px;align-items:center}
+.lineb .lg{width:54px;height:54px;border-radius:14px;background:#06C755;color:#fff;display:grid;place-items:center;flex:none}
+.lineb .lg svg{width:32px;height:32px}
+.lineb b{font-size:19px;font-weight:600;display:block;line-height:1.35}
+.lineb span{font-size:14.5px;color:#3B5446}
+.lbtn{background:#06C755;color:#fff;border-radius:99px;padding:12px 24px;font-weight:600;display:inline-flex;gap:8px;align-items:center;white-space:nowrap}
+.lbtn:hover{background:#05a648}
+
+/* quote */
+.quote{background:var(--bg)}
+.qg{display:grid;grid-template-columns:1fr 1.1fr;gap:28px;align-items:start}
+.qlist{background:#fff;border-radius:22px;padding:28px;border:1px solid var(--line)}
+.qlist h3{font-size:19px;font-weight:600;display:flex;justify-content:space-between;align-items:center}
+.qlist h3 small{font-size:13.5px;color:var(--steel);font-weight:400}
+.qi{display:grid;grid-template-columns:58px 1fr auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.qi img{width:58px;height:58px;border-radius:10px;object-fit:cover}
+.qi b{display:block;font-size:14.5px;font-weight:600;line-height:1.4}
+.qi small{font-size:12.5px;color:var(--steel)}
+.qty{display:flex;align-items:center;border:1px solid var(--line);border-radius:10px}
+.qty button{width:30px;height:32px;font-size:17px;color:var(--steel)}
+.qty span{min-width:26px;text-align:center;font-weight:600;font-size:14.5px}
+.qempty{padding:30px 10px;text-align:center;color:var(--steel);font-size:14.5px}
+.qempty svg{width:40px;height:40px;margin:0 auto 10px;color:#B5C0C2}
+.qsum{display:flex;justify-content:space-between;margin-top:16px;font-size:14.5px;color:#41535B}
+.qsum b{font-size:19px;color:var(--ink)}
+.qnote{font-size:12.5px;color:var(--steel);margin-top:6px}
+form{background:#fff;border-radius:22px;padding:30px;border:1px solid var(--line);display:grid;gap:14px}
+form h3{font-size:21px;font-weight:700}
+form label{font-size:13.5px;color:#41535B;display:grid;gap:6px;font-weight:500}
+form input,form select,form textarea{font-size:15.5px;border:1.5px solid var(--line);border-radius:12px;padding:11px 14px;background:#FBFCFC;font-weight:400}
+form input:focus,form select:focus,form textarea:focus{outline:none;border-color:var(--ink)}
+form textarea{min-height:84px;resize:vertical}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg label{display:block}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg span{display:inline-block;border:1.5px solid var(--line);border-radius:99px;padding:7px 15px;font-size:14px;cursor:pointer;transition:all .2s}
+.seg input:checked+span{background:var(--ink);border-color:var(--ink);color:#fff}
+.seg input:focus-visible+span{outline:2px solid var(--or);outline-offset:2px}
+form .b1{justify-content:center;border-radius:12px;padding:14px}
+.ok{display:none;background:#F0FAF4;border:1px solid #BFE6CB;border-radius:14px;padding:16px 18px;font-size:14.5px}
+.ok.show{display:block;animation:fd .5s var(--ease)}
+.ok .lm{margin-top:10px;background:#fff;border-radius:12px;padding:12px 14px;border-left:4px solid #06C755;font-size:13.5px;white-space:pre-line;line-height:1.65}
+
+footer{background:#0E1A20;color:#A3B2B8;padding:64px 0 30px;font-size:14.5px}
+footer .g{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.1fr;gap:36px}
+footer .logo b{color:#fff}footer .logo .mk{background:var(--or)}
+footer h5{color:#fff;font-size:15.5px;font-weight:600;margin-bottom:12px}
+footer li{list-style:none;padding:3px 0}
+footer a:hover{color:#fff}
+footer .cp{border-top:1px solid #23343C;margin-top:44px;padding-top:20px;font-size:13px;color:#73858C;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+.fq{display:none;position:fixed;right:16px;bottom:16px;z-index:70;box-shadow:0 10px 26px rgba(19,34,42,.3);opacity:0;transform:translateY(20px);pointer-events:none;transition:opacity .3s,transform .3s}
+.fq.vis{opacity:1;transform:none;pointer-events:auto}
+
+.rv{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+
+@media (max-width:1180px){
+  .mnav{display:none}.burger{display:grid}
+  .hd{gap:18px}.srch{max-width:none}
+  .cats{grid-template-columns:repeat(4,1fr)}
+  .pc{flex-basis:calc((100% - 36px)/3)}
+  .rv-g{grid-template-columns:1fr 1fr}
+}
+@media (max-width:920px){
+  .hgrid,.why .wrap,.pkwrap,.dl,.svc,.qg{grid-template-columns:1fr}
+  .why .wrap{gap:40px}
+  .side{grid-template-columns:1fr 1fr;grid-template-rows:none}
+  .pkimg{min-height:300px}
+  .pj{grid-template-columns:1fr}.pjc:first-child{grid-row:auto;min-height:380px}
+  .join{position:static}
+  .pc{flex-basis:calc((100% - 18px)/2)}
+  footer .g{grid-template-columns:1fr 1fr}
+  .svc .im .badge{right:12px}
+}
+@media (max-width:640px){
+  html{scroll-padding-top:90px}
+  .wrap{padding:0 18px}
+  .util .l{display:none}.util .wrap{justify-content:center}.util .r{gap:16px}
+  .util .r span:last-child{display:none}
+  .hd{height:64px}
+  .hd>.srch{display:none}
+  .logo b{font-size:17px}.logo small{font-size:9px;letter-spacing:.14em}.logo .mk{width:38px;height:38px}
+  .qbtn{padding:9px 13px}.qbtn .tx{display:none}
+  .sub{display:none}
+  .hero{padding-top:14px}
+  .banner{min-height:520px;padding:30px 22px;border-radius:18px}
+  .banner::before{background:linear-gradient(180deg,rgba(12,22,27,.2) 0%,rgba(12,22,27,.88) 42%,rgba(12,22,27,.94) 100%)}
+  .eyebrow{font-size:12px;padding:4px 12px}
+  .banner p.lead{font-size:15.5px}
+  .side{grid-template-columns:1fr}
+  .promo{min-height:200px}
+  .cats{grid-template-columns:repeat(4,1fr);gap:8px}
+  .cat{padding:12px 4px 10px;border-radius:12px}
+  .cat .ic{width:42px;height:42px;border-radius:11px}.cat .ic svg{width:22px;height:22px}
+  .cat b{font-size:12px}.cat small{display:none}
+  .sec{padding:70px 0}
+  .pc{flex-basis:78%}
+  .arw{display:none}
+  .nums div,.nums div:nth-child(even){padding:22px 14px 20px 0}
+  .nums div:nth-child(even){padding-left:14px}
+  .nums b{font-size:32px}.nums b small{font-size:15px}
+  .nums h4{font-size:15px}
+  .pkbody{padding:26px 20px}
+  .inc{grid-template-columns:1fr}
+  .pkprice b{font-size:32px}
+  .dlist{grid-template-columns:1fr}
+  .join{padding:26px 20px}
+  .rv-g{grid-template-columns:1fr}
+  .lineb{padding:20px}
+  .qlist,form{padding:22px 18px}
+  .two{grid-template-columns:1fr}
+  footer .g{grid-template-columns:1fr}
+  .fq{display:inline-flex}
+  .demo{font-size:12px}
+}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.banner>img{animation:none;transform:none}}
+</style>
+</head>
+<body>
+<div class="demo">เว็บไซต์ตัวอย่างโดย <b>ทีม SBL</b> · ข้อมูลสมมติ</div>
+
+<div class="util">
+  <div class="wrap">
+    <div class="l"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>โชว์รูมเปิด จันทร์–เสาร์ 08:30–17:30</span></div>
+    <div class="r">
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>ฝ่ายขาย <b>08x-xxx-xxxx</b></span>
+      <span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5s5.9-3.5 8-6c1.4-1.6 2-3.2 2-4.8C22 6.6 17.5 3 12 3z"/></svg>LINE <b>@sriarun.fse</b></span>
+      <span><b>TH</b> / EN</span>
+    </div>
+  </div>
+</div>
+
+<header id="hd">
+  <div class="wrap hd">
+    <a class="logo" href="#top" aria-label="ศรีอรุณ ฟู้ดเซอร์วิส หน้าแรก">
+      <span class="mk"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3c1.2 3.2 4.8 4.6 4.8 9a4.8 4.8 0 0 1-9.6 0c0-2 1-3.3 2-4.3.2 1.6 1 2.6 2 2.9C10.6 8.3 11 5.6 12 3Z" fill="#E4572E"/><path d="M4 20h16" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></span>
+      <span><b>SRI ARUN</b><small>FOODSERVICE EQUIPMENT</small></span>
+    </a>
+    <div class="srch" role="search">
+      <input type="search" id="q" placeholder="ค้นหารุ่น เช่น เตาจีน, ตู้แช่ 2 ประตู, SA-CF" aria-label="ค้นหาสินค้า">
+      <button aria-label="ค้นหา" id="qgo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+    </div>
+    <nav class="mnav" aria-label="เมนูหลัก"><a href="#catalog">สินค้า</a><a href="#packages">แพ็กเกจเปิดร้าน</a><a href="#projects">ผลงานติดตั้ง</a><a href="#dealers">ตัวแทนจำหน่าย</a></nav>
+    <a class="qbtn" href="#quote"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h4"/></svg><span class="tx">ใบเสนอราคา</span><em class="qc">0</em></a>
+    <button class="burger" id="mb" aria-label="เปิดเมนู"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+  </div>
+  <div class="sub"><div class="wrap" id="subnav">
+    <button data-c="hot">เตาและงานร้อน</button><button data-c="cold">ตู้แช่และความเย็น</button><button data-c="cafe">กาแฟและเบเกอรี่</button><button data-c="prep">โต๊ะ ซิงก์ และล้างจาน</button><button data-c="all">ภาชนะและอุปกรณ์เล็ก</button><a href="#packages" style="font-size:14px;padding:6px 14px;color:var(--or);font-weight:600;white-space:nowrap">แพ็กเกจเปิดร้าน 2570</a>
+  </div></div>
+</header>
+
+<div class="drawer" id="dr" aria-hidden="true">
+  <aside>
+    <button class="x" id="dx" aria-label="ปิดเมนู">×</button>
+    <div class="srch"><input type="search" id="q2" placeholder="ค้นหาสินค้า" aria-label="ค้นหาสินค้า"><button aria-label="ค้นหา" id="qgo2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button></div>
+    <a href="#catalog">สินค้าตามหมวด</a><a href="#packages">แพ็กเกจเปิดร้าน</a><a href="#projects">ผลงานติดตั้ง</a><a href="#service">บริการหลังการขาย</a><a href="#dealers">ตัวแทนจำหน่าย</a><a href="#quote">ขอใบเสนอราคา</a>
+  </aside>
+</div>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div class="hgrid">
+        <div class="banner">
+          <!-- pexels 33986701 -->
+          <img src="img/hero.jpg" alt="ครัวกลางสแตนเลสขนาดใหญ่ เตาจีนเรียงเป็นแถวใต้ฮูดดูดควัน">
+          <span class="eyebrow"><i></i>พร้อมส่งจากคลังบางนา 2,400+ รายการ</span>
+          <h1>อุปกรณ์ครัวร้านอาหาร<br><span>นำเข้าตรง</span> ติดตั้งโดยช่างเรา</h1>
+          <p class="lead">เตา ตู้แช่ เครื่องชงกาแฟ โต๊ะสแตนเลส ครบในที่เดียว สำหรับร้านอาหาร คาเฟ่ โรงแรม และครัวกลาง ส่งใบเสนอราคาภายในวันทำการ</p>
+          <div class="chips">
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg>รับประกันสูงสุด 2 ปี</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>ส่งฟรี กทม. และปริมณฑล</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/></svg>ผ่อน 0% สูงสุด 10 เดือน</span>
+          </div>
+          <div class="btns">
+            <a class="b1" href="#catalog">ดูสินค้าทั้งหมด <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a class="b2" href="#quote">ขอใบเสนอราคา</a>
+          </div>
+        </div>
+        <div class="side">
+          <a class="promo p1" href="#packages">
+            <!-- pexels 6612592 -->
+            <img src="img/c-coffee.jpg" alt="หัวชงเครื่องชงกาแฟสแตนเลสพร้อมเหยือกตีฟองนม">
+            <span class="tg">แพ็กเกจเปิดร้าน</span>
+            <div><h3>ร้านกาแฟ ครบชุด <b>เริ่ม 189,000.-</b></h3><span class="lk">ดูรายการในแพ็กเกจ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+          </a>
+          <a class="promo p2" href="#dealers">
+            <!-- pexels 4483774 -->
+            <img src="img/ware.jpg" alt="ชั้นวางสินค้าในคลังสินค้า">
+            <span class="tg">รับสมัคร ปี 2570</span>
+            <div><h3>ตัวแทนจำหน่าย ส่วนลดสูงสุด 25%</h3><span class="lk">ดูเงื่อนไข <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+          </a>
+        </div>
+      </div>
+
+      <div class="cats" id="cats">
+        <button class="cat rv" data-c="hot"><span class="ic"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20h22v7H5z"/><path d="M9 24h2M21 24h2"/><path d="M11 16c-1.5-2 1.5-3 0-6M16 16c-1.5-2 1.5-3 0-6M21 16c-1.5-2 1.5-3 0-6"/></svg></span><b>เตาและ<br>งานร้อน</b><small>186 รุ่น</small></button>
+        <button class="cat rv d1" data-c="cold"><span class="ic"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="3" width="18" height="26" rx="2"/><path d="M7 13h18M11 7v3M11 17v5"/></svg></span><b>ตู้แช่<br>ความเย็น</b><small>142 รุ่น</small></button>
+        <button class="cat rv d2" data-c="cafe"><span class="ic"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12h16v7a7 7 0 0 1-7 7h-2a7 7 0 0 1-7-7z"/><path d="M22 14h2a3 3 0 0 1 0 6h-2M11 4c-1 1.5 1 2.5 0 4M16 4c-1 1.5 1 2.5 0 4"/></svg></span><b>กาแฟ<br>เครื่องดื่ม</b><small>97 รุ่น</small></button>
+        <button class="cat rv d3" data-c="cafe"><span class="ic"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="6" width="24" height="20" rx="2"/><rect x="8" y="10" width="12" height="12" rx="1"/><path d="M24 11v.01M24 15v.01"/></svg></span><b>เตาอบ<br>เบเกอรี่</b><small>88 รุ่น</small></button>
+        <button class="cat rv" data-c="prep"><span class="ic"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h26M6 12v15M26 12v15M6 20h20"/><path d="M14 12V7a3 3 0 0 1 6 0"/></svg></span><b>โต๊ะ ซิงก์<br>สแตนเลส</b><small>210 รุ่น</small></button>
+        <button class="cat rv d1" data-c="prep"><span class="ic"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="20" height="24" rx="2"/><circle cx="16" cy="18" r="6"/><path d="M10 8h4"/></svg></span><b>เครื่อง<br>ล้างจาน</b><small>34 รุ่น</small></button>
+        <button class="cat rv d2" data-c="prep"><span class="ic"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13h22v9a5 5 0 0 1-5 5H10a5 5 0 0 1-5-5z"/><path d="M2 15h3M27 15h3M10 13V9h12v4"/></svg></span><b>หม้อ กระทะ<br>ภาชนะ</b><small>640 รายการ</small></button>
+        <button class="cat rv d3" data-c="all"><span class="ic"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4v10a3 3 0 0 1-2 3v11M7 4v7M13 4v7"/><path d="M23 28V4c-3 2-4 6-4 11h4"/></svg></span><b>อุปกรณ์<br>ขนาดเล็ก</b><small>1,020 รายการ</small></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="catalog" style="padding-top:70px">
+    <div class="wrap">
+      <div class="sh2">
+        <div><p class="kick">สินค้าขายดี ธันวาคม 2569 – มกราคม 2570</p><h2>เลือกตามหมวด <span class="mut" style="white-space:nowrap">ราคาโชว์รูม ไม่รวม VAT</span></h2></div>
+        <div class="tabs" id="tabs" role="tablist">
+          <button class="on" data-c="all">ทั้งหมด</button><button data-c="hot">งานร้อน</button><button data-c="cold">ความเย็น</button><button data-c="cafe">กาแฟ &amp; เบเกอรี่</button><button data-c="prep">เตรียมและล้าง</button>
+        </div>
+      </div>
+      <div class="tw">
+        <button class="arw p" aria-label="สินค้าก่อนหน้า"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 6-6 6 6 6"/></svg></button>
+        <button class="arw n" aria-label="สินค้าถัดไป"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></button>
+        <div class="track" id="track"></div>
+        <div class="empty" id="empty">ไม่พบรุ่นที่ค้นหาในหน้านี้ ยังมีอีกกว่า 2,400 รายการในคลัง <a href="#quote">ส่งชื่อรุ่นให้ฝ่ายขายเช็คให้</a></div>
+      </div>
+      <div class="catnote"><span>ราคาอาจเปลี่ยนตามอัตราแลกเปลี่ยน · อัปเดตล่าสุด 2 ม.ค. 2570</span><a href="#quote">ดาวน์โหลดแคตตาล็อก PDF 2570 (186 หน้า) <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg></a></div>
+    </div>
+  </section>
+
+  <section class="sec why">
+    <div class="wrap">
+      <div class="rv">
+        <p class="kick">ทำไมร้านอาหารซื้อกับเรา</p>
+        <h2>ขายอุปกรณ์ครัวมา 18 ปี<br>ร้านกว่า 3,800 แห่งยังกลับมาซื้อซ้ำ</h2>
+        <p class="lede">เรานำเข้าจากโรงงานที่ผ่านการตรวจสอบในจีน อิตาลี และญี่ปุ่นโดยตรง มีคลังสินค้าและศูนย์อะไหล่ของตัวเอง เครื่องเสียหน้าร้าน ช่างเราไปถึงภายใน 24 ชั่วโมงในเขต กทม.</p>
+        <div class="ph2">
+          <!-- pexels 37062698 -->
+          <img src="img/cook-asian.jpg" alt="พ่อครัวผัดอาหารหน้าเตาในครัวร้านอาหาร" loading="lazy">
+          <span>ร้านลูกค้า · เตาจีน SA-WK2-90 ใช้งานจริง 3 ปี</span>
+        </div>
+      </div>
+      <div class="nums rv d1">
+        <div><b data-n="2400">0<small>+</small></b><h4>รายการพร้อมส่ง</h4><p>สั่งก่อน 14:00 ส่งได้ภายในวันถัดไปในเขต กทม.</p></div>
+        <div><b data-n="24">0<small>คน</small></b><h4>ช่างประจำบริษัท</h4><p>ติดตั้ง เดินแก๊ส เดินไฟ และซ่อมบำรุงเอง ไม่จ้างต่อ</p></div>
+        <div><b data-n="46">0<small>ราย</small></b><h4>ตัวแทนจำหน่าย</h4><p>ครอบคลุม 38 จังหวัด มีอะไหล่สำรองใกล้ร้านคุณ</p></div>
+        <div><b data-n="1150">0<small>ครัว</small></b><h4>งานติดตั้งครัวครบชุด</h4><p>ตั้งแต่ร้านกาแฟ 1 คูหา ถึงครัวกลางโรงอาหาร 1,500 ที่นั่ง</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="packages">
+    <div class="wrap">
+      <div class="sh2"><div><p class="kick">แพ็กเกจเปิดร้าน 2570</p><h2>จัดชุดให้แล้ว ตามประเภทร้าน<br><span class="mut">ปรับเปลี่ยนรุ่นได้ทุกรายการ</span></h2></div></div>
+      <div class="pkwrap rv">
+        <div class="pkimg">
+          <img id="pkimg" src="img/c-espresso.jpg" alt="เครื่องชงกาแฟกำลังรินเอสเปรสโซลงแก้วขาว" loading="lazy">
+          <!-- pexels 302893 / 7058546 / 6375553 -->
+          <span class="tagp" id="pktag">ขายแล้ว 214 ชุด</span>
+        </div>
+        <div class="pkbody">
+          <div class="pktabs" id="pktabs"><button class="on" data-p="0">ร้านกาแฟ</button><button data-p="1">อาหารตามสั่ง</button><button data-p="2">ครัวเดลิเวอรี</button></div>
+          <div id="pkbody"></div>
+          <div class="btns"><a class="b1" href="#quote" id="pkadd">ขอใบเสนอราคาชุดนี้ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="b2" style="border:1.5px solid var(--line)" href="#dealers">นัดดูที่โชว์รูม</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="projects" style="background:var(--bg)">
+    <div class="wrap">
+      <div class="sh2"><div><p class="kick">ผลงานติดตั้ง</p><h2>ครัวที่เราออกแบบและติดตั้ง</h2><p class="lede">ทีมออกแบบเขียนแบบครัว 2D/3D ให้ฟรีเมื่อสั่งซื้อครบ 300,000 บาท พร้อมคำนวณแก๊ส ไฟ และระบบดูดควัน</p></div></div>
+      <div class="pj">
+        <article class="pjc rv">
+          <!-- pexels 33986701 -->
+          <img src="img/hero.jpg" alt="ครัวกลางสแตนเลสขนาดใหญ่ในโรงอาหาร" loading="lazy">
+          <span class="yr">พ.ย. 2569 · ชลบุรี</span>
+          <h3>ครัวกลางโรงอาหาร นิคมอุตสาหกรรม<br>รองรับ 1,500 ที่นั่ง</h3>
+          <div class="spec"><span>พื้นที่ 420 ตร.ม.</span><span>เตาจีน 16 หัว</span><span>ติดตั้ง 21 วัน</span><span>ฮูด 38 เมตร</span></div>
+        </article>
+        <article class="pjc rv d1">
+          <!-- pexels 4947388 -->
+          <img src="img/openkitchen.jpg" alt="ครัวเปิดของร้านอาหาร ชั้นวางจานและอุปกรณ์สแตนเลส" loading="lazy">
+          <span class="yr">ก.ย. 2569 · กรุงเทพฯ</span>
+          <h3>ร้านอาหารไทยแบบครัวเปิด 3 สาขา</h3>
+          <div class="spec"><span>ครัวละ 36 ตร.ม.</span><span>ติดตั้งนอกเวลาร้าน</span></div>
+        </article>
+        <article class="pjc rv d2">
+          <!-- pexels 34276646 -->
+          <img src="img/counter.jpg" alt="เคาน์เตอร์สแตนเลสและเตาในครัวโรงแรม" loading="lazy">
+          <span class="yr">ส.ค. 2569 · ประจวบคีรีขันธ์</span>
+          <h3>ครัวโรงแรม 120 ห้อง พร้อมห้องเย็น</h3>
+          <div class="spec"><span>ห้องเย็น 2 ห้อง</span><span>สัญญา PM 2 ปี</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="service">
+    <div class="wrap svc">
+      <div class="im rv">
+        <!-- pexels 12741844 -->
+        <img src="img/tech.jpg" alt="ช่างกำลังซ่อมแผงวงจรของเครื่องใช้ไฟฟ้าบนโต๊ะซ่อม" loading="lazy">
+        <div class="badge"><b>24 ชม.</b><span>ช่างถึงหน้าร้าน<br>ในเขต กทม.</span></div>
+      </div>
+      <div class="rv d1">
+        <p class="kick">สั่งซื้อจนถึงหลังการขาย</p>
+        <h2>ซื้อแล้วไม่ต้องหาช่างเอง</h2>
+        <p class="lede">ทุกเครื่องที่ติดตั้งโดยทีมเรา มีบันทึกประวัติซ่อมในระบบ โทรแจ้งครั้งเดียว ช่างรู้ทันทีว่าเครื่องรุ่นไหน ติดตั้งเมื่อไร ต้องใช้อะไหล่อะไร</p>
+        <ol class="steps">
+          <li><div><b>ส่งรายการหรือแบบร้าน</b><span>ทาง LINE หรือฟอร์มด้านล่าง ฝ่ายขายตอบภายใน 2 ชั่วโมงทำการ</span></div></li>
+          <li><div><b>สำรวจหน้างานฟรี</b><span>วัดพื้นที่ เช็คจุดแก๊ส ไฟ น้ำ และท่อดูดควัน ในกรุงเทพฯ และปริมณฑล</span></div></li>
+          <li><div><b>ส่งและติดตั้ง</b><span>ติดตั้งนอกเวลาร้านได้ ทดสอบเครื่องพร้อมอบรมพนักงานหน้าร้าน</span></div></li>
+          <li><div><b>ดูแลต่อเนื่อง</b><span>สัญญาบำรุงรักษา (PM) เริ่ม 4,800 บาท/ปี ล้างคอยล์ เช็คแก๊ส เปลี่ยนซีลยาง</span></div></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="dealers" style="background:var(--bg)">
+    <div class="wrap">
+      <div class="sh2"><div><p class="kick">ตัวแทนจำหน่าย</p><h2>ตัวแทนใกล้คุณ 46 ราย <span class="mut">ใน 38 จังหวัด</span></h2></div></div>
+      <div class="dl">
+        <div>
+          <div class="regs" id="regs"></div>
+          <div class="dlist" id="dlist"></div>
+        </div>
+        <aside class="join rv">
+          <p class="kick">เปิดรับตัวแทน ปี 2570</p>
+          <h3>ร้านอุปกรณ์ครัว หรือผู้รับเหมาครัว สมัครเป็นตัวแทนได้</h3>
+          <p>ไม่มีค่าแรกเข้า เริ่มจากยอดสั่งซื้อขั้นต่ำต่อไตรมาส ได้ราคาส่ง สต็อกสาธิต และอบรมช่างฟรี</p>
+          <div class="tier">
+            <div><i style="background:#94A3B8"></i><span>Silver · ยอด 150,000/ไตรมาส</span><b>15%</b></div>
+            <div><i style="background:#F59E0B"></i><span>Gold · ยอด 400,000/ไตรมาส</span><b>20%</b></div>
+            <div><i style="background:var(--ink)"></i><span>Platinum · ยอด 1 ล้าน/ไตรมาส</span><b>25%</b></div>
+          </div>
+          <a class="b1" href="#quote" id="joinbtn">สมัครเป็นตัวแทน <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="reviews">
+    <div class="wrap">
+      <div class="sh2"><div><p class="kick">เสียงจากร้านค้า</p><h2>4.8 จาก 5 <span class="mut">จากรีวิว 612 ร้าน</span></h2></div></div>
+      <div class="rv-g">
+        <article class="rc rv"><div class="top"><span class="av" style="background:#B4532A">อ</span><div><b>คุณอ้อม</b><small>ร้านข้าวมันไก่ 2 สาขา · นนทบุรี</small></div></div><div class="stars" aria-label="5 ดาว"></div><q>เตาจีนไฟแรงจริง ช่างมาเดินแก๊สให้ตอนร้านปิดวันจันทร์ วันอังคารเปิดขายได้เลย ไม่เสียรายได้สักวัน</q><p class="bought">ซื้อ: เตาจีน SA-WK2-90 · ตู้แช่ 2 ประตู</p></article>
+        <article class="rc rv d1"><div class="top"><span class="av" style="background:#3F6E66">ก</span><div><b>คุณกอล์ฟ</b><small>คาเฟ่ · เชียงใหม่</small></div></div><div class="stars" aria-label="5 ดาว"></div><q>ซื้อแพ็กเกจร้านกาแฟผ่านตัวแทนที่เชียงใหม่ ราคาเท่ากับกรุงเทพฯ เครื่องชงมีปัญหาครั้งเดียว ช่างมาเปลี่ยนวาล์วให้ภายในวันเดียว</q><p class="bought">ซื้อ: แพ็กเกจร้านกาแฟ</p></article>
+        <article class="rc rv d2"><div class="top"><span class="av" style="background:#4B5D8A">ส</span><div><b>คุณสมชาย</b><small>ผู้จัดการครัว โรงแรม · หัวหิน</small></div></div><div class="stars" aria-label="5 ดาว"></div><q>เขียนแบบครัวให้ 3 รอบจนลงตัว ส่งของตรงตามแผนงานรีโนเวต และทำสัญญา PM ต่อ ทุกไตรมาสมีรายงานส่งมาทางอีเมล</q><p class="bought">โครงการ: ครัวโรงแรม 120 ห้อง</p></article>
+        <article class="rc rv d3"><div class="top"><span class="av" style="background:#8A5A9A">น</span><div><b>คุณนิด</b><small>ร้านเบเกอรี่ · ขอนแก่น</small></div></div><div class="stars" aria-label="4.5 ดาว" data-half></div><q>เตาอบลมร้อนอบขนมปังได้ทีละ 5 ถาด สีสวยสม่ำเสมอ ส่งถึงขอนแก่นใน 3 วัน แต่อยากให้มีคู่มือภาษาไทยละเอียดกว่านี้</q><p class="bought">ซื้อ: เตาอบลมร้อน SA-CV5 · เครื่องผสม 20 ลิตร</p></article>
+      </div>
+      <div class="lineb rv">
+        <div class="l"><span class="lg"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5s5.9-3.5 8-6c1.4-1.6 2-3.2 2-4.8C22 6.6 17.5 3 12 3z"/></svg></span><div><b>แอด LINE รับแคตตาล็อกราคาส่ง 2570</b><span>แจ้งสินค้าเข้าใหม่และโปรโมชันโชว์รูมก่อนใคร เดือนละไม่เกิน 2 ข้อความ</span></div></div>
+        <a class="lbtn" href="#quote">เพิ่มเพื่อน @sriarun.fse</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec quote" id="quote">
+    <div class="wrap">
+      <div class="sh2"><div><p class="kick">ขอใบเสนอราคา</p><h2>ส่งรายการ ได้ใบเสนอราคาภายในวันทำการ</h2><p class="lede">เพิ่มสินค้าจากแคตตาล็อกด้านบน หรือพิมพ์รายการที่ต้องการในช่องรายละเอียด ใบเสนอราคาเป็น PDF ออกในนามบริษัทได้</p></div></div>
+      <div class="qg">
+        <div class="qlist rv">
+          <h3>รายการในใบเสนอราคา <small id="qn">0 รายการ</small></h3>
+          <div id="qitems"></div>
+          <div class="qsum"><span>ราคาประมาณ (ไม่รวม VAT)</span><b id="qtot">฿0</b></div>
+          <p class="qnote">ราคาจริงขึ้นกับจำนวน ค่าติดตั้ง และระยะทางขนส่ง ฝ่ายขายจะแจ้งในใบเสนอราคา</p>
+        </div>
+        <form id="qf" class="rv d1">
+          <h3>ข้อมูลผู้ขอใบเสนอราคา</h3>
+          <div class="seg" role="radiogroup" aria-label="ประเภทลูกค้า">
+            <label><input type="radio" name="t" value="ร้านอาหาร/คาเฟ่" checked><span>ร้านอาหาร / คาเฟ่</span></label>
+            <label><input type="radio" name="t" value="โรงแรม/โครงการ"><span>โรงแรม / โครงการ</span></label>
+            <label><input type="radio" name="t" value="สมัครตัวแทนจำหน่าย"><span>สมัครตัวแทนจำหน่าย</span></label>
+          </div>
+          <div class="two"><label>ชื่อร้าน / บริษัท<input name="shop" required value="ร้านครัวบ้านส้ม"></label><label>ชื่อผู้ติดต่อ<input name="n" required value="คุณส้ม"></label></div>
+          <div class="two"><label>เบอร์โทร<input name="tel" required value="08x-xxx-xxxx"></label><label>จังหวัด<select name="prov"><option>กรุงเทพฯ</option><option>นนทบุรี</option><option>ชลบุรี</option><option>เชียงใหม่</option><option>ขอนแก่น</option><option>ภูเก็ต</option><option>สงขลา</option><option>อื่น ๆ</option></select></label></div>
+          <label>ต้องการรับของภายใน<input type="date" name="d" required></label>
+          <label>รายละเอียดเพิ่มเติม<textarea name="note" placeholder="เช่น ขนาดพื้นที่ครัว ใช้แก๊สหรือไฟฟ้า ต้องการให้ไปสำรวจหน้างาน">ครัวขนาด 4x6 เมตร ใช้แก๊ส อยากให้ช่างไปดูหน้างาน</textarea></label>
+          <button class="b1" type="submit">ส่งคำขอใบเสนอราคา <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          <div class="ok" id="ok" role="status"><b>ส่งคำขอแล้ว (ตัวอย่าง)</b><br>ฝ่ายขายได้รับข้อความนี้ทาง LINE ทันที:<div class="lm" id="lm"></div></div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="g">
+      <div>
+        <a class="logo" href="#top"><span class="mk"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3c1.2 3.2 4.8 4.6 4.8 9a4.8 4.8 0 0 1-9.6 0c0-2 1-3.3 2-4.3.2 1.6 1 2.6 2 2.9C10.6 8.3 11 5.6 12 3Z" fill="#fff"/><path d="M4 20h16" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></span><span><b>SRI ARUN</b><small style="color:#73858C">FOODSERVICE EQUIPMENT</small></span></a>
+        <p style="margin-top:16px;max-width:320px">บริษัท ศรีอรุณ ฟู้ดเซอร์วิส อีควิปเมนท์ จำกัด (ชื่อสมมติ) นำเข้าและจัดจำหน่ายอุปกรณ์ครัวเชิงพาณิชย์ ตั้งแต่ปี 2551</p>
+      </div>
+      <div><h5>สินค้า</h5><ul><li><a href="#catalog">เตาและงานร้อน</a></li><li><a href="#catalog">ตู้แช่และความเย็น</a></li><li><a href="#catalog">กาแฟและเบเกอรี่</a></li><li><a href="#catalog">โต๊ะ ซิงก์ ล้างจาน</a></li></ul></div>
+      <div><h5>บริษัท</h5><ul><li><a href="#projects">ผลงานติดตั้ง</a></li><li><a href="#service">บริการหลังการขาย</a></li><li><a href="#dealers">ตัวแทนจำหน่าย</a></li><li><a href="#reviews">รีวิวจากร้านค้า</a></li></ul></div>
+      <div><h5>โชว์รูมและคลังสินค้า</h5><ul><li>ถนนบางนา–ตราด กรุงเทพฯ</li><li>จันทร์–เสาร์ 08:30–17:30</li><li>ฝ่ายขาย 08x-xxx-xxxx</li><li>แจ้งซ่อม 08x-xxx-xxxx (ทุกวัน)</li><li>LINE @sriarun.fse</li></ul></div>
+    </div>
+    <div class="cp"><span>© 2570 Sri Arun Foodservice Equipment (ชื่อสมมติ)</span><span>เว็บไซต์ตัวอย่างโดยทีม SBL</span></div>
+  </div>
+</footer>
+
+<a class="qbtn fq" href="#quote"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h4"/></svg>ใบเสนอราคา <em class="qc">0</em></a>
+
+<script>
+/* products — images: pexels 3054690, 3768169, 39556649, 5779820, 8032016, 4667083, 12209739, 2079698, 302893, 6802636, 31597686, 13112163, 6375553, 34410071, 3829560, 5782042 */
+const P=[
+ {id:'SA-WK2-90',c:'hot',n:'เตาจีนแรงดันสูง 2 หัว พร้อมพัดลมเป่า',s:['หัวเตา 9 นิ้ว ไฟ 2 ชั้น','สแตนเลส 304 หนา 1.2 มม.'],p:38500,b:['พร้อมส่ง','g'],img:'c-wok'},
+ {id:'SA-GR6-OV',c:'hot',n:'เตาแก๊ส 6 หัว พร้อมเตาอบด้านล่าง',s:['เทอร์โมมิเตอร์ในตัว','วาล์วตัดแก๊สอัตโนมัติ'],p:62900,b:['นำเข้าอิตาลี','b'],img:'c-range'},
+ {id:'SA-FR2-17',c:'hot',n:'หม้อทอดไฟฟ้า 2 อ่าง 17 ลิตร',s:['ตั้งอุณหภูมิ 50–200°C','ก๊อกถ่ายน้ำมันด้านหน้า'],p:18900,b:['พร้อมส่ง','g'],img:'c-fryer'},
+ {id:'SA-GD-90',c:'hot',n:'เตาย่างแผ่นเรียบ (กริดเดิล) 90 ซม.',s:['แผ่นเหล็กหนา 15 มม.','ถาดรองน้ำมันถอดล้างได้'],p:27400,b:['ใหม่ 2570','o'],img:'c-griddle'},
+ {id:'SA-RF2-1300',c:'cold',n:'ตู้แช่สแตนเลส 2 ประตู 1,300 ลิตร',s:['แช่เย็น/แช่แข็ง ปรับได้','คอมเพรสเซอร์ประหยัดไฟ'],p:45900,b:['ขายดี','o'],img:'c-fridge'},
+ {id:'SA-IC-120',c:'cold',n:'เครื่องทำน้ำแข็งก้อน 120 กก./วัน',s:['ถังเก็บ 40 กก.','ระบบกรองน้ำ 3 ขั้น'],p:52500,b:['พร้อมส่ง','g'],img:'c-ice'},
+ {id:'SA-SC-180',c:'cold',n:'ตู้โชว์บุฟเฟ่ต์เย็น 1.8 เมตร',s:['กระจกโค้งกันฝ้า','ไฟ LED ภายใน'],p:39800,b:['สั่งจอง 30 วัน','b'],img:'c-display'},
+ {id:'SA-GC-1D',c:'cold',n:'ตู้แช่กระจกประตูเดียว 400 ลิตร',s:['ชั้นวางปรับระดับ 5 ชั้น','ละลายน้ำแข็งอัตโนมัติ'],p:16500,b:['พร้อมส่ง','g'],img:'c-chiller'},
+ {id:'SA-CF2-PRO',c:'cafe',n:'เครื่องชงกาแฟ 2 หัวชง หม้อต้ม 11 ลิตร',s:['ปั๊มโรตารี่ แรงดันคงที่','ก้านสตีมนม 2 ก้าน'],p:129000,b:['นำเข้าอิตาลี','b'],img:'c-espresso'},
+ {id:'SA-BL-2L',c:'cafe',n:'เครื่องปั่นสมูทตี้ 2 ลิตร 1,500 วัตต์',s:['โถไม่แตก BPA free','โปรแกรมปั่นน้ำแข็ง'],p:8900,b:['พร้อมส่ง','g'],img:'c-blender'},
+ {id:'SA-CV5',c:'cafe',n:'เตาอบลมร้อน 5 ถาด',s:['หัวพ่นไอน้ำในตัว','จอตั้งเวลา 99 โปรแกรม'],p:74000,b:['ขายดี','o'],img:'c-oven'},
+ {id:'SA-MX20',c:'cafe',n:'เครื่องผสมแป้ง 20 ลิตร 3 สปีด',s:['ตะขอ ตะกร้อ ใบพาย','โถสแตนเลสถอดได้'],p:32500,b:['พร้อมส่ง','g'],img:'c-mixer'},
+ {id:'SA-WT-180',c:'prep',n:'โต๊ะสแตนเลส 2 ชั้น 180×70 ซม.',s:['สแตนเลส 304 ทั้งตัว','สั่งตัดขนาดได้ใน 7 วัน'],p:9800,b:['สั่งตัดได้','b'],img:'c-steel'},
+ {id:'SA-SK2-120',c:'prep',n:'ซิงก์ล้าง 2 หลุม พร้อมที่พักจาน',s:['หลุมลึก 30 ซม.','รวมก๊อกและสะดืออ่าง'],p:12400,b:['พร้อมส่ง','g'],img:'c-sink'},
+ {id:'SA-DW-50',c:'prep',n:'เครื่องล้างจานแบบประตูหน้า 50 ถาด/ชม.',s:['รอบล้าง 120 วินาที','น้ำร้อนล้างสุดท้าย 85°C'],p:88000,b:['สั่งจอง 30 วัน','b'],img:'c-dish'},
+ {id:'SA-SP-SET',c:'prep',n:'ชุดหม้อสต็อกสแตนเลส 4 ใบ (20–50 ลิตร)',s:['ก้นหนา 3 ชั้น ใช้กับเตาแม่เหล็กได้','ฝาปิดสแตนเลส'],p:11200,b:['ขายดี','o'],img:'c-pots'}
+];
+const fmt=n=>'฿'+n.toLocaleString('en-US');
+const ico={plus:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg>',chk:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m5 12 4.5 4.5L19 7"/></svg>'};
+const track=document.getElementById('track');
+track.innerHTML=P.map(p=>`<article class="pc" data-c="${p.c}" data-id="${p.id}"><div class="ph"><img src="img/${p.img}.jpg" alt="${p.n}" loading="lazy"><span class="bdg ${p.b[1]}">${p.b[0]}</span></div><div class="bd"><span class="code mono">${p.id}</span><h4>${p.n}</h4><ul>${p.s.map(x=>`<li>${x}</li>`).join('')}</ul><div class="pr"><b>${fmt(p.p)}</b><small>ไม่รวม VAT</small></div><button class="add" data-id="${p.id}">${ico.plus}เพิ่มในใบเสนอราคา</button></div></article>`).join('');
+
+/* filter */
+let cat='all',term='';
+const tabs=[...document.querySelectorAll('#tabs button')];
+function apply(){
+  let shown=0;const t=term.trim().toLowerCase();
+  track.querySelectorAll('.pc').forEach(el=>{const p=P.find(x=>x.id===el.dataset.id);
+    const ok=(cat==='all'||p.c===cat)&&(!t||(p.n+' '+p.id+' '+p.s.join(' ')).toLowerCase().includes(t));
+    el.style.display=ok?'':'none';if(ok)shown++;});
+  document.getElementById('empty').classList.toggle('show',!shown);
+  track.scrollTo({left:0});
+  tabs.forEach(b=>b.classList.toggle('on',b.dataset.c===cat));
+  document.querySelectorAll('.cat').forEach(b=>b.classList.toggle('on',cat!=='all'&&b.dataset.c===cat));
+}
+function setCat(c,jump){cat=c;apply();if(jump)document.getElementById('catalog').scrollIntoView({behavior:'smooth'})}
+tabs.forEach(b=>b.onclick=()=>setCat(b.dataset.c));
+document.querySelectorAll('.cat,#subnav button').forEach(b=>b.onclick=()=>{term='';q.value='';setCat(b.dataset.c,true)});
+const q=document.getElementById('q'),q2=document.getElementById('q2');
+const doSearch=v=>{term=v;cat='all';apply();document.getElementById('catalog').scrollIntoView({behavior:'smooth'})};
+q.addEventListener('input',()=>{term=q.value;cat='all';apply()});
+q.addEventListener('keydown',e=>{if(e.key==='Enter')doSearch(q.value)});
+document.getElementById('qgo').onclick=()=>doSearch(q.value);
+document.getElementById('qgo2').onclick=()=>{q.value=q2.value;tog(false);doSearch(q2.value)};
+q2.addEventListener('keydown',e=>{if(e.key==='Enter'){q.value=q2.value;tog(false);doSearch(q2.value)}});
+document.querySelector('.arw.p').onclick=()=>track.scrollBy({left:-track.clientWidth*.75,behavior:'smooth'});
+document.querySelector('.arw.n').onclick=()=>track.scrollBy({left:track.clientWidth*.75,behavior:'smooth'});
+
+/* quote basket */
+const Q=new Map();
+function renderQ(){
+  const n=[...Q.values()].reduce((a,b)=>a+b,0);
+  document.querySelectorAll('.qc').forEach(e=>{e.textContent=n;e.classList.remove('pop');void e.offsetWidth;e.classList.add('pop')});
+  document.getElementById('qn').textContent=Q.size+' รายการ';
+  const box=document.getElementById('qitems');
+  if(!Q.size){box.innerHTML='<div class="qempty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/></svg>ยังไม่มีสินค้า กด "เพิ่มในใบเสนอราคา" ที่การ์ดสินค้า<br>หรือพิมพ์รายการในช่องรายละเอียดได้เลย</div>'}
+  else box.innerHTML=[...Q].map(([id,qt])=>{const p=P.find(x=>x.id===id);return `<div class="qi"><img src="img/${p.img}.jpg" alt=""><div><b>${p.n}</b><small class="mono">${p.id} · ${fmt(p.p)}</small></div><div class="qty"><button type="button" data-d="-1" data-id="${id}" aria-label="ลดจำนวน">−</button><span>${qt}</span><button type="button" data-d="1" data-id="${id}" aria-label="เพิ่มจำนวน">+</button></div></div>`}).join('');
+  let tot=0;Q.forEach((qt,id)=>tot+=P.find(x=>x.id===id).p*qt);
+  document.getElementById('qtot').textContent=fmt(tot);
+  track.querySelectorAll('.add').forEach(b=>{const on=Q.has(b.dataset.id);b.classList.toggle('in',on);b.innerHTML=on?ico.chk+'อยู่ในใบเสนอราคา':ico.plus+'เพิ่มในใบเสนอราคา'});
+}
+track.addEventListener('click',e=>{const b=e.target.closest('.add');if(!b)return;const id=b.dataset.id;Q.has(id)?Q.delete(id):Q.set(id,1);renderQ()});
+document.getElementById('qitems').addEventListener('click',e=>{const b=e.target.closest('button[data-d]');if(!b)return;const id=b.dataset.id,v=(Q.get(id)||0)+ +b.dataset.d;v<=0?Q.delete(id):Q.set(id,v);renderQ()});
+Q.set('SA-WK2-90',1);Q.set('SA-RF2-1300',1);renderQ();
+
+/* packages */
+const PK=[
+ {img:'c-espresso',alt:'เครื่องชงกาแฟกำลังรินเอสเปรสโซลงแก้วขาว',tag:'ขายแล้ว 214 ชุด',t:'แพ็กเกจร้านกาแฟ 1 คูหา',f:'เหมาะกับร้านขนาด 20–40 ตร.ม. ขายวันละ 80–200 แก้ว',i:[['เครื่องชงกาแฟ 2 หัวชง','1'],['เครื่องบดเมล็ด 64 มม.','2'],['เครื่องปั่น 1,500 วัตต์','2'],['ตู้แช่ใต้เคาน์เตอร์','1'],['เครื่องทำน้ำแข็ง 60 กก.','1'],['เครื่องกรองน้ำ 3 ขั้น','1']],p:'189,000',m:['ติดตั้งและอบรมบาริสต้า 1 วัน','ผ่อน 0% 10 เดือน','รับประกันเครื่องชง 2 ปี']},
+ {img:'wokfire',alt:'พ่อครัวผัดอาหารด้วยกระทะบนเตาไฟแรง',tag:'ขายแล้ว 368 ชุด',t:'แพ็กเกจร้านอาหารตามสั่ง',f:'สำหรับร้านห้องแถว 1–2 คูหา พ่อครัว 1–2 คน',i:[['เตาจีนแรงดันสูง 2 หัว','1'],['ฮูดดูดควัน 1.8 ม. + พัดลม','1'],['ตู้แช่สแตนเลส 2 ประตู','1'],['โต๊ะสแตนเลสพร้อมชั้น','2'],['ซิงก์ 2 หลุม','1'],['หม้อ กระทะ ทัพพี ชุดเริ่มต้น','1']],p:'148,500',m:['สำรวจหน้างานและเดินแก๊สฟรี','ติดตั้งเสร็จใน 1 วัน','รับประกัน 1 ปี']},
+ {img:'c-steel',alt:'ครัวสแตนเลสพร้อมโต๊ะเตรียมอาหารยาว',tag:'ใหม่ 2570',t:'แพ็กเกจครัวเดลิเวอรี (คลาวด์คิทเช่น)',f:'ครัวขนาด 15–25 ตร.ม. รองรับ 2–3 แบรนด์ในครัวเดียว',i:[['เตาแก๊ส 4 หัว','1'],['หม้อทอด 2 อ่าง','1'],['กริดเดิล 60 ซม.','1'],['ตู้แช่เย็นใต้เคาน์เตอร์','2'],['ชั้นวางสแตนเลส 4 ชั้น','3'],['เครื่องซีลถุงอาหาร','1']],p:'212,000',m:['ออกแบบผังครัวให้ฟรี','ผ่อน 0% 10 เดือน','สัญญา PM ปีแรกฟรี']}
+];
+const pkb=document.getElementById('pkbody'),pki=document.getElementById('pkimg');let curPk=0;
+function showPk(i){curPk=i;const k=PK[i];
+  pkb.innerHTML=`<div class="fade"><h3>${k.t}</h3><p class="for">${k.f}</p><ul class="inc">${k.i.map(x=>`<li>${x[0]}<span>× ${x[1]}</span></li>`).join('')}</ul><div class="pkprice"><b>฿${k.p}</b><small>ราคาชุด ไม่รวม VAT<br>เปลี่ยนรุ่นได้ทุกรายการ</small></div><div class="pkmeta">${k.m.map(x=>`<span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m5 12 4.5 4.5L19 7"/></svg>${x}</span>`).join('')}</div></div>`;
+  pki.style.opacity=0;setTimeout(()=>{pki.src='img/'+k.img+'.jpg';pki.alt=k.alt;pki.style.opacity=1},200);
+  document.getElementById('pktag').textContent=k.tag;
+  document.querySelectorAll('#pktabs button').forEach(b=>b.classList.toggle('on',+b.dataset.p===i));
+}
+document.querySelectorAll('#pktabs button').forEach(b=>b.onclick=()=>showPk(+b.dataset.p));
+pkb.innerHTML='';showPk(0);
+document.getElementById('pkadd').addEventListener('click',()=>{document.getElementById('qf').note.value='สนใจ '+PK[curPk].t+' (฿'+PK[curPk].p+') ขอใบเสนอราคาและนัดสำรวจหน้างาน'});
+
+/* dealers */
+const DL={
+ 'ภาคเหนือ':[['ล้านนา คิทเช่นซัพพลาย','เชียงใหม่ · อ.เมือง','Gold'],['พิษณุโลก ครัวภัณฑ์','พิษณุโลก · อ.เมือง','Silver'],['เชียงรายสแตนเลสเวิร์ค','เชียงราย · อ.เมือง','Silver'],['นครสวรรค์ อุปกรณ์ร้านอาหาร','นครสวรรค์ · อ.เมือง','Silver']],
+ 'ภาคอีสาน':[['อีสานฟู้ดอีควิป','ขอนแก่น · อ.เมือง','Platinum'],['โคราช ครัวครบ','นครราชสีมา · อ.เมือง','Gold'],['อุดรสแตนเลส','อุดรธานี · อ.เมือง','Silver'],['อุบล คิทเช่นเซ็นเตอร์','อุบลราชธานี · อ.วารินชำราบ','Silver']],
+ 'ภาคกลาง':[['นนท์ครัวมืออาชีพ','นนทบุรี · อ.บางใหญ่','Gold'],['อยุธยา อุปกรณ์ครัว','พระนครศรีอยุธยา · อ.เมือง','Silver'],['เพชรบุรี เครื่องครัวการค้า','เพชรบุรี · อ.เมือง','Silver'],['ราชบุรีสแตนเลสโปร','ราชบุรี · อ.เมือง','Silver']],
+ 'ภาคตะวันออก':[['บางแสน คิทเช่นเทรด','ชลบุรี · อ.เมือง','Platinum'],['ระยองครัวโรงแรม','ระยอง · อ.เมือง','Gold'],['จันทบุรี ครัวภัณฑ์','จันทบุรี · อ.เมือง','Silver']],
+ 'ภาคใต้':[['อันดามัน โฮเทลซัพพลาย','ภูเก็ต · อ.กะทู้','Platinum'],['หาดใหญ่ ครัวการค้า','สงขลา · อ.หาดใหญ่','Gold'],['สุราษฎร์ อุปกรณ์ร้านอาหาร','สุราษฎร์ธานี · อ.เมือง','Silver'],['กระบี่ คิทเช่นพลัส','กระบี่ · อ.เมือง','Silver']]
+};
+const regs=document.getElementById('regs'),dlist=document.getElementById('dlist');
+const cnt={'ภาคเหนือ':9,'ภาคอีสาน':11,'ภาคกลาง':12,'ภาคตะวันออก':6,'ภาคใต้':8};
+regs.innerHTML=Object.keys(DL).map((r,i)=>`<button class="${i?'':'on'}" data-r="${r}">${r}<em>${cnt[r]}</em></button>`).join('');
+const pin='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>';
+function showReg(r){dlist.innerHTML=DL[r].map((d,i)=>`<div class="dc" style="animation-delay:${i*.06}s"><span class="pin">${pin}</span><div><b>${d[0]}</b><span>${d[1]}</span><span>โทร 08x-xxx-xxxx</span><span class="lv ${d[2]!=='Silver'?'gold':''}">ตัวแทนระดับ ${d[2]}</span></div></div>`).join('');
+  regs.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.r===r))}
+regs.onclick=e=>{const b=e.target.closest('button');if(b)showReg(b.dataset.r)};
+showReg('ภาคเหนือ');
+document.getElementById('joinbtn').addEventListener('click',()=>{const f=document.getElementById('qf');f.querySelector('input[value="สมัครตัวแทนจำหน่าย"]').checked=true;f.note.value='สนใจสมัครเป็นตัวแทนจำหน่าย มีหน้าร้านอุปกรณ์ครัวอยู่แล้ว ขอรายละเอียดเงื่อนไขระดับ Gold'});
+
+/* stars */
+const st='<svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 3 2.7 5.6 6.1.8-4.4 4.3 1 6.1L12 17l-5.4 2.8 1-6.1-4.4-4.3 6.1-.8z"/></svg>';
+document.querySelectorAll('.stars').forEach(s=>{s.innerHTML=st.repeat(s.hasAttribute('data-half')?4:5)+(s.hasAttribute('data-half')?'<svg viewBox="0 0 24 24"><defs><linearGradient id="hf"><stop offset="50%" stop-color="currentColor"/><stop offset="50%" stop-color="#E5E7EB"/></linearGradient></defs><path fill="url(#hf)" d="m12 3 2.7 5.6 6.1.8-4.4 4.3 1 6.1L12 17l-5.4 2.8 1-6.1-4.4-4.3 6.1-.8z"/></svg>':'')});
+
+/* form */
+const f=document.getElementById('qf');
+f.d.value=new Date(Date.now()+14*864e5).toISOString().slice(0,10);
+f.onsubmit=e=>{e.preventDefault();
+  const items=Q.size?[...Q].map(([id,qt])=>{const p=P.find(x=>x.id===id);return `• ${p.id} ${p.n} × ${qt}`}).join('\n'):'• (ไม่ได้เลือกจากแคตตาล็อก)';
+  document.getElementById('lm').textContent=`[เว็บไซต์] คำขอใบเสนอราคาใหม่\nประเภท: ${f.t.value}\nร้าน/บริษัท: ${f.shop.value}\nผู้ติดต่อ: ${f.n.value} · ${f.tel.value}\nจังหวัด: ${f.prov.value}\nรับของภายใน: ${new Date(f.d.value).toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'numeric'})}\nรายการ:\n${items}\nหมายเหตุ: ${f.note.value||'-'}`;
+  document.getElementById('ok').classList.add('show');};
+
+/* header, drawer, reveal, counters */
+const hd=document.getElementById('hd'),fq=document.querySelector('.fq'),qs=document.getElementById('quote');addEventListener('scroll',()=>{hd.classList.toggle('sh',scrollY>120);const r=qs.getBoundingClientRect();fq.classList.toggle('vis',scrollY>700&&r.top>innerHeight)},{passive:true});
+const dr=document.getElementById('dr');
+const tog=o=>{dr.classList.toggle('open',o);dr.setAttribute('aria-hidden',!o)};
+document.getElementById('mb').onclick=()=>tog(true);document.getElementById('dx').onclick=()=>tog(false);
+dr.onclick=e=>{if(e.target===dr||e.target.tagName==='A')tog(false)};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');io.unobserve(e.target);
+  e.target.querySelectorAll('[data-n]').forEach(b=>{const to=+b.dataset.n,sm=b.querySelector('small').outerHTML,t0=performance.now();
+    const step=t=>{const k=Math.min(1,(t-t0)/1400),v=Math.round(to*(1-Math.pow(1-k,3)));b.innerHTML=v.toLocaleString('en-US')+sm;if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)})
+}),{threshold:.15});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

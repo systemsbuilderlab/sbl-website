@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Apex Aero · เอเพ็กซ์ แอโร่ พาร์ท | ชุดแต่งรถของแท้ คาร์บอน ติดตั้งในกรุงเทพฯ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bk:#000;--ink:#111;--mut:#6b6b6b;--line:#e6e6e6;--acc:#c8ff2e;--ease:cubic-bezier(.2,.7,.2,1);--f:"Manrope","IBM Plex Sans Thai",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--f);color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.demo{height:32px;line-height:31px;padding:0 12px;background:#141414;color:#bdbdbd;font-size:13px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-bottom:1px solid #222}
+.demo b{color:#fff}
+.w{max-width:1360px;margin:0 auto;padding:0 44px}
+
+/* header */
+.hd{position:sticky;top:0;z-index:50;background:#000;color:#fff;border-bottom:1px solid #161616}
+.hd .w{display:flex;align-items:center;height:78px;gap:26px;max-width:none;padding:0 34px 0 50px}
+.lg{margin-right:auto;font-size:19px;font-weight:800;letter-spacing:.06em;white-space:nowrap}
+.lg span{font-weight:400;color:#9a9a9a}
+.nv{display:flex;gap:24px;margin-left:auto;font-size:14.5px;font-weight:500}
+.nv a{opacity:.92;white-space:nowrap;transition:opacity .2s}
+.nv a:hover{opacity:1;color:var(--acc)}
+.yr{display:flex;align-items:center;gap:8px;border-left:1px solid #333;padding-left:18px;font-size:10px;line-height:1.15;letter-spacing:.08em;color:#bbb;white-space:nowrap}
+.yr b{font-size:30px;font-weight:300;color:#fff;letter-spacing:-.02em}
+.ic{width:36px;height:36px;border-radius:50%;border:1px solid #333;display:grid;place-items:center;position:relative;flex:none}
+.ic svg{width:16px;height:16px}
+.ic.line{background:#06c755;border-color:#06c755;font-size:9px;font-weight:800}
+.ic .n{position:absolute;top:-5px;right:-5px;min-width:18px;height:18px;border-radius:9px;background:var(--acc);color:#000;font-size:11px;font-weight:800;display:grid;place-items:center;padding:0 4px}
+.mbtn{display:none}
+
+/* hero diagram */
+.hero{background:radial-gradient(ellipse 70% 60% at 50% 62%,#2b2b2b 0,#111 55%,#000 85%);color:#fff;position:relative;overflow:hidden;padding:34px 0 30px}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:120px;background:linear-gradient(transparent,#fff);pointer-events:none;z-index:0}
+.hero .w{position:relative;z-index:1}
+.ht h1{font-size:52px;font-weight:800;letter-spacing:-.01em;line-height:1.05}
+.ht p{color:#cfcfcf;font-size:17px;margin-top:12px}
+.brandsel{margin-top:18px;display:inline-flex;align-items:center;gap:10px;border:1px solid #fff;border-radius:30px;padding:9px 20px;font-size:13px;color:#ccc}
+.brandsel select{background:transparent;color:#fff;border:0;font:inherit;font-weight:700;font-size:14px;outline:0;cursor:pointer}
+.brandsel select option{color:#000}
+.stage{position:relative;margin:-70px auto 0;max-width:1240px;aspect-ratio:2000/905}
+.stage img{width:100%;height:100%;object-fit:cover;-webkit-mask:radial-gradient(ellipse 55% 62% at 50% 62%,#000 45%,transparent 92%);mask:radial-gradient(ellipse 55% 62% at 50% 62%,#000 45%,transparent 92%);animation:car 1.6s var(--ease) both}
+@keyframes car{from{opacity:0;transform:translateX(-40px) scale(.98)}to{opacity:1;transform:none}}
+.hs{position:absolute;transform:translate(-50%,-50%);z-index:2}
+.hs .dot{width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.22);display:block;position:relative;transition:transform .25s}
+.hs .dot::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:1.5px solid rgba(255,255,255,.7);animation:pl 2.2s infinite}
+@keyframes pl{0%{transform:scale(.6);opacity:1}100%{transform:scale(1.8);opacity:0}}
+.hs .lb{position:absolute;top:50%;transform:translateY(-50%);white-space:nowrap;background:#0c0c0c;border:1px solid #fff;color:#fff;font-size:12.5px;font-weight:600;padding:4px 11px;border-radius:3px;transition:background .2s,color .2s}
+.hs .lb::before{content:"";position:absolute;top:50%;height:1px;background:rgba(255,255,255,.75);width:var(--l,60px)}
+.hs.r .lb{left:calc(100% + var(--l,60px))}
+.hs.r .lb::before{right:100%}
+.hs.l .lb{right:calc(100% + var(--l,60px))}
+.hs.l .lb::before{left:100%}
+.hs:hover .dot,.hs.on .dot{transform:scale(1.25);background:var(--acc)}
+.hs:hover .lb,.hs.on .lb{background:var(--acc);color:#000;border-color:var(--acc)}
+.hs.off{opacity:.18;pointer-events:none}
+.hs{transition:opacity .35s}
+.zones{display:flex;justify-content:center;gap:12px;margin-top:4px;position:relative;z-index:2}
+.zones button{width:166px;height:38px;background:#000;color:#fff;font-size:14px;font-weight:600;border-radius:2px;transition:background .2s}
+.zones button.on{background:#2a2a2a;color:var(--acc)}
+.zones button:hover{background:#222}
+.zchips{display:none}
+
+/* catalog */
+.crumb{border-bottom:1px solid var(--line);font-size:13.5px;color:#333}
+.crumb .w{display:flex;align-items:center;gap:10px;height:58px}
+.crumb svg{width:15px;height:15px}
+.fb{display:flex;align-items:center;gap:10px;padding:32px 0 28px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.fb select{appearance:none;-webkit-appearance:none;font:inherit;font-size:16px;font-weight:500;color:var(--ink);border:1px solid #ddd;border-radius:6px;height:48px;padding:0 40px 0 18px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23666' stroke-width='1.4'/%3E%3C/svg%3E") no-repeat right 16px center;cursor:pointer}
+.fb .clr{font-size:13px;color:#888;padding:0 8px}
+.fb .clr:hover{color:#000;text-decoration:underline}
+.sr{margin-left:auto;position:relative}
+.sr input{font:inherit;font-size:15px;width:300px;height:48px;border:1px solid #ddd;border-radius:30px;padding:0 18px 0 46px;outline:0}
+.sr input:focus{border-color:#000}
+.sr svg{position:absolute;left:18px;top:16px;width:16px;height:16px;color:#888}
+.rs{display:flex;justify-content:space-between;align-items:center;padding:18px 0 4px;font-size:13.5px;color:var(--mut)}
+.rs b{color:#000}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:26px 24px;padding:22px 0 30px}
+.pc{display:flex;flex-direction:column}
+.pc .im{position:relative;aspect-ratio:1;border:1px solid #e7e7e7;border-radius:8px;overflow:hidden;background:#f3f3f3}
+.pc .im img{width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease)}
+.pc:hover .im img{transform:scale(1.05)}
+.pc .ch{position:absolute;top:12px;left:12px;background:#fff;color:#111;font-size:10.5px;font-weight:700;letter-spacing:.08em;padding:4px 10px;border-radius:20px;text-transform:uppercase}
+.pc .gn{position:absolute;top:12px;right:12px;background:#000;color:var(--acc);font-size:10.5px;font-weight:700;padding:4px 9px;border-radius:20px}
+.pc h3{font-size:15px;font-weight:500;line-height:1.4;margin-top:16px;min-height:42px}
+.pc .fit{font-size:12.5px;color:var(--mut);margin-top:4px}
+.pc .pr{display:flex;align-items:center;justify-content:space-between;margin-top:10px;gap:8px}
+.pc .pr b{font-size:16px;font-weight:700}
+.pc .pr s{font-size:12.5px;color:#999;margin-left:6px;font-weight:400}
+.add{height:36px;padding:0 14px;border-radius:20px;background:#000;color:#fff;font-size:13px;font-weight:600;white-space:nowrap;transition:background .2s,color .2s}
+.add:hover{background:var(--acc);color:#000}
+.add.done{background:var(--acc);color:#000}
+.empty{grid-column:1/-1;border:1px dashed #ccc;border-radius:10px;padding:40px;text-align:center;color:var(--mut)}
+.empty a{color:#000;text-decoration:underline}
+.pg{display:flex;justify-content:center;gap:8px;padding:10px 0 70px}
+.pg button{width:40px;height:40px;border-radius:50%;border:1px solid #ddd;font-size:14px}
+.pg button.on{background:#000;color:#fff;border-color:#000}
+.pg button:disabled{opacity:.3;cursor:default}
+
+/* dark lower */
+.dk{background:#0a0a0a;color:#fff}
+.sb{padding-top:96px;padding-bottom:80px;display:grid;grid-template-columns:1fr 2fr;gap:60px}
+.sb h2,.kd h2,.ch4 h2,.bb h2{font-size:34px;font-weight:700;line-height:1.15;letter-spacing:-.01em}
+.pill{display:inline-flex;align-items:center;gap:8px;margin-top:26px;border:1px solid #555;border-radius:30px;padding:12px 22px;font-size:14px;font-weight:700}
+.pill:hover{border-color:var(--acc);color:var(--acc)}
+.bl{display:grid;grid-template-columns:1fr 1fr;column-gap:48px;border-top:1px solid #333}
+.bl a{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid #222;font-size:15px;font-weight:700}
+.bl a i{flex:1;border-bottom:1px dotted #333;height:1px;margin-top:6px}
+.bl a em{font-style:normal;color:#777;font-size:13px;font-weight:600}
+.bl a:hover{color:var(--acc)}
+.kd{padding:90px 0 40px;position:relative;background:radial-gradient(circle at 82% 30%,rgba(255,255,255,.07),transparent 30%),repeating-linear-gradient(45deg,#0d0d0d 0 3px,#111 3px 6px)}
+.kd p.lead{max-width:640px;color:#bbb;font-size:18px;line-height:1.6;margin-top:16px}
+.kd p.lead b{color:#fff}
+.cats{display:grid;grid-template-columns:repeat(3,1fr);column-gap:48px;margin-top:60px}
+.cat{padding:18px 0 0;cursor:pointer}
+.cat div{display:flex;justify-content:space-between;font-size:15px;font-weight:700;gap:10px}
+.cat div em{font-style:normal;color:#777;font-size:13px;font-weight:600;white-space:nowrap}
+.cat span{display:block;height:3px;background:#2a2a2a;margin-top:16px;position:relative;overflow:hidden}
+.cat span::after{content:"";position:absolute;left:0;top:0;bottom:0;width:var(--p);background:#777;transform:scaleX(0);transform-origin:left;transition:transform 1.2s var(--ease)}
+.cats.in .cat span::after{transform:scaleX(1)}
+.cat:hover div{color:var(--acc)}
+.cat:hover span::after{background:var(--acc)}
+.ch4{padding-top:90px;padding-bottom:40px}
+.st{display:grid;grid-template-columns:repeat(4,1fr);gap:40px;margin-top:44px}
+.st div{border-top:1px solid #333;padding-top:24px}
+.st b{display:block;font-size:42px;font-weight:700}
+.st h4{font-size:18px;font-weight:700;margin-top:22px;line-height:1.35}
+.st p{color:#a8a8a8;font-size:14.5px;line-height:1.6;margin-top:10px}
+.bb{padding-top:70px;padding-bottom:90px}
+.bb>p{color:#aaa;font-size:14.5px;max-width:540px;margin-top:12px;line-height:1.6}
+.bbl{margin-top:36px;font-size:24px;font-weight:700;line-height:1.75;color:#9a9a9a}
+.bbl a{white-space:nowrap}.bbl a:hover{color:#fff}
+.bbl i{font-style:normal;color:#444;margin:0 12px;font-weight:400}
+.qa{border-top:1px solid #1d1d1d;padding-top:80px;padding-bottom:80px;display:grid;grid-template-columns:1fr 2.1fr;gap:60px}
+.qa small{color:#888;font-size:13px}
+.qa h2{font-size:34px;font-weight:700;line-height:1.15;margin-top:10px}
+.qa .ld{color:#bbb;font-size:15px;line-height:1.6;margin-top:18px}
+.kv{border-top:1px solid #333}
+.kv div{display:grid;grid-template-columns:150px 1fr;gap:24px;padding:20px 0;border-bottom:1px solid #222;font-size:15px;line-height:1.55}
+.kv dt{color:#888;font-size:13.5px}
+.shops{margin-top:52px}
+.shops h3{font-size:20px;font-weight:700}
+.sh2{display:grid;grid-template-columns:1fr 1fr;gap:34px;margin-top:18px}
+.sh2>div{border-top:1px solid #333;padding-top:22px}
+.sh2 h4{color:#999;font-size:15px;font-weight:700}
+.sh2 p{color:#bbb;font-size:14.5px;margin-top:8px;line-height:1.5}
+.sh2 .tel{font-size:26px;font-weight:700;margin-top:12px;color:#fff}
+.sh2 .tel a{font-size:13px;font-weight:400;color:#bbb;text-decoration:underline;margin-left:10px}
+.hrs{color:#888;font-size:13px;margin-top:20px}
+.hrs a{color:#fff;text-decoration:underline}
+.fq{border-top:1px solid #333}
+.fq details{border-bottom:1px solid #222}
+.fq summary{list-style:none;display:grid;grid-template-columns:56px 1fr 24px;align-items:start;padding:22px 0;cursor:pointer;font-size:19px;font-weight:700;line-height:1.35}
+.fq summary::-webkit-details-marker{display:none}
+.fq summary small{font-size:13px;color:#888;padding-top:4px}
+.fq summary::after{content:"+";font-size:24px;font-weight:300;line-height:1;color:#aaa;text-align:right}
+.fq details[open] summary::after{content:"–"}
+.fq details p{padding:0 40px 24px 56px;color:#aaa;font-size:15px;line-height:1.65}
+.ins .kv div{grid-template-columns:150px 1fr}
+.ins .kv dd{font-weight:700;font-size:16.5px}
+footer{background:#000;color:#fff;padding:60px 0 30px;border-top:1px solid #1a1a1a}
+.fg{display:grid;grid-template-columns:1.3fr 1fr .8fr 1fr 1.4fr;gap:30px;margin-top:34px;font-size:14px}
+footer h5{font-size:14px;font-weight:700;margin-bottom:12px}
+footer .fg p,footer .fg li{color:#aaa;line-height:1.75;list-style:none}
+footer .fg li em{font-style:normal;color:#666;margin-left:8px}
+.fb2{border:1px solid #222;border-radius:8px;overflow:hidden}
+.fb2 .mp{height:110px;background:#151515 radial-gradient(circle at 50% 40%,#222 0 6px,transparent 7px),repeating-linear-gradient(0deg,#141414 0 24px,#191919 24px 25px),#151515;position:relative}
+.fb2 .mp a{position:absolute;right:8px;bottom:8px;background:#1a73e8;font-size:12.5px;font-weight:700;padding:6px 12px;border-radius:6px}
+.fb2 p{padding:10px 12px;font-size:12.5px}
+.fb2s{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cp{border-top:1px solid #222;margin-top:44px;padding-top:20px;color:#888;font-size:13px;line-height:1.8}
+
+/* cart */
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .3s;z-index:90}
+.ov.open{opacity:1;pointer-events:auto}
+.cart{position:fixed;top:0;right:0;bottom:0;width:420px;max-width:100%;background:#fff;z-index:91;transform:translateX(100%);transition:transform .45s var(--ease);display:flex;flex-direction:column}
+.cart.open{transform:none}
+.ct{display:flex;justify-content:space-between;align-items:center;padding:20px 24px;border-bottom:1px solid var(--line);font-size:18px;font-weight:700}
+.ct button{font-size:26px;line-height:1}
+.cb{flex:1;overflow:auto;padding:10px 24px}
+.ci{display:grid;grid-template-columns:64px 1fr auto;gap:12px;padding:14px 0;border-bottom:1px solid #f0f0f0;align-items:center}
+.ci img{width:64px;height:64px;object-fit:cover;border-radius:6px}
+.ci h4{font-size:13.5px;font-weight:600;line-height:1.35}
+.ci small{color:var(--mut);font-size:12px}
+.qt{display:flex;align-items:center;border:1px solid #ddd;border-radius:20px;margin-top:6px;width:max-content}
+.qt button{width:28px;height:26px;font-size:15px}
+.qt span{min-width:20px;text-align:center;font-size:13px}
+.ci .rm{font-size:12px;color:#999;text-decoration:underline;display:block;margin-top:6px}
+.ci b{font-size:14px;white-space:nowrap}
+.ce{padding:40px 0;text-align:center;color:var(--mut)}
+.cf{border-top:1px solid var(--line);padding:16px 24px 20px}
+.cf label.ck input{width:auto;flex:none}.cf label.ck{display:flex;gap:8px;align-items:center;font-size:13.5px;margin-bottom:10px;cursor:pointer}
+.tot{display:flex;justify-content:space-between;font-size:14px;color:var(--mut);margin-bottom:4px}
+.tot.g{font-size:18px;color:#000;font-weight:700;margin:8px 0 12px}
+.cf form{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cf input,.cf select{font:inherit;font-size:16px;border:1px solid #ddd;border-radius:6px;padding:9px 10px;width:100%;min-width:0}
+.cf .full{grid-column:1/-1}
+.go{grid-column:1/-1;height:48px;border-radius:30px;background:#000;color:#fff;font-weight:700;font-size:15px}
+.go:hover{background:var(--acc);color:#000}
+.go:disabled{opacity:.35;cursor:not-allowed}
+.ok{display:none;background:#f4ffe0;border:1px solid #c6e88a;border-radius:8px;padding:14px;font-size:13.5px;margin-top:10px}
+.ok.show{display:block}
+.ok b{display:block;margin-bottom:6px}
+.lm{white-space:pre-line;background:#fff;border-radius:8px;padding:10px 12px;margin-top:8px;font-size:13px;border-left:3px solid #06c755;line-height:1.55}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,30px);background:#000;color:#fff;padding:12px 20px;border-radius:30px;font-size:14px;opacity:0;transition:.35s;z-index:95;pointer-events:none;white-space:nowrap}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.toast b{color:var(--acc)}
+
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.rv.in{opacity:1;transform:none}
+
+/* mobile */
+.mm{display:none}
+@media (max-width:1180px){.nv{display:none}.mbtn{display:grid}.yr{display:none}.hd .w{padding:0 20px}}
+@media (max-width:900px){
+  .w{padding:0 20px}
+  .hd .w{height:62px;gap:10px}
+  .lg{font-size:16px}
+  .hd .ic.sch{display:none}
+  .cart{overflow-y:auto}.cb{flex:none;overflow:visible}
+  .mm{display:block;position:fixed;top:94px;left:0;right:0;background:#000;color:#fff;z-index:49;padding:6px 20px 20px;transform:translateY(-110%);visibility:hidden;transition:transform .4s var(--ease),visibility 0s .4s;border-bottom:1px solid #222}
+  .mm.open{transform:none;visibility:visible;transition:transform .4s var(--ease)}
+  .mm a{display:block;padding:13px 0;border-bottom:1px solid #1d1d1d;font-size:16px}
+  .hero{padding:24px 0 14px}
+  .ht h1{font-size:34px}
+  .ht p{font-size:14.5px}
+  .stage{margin:10px -20px 4px;width:calc(100% + 40px)}
+  .stage img{-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+  .hs .lb{display:none}
+  .hs .dot{width:12px;height:12px}
+  .zones{gap:6px;overflow-x:auto;justify-content:flex-start;padding-bottom:4px;scrollbar-width:none}
+  .zones button{width:auto;flex:none;padding:0 16px;height:34px;font-size:13px}
+  .zchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;position:relative;z-index:2}
+  .zchips button{border:1px solid #333;background:#0b0b0b;color:#fff;font-size:12.5px;padding:6px 12px;border-radius:20px}
+  .zchips button.on{background:var(--acc);color:#000;border-color:var(--acc)}
+  .hero::after{height:40px}
+  .fb{gap:8px;padding:20px 0}
+  .fb select{flex:1 1 calc(50% - 4px);min-width:0;font-size:15px;height:44px;padding:0 30px 0 12px;background-position:right 10px center}
+  .sr{margin-left:0;flex:1 1 100%}
+  .sr input{width:100%}
+  .fb .clr{padding:4px 0}
+  .grid{grid-template-columns:1fr 1fr;gap:20px 12px}
+  .pc h3{font-size:13.5px;min-height:0}
+  .pc .pr{flex-direction:column;align-items:flex-start}
+  .pc .pr b{font-size:15px}
+  .pc .pr s{display:none}
+  .add{width:100%}
+  .pc .ch{font-size:9.5px;top:8px;left:8px;padding:3px 8px}
+  .pc .gn{display:none}
+  .sb,.qa{grid-template-columns:1fr;gap:30px;padding-top:60px;padding-bottom:60px}
+  .sb h2,.kd h2,.ch4 h2,.bb h2,.qa h2{font-size:26px}
+  .bl{grid-template-columns:1fr}
+  .bl a{font-size:14px}
+  .kd{padding:60px 0 30px}
+  .kd p.lead{font-size:15.5px}
+  .cats{grid-template-columns:1fr;margin-top:30px}
+  .st{grid-template-columns:1fr 1fr;gap:30px 18px}
+  .st b{font-size:32px}
+  .st h4{font-size:16px;margin-top:14px}
+  .st p{font-size:13.5px}
+  .ch4{padding-top:60px;padding-bottom:20px}
+  .bb{padding-top:50px;padding-bottom:60px}
+  .bbl{font-size:17px}
+  .bbl i{margin:0 6px}
+  .kv div,.ins .kv div{grid-template-columns:1fr;gap:4px}
+  .sh2{grid-template-columns:1fr;gap:24px}
+  .fq summary{grid-template-columns:36px 1fr 20px;font-size:16px}
+  .fq details p{padding:0 0 20px 36px}
+  .fg{grid-template-columns:1fr 1fr;gap:26px 18px}
+  .fg>div:first-child,.fg>div:last-child{grid-column:1/-1}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="demo">เว็บไซต์ตัวอย่างโดย <b>ทีม SBL</b> · ข้อมูลสมมติ</div>
+
+<header class="hd">
+  <div class="w">
+    <a class="lg" href="#top">APEX <span>AERO PARTS</span></a>
+    <nav class="nv">
+      <a href="#top">หน้าแรก</a><a href="#shop">สินค้าทั้งหมด</a><a href="#brands">แบรนด์รถ</a><a href="#kinds">หมวดสินค้า</a><a href="#guide">วิธีเลือก</a><a href="#about">เกี่ยวกับเรา</a><a href="#faq">FAQ</a><a href="#shops">ติดต่อ</a>
+    </nav>
+    <div class="yr"><b>12</b>ปี<br>ติดตั้งชุดแต่ง<br>APEX AERO</div>
+    <a class="ic sch" href="#shop" aria-label="ค้นหา"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+    <button class="ic" id="cartb" aria-label="ตะกร้าสินค้า"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 7h14l-1.2 12H6.2z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><span class="n" id="cn">0</span></button>
+    <a class="ic line" href="#shops" aria-label="LINE">LINE</a>
+    <button class="ic mbtn" id="mb" aria-label="เมนู"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</header>
+<div class="mm" id="mm"><a href="#shop">สินค้าทั้งหมด</a><a href="#brands">แบรนด์รถ</a><a href="#kinds">หมวดสินค้า</a><a href="#guide">วิธีเลือก</a><a href="#about">เกี่ยวกับเรา</a><a href="#faq">FAQ</a><a href="#shops">ติดต่อสาขา</a></div>
+
+<section class="hero" id="top">
+  <div class="w">
+    <div class="ht">
+      <h1>ALL BODY KITS</h1>
+      <p>แตะจุดบนตัวรถเพื่อดูชุดแต่งของส่วนนั้น · เลือกตามตำแหน่งบนรถ</p>
+      <label class="brandsel">เลือกยี่ห้อรถ <select id="hb"><option value="">ทุกยี่ห้อ</option></select></label>
+    </div>
+    <div class="stage">
+      <img src="img/hero.jpg" alt="รถสปอร์ตคูเป้สีเขียวเข้มด้านข้าง บนพื้นหลังสตูดิโอสีเทาเข้ม">
+    </div>
+    <div class="zones" id="zones">
+      <button data-z="front" class="on">ด้านหน้า</button><button data-z="side">ด้านข้าง</button><button data-z="rear">ด้านหลัง</button><button data-z="top">ด้านบน</button><button data-z="int">ภายใน</button>
+    </div>
+    <div class="zchips" id="zchips"></div>
+  </div>
+</section>
+
+<div class="crumb"><div class="w"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 11l9-7 9 7v9H3z"/></svg> › <span id="crumb">ชุดแต่งทั้งหมด</span></div></div>
+
+<section id="shop">
+  <div class="w">
+    <div class="fb">
+      <select id="fBrand" aria-label="ยี่ห้อรถ"><option value="">ยี่ห้อรถ</option></select>
+      <select id="fModel" aria-label="รุ่นรถ"><option value="">รุ่นรถ</option></select>
+      <select id="fMat" aria-label="วัสดุ"><option value="">วัสดุ</option><option>คาร์บอนแท้</option><option>ไฟเบอร์กลาส</option><option>อะลูมิเนียม</option><option>ฟอร์จ</option></select>
+      <select id="fCat" aria-label="หมวดสินค้า"><option value="">หมวดสินค้า</option></select>
+      <button class="clr" id="clr">ล้างทั้งหมด</button>
+      <div class="sr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" placeholder="ค้นหาสินค้า เช่น ลิ้นหน้า, Civic" aria-label="ค้นหาสินค้า"></div>
+    </div>
+    <div class="rs"><span>พบ <b id="cnt">0</b> รายการ</span><span>ราคารวม VAT · ติดตั้งที่สาขาได้</span></div>
+    <div class="grid" id="grid"></div>
+    <div class="pg" id="pg"></div>
+  </div>
+</section>
+
+<div class="dk">
+  <section class="w sb" id="brands">
+    <div class="rv">
+      <h2>ช้อปตามแบรนด์ชุดแต่ง<br>× ยี่ห้อรถ</h2>
+      <a class="pill" href="#shop" data-reset>ดูทั้งหมด 64 กลุ่ม →</a>
+    </div>
+    <div class="bl rv" id="bl"></div>
+  </section>
+
+  <section class="kd" id="kinds">
+    <div class="w">
+      <h2 class="rv">ชุดแต่งรถมีแบบไหนบ้าง<br>และควรเลือกอะไร?</h2>
+      <p class="lead rv">ชุดแต่งคือชิ้นส่วนที่เพิ่มเข้าไปบนรถเดิม เพื่อเปลี่ยนทรง เพิ่มความสวย หรือช่วยเรื่องแรงกดอากาศ แบ่งกว้าง ๆ เป็นชิ้นส่วนภายนอก ภายใน ล้อและช่วงล่าง และท่อไอเสีย ตอนนี้เรามีสินค้า <b>3,846 รายการ</b> ครอบคลุม <b>18 หมวดหลัก</b> นำเข้าตรงจากโรงงานผู้ผลิต</p>
+      <div class="cats" id="cats"></div>
+    </div>
+  </section>
+
+  <section class="w ch4" id="guide">
+    <h2 class="rv">เลือกชุดแต่งอย่างไร<br>ให้ใส่ได้พอดีไม่ต้องดัดแปลง</h2>
+    <div class="st">
+      <div class="rv"><b>1.</b><h4>เช็ครหัสตัวถังก่อนชื่อรุ่นเสมอ</h4><p>ชื่อรุ่นเดียวกันแต่รหัสตัวถังต่างกัน ทรงตัวถังก็ต่างกัน ชิ้นส่วนใส่แทนกันไม่ได้ เช่น Civic FE กับ FL5 หรือ 3 Series G20 กับ G28 ดูรหัสได้ที่เล่มทะเบียน ส่งให้ทีมเช็คได้ทันที</p></div>
+      <div class="rv"><b>2.</b><h4>วัสดุต่างกันทั้งน้ำหนักและงานสี</h4><p>คาร์บอนแท้เบาที่สุดและโชว์ลายได้ไม่ต้องทำสี แต่ราคาสูงกว่า ไฟเบอร์กลาสต้องทำสีให้เข้ากับรถก่อนติดตั้ง หนักกว่าแต่ซ่อมง่าย เราทำสีตามโค้ดสีรถให้เลย</p></div>
+      <div class="rv"><b>3.</b><h4>ของแท้กับของเลียนแบบ ต่างกันที่ความพอดี</h4><p>ของแท้ขึ้นแม่พิมพ์จากรถจริง รูน็อตและส่วนโค้งตรงกับตัวรถ ไม่ต้องเจียหรือดัด ของเลียนแบบมักต้องแก้หน้างาน เสียค่าแรงเพิ่มและเสี่ยงทรงเพี้ยน</p></div>
+      <div class="rv"><b>4.</b><h4>ทยอยแต่งทีละชิ้นได้ ไม่ต้องซื้อทั้งชุด</h4><p>เริ่มจากชิ้นที่เปลี่ยนลุคมากที่สุด เช่น ลิ้นหน้าและสเกิร์ตข้าง แล้วค่อยเพิ่มดิฟฟิวเซอร์ สปอยเลอร์ หรือล้อทีหลัง เลือกแบรนด์เดียวทั้งคัน เส้นสายจะเข้ากันกว่า</p></div>
+    </div>
+  </section>
+
+  <section class="w bb">
+    <h2 class="rv">ชุดแต่งแยกตามยี่ห้อรถ</h2>
+    <p class="rv">ดูชิ้นส่วนพร้อมรูปงานติดตั้งจริงของแต่ละยี่ห้อ รวมรุ่น รหัสตัวถัง และแบรนด์ชุดแต่งที่มีให้เลือก</p>
+    <div class="bbl rv" id="bbl"></div>
+  </section>
+
+  <section class="w qa" id="about">
+    <div class="rv"><small>สรุปสั้น ๆ</small><h2>Apex Aero<br>คือใคร?</h2><p class="ld">เอเพ็กซ์ แอโร่ พาร์ท นำเข้าและติดตั้งชุดแต่งรถของแท้ในกรุงเทพฯ มี 2 สาขา ในเว็บมีสินค้า 3,846 รายการสำหรับรถ 42 ยี่ห้อ ทั้งชิ้นส่วนคาร์บอน ชุดแต่งรอบคัน ล้อ ท่อไอเสีย และของแต่งภายใน</p></div>
+    <div class="rv">
+      <dl class="kv">
+        <div><dt>สถานะแบรนด์</dt><dd>ตัวแทนจำหน่ายอย่างเป็นทางการของ Kaze Works, Nordline Carbon และ Monza Aero ส่วนแบรนด์อื่นเราขายและติดตั้งของแท้ โดยไม่ได้เป็นตัวแทน</dd></div>
+        <div><dt>การติดตั้ง</dt><dd>ติดตั้งได้ทั้ง 2 สาขา เปิดจันทร์–เสาร์ 09:00–18:00 จองคิวทาง LINE @apexaero หรือโทร 08x-xxx-xxxx</dd></div>
+        <div><dt>รับประกัน</dt><dd>รับประกันงานติดตั้ง 1 ปี และรับประกันสีชิ้นงานไฟเบอร์ 2 ปี ไม่ลอก ไม่ร้าว</dd></div>
+      </dl>
+      <div class="shops" id="shops">
+        <h3>2 สาขาในกรุงเทพฯ</h3>
+        <div class="sh2">
+          <div><h4>สาขาพระราม 9</h4><p>ถนนพระราม 9 แขวงห้วยขวาง กรุงเทพฯ (ที่อยู่สมมติ)</p><div class="tel">08x-xxx-xxxx <a href="#shops">เปิดแผนที่</a></div></div>
+          <div><h4>สาขาบางนา–ตราด กม.5</h4><p>ถนนบางนา–ตราด เขตบางนา กรุงเทพฯ (ที่อยู่สมมติ)</p><div class="tel">08x-xxx-xxxx <a href="#shops">เปิดแผนที่</a></div></div>
+        </div>
+        <p class="hrs">เปิดจันทร์–เสาร์ 09:00–18:00 ปิดวันอาทิตย์ · <a href="#shops">ทักไลน์ @apexaero</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="w qa" id="faq">
+    <div class="rv"><small>ถาม-ตอบ</small><h2>FAQ</h2><p class="ld" style="font-size:13.5px;color:#888">ข้อมูลโดย <b style="color:#fff">Apex Aero</b> ผู้นำเข้าและติดตั้งชุดแต่งรถ ประสบการณ์ 12 ปี 2 สาขาในกรุงเทพฯ</p></div>
+    <div class="fq rv">
+      <details open><summary><small>01</small>ซื้อชุดแต่งของแท้ในไทยได้ที่ไหน?</summary><p>สั่งในเว็บนี้ได้ทันที หรือมาดูของจริงที่ 2 สาขา พระราม 9 และบางนา–ตราด สินค้าทุกชิ้นนำเข้าตรงจากผู้ผลิต มีใบนำเข้าและป้ายรหัสสินค้าแนบมากับกล่อง</p></details>
+      <details><summary><small>02</small>รู้ได้อย่างไรว่าเป็นของแท้ ไม่ใช่ของก๊อป?</summary><p>ของแท้จะมีรหัสสินค้าบนชิ้นงาน ลายคาร์บอนเรียงสม่ำเสมอ และมีเอกสารนำเข้า ลูกค้าขอดูได้ทุกชิ้น ถ้าตรวจพบว่าไม่แท้ คืนเงินเต็มจำนวน</p></details>
+      <details><summary><small>03</small>ต้องเตรียมงบเท่าไหร่?</summary><p>ชิ้นเล็กอย่างฝาครอบกระจกคาร์บอนเริ่ม 8,900 บาท ลิ้นหน้า 14,500–32,000 บาท ชุดแต่งรอบคันเริ่ม 89,000 บาท ทักไลน์บอกรุ่นรถ ทีมช่วยจัดชุดตามงบให้ได้</p></details>
+      <details><summary><small>04</small>ติดตั้งให้ไหม ใช้เวลานานเท่าไหร่?</summary><p>ติดตั้งให้ทั้ง 2 สาขา ชิ้นเดี่ยวใช้ 1–3 ชั่วโมง รอรับได้ ชุดรอบคันที่ต้องทำสี ใช้ 3–5 วันทำการ</p></details>
+      <details><summary><small>05</small>อยู่ต่างจังหวัด สั่งได้ไหม ส่งอย่างไร?</summary><p>ได้ ส่งทั่วไทยด้วยขนส่งสินค้าชิ้นใหญ่ แพ็กกล่องไม้สำหรับชิ้นยาว ค่าส่ง 350–1,200 บาทตามขนาด และมีรายชื่ออู่พาร์ทเนอร์ในหัวเมืองใหญ่ให้ติดตั้งต่อ</p></details>
+      <details><summary><small>06</small>คาร์บอนแท้กับไฟเบอร์กลาส ต่างกันอย่างไร ควรเลือกแบบไหน?</summary><p>คาร์บอนแท้เบาและแข็งกว่า โชว์ลายได้เลย เหมาะกับคนที่อยากได้ลุคสปอร์ตจริงจัง ไฟเบอร์กลาสราคาถูกกว่าราว 40% ต้องทำสีตามรถ เหมาะกับคนที่อยากให้กลืนกับสีตัวรถ</p></details>
+    </div>
+  </section>
+
+  <section class="w qa ins">
+    <div class="rv"><small>สรุปสั้น ๆ</small><h2>ชุดแต่งรถ<br>สำหรับทุกยี่ห้อ</h2></div>
+    <dl class="kv rv">
+      <div><dt>ขายอะไร?</dt><dd>ชุดแต่งของแท้ทุกยี่ห้อ ลิ้นหน้า สเกิร์ตข้าง ดิฟฟิวเซอร์ สปอยเลอร์ กระจังหน้า ล้อฟอร์จ ท่อไอเสีย และชุดรอบคัน</dd></div>
+      <div><dt>มีกี่รายการ?</dt><dd>3,846 รายการ สำหรับรถ 42 ยี่ห้อ</dd></div>
+      <div><dt>ซื้อที่ไหน?</dt><dd>สั่งในเว็บนี้ หรือดูของจริงที่ 2 สาขา พระราม 9 และบางนา–ตราด</dd></div>
+      <div><dt>ติดตั้งให้ไหม?</dt><dd>ติดตั้งได้ทั้ง 2 สาขา โดยช่างประสบการณ์เกิน 10 ปี</dd></div>
+      <div><dt>ราคาเท่าไหร่?</dt><dd>ขึ้นกับรุ่นรถและชิ้นส่วน ทักไลน์หรือโทร 08x-xxx-xxxx ประเมินราคาฟรี</dd></div>
+    </dl>
+  </section>
+</div>
+
+<footer>
+  <div class="w">
+    <div style="font-size:26px;font-weight:700">Apex Aero Parts</div>
+    <div style="font-weight:700;font-size:14px;margin-top:6px">ศูนย์รวมชุดแต่งรถครบวงจร</div>
+    <p style="color:#aaa;font-size:14.5px;margin-top:4px;max-width:520px;line-height:1.55">นำเข้าและติดตั้งชุดแต่ง ของแต่งภายใน และอัปเกรดสมรรถนะ พร้อมงานฟิล์มกันรอยและเคลือบสี</p>
+    <div class="fg">
+      <div><h5>ติดตาม / คุยกับทีมขาย</h5><p>ติดตาม Apex Aero ทุกช่องทาง ดูงานติดตั้งใหม่ สินค้าเข้าใหม่ และเบื้องหลังงานแต่ง</p><p style="margin-top:18px;color:#fff">LINE @apexaero</p></div>
+      <div><h5>ทีมขายตอบไว</h5><ul><li>08x-xxx-xxxx<em>อาร์ม</em></li><li>08x-xxx-xxxx<em>วุฒิ</em></li><li>08x-xxx-xxxx<em>แนท</em></li><li>08x-xxx-xxxx<em>แชมป์</em></li></ul></div>
+      <div><h5>เมนู</h5><ul><li><a href="#shop">สินค้าทั้งหมด</a></li><li><a href="#brands">แบรนด์รถ</a></li><li><a href="#kinds">หมวดสินค้า</a></li><li><a href="#guide">วิธีเลือก</a></li><li><a href="#faq">FAQ</a></li></ul></div>
+      <div><h5>บริการลูกค้า</h5><ul><li>สอบถามสินค้าและรุ่นที่ใส่ได้</li><li>จองคิวติดตั้ง</li><li>บริการหลังการขาย</li><li>นโยบายรับประกัน</li></ul></div>
+      <div><h5>หาสาขาใกล้คุณ</h5><div class="fb2s"><div class="fb2"><div class="mp"><a href="#shops">นำทาง</a></div><p><b>สาขาพระราม 9</b><br>จ.–ส. 09:00–18:00</p></div><div class="fb2"><div class="mp"><a href="#shops">นำทาง</a></div><p><b>สาขาบางนา–ตราด</b><br>ทุกวัน 10:00–19:00</p></div></div></div>
+    </div>
+    <div class="cp">© 2026 Apex Aero Parts (ชื่อและข้อมูลสมมติ) · ภาพจาก Pexels<br>สินค้าและการใส่ได้ขึ้นกับยี่ห้อ รุ่น ปี และรุ่นย่อยของรถ กรุณาเช็คกับทีมก่อนสั่งซื้อ</div>
+  </div>
+</footer>
+
+<div class="ov" id="ov"></div>
+<aside class="cart" id="cart" aria-label="ตะกร้าสินค้า">
+  <div class="ct">ตะกร้าสินค้า <button id="cx" aria-label="ปิด">×</button></div>
+  <div class="cb" id="cbody"></div>
+  <div class="cf">
+    <label class="ck"><input type="checkbox" id="inst" checked> ติดตั้งที่สาขา (ค่าแรงคิดตามชิ้น)</label>
+    <div class="tot"><span>ค่าสินค้า</span><span id="sub">0 บาท</span></div>
+    <div class="tot"><span>ค่าติดตั้ง</span><span id="ins">0 บาท</span></div>
+    <div class="tot g"><span>รวมทั้งหมด</span><span id="tt">0 บาท</span></div>
+    <form id="of">
+      <input name="n" placeholder="ชื่อ" value="คุณบอส" required>
+      <input name="p" placeholder="เบอร์โทร" value="08x-xxx-xxxx" required>
+      <input class="full" name="c" placeholder="รุ่นรถ / รหัสตัวถัง" value="Honda Civic FL5 ปี 2024" required>
+      <select name="b"><option>สาขาพระราม 9</option><option>สาขาบางนา–ตราด</option><option>จัดส่งต่างจังหวัด</option></select>
+      <input name="d" type="date" required>
+      <button class="go" id="go">ยืนยันคำสั่งซื้อ</button>
+    </form>
+    <div class="ok" id="ok"></div>
+  </div>
+</aside>
+<div class="toast" id="toast"></div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const fmt=n=>n.toLocaleString('th-TH');
+// hotspots: x,y in %, side of label, zone, part key, label, line length
+const H=[
+ [84,74,'r','front','lip','ลิ้นหน้า',90],
+ [86.4,62.5,'r','front','head','ไฟหน้า',50],
+ [85.5,68,'r','front','canard','กันชนหน้า / ครีบ',60],
+ [70,52,'r','top','hood','ฝากระโปรงหน้า',300],
+ [60.5,53.6,'l','side','mirror','กระจกข้าง',90],
+ [55,77,'l','side','skirt','สเกิร์ตข้าง',120],
+ [34.5,71.5,'l','side','wheel','ล้อแม็ก',120],
+ [22.5,53.5,'l','rear','wing','สปอยเลอร์หลัง',90],
+ [22,75,'l','rear','diff','ดิฟฟิวเซอร์',90],
+ [24,80,'l','rear','exhaust','ปลายท่อ',130],
+ [47,45,'r','top','roof','หลังคา / ครีบหลังคา',120],
+ [52,50,'l','int','trim','ชุดแต่งภายใน',120]
+];
+const PART={lip:'ลิ้นหน้า',head:'ไฟหน้า',canard:'กันชนหน้า',hood:'ฝากระโปรง',mirror:'ฝาครอบกระจก',skirt:'สเกิร์ตข้าง',wheel:'ล้อแม็ก',wing:'สปอยเลอร์',diff:'ดิฟฟิวเซอร์',exhaust:'ท่อไอเสีย',roof:'ครีบหลังคา',trim:'ภายใน',kit:'ชุดแต่งรอบคัน'};
+// products
+const P=[
+ {id:1,b:'TOYOTA',m:'GR86',t:'ลิ้นหน้าคาร์บอน Toyota GR86 ปี 2022–2025 Kaze Works',img:'p-lip',p:['lip'],mat:'คาร์บอนแท้',pr:28500,o:32000},
+ {id:2,b:'TOYOTA',m:'GR86',t:'ครีบกันชนหน้า (Canard) คาร์บอน Toyota GR86 คู่ซ้าย-ขวา',img:'p-canard',p:['canard'],mat:'คาร์บอนแท้',pr:12900},
+ {id:3,b:'TOYOTA',m:'Supra A90',t:'ชุดไฟหน้า LED Sequential Toyota Supra A90 ทั้งชุด',img:'p-head',p:['head'],mat:'อะลูมิเนียม',pr:46000,o:52000},
+ {id:4,b:'BMW',m:'3 Series G20',t:'ฝาครอบกระจกข้างคาร์บอน BMW 3 Series G20 ทรง M',img:'p-mirror',p:['mirror'],mat:'คาร์บอนแท้',pr:13900},
+ {id:5,b:'HONDA',m:'Civic FL5',t:'ฝาครอบกระจกคาร์บอน Honda Civic FL5 Type R 2023–2025',img:'p-mirror2',p:['mirror'],mat:'คาร์บอนแท้',pr:8900},
+ {id:6,b:'NISSAN',m:'GT-R R35',t:'ฝากระโปรงหน้าคาร์บอน Nissan GT-R R35 พร้อมช่องระบายลม',img:'p-hood',p:['hood'],mat:'คาร์บอนแท้',pr:98000},
+ {id:7,b:'HONDA',m:'Civic FL5',t:'ชุดล็อกฝากระโปรง (Hood Pin) คาร์บอน Civic FL5',img:'p-pin',p:['hood'],mat:'คาร์บอนแท้',pr:4500},
+ {id:8,b:'HONDA',m:'Civic FL5',t:'สปอยเลอร์หลังคาร์บอน Honda Civic FL5 ทรง Ducktail Monza Aero',img:'p-wing',p:['wing'],mat:'คาร์บอนแท้',pr:22500},
+ {id:9,b:'TOYOTA',m:'GR86',t:'สปอยเลอร์ Swan Neck GT Wing Toyota GR86 Nordline',img:'p-wing2',p:['wing'],mat:'คาร์บอนแท้',pr:39000,o:45000},
+ {id:10,b:'MERCEDES-BENZ',m:'C-Class W206',t:'ดิฟฟิวเซอร์หลังพร้อมปลายท่อคู่ Mercedes C-Class W206',img:'p-exhaust',p:['diff','exhaust'],mat:'ไฟเบอร์กลาส',pr:26000},
+ {id:11,b:'BMW',m:'3 Series G20',t:'ล้อฟอร์จ 19 นิ้ว Nordline NF-5 ก้านไขว้ (ชุด 4 วง)',img:'p-wheel',p:['wheel'],mat:'ฟอร์จ',pr:118000},
+ {id:12,b:'HONDA',m:'Civic FL5',t:'ล้อฟอร์จ 18 นิ้ว Kaze Works KR-6 สีดำด้าน (ชุด 4 วง)',img:'p-wheel2',p:['wheel'],mat:'ฟอร์จ',pr:86000},
+ {id:13,b:'MERCEDES-BENZ',m:'C-Class W206',t:'ชุดแต่งภายในคาร์บอน คอนโซลกลาง + แผงประตู C-Class W206',img:'p-trim',p:['trim'],mat:'คาร์บอนแท้',pr:34500},
+ {id:14,b:'HYUNDAI',m:'IONIQ 5 N',t:'ชุดแต่งรอบคัน Widebody IONIQ 5 N ลิ้นหน้า สเกิร์ต ดิฟฟิวเซอร์ สปอยเลอร์',img:'dark',p:['kit','lip','skirt','diff','wing','roof'],mat:'ไฟเบอร์กลาส',pr:189000,o:215000}
+];
+const S={brand:'',model:'',mat:'',cat:'',part:'',q:'',page:1};const PER=8;
+const brands=[...new Set(P.map(p=>p.b))].sort();
+const fill=(el,arr)=>arr.forEach(v=>{const o=document.createElement('option');o.value=v;o.textContent=v;el.appendChild(o)});
+fill($('#fBrand'),brands);fill($('#hb'),brands);
+fill($('#fCat'),Object.values(PART));
+function models(){const s=$('#fModel');s.innerHTML='<option value="">รุ่นรถ</option>';fill(s,[...new Set(P.filter(p=>!S.brand||p.b===S.brand).map(p=>p.m))])}
+models();
+function list(){return P.filter(p=>(!S.brand||p.b===S.brand)&&(!S.model||p.m===S.model)&&(!S.mat||p.mat===S.mat)&&(!S.cat||p.p.some(k=>PART[k]===S.cat))&&(!S.part||p.p.includes(S.part))&&(!S.q||(p.t+p.b+p.m).toLowerCase().includes(S.q.toLowerCase())))}
+const cart={};
+function render(){
+  const L=list(),pages=Math.max(1,Math.ceil(L.length/PER));if(S.page>pages)S.page=pages;
+  $('#cnt').textContent=L.length;
+  $('#crumb').textContent=S.part?PART[S.part]:S.cat||'ชุดแต่งทั้งหมด';
+  const g=$('#grid');
+  g.innerHTML=L.length?L.slice((S.page-1)*PER,S.page*PER).map(p=>`<article class="pc"><div class="im"><img src="img/${p.img}.jpg" alt="${p.t}" loading="lazy"><span class="ch">${p.b}</span><span class="gn">ของแท้</span></div><h3>${p.t}</h3><div class="fit">${p.m} · ${p.mat}</div><div class="pr"><span><b>${fmt(p.pr)} ฿</b>${p.o?`<s>${fmt(p.o)}</s>`:''}</span><button class="add${cart[p.id]?' done':''}" data-id="${p.id}">${cart[p.id]?'อยู่ในตะกร้า':'+ ใส่ตะกร้า'}</button></div></article>`).join(''):`<div class="empty">ยังไม่มีสินค้าในเว็บที่ตรงกับตัวเลือกนี้ · <a href="#shops">ทักไลน์ให้ทีมหาให้</a> หรือ <a href="#shop" data-reset>ล้างตัวกรอง</a></div>`;
+  const pg=$('#pg');pg.innerHTML=`<button data-pg="${S.page-1}" ${S.page<2?'disabled':''} aria-label="ก่อนหน้า">‹</button>`+Array.from({length:pages},(_,i)=>`<button data-pg="${i+1}" class="${i+1===S.page?'on':''}">${i+1}</button>`).join('')+`<button data-pg="${S.page+1}" ${S.page>=pages?'disabled':''} aria-label="ถัดไป">›</button>`;
+}
+render();
+$('#pg').addEventListener('click',e=>{const b=e.target.closest('[data-pg]');if(!b||b.disabled)return;S.page=+b.dataset.pg;render();$('#shop').scrollIntoView({behavior:'smooth'})});
+const set=(k,v)=>{S[k]=v;S.page=1;render()};
+$('#fBrand').onchange=e=>{S.model='';set('brand',e.target.value);$('#hb').value=e.target.value;models()};
+$('#hb').onchange=e=>{$('#fBrand').value=e.target.value;S.model='';set('brand',e.target.value);models()};
+$('#fModel').onchange=e=>set('model',e.target.value);
+$('#fMat').onchange=e=>set('mat',e.target.value);
+$('#fCat').onchange=e=>{S.part='';hsOn();set('cat',e.target.value)};
+$('#q').oninput=e=>set('q',e.target.value.trim());
+function reset(){Object.assign(S,{brand:'',model:'',mat:'',cat:'',part:'',q:'',page:1});['#fBrand','#fMat','#fCat','#hb'].forEach(s=>$(s).value='');$('#q').value='';models();hsOn();render()}
+$('#clr').onclick=reset;
+document.addEventListener('click',e=>{if(e.target.closest('[data-reset]'))reset()});
+// hotspots
+const st=$('.stage');
+H.forEach((h,i)=>{const b=document.createElement('button');b.className='hs '+h[2];b.style.left=h[0]+'%';b.style.top=h[1]+'%';b.style.setProperty('--l',h[6]+'px');b.dataset.z=h[3];b.dataset.k=h[4];b.setAttribute('aria-label',h[5]);b.innerHTML=`<span class="dot"></span><span class="lb">${h[5]}</span>`;st.appendChild(b)});
+function hsOn(){$$('.hs').forEach(x=>x.classList.toggle('on',S.part&&x.dataset.k===S.part));$$('#zchips button').forEach(x=>x.classList.toggle('on',x.dataset.k===S.part))}
+function pick(k){S.part=S.part===k?'':k;S.cat='';$('#fCat').value='';S.page=1;hsOn();render();if(S.part)setTimeout(()=>$('#shop').scrollIntoView({behavior:'smooth'}),250)}
+st.addEventListener('click',e=>{const b=e.target.closest('.hs');if(b)pick(b.dataset.k)});
+function zone(z){$$('#zones button').forEach(b=>b.classList.toggle('on',b.dataset.z===z));$$('.hs').forEach(x=>x.classList.toggle('off',x.dataset.z!==z));
+  const seen=new Set();$('#zchips').innerHTML=H.filter(h=>h[3]===z&&!seen.has(h[4])&&seen.add(h[4])).map(h=>`<button data-k="${h[4]}">${h[5]}</button>`).join('');hsOn()}
+$('#zones').addEventListener('click',e=>{const b=e.target.closest('button');if(b)zone(b.dataset.z)});
+$('#zchips').addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick(b.dataset.k)});
+zone('front');
+// brand x make list
+const BL=[['Kaze Works','HONDA',214],['Kaze Works','TOYOTA',186],['Nordline','BMW',172],['Monza Aero','MERCEDES-BENZ',141],['Nordline','MERCEDES-BENZ',98],['Kaze Works','NISSAN',91],['Monza Aero','HONDA',77],['Rennform','PORSCHE',64],['Nordline','AUDI',58],['Kaze Works','MAZDA',52],['Monza Aero','TOYOTA',47],['Rennform','BMW',39],['Shiro Design','TESLA',33],['Shiro Design','BYD',28],['Rennform','HYUNDAI',21],['Kaze Works','SUBARU',18]];
+$('#bl').innerHTML=BL.map(r=>`<a href="#shop" data-b="${r[1]}">${r[0]} สำหรับ ${r[1]}<i></i><em>${r[2]}</em></a>`).join('');
+$('#bl').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;const b=brands.includes(a.dataset.b)?a.dataset.b:'';$('#fBrand').value=b;$('#hb').value=b;S.model='';set('brand',b);models()});
+// categories with bars
+const C=[['ชิ้นส่วนคาร์บอนภายนอก',982,'lip'],['ลิ้นหน้า',412,'lip'],['กันชนหน้า',198,'canard'],['ท่อไอเสีย',536,'exhaust'],['ล้อแม็ก / ล้อฟอร์จ',448,'wheel'],['ไฟหน้า',176,'head'],['ชุดแต่งรอบคัน',321,'kit'],['สเกิร์ตข้าง',287,'skirt'],['ฝาครอบกระจก',169,'mirror'],['สปอยเลอร์หลัง',344,'wing'],['ฝากระโปรงคาร์บอน',152,'hood'],['ครีบหลังคา',88,'roof'],['ดิฟฟิวเซอร์หลัง',301,'diff'],['ของแต่งภายใน',204,'trim'],['ขายึดและอุปกรณ์ติดตั้ง',140,'']];
+const mx=982;$('#cats').innerHTML=C.map(c=>`<div class="cat" data-k="${c[2]}"><div>${c[0]}<em>${fmt(c[1])} รายการ</em></div><span style="--p:${Math.max(6,c[1]/mx*100)}%"></span></div>`).join('');
+$('#cats').addEventListener('click',e=>{const c=e.target.closest('.cat');if(!c)return;if(c.dataset.k){S.part='';pick(c.dataset.k)}$('#shop').scrollIntoView({behavior:'smooth'})});
+// brands list
+const BB=['Audi','BMW','BYD','Honda','Hyundai','Isuzu','Lexus','Mazda','Mercedes-Benz','MG','Mini','Mitsubishi','Nissan','Porsche','Subaru','Suzuki','Tesla','Toyota','Volvo'];
+$('#bbl').innerHTML=BB.map(b=>`<a href="#shop" data-b="${b.toUpperCase()}">${b} Body Kits</a>`).join(' <i>/</i> ');
+$('#bbl').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;const b=brands.includes(a.dataset.b)?a.dataset.b:'';$('#fBrand').value=b;$('#hb').value=b;S.model='';set('brand',b);models();if(!b)toast(`ยังไม่มีสินค้า ${a.textContent} บนเว็บ · <b>ทักไลน์</b> ให้ทีมหาให้`)});
+// cart
+const T=$('#toast');let tt;function toast(h){T.innerHTML=h;T.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>T.classList.remove('show'),2400)}
+const INS={lip:1500,canard:800,head:2500,mirror:600,hood:2500,wing:1800,diff:1500,exhaust:1500,wheel:1200,trim:2000,kit:12000,skirt:1500,roof:800};
+function insFee(p){return INS[p.p[0]]||1000}
+$('#grid').addEventListener('click',e=>{const b=e.target.closest('.add');if(!b)return;const id=+b.dataset.id;cart[id]=(cart[id]||0)+1;drawCart();render();toast(`เพิ่มลงตะกร้าแล้ว · <b>${P.find(p=>p.id===id).m}</b>`)});
+function drawCart(){
+  const ids=Object.keys(cart).filter(k=>cart[k]>0);let sub=0,ins=0,n=0;
+  $('#cbody').innerHTML=ids.length?ids.map(k=>{const p=P.find(x=>x.id==k),q=cart[k];sub+=p.pr*q;ins+=insFee(p)*q;n+=q;return `<div class="ci"><img src="img/${p.img}.jpg" alt=""><div><h4>${p.t}</h4><small>${fmt(p.pr)} ฿ / ชิ้น</small><div class="qt"><button data-q="-" data-id="${k}" aria-label="ลด">−</button><span>${q}</span><button data-q="+" data-id="${k}" aria-label="เพิ่ม">+</button></div><button class="rm" data-rm="${k}">ลบ</button></div><b>${fmt(p.pr*q)} ฿</b></div>`}).join(''):'<div class="ce">ยังไม่มีสินค้าในตะกร้า<br>เลือกชุดแต่งจากด้านซ้ายได้เลย</div>';
+  const iv=$('#inst').checked?ins:0;
+  $('#sub').textContent=fmt(sub)+' บาท';$('#ins').textContent=$('#inst').checked?fmt(iv)+' บาท':'ไม่ติดตั้ง';$('#tt').textContent=fmt(sub+iv)+' บาท';
+  $('#cn').textContent=n;$('#go').disabled=!n;
+  return {sub,iv,n};
+}
+drawCart();
+$('#cbody').addEventListener('click',e=>{const q=e.target.closest('[data-q]'),r=e.target.closest('[data-rm]');if(q){cart[q.dataset.id]+=q.dataset.q==='+'?1:-1;if(cart[q.dataset.id]<1)delete cart[q.dataset.id]}if(r)delete cart[r.dataset.rm];drawCart();render()});
+$('#inst').onchange=drawCart;
+const openC=()=>{$('#cart').classList.add('open');$('#ov').classList.add('open')},closeC=()=>{$('#cart').classList.remove('open');$('#ov').classList.remove('open')};
+$('#cartb').onclick=openC;$('#cx').onclick=closeC;$('#ov').onclick=closeC;
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeC()});
+const d=new Date();d.setDate(d.getDate()+3);$('#of [name=d]').value=d.toISOString().slice(0,10);
+$('#of').addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.target),t=drawCart();
+  const items=Object.keys(cart).map(k=>{const p=P.find(x=>x.id==k);return `• ${p.t} × ${cart[k]}`}).join('\n');
+  const ok=$('#ok');ok.innerHTML=`<b>ส่งแล้ว (ตัวอย่าง)</b>ร้านได้รับข้อความนี้ทาง LINE:<div class="lm">ออเดอร์ใหม่จากเว็บ
+ลูกค้า: ${f.get('n')} · ${f.get('p')}
+รถ: ${f.get('c')}
+${items}
+รวม ${fmt(t.sub+t.iv)} บาท${t.iv?` (รวมค่าติดตั้ง ${fmt(t.iv)} บาท)`:''}
+รับที่: ${f.get('b')} · วันที่ ${f.get('d')}</div>`;ok.classList.add('show');ok.scrollIntoView({block:'nearest'})});
+// menu
+$('#mb').onclick=()=>$('#mm').classList.toggle('open');
+$$('#mm a').forEach(a=>a.onclick=()=>$('#mm').classList.remove('open'));
+// reveal
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});
+$$('.rv,#cats').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

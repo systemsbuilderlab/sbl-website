@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ทวีคูณ ซิสเต็มส์ · วางระบบ ERP และบัญชีสำหรับ SME</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#16181D;--ink2:#23262E;--or:#2F5BEA;--or2:#E1E8FF;--sand:#EEF1F6;--paper:#F8FAFC;--muted:#5F6676;--line:#DFE3EB;--ok:#1E9E6A;--ease:cubic-bezier(.22,.8,.24,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{font-family:"Noto Sans Thai",sans-serif;color:var(--ink);background:var(--paper);font-size:16.5px;line-height:1.72;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+h1,h2,h3,h4,.bj{font-family:"Bai Jamjuree",sans-serif;line-height:1.3}
+.mono{font-family:"JetBrains Mono",monospace}
+.wrap{max-width:1200px;margin:0 auto;padding:0 28px}
+:focus-visible{outline:2px solid var(--or);outline-offset:3px}
+
+.demo{position:relative;z-index:70;background:#0B0C0F;color:#A9ADB7;font-size:13px;text-align:center;padding:6px 16px;height:32px;line-height:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.demo b{color:#fff;font-weight:500}
+
+header{position:sticky;top:0;z-index:60;background:rgba(251,250,247,.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:30px;height:70px}
+.logo{display:flex;align-items:center;gap:10px}
+.logo svg{width:34px;height:34px;flex:none}
+.logo b{font-family:"Bai Jamjuree",sans-serif;font-weight:700;font-size:20px;letter-spacing:-.01em;white-space:nowrap}
+.logo b span{color:var(--or)}
+.menu{display:flex;gap:26px;font-size:15.5px;margin-left:12px}
+.menu a{color:var(--muted);transition:color .2s}
+.menu a:hover{color:var(--ink)}
+.nr{margin-left:auto;display:flex;gap:10px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:10px;padding:11px 18px;font-weight:500;white-space:nowrap;transition:transform .2s var(--ease),background .2s,box-shadow .2s}
+.btn svg{width:17px;height:17px;flex:none}
+.btn:hover{transform:translateY(-1px)}
+.btn.p{background:var(--or);color:#fff;box-shadow:0 8px 20px rgba(47,91,234,.25)}
+.btn.p:hover{background:#1F45C9}
+.btn.d{background:var(--ink);color:#fff}
+.btn.g{border:1.5px solid var(--line);background:#fff}
+.btn.line{background:#06C755;color:#fff}
+.burger{display:none;width:42px;height:42px;border-radius:10px;border:1.5px solid var(--line);place-items:center;background:#fff}
+.burger svg{width:20px;height:20px}
+.drawer{position:fixed;inset:0;z-index:80;background:rgba(10,11,14,.5);opacity:0;pointer-events:none;transition:opacity .3s}
+.drawer.open{opacity:1;pointer-events:auto}
+.drawer aside{position:absolute;top:0;left:0;right:0;background:var(--paper);padding:20px 22px 26px;transform:translateY(-100%);transition:transform .4s var(--ease);display:flex;flex-direction:column}
+.drawer.open aside{transform:none}
+.drawer aside a:not(.btn){font-family:"Bai Jamjuree",sans-serif;font-size:20px;font-weight:500;padding:12px 0;border-bottom:1px solid var(--line)}
+.drawer .x{align-self:flex-end;font-size:28px;width:40px;height:40px}
+.drawer .btn{margin-top:16px}
+
+/* hero */
+.hero{padding:76px 0 0;position:relative;overflow:hidden;text-align:center}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:48px 48px;mask-image:radial-gradient(ellipse at 50% 25%,#000 10%,transparent 68%);-webkit-mask-image:radial-gradient(ellipse at 50% 25%,#000 10%,transparent 68%);opacity:.6;pointer-events:none}
+.hero .wrap{position:relative;display:flex;flex-direction:column;align-items:center}
+.hero .hc{max-width:860px;display:flex;flex-direction:column;align-items:center}
+.hero .app{width:100%;max-width:1080px;margin-top:56px;text-align:left;border-radius:18px 18px 0 0;border-bottom:0;box-shadow:0 -10px 60px rgba(47,91,234,.14),0 40px 80px rgba(22,24,29,.12)}
+.hero .app .abody{min-height:420px}
+.hero .glow{position:absolute;left:50%;bottom:0;width:900px;height:300px;transform:translateX(-50%);background:radial-gradient(ellipse at center,rgba(47,91,234,.16),transparent 65%);pointer-events:none}
+.tag{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:500;background:#fff;border:1px solid var(--line);border-radius:30px;padding:5px 12px 5px 6px}
+.tag b{background:var(--or);color:#fff;border-radius:20px;padding:1px 9px;font-weight:500;font-size:12.5px}
+.hero h1{font-size:clamp(38px,5vw,66px);font-weight:700;letter-spacing:-.02em;margin:22px 0 18px;line-height:1.15}
+.hero h1 em{font-style:normal;color:var(--or)}
+.hero .lead{font-size:19px;color:var(--muted);max-width:640px}
+.hbtn{display:flex;gap:10px;margin-top:30px;flex-wrap:wrap;justify-content:center}
+.proof{display:flex;gap:0;margin-top:40px;flex-wrap:wrap;justify-content:center}
+.proof div{padding:0 28px;border-left:1px solid var(--line)}.proof div:first-child{border-left:0}
+.proof div{font-size:14px;color:var(--muted);line-height:1.4}
+.proof b{display:block;font-family:"Bai Jamjuree",sans-serif;font-size:26px;color:var(--ink);font-weight:600}
+
+/* app mock */
+.app{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 40px 80px rgba(22,24,29,.12),0 4px 10px rgba(22,24,29,.04);overflow:hidden}
+.abar{display:flex;align-items:center;gap:6px;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--sand)}
+.abar i{width:10px;height:10px;border-radius:50%;background:#CDD3DE}
+.abar span{margin-left:10px;font-size:12.5px;color:var(--muted)}
+.abody{display:grid;grid-template-columns:150px 1fr;min-height:390px}
+.side{border-right:1px solid var(--line);padding:10px 8px;display:flex;flex-direction:column;gap:2px;background:var(--paper)}
+.side button{display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:8px;font-size:14px;text-align:left;color:var(--muted);transition:.2s}
+.side button svg{width:17px;height:17px;flex:none}
+.side button.on{background:var(--ink);color:#fff}
+.side button:not(.on):hover{background:var(--sand);color:var(--ink)}
+.main{padding:18px 20px;display:flex;flex-direction:column;gap:14px}
+.mh{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.mh h4{font-size:17px;font-weight:600}
+.mh small{font-size:12.5px;color:var(--muted)}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.kpi{border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.kpi span{font-size:12px;color:var(--muted);display:block}
+.kpi b{font-family:"Bai Jamjuree",sans-serif;font-size:20px;font-weight:600}
+.kpi em{margin-left:5px;font-style:normal;font-size:11.5px;color:var(--ok);font-weight:600}
+.kpi em.dn{color:#C0392B}
+.chart{border:1px solid var(--line);border-radius:10px;padding:12px;height:130px;display:flex;align-items:flex-end;gap:6px}
+.chart i{flex:1;background:var(--or2);border-radius:4px 4px 0 0;transition:height .6s var(--ease)}
+.chart i.hi{background:var(--or)}
+.tbl{border:1px solid var(--line);border-radius:10px;font-size:13px;overflow:hidden}
+.tbl div{display:grid;grid-template-columns:1.4fr 1fr .8fr;gap:8px;padding:7px 12px;border-top:1px solid var(--line)}
+.tbl div:first-child{border-top:0;background:var(--sand);color:var(--muted);font-size:12px}
+.st{font-size:11.5px;font-weight:600;border-radius:20px;padding:0 8px;justify-self:start}
+.st.ok{background:#DDF3E9;color:var(--ok)}.st.w{background:#FFF0C9;color:#8A6400}.st.r{background:#FBE0DC;color:#B23A23}
+.fade{animation:fd .4s var(--ease)}
+@keyframes fd{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* logos */
+.logos{padding:30px 0 14px;border-top:1px solid var(--line);position:relative;z-index:1}
+.logos p{text-align:center;font-size:14px;color:var(--muted);margin-bottom:16px}
+.lrow{display:flex;justify-content:center;gap:44px;flex-wrap:wrap;font-family:"Bai Jamjuree",sans-serif;font-weight:600;color:#9CA0A8;font-size:17px;letter-spacing:.02em}
+
+.sec{padding:100px 0}
+.dark{background:var(--ink);color:#fff}
+.sand{background:var(--sand)}
+.hd{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:46px;flex-wrap:wrap}
+.hd .k{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--or);letter-spacing:.04em}
+.hd h2{font-size:clamp(30px,3.4vw,46px);font-weight:700;letter-spacing:-.01em;margin-top:8px;max-width:640px}
+.hd p{max-width:430px;color:var(--muted)}
+.dark .hd p{color:#A9ADB7}
+
+/* sizes */
+.sizes{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#fff}
+.sz{padding:30px 28px;border-left:1px solid var(--line);display:flex;flex-direction:column;transition:background .3s}
+.sz:first-child{border-left:0}
+.sz:hover{background:var(--paper)}
+.sz .n{font-family:"JetBrains Mono",monospace;font-size:12.5px;color:var(--muted)}
+.sz h3{font-size:24px;font-weight:600;margin:10px 0 4px}
+.sz .who{color:var(--muted);font-size:15px}
+.sz .mods{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0}
+.sz .mods span{font-size:13px;background:var(--sand);border-radius:6px;padding:2px 9px}
+.sz .pr{margin-top:auto;padding-top:18px;border-top:1px dashed var(--line);display:flex;justify-content:space-between;align-items:end;gap:10px}
+.sz .pr b{font-family:"Bai Jamjuree",sans-serif;font-size:26px;font-weight:600;display:block;line-height:1.1}
+.sz .pr small{color:var(--muted);font-size:13px}
+.sz .pr span{font-size:13.5px;color:var(--muted);text-align:right}
+.sz.feat{background:var(--ink);color:#fff}
+.sz.feat .who,.sz.feat .pr small,.sz.feat .pr span,.sz.feat .n{color:#A9ADB7}
+.sz.feat .mods span{background:#2E323B}
+.sz.feat .pr{border-color:#3A3E48}
+.sz .ribbon{font-size:12px;font-weight:600;color:#fff;background:var(--or);border-radius:20px;padding:1px 10px;margin-left:8px;vertical-align:middle;font-family:"Noto Sans Thai",sans-serif}
+
+/* configurator */
+.cfg{display:grid;grid-template-columns:1.3fr .7fr;gap:24px;align-items:start}
+.mgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.mod{position:relative;border:1.5px solid #33373F;border-radius:14px;padding:16px;text-align:left;transition:border-color .2s,background .2s;color:#fff}
+.mod:hover{border-color:#5A5F6A}
+.mod .ic{width:38px;height:38px;border-radius:10px;background:#2A2E36;display:grid;place-items:center;margin-bottom:12px;transition:background .2s}
+.mod .ic svg{width:20px;height:20px}
+.mod b{display:block;font-family:"Bai Jamjuree",sans-serif;font-weight:600;font-size:17px}
+.mod small{display:block;color:#A9ADB7;font-size:13.5px;line-height:1.5;margin-top:2px}
+.mod .wk{font-family:"JetBrains Mono",monospace;font-size:11.5px;color:#7E838E;margin-top:10px;display:block}
+.mod .ck{position:absolute;right:12px;top:12px;width:22px;height:22px;border-radius:6px;border:1.5px solid #4A4F5A;display:grid;place-items:center}
+.mod .ck svg{width:14px;height:14px;opacity:0}
+.mod.on{border-color:var(--or);background:rgba(47,91,234,.08)}
+.mod.on .ic{background:var(--or)}
+.mod.on .ck{background:var(--or);border-color:var(--or)}
+.mod.on .ck svg{opacity:1}
+.mod.lock{cursor:default}
+.est{background:#fff;color:var(--ink);border-radius:18px;padding:26px;position:sticky;top:96px}
+.est h4{font-size:15px;color:var(--muted);font-weight:500;font-family:"Noto Sans Thai",sans-serif}
+.est .big{font-family:"Bai Jamjuree",sans-serif;font-weight:700;font-size:40px;line-height:1.15;margin:4px 0 2px}
+.est .sub{font-size:14px;color:var(--muted)}
+.est hr{border:0;border-top:1px dashed var(--line);margin:16px 0}
+.erow{display:flex;justify-content:space-between;gap:10px;font-size:14.5px;padding:3px 0}
+.erow b{font-weight:600}
+.users{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:6px}
+.users input{flex:1;accent-color:var(--or)}
+.users output{font-family:"Bai Jamjuree",sans-serif;font-weight:600;min-width:58px;text-align:right}
+.bar{height:8px;border-radius:10px;background:var(--sand);overflow:hidden;margin:6px 0 4px}
+.bar i{display:block;height:100%;background:var(--or);border-radius:10px;transition:width .5s var(--ease)}
+.est .btn{width:100%;margin-top:16px}
+.est .fine{font-size:12.5px;color:var(--muted);margin-top:10px;line-height:1.5}
+
+/* timeline */
+.tl{display:grid;grid-template-columns:repeat(6,1fr);gap:0;position:relative}
+.tl::before{content:"";position:absolute;left:0;right:0;top:19px;height:2px;background:var(--line)}
+.ts{position:relative;padding-right:18px}
+.ts .dot{width:40px;height:40px;border-radius:50%;background:#fff;border:2px solid var(--line);display:grid;place-items:center;font-family:"JetBrains Mono",monospace;font-size:13px;position:relative;transition:.3s}
+.ts.on .dot{background:var(--or);border-color:var(--or);color:#fff}
+.ts .wk{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--or);margin:16px 0 4px;display:block}
+.ts h4{font-size:18px;font-weight:600;margin-bottom:6px}
+.ts p{font-size:14.5px;color:var(--muted)}
+.photo2{display:grid;grid-template-columns:1.2fr .8fr;gap:20px;margin-top:56px}
+.photo2 figure{position:relative;border-radius:18px;overflow:hidden}
+.photo2 img{width:100%;height:100%;object-fit:cover;aspect-ratio:16/10}
+.photo2 figcaption{position:absolute;left:16px;bottom:16px;background:rgba(255,255,255,.95);border-radius:10px;padding:8px 14px;font-size:14px;max-width:calc(100% - 32px)}
+.photo2 figcaption b{display:block;font-family:"Bai Jamjuree",sans-serif}
+.qbox{background:var(--ink);color:#fff;border-radius:18px;padding:28px;display:flex;flex-direction:column;justify-content:space-between}
+.qbox p{font-family:"Bai Jamjuree",sans-serif;font-size:21px;font-weight:500;line-height:1.55}
+.qbox .who{display:flex;gap:12px;align-items:center;font-size:14px;margin-top:20px}
+.qbox .who div span{display:block;color:#A9ADB7;font-size:13px}
+.av{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-family:"Bai Jamjuree",sans-serif;font-weight:600;color:#fff;flex:none;background:var(--or)}
+
+/* cases */
+.ctab{display:flex;gap:6px;margin-bottom:22px;flex-wrap:wrap}
+.ctab button{padding:9px 16px;border-radius:10px;border:1.5px solid var(--line);font-size:15px;background:#fff}
+.ctab button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.case{display:none;grid-template-columns:1fr 1fr;gap:0;background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.case.on{display:grid;animation:fd .45s var(--ease)}
+.case .ph{position:relative;min-height:380px}
+.case .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.case .ph.art{background:var(--sand);display:grid;place-items:center;padding:30px}
+.case .tx{padding:34px 36px}
+.case .ind{font-family:"JetBrains Mono",monospace;font-size:12.5px;color:var(--or)}
+.case h3{font-size:26px;font-weight:600;margin:8px 0 10px}
+.case p{color:var(--muted)}
+.res{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px}
+.res div{background:var(--paper);border-radius:12px;padding:14px}
+.res b{font-family:"Bai Jamjuree",sans-serif;font-size:28px;font-weight:700;display:block;line-height:1.1}
+.res span{font-size:13.5px;color:var(--muted);line-height:1.4;display:block;margin-top:4px}
+.used{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
+.used span{font-size:13px;border:1px solid var(--line);border-radius:6px;padding:1px 9px}
+.pos{width:100%;max-width:340px;background:#fff;border-radius:16px;box-shadow:0 20px 50px rgba(0,0,0,.08);padding:18px;font-size:13.5px}
+.pos h5{font-family:"Bai Jamjuree",sans-serif;font-size:15px;display:flex;justify-content:space-between}
+.pos h5 small{font-family:"Noto Sans Thai",sans-serif;font-weight:400;color:var(--muted)}
+.pos .ln{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px dashed var(--line)}
+.pos .tot{display:flex;justify-content:space-between;font-family:"Bai Jamjuree",sans-serif;font-weight:700;font-size:20px;margin-top:10px}
+.pos .br{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:12px}
+.pos .br span{text-align:center;background:var(--sand);border-radius:8px;padding:6px 2px;font-size:12px;line-height:1.3}
+.pos .br b{display:block;font-family:"Bai Jamjuree",sans-serif;font-size:14px}
+
+/* why */
+.why{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid #33373F}
+.wy{padding:28px 24px 0 0}
+.wy svg{width:28px;height:28px;color:var(--or)}
+.wy h4{font-size:19px;font-weight:600;margin:14px 0 6px}
+.wy p{color:#A9ADB7;font-size:15px}
+.cert{display:flex;gap:12px;flex-wrap:wrap;margin-top:50px;padding-top:30px;border-top:1px solid #33373F}
+.cert span{display:inline-flex;align-items:center;gap:8px;border:1px solid #33373F;border-radius:10px;padding:8px 14px;font-size:14px;color:#CFD2D8}
+.cert svg{width:16px;height:16px;color:var(--or)}
+
+/* faq */
+.faq{display:grid;grid-template-columns:.8fr 1.2fr;gap:50px}
+.faq h2{font-size:clamp(30px,3.2vw,42px);font-weight:700;margin-top:8px}
+.faq .k{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--or)}
+.faq>div>p{color:var(--muted);margin-top:12px}
+.qa details{border-bottom:1px solid var(--line)}
+.qa summary{list-style:none;cursor:pointer;padding:20px 0;display:flex;justify-content:space-between;gap:20px;font-family:"Bai Jamjuree",sans-serif;font-weight:600;font-size:18px}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary i{font-style:normal;color:var(--or);font-size:22px;line-height:24px;width:24px;height:24px;text-align:center;flex:none;transition:transform .3s}
+.qa details[open] summary i{transform:rotate(45deg)}
+.qa details p{padding-bottom:20px;color:var(--muted)}
+
+/* demo form */
+.book{display:grid;grid-template-columns:.9fr 1.1fr;gap:0;background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.bl{background:var(--or);color:#fff;padding:40px 38px;display:flex;flex-direction:column}
+.bl h2{font-size:clamp(28px,3vw,38px);font-weight:700}
+.bl>p{margin:12px 0 24px;color:#E1E8FF}
+.bl ul{list-style:none;display:grid;gap:12px}
+.bl li{display:flex;gap:10px;align-items:flex-start}
+.bl li svg{width:20px;height:20px;flex:none;margin-top:3px}
+.bl .contact{margin-top:auto;padding-top:28px;font-size:14.5px;display:grid;gap:4px}
+.bl .contact b{font-family:"Bai Jamjuree",sans-serif;font-size:20px}
+form{padding:38px}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.f{display:flex;flex-direction:column;gap:5px}
+.f.full{grid-column:1/-1}
+.f label{font-size:14px;font-weight:500}
+.f input,.f select,.f textarea{border:1.5px solid var(--line);border-radius:10px;padding:11px 13px;background:var(--paper);width:100%}
+.f input:focus,.f select:focus,.f textarea:focus{outline:0;border-color:var(--or);background:#fff}
+.f textarea{min-height:84px;resize:vertical}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.slots button{border:1.5px solid var(--line);border-radius:10px;padding:8px 4px;font-size:13.5px;line-height:1.35;background:#fff;transition:.2s}
+.slots button b{display:block;font-family:"Bai Jamjuree",sans-serif;font-size:15px}
+.slots button.on{border-color:var(--or);background:var(--or2)}
+.slots button:disabled{opacity:.4;cursor:not-allowed;text-decoration:line-through}
+.times{display:flex;gap:8px;flex-wrap:wrap}
+.times button{border:1.5px solid var(--line);border-radius:30px;padding:6px 14px;font-size:14px;background:#fff}
+.times button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.err{color:#B23A23;font-size:14px;margin-top:10px;display:none}
+form .btn{width:100%;margin-top:18px;padding:14px}
+.sent{display:none;padding:38px}
+.sent.on{display:block;animation:fd .45s var(--ease)}
+.sent h3{font-size:26px;font-weight:700;display:flex;gap:10px;align-items:center}
+.sent h3 svg{width:30px;height:30px;color:var(--ok)}
+.sent>p{color:var(--muted);margin:8px 0 18px}
+.lw{background:#DCE6EF;border-radius:16px;padding:16px}
+.lw .lh{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;margin-bottom:10px}
+.lw .lh i{width:24px;height:24px;border-radius:7px;background:#06C755;display:grid;place-items:center}
+.lw .lh svg{width:15px;height:15px;color:#fff}
+.lw .msg{background:#fff;border-radius:4px 14px 14px 14px;padding:12px 14px;font-size:14px;white-space:pre-line;line-height:1.6}
+.lw small{display:block;font-size:12px;color:var(--muted);margin-top:8px}
+
+footer{background:#0B0C0F;color:#A9ADB7;padding:56px 0 28px;font-size:14.5px}
+.fgrid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:30px}
+footer .logo b{color:#fff}
+footer h5{color:#fff;font-family:"Bai Jamjuree",sans-serif;font-weight:600;font-size:15.5px;margin-bottom:12px}
+footer ul{list-style:none;display:grid;gap:7px}
+footer a:hover{color:#fff}
+.fb{margin-top:40px;padding-top:20px;border-top:1px solid #23262E;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px}
+
+.up{opacity:0;transform:translateY(20px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.up.in{opacity:1;transform:none}
+
+@media (max-width:1080px){
+  .menu,.nr .btn.g{display:none}
+  .burger{display:grid}
+  .hero .wrap{grid-template-columns:1fr}
+  .tl{grid-template-columns:repeat(3,1fr);row-gap:40px}
+  .tl::before{display:none}
+  .why{grid-template-columns:1fr 1fr}
+  .cfg{grid-template-columns:1fr}
+  .est{position:static}
+}
+@media (max-width:860px){
+  .wrap{padding:0 20px}
+  .sec{padding:72px 0}
+  .hero{padding:44px 0 30px}
+  .sizes{grid-template-columns:1fr}
+  .sz{border-left:0;border-top:1px solid var(--line)}
+  .sz:first-child{border-top:0}
+  .mgrid{grid-template-columns:1fr 1fr}
+  .photo2,.case.on,.faq,.book{grid-template-columns:1fr}
+  .case .ph{min-height:260px}
+  .case .tx{padding:26px 22px}
+  .bl{padding:30px 24px}
+  form,.sent{padding:28px 22px}
+  .fgrid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:560px){
+  .nr .btn.p{display:none}
+  .logo b{font-size:18px}
+  .hero h1{font-size:33px}
+  .hero{padding-top:44px}
+  .hero .app{margin-top:36px}
+  .proof{display:grid;grid-template-columns:repeat(3,1fr);width:100%}
+  .proof div{padding:0 6px;font-size:12.5px}
+  .proof b{font-size:19px}
+  .abody{grid-template-columns:minmax(0,1fr)}
+  .side{min-width:0}
+  .app{max-width:100%}
+  .side{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line);scrollbar-width:none}
+  .side button{flex:none}
+  .main{padding:14px}
+  .kpi b{font-size:16px}
+  .tbl div{grid-template-columns:1.3fr 1fr .9fr;font-size:12px;padding:7px 10px}
+  .mgrid{grid-template-columns:1fr 1fr;gap:8px}
+  .mod{padding:12px}
+  .mod small{display:none}
+  .mod b{font-size:15px;line-height:1.35}
+  .mod .ic{width:32px;height:32px;margin-bottom:8px}
+  .tl{grid-template-columns:1fr 1fr;column-gap:14px}
+  .why{grid-template-columns:1fr}
+  .res{grid-template-columns:1fr 1fr 1fr;gap:6px}
+  .res b{font-size:21px}
+  .res div{padding:10px}
+  .fg{grid-template-columns:1fr}
+  .slots{grid-template-columns:repeat(2,1fr)}
+  .lrow{gap:12px 26px;font-size:15px}
+  .fgrid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="demo">เว็บไซต์ตัวอย่างโดย <b>ทีม SBL</b> · ข้อมูลสมมติ</div>
+
+<header>
+  <div class="wrap nav">
+    <a href="#top" class="logo" aria-label="ทวีคูณ ซิสเต็มส์">
+      <svg viewBox="0 0 34 34" fill="none"><rect width="34" height="34" rx="9" fill="#16181D"/><rect x="8" y="8" width="8" height="8" rx="2" fill="#2F5BEA"/><rect x="18" y="8" width="8" height="8" rx="2" fill="#fff"/><rect x="8" y="18" width="8" height="8" rx="2" fill="#fff"/><rect x="18" y="18" width="8" height="8" rx="2" fill="#fff" opacity=".45"/></svg>
+      <b>ทวีคูณ ซิสเต็มส์<span>.</span></b>
+    </a>
+    <nav class="menu">
+      <a href="#modules">โมดูล</a>
+      <a href="#pricing">ราคา</a>
+      <a href="#process">ขั้นตอนติดตั้ง</a>
+      <a href="#cases">ผลงาน</a>
+      <a href="#faq">คำถาม</a>
+    </nav>
+    <div class="nr">
+      <a href="#book" class="btn g">ติดต่อฝ่ายขาย</a>
+      <a href="#book" class="btn p">ขอเดโมฟรี</a>
+      <button class="burger" aria-label="เมนู" onclick="drw(true)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<div class="drawer" id="drawer" onclick="if(event.target===this)drw(false)">
+  <aside>
+    <button class="x" onclick="drw(false)" aria-label="ปิด">×</button>
+    <a href="#modules" onclick="drw(false)">โมดูล</a>
+    <a href="#pricing" onclick="drw(false)">ราคาและแพ็กเกจ</a>
+    <a href="#process" onclick="drw(false)">ขั้นตอนติดตั้ง</a>
+    <a href="#cases" onclick="drw(false)">ผลงาน</a>
+    <a href="#faq" onclick="drw(false)">คำถามที่พบบ่อย</a>
+    <a href="#book" class="btn p" onclick="drw(false)">ขอเดโมฟรี 45 นาที</a>
+  </aside>
+</div>
+
+<main id="top">
+<section class="hero">
+  <div class="glow"></div>
+  <div class="wrap">
+    <div class="up hc">
+      <span class="tag"><b>ใหม่</b>รองรับ e-Tax Invoice ตามกรมสรรพากร ปี 2570</span>
+      <h1>เลิกกรอก Excel ซ้ำ<br>ให้ <em style="white-space:nowrap">บัญชี สต็อก ขาย</em> <span style="white-space:nowrap">อยู่ในระบบเดียว</span></h1>
+      <p class="lead">ทีมวางระบบ ERP สำหรับ SME ไทย ติดตั้ง ย้ายข้อมูล อบรมพนักงาน และดูแลหลังใช้งานจริง ใช้งานได้ภายใน 6–10 สัปดาห์</p>
+      <div class="hbtn">
+        <a href="#book" class="btn p">จองเดโมกับที่ปรึกษา<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a href="#pricing" class="btn g">คำนวณราคาติดตั้ง</a>
+      </div>
+      <div class="proof">
+        <div><b>186</b>บริษัทที่ใช้ระบบอยู่</div>
+        <div><b>8 สัปดาห์</b>เวลาติดตั้งเฉลี่ย</div>
+        <div><b>98%</b>ต่อสัญญาดูแลปีที่ 2</div>
+      </div>
+    </div>
+    <div class="app up" aria-label="ตัวอย่างหน้าจอระบบ">
+      <div class="abar"><i></i><i></i><i></i><span id="aurl">app.taweekoon-demo.co.th / บัญชี</span></div>
+      <div class="abody">
+        <div class="side" id="side">
+          <button class="on" data-m="acc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M8 15h2M12 15h4"/></svg>บัญชี</button>
+          <button data-m="sale"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19V5M4 19h16M8 15l3-4 3 2 5-6"/></svg>ขาย</button>
+          <button data-m="stock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>สต็อก</button>
+          <button data-m="buy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/><path d="M3 4h2l2.5 12h11L21 7H6.5"/></svg>จัดซื้อ</button>
+          <button data-m="hr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.3-5.5 6.5-5.5s5.7 2 6.5 5.5M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5c2 .6 3.2 2.5 3.5 5.5"/></svg>บุคคล</button>
+        </div>
+        <div class="main" id="amain"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="logos">
+  <div class="wrap">
+    <p>บริษัทที่วางระบบกับเรา (ชื่อสมมติ)</p>
+    <div class="lrow"><span>BAAN KHAO</span><span>SIAM STEEL MART</span><span>NUANNAM FOODS</span><span>KORAT PARTS</span><span>PIMPA CLINIC</span><span>HUAHIN SUPPLY</span></div>
+  </div>
+</div>
+
+<section class="sec" id="modules">
+  <div class="wrap">
+    <div class="hd up">
+      <div><span class="k">// เลือกตามขนาดธุรกิจ</span><h2>เริ่มเล็กได้ แล้วค่อยเพิ่มโมดูลตามที่โต</h2></div>
+      <p>ไม่ต้องซื้อทั้งระบบตั้งแต่วันแรก ร้านเล็กเริ่มจากบัญชีกับขาย บริษัทที่มีคลังสินค้าค่อยเพิ่มสต็อกและจัดซื้อทีหลัง ข้อมูลเดิมไม่หาย</p>
+    </div>
+    <div class="sizes up">
+      <div class="sz"><span class="n">01 / STARTER</span><h3>ร้านค้าและธุรกิจเจ้าของคนเดียว</h3><p class="who">พนักงานไม่เกิน 10 คน · 1 สาขา</p><div class="mods"><span>บัญชี</span><span>ขาย</span><span>ใบกำกับภาษี</span></div><div class="pr"><div><b>39,000</b><small>ค่าติดตั้งเริ่มต้น</small></div><span>ใช้งานได้ใน<br>4 สัปดาห์</span></div></div>
+      <div class="sz feat"><span class="n">02 / GROWTH</span><h3>SME ที่มีคลังสินค้า <span class="ribbon">เลือกมากสุด</span></h3><p class="who">10–80 คน · ไม่เกิน 5 สาขา</p><div class="mods"><span>บัญชี</span><span>ขาย</span><span>สต็อก</span><span>จัดซื้อ</span><span>POS</span></div><div class="pr"><div><b>129,000</b><small>ค่าติดตั้งเริ่มต้น</small></div><span>ใช้งานได้ใน<br>8 สัปดาห์</span></div></div>
+      <div class="sz"><span class="n">03 / SCALE</span><h3>บริษัทหลายสาขา หลายบริษัทในเครือ</h3><p class="who">80–300 คน · รวมงบหลายนิติบุคคล</p><div class="mods"><span>ทุกโมดูล</span><span>รวมงบ</span><span>อนุมัติหลายขั้น</span><span>API</span></div><div class="pr"><div><b>ประเมินราคา</b><small>หลังวิเคราะห์ระบบเดิม</small></div><span>ใช้งานได้ใน<br>12–16 สัปดาห์</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec dark" id="pricing">
+  <div class="wrap">
+    <div class="hd up">
+      <div><span class="k">// คำนวณราคา</span><h2>เลือกโมดูลที่ต้องใช้ ดูราคาและระยะเวลาทันที</h2></div>
+      <p>ราคารวมวิเคราะห์ระบบ ตั้งค่า ย้ายข้อมูลจาก Excel หรือโปรแกรมเดิม และอบรมพนักงาน ค่าใช้งานรายเดือนคิดตามจำนวนผู้ใช้</p>
+    </div>
+    <div class="cfg">
+      <div class="mgrid up" id="mgrid"></div>
+      <aside class="est up">
+        <h4>ค่าติดตั้งโดยประมาณ</h4>
+        <div class="big" id="eSet">0 ฿</div>
+        <div class="sub" id="eMods">–</div>
+        <hr>
+        <div class="erow"><span>จำนวนผู้ใช้งาน</span></div>
+        <div class="users"><input type="range" id="eU" min="3" max="80" value="12" aria-label="จำนวนผู้ใช้"><output id="eUo">12 คน</output></div>
+        <div class="erow" style="margin-top:8px"><span>ค่าใช้งานรายเดือน</span><b id="eMon">0 ฿</b></div>
+        <hr>
+        <div class="erow"><span>ระยะเวลาติดตั้ง</span><b id="eWk">0 สัปดาห์</b></div>
+        <div class="bar"><i id="eBar"></i></div>
+        <div class="erow"><span>เริ่มใช้งานจริงได้ประมาณ</span><b id="eGo">–</b></div>
+        <a href="#book" class="btn p" id="eUse">ส่งชุดโมดูลนี้ให้ที่ปรึกษา</a>
+        <p class="fine">ราคาไม่รวม VAT · ค่ารายเดือนรวมเซิร์ฟเวอร์ สำรองข้อมูลทุกวัน และอัปเดตแบบภาษีตามกฎหมาย</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="process">
+  <div class="wrap">
+    <div class="hd up">
+      <div><span class="k">// ขั้นตอนติดตั้ง</span><h2>6 ขั้น จากคุยครั้งแรกถึงวันใช้งานจริง</h2></div>
+      <p>มีผู้จัดการโครงการ 1 คนดูแลตลอด ทุกขั้นมีเอกสารให้ลูกค้าเซ็นรับก่อนไปขั้นถัดไป</p>
+    </div>
+    <div class="tl" id="tl">
+      <div class="ts up"><span class="dot">01</span><span class="wk">สัปดาห์ 1</span><h4>วิเคราะห์งานจริง</h4><p>นั่งดูการทำงานของแต่ละแผนก เก็บแบบฟอร์มและไฟล์ Excel ที่ใช้อยู่</p></div>
+      <div class="ts up"><span class="dot">02</span><span class="wk">สัปดาห์ 2–3</span><h4>ออกแบบและตั้งค่า</h4><p>ผังบัญชี รหัสสินค้า สิทธิ์ผู้ใช้ ขั้นตอนอนุมัติ</p></div>
+      <div class="ts up"><span class="dot">03</span><span class="wk">สัปดาห์ 4–5</span><h4>ย้ายข้อมูล</h4><p>ลูกค้า ผู้ขาย สินค้า ยอดยกมา ตรวจกับงบล่าสุดให้ตรงทุกบาท</p></div>
+      <div class="ts up"><span class="dot">04</span><span class="wk">สัปดาห์ 6</span><h4>อบรมทีละแผนก</h4><p>อบรมที่บริษัทลูกค้า พร้อมคู่มือภาษาไทยและคลิปสั้นแต่ละงาน</p></div>
+      <div class="ts up"><span class="dot">05</span><span class="wk">สัปดาห์ 7</span><h4>ใช้คู่ขนาน</h4><p>ใช้ระบบใหม่คู่กับวิธีเดิม 2 สัปดาห์ เทียบตัวเลขทุกวัน</p></div>
+      <div class="ts up"><span class="dot">06</span><span class="wk">สัปดาห์ 8+</span><h4>ใช้งานจริงและดูแล</h4><p>ทีมซัพพอร์ตตอบใน 2 ชั่วโมงทำการ ปิดงบเดือนแรกไปด้วยกัน</p></div>
+    </div>
+    <div class="photo2">
+      <figure class="up">
+        <!-- pexels 32258108 -->
+        <img src="img/train.jpg" alt="ที่ปรึกษากำลังอบรมพนักงานลูกค้าใช้ระบบ" loading="lazy">
+        <figcaption><b>อบรมที่บริษัทลูกค้า</b>ฝ่ายบัญชี 6 คน · 2 วัน · ลูกค้ากลุ่มค้าส่งวัสดุ</figcaption>
+      </figure>
+      <div class="qbox up">
+        <p>"ก่อนหน้านี้ปิดงบเดือนละ 12 วัน ตอนนี้เหลือ 3 วัน เพราะยอดขายและสต็อกไหลเข้าบัญชีเอง ไม่ต้องให้ใครพิมพ์ซ้ำ"</p>
+        <div class="who"><span class="av">ปู</span><div><b>คุณปู</b><span>ผู้จัดการฝ่ายบัญชี ธุรกิจค้าส่งวัสดุก่อสร้าง</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec sand" id="cases">
+  <div class="wrap">
+    <div class="hd up">
+      <div><span class="k">// ผลงาน</span><h2>ตัวเลขหลังใช้ระบบ 6 เดือน</h2></div>
+      <p>ตัวอย่างจากลูกค้า 3 กลุ่มที่เราวางระบบให้บ่อยที่สุด (ชื่อบริษัทสมมติ)</p>
+    </div>
+    <div class="ctab up" id="ctab"><button class="on" data-c="0">ค้าส่ง-คลังสินค้า</button><button data-c="1">ร้านอาหารหลายสาขา</button><button data-c="2">บริษัทบริการ</button></div>
+    <div class="case on">
+      <div class="ph">
+        <!-- pexels 4481256 -->
+        <img src="img/stock.jpg" alt="พนักงานตรวจสต็อกในคลังสินค้า" loading="lazy">
+      </div>
+      <div class="tx"><span class="ind">ค้าส่งวัสดุก่อสร้าง · 64 คน · 2 คลัง</span><h3>สยามสตีลมาร์ท</h3><p>เดิมใช้ Excel นับสต็อกกับโปรแกรมบัญชีแยกกัน ยอดไม่ตรงทุกสิ้นเดือน หลังวางระบบ ใบส่งของ ตัดสต็อก และลงบัญชีเกิดพร้อมกันทุกครั้งที่ขาย</p>
+        <div class="res"><div><b>3 วัน</b><span>ปิดงบรายเดือน (เดิม 12 วัน)</span></div><div><b>−41%</b><span>สินค้าค้างสต็อกเกิน 90 วัน</span></div><div><b>0.3%</b><span>ผลต่างนับสต็อกจริง</span></div></div>
+        <div class="used"><span>บัญชี</span><span>ขาย</span><span>สต็อก</span><span>จัดซื้อ</span><span>บาร์โค้ด</span></div>
+      </div>
+    </div>
+    <div class="case">
+      <div class="ph art">
+        <div class="pos" aria-label="ตัวอย่างรายงานยอดขายรายสาขา">
+          <h5>ยอดขายวันนี้ <small>อัปเดต 21:40</small></h5>
+          <div class="ln"><span>ข้าวมันไก่ (ธรรมดา)</span><b>214</b></div>
+          <div class="ln"><span>ข้าวมันไก่ทอด</span><b>168</b></div>
+          <div class="ln"><span>เกาเหลาเลือดไก่</span><b>92</b></div>
+          <div class="ln"><span>น้ำเก๊กฮวย</span><b>301</b></div>
+          <div class="tot"><span>รวม 6 สาขา</span><span>148,320 ฿</span></div>
+          <div class="br"><span>บางนา<b>31,240</b></span><span>อารีย์<b>28,900</b></span><span>สีลม<b>26,410</b></span></div>
+        </div>
+      </div>
+      <div class="tx"><span class="ind">ร้านอาหาร · 6 สาขา · 85 คน</span><h3>ข้าวมันไก่นวลน้ำ</h3><p>เจ้าของต้องรอผู้จัดการแต่ละสาขาส่งยอดทาง LINE ทุกคืน หลังติดตั้ง POS เชื่อมกับบัญชีและสต็อกวัตถุดิบ เห็นยอดขายและต้นทุนทุกสาขาจากมือถือ</p>
+        <div class="res"><div><b>−6%</b><span>ต้นทุนวัตถุดิบต่อจาน</span></div><div><b>Real-time</b><span>ยอดขาย 6 สาขา</span></div><div><b>2 ชม.</b><span>ทำเงินเดือนพนักงาน (เดิม 2 วัน)</span></div></div>
+        <div class="used"><span>POS</span><span>บัญชี</span><span>สต็อกวัตถุดิบ</span><span>บุคคล</span></div>
+      </div>
+    </div>
+    <div class="case">
+      <div class="ph">
+        <!-- pexels 8547289 -->
+        <img src="img/team.jpg" alt="ทีมงานบริษัทบริการทำงานกับระบบบนแล็ปท็อป" loading="lazy">
+      </div>
+      <div class="tx"><span class="ind">คลินิกความงาม · 3 สาขา · 40 คน</span><h3>พิมพาคลินิก</h3><p>คอร์สที่ลูกค้าซื้อล่วงหน้ากับการรับรู้รายได้ไม่ตรงกัน ทำให้ภาษีผิด หลังวางระบบ คอร์ส นัดหมาย และรายได้ถูกบันทึกตามการใช้บริการจริง</p>
+        <div class="res"><div><b>100%</b><span>ใบกำกับภาษีออกอัตโนมัติ</span></div><div><b>−18 ชม.</b><span>งานเอกสารต่อสัปดาห์</span></div><div><b>1 จอ</b><span>ดูคอร์สคงเหลือทุกสาขา</span></div></div>
+        <div class="used"><span>บัญชี</span><span>ขาย</span><span>CRM</span><span>นัดหมาย</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec dark">
+  <div class="wrap">
+    <div class="hd up"><div><span class="k">// ทำไมต้องเรา</span><h2>ทีมที่เข้าใจทั้งบัญชีไทยและระบบ</h2></div><p>ทีม 28 คน ครึ่งหนึ่งเป็นนักบัญชีที่เขียนโปรแกรมได้ อีกครึ่งเป็นนักพัฒนาที่ผ่านงานปิดงบมาแล้ว</p></div>
+    <div class="why">
+      <div class="wy up"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg><h4>ภาษีไทยครบ</h4><p>ภ.พ.30, ภ.ง.ด.3/53, e-Tax Invoice, รายงานภาษีซื้อ-ขายตามแบบกรมสรรพากร</p></div>
+      <div class="wy up"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="9"/></svg><h4>ราคาบอกก่อนเริ่ม</h4><p>ค่าติดตั้งแบบเหมา งานเพิ่มนอกขอบเขตแจ้งราคาก่อนทุกครั้ง</p></div>
+      <div class="wy up"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 10h8M8 13h5"/></svg><h4>ซัพพอร์ตภาษาไทย</h4><p>โทร LINE หรือรีโมตเข้าเครื่อง จ.–ส. 08:00–20:00 ตอบใน 2 ชั่วโมง</p></div>
+      <div class="wy up"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3z"/></svg><h4>ข้อมูลเป็นของคุณ</h4><p>Export ได้ทุกเมื่อ เลิกใช้ก็ได้ไฟล์ครบ ไม่มีค่าปรับ</p></div>
+    </div>
+    <div class="cert up">
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5 9-10"/></svg>ผู้ให้บริการ e-Tax Invoice ที่ขึ้นทะเบียน</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5 9-10"/></svg>ISO/IEC 27001 (ระบบความปลอดภัยข้อมูล)</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5 9-10"/></svg>เซิร์ฟเวอร์ในประเทศไทย ตาม PDPA</span>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="faq">
+  <div class="wrap faq">
+    <div class="up"><span class="k">// คำถามที่พบบ่อย</span><h2>ก่อนตัดสินใจเปลี่ยนระบบ</h2><p>ไม่เจอคำถามของคุณ ทักฝ่ายขายได้ที่ 08x-xxx-xxxx</p></div>
+    <div class="qa up">
+      <details open><summary>ใช้โปรแกรมบัญชีตัวอื่นอยู่ ย้ายข้อมูลมาได้ไหม<i>+</i></summary><p>ได้ เราย้ายจากโปรแกรมบัญชีที่นิยมในไทยและจาก Excel มาแล้วกว่า 150 ราย ย้ายผังบัญชี ลูกหนี้ เจ้าหนี้ สินค้า และยอดยกมา ตรวจกับงบล่าสุดให้ตรงก่อนใช้งาน</p></details>
+      <details><summary>ต้องซื้อเครื่องเซิร์ฟเวอร์เองไหม<i>+</i></summary><p>ไม่ต้อง ระบบอยู่บนคลาวด์ในประเทศไทย เข้าผ่านเบราว์เซอร์หรือมือถือ ค่ารายเดือนรวมเซิร์ฟเวอร์และสำรองข้อมูลแล้ว</p></details>
+      <details><summary>พนักงานไม่ถนัดคอมพิวเตอร์ จะใช้ได้ไหม<i>+</i></summary><p>หน้าจอเป็นภาษาไทยทั้งหมด เราอบรมทีละแผนกตามงานที่ทำจริง มีคลิปสั้น 2–3 นาทีต่องาน และช่วงใช้คู่ขนาน 2 สัปดาห์ให้ลองก่อน</p></details>
+      <details><summary>ถ้าธุรกิจมีขั้นตอนเฉพาะ ปรับระบบได้ไหม<i>+</i></summary><p>ปรับได้ เช่น ขั้นตอนอนุมัติ แบบฟอร์มใบเสนอราคา รายงานเฉพาะ งานปรับแต่งคิดเป็นวันทำงาน 6,500 บาท/วัน แจ้งจำนวนวันก่อนเริ่ม</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="book" style="padding-top:20px">
+  <div class="wrap">
+    <div class="book up">
+      <div class="bl">
+        <h2>จองเดโม 45 นาที ฟรี</h2>
+        <p>ที่ปรึกษาจะเปิดระบบจริงให้ดู โดยใช้ตัวอย่างข้อมูลที่ใกล้กับธุรกิจของคุณ</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5 9-10"/></svg>ดูงานจริงตั้งแต่ขาย ตัดสต็อก จนลงบัญชี</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5 9-10"/></svg>ได้ใบเสนอราคาเบื้องต้นหลังเดโม 1 วัน</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5 9-10"/></svg>เลือกได้ทั้งออนไลน์หรือที่บริษัทคุณ (กทม.-ปริมณฑล)</li>
+        </ul>
+        <div class="contact"><span>ฝ่ายขาย จ.–ศ. 09:00–18:00</span><b>08x-xxx-xxxx</b><span>LINE @taweekoon-demo</span></div>
+      </div>
+      <div>
+        <form id="bf" novalidate>
+          <div class="fg">
+            <div class="f"><label for="bn">ชื่อ-นามสกุล *</label><input id="bn" placeholder="เช่น วิภา ศรีสุข"></div>
+            <div class="f"><label for="bp">เบอร์โทร *</label><input id="bp" inputmode="tel" placeholder="08x-xxx-xxxx"></div>
+            <div class="f"><label for="bc">บริษัท *</label><input id="bc" placeholder="ชื่อบริษัท"></div>
+            <div class="f"><label for="bs">จำนวนพนักงาน</label><select id="bs"><option>1–10 คน</option><option selected>11–50 คน</option><option>51–150 คน</option><option>มากกว่า 150 คน</option></select></div>
+            <div class="f full"><label>เลือกวันเดโม *</label><div class="slots" id="slots"></div></div>
+            <div class="f full"><label>ช่วงเวลา</label><div class="times" id="times"><button type="button" class="on">10:00</button><button type="button">13:30</button><button type="button">15:30</button><button type="button">ออนไลน์ 19:00</button></div></div>
+            <div class="f full"><label for="bm">ตอนนี้ใช้อะไรอยู่ / อยากแก้ปัญหาอะไร</label><textarea id="bm" placeholder="เช่น ใช้ Excel คุมสต็อก 2 คลัง ยอดไม่ตรงกับบัญชีทุกเดือน"></textarea></div>
+          </div>
+          <p class="err" id="be">กรุณากรอกชื่อ เบอร์โทร บริษัท และเลือกวันเดโม</p>
+          <button type="submit" class="btn p">ยืนยันจองเดโม</button>
+        </form>
+        <div class="sent" id="bsent">
+          <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9.5"/><path d="m7.5 12.5 3 3 6-6.5"/></svg>ส่งแล้ว (ตัวอย่าง)</h3>
+          <p>ในเว็บจริง ฝ่ายขายจะได้รับข้อความนี้ทาง LINE ทันที และส่งลิงก์นัดหมายให้คุณทางอีเมล</p>
+          <div class="lw"><div class="lh"><i><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5s5.9-3.5 8-6c1.5-1.6 2-3.2 2-4.9C22 6.6 17.5 3 12 3z"/></svg></i>LINE OA · ทีมขาย ทวีคูณ</div><div class="msg" id="bmsg"></div><small>ข้อความตัวอย่างที่บริษัทจะได้รับ</small></div>
+          <button class="btn g" style="margin-top:16px" onclick="bReset()">จองใหม่</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div><a href="#top" class="logo"><svg viewBox="0 0 34 34" fill="none"><rect width="34" height="34" rx="9" fill="#23262E"/><rect x="8" y="8" width="8" height="8" rx="2" fill="#2F5BEA"/><rect x="18" y="8" width="8" height="8" rx="2" fill="#fff"/><rect x="8" y="18" width="8" height="8" rx="2" fill="#fff"/><rect x="18" y="18" width="8" height="8" rx="2" fill="#fff" opacity=".45"/></svg><b>ทวีคูณ ซิสเต็มส์<span>.</span></b></a><p style="margin-top:14px;max-width:320px">บริษัท ทวีคูณ ซิสเต็มส์ จำกัด · วางระบบ ERP และบัญชีสำหรับ SME ตั้งแต่ปี 2559</p></div>
+      <div><h5>โมดูล</h5><ul><li><a href="#pricing">บัญชีและภาษี</a></li><li><a href="#pricing">ขายและ POS</a></li><li><a href="#pricing">สต็อกและจัดซื้อ</a></li><li><a href="#pricing">บุคคลและเงินเดือน</a></li></ul></div>
+      <div><h5>บริษัท</h5><ul><li><a href="#process">ขั้นตอนติดตั้ง</a></li><li><a href="#cases">ผลงาน</a></li><li><a href="#faq">คำถามที่พบบ่อย</a></li></ul></div>
+      <div><h5>ติดต่อ</h5><ul><li>08x-xxx-xxxx</li><li>LINE @taweekoon-demo</li><li>sales@taweekoon-demo.co.th</li></ul></div>
+    </div>
+    <div class="fb"><span>© 2570 บริษัท ทวีคูณ ซิสเต็มส์ จำกัด</span><span>นโยบายความเป็นส่วนตัว · ข้อตกลงการใช้บริการ</span></div>
+  </div>
+</footer>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const fmt=n=>n.toLocaleString('en-US');
+function drw(o){$('#drawer').classList.toggle('open',o)}
+
+/* app mock */
+const screens={
+ acc:{t:'ภาพรวมบัญชี · ม.ค. 2570',s:'ปิดงบล่าสุด 3 ก.พ.',k:[['รายได้','2.84 ล้าน','+12%'],['ค่าใช้จ่าย','1.97 ล้าน','+4%'],['ภาษีขายรอยื่น','58,420','15 ก.พ.']],c:[40,52,48,61,58,66,72,69,80,76,88,94],h:['เอกสาร','ยอด (฿)','สถานะ'],r:[['ใบกำกับ INV-2570-0184','42,800','ok','ลงบัญชีแล้ว'],['ค่าเช่าคลัง ม.ค.','35,000','w','รออนุมัติ'],['ภ.ง.ด.53 ม.ค.','6,214','r','ครบกำหนด 7 ก.พ.']]},
+ sale:{t:'ยอดขาย · 7 วันล่าสุด',s:'รวมทุกช่องทาง',k:[['ยอดขาย','684,200','+9%'],['ใบเสนอราคา','37 ใบ','+5'],['ค้างชำระ','122,500','dn·8 ราย']],c:[55,62,48,70,66,90,74],h:['ลูกค้า','ยอด (฿)','สถานะ'],r:[['บจก. ร่มไม้ก่อสร้าง','86,400','ok','ส่งของแล้ว'],['หจก. ทองดีวัสดุ','24,150','w','รอชำระ'],['คุณสมพร (หน้าร้าน)','3,280','ok','ชำระแล้ว']]},
+ stock:{t:'สต็อกสินค้า · คลังบางนา',s:'นับล่าสุด 31 ม.ค.',k:[['มูลค่าคงคลัง','4.1 ล้าน','−3%'],['สินค้าใกล้หมด','14 รายการ','dn·สั่งเพิ่ม'],['ค้างเกิน 90 วัน','6.2%','−1.8%']],c:[80,74,70,66,72,68,60,58,64,62],h:['สินค้า','คงเหลือ','สถานะ'],r:[['ปูนซีเมนต์ 50 กก.','420 ถุง','ok','ปกติ'],['เหล็กเส้น 12 มม.','38 เส้น','r','ต่ำกว่าจุดสั่ง'],['สีรองพื้น 5 แกลลอน','64 ถัง','w','ค้าง 72 วัน']]},
+ buy:{t:'จัดซื้อ · รออนุมัติ',s:'อนุมัติ 2 ขั้น',k:[['PO เดือนนี้','1.32 ล้าน','+6%'],['รออนุมัติ','5 ใบ','dn·เร่ง 2'],['ส่งของช้า','2 ผู้ขาย','']],c:[30,44,38,52,47,40,58,61],h:['ใบสั่งซื้อ','ยอด (฿)','สถานะ'],r:[['PO-0412 เหล็กเส้น','148,000','w','รอ ผจก.'],['PO-0411 ถุงปูน','96,500','ok','อนุมัติแล้ว'],['PO-0409 สีทาภายนอก','41,200','ok','รับของแล้ว']]},
+ hr:{t:'บุคคล · เงินเดือน ม.ค. 2570',s:'64 คน · จ่าย 31 ม.ค.',k:[['เงินเดือนรวม','1.06 ล้าน','+2%'],['OT','48,300','−11%'],['ลางาน','23 วัน','']],c:[60,62,61,63,62,64,66,65,67,66,68,70],h:['รายการ','จำนวน','สถานะ'],r:[['สลิปเงินเดือน','64 ใบ','ok','ส่งอีเมลแล้ว'],['ประกันสังคม สปส.1-10','64 คน','w','ยื่นภายใน 15 ก.พ.'],['ภ.ง.ด.1 ม.ค.','18,920','w','ยื่นภายใน 7 ก.พ.']]}
+};
+const mName={acc:'บัญชี',sale:'ขาย',stock:'สต็อก',buy:'จัดซื้อ',hr:'บุคคล'};
+function showApp(m){
+  const d=screens[m],mx=Math.max(...d.c);
+  $('#aurl').textContent='app.taweekoon-demo.co.th / '+mName[m];
+  $('#amain').innerHTML=`<div class="fade" style="display:flex;flex-direction:column;gap:14px">
+  <div class="mh"><h4>${d.t}</h4><small>${d.s}</small></div>
+  <div class="kpis">${d.k.map(([a,b,c])=>`<div class="kpi"><span>${a}</span><b>${b}</b>${c?`<em class="${c.startsWith('dn')?'dn':''}">${c.replace('dn·','')}</em>`:''}</div>`).join('')}</div>
+  <div class="chart">${d.c.map((v,i)=>`<i class="${i===d.c.length-1?'hi':''}" style="height:${Math.round(v/mx*100)}%"></i>`).join('')}</div>
+  <div class="tbl"><div><span>${d.h[0]}</span><span>${d.h[1]}</span><span>${d.h[2]}</span></div>${d.r.map(r=>`<div><span>${r[0]}</span><span>${r[1]}</span><span class="st ${r[2]}">${r[3]}</span></div>`).join('')}</div></div>`;
+}
+let auto=true,ai=0;const order=Object.keys(screens);
+$$('#side button').forEach(b=>b.onclick=()=>{auto=false;$$('#side button').forEach(x=>x.classList.toggle('on',x===b));showApp(b.dataset.m)});
+showApp('acc');
+setInterval(()=>{if(!auto||document.hidden)return;ai=(ai+1)%order.length;$$('#side button').forEach((x,i)=>x.classList.toggle('on',i===ai));showApp(order[ai])},4200);
+
+/* configurator */
+const mods=[
+ {id:'acc',n:'บัญชีและภาษี',d:'ผังบัญชี ภ.พ.30 ภ.ง.ด. งบการเงิน',p:39000,w:3,u:290,lock:1,ic:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M8 15h2M12 15h4"/>'},
+ {id:'sale',n:'ขายและใบเสนอราคา',d:'ใบเสนอราคา ใบกำกับ e-Tax ติดตามหนี้',p:22000,w:1,u:150,ic:'<path d="M4 19V5M4 19h16M8 15l3-4 3 2 5-6"/>'},
+ {id:'stock',n:'สต็อกและคลัง',d:'หลายคลัง ล็อต บาร์โค้ด นับสต็อก',p:38000,w:2,u:180,ic:'<path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/>'},
+ {id:'buy',n:'จัดซื้อ',d:'ใบขอซื้อ PO อนุมัติหลายขั้น',p:18000,w:1,u:120,ic:'<circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/><path d="M3 4h2l2.5 12h11L21 7H6.5"/>'},
+ {id:'pos',n:'POS หน้าร้าน',d:'ขายหน้าร้าน หลายสาขา เชื่อมสต็อก',p:26000,w:1,u:160,ic:'<rect x="4" y="3" width="16" height="12" rx="2"/><path d="M8 19h8M12 15v4"/>'},
+ {id:'hr',n:'บุคคลและเงินเดือน',d:'สลิป ประกันสังคม ลางาน OT',p:24000,w:1,u:90,ic:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.3-5.5 6.5-5.5s5.7 2 6.5 5.5M16 4.5a3.5 3.5 0 0 1 0 7"/>'},
+ {id:'crm',n:'CRM ลูกค้า',d:'ติดตามดีล นัดหมาย ประวัติลูกค้า',p:16000,w:1,u:90,ic:'<path d="M4 5h16v11H8l-4 4z"/><path d="M8 10h8M8 13h5"/>'},
+ {id:'proj',n:'โครงการและงานบริการ',d:'คิดต้นทุนรายโครงการ ใบแจ้งงวด',p:21000,w:1,u:110,ic:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 13h3M8 16h6"/>'},
+ {id:'web',n:'เว็บไซต์และร้านออนไลน์',d:'หน้าร้านออนไลน์ เชื่อมสต็อก',p:28000,w:2,u:0,ic:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/>'}
+];
+const on=new Set(['acc','sale','stock']);
+const ck='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><path d="M5 12l5 5 9-10"/></svg>';
+$('#mgrid').innerHTML=mods.map(m=>`<button class="mod${on.has(m.id)?' on':''}${m.lock?' lock':''}" data-id="${m.id}" aria-pressed="${on.has(m.id)}"><span class="ck">${ck}</span><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">${m.ic}</svg></span><b>${m.n}</b><small>${m.d}</small><span class="wk">${fmt(m.p)} ฿ · +${m.w} สัปดาห์${m.lock?' · ต้องมี':''}</span></button>`).join('');
+$$('.mod').forEach(b=>b.onclick=()=>{const id=b.dataset.id;if(mods.find(m=>m.id===id).lock)return;on.has(id)?on.delete(id):on.add(id);b.classList.toggle('on');b.setAttribute('aria-pressed',on.has(id));est()});
+const TM=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+let E={};
+function est(){
+  const sel=mods.filter(m=>on.has(m.id)),u=+$('#eU').value;
+  const setup=sel.reduce((a,m)=>a+m.p,0)+(u>30?15000:0);
+  const wk=Math.min(16,2+sel.reduce((a,m)=>a+m.w,0));
+  const per=sel.reduce((a,m)=>a+m.u,0);
+  const mon=Math.max(1900,Math.round(u*per*0.42/100)*100);
+  const go=new Date(2027,0,11);go.setDate(go.getDate()+wk*7);
+  $('#eSet').textContent=fmt(setup)+' ฿';
+  $('#eMods').textContent=sel.length+' โมดูล: '+sel.map(m=>m.n).join(', ');
+  $('#eUo').textContent=u+' คน';$('#eMon').textContent=fmt(mon)+' ฿/เดือน';
+  $('#eWk').textContent=wk+' สัปดาห์';$('#eBar').style.width=(wk/16*100)+'%';
+  $('#eGo').textContent=go.getDate()+' '+TM[go.getMonth()]+' 2570';
+  E={setup,wk,mon,u,mods:sel.map(m=>m.n)};
+}
+$('#eU').oninput=est;est();
+$('#eUse').onclick=()=>{$('#bm').value=`สนใจ ${E.mods.length} โมดูล: ${E.mods.join(', ')} · ผู้ใช้ ${E.u} คน · ประเมินค่าติดตั้ง ${fmt(E.setup)} บาท, รายเดือน ${fmt(E.mon)} บาท, ${E.wk} สัปดาห์`};
+
+/* timeline highlight */
+const tlio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){$$('.ts').forEach((t,i)=>setTimeout(()=>t.classList.add('on'),i*260));tlio.disconnect()}}),{threshold:.4});
+tlio.observe($('#tl'));
+
+/* cases */
+$$('#ctab button').forEach(b=>b.onclick=()=>{$$('#ctab button').forEach(x=>x.classList.toggle('on',x===b));$$('.case').forEach((c,i)=>c.classList.toggle('on',i==b.dataset.c))});
+
+/* booking */
+const days=['อา.','จ.','อ.','พ.','พฤ.','ศ.','ส.'];
+(function(){let d=new Date(2027,0,6),n=0,h='';while(n<8){if(d.getDay()!==0&&d.getDay()!==6){const full=n===2||n===5;h+=`<button type="button" ${full?'disabled title="เต็มแล้ว"':''} data-d="${days[d.getDay()]} ${d.getDate()} ${TM[d.getMonth()]} 2570"><b>${d.getDate()} ${TM[d.getMonth()]}</b>${days[d.getDay()]}${full?' · เต็ม':''}</button>`;n++}d.setDate(d.getDate()+1)}$('#slots').innerHTML=h})();
+let slot='',tm='10:00';
+$$('#slots button').forEach(b=>b.onclick=()=>{$$('#slots button').forEach(x=>x.classList.toggle('on',x===b));slot=b.dataset.d});
+$$('#times button').forEach(b=>b.onclick=()=>{$$('#times button').forEach(x=>x.classList.toggle('on',x===b));tm=b.textContent});
+$('#bf').onsubmit=e=>{
+  e.preventDefault();
+  const n=$('#bn').value.trim(),p=$('#bp').value.trim(),c=$('#bc').value.trim();
+  if(!n||!p||!c||!slot){$('#be').style.display='block';return}
+  $('#be').style.display='none';
+  $('#bmsg').textContent=`[จองเดโมใหม่ · เว็บไซต์]\n${n} · ${c} (${$('#bs').value})\nโทร: ${p}\nวันเดโม: ${slot} เวลา ${tm}\nโจทย์: ${$('#bm').value.trim()||'-'}\n→ มอบหมายที่ปรึกษา เตรียมข้อมูลตัวอย่างตามธุรกิจ`;
+  $('#bf').style.display='none';$('#bsent').classList.add('on');
+};
+function bReset(){$('#bf').reset();slot='';$$('#slots button').forEach(x=>x.classList.remove('on'));$('#bf').style.display='';$('#bsent').classList.remove('on')}
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
+$$('.up').forEach(e=>io.observe(e));
+addEventListener('keydown',e=>{if(e.key==='Escape')drw(false)});
+</script>
+</body>
+</html>

@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>สวนปรางค์ Garden Kitchen · ร้านอาหารในสวน แม่ริม & เขาใหญ่</title>
+<meta name="description" content="ร้านอาหารไทยในสวน 2 สาขา แม่ริม เชียงใหม่ และเขาใหญ่ โซนริมน้ำตก เรือนกระจก และศาลาโคมไฟ จองโต๊ะผ่าน LINE">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Mitr:wght@400;500&family=Noto+Sans+Thai+Looped:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--moss:#23412E;--deep:#18301F;--leaf:#5F8F4E;--sage:#E8EDDD;--cream:#FAF7EE;--terra:#C8623D;--ink:#1F2A22;--mute:#5E6B60;--line:#D7DDCB}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Noto Sans Thai Looped',sans-serif;color:var(--ink);background:var(--cream);line-height:1.7;font-size:16px;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.demo{position:relative;z-index:70;background:#101A13;color:#AFC0AE;font-size:13px;text-align:center;padding:6px 16px;height:32px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.demo b{color:#fff;font-weight:500}
+.wrap{max-width:1240px;margin:0 auto;padding:0 32px}
+h1,h2,h3{font-family:'Mitr',sans-serif;font-weight:500;line-height:1.25;color:var(--moss)}
+.en{font-family:'Fraunces',serif;font-style:italic;font-weight:400}
+.kick{display:inline-flex;align-items:center;gap:10px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--leaf);font-weight:600}
+.kick svg{width:18px;height:18px}
+.h2{font-size:clamp(30px,4vw,46px);margin:14px 0 16px}
+.lead{color:var(--mute);max-width:560px}
+.btn{display:inline-flex;align-items:center;gap:10px;height:50px;padding:0 26px;border-radius:999px;font-weight:600;font-size:15px;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn svg{width:18px;height:18px}
+.b1{background:var(--terra);color:#fff}.b1:hover{background:#B4532F}
+.b2{border:1.5px solid var(--moss);color:var(--moss)}.b2:hover{background:var(--moss);color:#fff}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s,transform .8s}
+.rv.in{opacity:1;transform:none}
+
+/* header */
+header{position:sticky;top:0;z-index:60;background:rgba(250,247,238,.92);backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .3s}
+header.solid{border-color:var(--line)}
+.hb{display:flex;align-items:center;justify-content:space-between;height:76px;gap:24px}
+.logo{display:flex;align-items:center;gap:12px}
+.logo svg{width:42px;height:42px;flex:none}
+.logo b{display:block;font-family:'Mitr';font-weight:500;font-size:21px;color:var(--moss);line-height:1.1}
+.logo small{display:block;font-family:'Fraunces';font-style:italic;font-size:14px;color:var(--leaf);line-height:1.2}
+nav{display:flex;gap:30px;font-size:15px}
+nav a{position:relative;padding:4px 0}
+nav a::after{content:'';position:absolute;left:0;right:100%;bottom:-2px;height:2px;background:var(--terra);transition:right .3s}
+nav a:hover::after{right:0}
+.hcta{display:flex;align-items:center;gap:14px}
+.hcta .btn{height:44px;padding:0 20px}
+.mb{display:none;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--moss);align-items:center;justify-content:center}
+.mb svg{width:20px;height:20px}
+.dr{position:fixed;inset:0;z-index:80;background:var(--moss);color:#fff;padding:28px;transform:translateX(100%);transition:transform .4s,visibility .4s;visibility:hidden;display:flex;flex-direction:column}
+.dr.open{transform:none;visibility:visible}
+.dr .dx{align-self:flex-end;width:44px;height:44px;border-radius:50%;border:1.5px solid rgba(255,255,255,.4);display:flex;align-items:center;justify-content:center}
+.dr .dx svg{width:20px}
+.dr a{font-family:'Mitr';font-size:28px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.14)}
+.dr .btn{margin-top:28px;justify-content:center;border-bottom:0;font-size:16px;font-family:'Noto Sans Thai Looped'}
+
+/* hero */
+.hero{position:relative;padding:54px 0 90px;overflow:hidden}
+.hg{display:grid;grid-template-columns:1.02fr 1fr;gap:56px;align-items:center}
+.hero h1{font-size:clamp(42px,5.6vw,76px);line-height:1.12;margin:18px 0 22px}
+.hero h1 em{font-style:normal;color:var(--terra)}
+.hero .lead{font-size:18px}
+.hbtn{display:flex;gap:14px;margin:34px 0 40px;flex-wrap:wrap}
+.hfacts{display:flex;gap:34px;padding-top:26px;border-top:1px solid var(--line)}
+.hfacts b{display:block;font-family:'Fraunces';font-size:34px;font-weight:600;color:var(--moss);line-height:1}
+.hfacts span{font-size:14px;color:var(--mute)}
+.hvis{position:relative;height:620px}
+.blob{position:absolute;inset:0 0 40px 40px;border-radius:58% 42% 46% 54% / 46% 52% 48% 54%;overflow:hidden;box-shadow:0 30px 60px -30px rgba(24,48,31,.45)}
+.blob img{width:100%;height:100%;object-fit:cover;animation:drift 18s ease-in-out infinite alternate}
+@keyframes drift{to{transform:scale(1.07) translate(-1.5%,1%)}}
+.circ{position:absolute;left:0;bottom:0;width:210px;height:210px;border-radius:50%;overflow:hidden;border:8px solid var(--cream)}
+.circ img{width:100%;height:100%;object-fit:cover}
+.stamp{position:absolute;right:10px;top:22px;width:128px;height:128px;border-radius:50%;background:var(--terra);color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;font-family:'Mitr';font-size:15px;line-height:1.3;animation:spin 30s linear infinite}
+.stamp svg{position:absolute;inset:0;width:100%;height:100%}
+.stamp span{animation:spin 30s linear infinite reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+.leafbg{position:absolute;right:-60px;top:-40px;width:340px;opacity:.09;pointer-events:none;color:var(--moss)}
+
+/* open strip */
+.strip{background:var(--moss);color:#E9EFE2}
+.sg{display:grid;grid-template-columns:repeat(4,1fr)}
+.sg>div{padding:26px 28px;border-left:1px solid rgba(255,255,255,.12);display:flex;gap:14px;align-items:flex-start}
+.sg>div:first-child{border-left:0;padding-left:0}
+.sg svg{width:26px;height:26px;flex:none;color:#A9C98F;margin-top:2px}
+.sg b{display:block;color:#fff;font-weight:600}
+.sg span{font-size:14px;opacity:.8}
+
+/* branches */
+.sec{padding:120px 0}
+.bhead{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:44px;flex-wrap:wrap}
+.btabs{display:flex;background:var(--sage);border-radius:999px;padding:6px}
+.btabs button{height:48px;padding:0 26px;border-radius:999px;font-weight:600;color:var(--mute);transition:.3s}
+.btabs button[aria-selected=true]{background:var(--moss);color:#fff}
+.bpanel{display:none;grid-template-columns:1.15fr 1fr;gap:0;background:#fff;border-radius:28px;overflow:hidden;box-shadow:0 20px 50px -34px rgba(24,48,31,.4)}
+.bpanel.on{display:grid;animation:fade .5s}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}}
+.bimg{position:relative;min-height:540px}
+.bimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.bimg .tag{position:absolute;left:24px;bottom:24px;background:rgba(250,247,238,.94);padding:10px 18px;border-radius:999px;font-size:14px;font-weight:600;color:var(--moss)}
+.binfo{padding:48px 48px 44px}
+.binfo h3{font-size:32px}
+.binfo .en{color:var(--leaf);font-size:19px;display:block;margin-bottom:18px}
+.binfo p{color:var(--mute)}
+.bl{list-style:none;margin:26px 0;border-top:1px solid var(--line)}
+.bl li{display:grid;grid-template-columns:130px 1fr;gap:12px;padding:13px 0;border-bottom:1px solid var(--line);font-size:15px}
+.bl li b{color:var(--moss);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.chips span{font-size:13px;padding:6px 14px;border-radius:999px;background:var(--sage);color:var(--moss);display:inline-flex;gap:6px;align-items:center}
+.chips svg{width:14px;height:14px}
+.bact{display:flex;gap:12px;flex-wrap:wrap}
+.bact .btn{height:46px;padding:0 20px;font-size:14px}
+
+/* zones */
+.zones{background:var(--sage)}
+.zg{display:grid;grid-template-columns:1.3fr 1fr 1fr;grid-template-rows:300px 300px;gap:18px;margin-top:50px}
+.z{position:relative;border-radius:24px;overflow:hidden;color:#fff;cursor:pointer}
+.z:first-child{grid-row:span 2}
+.z:last-child{grid-column:span 2}
+.z img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1s}
+.z:hover img{transform:scale(1.06)}
+.z::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(16,30,20,.82))}
+.zt{position:absolute;left:24px;right:24px;bottom:22px;z-index:2}
+.zt small{font-size:12px;letter-spacing:.12em;text-transform:uppercase;opacity:.85}
+.zt h3{color:#fff;font-size:24px;margin:4px 0 2px}
+.zt p{font-size:14px;opacity:.88;max-width:380px}
+.zt .seat{display:inline-block;margin-top:10px;font-size:12px;padding:4px 12px;border:1px solid rgba(255,255,255,.5);border-radius:999px}
+
+/* menu */
+.mtop{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filters button{height:42px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);font-size:14px;font-weight:500;transition:.25s;display:inline-flex;align-items:center;gap:8px}
+.filters button svg{width:15px;height:15px}
+.filters button[aria-pressed=true]{background:var(--moss);border-color:var(--moss);color:#fff}
+.mg{display:grid;grid-template-columns:repeat(3,1fr);gap:44px 34px;margin-top:50px}
+.dish{transition:opacity .35s,transform .35s}
+.dish.hide{display:none}
+.dish .di{aspect-ratio:4/3.4;border-radius:200px 200px 22px 22px;overflow:hidden;background:var(--sage)}
+.dish:nth-child(3n+2) .di{border-radius:22px 22px 200px 200px}
+.dish .di img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.dish:hover .di img{transform:scale(1.05)}
+.dh{display:flex;justify-content:space-between;gap:16px;margin-top:18px;align-items:baseline}
+.dh h3{font-size:21px}
+.dh b{font-family:'Fraunces';font-size:22px;font-weight:600;color:var(--terra);white-space:nowrap}
+.dish p{font-size:14.5px;color:var(--mute);margin-top:4px}
+.ic{display:flex;gap:6px;margin-top:10px}
+.ic i{font-style:normal;font-size:12px;padding:2px 10px;border-radius:999px;background:var(--sage);color:var(--moss)}
+.ic i.hot{background:#F6E1D8;color:#A2431F}
+.more{margin-top:70px;display:grid;grid-template-columns:1fr 1fr;gap:0 60px;border-top:2px solid var(--moss);padding-top:10px}
+.more h4{grid-column:1/-1;font-family:'Mitr';font-weight:500;font-size:18px;color:var(--moss);padding:14px 0 6px}
+.mi{display:flex;align-items:baseline;gap:10px;padding:12px 0;border-bottom:1px dashed var(--line);font-size:15.5px}
+.mi .dot{flex:1;border-bottom:1px dotted #B9C2AE;transform:translateY(-4px)}
+.mi b{font-weight:600;color:var(--moss)}
+.mi small{color:var(--mute);font-size:13px}
+.mi.hide{display:none}
+.none{display:none;margin-top:40px;color:var(--mute)}
+
+/* night band */
+.night{position:relative;color:#fff;padding:150px 0;overflow:hidden}
+.night img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.night::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,26,17,.88),rgba(14,26,17,.35) 70%);z-index:1}
+.night .wrap{position:relative;z-index:2}
+.night h2{color:#fff;font-size:clamp(32px,4.4vw,54px);max-width:640px;margin:14px 0 18px}
+.night .kick{color:#B9D59E}
+.night p{max-width:520px;opacity:.88}
+.ntime{display:flex;gap:30px;margin-top:34px}
+.ntime b{display:block;font-family:'Fraunces';font-size:40px;font-weight:400;line-height:1}
+.ntime span{font-size:14px;opacity:.8}
+
+/* events */
+.eg{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:50px;border-top:2px solid var(--moss)}
+.ev{padding:30px 30px 30px 0;border-right:1px solid var(--line)}
+.ev+.ev{padding-left:30px}
+.ev:last-child{border-right:0}
+.ev .dt{display:flex;align-items:baseline;gap:10px;color:var(--terra)}
+.ev .dt b{font-family:'Fraunces';font-size:58px;font-weight:400;line-height:1}
+.ev .dt span{font-family:'Mitr';font-size:17px}
+.ev h3{font-size:22px;margin:16px 0 8px}
+.ev p{font-size:15px;color:var(--mute)}
+.ev .pr{margin-top:16px;font-size:14px;font-weight:600;color:var(--moss)}
+
+/* reserve */
+.res{background:var(--moss);color:#E9EFE2;border-radius:36px;margin:0 32px;padding:100px 0;position:relative;overflow:hidden}
+.res .leafbg{opacity:.07;color:#fff;right:-80px;top:auto;bottom:-80px;width:420px}
+.rg{display:grid;grid-template-columns:.85fr 1fr;gap:70px;position:relative}
+.res h2{color:#fff}
+.res .kick{color:#B9D59E}
+.res .lead{color:#C7D3C3}
+.rnote{margin-top:34px;display:grid;gap:16px}
+.rnote div{display:flex;gap:14px;font-size:15px}
+.rnote svg{width:22px;height:22px;flex:none;color:#B9D59E;margin-top:2px}
+form{background:var(--cream);color:var(--ink);border-radius:26px;padding:36px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:20px}
+.seg button{height:56px;border-radius:14px;border:1.5px solid var(--line);font-weight:600;text-align:left;padding:0 16px;line-height:1.25;font-size:15px}
+.seg button small{display:block;font-weight:400;font-size:12px;color:var(--mute)}
+.seg button[aria-pressed=true]{border-color:var(--moss);background:var(--sage);box-shadow:inset 0 0 0 1px var(--moss)}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{display:block;font-size:13px;font-weight:600;color:var(--mute);margin-bottom:6px}
+.fi{margin-bottom:16px}
+input,select{width:100%;height:50px;border:1.5px solid var(--line);border-radius:12px;padding:0 14px;font:inherit;font-size:15px;background:#fff;color:var(--ink)}
+input:focus,select:focus{outline:none;border-color:var(--leaf)}
+.zsel{display:flex;flex-wrap:wrap;gap:8px}
+.zsel button{height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);font-size:14px}
+.zsel button[aria-pressed=true]{background:var(--moss);color:#fff;border-color:var(--moss)}
+.zsel button:disabled{opacity:.35;cursor:not-allowed;text-decoration:line-through}
+.chk{display:flex;align-items:center;gap:10px;font-size:14px;margin:4px 0 22px;color:var(--ink)}
+.chk input{width:20px;height:20px;accent-color:var(--moss)}
+form .btn{width:100%;justify-content:center;height:54px}
+.fsmall{font-size:12.5px;color:var(--mute);text-align:center;margin-top:12px}
+
+/* reviews */
+.rvg{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:24px;margin-top:50px}
+.rc{background:#fff;border-radius:24px;padding:32px;display:flex;flex-direction:column}
+.rc:first-child{background:var(--sage)}
+.rc q{font-size:16.5px;quotes:none;flex:1}
+.rc:first-child q{font-family:'Mitr';font-size:21px;line-height:1.5;color:var(--moss)}
+.stars{display:flex;gap:2px;color:var(--terra);margin-bottom:14px}
+.stars svg{width:17px;height:17px}
+.who{display:flex;align-items:center;gap:12px;margin-top:22px;font-size:14px}
+.who i{width:42px;height:42px;border-radius:50%;background:var(--moss);color:#fff;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:600}
+.who b{display:block}
+.who span{color:var(--mute);font-size:13px}
+.score{display:flex;align-items:center;gap:18px}
+.score b{font-family:'Fraunces';font-size:60px;font-weight:600;color:var(--moss);line-height:1}
+.score span{font-size:14px;color:var(--mute)}
+
+/* footer */
+footer{background:var(--deep);color:#C7D3C3;padding:90px 0 30px}
+.fg{display:grid;grid-template-columns:1.2fr 1fr 1fr 1.2fr;gap:40px}
+footer .logo b{color:#fff}
+footer .logo small{color:#A9C98F}
+footer h4{font-family:'Mitr';font-weight:500;color:#fff;font-size:17px;margin-bottom:14px}
+footer p,footer li{font-size:14.5px;list-style:none;line-height:1.9}
+.map{border-radius:18px;overflow:hidden;background:#22402B}
+.map svg{display:block;width:100%;height:auto}
+.fb{display:flex;justify-content:space-between;gap:20px;border-top:1px solid rgba(255,255,255,.12);margin-top:60px;padding-top:24px;font-size:13px;opacity:.7;flex-wrap:wrap}
+.soc{display:flex;gap:10px;margin-top:18px}
+.soc a{width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.25);display:flex;align-items:center;justify-content:center}
+.soc svg{width:18px;height:18px}
+.fline{position:fixed;right:22px;bottom:22px;z-index:50;width:58px;height:58px;border-radius:50%;background:#06C755;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 24px -8px rgba(0,0,0,.4)}
+.fline svg{width:30px;height:30px}
+
+/* modal */
+.ok{position:fixed;inset:0;z-index:90;background:rgba(16,26,19,.6);display:none;align-items:center;justify-content:center;padding:20px}
+.ok.show{display:flex}
+.okb{background:var(--cream);border-radius:24px;max-width:420px;width:100%;padding:30px;text-align:center}
+.okb .tick{width:56px;height:56px;border-radius:50%;background:var(--leaf);color:#fff;display:flex;align-items:center;justify-content:center;margin:0 auto 14px}
+.okb .tick svg{width:28px}
+.okb h3{font-size:22px}
+.okb>p{font-size:14px;color:var(--mute);margin:6px 0 18px}
+.lchat{background:#8CABD9;border-radius:16px;padding:12px;text-align:left}
+.lh{display:flex;align-items:center;gap:8px;font-size:12.5px;color:#fff;font-weight:600;margin-bottom:10px}
+.lh i{width:26px;height:26px;border-radius:50%;background:var(--moss);display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12px}
+.bub{background:#fff;border-radius:4px 16px 16px 16px;padding:12px 14px;font-size:14px;white-space:pre-line;line-height:1.6}
+.okb .btn{margin-top:20px;width:100%;justify-content:center}
+
+@media(max-width:1020px){
+  nav,.hcta .b2{display:none}
+  .mb{display:flex}
+  .hg,.rg{grid-template-columns:1fr;gap:40px}
+  .hvis{height:480px}
+  .bpanel.on{grid-template-columns:1fr}
+  .bimg{min-height:340px}
+  .sg{grid-template-columns:1fr 1fr}
+  .sg>div:nth-child(3){border-left:0;padding-left:0}
+  .mg{grid-template-columns:1fr 1fr}
+  .rvg{grid-template-columns:1fr}
+  .fg{grid-template-columns:1fr 1fr}
+}
+@media(max-width:640px){
+  .demo{font-size:12px}
+  .wrap{padding:0 20px}
+  .hb{height:66px}
+  .logo svg{width:36px;height:36px}
+  .logo b{font-size:18px}
+  .hcta .b1{display:none}
+  .hero{padding:30px 0 60px}
+  .hero .lead{font-size:16px}
+  .hvis{height:370px}
+  .blob{inset:0 0 30px 20px}
+  .circ{width:130px;height:130px;border-width:6px}
+  .stamp{width:96px;height:96px;font-size:12px;right:0;top:6px}
+  .hfacts{gap:20px}
+  .hfacts b{font-size:27px}
+  .hfacts span{font-size:12.5px}
+  .sg{grid-template-columns:1fr}
+  .sg>div{border-left:0;padding:16px 0;border-top:1px solid rgba(255,255,255,.12)}
+  .sg>div:first-child{border-top:0}
+  .sec{padding:80px 0}
+  .btabs{width:100%}
+  .btabs button{flex:1;padding:0 10px}
+  .binfo{padding:30px 22px}
+  .bl li{grid-template-columns:96px 1fr}
+  .zg{grid-template-columns:1fr;grid-template-rows:auto}
+  .z{height:300px}
+  .z:first-child{grid-row:auto;height:380px}
+  .z:last-child{grid-column:auto}
+  .mg{grid-template-columns:1fr;gap:38px}
+  .more{grid-template-columns:1fr}
+  .night{padding:100px 0}
+  .ntime{gap:18px}
+  .ntime b{font-size:30px}
+  .ntime span{font-size:12.5px}
+  .eg{grid-template-columns:1fr}
+  .ev,.ev+.ev{padding:26px 0;border-right:0;border-bottom:1px solid var(--line)}
+  .res{margin:0 12px;border-radius:26px;padding:70px 0}
+  form{padding:24px 18px}
+  .f2{grid-template-columns:1fr}
+  .seg button{font-size:14px;padding:0 12px}
+  .fg{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="demo">เว็บไซต์ตัวอย่างโดย <b>ทีม SBL</b> · ข้อมูลสมมติ</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="leaf" viewBox="0 0 24 24"><path d="M5 19c0-8 5-14 15-15-1 10-7 15-15 15Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M5 19 13 11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="star" viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9Z" fill="currentColor"/></symbol>
+  <symbol id="line" viewBox="0 0 24 24"><path fill="currentColor" d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5s5.9-3.5 8-6C21.4 14.2 22 12.7 22 11c0-4.4-4.5-8-10-8Zm-3.7 10.4H6.4a.5.5 0 0 1-.5-.5V9.1a.5.5 0 0 1 1 0v3.3h1.4a.5.5 0 0 1 0 1Zm1.9-.5a.5.5 0 0 1-1 0V9.1a.5.5 0 0 1 1 0Zm4.6 0a.5.5 0 0 1-.9.3l-1.9-2.6v2.3a.5.5 0 0 1-1 0V9.1a.5.5 0 0 1 .9-.3l1.9 2.6V9.1a.5.5 0 0 1 1 0Zm3.1-2.4a.5.5 0 0 1 0 1h-1.4v.9h1.4a.5.5 0 0 1 0 1h-1.9a.5.5 0 0 1-.5-.5V9.1a.5.5 0 0 1 .5-.5h1.9a.5.5 0 0 1 0 1h-1.4v.9Z"/></symbol>
+  <symbol id="pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.3-7-11.5A7 7 0 0 1 19 9.5C19 14.7 12 21 12 21Z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="9.5" r="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="car" viewBox="0 0 24 24"><path d="M4 16v-4l2-5h12l2 5v4M4 16h16M4 16v2m16-2v2M7 13h.01M17 13h.01" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  <symbol id="kid" viewBox="0 0 24 24"><circle cx="12" cy="6" r="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 21v-6l-2-4h12l-2 4v6m-4-6v6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="paw" viewBox="0 0 24 24"><circle cx="7" cy="9" r="1.8" fill="currentColor"/><circle cx="17" cy="9" r="1.8" fill="currentColor"/><circle cx="10" cy="5.5" r="1.8" fill="currentColor"/><circle cx="14" cy="5.5" r="1.8" fill="currentColor"/><path d="M12 12c-3 0-5 3.5-5 5.5S9 20 12 20s5-.5 5-2.5S15 12 12 12Z" fill="currentColor"/></symbol>
+  <symbol id="chili" viewBox="0 0 24 24"><path d="M14 6c4 0 6 3 4 7-2 5-8 8-13 7 5-2 6-6 6-9s1-5 3-5Zm0 0c0-2 1-3 3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 10h17M8 3v4m8-4v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<header id="hd">
+  <div class="wrap hb">
+    <a href="#top" class="logo" aria-label="สวนปรางค์">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#23412E"/><path d="M14 33c0-10 5-17 20-19-1 13-8 19-20 19Z" fill="#A9C98F"/><path d="M14 33l11-11" stroke="#23412E" stroke-width="2" stroke-linecap="round"/><circle cx="33" cy="33" r="3.2" fill="#C8623D"/></svg>
+      <span><b>สวนปรางค์</b><small>Garden Kitchen</small></span>
+    </a>
+    <nav aria-label="เมนูหลัก">
+      <a href="#branch">สาขา</a><a href="#zones">โซนนั่ง</a><a href="#menu">เมนู</a><a href="#events">อีเวนต์ 2570</a><a href="#reserve">จองโต๊ะ</a>
+    </nav>
+    <div class="hcta">
+      <a class="btn b2" href="tel:08x-xxx-xxxx"><svg><use href="#phone"/></svg>08x-xxx-xxxx</a>
+      <a class="btn b1" href="#reserve">จองโต๊ะ</a>
+      <button class="mb" id="mb" aria-label="เปิดเมนู"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+    </div>
+  </div>
+</header>
+<div class="dr" id="dr" aria-hidden="true">
+  <button class="dx" id="dx" aria-label="ปิดเมนู"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+  <a href="#branch">สาขา</a><a href="#zones">โซนนั่ง</a><a href="#menu">เมนู</a><a href="#events">อีเวนต์ 2570</a><a href="#reserve">จองโต๊ะ</a>
+  <a class="btn b1" href="#reserve">จองโต๊ะผ่าน LINE</a>
+</div>
+
+<main id="top">
+<section class="hero">
+  <svg class="leafbg" viewBox="0 0 24 24" aria-hidden="true"><use href="#leaf"/></svg>
+  <div class="wrap hg">
+    <div class="rv">
+      <span class="kick"><svg><use href="#leaf"/></svg>ร้านอาหารไทยในสวน · ตั้งแต่ 2561</span>
+      <h1>กินข้าวใต้ร่มไม้<br>ฟังเสียง<em>น้ำตก</em><br>ไปพร้อมกัน</h1>
+      <p class="lead">อาหารไทยรสมือแม่ ผักจากแปลงหลังร้าน เสิร์ฟในสวน 6 ไร่ที่แม่ริม และเรือนกระจกกลางหุบเขาที่เขาใหญ่ เปิดทุกวัน ไม่มีวันหยุด</p>
+      <div class="hbtn">
+        <a class="btn b1" href="#reserve"><svg><use href="#cal"/></svg>จองโต๊ะล่วงหน้า</a>
+        <a class="btn b2" href="#menu">ดูเมนูและราคา<svg><use href="#arrow"/></svg></a>
+      </div>
+      <div class="hfacts">
+        <div><b>2</b><span>สาขา แม่ริม · เขาใหญ่</span></div>
+        <div><b>6 ไร่</b><span>สวนและลำธาร</span></div>
+        <div><b>4.8</b><span>คะแนนจาก 3,200 รีวิว</span></div>
+      </div>
+    </div>
+    <div class="hvis rv">
+      <div class="blob"><!-- pexels 36590016 --><img src="img/hero.jpg" alt="ลานโต๊ะอาหารท่ามกลางต้นไม้ในสวน" width="1600" height="1067"></div>
+      <div class="circ"><!-- pexels 34699479 --><img src="img/tomyum.jpg" alt="ต้มยำกุ้งน้ำข้น" loading="lazy"></div>
+      <div class="stamp" aria-hidden="true">
+        <svg viewBox="0 0 100 100"><defs><path id="cp" d="M50 50m-38 0a38 38 0 1 1 76 0a38 38 0 1 1-76 0"/></defs><text font-size="8.6" fill="#fff" letter-spacing="2.2" font-family="Fraunces"><textPath href="#cp">FARM TO TABLE · SINCE 2018 · </textPath></text></svg>
+        <span>ผักจาก<br>แปลงเรา</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="strip">
+  <div class="wrap sg">
+    <div><svg><use href="#clock"/></svg><div><b>เปิดทุกวัน 10:00–21:30</b><span>ครัวรับออร์เดอร์สุดท้าย 20:45</span></div></div>
+    <div><svg><use href="#car"/></svg><div><b>ที่จอดรถ 120 คัน</b><span>มีรถกอล์ฟรับจากลานจอด</span></div></div>
+    <div><svg><use href="#kid"/></svg><div><b>เป็นมิตรกับเด็ก</b><span>เก้าอี้เด็ก ลานทราย เมนูไม่เผ็ด</span></div></div>
+    <div><svg><use href="#paw"/></svg><div><b>พาน้องหมามาได้</b><span>เฉพาะโซนสนามหญ้า มีน้ำให้</span></div></div>
+  </div>
+</div>
+
+<section class="sec" id="branch">
+  <div class="wrap">
+    <div class="bhead rv">
+      <div><span class="kick"><svg><use href="#pin"/></svg>2 สาขา คนละบรรยากาศ</span><h2 class="h2">เลือกสาขาที่จะไป</h2><p class="lead">เมนูหลักเหมือนกันทั้งสองสาขา แต่ละสาขามีเมนูพิเศษจากวัตถุดิบในพื้นที่</p></div>
+      <div class="btabs" role="tablist" id="btabs">
+        <button role="tab" aria-selected="true" data-b="mr">แม่ริม เชียงใหม่</button>
+        <button role="tab" aria-selected="false" data-b="ky">เขาใหญ่</button>
+      </div>
+    </div>
+    <div class="bpanel on" data-p="mr" role="tabpanel">
+      <div class="bimg"><!-- pexels 36764006 --><img src="img/cm.jpg" alt="ทางเดินในสวนร่มรื่นของสาขาแม่ริม" loading="lazy"><span class="tag">สาขาแรก · เปิด พ.ย. 2561</span></div>
+      <div class="binfo">
+        <h3>สวนปรางค์ แม่ริม</h3><span class="en">The Stream Garden, Mae Rim</span>
+        <p>สวนผลไม้เก่าของครอบครัว ปรับเป็นร้านอาหารริมลำธาร มีน้ำตกจำลองสูง 4 เมตร อากาศเย็นกว่าตัวเมือง 3–4 องศา</p>
+        <ul class="bl">
+          <li><b>ที่ตั้ง</b><span>อ.แม่ริม จ.เชียงใหม่ ขับจากนิมมานฯ ประมาณ 25 นาที</span></li>
+          <li><b>เวลาเปิด</b><span>ทุกวัน 10:00–21:30</span></li>
+          <li><b>ที่นั่ง</b><span>220 ที่ · ห้องจัดเลี้ยงสูงสุด 60 คน</span></li>
+          <li><b>เมนูประจำสาขา</b><span>แกงฮังเลหมูดำ · น้ำพริกหนุ่มผักลวก</span></li>
+        </ul>
+        <div class="chips"><span><svg><use href="#check"/></svg>ริมน้ำตก</span><span><svg><use href="#check"/></svg>ศาลาโคมไฟ</span><span><svg><use href="#check"/></svg>ลานเด็ก</span><span><svg><use href="#check"/></svg>รับจัดเลี้ยง</span></div>
+        <div class="bact"><a class="btn b1" href="#reserve" data-pick="mr">จองสาขานี้</a><a class="btn b2" href="#map">ดูแผนที่</a></div>
+      </div>
+    </div>
+    <div class="bpanel" data-p="ky" role="tabpanel">
+      <div class="bimg"><!-- pexels 31995171 --><img src="img/ky.jpg" alt="เรือนกระจกที่มีต้นไม้และโต๊ะอาหาร สาขาเขาใหญ่"><span class="tag">เปิดใหม่ · ต.ค. 2568</span></div>
+      <div class="binfo">
+        <h3>สวนปรางค์ เขาใหญ่</h3><span class="en">The Glasshouse, Khao Yai</span>
+        <p>เรือนกระจกหลังคาสูง 9 เมตร ล้อมด้วยแปลงผักสลัดและไร่ข้าวโพด นั่งได้ทั้งวันแม้ฝนตก ช่วงเย็นมองเห็นแนวเขาเต็มตา</p>
+        <ul class="bl">
+          <li><b>ที่ตั้ง</b><span>อ.ปากช่อง จ.นครราชสีมา ห่างทางเข้าอุทยานฯ 15 นาที</span></li>
+          <li><b>เวลาเปิด</b><span>จ.–ศ. 10:00–20:30 · ส.–อา. 09:00–21:30</span></li>
+          <li><b>ที่นั่ง</b><span>160 ที่ · ลานกลางแจ้งอีก 40 ที่</span></li>
+          <li><b>เมนูประจำสาขา</b><span>สเต๊กเนื้อโคขุนโคราช · สลัดผักไฮโดรโปนิกส์</span></li>
+        </ul>
+        <div class="chips"><span><svg><use href="#check"/></svg>เรือนกระจกแอร์เย็น</span><span><svg><use href="#check"/></svg>วิวภูเขา</span><span><svg><use href="#check"/></svg>เก็บผักเองได้</span><span><svg><use href="#check"/></svg>พาน้องหมามาได้</span></div>
+        <div class="bact"><a class="btn b1" href="#reserve" data-pick="ky">จองสาขานี้</a><a class="btn b2" href="#map">ดูแผนที่</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec zones" id="zones">
+  <div class="wrap">
+    <div class="rv"><span class="kick"><svg><use href="#leaf"/></svg>โซนนั่ง</span><h2 class="h2">นั่งตรงไหนดี</h2><p class="lead">กดที่รูปเพื่อเลือกโซนนั้นในฟอร์มจองได้ทันที โซนริมน้ำตกเต็มเร็วที่สุดในวันเสาร์-อาทิตย์</p></div>
+    <div class="zg">
+      <a class="z rv" href="#reserve" data-zone="ริมน้ำตก"><!-- pexels 6477442 --><img src="img/fall.jpg" alt="น้ำตกในสวนร้านอาหาร" loading="lazy"><div class="zt"><small>แม่ริม</small><h3>ริมน้ำตก</h3><p>โต๊ะไม้ริมลำธาร ได้ยินเสียงน้ำตลอดมื้อ อากาศเย็นแม้ตอนบ่าย</p><span class="seat">18 โต๊ะ · 2–8 คน</span></div></a>
+      <a class="z rv" href="#reserve" data-zone="เรือนกระจก"><!-- pexels 16722390 --><img src="img/indoor.jpg" alt="ห้องอาหารในร่มที่ตกแต่งด้วยต้นไม้" loading="lazy"><div class="zt"><small>เขาใหญ่</small><h3>เรือนกระจก</h3><p>แอร์เย็น ต้นไม้ห้อยจากเพดาน เหมาะกับวันฝนตก</p><span class="seat">24 โต๊ะ · 2–10 คน</span></div></a>
+      <a class="z rv" href="#reserve" data-zone="ศาลาโคมไฟ"><!-- pexels 13370189 --><img src="img/lantern.jpg" alt="โคมไฟแขวนในสวนยามค่ำ" loading="lazy"><div class="zt"><small>ทั้ง 2 สาขา</small><h3>ศาลาโคมไฟ</h3><p>เปิดไฟตั้งแต่ 18:00 มุมถ่ายรูปยอดนิยม</p><span class="seat">12 ศาลา · 4–12 คน</span></div></a>
+      <a class="z rv" href="#reserve" data-zone="สนามหญ้า"><!-- pexels 34753440 --><img src="img/lawn.jpg" alt="สนามหญ้ากว้างพร้อมเก้าอี้และร่มสีขาว" loading="lazy"><div class="zt"><small>ทั้ง 2 สาขา</small><h3>สนามหญ้า</h3><p>ปูเสื่อ โต๊ะเตี้ย พาน้องหมามาได้ เด็กๆ วิ่งเล่นได้</p><span class="seat">20 โต๊ะ · ไม่รับจอง ช่วง 15:00–17:00</span></div></a>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="menu">
+  <div class="wrap">
+    <div class="mtop rv">
+      <div><span class="kick"><svg><use href="#leaf"/></svg>เมนูแนะนำ</span><h2 class="h2">จานที่คนสั่งซ้ำ</h2><p class="lead">ราคารวม VAT แล้ว ไม่มีค่าบริการ เมนูเปลี่ยนตามผักในแปลงทุก 3 เดือน</p></div>
+      <div class="filters" id="filters">
+        <button aria-pressed="true" data-f="all">ทั้งหมด</button>
+        <button aria-pressed="false" data-f="hot"><svg><use href="#chili"/></svg>รสจัด</button>
+        <button aria-pressed="false" data-f="veg"><svg><use href="#leaf"/></svg>มังสวิรัติได้</button>
+        <button aria-pressed="false" data-f="kid"><svg><use href="#kid"/></svg>เด็กทานได้</button>
+      </div>
+    </div>
+    <div class="mg" id="mg">
+      <article class="dish rv" data-t="hot"><div class="di"><!-- pexels 34699479 --><img src="img/tomyum.jpg" alt="ต้มยำกุ้งแม่น้ำ" loading="lazy"></div><div class="dh"><h3>ต้มยำกุ้งแม่น้ำ น้ำข้น</h3><b>420.-</b></div><p>กุ้งแม่น้ำตัวละ 120 กรัม 2 ตัว ข่าตะไคร้จากแปลงหลังร้าน</p><div class="ic"><i class="hot">เผ็ดมาก</i><i>2–3 คน</i></div></article>
+      <article class="dish rv" data-t="kid"><div class="di"><!-- pexels 10296231 --><img src="img/curry.jpg" alt="แกงเขียวหวานไก่" loading="lazy"></div><div class="dh"><h3>แกงเขียวหวานไก่บ้าน</h3><b>260.-</b></div><p>พริกแกงตำเองทุกเช้า ใส่มะเขือเปราะและโหระพาสด ขอแบบไม่เผ็ดได้</p><div class="ic"><i>เผ็ดน้อย</i><i>เด็กทานได้</i></div></article>
+      <article class="dish rv" data-t="hot veg"><div class="di"><!-- pexels 19856566 --><img src="img/somtam.jpg" alt="ส้มตำไทย" loading="lazy"></div><div class="dh"><h3>ส้มตำมะละกอสวน</h3><b>120.-</b></div><p>มะละกอปลูกเอง ถั่วฝักยาว มะเขือเทศสีดา สั่งแบบเจไม่ใส่กุ้งแห้งได้</p><div class="ic"><i class="hot">เผ็ดกลาง</i><i>มังสวิรัติได้</i></div></article>
+      <article class="dish rv" data-t="kid veg"><div class="di"><!-- pexels 12188535 --><img src="img/padthai.jpg" alt="ผัดไทย" loading="lazy"></div><div class="dh"><h3>ผัดไทยเส้นจันท์ กุ้งสด</h3><b>180.-</b></div><p>ซอสมะขามเปียกเคี่ยวเอง เปลี่ยนเป็นเต้าหู้สำหรับมังสวิรัติได้</p><div class="ic"><i>ไม่เผ็ด</i><i>เด็กทานได้</i></div></article>
+      <article class="dish rv" data-t="kid veg"><div class="di"><!-- pexels 32278418 --><img src="img/mango.jpg" alt="ข้าวเหนียวมะม่วง" loading="lazy"></div><div class="dh"><h3>ข้าวเหนียวมะม่วงน้ำดอกไม้</h3><b>150.-</b></div><p>มีเฉพาะ มี.ค.–มิ.ย. ข้าวเหนียวเขี้ยวงูมูนกะทิสด</p><div class="ic"><i>ตามฤดูกาล</i><i>เด็กทานได้</i></div></article>
+      <article class="dish rv" data-t="veg"><div class="di"><!-- pexels 33241806 --><img src="img/tea.jpg" alt="ชาไทยเย็นในแก้วใส" loading="lazy"></div><div class="dh"><h3>ชาไทยเย็น ใบเตยหอม</h3><b>85.-</b></div><p>ชาแดงต้มกับใบเตยจากสวน ใช้นมสดแทนนมข้น หวานน้อยกว่าทั่วไป ขอหวาน 0–100% ได้</p><div class="ic"><i>ขายดีอันดับ 1</i><i>มังสวิรัติได้</i></div></article>
+    </div>
+    <p class="none" id="none">ไม่มีเมนูในหมวดนี้</p>
+    <div class="more rv" id="more">
+      <h4>เมนูอื่นๆ ที่ขายดี</h4>
+      <div class="mi" data-t="hot"><span>ลาบหมูคั่วเครื่องในน้อย <small>· เผ็ด</small></span><i class="dot"></i><b>160</b></div>
+      <div class="mi" data-t="kid"><span>ไข่เจียวหมูสับฟู</span><i class="dot"></i><b>110</b></div>
+      <div class="mi" data-t="hot"><span>แกงฮังเลหมูดำ <small>· แม่ริม</small></span><i class="dot"></i><b>240</b></div>
+      <div class="mi" data-t="veg"><span>ผัดผักกูดไฟแดง <small>· เจได้</small></span><i class="dot"></i><b>130</b></div>
+      <div class="mi" data-t="kid"><span>ปลาทับทิมทอดน้ำปลา</span><i class="dot"></i><b>320</b></div>
+      <div class="mi" data-t="hot veg"><span>น้ำพริกหนุ่มผักลวก <small>· แม่ริม</small></span><i class="dot"></i><b>140</b></div>
+      <div class="mi" data-t=""><span>สเต๊กเนื้อโคขุนโคราช 250 ก. <small>· เขาใหญ่</small></span><i class="dot"></i><b>590</b></div>
+      <div class="mi" data-t="veg kid"><span>สลัดผักไฮโดรโปนิกส์ น้ำสลัดงา <small>· เขาใหญ่</small></span><i class="dot"></i><b>180</b></div>
+      <div class="mi" data-t="veg kid"><span>น้ำมะพร้าวปั่นนมสด</span><i class="dot"></i><b>95</b></div>
+      <div class="mi" data-t="veg"><span>น้ำอัญชันมะนาวโซดา</span><i class="dot"></i><b>75</b></div>
+    </div>
+  </div>
+</section>
+
+<section class="night">
+  <!-- pexels 13370189 --><img src="img/lantern.jpg" alt="สวนยามค่ำที่ประดับโคมไฟ" loading="lazy">
+  <div class="wrap rv">
+    <span class="kick"><svg><use href="#clock"/></svg>หลังพระอาทิตย์ตก</span>
+    <h2>18:00 เราเปิดโคมไฟ 400 ดวงทั่วสวน</h2>
+    <p>ช่วงเย็นคนเยอะที่สุด ถ้าอยากได้ศาลาโคมไฟหรือโต๊ะริมน้ำตก แนะนำให้จองก่อนอย่างน้อย 2 วัน ทุกคืนวันศุกร์และเสาร์มีดนตรีสดจากวงพื้นเมือง</p>
+    <div class="ntime"><div><b>18:00</b><span>เปิดไฟทั้งสวน</span></div><div><b>19:00</b><span>ดนตรีสด ศ.–ส.</span></div><div><b>20:45</b><span>ออร์เดอร์สุดท้าย</span></div></div>
+  </div>
+</section>
+
+<section class="sec" id="events">
+  <div class="wrap">
+    <div class="rv"><span class="kick"><svg><use href="#cal"/></svg>ปฏิทินปี 2570</span><h2 class="h2">อีเวนต์ที่กำลังจะมา</h2></div>
+    <div class="eg">
+      <div class="ev rv"><div class="dt"><b>14</b><span>ก.พ. 2570</span></div><h3>วาเลนไทน์ในเรือนกระจก</h3><p>เซ็ตอาหาร 5 คอร์สสำหรับ 2 คน พร้อมดอกไม้จากสวน รับเพียง 30 โต๊ะ ที่สาขาเขาใหญ่</p><div class="pr">2,490 บาท / คู่</div></div>
+      <div class="ev rv"><div class="dt"><b>13–15</b><span>เม.ย. 2570</span></div><h3>สงกรานต์ริมลำธาร</h3><p>ก่อพระทรายในลานเด็ก รดน้ำดำหัวผู้สูงอายุ และบุฟเฟต์ขนมไทยฟรีสำหรับโต๊ะที่จองล่วงหน้า</p><div class="pr">ทั้ง 2 สาขา · ไม่มีค่าเข้า</div></div>
+      <div class="ev rv"><div class="dt"><b>ทุก อา.</b><span>มิ.ย.–ส.ค. 2570</span></div><h3>เก็บผักกับลูกๆ</h3><p>พาเด็กเก็บผักในแปลงแล้วส่งเข้าครัวทำเป็นมื้อกลางวัน รอบ 10:30 รับ 12 ครอบครัวต่อรอบ</p><div class="pr">350 บาท / เด็ก 1 คน</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="res" id="reserve">
+  <svg class="leafbg" viewBox="0 0 24 24" aria-hidden="true"><use href="#leaf"/></svg>
+  <div class="wrap rg">
+    <div class="rv">
+      <span class="kick"><svg><use href="#cal"/></svg>จองโต๊ะ</span>
+      <h2 class="h2">จองล่วงหน้า แล้วรอยืนยันทาง LINE</h2>
+      <p class="lead">กรอกข้อมูลแล้วกดส่ง พนักงานจะยืนยันโต๊ะภายใน 30 นาทีในเวลาทำการ ไม่ต้องโอนมัดจำสำหรับกลุ่มไม่เกิน 10 คน</p>
+      <div class="rnote">
+        <div><svg><use href="#check"/></svg><span>เก็บโต๊ะให้ 15 นาทีจากเวลาจอง</span></div>
+        <div><svg><use href="#check"/></svg><span>กลุ่ม 11 คนขึ้นไป มัดจำ 500 บาท หักจากค่าอาหาร</span></div>
+        <div><svg><use href="#check"/></svg><span>วันเกิดแจ้งล่วงหน้า รับเค้กมะพร้าวอ่อนชิ้นเล็กฟรี</span></div>
+        <div><svg><use href="#phone"/></svg><span>จองด่วนวันนี้ โทร 08x-xxx-xxxx</span></div>
+      </div>
+    </div>
+    <form id="rf" class="rv" novalidate>
+      <label>สาขา</label>
+      <div class="seg" id="seg">
+        <button type="button" aria-pressed="true" data-b="mr">แม่ริม<small>เชียงใหม่</small></button>
+        <button type="button" aria-pressed="false" data-b="ky">เขาใหญ่<small>ปากช่อง</small></button>
+      </div>
+      <div class="f2">
+        <div class="fi"><label for="d">วันที่</label><input type="date" id="d" name="d" min="2027-01-04" max="2027-06-30" value="2027-01-16"></div>
+        <div class="fi"><label for="t">เวลา</label><select id="t" name="t"><option>11:00</option><option>12:00</option><option>13:30</option><option>17:00</option><option selected>18:00</option><option>19:00</option><option>20:00</option></select></div>
+      </div>
+      <div class="fi"><label for="g">จำนวนคน</label><select id="g" name="g"><option>2 คน</option><option selected>4 คน</option><option>6 คน</option><option>8 คน</option><option>10 คน</option><option>11–20 คน (มีมัดจำ)</option></select></div>
+      <div class="fi"><label>โซนที่อยากนั่ง</label><div class="zsel" id="zsel"></div></div>
+      <div class="f2">
+        <div class="fi"><label for="n">ชื่อผู้จอง</label><input id="n" name="n" placeholder="เช่น คุณมิ้นท์" autocomplete="name"></div>
+        <div class="fi"><label for="c">เบอร์โทรหรือ LINE</label><input id="c" name="c" placeholder="08x-xxx-xxxx" autocomplete="tel"></div>
+      </div>
+      <label class="chk"><input type="checkbox" id="kidc" name="kid">ต้องการเก้าอี้เด็ก</label>
+      <button class="btn b1" type="submit"><svg><use href="#line"/></svg>ส่งคำขอจอง</button>
+      <p class="fsmall">ตัวอย่างเท่านั้น ข้อมูลไม่ถูกส่งไปที่ใด</p>
+    </form>
+  </div>
+</section>
+
+<section class="sec" id="reviews">
+  <div class="wrap">
+    <div class="bhead rv">
+      <div><span class="kick"><svg><use href="#star"/></svg>เสียงจากลูกค้า</span><h2 class="h2">มาแล้วอยากกลับมาอีก</h2></div>
+      <div class="score"><b>4.8</b><span>คะแนนเฉลี่ยจาก<br>3,200 รีวิว ทั้ง 2 สาขา</span></div>
+    </div>
+    <div class="rvg">
+      <div class="rc rv"><div class="stars"><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg></div><q>พาคุณพ่อคุณแม่มาฉลองครบรอบ 40 ปี ได้โต๊ะริมน้ำตกตามที่ขอ พนักงานเตรียมเค้กให้โดยไม่ต้องบอกซ้ำ ต้มยำอร่อยกว่าที่คิดมาก</q><div class="who"><i>พ</i><div><b>พลอย</b><span>สาขาแม่ริม · ธ.ค. 2569</span></div></div></div>
+      <div class="rc rv"><div class="stars"><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg></div><q>ฝนตกทั้งวันแต่เรือนกระจกเย็นสบาย ลูกได้เก็บผักเองแล้วเอาไปผัดให้กิน ประทับใจมาก</q><div class="who"><i>ต</i><div><b>ต้น</b><span>สาขาเขาใหญ่ · พ.ย. 2569</span></div></div></div>
+      <div class="rc rv"><div class="stars"><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg></div><q>พาน้องหมามาด้วยได้ มีน้ำให้ มีมุมสนามหญ้ากว้าง ส้มตำกับลาบรสจัดถึงใจ</q><div class="who"><i>น</i><div><b>นุ่น</b><span>สาขาแม่ริม · ต.ค. 2569</span></div></div></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fg">
+      <div>
+        <a href="#top" class="logo"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#A9C98F"/><path d="M14 33c0-10 5-17 20-19-1 13-8 19-20 19Z" fill="#23412E"/><circle cx="33" cy="33" r="3.2" fill="#C8623D"/></svg><span><b>สวนปรางค์</b><small>Garden Kitchen</small></span></a>
+        <p style="margin-top:16px">ร้านอาหารไทยในสวน ผักจากแปลงของเราเอง เปิดทุกวันตั้งแต่ปี 2561</p>
+        <div class="soc"><a href="#reserve" aria-label="LINE"><svg><use href="#line"/></svg></a><a href="tel:08x-xxx-xxxx" aria-label="โทร"><svg><use href="#phone"/></svg></a></div>
+      </div>
+      <div><h4>แม่ริม เชียงใหม่</h4><ul><li>ทุกวัน 10:00–21:30</li><li>โทร 08x-xxx-xxxx</li><li>LINE @suanprang.mr</li></ul></div>
+      <div><h4>เขาใหญ่</h4><ul><li>จ.–ศ. 10:00–20:30</li><li>ส.–อา. 09:00–21:30</li><li>โทร 08x-xxx-xxxx</li><li>LINE @suanprang.ky</li></ul></div>
+      <div id="map">
+        <h4>ทางมาสาขาแม่ริม</h4>
+        <div class="map"><svg viewBox="0 0 320 190" role="img" aria-label="แผนที่จำลองเส้นทาง">
+          <rect width="320" height="190" fill="#22402B"/>
+          <path d="M0 150 C80 130 120 160 200 120 S290 60 320 70" stroke="#3E6A49" stroke-width="16" fill="none"/>
+          <path d="M0 150 C80 130 120 160 200 120 S290 60 320 70" stroke="#6E9A6A" stroke-width="2" stroke-dasharray="6 6" fill="none"/>
+          <path d="M60 0 C70 60 110 90 200 120" stroke="#4C7656" stroke-width="7" fill="none"/>
+          <path d="M240 0 C230 40 250 100 320 130" stroke="#2E5338" stroke-width="22" fill="none"/>
+          <circle cx="200" cy="120" r="15" fill="#C8623D"/><circle cx="200" cy="120" r="5" fill="#fff"/>
+          <text x="168" y="156" fill="#fff" font-size="12" font-family="Mitr">สวนปรางค์</text>
+          <text x="10" y="138" fill="#A9C98F" font-size="10" font-family="Noto Sans Thai Looped">จากตัวเมือง 25 นาที</text>
+          <text x="66" y="22" fill="#A9C98F" font-size="10" font-family="Noto Sans Thai Looped">ไปน้ำตกแม่สา</text>
+          <text x="262" y="160" fill="#8DB08A" font-size="10" font-family="Noto Sans Thai Looped">ลำธาร</text>
+        </svg></div>
+      </div>
+    </div>
+    <div class="fb"><span>© 2570 สวนปรางค์ การ์เด้น คิทเช่น</span><span>ราคาและอีเวนต์อาจเปลี่ยนแปลงตามฤดูกาล</span></div>
+  </div>
+</footer>
+
+<a class="fline" href="#reserve" aria-label="จองผ่าน LINE"><svg><use href="#line"/></svg></a>
+
+<div class="ok" id="ok" role="dialog" aria-modal="true" aria-labelledby="okt">
+  <div class="okb">
+    <div class="tick"><svg><use href="#check"/></svg></div>
+    <h3 id="okt">ส่งแล้ว (ตัวอย่าง)</h3>
+    <p>ข้อความแบบนี้จะเข้า LINE ของร้าน แล้วพนักงานตอบยืนยันกลับ</p>
+    <div class="lchat"><div class="lh"><i>ส</i>LINE · สวนปรางค์ <span id="lbr">แม่ริม</span></div><div class="bub" id="lm"></div></div>
+    <button class="btn b1" id="okx">ปิด</button>
+  </div>
+</div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
+const hd=$('#hd');addEventListener('scroll',()=>hd.classList.toggle('solid',scrollY>40),{passive:true});
+const dr=$('#dr');const tog=o=>{dr.classList.toggle('open',o);dr.setAttribute('aria-hidden',!o)};
+$('#mb').onclick=()=>tog(true);$('#dx').onclick=()=>tog(false);dr.onclick=e=>{if(e.target.closest('a'))tog(false)};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08});
+$$('.rv').forEach(el=>io.observe(el));
+
+// branch tabs
+const showB=b=>{$$('#btabs button').forEach(x=>x.setAttribute('aria-selected',x.dataset.b===b));$$('.bpanel').forEach(p=>p.classList.toggle('on',p.dataset.p===b))};
+$$('#btabs button').forEach(x=>x.onclick=()=>showB(x.dataset.b));
+
+// reservation branch + zones
+const Z={mr:['ริมน้ำตก','ศาลาโคมไฟ','สนามหญ้า','ห้องแอร์'],ky:['เรือนกระจก','ศาลาโคมไฟ','สนามหญ้า','ลานวิวเขา']};
+const BN={mr:'แม่ริม',ky:'เขาใหญ่'};
+let br='mr',zone='ริมน้ำตก';
+function drawZ(){const zs=$('#zsel');zs.innerHTML='';Z[br].forEach(z=>{const b=document.createElement('button');b.type='button';b.textContent=z;
+  const full=br==='mr'&&z==='ริมน้ำตก'&&$('#t').value==='19:00';
+  if(full){b.disabled=true;b.title='เต็มแล้วในเวลานี้';b.textContent=z+' · เต็ม'}
+  b.setAttribute('aria-pressed',z===zone&&!full);b.onclick=()=>{zone=z;drawZ()};zs.appendChild(b)});
+  if(!Z[br].includes(zone)||$('#zsel [aria-pressed=true]')===null){const f=[...$$('#zsel button')].find(b=>!b.disabled);zone=f.textContent.split(' · ')[0];f.setAttribute('aria-pressed',true)}}
+const setBr=b=>{br=b;$$('#seg button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.b===b));drawZ()};
+$$('#seg button').forEach(x=>x.onclick=()=>setBr(x.dataset.b));
+$('#t').onchange=drawZ;
+$$('[data-pick]').forEach(a=>a.addEventListener('click',()=>setBr(a.dataset.pick)));
+$$('.z[data-zone]').forEach(a=>a.addEventListener('click',()=>{const z=a.dataset.zone;const b=Z.mr.includes(z)?'mr':'ky';zone=z;setBr(b)}));
+drawZ();
+
+// menu filter
+$$('#filters button').forEach(b=>b.onclick=()=>{const f=b.dataset.f;
+  $$('#filters button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  let n=0;$$('#mg .dish').forEach(d=>{const s=f==='all'||d.dataset.t.split(' ').includes(f);d.classList.toggle('hide',!s);if(s){n++;d.classList.add('in')}});
+  $$('#more .mi').forEach(d=>d.classList.toggle('hide',!(f==='all'||d.dataset.t.split(' ').includes(f))));
+  $('#none').style.display=n?'none':'block'});
+
+// modal + form
+const ok=$('#ok');const close=()=>ok.classList.remove('show');
+$('#okx').onclick=close;ok.onclick=e=>{if(e.target===ok)close()};
+addEventListener('keydown',e=>{if(e.key==='Escape'){close();tog(false)}});
+const rf=$('#rf');
+rf.onsubmit=e=>{e.preventDefault();
+  for(const k of ['n','c']){if(!rf[k].value.trim()){rf[k].focus();rf[k].style.borderColor='#C8623D';return}}
+  const d=new Date(rf.d.value+'T00:00:00');const th=isNaN(d)?rf.d.value:d.toLocaleDateString('th-TH',{weekday:'short',day:'numeric',month:'short',year:'numeric'});
+  $('#lbr').textContent=BN[br];
+  $('#lm').textContent=`ขอจองโต๊ะ สาขา${BN[br]}\nชื่อ: ${rf.n.value}\nวัน: ${th}\nเวลา: ${rf.t.value} น.\nจำนวน: ${rf.g.value}\nโซน: ${zone}${rf.kid.checked?'\nขอเก้าอี้เด็ก 1 ตัว':''}\nติดต่อกลับ: ${rf.c.value}`;
+  ok.classList.add('show');$('#okx').focus()};
+['n','c'].forEach(k=>rf[k].addEventListener('input',()=>rf[k].style.borderColor=''));
+</script>
+</body>
+</html>

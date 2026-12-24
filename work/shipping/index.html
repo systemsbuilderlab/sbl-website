@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fah Sai Express · ฟ้าใส เอ็กซ์เพรส ส่งของไปต่างประเทศ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:ital,wght@0,300;0,400;0,500;0,600;0,700;1,600;1,700&display=swap" rel="stylesheet">
+<style>
+:root{--o:#F05A28;--o2:#F7941D;--y:#FBB829;--dk:#1B1B1B;--ink:#232323;--mut:#6B6B6B;--line:#E7E7E7;--ease:cubic-bezier(.22,.8,.24,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:110px}
+body{font-family:"Prompt",sans-serif;color:var(--ink);background:#fff;font-size:16px;line-height:1.65;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.wrap{max-width:1290px;margin:0 auto;padding:0 40px}
+.or{color:var(--o)}
+:focus-visible{outline:2px solid var(--o);outline-offset:2px}
+
+.demo{background:#111;color:#ccc;font-size:13px;text-align:center;padding:6px 16px;height:32px;line-height:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.demo b{color:#fff;font-weight:500}
+
+header{position:sticky;top:0;z-index:40;background:#fff;transition:box-shadow .3s}
+header.sh{box-shadow:0 4px 20px rgba(0,0,0,.08)}
+.nav{display:flex;align-items:center;gap:30px;height:106px;transition:height .3s}
+header.sh .nav{height:80px}
+.logo{display:flex;align-items:center;gap:10px;flex:none}
+.logo svg{width:76px;height:76px;transition:width .3s,height .3s}
+header.sh .logo svg{width:60px;height:60px}
+.menu{display:flex;gap:18px;margin-left:auto;font-size:16px;white-space:nowrap}
+.menu a{transition:color .2s}.menu a:hover,.menu a.on{color:var(--o)}
+.track{display:flex;align-items:center;gap:6px;border:1.5px solid var(--o);color:var(--o);border-radius:99px;padding:5px 14px;font-size:14px;white-space:nowrap;transition:background .2s,color .2s}
+.track:hover{background:var(--o);color:#fff}
+.track svg{width:14px;height:14px}
+.burger{display:none;width:30px;height:22px;position:relative;margin-left:auto}
+.burger i{position:absolute;left:0;right:0;height:2.5px;border-radius:2px;background:var(--o)}
+.burger i:nth-child(1){top:1px}.burger i:nth-child(2){top:10px}.burger i:nth-child(3){top:19px}
+.mm{display:none;flex-direction:column;border-top:1px solid var(--line);padding:6px 20px 14px}
+.mm a{padding:11px 0;border-bottom:1px solid var(--line)}
+.mm.open{display:flex}
+
+/* hero */
+.hero{position:relative;height:630px;overflow:hidden;background:#0d4c4a}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.06);animation:hz 12s ease-out forwards}
+@keyframes hz{to{transform:scale(1)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,46,48,.82) 0,rgba(6,46,48,.55) 40%,rgba(6,46,48,0) 70%)}
+.hero .in{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:center;color:#fff}
+.tag{align-self:flex-start;background:linear-gradient(90deg,var(--o),var(--o2));border-radius:0 60px 60px 0;padding:6px 40px 8px 40px;margin-left:-40px;font-weight:700;font-style:italic;font-size:clamp(28px,3vw,42px);line-height:1.2}
+.hero h1{font-weight:700;font-style:italic;font-size:clamp(46px,5.4vw,80px);line-height:1.12;margin-top:18px;text-shadow:0 4px 24px rgba(0,0,0,.25)}
+.hero h1 small{display:block;font-size:.66em}
+.hero p{font-size:19px;margin-top:16px;max-width:520px;opacity:.95}
+.hero .cta{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(90deg,var(--o),var(--o2));color:#fff;border-radius:99px;padding:10px 26px;font-weight:600;font-size:17px;box-shadow:0 8px 20px rgba(240,90,40,.3);transition:transform .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(240,90,40,.4)}
+.btn.w{background:#fff;color:var(--o);box-shadow:none}
+.up{opacity:0;transform:translateY(30px);animation:up .9s var(--ease) forwards}
+@keyframes up{to{opacity:1;transform:none}}
+
+/* contact strip */
+.strip{display:grid;grid-template-columns:274px 1fr;color:#fff}
+.hot{background:var(--dk);padding:26px 40px}
+.hot b{display:flex;align-items:center;gap:8px;color:var(--y);font-size:22px;font-weight:500;letter-spacing:.04em}
+.hot b svg{width:18px;height:18px}
+.hot p{font-size:24px;letter-spacing:.02em}
+.offs{background:linear-gradient(90deg,#EE5A24,#F06B2A 50%,#EE5A24);display:grid;grid-template-columns:repeat(3,1fr);padding:26px 34px}
+.off{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:0 34px;border-left:1px solid rgba(255,255,255,.5)}
+.off:first-child{border-left:0;padding-left:0}
+.off h4{font-size:20px;font-weight:500;color:#2a1104;line-height:1.3}
+.off p{font-size:19px;display:flex;align-items:center;gap:8px}
+.off p svg{width:14px;height:14px}
+.off .so{display:flex;gap:6px}
+.off .so a{width:34px;height:34px;border:1.5px solid #fff;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:600}
+
+/* services grid */
+.sec{padding:90px 0}
+.h2{font-size:clamp(28px,2.7vw,38px);font-weight:500;text-align:center;line-height:1.35}
+.svc{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:50px}
+.sv{position:relative;aspect-ratio:1;overflow:hidden;display:block}
+.sv img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.sv::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 52%,rgba(247,148,29,.92))}
+.sv span{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);z-index:2;background:linear-gradient(180deg,#FF7A2F,#EE5A24);color:#fff;border-radius:99px;padding:4px 28px 6px;font-size:clamp(17px,1.5vw,22px);font-weight:500;white-space:nowrap;box-shadow:0 4px 0 #c4441a;transition:transform .3s}
+.sv:hover img{transform:scale(1.07)}
+.sv:hover span{transform:translateX(-50%) translateY(-4px)}
+
+.intro{max-width:1080px;margin:70px auto 0;text-align:center;color:var(--mut);font-weight:300;font-size:17px}
+.intro h3{color:var(--ink);font-size:28px;font-weight:500;margin:30px 0 14px}
+.intro p+p{margin-top:12px}
+
+/* calculator */
+.calc{background:#FFF6EF;padding:80px 0}
+.cg{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;margin-top:40px;align-items:start}
+.card{background:#fff;border-radius:18px;padding:30px;box-shadow:0 14px 40px rgba(200,90,30,.1)}
+.card h3{font-size:22px;font-weight:600;margin-bottom:16px;display:flex;align-items:center;gap:10px}
+.card h3 em{font-style:normal;width:30px;height:30px;border-radius:50%;background:var(--o);color:#fff;display:grid;place-items:center;font-size:15px}
+label{display:grid;gap:4px;font-size:14px;color:var(--mut)}
+input,select{font:inherit;font-size:16px;color:var(--ink);border:1px solid #ddd;border-radius:10px;padding:10px 12px;width:100%;background:#fff}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.fs{display:grid;gap:14px}
+.mode{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mode button{border:1.5px solid #ddd;border-radius:12px;padding:12px;text-align:left;transition:border-color .2s,background .2s}
+.mode button b{display:block;font-weight:600;font-size:16px}
+.mode button small{color:var(--mut);font-size:13px}
+.mode button.on{border-color:var(--o);background:#FFF3EC}
+.res{margin-top:18px;border-top:1px dashed #e3c9b8;padding-top:16px;display:grid;gap:6px;font-size:15px}
+.res div{display:flex;justify-content:space-between}
+.res .t{font-size:18px;font-weight:600;margin-top:6px}
+.res .t b{font-size:30px;color:var(--o);font-weight:700}
+.res small{color:var(--mut);font-size:12.5px}
+.go{width:100%;justify-content:center;margin-top:6px}
+.ok{display:none;background:#F1FAF3;border:1px solid #c8e8d1;border-radius:12px;padding:14px 16px;font-size:14.5px;margin-top:12px}
+.ok.show{display:block}
+.ok .lm{margin-top:8px;background:#fff;border-left:4px solid #06C755;padding:10px 12px;white-space:pre-line;font-size:13.5px;line-height:1.6}
+
+/* why */
+.why{position:relative;padding:80px 0 90px;color:#fff;text-align:center;overflow:hidden}
+.why>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.why::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(251,200,70,.9),rgba(247,148,29,.92) 55%,rgba(240,110,30,.95));z-index:1}
+.why .wrap{position:relative;z-index:2}
+.why h2{font-size:clamp(28px,2.7vw,38px);font-weight:500}
+.why .lead{max-width:1080px;margin:14px auto 40px;font-size:17px;font-weight:300}
+.wg{display:grid;grid-template-columns:repeat(4,1fr);gap:30px}
+.ic{width:146px;height:146px;border-radius:50%;margin:0 auto 22px;background:#fff;display:grid;place-items:center;box-shadow:0 0 0 7px rgba(255,255,255,.4);transition:transform .4s var(--ease)}
+.ic svg{width:70px;height:70px;color:var(--o2)}
+.wg>div:hover .ic{transform:translateY(-6px) rotate(-4deg)}
+.wg h3{font-size:20px;font-weight:600;line-height:1.4}
+.wg p{font-size:15.5px;font-weight:300;margin-top:8px}
+
+/* partners */
+.pt{text-align:center}
+.pt h2{font-size:clamp(30px,3vw,40px);font-weight:600}
+.pt .lead{font-size:18px;margin:16px auto 0;max-width:620px}
+.logos{overflow:hidden;margin-top:40px;mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.logos div{display:flex;gap:70px;width:max-content;animation:mq 34s linear infinite;align-items:center}
+.logos span{font-weight:700;font-size:28px;letter-spacing:.02em;white-space:nowrap;font-style:italic}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* reviews */
+.rvw{background:linear-gradient(135deg,#F05A28,#F7802A);padding:70px 0 90px;position:relative;overflow:hidden}
+.rvw::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 60px,rgba(255,255,255,.07) 60px 64px),repeating-linear-gradient(25deg,transparent 0 90px,rgba(255,255,255,.06) 90px 95px)}
+.rvw .wrap{position:relative}
+.rvw h2{color:#fff;text-align:center;font-size:clamp(30px,3vw,40px);font-weight:500}
+.rbox{background:#fff;max-width:1140px;margin:30px auto 0;padding:34px 40px 40px;box-shadow:0 10px 30px rgba(0,0,0,.1)}
+.rbox>p{text-align:center;font-size:18px;max-width:980px;margin:0 auto 30px}
+.rg{display:grid;grid-template-columns:240px 1fr;gap:30px;align-items:center}
+.sum{text-align:center}
+.sum b{display:block;font-size:24px;font-weight:600;letter-spacing:.04em}
+.stars{color:#F9B400;font-size:30px;letter-spacing:2px;line-height:1.2}
+.sum small{font-size:14px}
+.rc{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.rc article{background:#F4F4F4;border-radius:12px;padding:18px}
+.rc .who{display:flex;gap:10px;align-items:center}
+.rc .av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:600;font-size:17px;flex:none}
+.rc .who b{display:block;font-size:14.5px;font-weight:600;line-height:1.2}
+.rc .who small{color:var(--mut);font-size:12.5px}
+.rc .stars{font-size:18px;margin:8px 0 4px}
+.rc p{font-size:14.5px;line-height:1.55}
+
+/* articles */
+.art .lead{text-align:center;font-size:18px;margin:18px 0 40px}
+.ag{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.ag a{display:block}
+.ag .im{aspect-ratio:359/240;overflow:hidden;border-radius:4px}
+.ag img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.ag a:hover img{transform:scale(1.05)}
+.ag h3{font-size:20px;font-weight:500;line-height:1.5;margin-top:14px}
+.ag a:hover h3{color:var(--o)}
+.ag small{color:var(--o);font-size:13px}
+.art .c{text-align:center;margin-top:44px}
+
+/* faq */
+.faq h2{color:var(--o);font-size:clamp(28px,2.6vw,34px);font-weight:500;margin-bottom:18px}
+details{border:1px solid #e2e2e2;border-top:0;background:#EBEBEB}
+details:first-of-type{border-top:1px solid #e2e2e2}
+summary{list-style:none;cursor:pointer;padding:11px 16px;font-size:17px;display:flex;gap:12px;align-items:center;transition:background .2s}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"+";color:var(--o);font-weight:600;font-size:22px;line-height:1;width:14px}
+details[open] summary{background:var(--o);color:#fff}
+details[open] summary::before{content:"−";color:#fff}
+details .a{background:#fff;padding:16px 20px 18px;color:#555;font-weight:300;font-size:16px}
+details .a ul{margin:8px 0 0 22px}
+
+footer{background:var(--dk);color:#ccc;text-align:center;padding:14px 20px;font-size:14px;margin-top:60px;letter-spacing:.02em}
+
+/* tracking modal */
+.md{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.5);display:none;place-items:center;padding:20px}
+.md.open{display:grid}
+.mb{background:#fff;border-radius:18px;max-width:520px;width:100%;padding:28px;position:relative;animation:pop .35s var(--ease)}
+@keyframes pop{from{transform:scale(.94);opacity:0}}
+.mb .x{position:absolute;right:16px;top:10px;font-size:28px}
+.mb h3{font-size:22px;font-weight:600}
+.mb form{display:flex;gap:8px;margin:14px 0 6px}
+.mb form button{background:var(--o);color:#fff;border-radius:10px;padding:0 18px;font-weight:500;white-space:nowrap}
+.tl{list-style:none;margin-top:14px;display:none}
+.tl.show{display:block}
+.tl li{position:relative;padding:0 0 16px 28px;font-size:14.5px}
+.tl li::before{content:"";position:absolute;left:5px;top:6px;width:11px;height:11px;border-radius:50%;background:#ccc}
+.tl li::after{content:"";position:absolute;left:10px;top:18px;bottom:0;width:1.5px;background:#e2e2e2}
+.tl li:last-child::after{display:none}
+.tl li.d::before{background:var(--o)}
+.tl li.n::before{background:#fff;border:2px solid var(--o)}
+.tl small{display:block;color:var(--mut);font-size:12.5px}
+
+.rv{opacity:0;transform:translateY(30px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+
+@media (max-width:1180px){
+  .menu,.track{display:none}.burger{display:block}
+  .nav{height:80px}.logo svg{width:60px;height:60px}
+  .strip{grid-template-columns:1fr}
+  .hot{display:flex;justify-content:space-between;align-items:center;padding:16px 30px}
+  .offs{padding:20px 30px}
+  .off{padding:0 18px}
+}
+@media (max-width:860px){
+  .wrap{padding:0 20px}
+  .hero{height:560px}
+  .hero::after{background:linear-gradient(180deg,rgba(6,46,48,.35),rgba(6,46,48,.8) 60%)}
+  .hero .in{justify-content:flex-end;padding-bottom:40px}
+  .tag{margin-left:-20px;padding:5px 26px 7px 20px}
+  .hero p{font-size:16px}
+  .offs{grid-template-columns:1fr;gap:14px;padding:20px}
+  .off{padding:0;border-left:0;border-top:1px solid rgba(255,255,255,.45);padding-top:12px}
+  .off:first-child{border-top:0;padding-top:0}
+  .off h4 br{display:none}
+  .hot{padding:16px 20px}.hot b{font-size:17px}.hot p{font-size:19px}
+  .sec{padding:64px 0}
+  .svc{grid-template-columns:1fr 1fr;gap:8px;margin-top:30px}
+  .sv span{font-size:14px;padding:3px 14px 5px;bottom:14px}
+  .intro{font-size:15.5px;margin-top:50px;text-align:left}
+  .calc{padding:60px 0}
+  .cg{grid-template-columns:1fr;gap:20px}
+  .card{padding:22px}
+  .wg{grid-template-columns:1fr 1fr;gap:34px 16px}
+  .ic{width:110px;height:110px}.ic svg{width:54px;height:54px}
+  .wg h3{font-size:17px}.wg p{font-size:14px}
+  .logos span{font-size:22px}
+  .rbox{padding:24px 18px}
+  .rg{grid-template-columns:1fr}
+  .rc{grid-template-columns:1fr}
+  .ag{grid-template-columns:1fr}
+  summary{font-size:15.5px;align-items:flex-start}
+}
+@media (max-width:420px){.g3{grid-template-columns:1fr 1fr 1fr;gap:6px}.mode button{padding:10px}}
+@media (prefers-reduced-motion:reduce){.rv,.up{opacity:1;transform:none;transition:none;animation:none}.logos div,.hero img{animation:none}}
+</style>
+</head>
+<body>
+<div class="demo">เว็บไซต์ตัวอย่างโดย <b>ทีม SBL</b> · ข้อมูลสมมติ</div>
+
+<header id="hd">
+  <div class="wrap nav">
+    <a class="logo" href="#top" aria-label="Fah Sai Express หน้าแรก">
+      <svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="37" fill="#fff" stroke="#F05A28" stroke-width="4"/><path d="M12 46a28 28 0 0 1 56 0" fill="none" stroke="#FBB829" stroke-width="5"/><path d="M18 46a22 22 0 0 1 44 0" fill="none" stroke="#2BA8E0" stroke-width="4"/><text x="40" y="40" text-anchor="middle" font-family="Prompt" font-weight="700" font-size="15" fill="#F05A28">FAH·SAI</text><text x="40" y="56" text-anchor="middle" font-family="Prompt" font-weight="700" font-style="italic" font-size="12" fill="#1B1B1B">EXPRESS</text></svg>
+    </a>
+    <nav class="menu" aria-label="เมนูหลัก"><a class="on" href="#top">หน้าแรก</a><a href="#about">เกี่ยวกับเรา</a><a href="#services">บริการของเรา</a><a href="#calc">ตรวจสอบค่าส่ง</a><a href="#why">ขั้นตอนการส่งพัสดุ</a><a href="#articles">บทความ</a><a href="#faq">FAQ</a><a href="#contact">ติดต่อเรา</a></nav>
+    <button class="track" id="tb"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="7" cy="7" r="5"/><path d="m11 11 4 4"/></svg>เช็คสถานะพัสดุ</button>
+    <button class="burger" id="mb" aria-label="เปิดเมนู" aria-expanded="false"><i></i><i></i><i></i></button>
+  </div>
+  <nav class="mm" id="mm" aria-label="เมนูมือถือ"><a href="#services">บริการของเรา</a><a href="#calc">ตรวจสอบค่าส่ง และจองรับพัสดุ</a><a href="#why">ทำไมต้องฟ้าใส</a><a href="#articles">บทความ</a><a href="#faq">คำถามที่พบบ่อย</a><a href="#" id="tb2">เช็คสถานะพัสดุ</a></nav>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <img src="img/hero.jpg" alt="ภาพมุมสูงของท่าเรือ เรือขนตู้คอนเทนเนอร์จอดเทียบท่า">
+    <div class="wrap in">
+      <p class="tag up">ฟ้าใส เอ็กซ์เพรส</p>
+      <h1 class="up" style="animation-delay:.15s">ส่งของไปต่างประเทศ<small>สะดวก รวดเร็ว จบในที่เดียว</small></h1>
+      <p class="up" style="animation-delay:.3s">ส่งทางเครื่องบิน 3–5 วัน ทางเรือ 30–45 วัน ไปออสเตรเลีย อเมริกา ญี่ปุ่น ยุโรป รถเข้ารับพัสดุถึงบ้านในกรุงเทพฯ</p>
+      <div class="cta up" style="animation-delay:.45s"><a class="btn" href="#calc">เช็คค่าส่งทันที</a><a class="btn w" href="#" id="tb3">เช็คสถานะพัสดุ</a></div>
+    </div>
+  </section>
+
+  <section class="strip" id="contact">
+    <div class="hot"><b><svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>HOT LINE</b><p>08x-xxx-xxxx</p></div>
+    <div class="offs">
+      <div class="off"><div><h4>สาขากรุงเทพฯ <br>BANGKOK</h4><p><svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>08x-xxx-xxxx</p></div><div class="so"><a href="#contact" aria-label="Facebook">f</a><a href="#contact" aria-label="LINE">LINE</a></div></div>
+      <div class="off"><div><h4>SYDNEY OFFICE</h4><p><svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>+61 4xx xxx xxx</p></div><div class="so"><a href="#contact" aria-label="Facebook">f</a><a href="#contact" aria-label="LINE">LINE</a></div></div>
+      <div class="off"><div><h4>LOS ANGELES OFFICE</h4><p><svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>+1 xxx xxx xxxx</p></div><div class="so"><a href="#contact" aria-label="Facebook">f</a><a href="#contact" aria-label="LINE">LINE</a></div></div>
+    </div>
+  </section>
+
+  <section class="sec" id="services">
+    <div class="wrap">
+      <h2 class="h2 rv">บริการส่งของไปต่างประเทศราคาประหยัด ผ่านเครือข่ายขนส่งชั้นนำ</h2>
+      <div class="svc">
+        <a class="sv rv" href="#calc"><img src="img/s-air.jpg" alt="มองออกจากประตูห้องเก็บสินค้าของเครื่องบินบนลานจอด" loading="lazy"><span>ส่งพัสดุทางเครื่องบิน</span></a>
+        <a class="sv rv d1" href="#calc"><img src="img/s-sea.jpg" alt="เรือขนตู้คอนเทนเนอร์กลางทะเล" loading="lazy"><span>ส่งพัสดุทางเรือ</span></a>
+        <a class="sv rv d2" href="#calc"><img src="img/s-food.jpg" alt="ขนมไทยและของแห้งบรรจุถุง" loading="lazy"><span>ส่งอาหารแห้ง/แช่แข็ง</span></a>
+        <a class="sv rv d3" href="#calc"><img src="img/s-pack.jpg" alt="พนักงานติดเทปปิดกล่องพัสดุ" loading="lazy"><span>บริการแพ็คพัสดุ</span></a>
+        <a class="sv rv" href="#faq"><img src="img/s-docs.jpg" alt="เจ้าหน้าที่ใส่หูฟังให้บริการลูกค้า" loading="lazy"><span>เตรียมเอกสารส่งออก</span></a>
+        <a class="sv rv d1" href="#faq"><img src="img/s-permit.jpg" alt="พระพุทธรูปหลายองค์วางเรียงกัน" loading="lazy"><span>ขอใบอนุญาตกรมศิลป์</span></a>
+        <a class="sv rv d2" href="#calc"><img src="img/s-pickup.jpg" alt="คนขับรถตู้รับส่งพัสดุ" loading="lazy"><span>เข้ารับพัสดุหน้าบ้าน</span></a>
+        <a class="sv rv d3" href="#faq"><img src="img/s-shop.jpg" alt="ทีมงานตรวจรายการสินค้าในโกดัง" loading="lazy"><span>ฝากซื้อ/รอรวมสินค้า</span></a>
+      </div>
+      <div class="intro rv" id="about">
+        <p>อยากส่งเอกสาร ของฝาก หรือสินค้าไปต่างประเทศ แต่ไม่รู้จะเริ่มอย่างไร ไม่อยากเสียเวลากับเอกสารศุลกากร ฟ้าใส เอ็กซ์เพรส ช่วยดูแลให้ตั้งแต่แพ็กของจนถึงมือผู้รับ</p>
+        <h3>บริการของเรา</h3>
+        <p><span class="or">ฟ้าใส เอ็กซ์เพรส</span> ให้บริการส่งของไปต่างประเทศมาตั้งแต่ปี 2557 ส่งได้ทั้งเอกสารด่วน ของใช้ส่วนตัว อาหารแห้ง อาหารแช่แข็ง และสินค้าตัวอย่างสำหรับ SME เลือกได้ทั้งทางเครื่องบิน (3–5 วัน) และทางเรือ (30–45 วัน) ทีมงานช่วยเลือกวิธีส่งที่คุ้มที่สุดตามน้ำหนักและขนาดของกล่อง</p>
+        <p><span class="or">ฟ้าใส เอ็กซ์เพรส</span> มีสาขาดูแลลูกค้าใน 3 เมือง คือ กรุงเทพฯ ซิดนีย์ และลอสแอนเจลิส ส่งได้ใน 4 ขั้นตอน กรอกรายละเอียด นำของมาส่งหรือนัดรถเข้ารับ ทีมงานแพ็กและชำระเงิน แล้วติดตามสถานะได้ตลอด 24 ชั่วโมง</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="calc" id="calc">
+    <div class="wrap">
+      <h2 class="h2 rv">เช็คค่าส่ง และจองรถเข้ารับพัสดุ</h2>
+      <div class="cg">
+        <div class="card rv">
+          <h3><em>1</em>คำนวณค่าส่ง</h3>
+          <div class="fs" id="cf">
+            <label>ประเทศปลายทาง<select id="cty"><option value="au">ออสเตรเลีย</option><option value="us">สหรัฐอเมริกา</option><option value="jp">ญี่ปุ่น</option><option value="uk">สหราชอาณาจักร</option><option value="de">เยอรมนี</option></select></label>
+            <div class="mode" role="group" aria-label="วิธีส่ง"><button type="button" class="on" data-m="air"><b>ทางเครื่องบิน</b><small>3–5 วันทำการ</small></button><button type="button" data-m="sea"><b>ทางเรือ</b><small>30–45 วัน · ขั้นต่ำ 20 กก.</small></button></div>
+            <label>น้ำหนักจริง (กก.)<input id="kg" type="number" min="0.5" step="0.5" value="8"></label>
+            <div><p style="font-size:14px;color:var(--mut);margin-bottom:4px">ขนาดกล่อง ยาว × กว้าง × สูง (ซม.)</p><div class="g3"><input id="l" type="number" min="1" value="50" aria-label="ยาว"><input id="w" type="number" min="1" value="40" aria-label="กว้าง"><input id="h" type="number" min="1" value="40" aria-label="สูง"></div></div>
+          </div>
+          <div class="res" id="res"></div>
+        </div>
+        <form class="card rv d1" id="bf">
+          <h3><em>2</em>จองรถเข้ารับพัสดุ</h3>
+          <div class="fs">
+            <div class="g2"><label>ชื่อผู้ส่ง<input name="n" required value="คุณฝน"></label><label>เบอร์โทร<input name="t" required value="08x-xxx-xxxx"></label></div>
+            <label>เขตที่ให้เข้ารับ (กรุงเทพฯ)<select name="z"><option>บางนา</option><option>ลาดพร้าว</option><option>บางกะปิ</option><option>สาทร</option><option>บางแค</option><option>จตุจักร</option></select></label>
+            <div class="g2"><label>วันที่เข้ารับ<input name="d" type="date" required></label><label>ช่วงเวลา<select name="s"><option>09–12 น.</option><option>13–16 น.</option><option>16–19 น.</option></select></label></div>
+            <label>ของที่ส่ง<input name="i" value="ขนมไทย เสื้อผ้า ของใช้ส่วนตัว"></label>
+            <button class="btn go" type="submit">ยืนยันการจอง</button>
+            <p style="font-size:13px;color:var(--mut)">ค่ารถเข้ารับฟรีเมื่อพัสดุเกิน 10 กก. · ชำระเงินหลังทีมงานชั่งน้ำหนักจริง</p>
+          </div>
+          <div class="ok" id="ok" role="status"><b>จองรถเข้ารับแล้ว (ตัวอย่าง)</b> สาขาได้รับข้อความนี้ทาง LINE:<div class="lm" id="lm"></div></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="why" id="why">
+    <img src="img/why.jpg" alt="" loading="lazy">
+    <div class="wrap">
+      <h2 class="rv">ทำไมต้องเลือกส่งพัสดุไปต่างประเทศ กับฟ้าใส เอ็กซ์เพรส</h2>
+      <p class="lead rv d1">ราคาส่งชัดเจนตั้งแต่ก่อนส่ง ส่งตรงถึงหน้าบ้านผู้รับ และมีทีมงานคนไทยทั้งต้นทางและปลายทาง</p>
+      <div class="wg">
+        <div class="rv"><div class="ic"><svg viewBox="0 0 64 64" fill="currentColor"><circle cx="36" cy="36" r="20" fill="none" stroke="currentColor" stroke-width="6"/><path d="M33 22h6v15h-6z"/><path d="M30 8h12v6H30zM4 30h14v5H4zM8 40h12v5H8zM12 50h12v5H12z"/></svg></div><h3>สะดวก รวดเร็ว คุ้มค่า</h3><p>รถเข้ารับพัสดุหน้าบ้าน แพ็กกล่องให้ฟรี ส่งทางเครื่องบินถึงใน 3–5 วัน</p></div>
+        <div class="rv d1"><div class="ic"><svg viewBox="0 0 64 64" fill="currentColor"><path d="M8 20 30 8l22 12v22L30 54 8 42z" opacity=".85"/><path d="M8 20l22 12 22-12M30 32v22" stroke="#fff" stroke-width="3" fill="none"/><circle cx="44" cy="44" r="10" fill="#fff" stroke="currentColor" stroke-width="5"/><path d="m51 51 8 8" stroke="currentColor" stroke-width="6" stroke-linecap="round"/></svg></div><h3>เช็คสถานะพัสดุตลอด 24 ชม.</h3><p>ติดตามพัสดุออนไลน์ได้ทุกขั้นตอน แจ้งเตือนทาง LINE เมื่อของถึงปลายทาง</p></div>
+        <div class="rv d2"><div class="ic"><svg viewBox="0 0 64 64" fill="currentColor"><path d="M32 6c-12 0-20 9-20 20 0 5 1 8 3 11l-3 9 9-2v12h20V44c7-3 11-10 11-18 0-11-9-20-20-20z"/><path d="M10 26a22 22 0 0 1 44 0" fill="none" stroke="#fff" stroke-width="3"/><rect x="6" y="24" width="8" height="14" rx="3"/><path d="M14 36c0 6 6 9 14 9" fill="none" stroke="currentColor" stroke-width="3"/></svg></div><h3>ทีมงานคนไทย ทั้งไทย ออสเตรเลีย และอเมริกา</h3><p>มีสาขาและเจ้าหน้าที่พูดไทยพร้อมช่วยทั้งฝั่งผู้ส่งและผู้รับ</p></div>
+        <div class="rv d3"><div class="ic"><svg viewBox="0 0 64 64" fill="currentColor"><rect x="6" y="18" width="44" height="26" rx="4"/><circle cx="28" cy="31" r="7" fill="#fff"/><rect x="14" y="26" width="44" height="26" rx="4" opacity=".55"/><path d="M26 28h4v6h-4z" fill="currentColor"/></svg></div><h3>ชำระเงินได้หลายสกุล</h3><p>จ่ายเป็นบาท ดอลลาร์ออสเตรเลีย หรือดอลลาร์สหรัฐ โอนหรือสแกนจ่ายได้</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec pt">
+    <div class="wrap">
+      <h2 class="rv">พันธมิตรของเรา</h2>
+      <p class="lead rv d1"><span class="or">ฟ้าใส เอ็กซ์เพรส</span> ส่งผ่านเครือข่ายขนส่งระหว่างประเทศหลายเจ้า เพื่อเลือกเส้นทางที่เร็วและคุ้มที่สุดให้พัสดุแต่ละชิ้น</p>
+    </div>
+    <div class="logos" aria-label="พันธมิตรขนส่ง (ชื่อสมมติ)"><div>
+      <span style="color:#4B2D8F">SkyLink</span><span style="color:#7A4A12">OCEANIC</span><span style="color:#111">PacificPost</span><span style="color:#E8562A">AEROCARGO</span><span style="color:#1A4FA0">TransGlobe</span><span style="color:#C8102E">SWIFTWAY</span><span style="color:#0D7C66">BlueHarbor</span>
+      <span style="color:#4B2D8F">SkyLink</span><span style="color:#7A4A12">OCEANIC</span><span style="color:#111">PacificPost</span><span style="color:#E8562A">AEROCARGO</span><span style="color:#1A4FA0">TransGlobe</span><span style="color:#C8102E">SWIFTWAY</span><span style="color:#0D7C66">BlueHarbor</span>
+    </div></div>
+  </section>
+
+  <section class="rvw" id="reviews">
+    <div class="wrap">
+      <h2 class="rv">รีวิวจากผู้ส่งจริง</h2>
+      <div class="rbox rv d1">
+        <p>ส่งของไปหาครอบครัวและลูกค้าต่างประเทศ ด้วยราคาที่บอกชัดตั้งแต่แรก กับฟ้าใส เอ็กซ์เพรส</p>
+        <div class="rg">
+          <div class="sum"><b>ยอดเยี่ยม</b><div class="stars" aria-label="5 ดาว">★★★★★</div><small>4.9 จาก 5 · 412 รีวิว</small></div>
+          <div class="rc">
+            <article><div class="who"><span class="av" style="background:#4E6E81">ต</span><div><b>คุณต่าย</b><small>ส่งไปซิดนีย์ · 9 ธ.ค. 2569</small></div></div><div class="stars">★★★★★</div><p>ส่งขนมกับยาสามัญไปให้ลูก 12 กก. ทางเครื่องบิน ถึงใน 4 วัน แพ็กกล่องแน่นมาก ไม่มีอะไรแตกเลยค่ะ</p></article>
+            <article><div class="who"><span class="av" style="background:#B85C38">พ</span><div><b>คุณพล</b><small>ร้านผ้าไหม · 2 ธ.ค. 2569</small></div></div><div class="stars">★★★★★</div><p>ส่งสินค้าตัวอย่างไปลูกค้าที่ลอสแอนเจลิสทุกเดือน ทีมงานช่วยทำเอกสารส่งออกให้ ไม่ติดศุลกากรสักครั้ง</p></article>
+            <article><div class="who"><span class="av" style="background:#6A8D73">อ</span><div><b>คุณแอน</b><small>ส่งไปโตเกียว · 27 พ.ย. 2569</small></div></div><div class="stars">★★★★★</div><p>นัดรถมารับที่คอนโดได้ เช็คค่าส่งในเว็บกับที่จ่ายจริงตรงกัน ติดตามสถานะใน LINE ได้ตลอด</p></article>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec art" id="articles">
+    <div class="wrap">
+      <h2 class="h2 rv" style="font-size:clamp(32px,3vw,40px)">บทความ</h2>
+      <p class="lead rv d1">เรื่องที่ควรรู้ก่อนส่งของไปต่างประเทศ ช่วยให้ส่งง่ายขึ้นและประหยัดขึ้น</p>
+      <div class="ag">
+        <a class="rv" href="#articles"><div class="im"><img src="img/a1.jpg" alt="พนักงานแพ็กกล่องพัสดุในห้องเก็บของ" loading="lazy"></div><small>วิธีแพ็ก</small><h3>แพ็กกล่องอย่างไรให้ของไม่แตก และไม่โดนคิดค่าน้ำหนักเกิน</h3></a>
+        <a class="rv d1" href="#articles"><div class="im"><img src="img/a2.jpg" alt="แผงขายของแห้งในตลาดไทย" loading="lazy"></div><small>ส่งอาหาร</small><h3>ของแห้งและขนมไทย ส่งไปออสเตรเลียได้แค่ไหน ต้องแจ้งอะไรบ้าง</h3></a>
+        <a class="rv d2" href="#articles"><div class="im"><img src="img/a3.jpg" alt="ภาพมุมสูงท่าเรือตอนกลางคืน" loading="lazy"></div><small>ค่าส่ง</small><h3>ทำไมของเบาแต่ค่าส่งแพง เข้าใจน้ำหนักปริมาตรใน 3 นาที</h3></a>
+      </div>
+      <div class="c rv"><a class="btn" href="#articles">อ่านบทความเพิ่มเติม</a></div>
+    </div>
+  </section>
+
+  <section class="wrap faq" id="faq">
+    <h2 class="rv">คำถามที่พบบ่อย (FAQs)</h2>
+    <div class="rv">
+      <details open><summary>1. ส่งพัสดุไปต่างประเทศกับฟ้าใส เอ็กซ์เพรส ได้ทางไหนบ้าง?</summary><div class="a">เลือกได้ 3 ช่องทาง<ul><li>นำของมาส่งเองที่สาขากรุงเทพฯ (เปิดทุกวัน 09:00–19:00)</li><li>ส่งผ่านขนส่งในประเทศมาที่สาขา แล้วทีมงานแพ็กต่อให้</li><li>นัดรถเข้ารับพัสดุถึงบ้าน (เฉพาะกรุงเทพฯ และปริมณฑล)</li></ul></div></details>
+      <details><summary>2. อยู่ต่างจังหวัดจะส่งพัสดุเข้ามาอย่างไร?</summary><div class="a">ส่งผ่านขนส่งในประเทศมาที่สาขากรุงเทพฯ ได้เลย แจ้งเลขพัสดุทาง LINE ทีมงานจะชั่งน้ำหนัก ส่งรูปกล่อง และแจ้งยอดก่อนส่งออก</div></details>
+      <details><summary>3. ค่าส่งคิดอย่างไร มีขั้นต่ำหรือไม่?</summary><div class="a">ทางเครื่องบินไม่มีขั้นต่ำ ทางเรือขั้นต่ำ 20 กก. ค่าส่งคิดจากน้ำหนักจริงหรือน้ำหนักปริมาตร อย่างไหนมากกว่าใช้อย่างนั้น</div></details>
+      <details><summary>4. น้ำหนักปริมาตร (Volume Weight) คำนวณอย่างไร?</summary><div class="a">ยาว × กว้าง × สูง (ซม.) ÷ 5,000 เช่น กล่อง 50×40×40 ซม. มีน้ำหนักปริมาตร 16 กก. ถ้าของจริงหนัก 8 กก. จะคิดที่ 16 กก.</div></details>
+      <details><summary>5. ส่งของทางเครื่องบินใช้เวลากี่วัน?</summary><div class="a">ออสเตรเลียและญี่ปุ่น 3–5 วันทำการ อเมริกาและยุโรป 4–7 วันทำการ นับจากวันที่ของออกจากคลัง</div></details>
+      <details><summary>6. ผู้รับปลายทางต้องจ่ายภาษีนำเข้าหรือไม่?</summary><div class="a">ขึ้นกับกฎของแต่ละประเทศและมูลค่าของ ทีมงานจะแจ้งเกณฑ์ภาษีของประเทศปลายทางให้ก่อนส่งทุกครั้ง</div></details>
+      <details><summary>7. ถ้าพัสดุสูญหายหรือเสียหาย จะได้รับการชดเชยอย่างไร?</summary><div class="a">ทุกกล่องมีประกันพื้นฐานสูงสุด 3,000 บาท และซื้อประกันเพิ่มได้ 2% ของมูลค่าของ</div></details>
+    </div>
+  </section>
+</main>
+
+<footer>© 2569 FAH SAI EXPRESS (ชื่อสมมติ) · เว็บไซต์ตัวอย่างโดยทีม SBL · ภาพจาก Pexels</footer>
+
+<div class="md" id="md" role="dialog" aria-modal="true" aria-label="เช็คสถานะพัสดุ">
+  <div class="mb">
+    <button class="x" id="mx" aria-label="ปิด">×</button>
+    <h3>เช็คสถานะพัสดุ</h3>
+    <form id="tf"><input id="tn" value="FS2612-48817" aria-label="เลขพัสดุ"><button>ค้นหา</button></form>
+    <small style="color:var(--mut)">ลองเลขตัวอย่าง FS2612-48817</small>
+    <ul class="tl" id="tl"></ul>
+  </div>
+</div>
+
+<script>
+const $=s=>document.querySelector(s);
+const hd=$('#hd');addEventListener('scroll',()=>hd.classList.toggle('sh',scrollY>20),{passive:true});
+const mb=$('#mb'),mm=$('#mm');mb.onclick=()=>{const o=mm.classList.toggle('open');mb.setAttribute('aria-expanded',o)};
+mm.onclick=e=>{if(e.target.tagName==='A'){mm.classList.remove('open');mb.setAttribute('aria-expanded',false)}};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+// calculator
+const R={au:['ออสเตรเลีย',380,95],us:['สหรัฐอเมริกา',450,120],jp:['ญี่ปุ่น',290,80],uk:['สหราชอาณาจักร',480,130],de:['เยอรมนี',470,125]};
+let mode='air',quote='';
+const fmt=n=>Math.round(n).toLocaleString('th-TH');
+function calc(){
+  const c=R[$('#cty').value],kg=+$('#kg').value||0,vol=(+$('#l').value*+$('#w').value*+$('#h').value)/5000;
+  let ch=Math.max(kg,vol);ch=Math.ceil(ch*2)/2;
+  const air=mode==='air',min=air?0:20,used=Math.max(ch,min),rate=air?c[1]:c[2],base=air?250:600,tot=base+used*rate;
+  quote=`${c[0]} ทาง${air?'เครื่องบิน':'เรือ'} ${used} กก. ประมาณ ${fmt(tot)} บาท`;
+  $('#res').innerHTML=`<div><span>น้ำหนักจริง</span><span>${kg} กก.</span></div><div><span>น้ำหนักปริมาตร</span><span>${vol.toFixed(1)} กก.</span></div><div><span>น้ำหนักที่ใช้คิด${!air&&ch<20?' (ขั้นต่ำทางเรือ)':''}</span><span><b>${used} กก.</b></span></div><div><span>อัตรา ${fmt(rate)} บาท/กก. + ค่าดำเนินการ</span><span>${fmt(base)} บาท</span></div><div class="t"><span>ค่าส่งโดยประมาณ</span><b>${fmt(tot)} ฿</b></div><small>ระยะเวลา ${air?'3–5 วันทำการ':'30–45 วัน'} · ราคาจริงคิดจากน้ำหนักที่ชั่งที่สาขา</small>`;
+}
+document.querySelectorAll('.mode button').forEach(b=>b.onclick=()=>{mode=b.dataset.m;document.querySelectorAll('.mode button').forEach(x=>x.classList.toggle('on',x===b));calc()});
+['#cty','#kg','#l','#w','#h'].forEach(s=>$(s).addEventListener('input',calc));calc();
+
+const bf=$('#bf');bf.d.value=new Date(Date.now()+2*864e5).toISOString().slice(0,10);
+bf.onsubmit=e=>{e.preventDefault();
+  $('#lm').textContent=`จองรถเข้ารับพัสดุ\nผู้ส่ง: ${bf.n.value} · ${bf.t.value}\nเขต: ${bf.z.value} วันที่ ${bf.d.value} ช่วง ${bf.s.value}\nของที่ส่ง: ${bf.i.value}\nประเมินค่าส่ง: ${quote}`;
+  $('#ok').classList.add('show');};
+
+// tracking modal
+const md=$('#md');const openT=e=>{e&&e.preventDefault();md.classList.add('open');$('#tn').focus()};
+['#tb','#tb2','#tb3'].forEach(s=>$(s).addEventListener('click',openT));
+$('#mx').onclick=()=>md.classList.remove('open');md.onclick=e=>{if(e.target===md)md.classList.remove('open')};
+addEventListener('keydown',e=>{if(e.key==='Escape')md.classList.remove('open')});
+$('#tf').onsubmit=e=>{e.preventDefault();const tl=$('#tl');
+  const S=[['d','รับพัสดุที่สาขากรุงเทพฯ','15 ธ.ค. 2569 · 10:42 · 12.5 กก.'],['d','แพ็กและออกเอกสารส่งออกแล้ว','15 ธ.ค. 2569 · 16:05'],['d','เครื่องบินออกจากสุวรรณภูมิ','16 ธ.ค. 2569 · 23:50'],['n','ผ่านพิธีการศุลกากร ซิดนีย์','กำลังดำเนินการ'],['','นำจ่ายถึงผู้รับ','คาดว่า 19–20 ธ.ค. 2569']];
+  tl.innerHTML=`<li class="d" style="padding-bottom:10px"><b>${$('#tn').value.toUpperCase()}</b> · กรุงเทพฯ → ซิดนีย์ (ข้อมูลตัวอย่าง)</li>`+S.map(s=>`<li class="${s[0]}">${s[1]}<small>${s[2]}</small></li>`).join('');tl.classList.add('show')};
+</script>
+</body>
+</html>

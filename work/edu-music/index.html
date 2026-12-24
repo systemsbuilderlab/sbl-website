@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+<title>โน้ตใบไม้ มิวสิค สตูดิโอ · Notebai Music Studio</title>
+<meta name="description" content="โรงเรียนดนตรีสอนตัวต่อตัว เปียโน ไวโอลิน กีตาร์ ร้องเพลง กลอง อูคูเลเล่ เลือกครู วัน และเวลาเรียนเองได้ทางออนไลน์">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Thai:wght@500;600;700&family=Noto+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1C1B19;--ink2:#2B2926;--cr:#F5EFE4;--pp:#FBF8F2;--mu:#6B655C;--ln:#E4DACB;--ms:#D99A2B;--msl:#F6E7C8;--br:#B8513A;--brl:#F4DED7;--sg:#6F8B6E;--sgl:#E3EBE2;--r:18px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Noto Sans Thai',sans-serif;color:var(--ink);background:var(--pp);line-height:1.7;font-size:16px;overflow-x:hidden}
+img,video{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+h1,h2,h3,h4,.serif{font-family:'Noto Serif Thai',serif;line-height:1.3;font-weight:600}
+.wrap{max-width:1240px;margin:0 auto;padding-left:32px;padding-right:32px}
+.demo{height:32px;background:#0F0E0D;color:#E8E2D8;font-size:13px;display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden;position:relative;z-index:70}
+.demo b{color:#fff;margin:0 4px}
+/* header */
+header{position:fixed;left:0;right:0;top:32px;z-index:60;transition:background .35s,top .35s,box-shadow .35s;color:#fff}
+header.sc{background:rgba(251,248,242,.97);color:var(--ink);top:0;box-shadow:0 1px 0 var(--ln);backdrop-filter:blur(8px)}
+.hd{display:flex;align-items:center;justify-content:space-between;height:82px;gap:20px}
+header.sc .hd{height:70px}
+.logo{display:flex;align-items:center;gap:12px}
+.logo svg{width:40px;height:40px;flex:none}
+.logo b{display:block;font-family:'Noto Serif Thai';font-size:19px;line-height:1.15;white-space:nowrap}
+.logo small{display:block;font-size:11px;letter-spacing:.2em;opacity:.75;white-space:nowrap}
+nav ul{display:flex;list-style:none;gap:2px}
+nav a{display:block;padding:8px 13px;font-size:15px;font-weight:500;position:relative;white-space:nowrap}
+nav a:after{content:"";position:absolute;left:13px;right:13px;bottom:4px;height:1.5px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .3s}
+nav a:hover:after{transform:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 26px;border-radius:40px;font-weight:600;transition:background .25s,color .25s,transform .25s,border-color .25s;white-space:nowrap;font-size:15.5px}
+.btn:hover{transform:translateY(-2px)}
+.btn.ms{background:var(--ms);color:var(--ink)}
+.btn.ms:hover{background:#E8AC40}
+.btn.ink{background:var(--ink);color:#fff}
+.btn.ink:hover{background:var(--br)}
+.btn.gh{border:1.5px solid currentColor;padding:11.5px 24px}
+.btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.burger{display:none;width:44px;height:44px;border-radius:50%;border:1.5px solid currentColor;align-items:center;justify-content:center}
+.burger span,.burger span:before,.burger span:after{display:block;width:18px;height:1.5px;background:currentColor;position:relative}
+.burger span:before,.burger span:after{content:"";position:absolute;left:0}
+.burger span:before{top:-6px}.burger span:after{top:6px}
+.drawer{position:fixed;inset:0;z-index:80;background:var(--ink);color:#fff;padding:24px 28px;display:flex;flex-direction:column;opacity:0;visibility:hidden;transition:.35s;overflow:hidden}
+.drawer.op{opacity:1;visibility:visible}
+.drawer .x{align-self:flex-end;width:44px;height:44px;border-radius:50%;border:1.5px solid rgba(255,255,255,.4);font-size:22px;color:#fff}
+.drawer a{font-family:'Noto Serif Thai';font-size:26px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.1)}
+.drawer .btn{margin-top:26px;font-family:'Noto Sans Thai';font-size:16px;border:0}
+/* hero */
+.hero{position:relative;height:92vh;min-height:640px;max-height:900px;color:#fff;overflow:hidden;background:#2a1d12}
+.hero video,.hero .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(18,14,10,.82) 0%,rgba(18,14,10,.55) 50%,rgba(18,14,10,.25) 100%),linear-gradient(0deg,rgba(18,14,10,.6),transparent 40%)}
+.hero .wrap{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:center;padding-top:80px}
+.hero .ey{font-size:14px;letter-spacing:.22em;text-transform:uppercase;color:var(--ms);font-weight:600;margin-bottom:18px;display:flex;align-items:center;gap:12px}
+.hero .ey:before{content:"";width:40px;height:1.5px;background:var(--ms)}
+.hero h1{font-size:64px;max-width:760px;font-weight:600;letter-spacing:-.01em}
+.hero h1 i{font-style:normal;color:var(--ms)}
+.hero p{font-size:19px;max-width:560px;opacity:.88;margin:20px 0 34px}
+.qb{display:flex;align-items:stretch;background:rgba(251,248,242,.97);color:var(--ink);border-radius:60px;padding:8px;max-width:720px;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.qb label{flex:1;display:flex;flex-direction:column;justify-content:center;padding:6px 22px;border-right:1px solid var(--ln);min-width:0}
+.qb label:nth-of-type(2){border:0}
+.qb small{font-size:12px;color:var(--mu);font-weight:500}
+.qb select{border:0;background:none;font-weight:600;font-size:16px;padding:2px 0;cursor:pointer;outline:0;width:100%}
+.qb .btn{flex:none}
+.hero .vctl{position:absolute;right:32px;bottom:30px;z-index:3;width:46px;height:46px;border-radius:50%;border:1.5px solid rgba(255,255,255,.5);color:#fff;display:grid;place-items:center}
+.hero .proof{display:flex;gap:30px;margin-top:34px;font-size:14px;opacity:.9;flex-wrap:wrap}
+.hero .proof b{font-family:'Noto Serif Thai';font-size:24px;display:block;color:#fff;line-height:1.2}
+/* marquee */
+.mq{background:var(--ink);color:var(--cr);overflow:hidden;padding:20px 0;white-space:nowrap}
+.mq .tr{display:inline-flex;gap:46px;animation:mq 36s linear infinite;padding-right:46px}
+.mq span{font-family:'Noto Serif Thai';font-size:28px;display:inline-flex;align-items:center;gap:46px}
+.mq span:after{content:"";width:8px;height:8px;border-radius:50%;background:var(--ms)}
+.mq span em{font-style:italic;opacity:.5;font-family:Georgia,serif;margin-left:12px;font-size:24px}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* sections */
+.sec{padding-top:110px;padding-bottom:110px}
+section[id]{scroll-margin-top:60px}
+.tg{display:inline-block;font-size:13px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:var(--br);margin-bottom:12px}
+.h2{font-size:44px;font-weight:600;letter-spacing:-.01em}
+.ld{color:var(--mu);font-size:17.5px;margin-top:14px;max-width:600px}
+.shd{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:46px;flex-wrap:wrap}
+/* intro */
+.intro .wrap{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.intro .ph{position:relative;height:560px}
+.intro .ph .a{position:absolute;left:0;top:0;width:72%;height:82%;object-fit:cover;border-radius:4px 160px 4px 4px}
+.intro .ph .b{position:absolute;right:0;bottom:0;width:48%;height:48%;object-fit:cover;border-radius:4px;border:10px solid var(--pp)}
+.intro .ph .note{position:absolute;left:8%;bottom:4%;background:var(--ms);color:var(--ink);padding:16px 20px;border-radius:4px;max-width:220px;font-size:14px;line-height:1.45}
+.intro .ph .note b{font-family:'Noto Serif Thai';font-size:30px;display:block;line-height:1.1}
+.feat{display:grid;grid-template-columns:1fr 1fr;gap:26px 30px;margin-top:36px}
+.feat div{border-top:1.5px solid var(--ink);padding-top:16px}
+.feat h4{font-size:19px;margin-bottom:4px}
+.feat p{font-size:14.5px;color:var(--mu)}
+/* instruments accordion */
+.ins{background:var(--cr)}
+.acc{display:flex;gap:12px;height:520px}
+.pn{flex:1;position:relative;border-radius:var(--r);overflow:hidden;cursor:pointer;transition:flex .6s cubic-bezier(.2,.7,.2,1);min-width:0;text-align:left;color:#fff;background:#222}
+.pn img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.pn:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(18,14,10,.85),rgba(18,14,10,.1) 60%)}
+.pn.on{flex:4.2}
+.pn:hover img{transform:scale(1.04)}
+.pn .vt{position:absolute;left:50%;bottom:30px;z-index:2;writing-mode:vertical-rl;transform:translateX(-50%) rotate(180deg);font-family:'Noto Serif Thai';font-size:24px;white-space:nowrap;transition:opacity .3s}
+.pn.on .vt{opacity:0}
+.pn .bd{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:32px;opacity:0;transform:translateY(16px);transition:opacity .4s .15s,transform .4s .15s;pointer-events:none}
+.pn.on .bd{opacity:1;transform:none;pointer-events:auto}
+.pn .bd small{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--ms);font-weight:600}
+.pn .bd h3{font-size:36px;margin:2px 0 8px}
+.pn .bd p{max-width:460px;font-size:15.5px;opacity:.9}
+.pn .bd .mt{display:flex;gap:22px;margin:16px 0 20px;font-size:14px;flex-wrap:wrap}
+.pn .bd .mt b{display:block;font-size:17px}
+/* teachers */
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips button{padding:8px 18px;border-radius:40px;border:1.5px solid var(--ln);font-size:14.5px;font-weight:500;transition:.2s}
+.chips button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.tg4{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.tch{background:#fff;border:1px solid var(--ln);border-radius:var(--r);padding:26px 24px 22px;display:flex;flex-direction:column;transition:transform .3s,box-shadow .3s}
+.tch:hover{transform:translateY(-5px);box-shadow:0 18px 40px rgba(28,27,25,.08)}
+.tch.hide{display:none}
+.tch .tp{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.av{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;font-family:'Noto Serif Thai';font-size:22px;font-weight:600;flex:none}
+.tch h3{font-size:19px;line-height:1.3}
+.tch .rl{font-size:13.5px;color:var(--br);font-weight:600}
+.tch p{font-size:14px;color:var(--mu);flex:1}
+.tch .tags{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 16px}
+.tch .tags span{font-size:12.5px;background:var(--cr);border-radius:20px;padding:2px 10px}
+.tch .ft{display:flex;justify-content:space-between;align-items:center;border-top:1px dashed var(--ln);padding-top:14px;font-size:13px;color:var(--mu)}
+.tch .ft button{font-weight:600;color:var(--ink);font-size:14px;display:inline-flex;align-items:center;gap:6px}
+.tch .ft button:hover{color:var(--br)}
+/* pricing */
+.price{background:var(--ink);color:var(--cr)}
+.price .tg{color:var(--ms)}
+.price .ld{color:#B9B1A5}
+.dur{display:inline-flex;background:rgba(255,255,255,.08);border-radius:40px;padding:5px}
+.dur button{padding:9px 20px;border-radius:40px;font-weight:600;font-size:14.5px;color:#CFC7BB}
+.dur button.on{background:var(--ms);color:var(--ink)}
+.pg{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.pc{border:1px solid rgba(255,255,255,.14);border-radius:var(--r);padding:30px 26px;display:flex;flex-direction:column;position:relative;transition:border-color .3s}
+.pc:hover{border-color:rgba(255,255,255,.4)}
+.pc.hot{background:var(--cr);color:var(--ink);border-color:var(--cr)}
+.pc .rb{position:absolute;top:-12px;left:26px;background:var(--br);color:#fff;font-size:12.5px;font-weight:600;padding:3px 12px;border-radius:20px}
+.pc h3{font-size:22px}
+.pc .sub{font-size:14px;opacity:.7;margin-top:2px}
+.pc .amt{font-family:'Noto Serif Thai';font-size:44px;font-weight:600;margin:20px 0 0;line-height:1.1}
+.pc .amt small{font-size:16px;font-family:'Noto Sans Thai';font-weight:500;opacity:.7}
+.pc .per{font-size:13.5px;opacity:.7;min-height:22px}
+.pc .per s{opacity:.7}
+.pc ul{list-style:none;margin:22px 0 26px;display:grid;gap:9px;font-size:14.5px;flex:1}
+.pc li{padding-left:24px;position:relative}
+.pc li:before{content:"";position:absolute;left:0;top:10px;width:12px;height:2px;background:var(--ms)}
+.pc .btn{width:100%}
+.pc:not(.hot) .btn{border:1.5px solid rgba(255,255,255,.4);color:#fff;background:none}
+.pc:not(.hot) .btn:hover{background:#fff;color:var(--ink)}
+.pnote{margin-top:24px;font-size:14px;color:#9E968A}
+/* booking */
+.book{background:var(--cr)}
+.bk{display:grid;grid-template-columns:1fr 340px;gap:26px;align-items:start}
+.bmain{background:#fff;border-radius:24px;border:1px solid var(--ln);overflow:hidden}
+.stp{display:flex;border-bottom:1px solid var(--ln);overflow-x:auto;scrollbar-width:none}
+.stp::-webkit-scrollbar{display:none}
+.stp button{flex:1;display:flex;align-items:center;gap:10px;padding:18px 18px;font-size:14.5px;font-weight:500;color:var(--mu);white-space:nowrap;border-bottom:2.5px solid transparent;min-width:max-content}
+.stp button i{width:26px;height:26px;border-radius:50%;border:1.5px solid var(--ln);display:grid;place-items:center;font-style:normal;font-size:13px;font-weight:600;flex:none}
+.stp button.on{color:var(--ink);border-bottom-color:var(--ink)}
+.stp button.on i{background:var(--ink);border-color:var(--ink);color:#fff}
+.stp button.dn i{background:var(--sg);border-color:var(--sg);color:#fff}
+.stp button:disabled{cursor:not-allowed;opacity:.55}
+.bp{display:none;padding:32px}
+.bp.on{display:block;animation:fi .4s}
+@keyframes fi{from{opacity:0;transform:translateY(8px)}}
+.bp h3{font-size:24px;margin-bottom:4px}
+.bp .hint{color:var(--mu);font-size:14.5px;margin-bottom:22px}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.opt{border:1.5px solid var(--ln);border-radius:16px;padding:12px;text-align:left;display:flex;gap:12px;align-items:center;transition:border-color .2s,background .2s;position:relative}
+.opt:hover{border-color:#C9BBA6}
+.opt.on{border-color:var(--ink);background:var(--pp)}
+.opt.on:after{content:"";position:absolute;right:10px;top:10px;width:20px;height:20px;border-radius:50%;background:var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.5l3 3 6-6.5' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat}
+.opt img{width:56px;height:56px;border-radius:12px;object-fit:cover;flex:none}
+.opt b{display:block;font-size:16px;line-height:1.3}
+.opt small{font-size:12.5px;color:var(--mu);line-height:1.4;display:block}
+.opt .av{width:52px;height:52px;font-size:18px}
+.opt.dis{opacity:.4;pointer-events:none}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+.cal .wd{text-align:center;font-size:12.5px;color:var(--mu);font-weight:500;padding-bottom:4px}
+.cal button{aspect-ratio:1/1;border-radius:14px;border:1.5px solid var(--ln);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15;transition:.2s;font-size:16px;font-weight:600}
+.cal button small{font-size:10.5px;font-weight:500;color:var(--sg)}
+.cal button:hover:not(:disabled){border-color:var(--ink)}
+.cal button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.cal button.on small{color:var(--msl)}
+.cal button:disabled{opacity:.35;cursor:not-allowed;text-decoration:line-through;font-weight:400}
+.cal .pad{visibility:hidden}
+.mh{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.mh b{font-family:'Noto Serif Thai';font-size:18px}
+.lgd{display:flex;gap:14px;font-size:12.5px;color:var(--mu);flex-wrap:wrap}
+.lgd i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:middle}
+.slots{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:22px}
+.slots button{padding:11px 6px;border-radius:12px;border:1.5px solid var(--ln);font-weight:600;font-size:15px;transition:.2s}
+.slots button:hover:not(:disabled){border-color:var(--ink)}
+.slots button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.slots button:disabled{background:repeating-linear-gradient(-45deg,#F3EEE6,#F3EEE6 5px,#fff 5px,#fff 10px);color:#B6AC9E;cursor:not-allowed;text-decoration:line-through}
+.slots .emp{grid-column:1/-1;color:var(--mu);font-size:14.5px;padding:14px;border:1.5px dashed var(--ln);border-radius:12px;text-align:center}
+.durs{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap}
+.durs button{padding:8px 16px;border-radius:30px;border:1.5px solid var(--ln);font-weight:600;font-size:14px}
+.durs button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.pks{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pk{border:1.5px solid var(--ln);border-radius:16px;padding:16px 18px;text-align:left;transition:.2s;position:relative}
+.pk.on{border-color:var(--ink);background:var(--pp)}
+.pk.dis{opacity:.35;pointer-events:none}
+.pk b{display:block;font-size:16.5px}
+.pk .p{font-family:'Noto Serif Thai';font-size:24px;font-weight:600;margin-top:6px;display:block}
+.pk small{font-size:13px;color:var(--mu)}
+.pk em{position:absolute;right:12px;top:12px;font-style:normal;font-size:12px;font-weight:600;color:var(--br);background:var(--brl);padding:1px 9px;border-radius:20px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fld{margin-bottom:14px}
+.fld label{display:block;font-size:14px;font-weight:500;margin-bottom:6px}
+.fld label em{color:var(--br);font-style:normal}
+.fld input,.fld select,.fld textarea{width:100%;padding:12px 14px;border-radius:12px;border:1.5px solid var(--ln);background:var(--pp);transition:border-color .2s}
+.fld input:focus,.fld select:focus,.fld textarea:focus{outline:0;border-color:var(--ink);background:#fff}
+.fld .er{display:none;color:#B3361F;font-size:13px;margin-top:4px}
+.fld.err input,.fld.err select,.fld.err .pay{border-color:#C9472F}
+.fld.err .er{display:block}
+.pay{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;border-radius:12px;border:1.5px solid transparent}
+.pay label{margin:0;cursor:pointer;position:relative}
+.pay input{position:absolute;opacity:0;pointer-events:none}
+.pay span{display:block;text-align:center;padding:11px 6px;border-radius:12px;border:1.5px solid var(--ln);font-size:14px;font-weight:500;background:var(--pp)}
+.pay input:checked+span{border-color:var(--ink);background:#fff;box-shadow:inset 0 0 0 1px var(--ink)}
+.pay input:focus-visible+span{outline:2px solid var(--ms)}
+.ck{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--mu);margin:6px 0 4px;cursor:pointer}
+.ck input{width:18px;height:18px;margin-top:3px;accent-color:var(--ink);flex:none}
+.bnav{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 32px;border-top:1px solid var(--ln);background:var(--pp)}
+.bnav .msg{font-size:13.5px;color:var(--br);flex:1;text-align:center}
+.side{position:sticky;top:96px;background:var(--ink);color:var(--cr);border-radius:24px;padding:28px;overflow:hidden}
+.side h3{font-size:22px;margin-bottom:16px;color:#fff}
+.side dl{display:grid;gap:12px}
+.side dl div{display:flex;gap:12px;align-items:flex-start;padding-bottom:12px;border-bottom:1px dashed rgba(255,255,255,.14)}
+.side dt{flex:none;width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.08);display:grid;place-items:center;margin-top:2px}
+.side dd{font-size:14.5px;line-height:1.45}
+.side dd small{display:block;font-size:12px;color:#A39B8F}
+.side dd.empty{color:#8C847A}
+.side .tot{margin-top:16px;display:grid;gap:6px;font-size:14.5px}
+.side .tot div{display:flex;justify-content:space-between;gap:10px}
+.side .tot .big{font-size:15px;color:#fff;border-top:1px solid rgba(255,255,255,.18);padding-top:10px;margin-top:4px;align-items:baseline}
+.side .tot .big b{font-family:'Noto Serif Thai';font-size:28px;color:var(--ms)}
+.side .pol{font-size:12.5px;color:#9E968A;margin-top:14px;line-height:1.6}
+.done{display:none;padding:44px 32px;text-align:center}
+.done.on{display:block;animation:fi .5s}
+.done .tick{width:72px;height:72px;border-radius:50%;background:var(--sgl);display:grid;place-items:center;margin:0 auto 16px}
+.done h3{font-size:28px}
+.done .code{display:inline-block;margin:8px 0 6px;font-family:'Noto Serif Thai';font-size:20px;letter-spacing:.08em;background:var(--msl);padding:4px 16px;border-radius:8px}
+.done>p{color:var(--mu)}
+.line{margin:22px auto 0;max-width:400px;background:#8CABD9;border-radius:22px;padding:14px;text-align:left}
+.line .lh{display:flex;align-items:center;gap:8px;color:#fff;font-size:13px;font-weight:600;margin-bottom:10px}
+.line .lh i{width:26px;height:26px;border-radius:50%;background:#06C755;display:grid;place-items:center;font-style:normal;font-size:10px}
+.bub{background:#fff;border-radius:4px 18px 18px 18px;padding:12px 14px;font-size:13.5px;line-height:1.6;white-space:pre-line;color:#222}
+.line small{display:block;text-align:right;font-size:11px;color:#EAF1FB;margin-top:4px}
+/* studio */
+.studio .grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;grid-template-rows:280px 280px;gap:14px}
+.studio figure{position:relative;border-radius:var(--r);overflow:hidden}
+.studio figure img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.studio figure:hover img{transform:scale(1.05)}
+.studio figure:first-child{grid-row:span 2}
+.studio figcaption{position:absolute;left:14px;bottom:14px;background:rgba(251,248,242,.95);border-radius:30px;padding:4px 14px;font-size:13.5px;font-weight:500}
+.studio .tx{background:var(--msl);border-radius:var(--r);padding:28px;display:flex;flex-direction:column;justify-content:center}
+.studio .tx b{font-family:'Noto Serif Thai';font-size:50px;line-height:1}
+.studio .tx p{font-size:15px;color:var(--ink2);margin-top:8px}
+/* recital */
+.rec{position:relative;color:#fff;overflow:hidden}
+.rec>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.rec:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(18,14,10,.9),rgba(18,14,10,.55) 55%,rgba(18,14,10,.2))}
+.rec .wrap{position:relative;z-index:2;display:grid;grid-template-columns:1.1fr 1fr;gap:60px;align-items:center;padding-top:120px;padding-bottom:120px}
+.rec .tg{color:var(--ms)}
+.rec p{opacity:.85;font-size:17px;margin-top:14px;max-width:500px}
+.rec .cd{display:flex;gap:12px;margin:28px 0}
+.rec .cd div{border:1px solid rgba(255,255,255,.3);border-radius:14px;padding:12px 14px;text-align:center;min-width:76px;backdrop-filter:blur(4px)}
+.rec .cd b{font-family:'Noto Serif Thai';font-size:32px;display:block;line-height:1.1}
+.rec .cd span{font-size:12px;opacity:.75}
+.res{background:rgba(251,248,242,.96);color:var(--ink);border-radius:24px;padding:30px}
+.res h3{font-size:22px;margin-bottom:16px}
+.bar{margin-bottom:14px}
+.bar .t{display:flex;justify-content:space-between;font-size:14.5px;margin-bottom:5px}
+.bar .t b{font-weight:600}
+.bar .tr{height:8px;border-radius:8px;background:var(--cr);overflow:hidden}
+.bar .tr i{display:block;height:100%;background:var(--sg);width:0;transition:width 1.4s cubic-bezier(.2,.7,.2,1)}
+.res small{display:block;color:var(--mu);font-size:12.5px;margin-top:10px}
+/* reviews */
+.rv{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.rc{border-top:2px solid var(--ink);padding-top:26px}
+.rc .st{color:var(--ms);letter-spacing:3px;font-size:15px}
+.rc blockquote{font-family:'Noto Serif Thai';font-size:19px;line-height:1.6;margin:12px 0 22px;font-weight:500}
+.who{display:flex;align-items:center;gap:12px}
+.who i{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-family:'Noto Serif Thai';font-weight:600;background:var(--cr)}
+.who b{display:block;font-size:15px;line-height:1.3}
+.who small{font-size:13px;color:var(--mu)}
+/* faq contact */
+.fc .wrap{display:grid;grid-template-columns:1fr 1fr;gap:70px}
+.faq details{border-bottom:1px solid var(--ln)}
+.faq summary{list-style:none;padding:20px 40px 20px 0;font-weight:600;cursor:pointer;position:relative;font-size:16.5px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"";position:absolute;right:6px;top:50%;width:14px;height:14px;margin-top:-7px;background:linear-gradient(var(--ink),var(--ink)) center/14px 1.5px no-repeat,linear-gradient(var(--ink),var(--ink)) center/1.5px 14px no-repeat;transition:transform .3s}
+.faq details[open] summary:after{transform:rotate(45deg)}
+.faq details p{padding:0 0 20px;color:var(--mu)}
+.ctc{background:var(--ink);color:var(--cr);border-radius:24px;padding:36px}
+.ctc h3{font-size:28px;color:#fff;margin-bottom:6px}
+.ctc>p{color:#B9B1A5;margin-bottom:24px}
+.ctc .it{display:flex;gap:14px;padding:14px 0;border-top:1px solid rgba(255,255,255,.1)}
+.ctc .it i{flex:none;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.08);display:grid;place-items:center}
+.ctc .it b{display:block;color:#fff;font-size:15px}
+.ctc .it span{font-size:14.5px;color:#B9B1A5}
+.hrs{display:grid;grid-template-columns:auto 1fr;gap:4px 18px;font-size:14px;margin-top:6px}
+.hrs span:nth-child(odd){color:#fff}
+/* footer */
+footer{background:#0F0E0D;color:#A39B8F;padding-top:70px;font-size:14.5px}
+.fg{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:40px;padding-bottom:50px}
+footer .logo{color:#fff}
+footer h4{color:#fff;font-size:17px;margin-bottom:14px}
+footer ul{list-style:none;display:grid;gap:8px}
+footer a:hover{color:#fff}
+footer .ab{margin-top:16px;max-width:320px}
+.fb{border-top:1px solid rgba(255,255,255,.08);padding:18px 0;display:flex;justify-content:space-between;gap:16px;font-size:13px;flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,30px);background:var(--ink);color:#fff;padding:12px 20px;border-radius:40px;font-size:14.5px;z-index:90;opacity:0;visibility:hidden;transition:.35s;white-space:nowrap}
+.toast.on{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.mbar{display:none}
+.up{opacity:0;transform:translateY(28px);transition:opacity .9s,transform .9s}
+.up.in{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+@media(max-width:1180px){
+ nav{display:none}.burger{display:flex}
+ .tg4{grid-template-columns:repeat(2,1fr)}
+ .pg{grid-template-columns:repeat(2,1fr);row-gap:28px}
+ .bk{grid-template-columns:1fr}
+ .side{position:static}
+}
+@media(max-width:900px){
+ .wrap{padding-left:20px;padding-right:20px}
+ .hero h1{font-size:44px}
+ .hero p{font-size:17px}
+ .qb{flex-direction:column;border-radius:22px;gap:4px}
+ .qb label{border-right:0;border-bottom:1px solid var(--ln);padding:8px 14px}
+ .qb label:nth-of-type(2){border:0}
+ .sec{padding-top:76px;padding-bottom:76px}
+ .h2{font-size:34px}
+ .intro .wrap,.rec .wrap,.fc .wrap{grid-template-columns:1fr;gap:44px}
+ .intro .ph{height:420px}
+ .acc{flex-direction:column;height:auto}
+ .pn{flex:none;height:76px;transition:height .5s}
+ .pn.on{flex:none;height:440px}
+ .pn .vt{writing-mode:horizontal-tb;transform:none;left:24px;bottom:auto;top:50%;margin-top:-18px;font-size:20px}
+ .pn .bd{padding:22px}
+ .pn .bd h3{font-size:28px}
+ .studio .grid{grid-template-columns:1fr 1fr;grid-template-rows:auto}
+ .studio figure{height:220px}
+ .studio figure:first-child{grid-column:span 2;grid-row:auto;height:260px}
+ .rv{grid-template-columns:1fr;gap:34px}
+ .fg{grid-template-columns:1fr 1fr}
+}
+@media(max-width:560px){
+ header .btn.ms{display:none}
+ .hd{height:70px}
+ .logo b{font-size:17px}
+ .hero{height:auto;min-height:0;max-height:none}
+ .hero .wrap{padding-top:130px;padding-bottom:70px}
+ .hero h1{font-size:36px}
+ .hero .proof{gap:20px}
+ .hero .vctl{right:16px;bottom:16px}
+ .mq span{font-size:22px}
+ .feat{grid-template-columns:1fr}
+ .intro .ph{height:360px}
+ .hero .ey{font-size:11.5px;letter-spacing:.14em;gap:8px}
+ .hero .ey:before{width:22px}
+ .tg4{grid-template-columns:1fr 1fr;gap:10px}
+ .tch{padding:18px 14px 14px}
+ .tch .tp{flex-direction:column;align-items:flex-start;gap:8px;margin-bottom:6px}
+ .tch .av{width:50px;height:50px;font-size:18px}
+ .tch h3{font-size:17px}
+ .tch .rl{font-size:12.5px}
+ .tch p,.tch .tags,.tch .ft>span{display:none}
+ .tch .ft{border:0;padding-top:8px}
+ .pg{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin:0 -20px;padding:16px 20px 10px;scrollbar-width:none}
+ .pg::-webkit-scrollbar{display:none}
+ .pc{flex:0 0 82%;scroll-snap-align:center}
+ .bp{padding:22px 18px}
+ .opts{grid-template-columns:1fr 1fr;gap:8px}
+ .opt{flex-direction:column;align-items:flex-start;padding:10px;gap:8px}
+ .opt img{width:100%;height:80px}
+ .cal{gap:5px}
+ .cal button{border-radius:10px;font-size:14px}
+ .cal button small{font-size:9px}
+ .slots{grid-template-columns:repeat(3,1fr)}
+ .pks{grid-template-columns:1fr}
+ .row{grid-template-columns:1fr;gap:0}
+ .bnav{padding:14px 18px;flex-wrap:wrap}
+ .bnav .msg{order:-1;flex-basis:100%}
+ .bnav .btn{flex:1;padding:12px 14px}
+ .side{padding:22px}
+ .studio .grid{grid-template-columns:1fr}
+ .studio figure,.studio figure:first-child{grid-column:auto;height:230px}
+ .rec .wrap{padding-top:80px;padding-bottom:80px}
+ .rec .cd div{min-width:0;flex:1;padding:10px 6px}
+ .res{padding:22px}
+ .ctc{padding:26px 22px}
+ .fg{grid-template-columns:1fr;gap:28px}
+ .mbar{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:50;background:var(--ink);color:#fff;border-radius:40px;padding:8px 8px 8px 20px;align-items:center;justify-content:space-between;box-shadow:0 12px 30px rgba(0,0,0,.3);transform:translateY(120px);transition:transform .4s}
+ .mbar.sh{transform:none}
+ .mbar span{font-size:13.5px;line-height:1.3}
+ .mbar span b{display:block;font-size:15px}
+ .mbar .btn{padding:10px 18px}
+ footer{padding-bottom:80px}
+}
+</style>
+</head>
+<body>
+<div class="demo">เว็บไซต์ตัวอย่างโดย <b>ทีม SBL</b> · ข้อมูลสมมติ</div>
+
+<header id="hdr"><div class="wrap hd">
+ <a href="#top" class="logo" aria-label="โน้ตใบไม้ มิวสิค สตูดิโอ หน้าแรก">
+  <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M17 27.5V12.5l10-2.5v13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="14.3" cy="27.6" rx="3.2" ry="2.4" fill="#D99A2B"/><ellipse cx="24.3" cy="23.2" rx="3.2" ry="2.4" fill="#D99A2B"/><path d="M27 10c3 1 4 3.5 3.5 6" fill="none" stroke="#6F8B6E" stroke-width="1.8" stroke-linecap="round"/></svg>
+  <span><b>โน้ตใบไม้</b><small>NOTEBAI MUSIC STUDIO</small></span>
+ </a>
+ <nav aria-label="เมนูหลัก"><ul>
+  <li><a href="#instruments">เครื่องดนตรี</a></li><li><a href="#teachers">ครูผู้สอน</a></li><li><a href="#pricing">คอร์สและราคา</a></li><li><a href="#studio">สตูดิโอ</a></li><li><a href="#recital">ผลงานนักเรียน</a></li><li><a href="#contact">ติดต่อ</a></li>
+ </ul></nav>
+ <div style="display:flex;gap:10px;align-items:center"><a href="#book" class="btn ms">จองทดลองเรียน 350 บาท</a><button class="burger" id="bg" aria-label="เปิดเมนู"><span></span></button></div>
+</div></header>
+
+<div class="drawer" id="dw">
+ <button class="x" aria-label="ปิดเมนู">×</button>
+ <a href="#instruments">เครื่องดนตรี</a><a href="#teachers">ครูผู้สอน</a><a href="#pricing">คอร์สและราคา</a><a href="#studio">สตูดิโอ</a><a href="#recital">ผลงานนักเรียน</a><a href="#contact">ติดต่อ</a>
+ <a href="#book" class="btn ms">จองทดลองเรียน 350 บาท</a>
+</div>
+
+<main id="top">
+<section class="hero">
+ <!-- Mixkit 50330 (Stock Video Free License) -->
+ <video id="hv" autoplay muted loop playsinline preload="metadata" poster="img/hero.jpg"><source src="img/hero.mp4" type="video/mp4"></video>
+ <div class="wrap">
+  <span class="ey up">Private Music Lessons · Since 2558</span>
+  <h1 class="up d1">เริ่มเล่นดนตรีที่รัก<br>ตั้งแต่<i>บทเรียนแรก</i></h1>
+  <p class="up d2">เรียนตัวต่อตัวกับครูที่เลือกเองได้ 6 เครื่องดนตรี สำหรับเด็ก 4 ขวบจนถึงผู้ใหญ่ เลือกวันและเวลาว่างแล้วจองได้ทันทีบนเว็บ</p>
+  <form class="qb up d3" id="qb">
+   <label><small>เครื่องดนตรี</small><select id="qi" aria-label="เครื่องดนตรี"></select></label>
+   <label><small>ผู้เรียน</small><select id="qa" aria-label="ผู้เรียน"><option>เด็ก 4–7 ปี</option><option selected>เด็ก 8–12 ปี</option><option>วัยรุ่น 13–17 ปี</option><option>ผู้ใหญ่</option></select></label>
+   <button class="btn ink" type="submit">ดูเวลาว่าง</button>
+  </form>
+  <div class="proof up d3"><div><b>1,140+</b>นักเรียนตั้งแต่เปิด</div><div><b>18</b>ครูประจำ</div><div><b>4.9/5</b>จาก 612 รีวิว</div></div>
+ </div>
+ <button class="vctl" id="vctl" aria-label="หยุดวิดีโอ"><svg width="14" height="14" viewBox="0 0 14 14" fill="#fff"><rect x="2" y="1" width="3.5" height="12"/><rect x="8.5" y="1" width="3.5" height="12"/></svg></button>
+</section>
+
+<div class="mq" aria-hidden="true"><div class="tr" id="mq"></div></div>
+
+<section class="sec intro"><div class="wrap">
+ <div class="ph up">
+  <!-- Pexels 10565577 --><img class="a" src="img/piano.jpg" alt="ครูสอนเปียโนให้นักเรียนหญิง" loading="lazy">
+  <!-- Pexels 7521311 --><img class="b" src="img/theory.jpg" alt="นักเรียนเขียนโน้ตบนกระดานดำ" loading="lazy">
+  <div class="note"><b>1 : 1</b>ทุกคาบเป็นการสอนตัวต่อตัว ในห้องเก็บเสียงส่วนตัว</div>
+ </div>
+ <div class="up d1">
+  <span class="tg">ทำไมต้องโน้ตใบไม้</span>
+  <h2 class="h2">ครูที่ใช่ สำคัญกว่าจำนวนชั่วโมงเรียน</h2>
+  <p class="ld">เราให้คุณเลือกครูจากสไตล์การสอนและเวลาที่ตรงกัน ทดลองเรียนก่อน 1 ครั้ง ถ้าไม่ถูกใจ เปลี่ยนครูได้โดยไม่มีค่าใช้จ่าย</p>
+  <div class="feat">
+   <div><h4>เลื่อนคาบได้เอง</h4><p>เลื่อนผ่านเว็บได้ล่วงหน้า 24 ชม. ไม่เสียคาบ เดือนละ 2 ครั้ง</p></div>
+   <div><h4>รายงานหลังเรียน</h4><p>ครูส่งสรุปสิ่งที่เรียนและการบ้านทาง LINE ทุกคาบ</p></div>
+   <div><h4>ยืมเครื่องดนตรี</h4><p>ยังไม่มีเครื่องก็เริ่มได้ ยืมฝึกที่สตูดิโอฟรีวันละ 1 ชม.</p></div>
+   <div><h4>เวทีจริงทุกปี</h4><p>คอนเสิร์ตนักเรียนปีละ 2 ครั้ง และเตรียมสอบวัดระดับสากล</p></div>
+  </div>
+ </div>
+</div></section>
+
+<section class="sec ins" id="instruments"><div class="wrap">
+ <div class="shd up"><div><span class="tg">เครื่องดนตรี</span><h2 class="h2">เลือกเครื่องที่อยากเล่น</h2></div><p class="ld" style="margin:0">กดที่แต่ละเครื่องเพื่อดูอายุที่เริ่มเรียนได้ ระดับ และราคาเริ่มต้น</p></div>
+ <div class="acc up" id="acc"></div>
+</div></section>
+
+<section class="sec" id="teachers"><div class="wrap">
+ <div class="shd up"><div><span class="tg">ครูผู้สอน</span><h2 class="h2">เลือกครูที่สอนเข้ากับคุณ</h2><p class="ld">ครูทุกคนจบด้านดนตรีโดยตรง ผ่านการสอบสอนและการตรวจประวัติก่อนเริ่มงาน</p></div>
+  <div class="chips" id="tchips"></div></div>
+ <div class="tg4" id="tgrid"></div>
+</div></section>
+
+<section class="sec price" id="pricing"><div class="wrap">
+ <div class="shd up"><div><span class="tg">คอร์สและราคา</span><h2 class="h2">ราคาเดียวกันทุกเครื่องดนตรี</h2><p class="ld">ยิ่งเรียนหลายครั้ง ราคาต่อคาบยิ่งถูกลง คอร์สมีอายุใช้งานตามที่ระบุ</p></div>
+  <div class="dur" id="dur"><button data-d="30">30 นาที</button><button class="on" data-d="45">45 นาที</button><button data-d="60">60 นาที</button></div></div>
+ <div class="pg" id="pgrid"></div>
+ <p class="pnote up">ราคารวม VAT แล้ว · ค่าลงทะเบียนนักเรียนใหม่ 500 บาท (ยกเว้นเมื่อซื้อคอร์ส 16 ครั้ง) · ทดลองเรียนเป็นคาบ 30 นาทีเท่านั้น</p>
+</div></section>
+
+<section class="sec book" id="book"><div class="wrap">
+ <div class="shd up"><div><span class="tg">จองเรียนออนไลน์</span><h2 class="h2">จองคาบเรียนใน 5 ขั้นตอน</h2><p class="ld">เวลาว่างของครูแสดงตามจริง ชำระมัดจำเพื่อยืนยันคาบ ที่เหลือชำระในวันเรียนครั้งแรก</p></div></div>
+ <div class="bk">
+  <div class="bmain up" id="bmain">
+   <div class="stp" id="stp" role="tablist">
+    <button data-s="0" class="on"><i>1</i>เครื่องดนตรี</button><button data-s="1"><i>2</i>ครู</button><button data-s="2"><i>3</i>วันและเวลา</button><button data-s="3"><i>4</i>แพ็กเกจ</button><button data-s="4"><i>5</i>ข้อมูลและชำระเงิน</button>
+   </div>
+   <div class="bp on" data-p="0"><h3>อยากเรียนอะไร</h3><p class="hint">เลือก 1 เครื่องดนตรี</p><div class="opts" id="oi"></div></div>
+   <div class="bp" data-p="1"><h3>เลือกครูผู้สอน</h3><p class="hint" id="th">ครูที่สอนเครื่องดนตรีนี้</p><div class="opts" id="ot"></div></div>
+   <div class="bp" data-p="2"><h3>เลือกวันและเวลา</h3><p class="hint">สตูดิโอปิดทุกวันจันทร์ · แสดงเวลาว่าง 3 สัปดาห์ข้างหน้า</p>
+    <div class="mh"><b id="mlabel"></b><div class="lgd"><span><i style="background:var(--sg)"></i>มีเวลาว่าง</span><span><i style="background:var(--ln)"></i>ครูไม่สอน / เต็ม</span></div></div>
+    <div class="cal" id="cal"></div>
+    <div class="slots" id="slots"><div class="emp">เลือกวันที่ก่อน แล้วเวลาว่างจะแสดงตรงนี้</div></div>
+   </div>
+   <div class="bp" data-p="3"><h3>เลือกแพ็กเกจ</h3><p class="hint">ความยาวคาบ</p>
+    <div class="durs" id="bdur"><button data-d="30">30 นาที</button><button data-d="45" class="on">45 นาที</button><button data-d="60">60 นาที</button></div>
+    <div class="pks" id="pks"></div></div>
+   <div class="bp" data-p="4"><h3>ข้อมูลผู้เรียน</h3><p class="hint">ใช้สำหรับยืนยันคาบและส่งสรุปหลังเรียน</p>
+    <form id="bf" novalidate>
+     <div class="row">
+      <div class="fld"><label for="sn">ชื่อผู้เรียน <em>*</em></label><input id="sn" autocomplete="name"><span class="er">กรุณากรอกชื่อผู้เรียน</span></div>
+      <div class="fld"><label for="sa">อายุ <em>*</em></label><input id="sa" type="number" min="4" max="80" inputmode="numeric"><span class="er" id="sae">กรุณากรอกอายุ</span></div>
+     </div>
+     <div class="row">
+      <div class="fld"><label for="sl">พื้นฐาน</label><select id="sl"><option>เริ่มต้นใหม่</option><option>เคยเรียน 1–2 ปี</option><option>เคยเรียนมากกว่า 2 ปี</option></select></div>
+      <div class="fld"><label for="sp">เบอร์โทรผู้ติดต่อ <em>*</em></label><input id="sp" inputmode="tel" placeholder="08x-xxx-xxxx"><span class="er">กรุณากรอกเบอร์โทร 9–10 หลัก</span></div>
+     </div>
+     <div class="row">
+      <div class="fld"><label for="sc">ชื่อผู้ปกครอง (ถ้าผู้เรียนอายุต่ำกว่า 18)</label><input id="sc"><span class="er">ผู้เรียนอายุต่ำกว่า 18 ปี กรุณากรอกชื่อผู้ปกครอง</span></div>
+      <div class="fld"><label for="sli">LINE ID</label><input id="sli" placeholder="ใช้ส่งสรุปหลังเรียน"></div>
+     </div>
+     <div class="fld" id="payf"><label>ชำระมัดจำผ่าน <em>*</em></label>
+      <div class="pay"><label><input type="radio" name="pay" value="พร้อมเพย์ (QR)"><span>พร้อมเพย์</span></label><label><input type="radio" name="pay" value="บัตรเครดิต/เดบิต"><span>บัตรเครดิต</span></label><label><input type="radio" name="pay" value="โอนผ่านธนาคาร"><span>โอนธนาคาร</span></label></div>
+      <span class="er">กรุณาเลือกช่องทางชำระเงิน</span></div>
+     <div class="fld"><label for="sm">อยากบอกครูเพิ่มเติม</label><textarea id="sm" rows="2" placeholder="เช่น อยากเล่นเพลงประกอบภาพยนตร์ได้, เตรียมสอบเข้า"></textarea></div>
+     <div class="fld" id="agf"><label class="ck"><input type="checkbox" id="ag"> ยอมรับเงื่อนไข: เลื่อนคาบได้ล่วงหน้า 24 ชม. · มัดจำคืนได้เมื่อยกเลิกก่อน 48 ชม.</label><span class="er">กรุณายอมรับเงื่อนไข</span></div>
+    </form>
+   </div>
+   <div class="done" id="done">
+    <div class="tick"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#4E6B4D" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+    <h3>ส่งแล้ว (ตัวอย่าง)</h3><span class="code" id="bcode"></span><p>ตัวอย่างข้อความที่สตูดิโอจะได้รับทาง LINE</p>
+    <div class="line"><div class="lh"><i>LINE</i>Notebai Booking</div><div class="bub" id="lmsg"></div><small id="ltime"></small></div>
+    <button class="btn gh" style="margin-top:22px" id="again">จองคาบใหม่</button>
+   </div>
+   <div class="bnav" id="bnav"><button class="btn gh" id="prev" type="button">ย้อนกลับ</button><span class="msg" id="bmsg" aria-live="polite"></span><button class="btn ink" id="next" type="button">ถัดไป</button></div>
+  </div>
+  <aside class="side up d1" aria-label="สรุปการจอง">
+   <h3>สรุปการจอง</h3>
+   <dl id="sum"></dl>
+   <div class="tot" id="stot"></div>
+   <p class="pol">ทดลองเรียนชำระเต็มจำนวน · คอร์สชำระมัดจำ 30% ที่เหลือชำระในวันเรียนครั้งแรก · ยกเลิกก่อน 48 ชม. คืนมัดจำเต็มจำนวน</p>
+  </aside>
+ </div>
+</div></section>
+
+<section class="sec studio" id="studio"><div class="wrap">
+ <div class="shd up"><div><span class="tg">สตูดิโอ</span><h2 class="h2">ห้องเรียนที่ได้ยินทุกโน้ตชัดเจน</h2></div><p class="ld" style="margin:0">ห้องเก็บเสียง 8 ห้อง เปียโนอะคูสติกจูนทุก 3 เดือน ห้องกลองแยกชั้น และห้องอัดเสียงสำหรับนักเรียนที่อยากบันทึกผลงาน</p></div>
+ <div class="grid up">
+  <!-- Pexels 7521360 --><figure><img src="img/room2.jpg" alt="ห้องเรียนเปียโนพร้อมแผ่นซับเสียง" loading="lazy"><figcaption>ห้องเปียโน A–D</figcaption></figure>
+  <!-- Pexels 7521170 --><figure><img src="img/room1.jpg" alt="เปียโนอัพไรท์ในห้องเก็บเสียง" loading="lazy"><figcaption>ห้องฝึกซ้อมฟรี</figcaption></figure>
+  <div class="tx"><b>8</b><p>ห้องเก็บเสียง เปิด อังคาร–อาทิตย์ นักเรียนจองห้องซ้อมได้ฟรีวันละ 1 ชม.</p></div>
+  <!-- Pexels 164938 --><figure><img src="img/room3.jpg" alt="ห้องอัดเสียงพร้อมมิกเซอร์" loading="lazy"><figcaption>ห้องอัดเสียง</figcaption></figure>
+  <!-- Pexels 39304477 --><figure><img src="img/drum.jpg" alt="นักเรียนฝึกตีกลองชุด" loading="lazy" style="object-position:center 30%"><figcaption>ห้องกลอง (แยกชั้น 3)</figcaption></figure>
+ </div>
+</div></section>
+
+<section class="rec" id="recital">
+ <!-- Pexels 38996329 --><img src="img/stage.jpg" alt="นักเรียนเล่นไวโอลินบนเวที" loading="lazy">
+ <div class="wrap">
+  <div class="up">
+   <span class="tg">ผลงานนักเรียน</span>
+   <h2 class="h2" id="rtitle">Notebai Recital</h2>
+   <p>คอนเสิร์ตนักเรียนครั้งที่ 18 นักเรียน 64 คนขึ้นแสดงเดี่ยวและวงเล็ก ผู้ปกครองเข้าชมฟรี ลงทะเบียนที่นั่งครอบครัวละ 4 ที่</p>
+   <div class="cd" id="cd"><div><b>0</b><span>วัน</span></div><div><b>0</b><span>ชั่วโมง</span></div><div><b>0</b><span>นาที</span></div></div>
+   <p style="margin-top:0;font-size:15px"><span id="rdate"></span> · 14:00 น. · หอประชุมเล็ก (สถานที่สมมติ)</p>
+   <button class="btn ms" style="margin-top:24px" id="seat">ลงทะเบียนที่นั่ง</button>
+  </div>
+  <div class="res up d1" id="res">
+   <h3>ผลสอบวัดระดับดนตรีสากล ปี 2569</h3>
+   <div class="bar"><div class="t"><span>เปียโน (เกรด 1–8)</span><b>58 คน · ผ่าน 97%</b></div><div class="tr"><i data-w="97"></i></div></div>
+   <div class="bar"><div class="t"><span>ไวโอลิน</span><b>21 คน · ผ่าน 95%</b></div><div class="tr"><i data-w="95"></i></div></div>
+   <div class="bar"><div class="t"><span>ขับร้อง</span><b>17 คน · ผ่าน 94%</b></div><div class="tr"><i data-w="94"></i></div></div>
+   <div class="bar"><div class="t"><span>กีตาร์ / กลอง (Rock &amp; Pop)</span><b>26 คน · ผ่าน 92%</b></div><div class="tr"><i data-w="92"></i></div></div>
+   <small>ระดับดีเยี่ยม (Distinction) 31 คน จากผู้สอบทั้งหมด 122 คน</small>
+  </div>
+ </div>
+</section>
+
+<section class="sec"><div class="wrap">
+ <div class="shd up"><div><span class="tg">รีวิว</span><h2 class="h2">เสียงจากนักเรียนและผู้ปกครอง</h2></div><p class="ld" style="margin:0">คะแนนเฉลี่ย 4.9 จาก 612 รีวิว</p></div>
+ <div class="rv">
+  <div class="rc up"><div class="st">★★★★★</div><blockquote>“ลูกเคยเลิกเรียนเปียโนที่อื่นเพราะเบื่อ ครูมุกให้เลือกเพลงที่ชอบมาฝึก ตอนนี้ซ้อมเองทุกวันโดยไม่ต้องบอก”</blockquote><div class="who"><i>อร</i><span><b>คุณแม่น้องต้นข้าว</b><small>เปียโน · เรียนมา 1 ปี</small></span></div></div>
+  <div class="rc up d1"><div class="st">★★★★★</div><blockquote>“เริ่มกีตาร์ตอนอายุ 38 กลัวจะช้ากว่าเด็ก ครูวางแผนเพลงทีละขั้น 4 เดือนเล่นเพลงงานแต่งเพื่อนได้แล้ว”</blockquote><div class="who"><i>ภพ</i><span><b>คุณภาคภูมิ</b><small>กีตาร์โปร่ง · คอร์ส 16 ครั้ง</small></span></div></div>
+  <div class="rc up d2"><div class="st">★★★★★</div><blockquote>“จองคาบและเลื่อนคาบผ่านเว็บสะดวกมาก ไม่ต้องโทรถาม ห้องเรียนเงียบ ลูกโฟกัสได้ดี”</blockquote><div class="who"><i>ศว</i><span><b>คุณพ่อน้องเพลง</b><small>ไวโอลิน · เรียนมา 2 ปี</small></span></div></div>
+ </div>
+</div></section>
+
+<section class="sec fc" id="contact" style="background:var(--cr)"><div class="wrap">
+ <div class="up">
+  <span class="tg">คำถามที่พบบ่อย</span><h2 class="h2" style="margin-bottom:20px">ก่อนเริ่มเรียน</h2>
+  <div class="faq">
+   <details><summary>เด็กควรเริ่มเรียนดนตรีตอนอายุเท่าไร</summary><p>เปียโนและอูคูเลเล่เริ่มได้ตั้งแต่ 4 ขวบ ไวโอลิน 5 ขวบ กีตาร์และกลอง 7 ขวบ ร้องเพลง 8 ขวบ ครูจะประเมินความพร้อมในคาบทดลอง</p></details>
+   <details><summary>ต้องมีเครื่องดนตรีที่บ้านก่อนไหม</summary><p>ไม่จำเป็นในช่วงแรก นักเรียนจองห้องซ้อมที่สตูดิโอได้ฟรีวันละ 1 ชม. และเราช่วยแนะนำการเลือกซื้อเครื่องตามงบ</p></details>
+   <details><summary>ผู้ปกครองนั่งดูในห้องได้ไหม</summary><p>ได้สำหรับนักเรียนอายุต่ำกว่า 7 ปี ห้องอื่นมีกระจกให้มองจากด้านนอกและมีพื้นที่นั่งรอพร้อม Wi-Fi</p></details>
+   <details><summary>คอร์สหมดอายุเมื่อไร</summary><p>คอร์ส 4 ครั้งใช้ภายใน 6 สัปดาห์ 8 ครั้งภายใน 12 สัปดาห์ และ 16 ครั้งภายใน 24 สัปดาห์ หยุดคอร์สชั่วคราวได้เมื่อเจ็บป่วยโดยแนบใบรับรองแพทย์</p></details>
+   <details><summary>เรียนออนไลน์ได้ไหม</summary><p>ได้สำหรับนักเรียนที่เรียนกับเราแล้วอย่างน้อย 4 ครั้ง ราคาเท่ากับเรียนที่สตูดิโอ</p></details>
+  </div>
+ </div>
+ <div class="ctc up d1">
+  <h3>ติดต่อสตูดิโอ</h3><p>สอบถามเรื่องคอร์สหรือขอคำแนะนำในการเลือกเครื่องดนตรี</p>
+  <div class="it"><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D99A2B" stroke-width="2"><path d="M12 21s7-6 7-12a7 7 0 0 0-14 0c0 6 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg></i><span><b>ที่ตั้ง (สมมติ)</b>อาคารตัวอย่าง ชั้น 2–3 ถนนตัวอย่าง กรุงเทพฯ · ที่จอดรถ 2 ชม. ฟรี</span></div>
+  <div class="it"><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D99A2B" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></i><span><b>โทร</b>08x-xxx-xxxx</span></div>
+  <div class="it"><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D99A2B" stroke-width="2"><path d="M4 5h16v11H8l-4 4z"/></svg></i><span><b>LINE</b>@notebaimusic</span></div>
+  <div class="it"><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D99A2B" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></i><span><b>เวลาทำการ</b><span class="hrs"><span>อังคาร–ศุกร์</span><span>14:00–20:30</span><span>เสาร์–อาทิตย์</span><span>09:00–18:30</span><span>จันทร์</span><span>ปิด</span></span></span></div>
+  <a href="#book" class="btn ms" style="margin-top:20px;width:100%">จองทดลองเรียน</a>
+ </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+ <div class="fg">
+  <div><a href="#top" class="logo"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M17 27.5V12.5l10-2.5v13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="14.3" cy="27.6" rx="3.2" ry="2.4" fill="#D99A2B"/><ellipse cx="24.3" cy="23.2" rx="3.2" ry="2.4" fill="#D99A2B"/></svg><span><b>โน้ตใบไม้</b><small>NOTEBAI MUSIC STUDIO</small></span></a>
+   <p class="ab">โรงเรียนดนตรีสอนตัวต่อตัว 6 เครื่องดนตรี สำหรับทุกวัย (ชื่อและข้อมูลทั้งหมดเป็นข้อมูลสมมติ)</p></div>
+  <div><h4>เครื่องดนตรี</h4><ul id="fins"></ul></div>
+  <div><h4>นักเรียน</h4><ul><li><a href="#book">จองคาบเรียน</a></li><li><a href="#pricing">คอร์สและราคา</a></li><li><a href="#recital">คอนเสิร์ตและสอบวัดระดับ</a></li><li><a href="#contact">คำถามที่พบบ่อย</a></li></ul></div>
+  <div><h4>ติดต่อ</h4><ul><li>08x-xxx-xxxx</li><li>LINE @notebaimusic</li><li>อังคาร–อาทิตย์</li></ul></div>
+ </div>
+ <div class="fb"><span>© 2569 โน้ตใบไม้ มิวสิค สตูดิโอ (ชื่อสมมติ) · เว็บไซต์ตัวอย่างโดยทีม SBL</span><span>ภาพจาก Pexels และวิดีโอจาก Mixkit</span></div>
+</div></footer>
+
+<div class="mbar" id="mbar"><span><b>ทดลองเรียน 350 บาท</b>30 นาที · ตัวต่อตัว</span><a href="#book" class="btn ms">จองเลย</a></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const fmt=n=>n.toLocaleString('th-TH');
+const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2600)};
+/* data */
+const INS=[
+ {id:'piano',n:'เปียโน',en:'Piano',img:'piano2',age:'4 ขวบขึ้นไป',lv:'เริ่มต้น – เกรด 8',d:'เริ่มจากการฟังและเล่นเพลงที่คุ้นหู ก่อนต่อยอดสู่การอ่านโน้ตและเพลงคลาสสิก เหมาะเป็นเครื่องแรกของเด็กเล็ก'},
+ {id:'violin',n:'ไวโอลิน',en:'Violin',img:'violin',age:'5 ขวบขึ้นไป',lv:'เริ่มต้น – เกรด 8',d:'ครูช่วยจัดท่าจับและการวางคันชักตั้งแต่คาบแรก มีไวโอลินขนาด 1/4–4/4 ให้ยืมฝึกที่สตูดิโอ'},
+ {id:'guitar',n:'กีตาร์',en:'Guitar',img:'guitar',age:'7 ขวบขึ้นไป',lv:'โปร่ง · ไฟฟ้า · คลาสสิก',d:'เลือกเรียนแบบตีคอร์ดร้องเพลง ฟิงเกอร์สไตล์ หรือกีตาร์ไฟฟ้าแนวร็อก ตามเป้าหมายของผู้เรียน'},
+ {id:'vocal',n:'ร้องเพลง',en:'Vocal',img:'vocal',age:'8 ขวบขึ้นไป',lv:'ป๊อป · ลูกทุ่ง · มิวสิคัล',d:'ฝึกการหายใจ การวางเสียง และการร้องให้ไม่เจ็บคอ ปิดคอร์สด้วยการอัดเพลงในห้องอัดเสียงของเรา'},
+ {id:'drum',n:'กลองชุด',en:'Drums',img:'drum',age:'7 ขวบขึ้นไป',lv:'เริ่มต้น – Rock & Pop เกรด 8',d:'ห้องกลองแยกชั้น เก็บเสียงสองชั้น ฝึกจังหวะกับแทร็กเพลงจริงและเตรียมเล่นกับวงของสตูดิโอ'},
+ {id:'uke',n:'อูคูเลเล่',en:'Ukulele',img:'uke',age:'4 ขวบขึ้นไป',lv:'เริ่มต้น – ขั้นกลาง',d:'เครื่องเล็ก น้ำหนักเบา เล่นเพลงแรกได้ภายใน 2–3 คาบ เหมาะกับเด็กเล็กและผู้ใหญ่ที่อยากเริ่มแบบสบายๆ'}
+];
+const T=[
+ {id:'t1',n:'มุกดา เรืองศรี',nk:'ครูมุก',ins:['piano'],ex:'ปริญญาโทเปียโน ประสบการณ์สอน 11 ปี',st:'ใจเย็น เน้นเพลงที่เด็กชอบ',tags:['เด็กเล็ก','สอบเกรด'],days:[2,3,4,6,0]},
+ {id:'t2',n:'ธนกร วงศ์สวัสดิ์',nk:'ครูกร',ins:['piano','uke'],ex:'ดุริยางคศาสตรบัณฑิต แจ๊สเปียโน',st:'สอนคอร์ดและการเล่นตามหู',tags:['ป๊อป/แจ๊ส','ผู้ใหญ่'],days:[2,4,5,6]},
+ {id:'t3',n:'พิมพ์ลดา จันทร์งาม',nk:'ครูพิมพ์',ins:['violin'],ex:'นักไวโอลินวงออร์เคสตรา 8 ปี',st:'ละเอียดเรื่องท่าทางและเสียง',tags:['คลาสสิก','สอบเกรด'],days:[3,5,6,0]},
+ {id:'t4',n:'ณัฐวุฒิ แสงทอง',nk:'ครูนัท',ins:['guitar','uke'],ex:'มือกีตาร์อาชีพ สอนมา 9 ปี',st:'สนุก เล่นเพลงได้ตั้งแต่คาบแรก',tags:['โปร่ง/ไฟฟ้า','วัยรุ่น'],days:[2,3,5,6,0]},
+ {id:'t5',n:'ชนิดา บุญประเสริฐ',nk:'ครูดา',ins:['vocal'],ex:'นักร้องและโค้ชเสียงละครเวที',st:'เน้นเทคนิคร้องไม่เจ็บคอ',tags:['ป๊อป','มิวสิคัล'],days:[2,4,6,0]},
+ {id:'t6',n:'อนุชา คงมั่น',nk:'ครูอั๋น',ins:['drum'],ex:'มือกลองวงดนตรีอาชีพ 12 ปี',st:'จังหวะแน่น สอนเล่นกับแทร็กจริง',tags:['ร็อก/ป๊อป','สอบเกรด'],days:[3,4,5,6,0]},
+ {id:'t7',n:'ศิริพร ทองดี',nk:'ครูแพร',ins:['piano','vocal'],ex:'ครูดนตรีเด็กปฐมวัย 7 ปี',st:'ใช้เกมและเพลงประกอบท่าทาง',tags:['4–7 ขวบ','ผู้ปกครองนั่งดูได้'],days:[2,3,4,6]},
+ {id:'t8',n:'วรเชษฐ์ อินทรสุข',nk:'ครูเชษฐ์',ins:['guitar'],ex:'กีตาร์คลาสสิก ปริญญาโท',st:'อ่านโน้ตและฟิงเกอร์สไตล์',tags:['คลาสสิก','ผู้ใหญ่'],days:[4,5,6,0]}
+];
+const RATE={30:480,45:650,60:820};
+const PK=[{id:'trial',n:'ทดลองเรียน',q:1,disc:0,life:'ครั้งเดียว'},{id:'p4',n:'คอร์ส 4 ครั้ง',q:4,disc:0,life:'ใช้ภายใน 6 สัปดาห์'},{id:'p8',n:'คอร์ส 8 ครั้ง',q:8,disc:.08,life:'ใช้ภายใน 12 สัปดาห์'},{id:'p16',n:'คอร์ส 16 ครั้ง',q:16,disc:.15,life:'ใช้ภายใน 24 สัปดาห์'}];
+const priceOf=(pk,d)=>pk.id==='trial'?350:Math.round(RATE[d]*pk.q*(1-pk.disc)/10)*10;
+const perOf=(pk,d)=>pk.id==='trial'?350:Math.round(priceOf(pk,d)/pk.q);
+const insById=id=>INS.find(i=>i.id===id),tById=id=>T.find(t=>t.id===id);
+const ini=n=>n.split(' ').map(w=>[...w].find(c=>!'เแโใไ'.includes(c))).join('');
+const CL=[['var(--msl)','#8A5E10'],['var(--sgl)','#4E6B4D'],['var(--brl)','#93412D'],['#E6E1F0','#4F4766']];
+/* header, drawer */
+const hdr=$('#hdr'),mbar=$('#mbar');
+const onS=()=>{hdr.classList.toggle('sc',scrollY>40);mbar.classList.toggle('sh',scrollY>600&&!isIn('#book'))};
+const isIn=s=>{const r=$(s).getBoundingClientRect();return r.top<innerHeight&&r.bottom>0};
+addEventListener('scroll',onS,{passive:true});onS();
+const dw=$('#dw');$('#bg').onclick=()=>dw.classList.add('op');
+dw.onclick=e=>{if(e.target.closest('.x')||e.target.closest('a'))dw.classList.remove('op')};
+/* video */
+const hv=$('#hv');let userPaused=false;
+$('#vctl').onclick=()=>{if(hv.paused){hv.play();userPaused=false}else{hv.pause();userPaused=true}upd()};
+const upd=()=>{$('#vctl').innerHTML=hv.paused?'<svg width="14" height="14" viewBox="0 0 14 14" fill="#fff"><path d="M3 1l10 6-10 6z"/></svg>':'<svg width="14" height="14" viewBox="0 0 14 14" fill="#fff"><rect x="2" y="1" width="3.5" height="12"/><rect x="8.5" y="1" width="3.5" height="12"/></svg>';$('#vctl').setAttribute('aria-label',hv.paused?'เล่นวิดีโอ':'หยุดวิดีโอ')};
+hv.addEventListener('play',upd);hv.addEventListener('pause',upd);
+new IntersectionObserver(es=>{if(es[0].isIntersecting){if(!userPaused)hv.play().catch(()=>{})}else hv.pause()},{threshold:.2}).observe($('.hero'));
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){hv.removeAttribute('autoplay');hv.pause();userPaused=true}
+/* reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
+const watch=()=>$$('.up:not(.in)').forEach(el=>io.observe(el));
+/* marquee */
+const mqh=INS.map(i=>`<span>${i.n}<em>${i.en}</em></span>`).join('');$('#mq').innerHTML=mqh+mqh+mqh+mqh;
+/* hero quick booking */
+$('#qi').innerHTML=INS.map(i=>`<option value="${i.id}">${i.n}</option>`).join('');
+$('#qb').onsubmit=e=>{e.preventDefault();pickIns($('#qi').value);B.ageHint=$('#qa').value;go(1);$('#book').scrollIntoView({behavior:'smooth'})};
+/* accordion */
+$('#acc').innerHTML=INS.map((i,k)=>`<div class="pn${k===0?' on':''}" role="button" tabindex="0" aria-expanded="${k===0}" data-i="${i.id}"><img src="img/${i.img}.jpg" alt="${i.n}" loading="lazy"><span class="vt">${i.n}</span><div class="bd"><small>${i.en}</small><h3>${i.n}</h3><p>${i.d}</p><div class="mt"><span>เริ่มเรียนได้<b>${i.age}</b></span><span>ระดับ<b>${i.lv}</b></span><span>เริ่มต้น<b>${fmt(RATE[30])} บาท/คาบ</b></span></div><a href="#book" class="btn ms" data-book="${i.id}">จองเรียน${i.n}</a></div></div>`).join('');
+const pns=$$('.pn');
+const openPn=p=>{pns.forEach(x=>{x.classList.toggle('on',x===p);x.setAttribute('aria-expanded',x===p)})};
+pns.forEach(p=>{p.addEventListener('click',e=>{if(!e.target.closest('a'))openPn(p)});p.addEventListener('mouseenter',()=>{if(matchMedia('(hover:hover) and (min-width:901px)').matches)openPn(p)});p.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openPn(p)}})});
+/* teachers */
+$('#tchips').innerHTML='<button class="on" data-f="all">ทั้งหมด</button>'+INS.map(i=>`<button data-f="${i.id}">${i.n}</button>`).join('');
+$('#tgrid').innerHTML=T.map((t,k)=>`<article class="tch up ${['','d1','d2','d3'][k%4]}" data-ins="${t.ins.join(' ')}"><div class="tp"><div class="av" style="background:${CL[k%4][0]};color:${CL[k%4][1]}">${ini(t.n)}</div><div><h3>${t.nk}</h3><span class="rl">${t.ins.map(i=>insById(i).n).join(' · ')}</span></div></div><p><b style="color:var(--ink);font-weight:500">${t.n}</b><br>${t.ex} · ${t.st}</p><div class="tags">${t.tags.map(x=>`<span>${x}</span>`).join('')}</div><div class="ft"><span>สอน ${t.days.length} วัน/สัปดาห์</span><button data-bookt="${t.id}">ดูเวลาว่าง <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7h8M8 4l3 3-3 3"/></svg></button></div></article>`).join('');
+$$('#tchips button').forEach(b=>b.onclick=()=>{$$('#tchips button').forEach(x=>x.classList.toggle('on',x===b));$$('.tch').forEach(c=>c.classList.toggle('hide',b.dataset.f!=='all'&&!c.dataset.ins.split(' ').includes(b.dataset.f)))});
+/* pricing */
+let pdur=45;
+function drawPrice(){$('#pgrid').innerHTML=PK.map((p,k)=>{const d=p.id==='trial'?30:pdur,pr=priceOf(p,d),full=RATE[d]*p.q;return `<div class="pc${p.id==='p8'?' hot':''} up ${['','d1','d2','d3'][k]}">${p.id==='p8'?'<span class="rb">คนเลือกมากที่สุด</span>':''}<h3>${p.n}</h3><span class="sub">${p.id==='trial'?'30 นาที · ครั้งเดียว':`${d} นาที × ${p.q} ครั้ง · ${p.life}`}</span><div class="amt">${fmt(pr)}<small> บาท</small></div><span class="per">${p.id==='trial'?'ไม่มีค่าลงทะเบียน':p.disc?`เฉลี่ย ${fmt(perOf(p,d))} บาท/คาบ · <s>${fmt(full)}</s>`:`${fmt(perOf(p,d))} บาท/คาบ`}</span><ul>${({trial:['ประเมินพื้นฐานและเป้าหมาย','ลองเปลี่ยนครูได้ฟรี','หักเป็นส่วนลดเมื่อซื้อคอร์สใน 7 วัน'],p4:['สรุปหลังเรียนทาง LINE','เลื่อนคาบได้ 1 ครั้ง','จองห้องซ้อมฟรี'],p8:['ทุกอย่างในคอร์ส 4 ครั้ง','เลื่อนคาบได้ 2 ครั้ง','ลด 8% จากราคาปกติ'],p16:['ทุกอย่างในคอร์ส 8 ครั้ง','ยกเว้นค่าลงทะเบียน 500 บาท','ลด 15% · ขึ้นแสดงคอนเสิร์ต'] })[p.id].map(x=>`<li>${x}</li>`).join('')}</ul><a href="#book" class="btn ${p.id==='p8'?'ink':''}" data-pk="${p.id}">${p.id==='trial'?'จองทดลองเรียน':'เลือกคอร์สนี้'}</a></div>`}).join('');watch()}
+$$('#dur button').forEach(b=>b.onclick=()=>{pdur=+b.dataset.d;$$('#dur button').forEach(x=>x.classList.toggle('on',x===b));drawPrice();$$('#pgrid .up').forEach(e=>e.classList.add('in'))});
+drawPrice();
+$('#fins').innerHTML=INS.map(i=>`<li><a href="#instruments" data-open="${i.id}">${i.n}</a></li>`).join('');
+$$('[data-open]').forEach(a=>a.addEventListener('click',()=>openPn($(`.pn[data-i="${a.dataset.open}"]`))));
+/* ===== booking ===== */
+const B={ins:null,t:null,date:null,time:null,pk:null,dur:45,step:0,ageHint:''};
+const TH_M=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'],TH_D=['อา','จ','อ','พ','พฤ','ศ','ส'],TH_DF=['อาทิตย์','จันทร์','อังคาร','พุธ','พฤหัสบดี','ศุกร์','เสาร์'];
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const pd=s=>new Date(s+'T00:00');
+const thDate=s=>{const d=pd(s);return `${TH_DF[d.getDay()]} ${d.getDate()} ${TH_M[d.getMonth()]} ${d.getFullYear()+543}`};
+const hash=s=>{let h=7;for(const c of s)h=(h*31+c.charCodeAt(0))%9973;return h};
+const timesFor=d=>{const w=pd(d).getDay();return (w===0||w===6)?['09:00','10:00','11:00','13:00','14:00','15:00','16:00','17:00']:['14:30','15:30','16:30','17:30','18:30','19:30']};
+const freeSlots=(tid,d)=>timesFor(d).map(t=>({t,ok:hash(tid+d+t)%3!==0}));
+const teaches=(tid,d)=>{const w=pd(d).getDay();return w!==1&&tById(tid).days.includes(w)&&freeSlots(tid,d).some(s=>s.ok)};
+const days=[];{const t=new Date();t.setHours(0,0,0,0);for(let i=1;i<=21;i++){const d=new Date(t);d.setDate(t.getDate()+i);days.push(iso(d))}}
+function pickIns(id){if(B.ins!==id){B.ins=id;if(B.t&&!tById(B.t).ins.includes(id))B.t=null;B.date=null;B.time=null}render()}
+function render(){
+ $('#oi').innerHTML=INS.map(i=>`<button type="button" class="opt${B.ins===i.id?' on':''}" data-v="${i.id}" aria-pressed="${B.ins===i.id}"><img src="img/${i.img}.jpg" alt=""><span><b>${i.n}</b><small>${i.age}</small></span></button>`).join('');
+ $$('#oi .opt').forEach(o=>o.onclick=()=>{pickIns(o.dataset.v);setTimeout(()=>go(1),180)});
+ const ts=B.ins?T.filter(t=>t.ins.includes(B.ins)):[];
+ $('#th').textContent=B.ins?`ครูที่สอน${insById(B.ins).n} ${ts.length} คน${B.ageHint?` · ผู้เรียน: ${B.ageHint}`:''}`:'เลือกเครื่องดนตรีก่อน';
+ $('#ot').innerHTML=ts.map(t=>{const k=T.indexOf(t),n=days.filter(d=>teaches(t.id,d)).length;return `<button type="button" class="opt${B.t===t.id?' on':''}" data-v="${t.id}" aria-pressed="${B.t===t.id}"><div class="av" style="background:${CL[k%4][0]};color:${CL[k%4][1]}">${ini(t.n)}</div><span><b>${t.nk}</b><small>${t.st}<br>ว่าง ${n} วันใน 3 สัปดาห์</small></span></button>`}).join('');
+ $$('#ot .opt').forEach(o=>o.onclick=()=>{if(B.t!==o.dataset.v){B.t=o.dataset.v;B.date=null;B.time=null}render();setTimeout(()=>go(2),180)});
+ // calendar
+ const first=pd(days[0]),last=pd(days[days.length-1]);
+ $('#mlabel').textContent=first.getMonth()===last.getMonth()?`${TH_M[first.getMonth()]} ${first.getFullYear()+543}`:`${TH_M[first.getMonth()]} – ${TH_M[last.getMonth()]} ${last.getFullYear()+543}`;
+ let h=TH_D.map(d=>`<span class="wd">${d}</span>`).join('');for(let i=0;i<first.getDay();i++)h+='<span class="pad"></span>';
+ days.forEach(d=>{const ok=B.t&&teaches(B.t,d),dt=pd(d),n=ok?freeSlots(B.t,d).filter(s=>s.ok).length:0;h+=`<button type="button" data-d="${d}" ${ok?'':'disabled'} class="${B.date===d?'on':''}" aria-label="${thDate(d)}${ok?` ว่าง ${n} รอบ`:' ไม่ว่าง'}">${dt.getDate()}${ok?`<small>${n} รอบ</small>`:''}</button>`});
+ $('#cal').innerHTML=h;
+ $$('#cal button').forEach(b=>b.onclick=()=>{B.date=b.dataset.d;B.time=null;render()});
+ $('#slots').innerHTML=B.date?freeSlots(B.t,B.date).map(s=>`<button type="button" data-t="${s.t}" ${s.ok?'':'disabled'} class="${B.time===s.t?'on':''}" aria-label="${s.t}${s.ok?'':' เต็มแล้ว'}">${s.t}</button>`).join(''):`<div class="emp">${B.t?'เลือกวันที่ก่อน แล้วเวลาว่างจะแสดงตรงนี้':'เลือกครูก่อน แล้วปฏิทินจะแสดงวันที่ครูว่าง'}</div>`;
+ $$('#slots button').forEach(b=>b.onclick=()=>{B.time=b.dataset.t;render();setTimeout(()=>go(3),220)});
+ // packages
+ $$('#bdur button').forEach(b=>b.classList.toggle('on',+b.dataset.d===B.dur));
+ $('#pks').innerHTML=PK.map(p=>{const d=p.id==='trial'?30:B.dur;return `<button type="button" class="pk${B.pk===p.id?' on':''}" data-v="${p.id}" aria-pressed="${B.pk===p.id}">${p.id==='p8'?'<em>คุ้มที่สุด</em>':''}${p.disc===.15?'<em>ลด 15%</em>':''}<b>${p.n}</b><small>${p.id==='trial'?'30 นาที · ไม่มีค่าลงทะเบียน':`${d} นาที × ${p.q} · ${p.life}`}</small><span class="p">${fmt(priceOf(p,d))} บาท</span></button>`}).join('');
+ $$('#pks .pk').forEach(o=>o.onclick=()=>{B.pk=o.dataset.v;render()});
+ summary();nav()}
+$$('#bdur button').forEach(b=>b.onclick=()=>{B.dur=+b.dataset.d;render()});
+function calc(){if(!B.pk)return null;const p=PK.find(x=>x.id===B.pk),d=p.id==='trial'?30:B.dur,pr=priceOf(p,d),reg=(p.id==='trial'||p.id==='p16')?0:500,total=pr+reg,dep=p.id==='trial'?total:Math.round(total*.3/10)*10;return {p,d,pr,reg,total,dep,rest:total-dep}}
+const ICO={i:'<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#D99A2B" stroke-width="2.4"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>',t:'<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#D99A2B" stroke-width="2.4"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>',d:'<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#D99A2B" stroke-width="2.4"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',p:'<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#D99A2B" stroke-width="2.4"><path d="M20 12l-8 8-9-9V3h8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>'};
+function summary(){const c=calc();
+ $('#sum').innerHTML=`<div><dt>${ICO.i}</dt><dd class="${B.ins?'':'empty'}">${B.ins?insById(B.ins).n:'ยังไม่ได้เลือกเครื่องดนตรี'}</dd></div><div><dt>${ICO.t}</dt><dd class="${B.t?'':'empty'}">${B.t?`${tById(B.t).nk}<small>${tById(B.t).n}</small>`:'ยังไม่ได้เลือกครู'}</dd></div><div><dt>${ICO.d}</dt><dd class="${B.time?'':'empty'}">${B.date?`${thDate(B.date)}<small>${B.time?`${B.time} น. · คาบแรก`:'เลือกรอบเวลา'}</small>`:'ยังไม่ได้เลือกวันเวลา'}</dd></div><div><dt>${ICO.p}</dt><dd class="${c?'':'empty'}">${c?`${c.p.n}<small>${c.d} นาที${c.p.q>1?` × ${c.p.q} ครั้ง`:''}</small>`:'ยังไม่ได้เลือกแพ็กเกจ'}</dd></div>`;
+ $('#stot').innerHTML=c?`<div><span>${c.p.n}</span><span>${fmt(c.pr)} ฿</span></div>${c.reg?`<div><span>ค่าลงทะเบียนนักเรียนใหม่</span><span>${fmt(c.reg)} ฿</span></div>`:''}<div><span>ยอดรวม</span><span>${fmt(c.total)} ฿</span></div>${c.rest?`<div><span>ชำระในวันเรียนครั้งแรก</span><span>${fmt(c.rest)} ฿</span></div>`:''}<div class="big"><span>${c.p.id==='trial'?'ชำระวันนี้':'มัดจำวันนี้ (30%)'}</span><b>${fmt(c.dep)} ฿</b></div>`:'<div style="color:#8C847A;font-size:13.5px">ราคาจะแสดงเมื่อเลือกแพ็กเกจ</div>'}
+const ready=s=>[!!B.ins,!!B.t,!!(B.date&&B.time),!!B.pk,true][s];
+const need=['เลือกเครื่องดนตรีก่อนไปต่อ','เลือกครูก่อนไปต่อ','เลือกวันและรอบเวลาก่อนไปต่อ','เลือกแพ็กเกจก่อนไปต่อ',''];
+function nav(){const s=B.step;$$('#stp button').forEach((b,i)=>{b.classList.toggle('on',i===s);b.classList.toggle('dn',i<s||(i!==s&&ready(i)&&i<4&&[0,1,2,3].slice(0,i).every(ready)));b.disabled=i>0&&![...Array(i).keys()].every(ready)});
+ {const a=$('#stp button.on'),st=$('#stp');if(a&&st.scrollWidth>st.clientWidth)st.scrollTo({left:a.offsetLeft-24,behavior:'smooth'})}
+ $('#prev').style.visibility=s===0?'hidden':'visible';$('#next').textContent=s===4?`ยืนยันและชำระ ${calc()?fmt(calc().dep)+' บาท':''}`:'ถัดไป';$('#bmsg').textContent=''}
+function go(s){if(s>0&&![...Array(s).keys()].every(ready))return;B.step=s;$$('.bp').forEach(p=>p.classList.toggle('on',+p.dataset.p===s));nav();
+ const bm=$('#bmain').getBoundingClientRect();if(bm.top<70||bm.top>innerHeight*.5)window.scrollTo({top:scrollY+bm.top-90,behavior:'smooth'})}
+$$('#stp button').forEach(b=>b.onclick=()=>go(+b.dataset.s));
+$('#prev').onclick=()=>go(Math.max(0,B.step-1));
+$('#next').onclick=()=>{if(B.step<4){if(!ready(B.step)){$('#bmsg').textContent=need[B.step];return}go(B.step+1)}else submit()};
+document.addEventListener('click',e=>{const a=e.target.closest('[data-book],[data-bookt],[data-pk]');if(!a)return;
+ if(a.dataset.book){pickIns(a.dataset.book);go(1)}
+ if(a.dataset.bookt){e.preventDefault();const t=tById(a.dataset.bookt),f=$('#tchips button.on').dataset.f;pickIns(t.ins.includes(f)?f:t.ins[0]);B.t=t.id;render();go(2);$('#book').scrollIntoView({behavior:'smooth'})}
+ if(a.dataset.pk){B.pk=a.dataset.pk;if(a.dataset.pk!=='trial')B.dur=pdur;render();toast(`เลือก${PK.find(p=>p.id===B.pk).n}แล้ว · เลือกเครื่องดนตรี ครู และเวลาต่อได้เลย`);go(B.ins?(B.t?(B.time?3:2):1):0)}});
+const setErr=(id,on,msg)=>{const f=$(id).closest('.fld');f.classList.toggle('err',on);if(msg)f.querySelector('.er').textContent=msg;return on?1:0};
+$('#bf').addEventListener('input',e=>{const f=e.target.closest('.fld');if(f)f.classList.remove('err')});
+$('#bf').addEventListener('change',e=>{const f=e.target.closest('.fld');if(f)f.classList.remove('err')});
+function submit(){let bad=0;const age=+$('#sa').value;
+ bad+=setErr('#sn',!$('#sn').value.trim());
+ bad+=setErr('#sa',!(age>=4&&age<=80),!$('#sa').value?'กรุณากรอกอายุ':'รับผู้เรียนอายุ 4–80 ปี');
+ bad+=setErr('#sp',!/^0\d{8,9}$/.test($('#sp').value.replace(/[-\s]/g,'')));
+ bad+=setErr('#sc',age>0&&age<18&&!$('#sc').value.trim());
+ const pay=$('#bf [name=pay]:checked');bad+=setErr('#payf .pay',!pay);
+ bad+=setErr('#ag',!$('#ag').checked);
+ if(bad){$('#bmsg').textContent=`กรุณาตรวจสอบข้อมูล ${bad} ช่อง`;$('#bf .fld.err input,#bf .fld.err select')?.focus();return}
+ const c=calc(),t=tById(B.t),code='NB-'+String(Date.now()).slice(-6),note=$('#sm').value.trim();
+ $('#bcode').textContent=code;
+ $('#lmsg').textContent=`[จองคาบเรียนใหม่ · ${code}]\nผู้เรียน: ${$('#sn').value.trim()} (${age} ปี · ${$('#sl').value})${$('#sc').value.trim()?`\nผู้ปกครอง: ${$('#sc').value.trim()}`:''}\nโทร: ${$('#sp').value.trim()}${$('#sli').value.trim()?`\nLINE: ${$('#sli').value.trim()}`:''}\nเครื่องดนตรี: ${insById(B.ins).n}\nครู: ${t.nk} (${t.n})\nคาบแรก: ${thDate(B.date)} ${B.time} น.\nแพ็กเกจ: ${c.p.n} · ${c.d} นาที${c.p.q>1?` × ${c.p.q}`:''}\nยอดรวม: ${fmt(c.total)} บาท\n${c.p.id==='trial'?'ชำระแล้ว':'มัดจำ'}: ${fmt(c.dep)} บาท ผ่าน${pay.value}${c.rest?`\nค้างชำระวันเรียน: ${fmt(c.rest)} บาท`:''}${note?`\nหมายเหตุ: ${note}`:''}`;
+ const n=new Date();$('#ltime').textContent=String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0');
+ $$('.bp').forEach(p=>p.classList.remove('on'));$('#stp').style.display='none';$('#bnav').style.display='none';$('#done').classList.add('on');
+ const bm=$('#bmain').getBoundingClientRect();window.scrollTo({top:scrollY+bm.top-90,behavior:'smooth'})}
+$('#again').onclick=()=>{Object.assign(B,{ins:null,t:null,date:null,time:null,pk:null,dur:45,step:0});$('#bf').reset();$$('#bf .fld').forEach(f=>f.classList.remove('err'));$('#done').classList.remove('on');$('#stp').style.display='';$('#bnav').style.display='';render();go(0)};
+render();
+/* recital countdown + bars */
+// next recital: the Sunday 10–16 days from today, 14:00
+const RD=(()=>{const d=new Date();d.setHours(14,0,0,0);d.setDate(d.getDate()+10);while(d.getDay()!==0)d.setDate(d.getDate()+1);return d})();
+$('#rdate').textContent=thDate(iso(RD));
+$('#rtitle').textContent=`Notebai ${[11,0,1].includes(RD.getMonth())?'Winter':[2,3,4].includes(RD.getMonth())?'Spring':[5,6,7].includes(RD.getMonth())?'Summer':'Autumn'} Recital ${RD.getFullYear()+543}`;
+function cd(){let ms=Math.max(0,RD-new Date());const d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4);const b=$$('#cd b');b[0].textContent=d;b[1].textContent=h;b[2].textContent=m}
+cd();setInterval(cd,30000);
+$('#seat').onclick=()=>toast('ลงทะเบียนที่นั่งแล้ว (ตัวอย่าง) · ส่งบัตรเข้าชมทาง LINE');
+new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){$$('#res i').forEach(i=>i.style.width=i.dataset.w+'%');o.disconnect()}},{threshold:.4}).observe($('#res'));
+addEventListener('keydown',e=>{if(e.key==='Escape')dw.classList.remove('op')});
+watch();
+</script>
+</body>
+</html>

@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>รมย์ธารา ดีเวลลอปเมนท์ · คอนโด บ้านเดี่ยว ทาวน์โฮม กรุงเทพฯ และปริมณฑล</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--brown:#7A4E2A;--brown2:#8C5A2E;--tag:#E0243C;--ink:#111;--txt:#33373D;--grey:#7B7B7B;--line:#E4E1DC;--green:#1E3625;--beige:#E7DDC1;--soft:#F1F1F1;--ease:cubic-bezier(.22,.8,.24,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{font-family:"Anuphan",sans-serif;color:var(--txt);background:#fff;font-size:16px;line-height:1.6;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+:focus-visible{outline:2px solid var(--brown);outline-offset:3px}
+
+.demo{background:#1d1b19;color:#d8d2c8;font-size:13px;text-align:center;height:32px;line-height:32px;padding:0 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.demo b{color:#fff;font-weight:600}
+
+/* header (static, like reference) */
+header{background:#fff;position:relative;z-index:40}
+.nav{height:87px;display:flex;align-items:center;justify-content:space-between;max-width:1300px;margin:0 auto;padding:0 40px}
+.logo{display:flex;align-items:center;gap:10px;color:var(--brown)}
+.logo svg{width:38px;height:30px}
+.logo span{display:flex;flex-direction:column;line-height:1.05}
+.logo b{font-size:19px;font-weight:600;letter-spacing:.01em}
+.logo small{font-size:9.5px;letter-spacing:.32em;color:#8a7a68}
+.menu{display:flex;align-items:center;gap:34px;font-weight:500;color:var(--ink)}
+.menu>li{list-style:none;position:relative}
+.menu>li>a{display:flex;align-items:center;gap:8px;padding:30px 0}
+.menu>li>a .car{width:0;height:0;border:5px solid transparent;border-top:6px solid currentColor;margin-top:5px}
+.menu .dd{position:absolute;top:100%;left:-18px;background:#fff;min-width:210px;box-shadow:0 12px 30px rgba(0,0,0,.08);padding:10px 0;opacity:0;visibility:hidden;transform:translateY(6px);transition:.25s}
+.menu li:hover .dd,.menu li:focus-within .dd{opacity:1;visibility:visible;transform:none}
+.dd a{display:block;padding:9px 20px;font-weight:400;font-size:15px}
+.dd a:hover{background:#f6f2ec;color:var(--brown)}
+.lang{display:flex;align-items:center;gap:6px;font-weight:500}
+.lang i{width:20px;height:13px;background:linear-gradient(#a51931 0 16%,#fff 16% 33%,#2d2a4a 33% 67%,#fff 67% 84%,#a51931 84%);display:inline-block}
+.burger{display:none;width:30px;height:22px;position:relative}
+.burger i{position:absolute;left:0;right:0;height:2px;background:var(--ink)}
+.burger i:nth-child(1){top:2px}.burger i:nth-child(2){top:10px}.burger i:nth-child(3){top:18px}
+.drawer{position:fixed;inset:0;z-index:90;overflow:hidden;background:rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:.3s}
+.drawer.open{opacity:1;pointer-events:auto}
+.drawer aside{position:absolute;right:0;top:0;bottom:0;width:min(340px,86vw);background:#fff;padding:28px;transform:translateX(100%);transition:transform .4s var(--ease);display:flex;flex-direction:column}
+.drawer.open aside{transform:none}
+.drawer aside a{padding:13px 0;border-bottom:1px solid var(--line);font-weight:500;color:var(--ink)}
+.drawer .x{align-self:flex-end;font-size:30px;line-height:1;margin-bottom:10px}
+
+/* hero slider */
+.hero{position:relative;height:608px;overflow:hidden;background:#eee}
+.slide{position:absolute;inset:0;display:grid;grid-template-columns:28.3% 1fr;opacity:0;visibility:hidden;transition:opacity 1s ease,visibility 1s}
+.slide.on{opacity:1;visibility:visible}
+.slide .pn{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px;color:var(--brown)}
+.slide .pic{overflow:hidden}
+.slide .pic img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);transition:transform 7s ease-out}
+.slide.on .pic img{transform:scale(1)}
+.pn .wm{font-weight:300;letter-spacing:.34em;font-size:12px}
+.pn .wm b{display:block;font-weight:400;font-size:38px;letter-spacing:.14em;line-height:1.1;margin:4px 0 2px}
+.pn .new{margin-top:68px;font-size:22px;font-weight:500}
+.pn h2{font-size:44px;font-weight:700;line-height:1.1;margin:2px 0}
+.pn .zone{font-size:26px;font-weight:300}
+.pn .from{margin-top:64px;font-size:17px;font-weight:500}
+.pn .from b{font-size:46px;font-weight:700;vertical-align:-6px;margin:0 4px}
+.pn>*{opacity:0;transform:translateY(18px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.slide.on .pn>*{opacity:1;transform:none}
+.slide.on .pn>*:nth-child(2){transition-delay:.15s}.slide.on .pn>*:nth-child(3){transition-delay:.25s}.slide.on .pn>*:nth-child(4){transition-delay:.35s}.slide.on .pn>*:nth-child(5){transition-delay:.45s}
+.dots{position:absolute;left:0;right:0;bottom:18px;display:flex;justify-content:center;gap:8px;z-index:3}
+.dots button{width:28px;height:4px;background:rgba(255,255,255,.55)}
+.dots button.on{background:#fff;width:48px}
+.harr{position:absolute;top:50%;z-index:3;width:44px;height:44px;margin-top:-22px;display:grid;place-items:center;color:#fff;background:rgba(0,0,0,.18);transition:background .3s}
+.harr:hover{background:rgba(0,0,0,.4)}
+.harr.l{left:calc(28.3% + 14px)}.harr.r{right:14px}
+.harr svg{width:18px;height:18px}
+
+/* section heading (centered bold + light subtitle like reference) */
+.sec{padding:96px 0}
+.hd{text-align:center;margin-bottom:56px}
+.hd h2{font-size:32px;font-weight:700;color:var(--ink);line-height:1.3}
+.hd p{font-size:28px;font-weight:300;color:var(--ink);line-height:1.4}
+.hd.left{text-align:left;margin-bottom:22px}
+.hd.left p{font-size:24px}
+
+/* featured cards */
+.feat{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+.fc{cursor:pointer}
+.fc .im{position:relative;aspect-ratio:1/1;overflow:hidden;background:#ddd}
+.fc .im img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.fc:hover .im img{transform:scale(1.05)}
+.badge{position:absolute;left:0;top:0;background:var(--tag);color:#fff;font-size:12px;font-weight:500;padding:8px 22px}
+.badge.ready{background:var(--green)}
+.badge.pre{background:var(--brown)}
+.fc h3{font-size:28px;font-weight:600;color:var(--ink);margin-top:22px;line-height:1.25}
+.fc .zn{font-weight:600;color:var(--ink);font-size:15px;margin-top:8px}
+.fc .ds{color:var(--grey);font-weight:300;margin-top:14px;min-height:52px}
+.fc .pr{font-size:20px;font-weight:300;color:var(--ink);margin-top:22px}
+.fc .pr b{font-weight:700}
+.specs{display:flex;gap:30px;margin-top:30px;padding-left:18px;font-weight:600;font-size:15px;color:var(--ink)}
+.specs span{display:flex;align-items:center;gap:12px}
+.specs svg{width:32px;height:26px;color:var(--brown)}
+.fc .tg{font-size:12px;color:#aaa;margin-top:30px}
+
+/* category tiles */
+.cats{display:grid;grid-template-columns:repeat(4,1fr);gap:30px}
+.cat{text-align:center;font-weight:600;color:var(--ink)}
+.cat .im{aspect-ratio:1/1;overflow:hidden;margin-bottom:18px;position:relative}
+.cat .im img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.cat:hover .im img{transform:scale(1.06)}
+.cat.on .im::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 4px var(--brown)}
+.cat small{display:block;font-weight:300;color:var(--grey);font-size:14px}
+
+/* finder */
+.finder{margin-top:64px;border-top:1px solid var(--line);padding-top:36px}
+.fbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:28px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid #cfc8bf;padding:8px 18px;font-size:15px;font-weight:500;transition:.2s}
+.chip.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.fsel{display:flex;gap:10px;align-items:center;font-size:15px}
+.fsel select{border:1px solid #cfc8bf;padding:9px 36px 9px 14px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23333'/%3E%3C/svg%3E") no-repeat right 14px center;appearance:none;border-radius:0}
+.count{color:var(--grey);font-size:14px;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.pc{background:#fff;border:1px solid var(--line);display:flex;flex-direction:column;cursor:pointer;transition:box-shadow .3s,transform .3s}
+.pc:hover{box-shadow:0 14px 34px rgba(0,0,0,.08);transform:translateY(-3px)}
+.pc .im{position:relative;aspect-ratio:4/3;overflow:hidden}
+.pc .im img{width:100%;height:100%;object-fit:cover}
+.pc .bd{padding:16px 16px 18px;display:flex;flex-direction:column;flex:1}
+.pc .ty{font-size:12px;color:var(--brown);font-weight:600;letter-spacing:.04em}
+.pc h4{font-size:18px;font-weight:600;color:var(--ink);line-height:1.3;margin:4px 0 4px}
+.pc .zn{font-size:14px;color:var(--grey)}
+.pc .st{font-size:13px;color:var(--grey);margin-top:2px}
+.pc .pr{margin-top:auto;padding-top:14px;font-size:15px;color:var(--ink)}
+.pc .pr b{font-size:20px}
+.pc .go{margin-top:12px;font-size:14px;font-weight:600;color:var(--brown);display:flex;align-items:center;gap:6px}
+.empty{grid-column:1/-1;padding:40px;text-align:center;color:var(--grey);border:1px dashed var(--line)}
+
+/* split brand (image + patterned panel) */
+.split{display:grid;grid-template-columns:1fr 1fr;min-height:585px}
+.split .im img{width:100%;height:100%;object-fit:cover}
+.pat{background-color:#F6F3EA;background-image:radial-gradient(circle at 0 0,#EFE3CB 0 49.5%,transparent 50%),radial-gradient(circle at 100% 100%,#EFE3CB 0 49.5%,transparent 50%);background-size:120px 120px;display:flex;align-items:center;justify-content:center;text-align:center;padding:40px}
+.pat .card{background:rgba(246,243,234,.92);padding:44px 54px;max-width:460px}
+.pat .mk{font-weight:300;letter-spacing:.34em;font-size:11px;color:var(--brown)}
+.pat .mk b{display:block;font-size:30px;font-weight:400;letter-spacing:.16em;color:var(--green);line-height:1.15}
+.pat h3{font-size:30px;font-weight:700;color:var(--ink);margin-top:24px}
+.pat .zz{font-size:14px;color:var(--grey);margin-top:6px}
+.pat p{margin-top:14px;font-size:17px}
+.pat ul{list-style:none;display:flex;justify-content:center;gap:22px;margin-top:18px;font-size:14px}
+.pat ul b{display:block;font-size:22px;color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--green);color:#fff;font-weight:500;font-size:15px;padding:12px 24px;margin-top:24px;transition:background .25s}
+.btn:hover{background:#2c4b35}
+.btn.br{background:var(--brown)}.btn.br:hover{background:#68411f}
+.btn.out{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+.btn.out:hover{background:var(--ink);color:#fff}
+
+/* promotion */
+.promo{display:grid;grid-template-columns:542fr 578fr;background:var(--soft)}
+.pbn{position:relative;aspect-ratio:542/400;overflow:hidden;color:#fff}
+.pbn img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pbn::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(32,22,14,.82),rgba(32,22,14,.35) 70%,rgba(32,22,14,.1))}
+.pbn .in{position:relative;z-index:2;padding:40px 36px;height:100%;display:flex;flex-direction:column;justify-content:center}
+.pbn .k{font-size:14px;letter-spacing:.2em;color:#E7CFA3}
+.pbn h3{font-size:44px;font-weight:700;line-height:1.1;margin:8px 0 6px}
+.pbn h3 em{font-style:normal;color:#F0C987}
+.pbn .chips2{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.pbn .chips2 span{border:1px solid rgba(255,255,255,.6);padding:5px 12px;font-size:13px}
+.pbn small{margin-top:16px;font-size:11px;opacity:.75}
+.pside{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px;color:var(--ink)}
+.pside .a{font-size:28px;font-weight:300}
+.pside .b{font-size:34px;font-weight:700;line-height:1.2}
+.pside .c{margin-top:14px;font-size:17px}
+.pside .c b{font-size:56px;font-weight:700;vertical-align:-10px;margin:0 8px}
+.cd{display:flex;gap:10px;margin-top:22px}
+.cd div{background:#fff;min-width:64px;padding:8px 6px;text-align:center}
+.cd b{display:block;font-size:24px;line-height:1.1}
+.cd span{font-size:12px;color:var(--grey)}
+
+/* family */
+.fam{display:grid;grid-template-columns:repeat(4,1fr);gap:30px}
+.fm{text-align:center}
+.fm .im{position:relative;aspect-ratio:1/1;overflow:hidden;cursor:pointer}
+.fm .im img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease),filter .5s}
+.fm .q{position:absolute;inset:0;background:rgba(20,16,12,.72);color:#fff;padding:22px;display:flex;align-items:center;text-align:left;font-size:15px;line-height:1.6;opacity:0;transition:opacity .4s}
+.fm .im:hover .q,.fm .im.show .q{opacity:1}
+.fm .av{position:absolute;left:50%;bottom:-26px;transform:translateX(-50%);width:52px;height:52px;border-radius:50%;background:var(--brown);color:#fff;display:grid;place-items:center;font-weight:600;font-size:18px;border:3px solid #fff;z-index:2}
+.fm .im .qi{position:absolute;right:12px;top:12px;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.9);display:grid;place-items:center;color:var(--brown);font-weight:700;font-size:22px;line-height:1}
+.fm{position:relative}
+.fm .wrapim{position:relative;margin-bottom:38px}
+.fm b{display:block;color:var(--ink);font-weight:600}
+.fm span{font-size:14px;color:var(--grey);font-weight:300}
+.ctr{text-align:center;margin-top:48px}
+
+/* care split */
+.care{display:grid;grid-template-columns:504fr 936fr;background:#E8E8E8;min-height:520px}
+.care .tx{padding:80px 60px 80px 75px;display:flex;flex-direction:column;justify-content:center}
+.care .k{font-size:13px;font-weight:600;letter-spacing:.16em;color:var(--green)}
+.care h3{font-size:44px;font-weight:700;color:var(--green);line-height:1.1;margin:14px 0 18px}
+.care h4{font-size:15px;font-weight:600;color:var(--ink)}
+.care p{font-size:17px;margin-top:12px;line-height:1.75}
+.care ul{list-style:none;margin-top:18px;display:grid;gap:8px;font-size:15px}
+.care li{display:flex;gap:10px}
+.care li b{color:var(--green);min-width:74px}
+.care .im img{width:100%;height:100%;object-fit:cover}
+.banks{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.banks span{background:#fff;padding:6px 12px;font-size:13px;font-weight:500;color:#555}
+
+/* booking */
+.book{background:#FAF7F2}
+.bk{display:grid;grid-template-columns:1fr 1.25fr;gap:60px;align-items:start}
+.bk .info h2{font-size:32px;font-weight:700;color:var(--ink);line-height:1.3}
+.bk .info p.l{font-size:24px;font-weight:300;color:var(--ink)}
+.bk .info .it{margin-top:28px;display:grid;gap:18px}
+.bk .info .it>div{display:flex;gap:14px}
+.bk .info .it svg{width:22px;height:22px;flex:none;color:var(--brown);margin-top:3px}
+.bk .info .it b{display:block;color:var(--ink)}
+form.bf{background:#fff;padding:34px;border:1px solid var(--line);display:grid;gap:16px}
+.bf label{display:grid;gap:6px;font-size:14px;font-weight:500;color:var(--ink)}
+.bf input,.bf select{border:1px solid #d4cec6;padding:11px 13px;font-size:16px;background:#fff;border-radius:0;width:100%}
+.bf select{max-width:100%;text-overflow:ellipsis;appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23333'/%3E%3C/svg%3E") no-repeat right 14px center}
+.bf .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.slots label{display:block;position:relative}
+.slots input{position:absolute;opacity:0;pointer-events:none}
+.slots span{display:block;text-align:center;border:1px solid #d4cec6;padding:10px 4px;font-weight:500;cursor:pointer;transition:.2s}
+.slots input:checked+span{background:var(--ink);border-color:var(--ink);color:#fff}
+.slots input:disabled+span{color:#bbb;background:#f5f5f5;text-decoration:line-through;cursor:not-allowed}
+.slots input:focus-visible+span{outline:2px solid var(--brown);outline-offset:2px}
+.bf .btn{margin-top:4px;width:100%;padding:14px}
+.bf .note{font-size:12px;color:var(--grey)}
+.ok{display:none;background:#F3F8F3;border:1px solid #cfe3cf;padding:18px}
+.ok.show{display:block}
+.ok b{color:var(--green)}
+.lm{margin-top:12px;background:#fff;border-left:4px solid #06C755;padding:12px 14px;font-size:14px;white-space:pre-line;line-height:1.65}
+.lm .h{display:flex;align-items:center;gap:8px;font-weight:600;color:#06C755;margin-bottom:6px}
+
+/* news */
+.news{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+.nw{text-align:center}
+.nw .im{position:relative;aspect-ratio:353/230;overflow:hidden}
+.nw .im img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.nw:hover .im img{transform:scale(1.05)}
+.pill{position:absolute;right:20px;top:20px;background:#000;color:#fff;font-size:12px;font-weight:500;padding:5px 14px;border-radius:99px}
+.nw h4{font-size:17px;font-weight:500;color:var(--ink);line-height:1.3;margin:36px 10px 22px}
+.nw a.more{font-size:13px;font-weight:500;color:var(--ink)}
+.nlist{display:grid;grid-template-columns:1fr 1fr;gap:34px 40px;margin-top:60px;padding-top:36px;border-top:1px solid #ddd}
+.nl{display:grid;grid-template-columns:218px 1fr;gap:20px;align-items:center}
+.nl img{width:100%;aspect-ratio:218/142;object-fit:cover}
+.nl h5{font-size:17px;font-weight:600;color:var(--ink);line-height:1.4}
+.nl small{display:block;color:var(--grey);font-size:13px;margin-top:6px;font-weight:400}
+
+/* footer */
+.fbar2{background:#7B5232;color:#fff}
+.fbar2 nav{display:flex;justify-content:center;flex-wrap:wrap;gap:12px 80px;padding:16px 24px;font-weight:600;font-size:16px}
+.fbar2 nav a::before{content:"• "}
+footer{background:#000;color:#bbb}
+.ft{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:30px;padding:34px 45px;border-bottom:1px solid #222}
+.ft .logo{color:#fff}.ft .logo small{color:#999}
+.soc{display:flex;gap:16px;justify-content:center}
+.soc a{width:34px;height:34px;border-radius:50%;border:1px solid #444;display:grid;place-items:center;color:#fff;font-size:12px;font-weight:600;transition:.2s}
+.soc a:hover{background:#fff;color:#000}
+.ft .tel{text-align:right;color:#fff;font-weight:600;font-size:19px}
+.ft .tel small{display:block;font-weight:400;font-size:13px;color:#999}
+.fb{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:22px 45px;font-size:13px;color:#777}
+
+.bk>*,.bf>*,.bf label,.bf label>*,.bf .two>*,.fbar>*,.split>*,.promo>*,.care>*,.mtop>*,.ut>*{min-width:0}
+/* floating */
+.fab{position:fixed;right:20px;bottom:20px;z-index:50;display:flex;flex-direction:column;gap:10px;align-items:flex-end;opacity:0;transform:translateY(20px);pointer-events:none;transition:.4s}
+.fab.show{opacity:1;transform:none;pointer-events:auto}
+.fab a{display:flex;align-items:center;gap:8px;padding:12px 18px;font-weight:600;font-size:14px;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.fab .ln{background:#06C755;color:#fff;border-radius:99px}
+.fab .bkk{background:var(--brown);color:#fff}
+.fab svg{width:18px;height:18px}
+
+/* modal */
+.modal{position:fixed;inset:0;z-index:95;background:rgba(10,8,6,.6);display:flex;align-items:flex-start;justify-content:center;padding:40px 20px;overflow-y:auto;opacity:0;pointer-events:none;transition:opacity .3s}
+.modal.open{opacity:1;pointer-events:auto}
+.mbox{background:#fff;width:min(1060px,100%);position:relative;transform:translateY(24px);transition:transform .4s var(--ease)}
+.modal.open .mbox{transform:none}
+.mx{position:absolute;right:12px;top:10px;width:40px;height:40px;font-size:28px;line-height:1;z-index:3;background:#fff;border-radius:50%}
+.mtop{display:grid;grid-template-columns:1.1fr 1fr}
+.mtop .im{position:relative;min-height:380px}
+.mtop .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mtop .tx{padding:36px 36px 30px}
+.mtop .ty{font-size:13px;font-weight:600;color:var(--brown);letter-spacing:.06em}
+.mtop h3{font-size:32px;font-weight:700;color:var(--ink);line-height:1.2;margin:6px 0}
+.mtop .zn{color:var(--grey)}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:14px 20px;margin-top:22px;font-size:14px}
+.facts div{border-top:1px solid var(--line);padding-top:8px}
+.facts span{display:block;color:var(--grey);font-size:12px}
+.facts b{color:var(--ink);font-weight:600}
+.mtop .fr{margin-top:22px;font-size:16px;color:var(--ink)}
+.mtop .fr b{font-size:30px}
+.mbody{padding:30px 36px 36px;border-top:1px solid var(--line)}
+.mbody h4{font-size:20px;font-weight:700;color:var(--ink);margin-bottom:14px}
+.ut{display:grid;grid-template-columns:1.25fr 1fr;gap:30px;align-items:start}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:11px 10px;border-bottom:1px solid var(--line)}
+th{font-size:12px;color:var(--grey);font-weight:500}
+tbody tr{cursor:pointer;transition:background .2s}
+tbody tr:hover{background:#faf7f2}
+tbody tr.on{background:#F3ECE2}
+tbody tr.on td:first-child{box-shadow:inset 3px 0 0 var(--brown)}
+td b{color:var(--ink)}
+.plan{border:1px solid var(--line);padding:14px;background:#FCFBF9}
+.plan svg{width:100%;height:auto;display:block}
+.plan p{font-size:12px;color:var(--grey);margin-top:6px}
+.fac{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.fac span{background:#F4F1EC;padding:6px 12px;font-size:13px}
+.mcta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.mcta .btn{margin-top:0}
+
+.rv{opacity:0;transform:translateY(30px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+
+@media (max-width:1100px){
+  .menu{gap:22px;font-size:15px}
+  .grid{grid-template-columns:repeat(3,1fr)}
+}
+@media (max-width:900px){
+  .nav{padding:0 20px;height:70px}
+  .menu,.lang{display:none}.burger{display:block}
+  .hero{height:auto}
+  .slide{position:relative;display:none;grid-template-columns:1fr;opacity:1;visibility:visible}
+  .slide.on{display:grid}
+  .slide .pic{order:-1;height:58vw}
+  .slide .pn{padding:30px 20px 46px}
+  .pn .new{margin-top:22px}.pn .from{margin-top:20px}
+  .pn h2{font-size:36px}
+  .harr{top:29vw}.harr.l{left:10px}
+  .dots{bottom:16px}.dots button{background:rgba(122,78,42,.3)}.dots button.on{background:var(--brown)}
+  .sec{padding:68px 0}
+  .hd{margin-bottom:36px}.hd h2{font-size:26px}.hd p{font-size:21px}
+  .feat{grid-template-columns:1fr;gap:48px}
+  .cats{grid-template-columns:repeat(2,1fr);gap:18px}
+  .grid{grid-template-columns:repeat(2,1fr);gap:14px}
+  .split,.promo,.care,.bk,.mtop,.ut{grid-template-columns:1fr}
+  .split .im{height:62vw}
+  .pat .card{padding:34px 24px}
+  .fam{grid-template-columns:repeat(2,1fr);gap:20px}
+  .care .tx{padding:50px 24px}.care h3{font-size:34px}.care .im{height:62vw}
+  .bk{gap:34px}
+  .news{grid-template-columns:1fr;gap:40px}
+  .nlist{grid-template-columns:1fr}
+  .ft{grid-template-columns:1fr;text-align:center;padding:30px 20px}.ft .logo{justify-content:center}.ft .tel{text-align:center}
+  .fb{padding:18px 20px;justify-content:center;text-align:center}
+  .fbar2 nav{gap:10px 30px}
+  .mtop .im{min-height:56vw}
+  .modal{padding:0}.mx{position:fixed;right:12px;top:12px;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+  .mtop .tx,.mbody{padding:24px 20px}
+}
+@media (max-width:560px){
+  .grid{grid-template-columns:1fr}
+  .chip{padding:7px 13px;font-size:14px}
+  .fbar{flex-direction:column;align-items:stretch}
+  .fsel{flex-wrap:wrap}.fsel label{width:100%}.fsel select{flex:1 1 0;min-width:0}
+  .slots{grid-template-columns:repeat(3,1fr)}
+  .bf .two{grid-template-columns:1fr}
+  form.bf{padding:22px}
+  .nl{grid-template-columns:120px 1fr;gap:14px}.nl h5{font-size:15px}
+  .pbn{aspect-ratio:auto;min-height:360px}.pbn h3{font-size:34px}
+  .pside .b{font-size:28px}
+  .specs{gap:20px;padding-left:0}
+  .fc h3{font-size:24px}
+  .fab a span{display:none}.fab a{padding:13px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="demo">เว็บไซต์ตัวอย่างโดย <b>ทีม SBL</b> · ข้อมูลสมมติ</div>
+
+<header>
+  <div class="nav">
+    <a class="logo" href="#top" aria-label="รมย์ธารา ดีเวลลอปเมนท์">
+      <svg viewBox="0 0 38 30" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 17a14 14 0 0 1 28 0"/><path d="M11 17a8 8 0 0 1 16 0"/><path d="M2 22c4 0 4-2.4 8.5-2.4S15 22 19 22s4.5-2.4 8.5-2.4S32 22 36 22"/><path d="M2 27c4 0 4-2.4 8.5-2.4S15 27 19 27s4.5-2.4 8.5-2.4S32 27 36 27"/></svg>
+      <span><b>รมย์ธารา</b><small>ROMTARA</small></span>
+    </a>
+    <ul class="menu">
+      <li><a href="#projects">โครงการ <i class="car"></i></a>
+        <div class="dd">
+          <a href="#projects" data-go="condo">คอนโดมิเนียม</a>
+          <a href="#projects" data-go="house">บ้านเดี่ยว</a>
+          <a href="#projects" data-go="town">ทาวน์โฮม</a>
+          <a href="#projects" data-go="ready">โครงการพร้อมอยู่</a>
+        </div></li>
+      <li><a href="#promo">โปรโมชั่น</a></li>
+      <li><a href="#care">บริการหลังการขาย <i class="car"></i></a>
+        <div class="dd"><a href="#care">แจ้งซ่อมออนไลน์</a><a href="#care">รับประกันบ้าน</a><a href="#care">สินเชื่อบ้าน</a></div></li>
+      <li><a href="#news">ข่าวสาร</a></li>
+      <li><a href="#news">นักลงทุนสัมพันธ์</a></li>
+      <li><a href="#booking">ติดต่อเรา</a></li>
+    </ul>
+    <div class="lang"><i></i> Thai</div>
+    <button class="burger" aria-label="เปิดเมนู" id="burger"><i></i><i></i><i></i></button>
+  </div>
+</header>
+<div class="drawer" id="drawer"><aside>
+  <button class="x" aria-label="ปิดเมนู">×</button>
+  <a href="#projects">โครงการทั้งหมด</a><a href="#promo">โปรโมชั่น</a><a href="#care">บริการหลังการขาย</a><a href="#news">ข่าวสาร</a><a href="#booking">นัดชมโครงการ</a>
+</aside></div>
+
+<main id="top">
+<!-- HERO SLIDER -->
+<section class="hero" aria-label="โครงการใหม่" id="hero">
+  <div class="slide on" style="--c:#E6DCC0">
+    <div class="pn" style="background:#E6DCC0">
+      <div class="wm">THE<b>ROMM</b>ONNUT STATION</div>
+      <div class="new">โครงการใหม่</div>
+      <h2>รมย์ อ่อนนุช</h2>
+      <div class="zone">ใกล้ BTS อ่อนนุช 280 ม.</div>
+      <div class="from">เริ่มต้น <b>2.39</b> ล้านบาท*</div>
+    </div>
+    <div class="pic"><!-- pexels 17175418 --><img src="img/hero-condo.jpg" alt="สระว่ายน้ำและสวนของคอนโดสูง 34 ชั้น" fetchpriority="high"></div>
+  </div>
+  <div class="slide">
+    <div class="pn" style="background:#DCE1D3;color:#2F4632">
+      <div class="wm">BAAN<b>ROMTARA</b>RATCHAPHRUEK</div>
+      <div class="new">บ้านเดี่ยวหรู 62 หลัง</div>
+      <h2>บ้านรมย์ธารา</h2>
+      <div class="zone">ราชพฤกษ์–รัตนาธิเบศร์</div>
+      <div class="from">เริ่มต้น <b>12.5</b> ล้านบาท*</div>
+    </div>
+    <div class="pic"><!-- pexels 34277690 --><img src="img/hero-house.jpg" alt="บ้านเดี่ยว 2 ชั้นหลังคาทรงจั่ว ผนังหินและกระจก" loading="lazy"></div>
+  </div>
+  <div class="slide">
+    <div class="pn" style="background:#E3E1DC;color:#3B3F45">
+      <div class="wm">ROMM<b>TOWN</b>KASET–NAWAMIN</div>
+      <div class="new">ทาวน์โฮม 3 ชั้น</div>
+      <h2>รมย์ ทาวน์</h2>
+      <div class="zone">ลาดพร้าว–เกษตรนวมินทร์</div>
+      <div class="from">เริ่มต้น <b>4.59</b> ล้านบาท*</div>
+    </div>
+    <div class="pic"><!-- pexels 36547620 (ครอปป้ายหน้าโครงการออก) --><img src="img/hero-town.jpg" alt="ทาวน์โฮม 3 ชั้น ผนังหินอ่อนสีเทา" loading="lazy"></div>
+  </div>
+  <button class="harr l" aria-label="สไลด์ก่อนหน้า" id="prev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button class="harr r" aria-label="สไลด์ถัดไป" id="next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5l7 7-7 7"/></svg></button>
+  <div class="dots" id="dots"></div>
+</section>
+
+<!-- FEATURED -->
+<section class="sec">
+  <div class="wrap">
+    <div class="hd rv"><h2>โครงการแนะนำ</h2><p>จากรมย์ธารา</p></div>
+    <div class="feat" id="feat"></div>
+  </div>
+</section>
+
+<!-- CATEGORIES + FINDER -->
+<section class="sec" id="projects" style="padding-top:20px">
+  <div class="wrap">
+    <div class="hd rv"><h2>โครงการ</h2><p>เลือกชมโครงการทั้งหมดของเรา</p></div>
+    <div class="cats rv">
+      <!-- pexels 4521392 --><button class="cat" data-cat="condo"><div class="im"><img src="img/cat-condo.jpg" alt="คอนโดมิเนียมสูงริมสวน" loading="lazy"></div>คอนโดมิเนียม<small>4 โครงการ</small></button>
+      <!-- pexels 41748422 --><button class="cat" data-cat="house"><div class="im"><img src="img/p-ratchaphruek.jpg" alt="บ้านเดี่ยว 2 ชั้นสไตล์ทรอปิคัล" loading="lazy"></div>บ้านเดี่ยว<small>3 โครงการ</small></button>
+      <!-- pexels 36547620 --><button class="cat" data-cat="town"><div class="im"><img src="img/hero-town.jpg" alt="ทาวน์โฮม 3 ชั้น" loading="lazy" style="object-position:60% 50%"></div>ทาวน์โฮม<small>1 โครงการ</small></button>
+      <!-- pexels 37108952 --><button class="cat" data-cat="ready"><div class="im"><img src="img/p-bangsue.jpg" alt="คอนโดพร้อมอยู่ มีสระว่ายน้ำและสนามเด็กเล่น" loading="lazy"></div>พร้อมอยู่<small>โอนได้ทันที</small></button>
+    </div>
+
+    <div class="finder" id="finder">
+      <div class="fbar">
+        <div class="chips" role="group" aria-label="ประเภทโครงการ">
+          <button class="chip on" data-t="all">ทั้งหมด</button>
+          <button class="chip" data-t="condo">คอนโด</button>
+          <button class="chip" data-t="house">บ้านเดี่ยว</button>
+          <button class="chip" data-t="town">ทาวน์โฮม</button>
+          <button class="chip" data-t="ready">พร้อมอยู่</button>
+        </div>
+        <div class="fsel">
+          <label for="zone">ทำเล</label>
+          <select id="zone">
+            <option value="all">ทุกทำเล</option>
+            <option>สุขุมวิท–อ่อนนุช</option>
+            <option>รัชดา–พระราม 9</option>
+            <option>บางซื่อ–เตาปูน</option>
+            <option>บางนา</option>
+            <option>ราชพฤกษ์–นนทบุรี</option>
+            <option>พระราม 2</option>
+            <option>ลาดพร้าว–เกษตรนวมินทร์</option>
+          </select>
+          <select id="budget" aria-label="งบประมาณ">
+            <option value="0">ทุกราคา</option>
+            <option value="3">ไม่เกิน 3 ล้าน</option>
+            <option value="6">ไม่เกิน 6 ล้าน</option>
+            <option value="99">6 ล้านขึ้นไป</option>
+          </select>
+        </div>
+      </div>
+      <div class="count" id="count" aria-live="polite"></div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </div>
+</section>
+
+<!-- SPLIT: flagship sub-brand -->
+<section class="split rv">
+  <div class="im"><!-- pexels 2402026 --><img src="img/split-sky.jpg" alt="สระว่ายน้ำอินฟินิตี้บนดาดฟ้า มองเห็นตึกในกรุงเทพฯ" loading="lazy"></div>
+  <div class="pat">
+    <div class="card">
+      <div class="mk">ROMTARA<b>RESERVE</b>RAMA 9</div>
+      <h3>รมย์ธารา รีเซิร์ฟ</h3>
+      <div class="zz">รัชดา–พระราม 9 · MRT พระราม 9 350 ม.</div>
+      <p>คอนโดระดับลักซ์ชัวรี่ 42 ชั้น เพียง 356 ยูนิต<br>สกายพูลยาว 40 เมตรบนชั้น 42</p>
+      <ul><li><b>3.2 ม.</b>เพดานสูง</li><li><b>8</b>ยูนิต/ชั้น</li><li><b>100%</b>ที่จอดรถ</li></ul>
+      <button class="btn" data-open="rama9">ชมหน้าโครงการ</button>
+    </div>
+  </div>
+</section>
+
+<!-- PROMOTION -->
+<section class="sec" id="promo">
+  <div class="wrap">
+    <div class="hd left rv"><h2>โปรโมชั่น</h2><p>ธันวาคม 2569 – มกราคม 2570</p></div>
+    <div class="promo rv">
+      <div class="pbn">
+        <!-- pexels 22743872 --><img src="img/promo.jpg" alt="ห้องตัวอย่างคอนโด ตกแต่งไม้โทนอบอุ่น" loading="lazy">
+        <div class="in">
+          <div class="k">ROMTARA YEAR-END</div>
+          <h3>อยู่ฟรี<br><em>ส่วนกลาง 2 ปี</em></h3>
+          <div>ทุกโครงการคอนโดพร้อมอยู่และใกล้เสร็จ</div>
+          <div class="chips2"><span>ฟรีค่าโอน</span><span>ฟรีค่าจดจำนอง</span><span>ผ่อนดาวน์ 0%</span></div>
+          <small>*เงื่อนไขเป็นไปตามที่บริษัทฯ กำหนด สำหรับสัญญาที่ทำภายใน 31 ม.ค. 2570</small>
+        </div>
+      </div>
+      <div class="pside">
+        <div class="a">เปิดจองรอบพิเศษ</div>
+        <div class="b">8 โครงการ ทั่วกรุงเทพฯ</div>
+        <div class="c">เริ่ม <b>2.19</b> ล้านบาท*</div>
+        <div class="cd" id="cd" aria-label="เหลือเวลาโปรโมชั่น"><div><b id="cdd">0</b><span>วัน</span></div><div><b id="cdh">0</b><span>ชั่วโมง</span></div><div><b id="cdm">0</b><span>นาที</span></div></div>
+        <a class="btn br" href="#booking">ลงทะเบียนรับสิทธิ์</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAMILY -->
+<section class="sec" style="padding-top:20px">
+  <div class="wrap">
+    <div class="hd rv"><h2>ครอบครัวรมย์ธารา</h2><p>เสียงจากลูกบ้านที่อยู่จริง</p></div>
+    <div class="fam">
+      <div class="fm rv"><div class="wrapim"><div class="im" tabindex="0"><!-- pexels 6538930 --><img src="img/fam1.jpg" alt="ห้องนั่งเล่นและครัวของลูกบ้าน" loading="lazy"><span class="qi">“</span><div class="q">“ส่งมอบห้องตรงเวลา ตรวจรับ 2 รอบก็เรียบร้อย ทีมช่างเข้ามาแก้ภายใน 3 วัน ประทับใจมากค่ะ”</div></div><div class="av">พ</div></div><b>คุณพลอย</b><span>รมย์ บางซื่อ (ห้อง 2 นอน)</span></div>
+      <div class="fm rv d1"><div class="wrapim"><div class="im" tabindex="0"><!-- pexels 6934170 --><img src="img/fam2.jpg" alt="ห้องนอนของลูกบ้าน" loading="lazy"><span class="qi">“</span><div class="q">“เดินไป BTS 4 นาทีจริง ทำงานสีลมไม่ต้องขับรถอีกเลย ห้อง 1 นอนกว้างกว่าที่คิด”</div></div><div class="av">ต</div></div><b>คุณต้น</b><span>รมย์ อ่อนนุช (1 Bedroom Plus)</span></div>
+      <div class="fm rv d2"><div class="wrapim"><div class="im" tabindex="0"><!-- pexels 38525110 --><img src="img/fam3.jpg" alt="ครัวไอส์แลนด์ในบ้านเดี่ยว" loading="lazy"><span class="qi">“</span><div class="q">“ครัวไทยแยกจากครัวฝรั่ง ผนังบ้านไม่ร้อนเลยแม้ช่วงเมษายน ลูกๆ ชอบสวนกลางหมู่บ้าน”</div></div><div class="av">น</div></div><b>คุณนิด</b><span>บ้านรมย์ธารา บางนา (แบบลำธาร)</span></div>
+      <div class="fm rv d3"><div class="wrapim"><div class="im" tabindex="0"><!-- pexels 11884118 --><img src="img/fam4.jpg" alt="ห้องนั่งเล่นเปิดออกระเบียง" loading="lazy"><span class="qi">“</span><div class="q">“ซื้อไว้ให้ลูกสาวเรียนต่อ ฝ่ายขายช่วยยื่นกู้ 2 ธนาคารพร้อมกัน อนุมัติภายใน 2 สัปดาห์”</div></div><div class="av">ว</div></div><b>คุณวิทย์</b><span>รมย์ รัชดา–ห้วยขวาง</span></div>
+    </div>
+    <div class="ctr"><a class="btn out" href="#booking">นัดชมห้องตัวอย่าง</a></div>
+  </div>
+</section>
+
+<!-- CARE split -->
+<section class="care" id="care">
+  <div class="tx rv">
+    <div class="k">ROMTARA CARE</div>
+    <h3>ดูแลต่อ<br>หลังรับกุญแจ</h3>
+    <h4>รับประกันยาวกว่ามาตรฐาน แจ้งซ่อมผ่าน LINE ได้ 24 ชม.</h4>
+    <ul>
+      <li><b>10 ปี</b>รับประกันโครงสร้าง</li>
+      <li><b>2 ปี</b>งานระบบไฟฟ้า ประปา หลังคา</li>
+      <li><b>24 ชม.</b>ตอบรับเรื่องแจ้งซ่อม นัดช่างภายใน 3 วันทำการ</li>
+    </ul>
+    <p>ฝ่ายสินเชื่อช่วยยื่นกู้หลายธนาคารในครั้งเดียว พร้อมประเมินวงเงินเบื้องต้นฟรีก่อนจอง</p>
+    <div class="banks" aria-label="ธนาคารพาร์ทเนอร์ (ชื่อสมมติ)"><span>ธนาคารนครหลวงพัฒนา</span><span>ธนาคารเจ้าพระยา</span><span>ธนาคารอาคารสยาม</span><span>ธนาคารรัตนออมทรัพย์</span></div>
+    <div><a class="btn" href="#booking">ประเมินวงเงินกู้ฟรี</a></div>
+  </div>
+  <div class="im"><!-- pexels 31651009 --><img src="img/care.jpg" alt="มือถือกุญแจบ้านหน้าบันได" loading="lazy"></div>
+</section>
+
+<!-- BOOKING -->
+<section class="sec book" id="booking">
+  <div class="wrap bk">
+    <div class="info rv">
+      <h2>นัดชมโครงการ</h2>
+      <p class="l">เลือกโครงการ วัน และเวลาที่สะดวก</p>
+      <p style="margin-top:16px">ทีมขายของแต่ละโครงการจะโทรยืนยันภายใน 30 นาทีในเวลาทำการ พร้อมส่งแผนที่และใบราคาล่าสุดทาง LINE</p>
+      <div class="it">
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><b>สำนักงานขายเปิดทุกวัน</b>09:30 – 18:30 น. (รวมวันหยุดนักขัตฤกษ์)</div></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><div><b>Call Center</b>08x-xxx-xxxx</div></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7l9 6 9-6"/><rect x="3" y="5" width="18" height="14" rx="1"/></svg><div><b>LINE Official</b>@romtara</div></div>
+      </div>
+    </div>
+    <form class="bf rv d1" id="bf" novalidate>
+      <label>โครงการที่สนใจ<select name="p" id="bp" required></select></label>
+      <div class="two">
+        <label>วันที่เข้าชม<input type="date" name="d" id="bd" required></label>
+        <label>จำนวนผู้เข้าชม<select name="n"><option>1 ท่าน</option><option selected>2 ท่าน</option><option>3–4 ท่าน</option><option>5 ท่านขึ้นไป</option></select></label>
+      </div>
+      <div><div style="font-size:14px;font-weight:500;color:var(--ink);margin-bottom:6px">เวลา</div>
+        <div class="slots" id="slots"></div></div>
+      <div class="two">
+        <label>ชื่อ–นามสกุล<input name="name" required autocomplete="name" placeholder="เช่น สมหญิง ใจดี"></label>
+        <label>เบอร์โทรศัพท์<input name="tel" required inputmode="tel" autocomplete="tel" placeholder="08x-xxx-xxxx"></label>
+      </div>
+      <label>แบบห้อง/แบบบ้านที่สนใจ<select name="u" id="bu"></select></label>
+      <button class="btn br" type="submit">ยืนยันนัดชมโครงการ</button>
+      <div class="note">ตัวอย่างเท่านั้น ข้อมูลจะไม่ถูกส่งไปที่ใด</div>
+      <div class="ok" id="ok" role="status"><b>ส่งแล้ว (ตัวอย่าง)</b> — ทีมขายโครงการได้รับข้อความนี้ทาง LINE:<div class="lm" id="lm"></div></div>
+    </form>
+  </div>
+</section>
+
+<!-- NEWS -->
+<section class="sec" id="news">
+  <div class="wrap">
+    <div class="hd rv"><h2>ข่าวสาร</h2><p>ความคืบหน้าโครงการ และไลฟ์สไตล์</p></div>
+    <div class="news">
+      <article class="nw rv"><div class="im"><!-- pexels 4170185 --><img src="img/n1.jpg" alt="เครนก่อสร้างอาคารสูง" loading="lazy"><span class="pill">ความคืบหน้า</span></div><h4>รมย์ อ่อนนุช ขึ้นโครงสร้างถึงชั้น 21 คืบหน้า 45% เร็วกว่าแผน 6 สัปดาห์</h4><a class="more" href="#news">อ่านเพิ่มเติม »</a></article>
+      <article class="nw rv d1"><div class="im"><!-- pexels 27522902 --><img src="img/n2.jpg" alt="มือถือกุญแจบ้าน" loading="lazy"><span class="pill">ข่าวประชาสัมพันธ์</span></div><h4>ส่งมอบบ้านรมย์ธารา บางนา เฟส 2 ครบ 86 หลัง ลูกบ้านเข้าอยู่แล้ว 71%</h4><a class="more" href="#news">อ่านเพิ่มเติม »</a></article>
+      <article class="nw rv d2"><div class="im"><!-- pexels 7722162 --><img src="img/n3.jpg" alt="สระว่ายน้ำบนดาดฟ้าคอนโด" loading="lazy"><span class="pill">นักลงทุนสัมพันธ์</span></div><h4>ผลประกอบการ 9 เดือนปี 2569 รายได้ 4,820 ล้านบาท ยอดขายรอโอน 6,150 ล้านบาท</h4><a class="more" href="#news">อ่านเพิ่มเติม »</a></article>
+    </div>
+    <div class="nlist">
+      <div class="nl rv"><!-- pexels 5883723 --><img src="img/n5.jpg" alt="ห้องตัวอย่างคอนโดโทนอบอุ่น" loading="lazy"><h5>เปิดห้องตัวอย่างใหม่ 2 Bedroom รมย์ธารา รีเซิร์ฟ พระราม 9<small>12 ธ.ค. 2569</small></h5></div>
+      <div class="nl rv d1"><!-- pexels 7166942 --><img src="img/n6.jpg" alt="ครัวและโต๊ะทานข้าวในคอนโด" loading="lazy"><h5>5 ไอเดียจัดห้อง 1 นอน 26 ตร.ม. ให้มีมุมทำงานและครัวครบ<small>3 ธ.ค. 2569</small></h5></div>
+      <div class="nl rv"><!-- pexels 28615379 --><img src="img/n7.jpg" alt="มุมสูงเมืองกรุงเทพฯ" loading="lazy"><h5>ทำเลไหนน่าอยู่ปี 2570: ส่องราคาคอนโดใหม่ตามแนวรถไฟฟ้า<small>25 พ.ย. 2569</small></h5></div>
+      <div class="nl rv d1"><!-- pexels 6588571 --><img src="img/u-bed.jpg" alt="ห้องนอนคอนโดโทนเทา" loading="lazy"><h5>รมย์ธาราได้รับมาตรฐานอาคารประหยัดพลังงาน 3 โครงการต่อเนื่อง<small>18 พ.ย. 2569</small></h5></div>
+    </div>
+    <div class="ctr"><a class="btn out" href="#news">ดูทั้งหมด</a></div>
+  </div>
+</section>
+</main>
+
+<div class="fbar2"><nav><a href="#top">หน้าแรก</a><a href="#projects">โครงการ</a><a href="#promo">โปรโมชั่น</a><a href="#care">บริการ</a><a href="#booking">ติดต่อเรา</a></nav></div>
+<footer>
+  <div class="ft">
+    <a class="logo" href="#top" aria-label="รมย์ธารา">
+      <svg viewBox="0 0 38 30" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 17a14 14 0 0 1 28 0"/><path d="M11 17a8 8 0 0 1 16 0"/><path d="M2 22c4 0 4-2.4 8.5-2.4S15 22 19 22s4.5-2.4 8.5-2.4S32 22 36 22"/><path d="M2 27c4 0 4-2.4 8.5-2.4S15 27 19 27s4.5-2.4 8.5-2.4S32 27 36 27"/></svg>
+      <span><b>รมย์ธารา</b><small>ROMTARA</small></span>
+    </a>
+    <div class="soc" aria-label="ช่องทางโซเชียล"><a href="#top" aria-label="Facebook">f</a><a href="#top" aria-label="YouTube">▶</a><a href="#top" aria-label="Instagram">IG</a><a href="#top" aria-label="TikTok">TT</a><a href="#booking" aria-label="LINE" style="background:#06C755;border-color:#06C755">LINE</a></div>
+    <div class="tel">โทร : 08x-xxx-xxxx<small>สำนักงานใหญ่ เปิด จ.–ศ. 08:30–17:30 น.</small></div>
+  </div>
+  <div class="fb"><span>© 2569 บริษัท รมย์ธารา ดีเวลลอปเมนท์ จำกัด (ชื่อสมมติ) · เว็บไซต์ตัวอย่างโดยทีม SBL · ภาพจาก Pexels</span><span>ข้อตกลงและเงื่อนไข · นโยบายความเป็นส่วนตัว</span></div>
+</footer>
+
+<div class="fab" id="fab">
+  <a class="ln" href="#booking"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5s5.9-3.5 8-6c1.4-1.6 2-3.2 2-4.8C22 6.6 17.5 3 12 3z"/></svg><span>@romtara</span></a>
+  <a class="bkk" href="#booking"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="1"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>นัดชมโครงการ</span></a>
+</div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt">
+  <div class="mbox" id="mbox"></div>
+</div>
+
+<script>
+const IC={bed:'<svg viewBox="0 0 32 26" fill="currentColor" aria-hidden="true"><path d="M2 6h3v8h9V9h12a4 4 0 0 1 4 4v9h-3v-3H5v3H2z"/><circle cx="9" cy="11" r="2.6"/></svg>',bath:'<svg viewBox="0 0 32 26" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 24V7a4 4 0 0 1 8 0"/><path d="M10 10h8l-2 4"/><path d="M19 14l2 3M22 12l3 2M23 17l3 1M18 18l1 3" stroke-width="1.6"/></svg>'};
+// โครงการสมมติทั้งหมด
+const P=[
+ {id:'onnut',name:'รมย์ อ่อนนุช สเตชั่น',type:'condo',zone:'สุขุมวิท–อ่อนนุช',img:'img/p-onnut.jpg',px:16816523,status:'new',st:'โครงการใหม่',from:2.39,near:'BTS อ่อนนุช 280 ม.',desc:'คอนโด High-rise ใกล้ BTS อ่อนนุช สระว่ายน้ำ 35 ม. บนชั้น 34',bed:'1–2',bath:'1–2',
+  facts:[['อาคาร','1 อาคาร 34 ชั้น'],['จำนวนยูนิต','688 ยูนิต'],['พื้นที่โครงการ','2-1-48 ไร่'],['ที่จอดรถ','40% (EV Charger 20 จุด)'],['สถานะ','ก่อสร้าง 45%'],['คาดว่าแล้วเสร็จ','ไตรมาส 4/2570']],
+  units:[['1 Bedroom','26.5','2.39','c1'],['1 Bedroom Plus','33','2.99','c1p'],['2 Bedroom','45','4.29','c2']],
+  fac:['สระว่ายน้ำ 35 ม. ชั้น 34','ฟิตเนส 24 ชม.','Co-working','สวนลอยฟ้า','ห้องพัสดุอัจฉริยะ','รปภ. 24 ชม.']},
+ {id:'huaikhwang',name:'รมย์ รัชดา–ห้วยขวาง',type:'condo',zone:'รัชดา–พระราม 9',img:'img/p-huaikhwang.jpg',px:41286877,status:'build',st:'ก่อสร้าง 80%',from:2.69,near:'MRT ห้วยขวาง 450 ม.',desc:'คอนโดใกล้ MRT ห้วยขวาง เดินถึงตลาดและออฟฟิศย่านรัชดา',bed:'1–2',bath:'1–2',
+  facts:[['อาคาร','2 อาคาร 29 ชั้น'],['จำนวนยูนิต','812 ยูนิต'],['พื้นที่โครงการ','3-2-10 ไร่'],['ที่จอดรถ','35%'],['สถานะ','ก่อสร้าง 80%'],['คาดว่าแล้วเสร็จ','ไตรมาส 2/2570']],
+  units:[['1 Bedroom','24','2.69','c1'],['1 Bedroom Plus','30','2.99','c1p'],['2 Bedroom','42','4.19','c2']],
+  fac:['สระว่ายน้ำ 2 สระ','ฟิตเนส','Pet Zone','ห้องสมุด','Shuttle ไป MRT']},
+ {id:'rama9',name:'รมย์ธารา รีเซิร์ฟ พระราม 9',type:'condo',zone:'รัชดา–พระราม 9',img:'img/p-rama9.jpg',px:5735973,status:'pre',st:'Pre-sale',from:5.9,near:'MRT พระราม 9 350 ม.',desc:'ลักซ์ชัวรี่คอนโด 356 ยูนิต เพดานสูง 3.2 ม. สกายพูล 40 ม.',bed:'1–3',bath:'1–3',
+  facts:[['อาคาร','1 อาคาร 42 ชั้น'],['จำนวนยูนิต','356 ยูนิต (8 ยูนิต/ชั้น)'],['พื้นที่โครงการ','2-0-75 ไร่'],['ที่จอดรถ','100% + Auto Parking'],['สถานะ','Pre-sale'],['คาดว่าแล้วเสร็จ','ไตรมาส 3/2572']],
+  units:[['1 Bedroom','38','5.90','c1p'],['2 Bedroom','68','10.50','c2'],['3 Bedroom Penthouse','112','18.90','c3']],
+  fac:['สกายพูล 40 ม.','Sky Lounge','ห้องอาหารส่วนตัว','Kids Club','Concierge 24 ชม.','Private Lift']},
+ {id:'bangsue',name:'รมย์ บางซื่อ',type:'condo',zone:'บางซื่อ–เตาปูน',img:'img/p-bangsue.jpg',px:37108952,status:'ready',st:'พร้อมอยู่ · เหลือ 37 ยูนิต',from:2.19,near:'MRT เตาปูน 600 ม.',desc:'คอนโดพร้อมอยู่ ส่วนกลาง 3 ไร่ โอนได้ทันที',bed:'1–2',bath:'1–2',ready:1,
+  facts:[['อาคาร','2 อาคาร 25 ชั้น'],['จำนวนยูนิต','864 ยูนิต'],['พื้นที่โครงการ','6-1-20 ไร่'],['ที่จอดรถ','42%'],['สถานะ','พร้อมอยู่'],['ส่งมอบ','โอนได้ทันที']],
+  units:[['1 Bedroom','28','2.19','c1'],['2 Bedroom','42','3.49','c2']],
+  fac:['สระว่ายน้ำ 50 ม.','สนามเด็กเล่น','สวนส่วนกลาง 3 ไร่','ฟิตเนส','มินิมาร์ท']},
+ {id:'bangna',name:'บ้านรมย์ธารา บางนา–วงแหวน',type:'house',zone:'บางนา',img:'img/hero-house.jpg',px:34277690,status:'ready',st:'พร้อมอยู่ เฟส 2',from:6.59,near:'ทางด่วนบูรพาวิถี 4 กม.',desc:'บ้านเดี่ยว 2 ชั้น 148 หลัง ที่ดิน 50–82 ตร.ว. คลับเฮาส์ริมทะเลสาบ',bed:'3–4',bath:'3–5',ready:1,
+  facts:[['ประเภท','บ้านเดี่ยว 2 ชั้น'],['จำนวน','148 หลัง'],['พื้นที่โครงการ','38 ไร่'],['ขนาดที่ดิน','50–82 ตร.ว.'],['สถานะ','พร้อมอยู่ เฟส 2'],['ส่วนกลาง','คลับเฮาส์ 1,200 ตร.ม.']],
+  units:[['แบบธารา · 3 นอน 3 น้ำ','168','6.59','h1'],['แบบลำธาร · 4 นอน 4 น้ำ','205','8.29','h2'],['แบบนที · 4 นอน 5 น้ำ','248','10.90','h2']],
+  fac:['คลับเฮาส์ริมทะเลสาบ','สระว่ายน้ำ','ลู่วิ่ง 1.2 กม.','สนามเด็กเล่น','ระบบ Access Control']},
+ {id:'ratchaphruek',name:'บ้านรมย์ธารา ราชพฤกษ์',type:'house',zone:'ราชพฤกษ์–นนทบุรี',img:'img/p-ratchaphruek.jpg',px:41748422,status:'new',st:'โครงการใหม่',from:12.5,near:'ถนนราชพฤกษ์ 600 ม.',desc:'บ้านเดี่ยวหรู 62 หลัง ดีไซน์ทรอปิคัล ผนังหินธรรมชาติ',bed:'4–5',bath:'5–6',
+  facts:[['ประเภท','บ้านเดี่ยว 2 ชั้น'],['จำนวน','62 หลัง'],['พื้นที่โครงการ','24 ไร่'],['ขนาดที่ดิน','80–140 ตร.ว.'],['สถานะ','โครงการใหม่'],['บ้านตัวอย่าง','เปิดชมแล้ว 2 หลัง']],
+  units:[['แบบมาลัย · 4 นอน 5 น้ำ','285','12.50','h2'],['แบบมณีรัตน์ · 5 นอน 6 น้ำ','340','15.90','h3']],
+  fac:['Clubhouse & Co-living','สระว่ายน้ำระบบเกลือ','สวนป่ากลางโครงการ','ห้องจัดเลี้ยง','รปภ. 3 ชั้น']},
+ {id:'rama2',name:'ธารา วิลล์ พระราม 2',type:'house',zone:'พระราม 2',img:'img/p-rama2.jpg',px:35361410,status:'build',st:'ก่อสร้าง',from:3.99,near:'ถนนพระราม 2 1.2 กม.',desc:'บ้านเดี่ยวและบ้านแฝด 220 หลัง ใกล้โรงเรียนนานาชาติ',bed:'3',bath:'3',
+  facts:[['ประเภท','บ้านเดี่ยว / บ้านแฝด'],['จำนวน','220 หลัง'],['พื้นที่โครงการ','42 ไร่'],['ขนาดที่ดิน','35–60 ตร.ว.'],['สถานะ','ก่อสร้าง'],['ส่วนกลาง','สวน 4 ไร่']],
+  units:[['บ้านแฝด · 3 นอน 3 น้ำ','132','3.99','h1'],['บ้านเดี่ยว · 3 นอน 3 น้ำ','156','4.89','h1']],
+  fac:['สวนส่วนกลาง 4 ไร่','สระว่ายน้ำ','สนามบาส','ลานกิจกรรม']},
+ {id:'kaset',name:'รมย์ ทาวน์ ลาดพร้าว–เกษตรนวมินทร์',type:'town',zone:'ลาดพร้าว–เกษตรนวมินทร์',img:'img/hero-town.jpg',px:36547620,status:'new',st:'โครงการใหม่',from:4.59,near:'ทางด่วนฉลองรัช 1.5 กม.',desc:'ทาวน์โฮม 3 ชั้น 96 ยูนิต หน้ากว้าง 5.7 ม. จอดรถ 2 คัน',bed:'3',bath:'4',
+  facts:[['ประเภท','ทาวน์โฮม 3 ชั้น'],['จำนวน','96 ยูนิต'],['พื้นที่โครงการ','9 ไร่'],['ขนาดที่ดิน','18–32 ตร.ว.'],['สถานะ','โครงการใหม่'],['หน้ากว้าง','5.7 ม.']],
+  units:[['ยูนิตกลาง · 3 นอน 4 น้ำ','168','4.59','t1'],['หลังมุม · 3 นอน 4 น้ำ','198','5.49','t1']],
+  fac:['สวนกลาง','ฟิตเนส','สระว่ายน้ำ','ระบบกล้องวงจรปิด']}
+];
+const TYPE={condo:'คอนโดมิเนียม',house:'บ้านเดี่ยว',town:'ทาวน์โฮม'};
+const BADGE={new:['','โครงการใหม่'],pre:['pre','Pre-sale'],ready:['ready','พร้อมอยู่'],build:['pre','กำลังก่อสร้าง']};
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+
+/* featured */
+$('#feat').innerHTML=['onnut','rama9','ratchaphruek'].map((id,i)=>{const p=P.find(x=>x.id===id),b=BADGE[p.status];return `
+ <article class="fc rv ${i?'d'+i:''}" data-open="${p.id}" tabindex="0">
+  <div class="im"><!-- pexels ${p.px} --><img src="${p.img}" alt="${p.name}" loading="lazy"><span class="badge ${b[0]}">${b[1]}</span></div>
+  <h3>${p.name.replace(/ (สเตชั่น|พระราม 9|ราชพฤกษ์)$/,'')}</h3>
+  <div class="zn">${p.zone} · ${p.near}</div>
+  <div class="ds">${p.desc}</div>
+  <div class="pr">เริ่ม <b>${p.from}</b> ล้านบาท*</div>
+  <div class="specs"><span>${IC.bed} ${p.bed} ห้องนอน</span><span>${IC.bath} ${p.bath} ห้องน้ำ</span></div>
+  <div class="tg">Tag : ${TYPE[p.type]} ${p.zone}</div>
+ </article>`}).join('');
+
+/* finder */
+let fT='all';
+function render(){
+  const z=$('#zone').value,bud=+$('#budget').value;
+  const list=P.filter(p=>(fT==='all'||p.type===fT||(fT==='ready'&&p.ready))&&(z==='all'||p.zone===z)&&(!bud||(bud===99?p.from>=6:p.from<=bud)));
+  $('#count').textContent=`พบ ${list.length} โครงการ`;
+  $('#grid').innerHTML=list.length?list.map(p=>{const b=BADGE[p.status];return `
+   <article class="pc" data-open="${p.id}" tabindex="0">
+    <div class="im"><!-- pexels ${p.px} --><img src="${p.img}" alt="${p.name}" loading="lazy"><span class="badge ${b[0]}">${b[1]}</span></div>
+    <div class="bd"><div class="ty">${TYPE[p.type].toUpperCase()}</div><h4>${p.name}</h4><div class="zn">${p.zone} · ${p.near}</div><div class="st">${p.units.length} แบบ · ${p.units[0][1]}–${p.units[p.units.length-1][1]} ตร.ม.</div>
+    <div class="pr">เริ่ม <b>${p.from}</b> ล้านบาท*</div><div class="go">ดูแบบห้องและราคา →</div></div>
+   </article>`}).join(''):'<div class="empty">ยังไม่มีโครงการตามเงื่อนไขนี้ ลองเปลี่ยนทำเลหรืองบประมาณ</div>';
+  $$('.cat').forEach(c=>c.classList.toggle('on',c.dataset.cat===fT));
+}
+function setType(t){fT=t;$$('.chip').forEach(c=>c.classList.toggle('on',c.dataset.t===t));render()}
+$$('.chip').forEach(c=>c.onclick=()=>setType(c.dataset.t));
+$$('.cat').forEach(c=>c.onclick=()=>{setType(c.dataset.cat);$('#finder').scrollIntoView({behavior:'smooth'})});
+$$('[data-go]').forEach(a=>a.addEventListener('click',()=>setType(a.dataset.go)));
+$('#zone').onchange=render;$('#budget').onchange=render;
+render();
+
+/* floor plans (simple schematic SVG) */
+function plan(k){
+  const R=(x,y,w,h,t,f)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f||'#fff'}" stroke="#3a3a3a" stroke-width="2"/><text x="${x+w/2}" y="${y+h/2+5}" text-anchor="middle" font-size="13" fill="#555" font-family="Anuphan">${t}</text>`;
+  const S={
+   c1:R(10,10,170,150,'ห้องนอน')+R(180,10,130,95,'นั่งเล่น')+R(180,105,70,55,'ครัว','#F6F1EA')+R(250,105,60,55,'น้ำ','#EEF3F5')+R(10,160,300,30,'ระเบียง','#F1F4EE'),
+   c1p:R(10,10,150,150,'ห้องนอน')+R(160,10,150,95,'นั่งเล่น')+R(160,105,80,55,'ครัว','#F6F1EA')+R(240,105,70,55,'น้ำ','#EEF3F5')+R(310,10,0,0,'')+R(10,160,180,30,'ระเบียง','#F1F4EE')+R(190,160,120,30,'มุมทำงาน','#F7F4EF'),
+   c2:R(10,10,120,110,'ห้องนอน 1')+R(130,10,110,110,'ห้องนอน 2')+R(240,10,70,60,'น้ำ','#EEF3F5')+R(240,70,70,50,'น้ำ','#EEF3F5')+R(10,120,200,70,'นั่งเล่น / ทานข้าว')+R(210,120,100,70,'ครัว','#F6F1EA'),
+   c3:R(10,10,110,100,'ห้องนอนใหญ่')+R(120,10,95,100,'ห้องนอน 2')+R(215,10,95,100,'ห้องนอน 3')+R(10,110,180,80,'นั่งเล่น / ทานข้าว')+R(190,110,70,80,'ครัว','#F6F1EA')+R(260,110,50,80,'น้ำ','#EEF3F5'),
+   h1:R(10,10,145,100,'นั่งเล่น')+R(10,110,75,80,'ครัว','#F6F1EA')+R(85,110,70,80,'น้ำ','#EEF3F5')+'<text x="82" y="205" text-anchor="middle" font-size="12" fill="#888" font-family="Anuphan">ชั้น 1</text>'+R(165,10,145,95,'ห้องนอนใหญ่')+R(165,105,75,85,'นอน 2')+R(240,105,70,85,'นอน 3')+'<text x="237" y="205" text-anchor="middle" font-size="12" fill="#888" font-family="Anuphan">ชั้น 2</text>',
+   h2:R(10,10,145,90,'นั่งเล่น / ทานข้าว')+R(10,100,75,50,'ครัว','#F6F1EA')+R(85,100,70,50,'นอน 4')+R(10,150,145,40,'จอดรถ 2 คัน','#F1F1F1')+'<text x="82" y="205" text-anchor="middle" font-size="12" fill="#888" font-family="Anuphan">ชั้น 1</text>'+R(165,10,145,85,'ห้องนอนใหญ่')+R(165,95,72,95,'นอน 2')+R(237,95,73,95,'นอน 3')+'<text x="237" y="205" text-anchor="middle" font-size="12" fill="#888" font-family="Anuphan">ชั้น 2</text>',
+   h3:R(10,10,145,80,'โถงรับแขก')+R(10,90,75,55,'ครัวไทย','#F6F1EA')+R(85,90,70,55,'นอน 5')+R(10,145,145,45,'จอดรถ 3 คัน','#F1F1F1')+'<text x="82" y="205" text-anchor="middle" font-size="12" fill="#888" font-family="Anuphan">ชั้น 1</text>'+R(165,10,145,80,'Master Suite')+R(165,90,48,100,'นอน 2')+R(213,90,48,100,'นอน 3')+R(261,90,49,100,'นอน 4')+'<text x="237" y="205" text-anchor="middle" font-size="12" fill="#888" font-family="Anuphan">ชั้น 2</text>',
+   t1:R(10,10,95,110,'จอดรถ','#F1F1F1')+R(10,120,95,70,'ครัว','#F6F1EA')+'<text x="57" y="205" text-anchor="middle" font-size="12" fill="#888" font-family="Anuphan">ชั้น 1</text>'+R(113,10,95,110,'นั่งเล่น')+R(113,120,95,70,'นอน 3')+'<text x="160" y="205" text-anchor="middle" font-size="12" fill="#888" font-family="Anuphan">ชั้น 2</text>'+R(216,10,94,110,'ห้องนอนใหญ่')+R(216,120,94,70,'นอน 2')+'<text x="263" y="205" text-anchor="middle" font-size="12" fill="#888" font-family="Anuphan">ชั้น 3</text>'
+  };
+  return `<svg viewBox="0 0 320 212" role="img" aria-label="ผังห้องโดยสังเขป">${S[k]}</svg>`;
+}
+
+/* modal */
+const modal=$('#modal'),mbox=$('#mbox');let lastFocus;
+function openP(id){
+  const p=P.find(x=>x.id===id);if(!p)return;lastFocus=document.activeElement;
+  mbox.innerHTML=`<button class="mx" aria-label="ปิด">×</button>
+  <div class="mtop"><div class="im"><!-- pexels ${p.px} --><img src="${p.img}" alt="${p.name}"></div>
+   <div class="tx"><div class="ty">${TYPE[p.type].toUpperCase()} · ${p.st}</div><h3 id="mt">${p.name}</h3><div class="zn">${p.zone} · ${p.near}</div>
+   <div class="facts">${p.facts.map(f=>`<div><span>${f[0]}</span><b>${f[1]}</b></div>`).join('')}</div>
+   <div class="fr">ราคาเริ่มต้น <b>${p.from}</b> ล้านบาท*</div></div></div>
+  <div class="mbody"><h4>แบบห้อง / แบบบ้าน และราคาเริ่มต้น</h4>
+   <div class="ut"><table><thead><tr><th>แบบ</th><th>ขนาด (ตร.ม.)</th><th>ราคาเริ่มต้น</th></tr></thead><tbody>
+   ${p.units.map((u,i)=>`<tr data-i="${i}" class="${i?'':'on'}" tabindex="0"><td><b>${u[0]}</b></td><td>${u[1]}</td><td><b>${u[2]}</b> ล้าน</td></tr>`).join('')}</tbody></table>
+   <div class="plan" id="plan">${plan(p.units[0][3])}<p id="pcap">${p.units[0][0]} · ${p.units[0][1]} ตร.ม. — ผังโดยสังเขป ไม่ใช่สัดส่วนจริง</p></div></div>
+   <div class="fac">${p.fac.map(f=>`<span>${f}</span>`).join('')}</div>
+   <p style="font-size:12px;color:var(--grey);margin-top:14px">*ราคาและโปรโมชั่นอาจเปลี่ยนแปลงโดยไม่ต้องแจ้งให้ทราบล่วงหน้า</p>
+   <div class="mcta"><button class="btn br" data-book="${p.id}">นัดชมโครงการนี้</button><a class="btn out" href="#booking" data-book="${p.id}">ขอใบราคาทาง LINE</a></div></div>`;
+  modal.classList.add('open');document.body.style.overflow='hidden';mbox.querySelector('.mx').focus();
+  mbox.querySelectorAll('tbody tr').forEach(tr=>{const pick=()=>{mbox.querySelectorAll('tbody tr').forEach(x=>x.classList.remove('on'));tr.classList.add('on');const u=p.units[tr.dataset.i];mbox.querySelector('#plan').innerHTML=plan(u[3])+`<p>${u[0]} · ${u[1]} ตร.ม. — ผังโดยสังเขป ไม่ใช่สัดส่วนจริง</p>`};tr.onclick=pick;tr.onkeydown=e=>{if(e.key==='Enter')pick()}});
+}
+function closeM(){modal.classList.remove('open');document.body.style.overflow='';lastFocus&&lastFocus.focus()}
+modal.addEventListener('click',e=>{if(e.target===modal||e.target.closest('.mx'))closeM();const b=e.target.closest('[data-book]');if(b){e.preventDefault();const ui=[...mbox.querySelectorAll('tbody tr')].findIndex(r=>r.classList.contains('on'));closeM();$('#bp').value=b.dataset.book;fillUnits();$('#bu').selectedIndex=Math.max(0,ui);$('#booking').scrollIntoView({behavior:'smooth'})}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('open'))closeM()});
+document.addEventListener('click',e=>{const o=e.target.closest('[data-open]');if(o&&!modal.contains(o))openP(o.dataset.open)});
+document.addEventListener('keydown',e=>{const o=e.target.closest&&e.target.closest('[data-open]');if(o&&e.key==='Enter'&&!modal.contains(o))openP(o.dataset.open)});
+
+/* hero slider */
+const slides=$$('.slide');let cur=0,timer;
+$('#dots').innerHTML=slides.map((_,i)=>`<button aria-label="สไลด์ ${i+1}" class="${i?'':'on'}"></button>`).join('');
+const dots=$$('#dots button');
+function go(i){slides[cur].classList.remove('on');dots[cur].classList.remove('on');cur=(i+slides.length)%slides.length;slides[cur].classList.add('on');dots[cur].classList.add('on');slides[cur].querySelector('img').loading='eager';restart()}
+function restart(){clearInterval(timer);timer=setInterval(()=>go(cur+1),6000)}
+dots.forEach((d,i)=>d.onclick=()=>go(i));$('#prev').onclick=()=>go(cur-1);$('#next').onclick=()=>go(cur+1);restart();
+let tx=0;$('#hero').addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});$('#hero').addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>40)go(cur+(d<0?1:-1))});
+
+/* booking form */
+const bp=$('#bp');bp.innerHTML=P.map(p=>`<option value="${p.id}">${p.name} (${p.zone})</option>`).join('');
+function fillUnits(){const p=P.find(x=>x.id===bp.value);$('#bu').innerHTML=p.units.map(u=>`<option>${u[0]} · ${u[1]} ตร.ม. · เริ่ม ${u[2]} ล้าน</option>`).join('')+'<option>ยังไม่แน่ใจ ขอคำแนะนำ</option>'}
+bp.onchange=fillUnits;fillUnits();
+const bd=$('#bd'),t=new Date();t.setDate(t.getDate()+1);const iso=d=>d.toISOString().slice(0,10);bd.min=iso(t);bd.value=iso(t);const mx=new Date();mx.setDate(mx.getDate()+60);bd.max=iso(mx);
+const TIMES=['10:00','11:00','12:00','13:00','14:00','15:00','16:00','17:00'];
+function fillSlots(){const seed=(bd.value||'').split('-').join('')%7;$('#slots').innerHTML=TIMES.map((x,i)=>`<label><input type="radio" name="time" value="${x}" ${(i+seed)%5===0?'disabled':''}><span>${x}</span></label>`).join('');const f=$('#slots input:not(:disabled)');if(f)f.checked=true}
+bd.onchange=fillSlots;fillSlots();
+$('#bf').addEventListener('submit',e=>{e.preventDefault();const f=e.target,fd=new FormData(f);
+  const bad=['name','tel'].find(n=>!String(fd.get(n)).trim());if(bad){f.elements[bad].focus();f.elements[bad].style.borderColor='var(--tag)';return}
+  const p=P.find(x=>x.id===fd.get('p'));const d=new Date(fd.get('d')+'T00:00');
+  const ds=d.toLocaleDateString('th-TH',{weekday:'short',day:'numeric',month:'short',year:'numeric'});
+  $('#lm').innerHTML=`<div class="h">LINE · ทีมขาย ${p.name}</div>นัดชมโครงการใหม่ (ตัวอย่าง)\nโครงการ: ${p.name}\nวันที่: ${ds} เวลา ${fd.get('time')||'-'} น.\nผู้เข้าชม: ${fd.get('n')}\nแบบที่สนใจ: ${fd.get('u')}\nชื่อ: ${fd.get('name')}\nโทร: ${fd.get('tel')}\n→ กรุณาโทรยืนยันภายใน 30 นาที`;
+  $('#ok').classList.add('show');$('#ok').scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+$$('.bf input').forEach(i=>i.addEventListener('input',()=>i.style.borderColor=''));
+
+/* countdown to promo end */
+const end=new Date('2027-01-31T23:59:59+07:00');
+function tick(){let s=Math.max(0,(end-new Date())/1000);$('#cdd').textContent=Math.floor(s/86400);$('#cdh').textContent=Math.floor(s%86400/3600);$('#cdm').textContent=Math.floor(s%3600/60)}tick();setInterval(tick,30000);
+
+/* family quotes tap on mobile */
+$$('.fm .im').forEach(m=>m.addEventListener('click',()=>m.classList.toggle('show')));
+
+/* drawer */
+const dr=$('#drawer');$('#burger').onclick=()=>dr.classList.add('open');dr.addEventListener('click',e=>{if(e.target===dr||e.target.closest('.x')||e.target.closest('a'))dr.classList.remove('open')});
+
+/* reveal + floating buttons */
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}}),{threshold:.12});
+const watch=()=>$$('.rv:not(.in)').forEach(el=>io.observe(el));watch();
+const fab=$('#fab');addEventListener('scroll',()=>fab.classList.toggle('show',scrollY>700),{passive:true});
+</script>
+</body>
+</html>

@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>yuu hotels · อยู่ โฮเทลส์ — บูทีคโฮเทล เชียงใหม่ กรุงเทพฯ ภูเก็ต</title>
+<meta name="description" content="yuu hotels เครือโรงแรมบูทีค 3 สาขา เชียงใหม่ กรุงเทพฯ ภูเก็ต แต่ละสาขาออกแบบไม่ซ้ำกัน จองตรงได้ราคาดีที่สุด">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&family=Bodoni+Moda:ital,opsz,wght@1,6..96,400;1,6..96,500&family=Noto+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --black:#000;--ink:#111;--teal:#18363D;--stone:#EEE9E6;--stone2:#E4DED9;--mint:#85CF9B;
+  --gray:#8B8F9A;--line:#D9D3CE;--white:#fff;--ease:cubic-bezier(.22,.8,.24,1);
+}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{font-family:"Hanken Grotesk","Noto Sans Thai",sans-serif;color:var(--ink);background:#fff;font-size:16px;line-height:1.65;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img,video{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+.it{font-family:"Bodoni Moda",serif;font-style:italic;font-weight:400;letter-spacing:0}
+.wrap{max-width:1280px;margin:0 auto;padding:0 40px}
+:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+
+.demo{position:relative;z-index:90;background:#141414;color:#bdbdbd;font-size:13px;text-align:center;height:32px;line-height:32px;padding:0 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.demo b{color:#fff;font-weight:600}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;padding:13px 24px;line-height:1.1;border:1px solid transparent;white-space:nowrap;transition:background .3s,color .3s,border-color .3s}
+.btn.th{letter-spacing:.08em;font-size:13px}
+.btn-white{background:#fff;color:#000}.btn-white:hover{background:var(--mint)}
+.btn-hollow{border-color:currentColor}.btn-hollow:hover{background:#fff;color:#000;border-color:#fff}
+.btn-black{background:#000;color:#fff}.btn-black:hover{background:var(--teal)}
+.btn-line{border-color:#000;color:#000}.btn-line:hover{background:#000;color:#fff}
+.btn-lg{font-size:14px;padding:17px 32px}
+
+/* header */
+header{position:fixed;left:0;right:0;top:32px;z-index:80;background:#000;color:#fff;transition:top .3s,box-shadow .3s}
+header.solid{top:0;box-shadow:0 1px 0 rgba(255,255,255,.08)}
+.nav{display:flex;align-items:center;height:64px;gap:36px;padding:0 44px}
+.logo{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.logo svg{width:34px;height:34px}
+.logo .wm{display:flex;flex-direction:column;line-height:1}
+.logo .wm b{font-size:22px;font-weight:700;letter-spacing:.42em;margin-right:-.42em}
+.logo .wm small{font-size:8.5px;font-weight:600;letter-spacing:.5em;margin-top:5px;text-align:center}
+.menu{display:flex;gap:30px;list-style:none;font-size:13px;font-weight:600;letter-spacing:.06em;height:100%}
+.menu>li{position:relative;display:flex;align-items:center}
+.menu>li>a{display:flex;align-items:center;gap:6px;opacity:.95}
+.menu>li>a:hover{color:var(--mint)}
+.menu .chev{width:8px;height:5px}
+.dd{position:absolute;top:100%;left:-24px;background:#000;min-width:520px;padding:26px 28px 28px;display:grid;grid-template-columns:repeat(3,1fr);gap:24px;opacity:0;visibility:hidden;transform:translateY(-6px);transition:all .3s var(--ease);border-top:1px solid #222}
+.menu>li:hover .dd,.menu>li:focus-within .dd{opacity:1;visibility:visible;transform:none}
+.dd h6{font-size:10px;letter-spacing:.22em;color:var(--gray);font-weight:600;margin-bottom:8px}
+.dd a{display:block;font-size:14px;font-weight:600;letter-spacing:0;margin-bottom:4px}
+.dd a:hover{color:var(--mint)}
+.dd p{font-size:12.5px;color:#aaa;font-weight:400;letter-spacing:0;line-height:1.5}
+.nav-r{margin-left:auto;display:flex;gap:6px}
+.burger{display:none;width:30px;height:22px;position:relative;margin-left:auto}
+.burger i{position:absolute;left:0;right:0;height:2px;background:#fff}
+.burger i:nth-child(1){top:2px}.burger i:nth-child(2){top:10px}.burger i:nth-child(3){top:18px}
+
+/* mobile menu */
+.mm{position:fixed;inset:0;z-index:85;background:#000;color:#fff;padding:110px 28px 40px;display:flex;flex-direction:column;gap:4px;transform:translateY(-100%);transition:transform .5s var(--ease);overflow:auto}
+.mm.open{transform:none}
+.mm a{font-size:24px;font-weight:600;padding:12px 0;border-bottom:1px solid #222}
+.mm small{display:block;color:var(--gray);font-size:13px;font-weight:400}
+.mm .x{position:absolute;top:44px;right:24px;font-size:34px;line-height:1;color:#fff}
+
+/* hero */
+.hero{position:relative;height:max(100svh,860px);color:#fff;overflow:hidden;background:#111}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity 1.4s ease}
+.slide.on{opacity:1}
+.slide img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);transition:transform 7s linear}
+.slide.on img{transform:scale(1)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.45) 0%,rgba(0,0,0,.25) 40%,rgba(0,0,0,.55) 100%);pointer-events:none}
+.hin{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;align-items:center;padding:150px 24px 36px;text-align:center}
+.hk{font-size:30px;font-weight:500;letter-spacing:-.01em;line-height:1.3}
+.hk b{font-weight:700}
+.ht{font-size:clamp(48px,5.6vw,80px);font-weight:600;letter-spacing:-.01em;line-height:1.15;margin-top:4px;min-height:1.2em}
+.ht .sw{display:inline-block;animation:up .9s var(--ease) both}
+@keyframes up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.bk{margin-top:34px;width:100%;max-width:1120px;background:#fff;color:#000;display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr .8fr auto;align-items:center;text-align:left;padding:22px 30px;gap:0}
+.bk .f{padding:0 20px;border-left:1px solid #DADADA;position:relative}
+.bk .f:first-child{border-left:0;padding-left:0}
+.bk label{display:block;font-size:12.5px;font-weight:500;color:#333}
+.bk select,.bk input{border:0;background:none;font-size:18px;font-weight:700;width:100%;padding:2px 0;outline:none;cursor:pointer;-webkit-appearance:none;appearance:none}
+.bk .f::after{content:"";position:absolute;right:18px;bottom:12px;border:5px solid transparent;border-top-color:#333;pointer-events:none}
+.bk .f.nights::after,.bk .f.date::after{display:none}
+.bk .n{font-size:18px;font-weight:700}
+.bk .btn{margin-left:20px;padding:17px 30px;font-size:13px;background:#7d7d7d;color:#fff}
+.bk .btn:hover{background:#000}
+.loc{margin-top:22px;font-size:15px;font-weight:700}
+.dots{display:flex;gap:6px;margin-top:14px}
+.dots button{width:11px;height:11px;border-radius:50%;border:1.5px solid #fff;padding:0}
+.dots button.on{background:#fff}
+.promo{margin-top:auto;width:100%;max-width:1072px;text-align:left}
+.promo h4{display:inline-block;font-size:17px;font-weight:700;border-bottom:3px solid #fff;padding-bottom:3px;margin-bottom:14px}
+.pc{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.pc a{display:grid;grid-template-columns:200px 1fr;background:#fff;color:#000;min-height:150px}
+.pc img{width:100%;height:100%;object-fit:cover}
+.pc div{padding:18px 20px}
+.pc h5{font-size:16px;font-weight:600;text-transform:uppercase;letter-spacing:.02em}
+.pc p{font-size:13.5px;color:var(--gray);line-height:1.5;margin:6px 0 8px}
+.pc span{font-size:13.5px;font-weight:700;display:inline-flex;gap:8px;align-items:center}
+.scroll{font-size:13px;font-weight:500;margin-top:30px;display:flex;flex-direction:column;align-items:center;gap:4px}
+.scroll i{width:10px;height:10px;border-right:1.5px solid #fff;border-bottom:1.5px solid #fff;transform:rotate(45deg);animation:bob 1.8s infinite}
+@keyframes bob{50%{transform:translateY(5px) rotate(45deg)}}
+.mbook{display:none}
+
+/* intro */
+.intro{background:var(--stone);padding:96px 0;text-align:center;color:var(--teal)}
+.intro p{max-width:860px;margin:0 auto 22px;font-size:20px;line-height:1.65}
+.intro p:last-child{margin-bottom:0}
+.intro .it{font-size:1.08em}
+
+/* promise */
+.promise{background:var(--teal);color:#fff;text-align:center;padding:84px 0 96px}
+.promise .lead{max-width:900px;margin:0 auto;font-size:19px;line-height:1.7}
+.big{font-size:clamp(46px,5.4vw,76px);font-weight:700;line-height:.95;letter-spacing:-.01em;margin-top:56px;text-transform:uppercase}
+.big .it{display:block;text-transform:none;font-size:1.22em;line-height:1;margin-top:2px}
+.pr3{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;max-width:1000px;margin:70px auto 0}
+.pr3 svg{width:84px;height:84px;margin:0 auto 18px;stroke:#fff}
+.pr3 .it{font-size:21px;display:block}
+.pr3 small{display:block;font-size:14px;color:#B9CBCF;margin-top:6px}
+.promise .foot{max-width:860px;margin:64px auto 0;font-size:16px;color:#DDE7E8}
+
+/* essentials */
+.ess{background:var(--stone);text-align:center;padding:96px 0}
+.ess h2{color:var(--teal);font-size:clamp(46px,5vw,68px);font-weight:700;line-height:1;text-transform:uppercase;letter-spacing:.01em}
+.ess h2 .it{display:block;text-transform:none;font-size:.72em;font-weight:400;margin-bottom:4px}
+.ess .sub{color:var(--teal);font-size:17px;margin-top:14px}
+.e5{display:grid;grid-template-columns:repeat(5,1fr);gap:24px;max-width:1080px;margin:64px auto 0}
+.e5 svg{width:76px;height:76px;margin:0 auto 18px;stroke:var(--teal)}
+.e5 b{display:block;font-size:15px;font-weight:600;color:var(--teal);line-height:1.4}
+.e5 span{display:block;font-size:13.5px;color:#55666a;margin-top:4px}
+.ess .foot{max-width:860px;margin:64px auto 0;color:var(--teal);font-size:16px}
+
+/* explore */
+.exp{background:var(--stone2);padding:84px 0 90px}
+.exp h3{font-size:clamp(28px,2.6vw,36px);font-weight:400;letter-spacing:-.01em;line-height:1.25}
+.exp h3 b{font-weight:700}
+.tabs{display:flex;gap:28px;margin:22px 0 34px;border-bottom:1px solid #CFC8C2;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{font-size:14px;font-weight:600;letter-spacing:.06em;padding:10px 0;border-bottom:3px solid transparent;margin-bottom:-1px;color:#6b6b6b;white-space:nowrap}
+.tabs button.on{color:#000;border-color:#000}
+.eg{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:56px;align-items:start;position:relative}
+.gal{position:relative}
+.gal .frame{position:relative;aspect-ratio:4/4.3;overflow:hidden;background:#cfc8c2}
+.gal img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .7s ease}
+.gal img.on{opacity:1}
+.gal .arw{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;display:grid;place-items:center;background:rgba(255,255,255,.92);z-index:2}
+.gal .arw svg{width:18px;height:12px}
+.gal .arw.p{left:0}.gal .arw.n{right:0}
+.gdots{display:flex;gap:6px;margin-top:16px}
+.gdots button{width:10px;height:10px;border-radius:50%;border:1.5px solid #000;padding:0}
+.gdots button.on{background:#000}
+.cap{font-size:14px;font-weight:700;margin-top:8px}
+.cap span{font-weight:400;color:#555}
+.info .tag{font-size:11px;letter-spacing:.24em;font-weight:600;color:#6b6b6b;text-transform:uppercase}
+.info h4{font-size:30px;font-weight:600;line-height:1.25;margin:8px 0 12px;letter-spacing:-.01em}
+.info .ds{font-size:16px;color:#333}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #CFC8C2;border-bottom:1px solid #CFC8C2;margin:22px 0 8px}
+.facts div{padding:14px 0 14px 16px;border-left:1px solid #CFC8C2}
+.facts div:first-child{border-left:0;padding-left:0}
+.facts b{display:block;font-size:20px;font-weight:700;line-height:1.2}
+.facts span{font-size:12.5px;color:#666}
+.rooms{list-style:none;margin-top:8px}
+.rooms li{display:grid;grid-template-columns:1fr auto auto;gap:18px;align-items:center;padding:16px 0;border-bottom:1px solid #CFC8C2}
+.rooms h5{font-size:16px;font-weight:700}
+.rooms p{font-size:13.5px;color:#666;line-height:1.5}
+.rooms .pr{text-align:right;line-height:1.2}
+.rooms .pr small{display:block;font-size:11.5px;color:#777}
+.rooms .pr b{font-size:20px;font-weight:700}
+.rooms .btn{padding:10px 14px}
+.info .acts{display:flex;gap:10px;margin-top:24px;flex-wrap:wrap;align-items:center}
+.info .acts .ln{font-size:13.5px;color:#444;margin-left:6px}
+.fade{animation:fd .6s var(--ease) both}
+@keyframes fd{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+/* black carousels */
+.dark{background:#000;color:#fff;padding:110px 0 110px;overflow:hidden}
+.dh{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;max-width:1100px;margin:0 auto;padding:0 40px}
+.dh h3{font-size:clamp(28px,2.6vw,36px);font-weight:500;letter-spacing:-.01em;line-height:1.2}
+.dh p{font-size:16px;margin-top:16px;max-width:560px;color:#e6e6e6}
+.arws{display:flex;gap:14px;flex-shrink:0}
+.arws button{width:36px;height:24px;display:grid;place-items:center;color:inherit;opacity:.85}
+.arws button:hover{opacity:1}
+.arws svg{width:24px;height:12px}
+.track{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:44px max(40px,calc((100vw - 1100px)/2)) 0}
+.track::-webkit-scrollbar{display:none}
+.fc{flex:0 0 300px;scroll-snap-align:start}
+.fc .im{position:relative;aspect-ratio:300/380;overflow:hidden}
+.fc img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.fc:hover img{transform:scale(1.05)}
+.fc .im::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.32)}
+.fc .mark{position:absolute;inset:0;z-index:2;display:grid;place-items:center;text-align:center;color:#fff;padding:20px}
+.fc .cap2{font-size:14px;font-weight:700;margin-top:14px}
+.fc .cap2 span{font-weight:400;color:#bbb}
+.fc .meta{font-size:13px;color:#aaa;margin-top:2px}
+.m1{font-weight:800;font-size:54px;line-height:.88;letter-spacing:-.02em;text-transform:uppercase}
+.m2{font-family:"Bodoni Moda",serif;font-style:italic;font-size:44px;line-height:1}
+.m2 small{display:block;font-family:"Hanken Grotesk";font-style:normal;font-size:11px;letter-spacing:.4em;margin-top:10px}
+.m3{font-weight:600;font-size:30px;letter-spacing:.32em;line-height:1.3;text-transform:uppercase;border:2px solid #fff;padding:14px 10px 14px 20px}
+.m4{font-weight:700;font-size:16px;letter-spacing:.3em;text-transform:uppercase}
+.m4 b{display:block;font-size:58px;letter-spacing:-.02em;line-height:1;margin:6px 0}
+.hc{flex:0 0 360px}
+.hc .im{aspect-ratio:360/440}
+.hc .mark svg{width:56px;height:56px;margin:0 auto 12px}
+.hc .mark .wm b{display:block;font-size:34px;font-weight:700;letter-spacing:.42em;margin-right:-.42em;line-height:1}
+.hc .mark .wm small{display:block;font-size:12px;letter-spacing:.42em;font-weight:600;margin-top:10px}
+
+/* offers */
+.offers{background:var(--stone2);padding:110px 0 100px;overflow:hidden}
+.offers h3{font-size:clamp(28px,2.6vw,36px);font-weight:400;max-width:1100px;margin:0 auto;padding:0 40px;letter-spacing:-.01em}
+.ow{position:relative;max-width:1100px;margin:30px auto 0;padding:0 40px}
+.ot{display:flex;transition:transform .7s var(--ease)}
+.oc{flex:0 0 100%;display:grid;grid-template-columns:1fr 1fr;background:#fff;padding:0 50px 0 0;opacity:.35;transition:opacity .6s}
+.oc.on{opacity:1}
+.oc img{width:100%;height:100%;object-fit:cover;aspect-ratio:560/420}
+.oc .b{padding:56px 0 40px 46px;display:flex;flex-direction:column}
+.oc .tg{font-size:11px;letter-spacing:.24em;font-weight:600;color:#777;text-transform:uppercase}
+.oc h4{font-size:30px;font-weight:500;letter-spacing:-.01em;line-height:1.25;margin:8px 0 14px}
+.oc p{font-size:15.5px;color:#333;max-width:380px}
+.oc ul{list-style:none;margin-top:14px;font-size:14px;color:#555}
+.oc li{padding:3px 0 3px 16px;position:relative}
+.oc li::before{content:"";position:absolute;left:0;top:13px;width:7px;height:1px;background:#000}
+.oc .btn{align-self:flex-start;margin-top:auto}
+.ow .arw2{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;display:grid;place-items:center}
+.ow .arw2 svg{width:24px;height:12px}
+.ow .arw2.p{left:-6px}.ow .arw2.n{right:-6px}
+.ocount{text-align:center;font-size:13px;color:#555;margin-top:16px;letter-spacing:.1em}
+.offers .cta{text-align:center;margin-top:30px}
+
+/* back top + footer */
+.btt{display:block;background:var(--mint);color:#fff;text-align:center;font-size:14px;font-weight:700;letter-spacing:.06em;padding:22px;text-transform:uppercase}
+.btt:hover{background:#73c38b}
+footer{background:#000;color:#fff;padding:70px 0 0}
+.fg{display:grid;grid-template-columns:220px 1.7fr 1fr 1fr;gap:40px;align-items:start}
+.fl{text-align:center}
+.fl svg{width:60px;height:60px;margin:0 auto 12px}
+.fl .wm b{display:block;font-size:30px;font-weight:700;letter-spacing:.42em;margin-right:-.42em;line-height:1}
+.fl .wm small{display:block;font-size:11px;letter-spacing:.5em;font-weight:600;margin-top:10px}
+.soc{display:flex;justify-content:center;gap:12px;margin-top:22px}
+.soc a{width:22px;height:22px;border-radius:50%;background:#fff;color:#000;display:grid;place-items:center;font-size:10px;font-weight:800}
+.br3{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.br3 h6,.fcol h6{font-size:11px;letter-spacing:.24em;font-weight:700;margin-bottom:12px;text-transform:uppercase}
+.br3 p{font-size:13px;color:#ccc;line-height:1.7}
+.fcol{border-left:1px solid #2a2a2a;padding-left:32px}
+.fcol h5{font-size:21px;font-weight:600;margin-bottom:10px}
+.fcol p{font-size:13.5px;color:#ccc;margin-bottom:18px}
+.fcol form{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.fcol input{width:100%;background:transparent;border:1px solid #444;color:#fff;padding:11px 12px;font-size:14px}
+.fcol .ok{font-size:13px;color:var(--mint);display:none}
+.fb{border-top:1px solid #222;margin-top:60px;padding:22px 0 26px;text-align:center}
+.fb nav{font-size:12.5px;letter-spacing:.04em;font-weight:700;text-transform:uppercase;display:flex;justify-content:center;flex-wrap:wrap;gap:6px 0}
+.fb nav a{padding:0 14px;border-left:1px solid #555}
+.fb nav a:first-child{border-left:0}
+.fb p{font-size:12px;color:#888;margin-top:14px}
+
+/* booking drawer */
+.dw{position:fixed;inset:0;z-index:95;background:rgba(0,0,0,.55);opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}
+.dw.open{opacity:1;visibility:visible}
+.dw aside{position:absolute;top:0;right:0;bottom:0;width:min(520px,100%);background:#fff;transform:translateX(100%);transition:transform .55s var(--ease);display:flex;flex-direction:column}
+.dw.open aside{transform:none}
+.dwh{display:flex;justify-content:space-between;align-items:center;padding:20px 28px;background:#000;color:#fff}
+.dwh h3{font-size:16px;letter-spacing:.06em;font-weight:700;text-transform:uppercase}
+.dwh button{color:#fff;font-size:30px;line-height:1}
+.dwb{flex:1;overflow:auto;padding:24px 28px 30px}
+.fx{display:grid;gap:14px}
+.fx label{display:grid;gap:5px;font-size:12.5px;font-weight:600;color:#444;letter-spacing:.02em}
+.fx input,.fx select,.fx textarea{border:1px solid #CFCFCF;background:#fff;padding:11px 12px;font-size:15.5px;border-radius:0;width:100%}
+.fx textarea{min-height:70px;resize:vertical}
+.fx .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fx .lbl{font-size:12.5px;font-weight:600;color:#444}
+.rl{display:grid;gap:8px}
+.rl label{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;border:1px solid #CFCFCF;padding:12px 14px;cursor:pointer;font-size:14px;color:#111;font-weight:500}
+.rl label:has(input:checked){border-color:#000;background:#F6F3F1}
+.rl input{accent-color:#000;width:16px;height:16px}
+.rl small{display:block;color:#777;font-weight:400;font-size:12.5px}
+.rl b{font-size:16px}
+.sum{background:var(--stone);padding:16px 18px;font-size:14px;display:grid;gap:4px}
+.sum div{display:flex;justify-content:space-between;gap:12px}
+.sum .t{font-size:18px;font-weight:700;border-top:1px solid #d6cfc9;padding-top:8px;margin-top:4px}
+.note{font-size:12.5px;color:#777}
+.done{display:none}
+.done.show{display:block}
+.done h4{font-size:22px;font-weight:700;margin-bottom:6px}
+.done .ref{display:inline-block;background:#000;color:#fff;font-size:12px;letter-spacing:.16em;padding:6px 10px;margin:6px 0 18px}
+.chat{background:#8CABD9;padding:16px 14px 18px;border-radius:6px}
+.chat .top{display:flex;align-items:center;gap:10px;color:#fff;font-size:13px;font-weight:600;margin-bottom:12px}
+.chat .top i{width:30px;height:30px;border-radius:50%;background:#06C755;display:grid;place-items:center;font-style:normal;font-size:10px;font-weight:800}
+.bubble{background:#fff;border-radius:16px;border-top-left-radius:4px;padding:12px 14px;font-size:13.5px;line-height:1.6;white-space:pre-line;max-width:92%}
+.chat .tm{font-size:10.5px;color:#eef;margin-top:4px}
+
+.rv{opacity:0;transform:translateY(30px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.d1{transition-delay:.12s}.d2{transition-delay:.24s}.d3{transition-delay:.36s}.d4{transition-delay:.48s}
+
+@media (max-width:1180px){
+  .menu{gap:20px}.nav{gap:24px;padding:0 28px}
+  .bk{grid-template-columns:1.4fr 1fr 1fr 1fr auto}
+  .bk .nights{display:none}
+}
+@media (max-width:1000px){
+  .menu,.nav-r{display:none}
+  .burger{display:block}
+  .nav{padding:0 20px;height:60px}
+  html{scroll-padding-top:60px}
+  .bk{display:none}
+  .hero{height:auto;min-height:0}
+  .hin{padding:118px 20px 30px;min-height:calc(100svh - 32px)}
+  .pc img{height:96px}
+  .hk{font-size:22px}
+  .ht{font-size:clamp(38px,9vw,56px)}
+  .pc a{grid-template-columns:1fr}
+  .mbook{display:inline-flex;margin-top:22px}
+  .eg{grid-template-columns:1fr;gap:34px}
+  .pr3,.e5{grid-template-columns:repeat(2,1fr);row-gap:48px}
+  .oc{grid-template-columns:1fr;padding:0}
+  .oc .b{padding:28px 24px 30px}
+  .fg{grid-template-columns:1fr;gap:44px}
+  .fcol{border-left:0;padding-left:0;border-top:1px solid #2a2a2a;padding-top:36px;text-align:center}
+  .fcol form{align-items:center}
+}
+@media (max-width:640px){
+  .wrap{padding:0 20px}
+  .demo{font-size:12px}
+  .logo .wm b{font-size:19px}
+  .pc{gap:10px}
+  .pc div{padding:12px}
+  .pc h5{font-size:13px}
+  .pc p{font-size:12.5px}
+  .promo h4{font-size:15px}
+  .intro,.ess{padding:70px 0}
+  .intro p{font-size:17.5px}
+  .promise{padding:66px 0 70px}
+  .promise .lead{font-size:17px}
+  .pr3{grid-template-columns:1fr;gap:40px}
+  .e5{gap:30px 16px}
+  .e5 svg{width:64px;height:64px}
+  .exp{padding:64px 0 70px}
+  .tabs button span{display:none}
+  .tabs{gap:24px}
+  .facts b{font-size:17px}
+  .rooms li{grid-template-columns:1fr auto;gap:8px 14px}
+  .rooms .btn{grid-column:1/-1;justify-self:start}
+  .dark{padding:76px 0}
+  .dh{padding:0 20px;flex-direction:column;align-items:flex-start}
+  .dh h3,.dh p{text-align:left}
+  .track{padding:32px 20px 0;gap:14px}
+  .fc{flex-basis:78%}
+  .hc{flex-basis:84%}
+  .offers{padding:76px 0}
+  .offers h3,.ow{padding:0 20px}
+  .ow .arw2{display:none}
+  .oc h4{font-size:24px}
+  .br3{grid-template-columns:1fr 1fr}
+  .fx .two{grid-template-columns:1fr 1fr}
+  .dwb{padding:20px}
+  .gal .arw{width:38px;height:38px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="demo">เว็บไซต์ตัวอย่างโดย <b>ทีม SBL</b> · ข้อมูลสมมติ</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mk" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M11 30V19a9 9 0 0 1 18 0v11" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 30v-9a4 4 0 0 1 8 0v9" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="20" cy="9.5" r="1.6" fill="currentColor"/></symbol>
+  <symbol id="ar" viewBox="0 0 24 12"><path d="M0 6h22M17 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4"/></symbol>
+  <symbol id="al" viewBox="0 0 24 12"><path d="M24 6H2M7 1 2 6l5 5" fill="none" stroke="currentColor" stroke-width="1.4"/></symbol>
+</svg>
+
+<header id="hd">
+  <div class="nav">
+    <a class="logo" href="#top" aria-label="yuu hotels หน้าแรก"><svg><use href="#mk"/></svg><span class="wm"><b>yuu</b><small>HOTELS</small></span></a>
+    <ul class="menu">
+      <li><a href="#hotels">โรงแรม <svg class="chev" viewBox="0 0 8 5"><path d="M0 0h8L4 5z" fill="currentColor"/></svg></a>
+        <div class="dd">
+          <div><h6>CHIANG MAI</h6><a href="#rooms" data-go="cnx">yuu Chiang Mai</a><p>บ้านไม้ล้านนา 42 ห้อง<br>ย่านนิมมาน</p></div>
+          <div><h6>BANGKOK</h6><a href="#rooms" data-go="bkk">yuu Bangkok</a><p>โกดังริมน้ำ 68 ห้อง<br>ย่านเจริญกรุง</p></div>
+          <div><h6>PHUKET</h6><a href="#rooms" data-go="hkt">yuu Phuket</a><p>ตึกแถวชิโน 36 ห้อง<br>ย่านเมืองเก่า</p></div>
+        </div>
+      </li>
+      <li><a href="#rooms">ห้องพักและราคา</a></li>
+      <li><a href="#eat">ร้านอาหาร</a></li>
+      <li><a href="#offers">ข้อเสนอพิเศษ</a></li>
+      <li><a href="#promise">ทำไมต้องจองตรง</a></li>
+      <li><a href="#contact">ติดต่อ</a></li>
+    </ul>
+    <div class="nav-r">
+      <a class="btn btn-hollow th" href="#offers">บัตรของขวัญ</a>
+      <button class="btn btn-white th" data-book>จองห้องพัก</button>
+    </div>
+    <button class="burger" id="mb" aria-label="เปิดเมนู"><i></i><i></i><i></i></button>
+  </div>
+</header>
+
+<nav class="mm" id="mm" aria-label="เมนูมือถือ">
+  <button class="x" id="mx" aria-label="ปิดเมนู">×</button>
+  <a href="#hotels">โรงแรมทั้ง 3 สาขา<small>เชียงใหม่ · กรุงเทพฯ · ภูเก็ต</small></a>
+  <a href="#rooms">ห้องพักและราคา</a>
+  <a href="#eat">ร้านอาหาร</a>
+  <a href="#offers">ข้อเสนอพิเศษ</a>
+  <a href="#promise">ทำไมต้องจองตรง</a>
+  <a href="#contact">ติดต่อสาขา</a>
+  <button class="btn btn-white th btn-lg" data-book style="margin-top:24px">จองห้องพัก</button>
+</nav>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero" aria-label="โรงแรมของเรา">
+    <div class="slide on"><img src="img/cm-hero.jpg" alt="เรือนไม้ล้านนาสีดำท่ามกลางสวน เชียงใหม่"><!-- pexels 14108573 --></div>
+    <div class="slide"><img src="img/bkk-hero.jpg" alt="วัดอรุณยามพระอาทิตย์ตกริมแม่น้ำเจ้าพระยา" loading="lazy"><!-- pexels 35981279 --></div>
+    <div class="slide"><img src="img/hkt-pool.jpg" alt="สระว่ายน้ำกลางคอร์ทยาร์ดตึกสไตล์ชิโน-โปรตุกีส" loading="lazy"><!-- pexels 11363037 --></div>
+    <div class="hin">
+      <p class="hk">พักแบบมีเรื่องเล่า <b>ในทุกเมือง</b></p>
+      <h1 class="ht" id="ht"><span class="sw">yuu Chiang Mai</span></h1>
+      <form class="bk" id="bk" aria-label="ค้นหาห้องว่าง">
+        <div class="f"><label for="bkBr">โรงแรมบูทีค</label><select id="bkBr"><option value="">เลือกสาขา</option><option value="cnx">yuu Chiang Mai</option><option value="bkk">yuu Bangkok</option><option value="hkt">yuu Phuket</option></select></div>
+        <div class="f date"><label for="bkIn">เช็คอิน</label><input type="date" id="bkIn"></div>
+        <div class="f date"><label for="bkOut">เช็คเอาท์</label><input type="date" id="bkOut"></div>
+        <div class="f"><label for="bkG">ผู้เข้าพัก</label><select id="bkG"><option value="1">1 ท่าน</option><option value="2" selected>2 ท่าน</option><option value="3">3 ท่าน</option><option value="4">4 ท่าน</option></select></div>
+        <div class="f nights"><label>จำนวนคืน</label><span class="n" id="bkN">2 คืน</span></div>
+        <button class="btn" type="submit">จองเลย</button>
+      </form>
+      <p class="loc" id="loc">นิมมานเหมินท์, เชียงใหม่</p>
+      <div class="dots" id="hdots" role="tablist"><button class="on" aria-label="สไลด์ 1"></button><button aria-label="สไลด์ 2"></button><button aria-label="สไลด์ 3"></button></div>
+      <button class="btn btn-black th btn-lg mbook" data-book>จองห้องพัก</button>
+      <div class="promo">
+        <h4>จองตรงคุ้มกว่า</h4>
+        <div class="pc">
+          <a href="#promise"><img src="img/promo-drink.jpg" alt="ค็อกเทลสับปะรดและค็อกเทลสีแดง" loading="lazy"><!-- pexels 24868933 --><div><h5>The yuu Promise</h5><p>ถูกกว่าเว็บจองอย่างน้อย 10% ยกเลิกฟรีก่อน 3 วัน และเครื่องดื่มฟรีทุกเย็น</p><span>ดูรายละเอียด <svg width="7" height="12" viewBox="0 0 7 12"><path d="m1 1 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></span></div></a>
+          <a href="#offers"><img src="img/promo-bed.jpg" alt="ถาดชาและขนมวางข้างเตียงในห้องพัก" loading="lazy"><!-- pexels 2952663 --><div><h5>พัก 3 จ่าย 2</h5><p>พัก 3 คืนติดกันวันอาทิตย์–พฤหัสฯ จ่ายเพียง 2 คืน พร้อมอาหารเช้าทุกเช้า</p><span>ดูข้อเสนอ <svg width="7" height="12" viewBox="0 0 7 12"><path d="m1 1 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></span></div></a>
+        </div>
+      </div>
+      <a class="scroll" href="#intro">เลื่อนลง<i></i></a>
+    </div>
+  </section>
+
+  <!-- INTRO -->
+  <section class="intro" id="intro">
+    <div class="wrap">
+      <p class="rv">ยินดีต้อนรับสู่ yuu — <span class="it">a small collection of storytelling hotels</span> ในเชียงใหม่ กรุงเทพฯ และภูเก็ต</p>
+      <p class="rv d1">เราเปลี่ยนเรือนไม้เก่า โกดังริมแม่น้ำ และตึกแถวอายุเกือบร้อยปี ให้เป็นที่พักที่ <span class="it">feels like the city itself</span> ทุกสาขาออกแบบไม่ซ้ำกัน แต่ดูแลด้วยมาตรฐานเดียวกัน ตั้งแต่ผ้าปูที่นอนจนถึงกาแฟแก้วแรกตอนเช้า</p>
+      <p class="rv d2">ชื่อ yuu มาจากคำว่า “อยู่” เพราะเราอยากให้คุณ <span class="it">stay like a local,</span> ไม่ใช่แค่แวะนอน</p>
+    </div>
+  </section>
+
+  <!-- PROMISE -->
+  <section class="promise" id="promise">
+    <div class="wrap">
+      <p class="lead rv">เมื่อจองตรงกับเรา คุณได้รับ <span class="it">the yuu promise</span> คือราคาที่ดีที่สุด เงื่อนไขที่ยืดหยุ่นกว่า และ <span class="it">a drink on us</span> ทุกเย็นที่เข้าพัก</p>
+      <h2 class="big rv">The yuu <span class="it">Promise</span></h2>
+      <div class="pr3">
+        <div class="rv"><svg viewBox="0 0 84 84" fill="none" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 42 40 16h26v26L40 68z"/><circle cx="56" cy="27" r="4"/><path d="M33 47c2 4 9 4 10-1s-8-5-7-10 8-5 10-1M40 31v4M39 53v4"/><path d="M68 12l4-4M72 18h5M62 8V3"/></svg><span class="it">Best rate, guaranteed</span><small>ราคาต่ำกว่าเว็บจองออนไลน์อย่างน้อย 10%</small></div>
+        <div class="rv d1"><svg viewBox="0 0 84 84" fill="none" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 18h22l-3 18a8 8 0 0 1-16 0z"/><path d="M29 44v20M21 66h16"/><path d="M46 26h22l-4 22a7 7 0 0 1-14 0z"/><path d="M57 55v12M50 69h14"/><path d="M48 34h18M20 26h18"/><path d="M40 8l2 5M48 6l-1 6M33 9l3 4"/></svg><span class="it">yuu Hour, 5–6 pm</span><small>เครื่องดื่มฟรีคนละ 1 แก้ว ทุกเย็น</small></div>
+        <div class="rv d2"><svg viewBox="0 0 84 84" fill="none" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="18" width="56" height="52" rx="3"/><path d="M14 32h56M28 12v12M56 12v12"/><path d="M30 50l8 8 16-16"/></svg><span class="it">Flexible cancellation</span><small>ยกเลิกฟรีก่อนวันเข้าพัก 3 วัน</small></div>
+      </div>
+      <p class="foot rv">จองผ่านเว็บไซต์นี้หรือ LINE ของแต่ละสาขา แล้วแจ้งว่าเห็นราคาที่ถูกกว่าที่อื่น เราปรับให้ทันที เช็คอินแล้วรับคูปองเครื่องดื่มที่เคาน์เตอร์ ใช้ได้ทุกบาร์ในเครือ</p>
+    </div>
+  </section>
+
+  <!-- ESSENTIALS -->
+  <section class="ess">
+    <div class="wrap">
+      <h2 class="rv"><span class="it">the</span>Essentials</h2>
+      <p class="sub rv d1">สิ่งที่ทุกสาขามีให้ ไม่ต้องจ่ายเพิ่ม</p>
+      <div class="e5">
+        <div class="rv"><svg viewBox="0 0 76 76" fill="none" stroke-width="1.4" stroke-linecap="round"><path d="M10 30a40 40 0 0 1 56 0M18 39a28 28 0 0 1 40 0M26 48a16 16 0 0 1 24 0"/><circle cx="38" cy="58" r="3"/></svg><b>Wi-Fi 500 Mbps</b><span>ทุกห้องและพื้นที่ส่วนกลาง</span></div>
+        <div class="rv d1"><svg viewBox="0 0 76 76" fill="none" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="50" r="11"/><circle cx="58" cy="50" r="11"/><path d="M18 50l12-20h20l8 20M30 30l10 20h-22M44 22h8l-2 8M26 26h8"/></svg><b>จักรยานให้ยืม</b><span>ฟรีวันละ 4 ชั่วโมง</span></div>
+        <div class="rv d2"><svg viewBox="0 0 76 76" fill="none" stroke-width="1.4" stroke-linecap="round"><rect x="16" y="10" width="44" height="56" rx="4"/><circle cx="38" cy="42" r="14"/><path d="M28 44c4-4 8 4 12 0s6-2 8-2"/><path d="M22 18h8M50 18h2"/></svg><b>ห้องซักผ้า</b><span>ซักอบด้วยตัวเอง ฟรี</span></div>
+        <div class="rv d3"><svg viewBox="0 0 76 76" fill="none" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 40h40v6a18 18 0 0 1-18 18h-4a18 18 0 0 1-18-18z"/><path d="M54 44h4a6 6 0 0 1 0 12h-6M28 32c-3-4 3-6 0-10M38 32c-3-4 3-6 0-10"/></svg><b>อาหารเช้าถึง 11:00</b><span>เมนูท้องถิ่นของแต่ละเมือง</span></div>
+        <div class="rv d4"><svg viewBox="0 0 76 76" fill="none" stroke-width="1.4" stroke-linecap="round"><circle cx="38" cy="38" r="26"/><path d="M38 22v16l11 7"/><path d="M38 6v4M38 66v4M6 38h4M66 38h4"/></svg><b>เช็คเอาท์ถึง 14:00</b><span>เมื่อห้องว่าง แจ้งล่วงหน้าทาง LINE</span></div>
+      </div>
+      <p class="foot rv">เช็คอินตั้งแต่ 14:00 น. (กรุงเทพฯ 15:00 น.) มีที่ฝากกระเป๋าฟรีก่อนและหลังเข้าพัก ทุกสาขาเดินถึงร้านกาแฟท้องถิ่นได้ภายใน 5 นาที</p>
+    </div>
+  </section>
+
+  <!-- EXPLORE / ROOMS -->
+  <section class="exp" id="rooms">
+    <div class="wrap">
+      <h3 class="rv">สำรวจโลกของ <b id="exName">yuu Chiang Mai</b></h3>
+      <div class="tabs" role="tablist" id="tabs">
+        <button class="on" data-b="cnx" role="tab">เชียงใหม่<span> · นิมมาน</span></button>
+        <button data-b="bkk" role="tab">กรุงเทพฯ<span> · เจริญกรุง</span></button>
+        <button data-b="hkt" role="tab">ภูเก็ต<span> · เมืองเก่า</span></button>
+      </div>
+      <div class="eg">
+        <div class="gal rv">
+          <div class="frame" id="frame"></div>
+          <button class="arw p" id="gp" aria-label="รูปก่อนหน้า"><svg><use href="#al"/></svg></button>
+          <button class="arw n" id="gn" aria-label="รูปถัดไป"><svg><use href="#ar"/></svg></button>
+          <div class="gdots" id="gdots"></div>
+          <p class="cap" id="gcap"></p>
+        </div>
+        <div class="info" id="info"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOD -->
+  <section class="dark" id="eat">
+    <div class="dh rv">
+      <div><h3>อิ่มทุกเมือง</h3><p>มาเพราะห้องพัก อยู่ต่อเพราะของกิน แต่ละสาขามีร้านของตัวเอง เปิดให้คนนอกเข้าได้ แขกที่พักลด 15% ทุกเมนู</p></div>
+      <div class="arws"><button data-t="ft" data-d="-1" aria-label="ก่อนหน้า"><svg><use href="#al"/></svg></button><button data-t="ft" data-d="1" aria-label="ถัดไป"><svg><use href="#ar"/></svg></button></div>
+    </div>
+    <div class="track" id="ft">
+      <article class="fc"><div class="im"><img src="img/cm-food.jpg" alt="ข้าวซอยไก่ในชามเซรามิก" loading="lazy"><!-- pexels 31649749 --><div class="mark"><span class="m1">Krua<br>Kad</span></div></div><p class="cap2">ครัวกาด <span>— yuu Chiang Mai</span></p><p class="meta">อาหารเหนือ · 07:00–21:00</p></article>
+      <article class="fc"><div class="im"><img src="img/bkk-bar.jpg" alt="ค็อกเทลสีส้มบนบาร์แสงสลัว" loading="lazy"><!-- pexels 26951881 --><div class="mark"><span class="m2">Rong Sinka<small>ROOFTOP · BAR</small></span></div></div><p class="cap2">โรงสินค้า บาร์ <span>— yuu Bangkok</span></p><p class="meta">ค็อกเทลริมน้ำ · 17:00–01:00</p></article>
+      <article class="fc"><div class="im"><img src="img/hkt-food.jpg" alt="ติ่มซำในเข่งไม้ไผ่บนโต๊ะ" loading="lazy"><!-- pexels 32860323 --><div class="mark"><span class="m3">Ah Ma<br>Kopi</span></div></div><p class="cap2">อาม่า โกปี๊ <span>— yuu Phuket</span></p><p class="meta">ติ่มซำและอาหารเช้าบาบ๋า · 06:30–14:00</p></article>
+      <article class="fc"><div class="im"><img src="img/bkk-pool.jpg" alt="สระว่ายน้ำบนดาดฟ้ามองเห็นเมืองกรุงเทพฯ" loading="lazy"><!-- pexels 2402026 --><div class="mark"><span class="m4">The Roof<b>8F</b>pool · bites</span></div></div><p class="cap2">The Roof <span>— yuu Bangkok</span></p><p class="meta">สระดาดฟ้าและของว่าง · 07:00–22:00</p></article>
+      <article class="fc"><div class="im"><img src="img/hkt-tea.jpg" alt="ชาไทยเย็นสองแก้ว" loading="lazy"><!-- pexels 9254108 --><div class="mark"><span class="m2">Cha Yen<small>COUNTER · ชาเย็น</small></span></div></div><p class="cap2">เคาน์เตอร์ชาเย็น <span>— yuu Phuket</span></p><p class="meta">ชาชักและขนมพื้นเมือง · 10:00–18:00</p></article>
+    </div>
+  </section>
+
+  <!-- OFFERS -->
+  <section class="offers" id="offers">
+    <h3 class="rv">ข้อเสนอพิเศษ ช่วงนี้</h3>
+    <div class="ow rv">
+      <div style="overflow:hidden"><div class="ot" id="ot">
+        <article class="oc on"><img src="img/offer-pool.jpg" alt="สระว่ายน้ำท่ามกลางภูเขาและต้นไม้เขียว" loading="lazy"><!-- pexels 27379639 --><div class="b"><span class="tg">Early Bird · ทุกสาขา</span><h4>จองล่วงหน้า 30 วัน ลด 15%</h4><p>วางแผนเที่ยวไว้ก่อน รับส่วนลดทันทีจากราคาหน้าเว็บ รวมอาหารเช้าสำหรับ 2 ท่าน</p><ul><li>เข้าพักได้ถึง 30 เม.ย. 2570</li><li>ชำระเต็มจำนวนตอนจอง ยกเลิกไม่ได้</li></ul><button class="btn btn-line th" data-book>จองข้อเสนอนี้</button></div></article>
+        <article class="oc"><img src="img/offer-breakfast.jpg" alt="อาหารเช้าบนเตียงพร้อมแจกันดอกไม้" loading="lazy"><!-- pexels 6466288 --><div class="b"><span class="tg">Stay Longer · ทุกสาขา</span><h4>พัก 3 คืน จ่าย 2 คืน</h4><p>พักต่อเนื่อง 3 คืนที่สาขาเดียวกัน เช็คอินวันอาทิตย์ถึงพฤหัสบดี คืนที่ 3 ไม่มีค่าใช้จ่าย</p><ul><li>ถึง 31 มี.ค. 2570 ยกเว้นวันหยุดนักขัตฤกษ์</li><li>อาหารเช้าทุกเช้า</li></ul><button class="btn btn-line th" data-book>จองข้อเสนอนี้</button></div></article>
+        <article class="oc"><img src="img/bkk-detail.jpg" alt="โต๊ะทำงานริมหน้าต่างเหล็กในห้องลอฟต์" loading="lazy"><!-- pexels 32559171 --><div class="b"><span class="tg">Three Cities · yuu Pass</span><h4>3 เมือง 1 ทริป</h4><p>พักครบทั้ง 3 สาขาภายใน 60 วัน รับส่วนลด 30% สำหรับคืนที่สาขาสุดท้าย และรถรับส่งสนามบินฟรี 1 เที่ยว</p><ul><li>รวมอย่างน้อยสาขาละ 1 คืน</li><li>จองผ่าน LINE สาขาใดก็ได้</li></ul><button class="btn btn-line th" data-book>สอบถามแพ็กเกจ</button></div></article>
+      </div></div>
+      <button class="arw2 p" data-o="-1" aria-label="ข้อเสนอก่อนหน้า"><svg><use href="#al"/></svg></button>
+      <button class="arw2 n" data-o="1" aria-label="ข้อเสนอถัดไป"><svg><use href="#ar"/></svg></button>
+      <p class="ocount" id="oc">1 / 3</p>
+    </div>
+    <div class="cta rv"><a class="btn btn-black th btn-lg" href="#contact">ดูข้อเสนอทั้งหมด</a></div>
+  </section>
+
+  <!-- HOTELS -->
+  <section class="dark" id="hotels">
+    <div class="dh rv">
+      <div><h3>สามเมือง สามบุคลิก หนึ่งมาตรฐาน</h3><p>มาเพราะเมือง อยู่ต่อเพราะที่พัก เลือกสาขาที่ใช่ แล้วจองตรงกับทีมของสาขานั้นได้ทันที</p></div>
+      <div class="arws"><button data-t="htk" data-d="-1" aria-label="ก่อนหน้า"><svg><use href="#al"/></svg></button><button data-t="htk" data-d="1" aria-label="ถัดไป"><svg><use href="#ar"/></svg></button></div>
+    </div>
+    <div class="track" id="htk">
+      <a class="fc hc" href="#rooms" data-go="cnx"><div class="im"><img src="img/cm-card.jpg" alt="หลังคาวัดล้านนาแกะสลักไม้" loading="lazy"><!-- pexels 33917836 --><div class="mark"><div><svg><use href="#mk"/></svg><div class="wm"><b>yuu</b><small>CHIANG MAI</small></div></div></div></div><p class="cap2">yuu Chiang Mai <span>— นิมมาน</span></p><p class="meta">42 ห้อง · เริ่ม ฿1,890 / คืน · LINE @yuu.cnx</p></a>
+      <a class="fc hc" href="#rooms" data-go="bkk"><div class="im"><img src="img/bkk-room.jpg" alt="ห้องพักลอฟต์ผนังอิฐและบันไดปูน" loading="lazy"><!-- pexels 30767891 --><div class="mark"><div><svg><use href="#mk"/></svg><div class="wm"><b>yuu</b><small>BANGKOK</small></div></div></div></div><p class="cap2">yuu Bangkok <span>— เจริญกรุง</span></p><p class="meta">68 ห้อง · เริ่ม ฿2,600 / คืน · LINE @yuu.bkk</p></a>
+      <a class="fc hc" href="#rooms" data-go="hkt"><div class="im"><img src="img/hkt-card.jpg" alt="ตึกสีเขียวมิ้นต์สไตล์ชิโน-โปรตุกีสในเมืองเก่าภูเก็ต" loading="lazy"><!-- pexels 32647750 --><div class="mark"><div><svg><use href="#mk"/></svg><div class="wm"><b>yuu</b><small>PHUKET</small></div></div></div></div><p class="cap2">yuu Phuket <span>— เมืองเก่า</span></p><p class="meta">36 ห้อง · เริ่ม ฿1,650 / คืน · LINE @yuu.hkt</p></a>
+    </div>
+  </section>
+</main>
+
+<a class="btt" href="#top">กลับขึ้นด้านบน</a>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="fg">
+      <div class="fl"><svg><use href="#mk"/></svg><div class="wm"><b>yuu</b><small>HOTELS</small></div>
+        <div class="soc" aria-label="โซเชียล"><a href="#contact" aria-label="Facebook">f</a><a href="#contact" aria-label="Instagram">ig</a><a href="#contact" aria-label="TikTok">tt</a><a href="#contact" aria-label="LINE">L</a></div></div>
+      <div class="br3">
+        <div><h6>Chiang Mai</h6><p>yuu Chiang Mai<br>ซอยเล็กย่านนิมมานเหมินท์<br>โทร 08x-xxx-xxxx<br>LINE @yuu.cnx</p></div>
+        <div><h6>Bangkok</h6><p>yuu Bangkok<br>ริมแม่น้ำ ย่านเจริญกรุง<br>โทร 08x-xxx-xxxx<br>LINE @yuu.bkk</p></div>
+        <div><h6>Phuket</h6><p>yuu Phuket<br>ย่านเมืองเก่าภูเก็ต<br>โทร 08x-xxx-xxxx<br>LINE @yuu.hkt</p></div>
+      </div>
+      <div class="fcol"><h5>yuu Club</h5><p>รับจดหมายข่าวเดือนละครั้ง สมาชิกลดเพิ่ม 5% ทุกการจองตรง และได้สิทธิ์จองห้องช่วงเทศกาลก่อนใคร</p>
+        <form id="nl"><input type="email" required placeholder="อีเมลของคุณ" aria-label="อีเมล"><button class="btn btn-hollow th" type="submit">สมัครสมาชิก</button><span class="ok" id="nlok">สมัครแล้ว (ตัวอย่าง) ขอบคุณครับ</span></form></div>
+      <div class="fcol"><h5>สำหรับองค์กร</h5><p>งานสัมมนา ทริปบริษัท หรือจองห้องพร้อมกันตั้งแต่ 10 ห้อง ติดต่อฝ่ายขายกลาง ตอบภายใน 1 วันทำการ</p><a class="btn btn-hollow th" href="#contact">ติดต่อฝ่ายขาย</a></div>
+    </div>
+  </div>
+  <div class="fb">
+    <nav><a href="#top">หน้าแรก</a><a href="#offers">ข้อเสนอ</a><a href="#promise">จองตรง</a><a href="#contact">นโยบายความเป็นส่วนตัว</a><a href="#contact">เงื่อนไขการจอง</a><a href="#contact">ร่วมงานกับเรา</a></nav>
+    <p>© 2569 yuu hotels (ชื่อสมมติ) · เว็บไซต์ตัวอย่างโดยทีม SBL</p>
+  </div>
+</footer>
+
+<!-- BOOKING DRAWER -->
+<div class="dw" id="dw" aria-hidden="true">
+  <aside role="dialog" aria-modal="true" aria-labelledby="dwt">
+    <div class="dwh"><h3 id="dwt">จองห้องพัก</h3><button id="dwx" aria-label="ปิด">×</button></div>
+    <div class="dwb">
+      <form class="fx" id="bf">
+        <label>สาขา<select name="br" id="fBr" required><option value="cnx">yuu Chiang Mai · นิมมาน</option><option value="bkk">yuu Bangkok · เจริญกรุง</option><option value="hkt">yuu Phuket · เมืองเก่า</option></select></label>
+        <div class="two"><label>เช็คอิน<input type="date" name="in" id="fIn" required></label><label>เช็คเอาท์<input type="date" name="out" id="fOut" required></label></div>
+        <div class="two"><label>ผู้ใหญ่<select name="ad" id="fAd"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label><label>เด็ก (ต่ำกว่า 12 ปี)<select name="ch" id="fCh"><option selected>0</option><option>1</option><option>2</option></select></label></div>
+        <div><p class="lbl" style="margin-bottom:6px">ประเภทห้อง</p><div class="rl" id="fRooms"></div></div>
+        <label>ชื่อผู้จอง<input name="nm" required value="คุณพลอยไพลิน" autocomplete="name"></label>
+        <label>เบอร์โทร<input name="ph" required value="08x-xxx-xxxx" inputmode="tel"></label>
+        <label>คำขอเพิ่มเติม<textarea name="rq" placeholder="เช่น ขอห้องชั้นสูง ถึงโรงแรมประมาณ 20:00 น."></textarea></label>
+        <div class="sum" id="sum"></div>
+        <button class="btn btn-black th btn-lg" type="submit">ส่งคำขอจอง</button>
+        <p class="note">ทีมของสาขาจะยืนยันห้องว่างและส่งลิงก์ชำระเงินทาง LINE ภายใน 15 นาที (08:00–22:00 น.)</p>
+      </form>
+      <div class="done" id="done" role="status">
+        <h4>ส่งแล้ว (ตัวอย่าง)</h4>
+        <p style="font-size:14px;color:#555">คำขอจองถูกส่งเข้า LINE ของสาขาแล้ว ไม่มีการส่งข้อมูลจริงในเว็บตัวอย่างนี้</p>
+        <span class="ref" id="ref"></span>
+        <p class="lbl" style="margin-bottom:8px">ข้อความที่สาขาได้รับทาง LINE</p>
+        <div class="chat"><div class="top"><i>LINE</i><span id="oa">yuu Chiang Mai · @yuu.cnx</span></div><div class="bubble" id="lm"></div><p class="tm" id="tm"></p></div>
+        <button class="btn btn-line th" id="again" style="margin-top:20px">จองห้องอื่นเพิ่ม</button>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<script>
+const B={
+ cnx:{name:'yuu Chiang Mai',area:'นิมมาน',loc:'นิมมานเหมินท์, เชียงใหม่',line:'@yuu.cnx',code:'YC',tag:'Chiang Mai · Lanna Modern',title:'เรือนไม้ล้านนา ในซอยเงียบหลังนิมมาน',ds:'เรือนไม้สักสามหลังที่เราซ่อมใหม่ทั้งหมด จัดห้องรอบสวนมะม่วงอายุ 40 ปี เดินไปร้านกาแฟและแกลเลอรีในนิมมานได้ใน 5 นาที ขับรถถึงสนามบิน 15 นาที',facts:[['42','ห้องพัก'],['14:00','เช็คอิน / เอาท์ 12:00'],['15 นาที','จากสนามบิน']],
+  imgs:[['cm-hero','เรือนไม้ล้านนาสีดำในสวน',14108573],['cm-room','เตียงในห้องพักผนังไม้ไผ่ ตกแต่งผ้าขนหนูรูปช้าง',37224027],['cm-room2','ห้องพักเตียงคู่พื้นไม้และพัดลมเพดาน',14025022],['cm-detail','ศาลาไม้ล้านนาแกะสลักใต้ต้นไม้ใหญ่',11362670]],
+  rooms:[['Teak Room','22 ตร.ม. · เตียงคิง · วิวสวน',1890],['Garden Twin','26 ตร.ม. · 2 เตียงเดี่ยว · ระเบียงเล็ก',2190],['Lanna Suite','45 ตร.ม. · ห้องนั่งเล่นแยก · อ่างแช่',3900]]},
+ bkk:{name:'yuu Bangkok',area:'เจริญกรุง',loc:'เจริญกรุง, กรุงเทพฯ',line:'@yuu.bkk',code:'YB',tag:'Bangkok · Riverside Warehouse',title:'โกดังเก่าริมเจ้าพระยา ที่กลายเป็นห้องลอฟต์',ds:'โกดังเก็บสินค้าอายุ 70 ปี เปิดเพดานสูง 6 เมตร เก็บอิฐและเหล็กดัดของเดิมไว้ เดินถึงท่าเรือ 4 นาที มีบาร์ริมน้ำและสระว่ายน้ำบนดาดฟ้าชั้น 8',facts:[['68','ห้องพัก'],['15:00','เช็คอิน / เอาท์ 12:00'],['4 นาที','เดินถึงท่าเรือ']],
+  imgs:[['bkk-room','ห้องลอฟต์ผนังอิฐและบันไดปูน',30767891],['bkk-detail','มุมโต๊ะทำงานริมหน้าต่างเหล็ก',32559171],['bkk-detail2','ล็อบบี้ประตูเหล็กยืดและจักรยานแขวนผนัง',36831237],['bkk-pool','สระว่ายน้ำบนดาดฟ้ามองเห็นเมือง',2402026],['bkk-night','วิวเมืองกรุงเทพฯ ยามค่ำ',34951439]],
+  rooms:[['Loft King','28 ตร.ม. · เพดานสูง · ผนังอิฐเดิม',2600],['River Loft','34 ตร.ม. · หน้าต่างบานใหญ่ วิวแม่น้ำ',3400],['Warehouse Suite','55 ตร.ม. · 2 ชั้น · พักได้ 4 ท่าน',5800]]},
+ hkt:{name:'yuu Phuket',area:'เมืองเก่า',loc:'ย่านเมืองเก่า, ภูเก็ต',line:'@yuu.hkt',code:'YP',tag:'Phuket · Sino-Portuguese',title:'ตึกแถวชิโน-โปรตุกีส อายุ 90 ปี กลางเมืองเก่า',ds:'ตึกแถวห้าคูหาที่เชื่อมกันด้วยคอร์ทยาร์ดและสระน้ำยาว ปูกระเบื้องลายเดิมที่สั่งทำใหม่ทีละแผ่น เดินถึงถนนคนเดินวันอาทิตย์ 3 นาที ขับถึงหาดกะตะ 25 นาที',facts:[['36','ห้องพัก'],['14:00','เช็คอิน / เอาท์ 11:00'],['3 นาที','ถึงถนนคนเดิน']],
+  imgs:[['hkt-pool','สระว่ายน้ำในคอร์ทยาร์ดตึกโคโลเนียล',11363037],['hkt-room2','ห้องพักผนังส้ม โคมไฟเซรามิก และเก้าอี้ไม้',7609139],['hkt-room','มุมห้องพักผนังเขียว กระจก และตู้ไม้',37334300],['hkt-antique','เฟอร์นิเจอร์ไม้แกะสลักแบบจีนโบราณ',33472153],['hkt-old','ถนนตึกแถวเมืองเก่าภูเก็ตยามเช้า',7286748]],
+  rooms:[['Shophouse Double','20 ตร.ม. · เตียงควีน · หน้าต่างบานเกล็ด',1650],['Courtyard Room','26 ตร.ม. · ประตูเปิดสู่สระกลางบ้าน',2250],['Baba Suite','40 ตร.ม. · เฟอร์นิเจอร์ไม้โบราณ · อ่างแช่',3600]]}
+};
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const baht=n=>'฿'+n.toLocaleString('en-US');
+const iso=d=>new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+const add=(s,n)=>{const d=new Date(s+'T00:00');d.setDate(d.getDate()+n);return iso(d)};
+const nights=(a,b)=>Math.max(0,Math.round((new Date(b+'T00:00')-new Date(a+'T00:00'))/864e5));
+const thd=s=>new Date(s+'T00:00').toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'numeric'});
+
+/* header + menu */
+const hd=$('#hd');addEventListener('scroll',()=>hd.classList.toggle('solid',scrollY>32),{passive:true});
+const mm=$('#mm');$('#mb').onclick=()=>mm.classList.add('open');$('#mx').onclick=()=>mm.classList.remove('open');
+mm.addEventListener('click',e=>{if(e.target.closest('a,[data-book]'))mm.classList.remove('open')});
+
+/* reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+$$('.rv').forEach(el=>io.observe(el));
+
+/* hero slider */
+const slides=$$('.slide'),hdots=$$('#hdots button'),keys=['cnx','bkk','hkt'];let hi=0,ht;
+function goHero(i){hi=(i+3)%3;slides.forEach((s,k)=>s.classList.toggle('on',k===hi));hdots.forEach((d,k)=>d.classList.toggle('on',k===hi));
+ $('#ht').innerHTML='<span class="sw">'+B[keys[hi]].name+'</span>';$('#loc').textContent=B[keys[hi]].loc;clearTimeout(ht);ht=setTimeout(()=>goHero(hi+1),6500)}
+hdots.forEach((d,k)=>d.onclick=()=>goHero(k));ht=setTimeout(()=>goHero(1),6500);
+
+/* hero booking bar */
+const today=iso(new Date());const inD=add(today,14),outD=add(today,16);
+$('#bkIn').value=inD;$('#bkOut').value=outD;$('#bkIn').min=today;$('#bkOut').min=add(today,1);
+const upN=()=>{if($('#bkOut').value<=$('#bkIn').value)$('#bkOut').value=add($('#bkIn').value,1);$('#bkN').textContent=nights($('#bkIn').value,$('#bkOut').value)+' คืน'};
+$('#bkIn').onchange=upN;$('#bkOut').onchange=upN;
+$('#bk').onsubmit=e=>{e.preventDefault();openBook({br:$('#bkBr').value||keys[hi],in:$('#bkIn').value,out:$('#bkOut').value,ad:Math.min(4,+$('#bkG').value)})};
+
+/* explore */
+let cur='cnx',gi=0;
+function renderBranch(k,anim){cur=k;gi=0;const b=B[k];
+ $$('#tabs button').forEach(t=>t.classList.toggle('on',t.dataset.b===k));$('#exName').textContent=b.name;
+ $('#frame').innerHTML=b.imgs.map((m,i)=>`<img src="img/${m[0]}.jpg" alt="${m[1]}" class="${i?'':'on'}" ${i?'loading="lazy"':''}><!-- pexels ${m[2]} -->`).join('');
+ $('#gdots').innerHTML=b.imgs.map((m,i)=>`<button class="${i?'':'on'}" aria-label="รูปที่ ${i+1}"></button>`).join('');
+ $$('#gdots button').forEach((d,i)=>d.onclick=()=>gal(i));
+ $('#gcap').innerHTML=`${b.name} <span>– ${b.area}</span>`;
+ $('#info').innerHTML=`<div class="${anim?'fade':''}"><p class="tag">${b.tag}</p><h4>${b.title}</h4><p class="ds">${b.ds}</p>
+  <div class="facts">${b.facts.map(f=>`<div><b>${f[0]}</b><span>${f[1]}</span></div>`).join('')}</div>
+  <ul class="rooms">${b.rooms.map((r,i)=>`<li><div><h5>${r[0]}</h5><p>${r[1]}</p></div><div class="pr"><small>เริ่มต้น / คืน</small><b>${baht(r[2])}</b></div><button class="btn btn-line th" data-room="${i}">เลือกห้องนี้</button></li>`).join('')}</ul>
+  <div class="acts"><button class="btn btn-black th" data-room="0">จองสาขานี้</button><span class="ln">หรือทัก LINE ${b.line}</span></div></div>`;
+ $$('#info [data-room]').forEach(x=>x.onclick=()=>openBook({br:cur,room:+x.dataset.room}));
+}
+function gal(i){const im=$$('#frame img'),n=im.length;gi=(i+n)%n;im.forEach((m,k)=>m.classList.toggle('on',k===gi));$$('#gdots button').forEach((d,k)=>d.classList.toggle('on',k===gi))}
+$('#gp').onclick=()=>gal(gi-1);$('#gn').onclick=()=>gal(gi+1);
+$$('#tabs button').forEach(t=>t.onclick=()=>renderBranch(t.dataset.b,true));
+$$('[data-go]').forEach(a=>a.addEventListener('click',()=>renderBranch(a.dataset.go,true)));
+renderBranch('cnx');
+
+/* carousels */
+$$('.arws button').forEach(b=>b.onclick=()=>{const t=document.getElementById(b.dataset.t);const c=t.querySelector('.fc');t.scrollBy({left:(c.offsetWidth+22)*b.dataset.d,behavior:'smooth'})});
+let oi=0;const ocs=$$('.oc');
+function goO(i){oi=(i+ocs.length)%ocs.length;$('#ot').style.transform=`translateX(-${oi*100}%)`;ocs.forEach((c,k)=>c.classList.toggle('on',k===oi));$('#oc').textContent=`${oi+1} / ${ocs.length}`}
+$$('[data-o]').forEach(b=>b.onclick=()=>goO(oi+ +b.dataset.o));
+let sx=0;$('#ot').addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});
+$('#ot').addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40)goO(oi+(dx<0?1:-1))});
+
+/* newsletter */
+$('#nl').onsubmit=e=>{e.preventDefault();$('#nlok').style.display='block'};
+
+/* booking drawer */
+const dw=$('#dw'),bf=$('#bf');
+function rooms(k,sel){$('#fRooms').innerHTML=B[k].rooms.map((r,i)=>`<label><input type="radio" name="rm" value="${i}" ${i===(sel||0)?'checked':''}><span>${r[0]}<small>${r[1]}</small></span><b>${baht(r[2])}</b></label>`).join('');$$('#fRooms input').forEach(x=>x.onchange=sum)}
+function sum(){const k=$('#fBr').value,r=B[k].rooms[+(bf.rm.value||0)],n=nights($('#fIn').value,$('#fOut').value);
+ $('#sum').innerHTML=`<div><span>${r[0]} × ${n} คืน</span><span>${baht(r[2]*n)}</span></div><div><span>อาหารเช้าและเครื่องดื่ม yuu Hour</span><span>รวมแล้ว</span></div><div class="t"><span>ยอดประมาณ</span><span>${baht(r[2]*n)}</span></div>`}
+function openBook(o={}){o=Object.assign({br:cur,in:$('#bkIn').value,out:$('#bkOut').value,ad:2,room:0},o);
+ $('#fBr').value=o.br;$('#fIn').value=o.in;$('#fOut').value=o.out;$('#fIn').min=today;$('#fAd').value=String(o.ad);rooms(o.br,o.room);sum();
+ bf.style.display='';$('#done').classList.remove('show');dw.classList.add('open');dw.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';setTimeout(()=>$('#dwx').focus(),300)}
+function closeBook(){dw.classList.remove('open');dw.setAttribute('aria-hidden','true');document.body.style.overflow=''}
+$$('[data-book]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();openBook()}));
+$('#dwx').onclick=closeBook;dw.onclick=e=>{if(e.target===dw)closeBook()};addEventListener('keydown',e=>{if(e.key==='Escape'){closeBook();mm.classList.remove('open')}});
+$('#fBr').onchange=()=>{rooms($('#fBr').value);sum()};
+$('#fIn').onchange=()=>{if($('#fOut').value<=$('#fIn').value)$('#fOut').value=add($('#fIn').value,1);sum()};$('#fOut').onchange=()=>{if($('#fOut').value<=$('#fIn').value)$('#fOut').value=add($('#fIn').value,1);sum()};
+bf.onsubmit=e=>{e.preventDefault();const k=$('#fBr').value,b=B[k],r=b.rooms[+bf.rm.value],n=nights(bf.in.value,bf.out.value);
+ const ref=b.code+'-'+String(Math.floor(1000+Math.random()*9000));
+ $('#ref').textContent='เลขอ้างอิง '+ref;$('#oa').textContent=b.name+' · '+b.line;
+ $('#lm').textContent=`[คำขอจองใหม่] ${b.name}\nชื่อ: ${bf.nm.value}\nโทร: ${bf.ph.value}\nเข้าพัก: ${thd(bf.in.value)} – ${thd(bf.out.value)} (${n} คืน)\nผู้เข้าพัก: ผู้ใหญ่ ${bf.ad.value} · เด็ก ${bf.ch.value}\nห้อง: ${r[0]} ${baht(r[2])}/คืน\nยอดประมาณ: ${baht(r[2]*n)}\nคำขอ: ${bf.rq.value||'-'}\nเลขอ้างอิง: ${ref}`;
+ $('#tm').textContent='ส่งเมื่อ '+new Date().toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'})+' น.';
+ bf.style.display='none';$('#done').classList.add('show');$('.dwb').scrollTop=0};
+$('#again').onclick=()=>openBook({br:$('#fBr').value});
+</script>
+</body>
+</html>

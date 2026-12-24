@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eastern Coil Steel · ผู้ผลิตเหล็กแผ่นรีดเย็นและเหล็กเคลือบ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=IBM+Plex+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#0566AB;--blue2:#044C80;--sky:#4FA8E0;--ink:#111;--body:#555;--gray:#6E7173;--line:#E6E8EA;--ease:cubic-bezier(.22,.8,.24,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font-family:"IBM Plex Sans Thai",sans-serif;color:var(--body);background:#fff;font-size:15px;line-height:1.75;overflow-x:clip}
+img,video{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.wrap{max-width:1200px;margin:0 auto;padding:0 36px}
+.en{font-family:"IBM Plex Sans",sans-serif}
+:focus-visible{outline:2px solid var(--sky);outline-offset:3px}
+
+.demo{position:relative;z-index:70;background:#0B1620;color:#C9D4DD;font-size:13px;text-align:center;padding:6px 16px;height:32px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.demo b{color:#fff;font-weight:500}
+
+/* header */
+header{position:fixed;left:0;right:0;top:32px;z-index:60;color:#fff;transition:background .4s,top .3s,box-shadow .4s}
+header.solid{top:0;background:rgba(255,255,255,.97);color:var(--ink);box-shadow:0 4px 18px rgba(0,0,0,.08)}
+.tb{border-bottom:1px solid rgba(255,255,255,.2);font-size:12.5px;transition:height .3s,opacity .3s;height:36px;overflow:hidden}
+header.solid .tb{height:0;opacity:0;border:0}
+.tb .wrap{display:flex;justify-content:space-between;align-items:center;height:36px;gap:20px}
+.tb .l,.tb .r{display:flex;align-items:center;gap:22px}
+.tb svg{width:13px;height:13px;vertical-align:-2px;margin-right:6px}
+.tb .r a svg{margin:0;width:15px;height:15px}
+.tb .sep{width:1px;height:14px;background:rgba(255,255,255,.4)}
+.hb .wrap{display:flex;justify-content:space-between;align-items:center;height:76px;gap:24px}
+.logo{display:flex;flex-direction:column;align-items:center;line-height:1}
+.logo .t{display:flex;align-items:center;gap:6px;font-family:"IBM Plex Sans";font-weight:700;font-size:17px;letter-spacing:.02em}
+.logo .t i{width:22px;height:16px;background:linear-gradient(135deg,var(--sky) 0 50%,#fff 50%);clip-path:polygon(0 100%,40% 0,100% 0,60% 100%)}
+header.solid .logo .t i{background:linear-gradient(135deg,var(--sky) 0 50%,var(--blue) 50%)}
+.logo hr{width:100%;border:0;border-top:1.5px solid currentColor;margin:4px 0}
+.logo b{font-family:"IBM Plex Sans";font-size:16px;font-weight:600;letter-spacing:.12em}
+nav.mn{display:flex;gap:30px;font-size:14px}
+nav.mn a{position:relative;padding:4px 0;opacity:.95}
+nav.mn a::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;background:var(--sky);transform:scaleX(0);transition:transform .3s}
+nav.mn a:hover::after{transform:none}
+.burger{display:none;width:28px;height:18px;position:relative}
+.burger i{position:absolute;left:0;right:0;height:2px;background:currentColor}
+.burger i:nth-child(1){top:0}.burger i:nth-child(2){top:8px}.burger i:nth-child(3){top:16px}
+.drawer{position:fixed;inset:0;z-index:80;background:rgba(5,20,35,.55);opacity:0;pointer-events:none;transition:opacity .3s}
+.drawer.open{opacity:1;pointer-events:auto}
+.drawer aside{position:absolute;right:0;top:0;bottom:0;width:min(340px,86vw);background:#fff;padding:28px;transform:translateX(100%);transition:transform .4s var(--ease);display:flex;flex-direction:column}
+.drawer.open aside{transform:none}
+.drawer aside a{padding:13px 0;border-bottom:1px solid var(--line);font-size:16px;color:var(--ink)}
+.drawer .x{align-self:flex-end;font-size:30px;line-height:1}
+
+/* hero */
+.hero{position:relative;height:100svh;min-height:620px;max-height:900px;overflow:hidden;color:#fff;background:#0B1620}
+.hero video,.hero .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,20,35,.75),rgba(5,20,35,.25) 55%,rgba(5,20,35,0)),linear-gradient(0deg,rgba(5,20,35,.45),transparent 40%)}
+.hin{position:absolute;z-index:2;left:0;right:0;bottom:120px}
+.hin .k{font-family:"IBM Plex Sans";font-weight:700;font-size:14px;letter-spacing:.06em}
+.hin h1{font-family:"IBM Plex Sans";font-weight:700;font-size:clamp(28px,3.4vw,44px);line-height:1.2;margin:8px 0 14px}
+.hin h2{font-size:clamp(18px,1.8vw,22px);font-weight:600}
+.hin h2 span{display:block;font-size:.78em;font-weight:400;opacity:.9}
+.chips{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:22px;font-size:13.5px}
+.chips a{display:flex;align-items:center;gap:8px;opacity:.95}
+.chips a i{width:20px;height:20px;border-radius:50%;border:1px solid #fff;display:grid;place-items:center;transition:background .25s}
+.chips a:hover i{background:var(--sky);border-color:var(--sky)}
+.chips svg{width:9px;height:9px}
+.hin>.wrap>*{animation:up 1s var(--ease) both}
+.hin>.wrap>*:nth-child(2){animation-delay:.12s}.hin>.wrap>*:nth-child(3){animation-delay:.24s}.hin>.wrap>*:nth-child(4){animation-delay:.36s}
+@keyframes up{from{opacity:0;transform:translateY(24px)}}
+.scr{position:absolute;z-index:2;right:24px;bottom:110px;writing-mode:vertical-rl;font-family:"IBM Plex Sans";font-size:11px;letter-spacing:.2em;display:flex;align-items:center;gap:10px}
+.scr::after{content:"";width:1px;height:56px;background:linear-gradient(#fff,transparent);animation:sl 2s infinite}
+@keyframes sl{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.vt{position:absolute;z-index:2;left:max(36px,calc(50% - 564px));bottom:52px;display:flex;align-items:center;gap:10px;font-size:12px}
+.vt button{width:30px;height:30px;border-radius:50%;border:1px solid rgba(255,255,255,.6);display:grid;place-items:center}
+.vt svg{width:11px;height:11px}
+
+/* overview */
+.ov{position:relative;padding:70px 0 40px;overflow:hidden}
+.ov .wm{position:absolute;left:50%;top:22px;transform:translateX(-50%);font-family:"IBM Plex Sans";font-weight:700;font-size:clamp(90px,15vw,210px);color:#F3F4F5;letter-spacing:.02em;line-height:1;pointer-events:none;white-space:nowrap}
+.og{position:relative;display:grid;grid-template-columns:1.25fr repeat(3,1fr);align-items:center;gap:24px}
+.lab{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--ink)}
+.lab::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--blue)}
+.og h2{font-family:"IBM Plex Sans";font-weight:700;color:var(--ink);font-size:clamp(18px,1.6vw,21px);margin-top:6px}
+.num{text-align:center}
+.num b{display:block;font-family:"IBM Plex Sans";font-weight:700;font-size:clamp(34px,3.4vw,46px);color:var(--blue);line-height:1.1}
+.num span{font-size:13.5px;color:var(--ink);font-weight:500}
+
+.ab{display:grid;grid-template-columns:1fr 1.05fr;gap:56px;align-items:center;padding:40px 0 90px}
+.ab img{width:100%;aspect-ratio:1.08;object-fit:cover}
+.pill{display:inline-flex;align-items:center;gap:6px;background:#F2F4F6;padding:4px 12px;font-size:12.5px;color:var(--ink)}
+.pill::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--blue)}
+.ab h3{font-family:"IBM Plex Sans";font-weight:700;color:var(--ink);font-size:clamp(24px,2.4vw,32px);margin:16px 0 8px}
+.ab .q{color:var(--ink);font-size:15.5px}
+.ft2{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:30px}
+.ft2 svg{width:38px;height:38px;color:var(--sky)}
+.ft2 h4{color:var(--blue);font-weight:600;font-size:15px;margin:10px 0 4px}
+.ft2 p{font-size:13.5px}
+.bb{display:inline-block;background:var(--blue);color:#fff;font-family:"IBM Plex Sans";font-weight:600;font-size:12.5px;letter-spacing:.04em;padding:9px 22px;margin-top:28px;transition:background .25s}
+.bb:hover{background:var(--blue2)}
+
+/* products */
+.pr{background:var(--gray);color:#fff;padding:60px 0 0;position:relative}
+.pr::after{content:"";position:absolute;left:0;right:0;bottom:0;height:120px;background:#fff}
+.ph{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}
+.ph h2{font-weight:600;font-size:clamp(24px,2.4vw,30px)}
+.va{display:flex;align-items:center;gap:10px;font-family:"IBM Plex Sans";font-weight:600;font-size:12.5px;letter-spacing:.04em}
+.va svg{width:18px;height:10px;transition:transform .25s}
+.va:hover svg{transform:translateX(4px)}
+.pt{position:relative;z-index:2;display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;scroll-behavior:smooth;padding-left:max(36px,calc(50% - 564px));padding-right:36px}
+.pt::-webkit-scrollbar{display:none}
+.pc{flex:0 0 300px;height:420px;position:relative;overflow:hidden;scroll-snap-align:start;color:#fff}
+.pc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.pc::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.7));transition:background .4s}
+.pc:hover img{transform:scale(1.06)}
+.pc:hover::after{background:linear-gradient(180deg,rgba(5,102,171,.15) 0%,rgba(5,76,128,.85))}
+.pc div{position:absolute;z-index:2;left:18px;right:18px;bottom:18px}
+.pc h3{font-family:"IBM Plex Sans";font-weight:700;font-size:20px;line-height:1.25}
+.pc small{display:block;font-size:12.5px;opacity:.95}
+.pc p{font-size:12.5px;max-height:0;overflow:hidden;opacity:0;transition:all .4s}
+.pc:hover p{max-height:80px;opacity:.95;margin-top:6px}
+.pn{position:relative;z-index:2;display:flex;gap:8px;justify-content:flex-end;margin-top:16px}
+.pn button{width:38px;height:38px;border:1px solid #C9CDD0;color:var(--ink);display:grid;place-items:center;transition:all .2s}
+.pn button:hover{background:var(--blue);color:#fff;border-color:var(--blue)}
+.pn svg{width:14px;height:14px}
+
+/* sustainability */
+.su{padding:60px 0 50px}
+.su>.wrap>h2{color:var(--ink);font-weight:600;font-size:clamp(24px,2.4vw,30px);margin-bottom:28px}
+.zz{display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:center;margin-bottom:44px}
+.zz img{width:100%;aspect-ratio:1.5;object-fit:cover}
+.zz.r .tx{order:-1}
+.zz svg{width:40px;height:40px;color:var(--sky)}
+.zz h3{color:var(--ink);font-weight:600;font-size:20px;margin:10px 0 8px}
+.zz p{font-size:14px}
+.zz .bb{margin-top:20px;padding:7px 16px;font-size:11.5px}
+.zz ul{margin-top:10px;padding-left:18px;font-size:14px}
+
+/* partners */
+.pa{padding:40px 0 70px;display:flex;justify-content:center;align-items:center;gap:70px;flex-wrap:wrap}
+.pa span{font-family:"IBM Plex Sans";font-weight:700;color:#A9AEB3;font-size:clamp(26px,3vw,40px);letter-spacing:.02em;display:flex;align-items:center;gap:10px;transition:color .3s}
+.pa span:hover{color:var(--blue)}
+.pa span i{width:34px;height:26px;background:currentColor;clip-path:polygon(0 100%,40% 0,100% 0,60% 100%);opacity:.7}
+.pa small{display:block;font-size:12px;font-weight:500;letter-spacing:.12em}
+.pa>span>span{display:block;white-space:nowrap;line-height:1.1}
+
+/* news */
+.nw{padding:20px 0 80px}
+.nh{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:20px}
+.nh h2{color:var(--ink);font-weight:600;font-size:clamp(24px,2.4vw,30px)}
+.nh .va{color:var(--ink)}
+.ng{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.nc{color:#fff;display:flex;flex-direction:column;transition:transform .35s var(--ease)}
+.nc:hover{transform:translateY(-6px)}
+.nc img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.nc .b{flex:1;padding:20px 22px 24px}
+.nc:nth-child(1) .b{background:var(--blue2)}.nc:nth-child(2) .b{background:#2E8FD3}.nc:nth-child(3) .b{background:#6CB5E6}
+.nc time{font-size:12.5px;display:flex;align-items:center;gap:6px}
+.nc time::before{content:"";width:5px;height:5px;border-radius:50%;background:#fff}
+.nc h3{font-weight:600;font-size:17px;line-height:1.45;margin:6px 0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.nc p{font-size:13.5px;opacity:.92;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.nc .m{display:inline-block;margin-top:12px;font-family:"IBM Plex Sans";font-weight:600;font-size:12px;letter-spacing:.04em}
+
+/* inquiry */
+.iq{background:#F3F5F7;padding:70px 0}
+.ig{display:grid;grid-template-columns:.85fr 1.15fr;gap:56px;align-items:start}
+.ig h2{color:var(--ink);font-weight:600;font-size:clamp(24px,2.4vw,30px);line-height:1.35;margin:10px 0 12px}
+.spec{margin-top:20px;border-top:1px solid #D7DCE0}
+.spec div{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid #D7DCE0;font-size:14px}
+.spec b{color:var(--ink);font-weight:500;text-align:right}
+form{background:#fff;padding:30px;display:grid;gap:14px;border-top:3px solid var(--blue)}
+form label{font-size:13.5px;color:var(--ink);display:grid;gap:5px}
+form input,form select,form textarea{font:inherit;font-size:14.5px;border:1px solid #D3D8DC;padding:9px 12px;background:#fff}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+form .bb{border:0;justify-self:start;margin-top:4px;padding:10px 26px;font-size:13px}
+.ok{display:none;background:#F0FAF3;border:1px solid #BFE6CB;padding:14px;font-size:14px}
+.ok.show{display:block}
+.ok .lm{margin-top:8px;background:#fff;padding:10px 12px;border-left:4px solid #06C755;font-size:13.5px;white-space:pre-line}
+
+/* footer */
+.fs{background:#EEF0F2;padding:16px 0}
+.fs .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;font-size:13px}
+.fs .ph2{display:flex;gap:30px;flex-wrap:wrap}
+.fs b{font-family:"IBM Plex Sans";color:var(--sky);font-size:19px;font-style:italic;margin-left:8px}
+.fs .so{display:flex;align-items:center;gap:8px;font-family:"IBM Plex Sans";font-weight:600;font-size:12px}
+.fs .so a{width:20px;height:20px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:10px}
+footer{background:#3D3B3A;color:#D9D9D9;padding:30px 0 18px;font-size:13.5px}
+footer .logo{align-items:flex-start;color:#fff;width:max-content}
+.fg{display:grid;grid-template-columns:repeat(4,1fr);gap:30px;margin-top:26px}
+footer h5{color:#fff;font-size:14px;font-weight:600;margin-bottom:8px}
+footer ul{list-style:none}
+footer li{line-height:2.1}
+footer a:hover{color:#fff;text-decoration:underline}
+.cp{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;border-top:1px solid #5B5958;margin-top:26px;padding-top:14px;font-size:12px;color:#BDBDBD}
+
+.rv{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+
+@media (max-width:1050px){
+  nav.mn,.tb .l{display:none}
+  .burger{display:block}
+  .og{grid-template-columns:repeat(3,1fr)}
+  .og>div:first-child{grid-column:1/-1}
+  .ab,.ig{grid-template-columns:1fr;gap:36px}
+  .zz{grid-template-columns:1fr;gap:22px}
+  .zz.r .tx{order:0}
+  .ng{grid-template-columns:1fr 1fr}
+  .fg{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+  .wrap{padding:0 20px}
+  .tb{display:none}
+  .hb .wrap{height:66px}
+  .hin{bottom:96px}
+  .chips{gap:10px 18px;font-size:13px}
+  .scr{display:none}
+  .vt{left:20px;bottom:36px}
+  .og{gap:10px}
+  .num b{font-size:30px}.num span{font-size:12px}
+  .ft2{grid-template-columns:1fr;gap:22px}
+  .pt{padding-left:20px;padding-right:20px}
+  .pc{flex-basis:76%;height:360px}
+  .pc p{max-height:80px;opacity:.95;margin-top:6px}
+  .pa{gap:24px;flex-direction:column}
+  .pa span{font-size:24px}
+  .ng,.fg{grid-template-columns:1fr}
+  .two,.three{grid-template-columns:1fr}
+  form{padding:22px 18px}
+  .demo{font-size:12px}
+}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.hin>.wrap>*{animation:none}}
+</style>
+</head>
+<body>
+<div class="demo">เว็บไซต์ตัวอย่างโดย <b>ทีม SBL</b> · ข้อมูลสมมติ</div>
+
+<header id="hd">
+  <div class="tb"><div class="wrap">
+    <div class="l"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>สำนักงานใหญ่/โรงงาน : 08x-xxx-xxxx</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>สำนักงานขาย : 08x-xxx-xxxx</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>sales@ecs-steel.example</span></div>
+    <div class="r"><span>ค้นหา</span><span class="sep"></span><a href="#news" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8h3V4h-3c-2.8 0-4.5 1.8-4.5 4.6V11H7v4h2.5v9h4v-9h3l.5-4h-3.5V9c0-.6.4-1 1-1z"/></svg></a><a href="#news" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 8.2a3 3 0 0 0-2.1-2.1C18 5.6 12 5.6 12 5.6s-6 0-7.9.5A3 3 0 0 0 2 8.2 31 31 0 0 0 1.6 12 31 31 0 0 0 2 15.8a3 3 0 0 0 2.1 2.1c1.9.5 7.9.5 7.9.5s6 0 7.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .4-3.8 31 31 0 0 0-.4-3.8zM10 15V9l5.2 3z"/></svg></a><a href="#inquiry" aria-label="LINE"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5s5.9-3.5 8-6c1.4-1.6 2-3.2 2-4.8C22 6.6 17.5 3 12 3z"/></svg></a><span class="sep"></span><span>TH | EN</span></div>
+  </div></div>
+  <div class="hb"><div class="wrap">
+    <a class="logo" href="#top" aria-label="Eastern Coil Steel หน้าแรก"><span class="t"><i></i>EASTERN COIL</span><hr><b>E C S</b></a>
+    <nav class="mn" aria-label="เมนูหลัก"><a href="#about">เกี่ยวกับเรา</a><a href="#about">ความภาคภูมิใจ</a><a href="#products">สินค้า</a><a href="#news">ร่วมงานกับเรา</a><a href="#news">BLOG</a><a href="#sustain">สังคมและสิ่งแวดล้อม</a><a href="#inquiry">ดาวน์โหลด</a><a href="#inquiry">ติดต่อเรา</a></nav>
+    <button class="burger" id="mb" aria-label="เปิดเมนู"><i></i><i></i><i></i></button>
+  </div></div>
+</header>
+
+<div class="drawer" id="dr" aria-hidden="true">
+  <aside>
+    <button class="x" id="dx" aria-label="ปิดเมนู">×</button>
+    <a href="#about">เกี่ยวกับเรา</a><a href="#products">สินค้าและบริการ</a><a href="#sustain">สังคมและสิ่งแวดล้อม</a><a href="#news">ข่าวสารและกิจกรรม</a><a href="#inquiry">ขอใบเสนอราคา</a><a href="#inquiry">ติดต่อเรา</a>
+  </aside>
+</div>
+
+<main id="top">
+  <section class="hero">
+    <img class="poster" src="img/hero.jpg" alt="">
+    <video id="vd" autoplay muted loop playsinline poster="img/hero.jpg"><source src="img/hero.mp4" type="video/mp4"></video>
+    <div class="hin"><div class="wrap">
+      <p class="k">EASTERN COIL STEEL</p>
+      <h1>EASTERN COIL STEEL CO., LTD.</h1>
+      <h2>Steel that Lasts<span>ผู้ผลิตเหล็กแผ่นรีดเย็นและเหล็กเคลือบ ตั้งแต่ปี 2534</span></h2>
+      <div class="chips"><a href="#about"><i><svg viewBox="0 0 10 10" fill="currentColor"><path d="M3 1.5 7.5 5 3 8.5z"/></svg></i>รับชมวิดีโอของบริษัท</a><a href="#overview"><i><svg viewBox="0 0 10 10" fill="currentColor"><path d="M3 1.5 7.5 5 3 8.5z"/></svg></i>อนาคตของ ECS</a><a href="#products"><i><svg viewBox="0 0 10 10" fill="currentColor"><path d="M3 1.5 7.5 5 3 8.5z"/></svg></i>พาชมโรงงานของเรา</a><a href="#news"><i><svg viewBox="0 0 10 10" fill="currentColor"><path d="M3 1.5 7.5 5 3 8.5z"/></svg></i>สารจากกรรมการผู้จัดการ</a></div>
+    </div></div>
+    <div class="vt"><button id="vp" aria-label="หยุดวิดีโอ"><svg viewBox="0 0 10 10" fill="currentColor"><path d="M2 1h2v8H2zM6 1h2v8H6z"/></svg></button><span>วิดีโอแนะนำโรงงาน</span></div>
+    <span class="scr">SCROLL</span>
+  </section>
+
+  <section class="ov" id="overview">
+    <span class="wm" aria-hidden="true">OVERVIEW</span>
+    <div class="wrap og">
+      <div class="rv"><p class="lab">ข้อมูลบริษัท</p><h2>EASTERN COIL STEEL CO., LTD.</h2></div>
+      <div class="num rv d1"><b data-n="35">0</b><span>ปีของการผลิตเหล็ก</span></div>
+      <div class="num rv d2"><b data-n="1200">0</b><span>พนักงานในระยอง</span></div>
+      <div class="num rv d3"><b data-n="850">0</b><span>ลูกค้าอุตสาหกรรม</span></div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap ab">
+      <img class="rv" src="img/about.jpg" alt="เครนยกม้วนเหล็กในโรงงาน" loading="lazy">
+      <div class="rv d1">
+        <span class="pill">เกี่ยวกับ ECS</span>
+        <h3>“ECS : Steel that Lasts”</h3>
+        <p class="q">“ผลิตเหล็กแผ่นคุณภาพสม่ำเสมอให้โรงงานไทย ส่งตรงเวลา และพัฒนาเกรดใหม่ไปพร้อมลูกค้า”</p>
+        <p style="margin-top:10px">โรงงานบนพื้นที่ 210 ไร่ ในนิคมอุตสาหกรรมจังหวัดระยอง กำลังผลิตเหล็กแผ่นรีดเย็นและเหล็กเคลือบรวม 1.1 ล้านตันต่อปี ส่งให้ผู้ผลิตชิ้นส่วนรถยนต์ เครื่องใช้ไฟฟ้า กระป๋องอาหาร และวัสดุก่อสร้าง</p>
+        <div class="ft2">
+          <div><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="6" y="12" width="12" height="22"/><rect x="22" y="6" width="12" height="28"/><path d="M10 18h4M10 24h4M26 12h4M26 18h4M26 24h4M2 34h36"/></svg><h4>Corporate Culture</h4><p>ทำงานตามหลัก “ตรวจก่อนส่ง” ทุกม้วนต้องผ่านการวัดความหนาและผิวเคลือบแบบอัตโนมัติก่อนออกจากโรงงาน</p></div>
+          <div><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="6" y="4" width="28" height="32" rx="2"/><path d="M12 12h16M12 18h10"/><circle cx="25" cy="26" r="5"/><path d="m22 30-1 6 4-2 4 2-1-6"/></svg><h4>Pride Award</h4><p>รางวัลสถานประกอบการดีเด่นด้านความปลอดภัย 6 ปีติดต่อกัน และมาตรฐาน IATF 16949 สำหรับเหล็กยานยนต์</p></div>
+        </div>
+        <a class="bb" href="#inquiry">VIEW COMPANY PROFILE</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="pr" id="products">
+    <div class="wrap ph"><h2 class="rv">สินค้าและบริการ</h2><a class="va rv" href="#inquiry">VIEW ALL PRODUCTS <svg viewBox="0 0 18 10" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M0 5h16M12 1l4 4-4 4"/></svg></a></div>
+    <div class="pt" id="pt">
+      <a class="pc" href="#inquiry" data-g="CRC"><img src="img/p1.jpg" alt="ม้วนเหล็กแผ่นรีดเย็นถูกยก" loading="lazy"><div><h3>CRC</h3><small>เหล็กแผ่นรีดเย็น</small><p>หนา 0.25–2.0 มม. กว้างสูงสุด 1,550 มม. สำหรับชิ้นส่วนรถยนต์และเฟอร์นิเจอร์เหล็ก</p></div></a>
+      <a class="pc" href="#inquiry" data-g="GI"><img src="img/p2.jpg" alt="ผิวเหล็กชุบสังกะสี" loading="lazy"><div><h3>GI</h3><small>เหล็กชุบสังกะสี</small><p>เคลือบสังกะสี Z80–Z275 ทนสนิม เหมาะกับหลังคา โครงฝ้า และตู้ไฟฟ้า</p></div></a>
+      <a class="pc" href="#inquiry" data-g="GA"><img src="img/p3.jpg" alt="แผ่นเหล็กลูกฟูกสีเงิน" loading="lazy"><div><h3>GA</h3><small>เหล็กกัลวาแนล</small><p>ผิวเคลือบผสมเหล็ก-สังกะสี เชื่อมและพ่นสีได้ดี ใช้กับตัวถังรถยนต์</p></div></a>
+      <a class="pc" href="#inquiry" data-g="TP"><img src="img/p4.jpg" alt="กระป๋องโลหะเรียงเป็นแถว" loading="lazy"><div><h3>TP</h3><small>เหล็กแผ่นเคลือบดีบุก</small><p>สำหรับกระป๋องอาหาร นมข้นหวาน และฝาเปิดง่าย ผ่านมาตรฐานสัมผัสอาหาร</p></div></a>
+      <a class="pc" href="#inquiry" data-g="TFS"><img src="img/p5.jpg" alt="ฝากระป๋องโลหะจำนวนมาก" loading="lazy"><div><h3>TFS</h3><small>เหล็กแผ่นเคลือบโครเมียม</small><p>ใช้ทำฝาขวด ฝากระป๋อง และถังสี ยึดเกาะแลคเกอร์ได้ดี</p></div></a>
+      <a class="pc" href="#inquiry" data-g="Slit coil"><img src="img/p6.jpg" alt="เหล็กม้วนแถบแคบ" loading="lazy"><div><h3>Slit Coil</h3><small>บริการตัดแถบตามขนาด</small><p>ตัดแถบกว้างตั้งแต่ 20 มม. ส่งภายใน 7 วันสำหรับเกรดที่มีในสต็อก</p></div></a>
+      <a class="pc" href="#inquiry" data-g="Technical service"><img src="img/p7.jpg" alt="วิศวกรสองคนตรวจม้วนเหล็ก" loading="lazy"><div><h3>Technical Service</h3><small>ทีมวิศวกรดูแลลูกค้า</small><p>ช่วยเลือกเกรดเหล็ก ทดลองขึ้นรูป และแก้ปัญหาไลน์ผลิตที่โรงงานลูกค้า</p></div></a>
+    </div>
+    <div class="wrap pn"><button data-d="-1" aria-label="ก่อนหน้า"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 3 5 8l5 5"/></svg></button><button data-d="1" aria-label="ถัดไป"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m6 3 5 5-5 5"/></svg></button></div>
+  </section>
+
+  <section class="su" id="sustain">
+    <div class="wrap">
+      <h2 class="rv">สังคมและสิ่งแวดล้อม</h2>
+      <div class="zz">
+        <img class="rv" src="img/e1.jpg" alt="วิศวกรสวมหมวกนิรภัยจดบันทึกการตรวจ" loading="lazy">
+        <div class="tx rv d1"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 4 33 9v9c0 8.5-5.6 14.5-13 17-7.4-2.5-13-8.5-13-17V9z"/><path d="m14 20 4.5 4.5L27 16"/></svg><h3>ระบบการจัดการด้านความปลอดภัย</h3><p>ทำงานครบ 4.2 ล้านชั่วโมงโดยไม่มีอุบัติเหตุถึงขั้นหยุดงาน พนักงานทุกคนอบรมความปลอดภัยปีละ 24 ชั่วโมง และมีทีมดับเพลิงประจำโรงงานตลอด 24 ชั่วโมง</p><a class="bb" href="#news">MORE DETAIL</a></div>
+      </div>
+      <div class="zz r">
+        <img class="rv d1" src="img/e2.jpg" alt="บ่อบำบัดน้ำเสียทรงกลมมองจากมุมสูง" loading="lazy">
+        <div class="tx rv"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="20" cy="22" r="13"/><path d="M20 9c-4 4-4 9 0 13s4 9 0 13M8 18h24M8 27h24"/><path d="M20 4c3 0 6 2 6 5-3 0-6-2-6-5z"/></svg><h3>ระบบการจัดการสิ่งแวดล้อม</h3><p>บำบัดน้ำจากไลน์ล้างกรดและนำกลับมาใช้ใหม่ 78% ตรวจคุณภาพอากาศจากปล่องแบบออนไลน์ส่งตรงถึงหน่วยงานรัฐ ได้รับมาตรฐาน ISO 14001 ตั้งแต่ปี 2545</p><a class="bb" href="#news">MORE DETAIL</a></div>
+      </div>
+      <div class="zz">
+        <img class="rv" src="img/e3.jpg" alt="แผงโซลาร์เซลล์บนหลังคาโรงงาน" loading="lazy">
+        <div class="tx rv d1"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="6" y="8" width="28" height="18" transform="skewX(-12)"/><path d="M12 8v18M20 8v18M28 8v18M5 17h29M20 26v8M14 34h12"/></svg><h3>พลังงานสะอาดและลดคาร์บอน</h3><p>ติดตั้งโซลาร์รูฟ 9.6 เมกะวัตต์บนหลังคาโกดัง ผลิตไฟฟ้าใช้เองได้ 14% ของทั้งโรงงาน ตั้งเป้าลดการปล่อยก๊าซเรือนกระจกลง 30% ภายในปี 2573</p><a class="bb" href="#news">MORE DETAIL</a></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap pa rv" aria-label="บริษัทในเครือ"><span><i></i><span>HOKUSEI STEEL<small>JAPAN · ผู้ถือหุ้นหลัก</small></span></span><span>ECS</span></div>
+
+  <section class="nw" id="news">
+    <div class="wrap">
+      <div class="nh rv"><h2>ข่าวสารและกิจกรรม</h2><a class="va" href="#news">VIEW ALL <svg viewBox="0 0 18 10" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M0 5h16M12 1l4 4-4 4"/></svg></a></div>
+      <div class="ng">
+        <a class="nc rv" href="#news"><img src="img/n1.jpg" alt="ภายในโรงงานมีเครนเหนือศีรษะสีส้ม" loading="lazy"><div class="b"><time>12 ธันวาคม 2569</time><h3>สารจากกรรมการผู้จัดการ ประจำปี 2570</h3><p>ปีหน้าเราจะเพิ่มกำลังผลิตเหล็ก GA สำหรับรถยนต์ไฟฟ้า และลงทุนไลน์ตรวจผิวเหล็กด้วยกล้อง AI มูลค่า 420 ล้านบาท</p><span class="m">MORE DETAIL ›</span></div></a>
+        <a class="nc rv d1" href="#news"><img src="img/n2.jpg" alt="อาสาสมัครปลูกต้นไม้บนพื้นทราย" loading="lazy"><div class="b"><time>24 พฤศจิกายน 2569</time><h3>พนักงาน 180 คน ร่วมปลูกป่าชายหาดระยอง ปีที่ 12</h3><p>ปลูกต้นสนทะเลและหญ้าแฝก 6,000 ต้น ร่วมกับชุมชนบ้านเพและโรงเรียนในพื้นที่ เพื่อลดการกัดเซาะชายฝั่ง</p><span class="m">MORE DETAIL ›</span></div></a>
+        <a class="nc rv d2" href="#news"><img src="img/n3.jpg" alt="มือหลายคนประคองต้นกล้า" loading="lazy"><div class="b"><time>8 พฤศจิกายน 2569</time><h3>มอบทุนการศึกษาสายช่าง 50 ทุน ให้นักเรียนอาชีวะ</h3><p>ทุนละ 20,000 บาท พร้อมฝึกงานในโรงงานและรับเข้าทำงานหลังเรียนจบ สำหรับสาขาไฟฟ้า เครื่องกล และเมคคาทรอนิกส์</p><span class="m">MORE DETAIL ›</span></div></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="iq" id="inquiry">
+    <div class="wrap ig">
+      <div class="rv">
+        <span class="pill">ฝ่ายขายและบริการลูกค้า</span>
+        <h2>ขอใบเสนอราคาและตัวอย่างเหล็ก</h2>
+        <p>ระบุเกรด ขนาด และปริมาณที่ใช้ต่อเดือน ฝ่ายขายจะส่งราคาและเอกสาร Mill Certificate ภายใน 2 วันทำการ</p>
+        <div class="spec">
+          <div><span>ความหนา</span><b>0.15–2.0 มม.</b></div>
+          <div><span>ความกว้าง</span><b>600–1,550 มม.</b></div>
+          <div><span>น้ำหนักม้วน</span><b>3–25 ตัน</b></div>
+          <div><span>สั่งขั้นต่ำ</span><b>20 ตันต่อเกรด</b></div>
+          <div><span>ระยะเวลาผลิต</span><b>21–35 วัน</b></div>
+        </div>
+      </div>
+      <form class="rv d1" id="qf">
+        <div class="two"><label>ชื่อบริษัท<input name="c" required value="บจก. สยามพาร์ท ออโต้"></label><label>ผู้ติดต่อ<input name="n" required value="คุณวิทย์ ฝ่ายจัดซื้อ"></label></div>
+        <label>เกรดสินค้า<select name="g"><option>CRC</option><option>GI</option><option selected>GA</option><option>TP</option><option>TFS</option><option>Slit coil</option><option>Technical service</option></select></label>
+        <div class="three"><label>ความหนา (มม.)<input name="t" value="0.8"></label><label>ความกว้าง (มม.)<input name="w" value="1,250"></label><label>ตัน/เดือน<input name="q" type="number" min="1" value="120"></label></div>
+        <div class="two"><label>เบอร์โทร<input name="p" required value="08x-xxx-xxxx"></label><label>ต้องการตัวอย่าง<select name="s"><option>ต้องการ (ม้วนทดลอง 1 ตัน)</option><option>ไม่ต้องการ</option></select></label></div>
+        <label>รายละเอียดการใช้งาน<textarea name="m" rows="3">ขึ้นรูปชิ้นส่วนโครงหลังคารถกระบะ ต้องการผิวพร้อมพ่นสี</textarea></label>
+        <button class="bb" type="submit">ส่งคำขอใบเสนอราคา</button>
+        <div class="ok" id="ok" role="status"><b>ส่งแล้ว (ตัวอย่าง)</b> ฝ่ายขายได้รับข้อความนี้ทาง LINE:<div class="lm" id="lm"></div></div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<div class="fs"><div class="wrap"><div class="ph2"><span>สำนักงานใหญ่/โรงงาน : <b>08x-xxx-xxxx</b></span><span>สำนักงานขาย : <b>08x-xxx-xxxx</b></span></div><div class="so">FOLLOW US <a href="#news" aria-label="Facebook">f</a><a href="#inquiry" aria-label="LINE">L</a><a href="#news" aria-label="YouTube">▶</a></div></div></div>
+<footer>
+  <div class="wrap">
+    <a class="logo" href="#top"><span class="t"><i></i>EASTERN COIL</span><hr><b>E C S</b></a>
+    <div class="fg">
+      <div><h5>สินค้า</h5><ul><li><a href="#products">เหล็กแผ่นรีดเย็น</a></li><li><a href="#products">เหล็กชุบสังกะสี</a></li><li><a href="#products">เหล็กกัลวาแนล</a></li><li><a href="#products">เหล็กแผ่นเคลือบดีบุก</a></li><li><a href="#products">เหล็กแผ่นเคลือบโครเมียม</a></li></ul></div>
+      <div><h5>สังคมและสิ่งแวดล้อม</h5><ul><li><a href="#sustain">ความปลอดภัย</a></li><li><a href="#sustain">การจัดการสิ่งแวดล้อม</a></li><li><a href="#sustain">พลังงานสะอาด</a></li><li><a href="#news">กิจกรรมเพื่อชุมชน</a></li></ul></div>
+      <div><h5>BLOG</h5><ul><li><a href="#news">บทความ</a></li><li><a href="#news">ข่าวสารและกิจกรรม</a></li></ul></div>
+      <div><h5>บริษัท อีสเทิร์น คอยล์ สตีล จำกัด</h5><p>นิคมอุตสาหกรรม จ.ระยอง (ที่อยู่สมมติ)</p><ul><li><a href="#news">ร่วมงานกับเรา</a></li><li><a href="#inquiry">ติดต่อเรา</a></li></ul></div>
+    </div>
+    <div class="cp"><span>Privacy and Cookies Policy</span><span>© 2569 Eastern Coil Steel Co., Ltd. (ชื่อสมมติ) · เว็บไซต์ตัวอย่างโดยทีม SBL · ภาพจาก Pexels และวิดีโอจาก Mixkit</span></div>
+  </div>
+</footer>
+
+<script>
+const hd=document.getElementById('hd');const onS=()=>hd.classList.toggle('solid',scrollY>60);addEventListener('scroll',onS,{passive:true});onS();
+const dr=document.getElementById('dr');const tog=o=>{dr.classList.toggle('open',o);dr.setAttribute('aria-hidden',!o)};
+document.getElementById('mb').onclick=()=>tog(true);document.getElementById('dx').onclick=()=>tog(false);dr.onclick=e=>{if(e.target===dr||e.target.tagName==='A')tog(false)};
+const vd=document.getElementById('vd'),vp=document.getElementById('vp');
+vp.onclick=()=>{if(vd.paused){vd.play();vp.innerHTML='<svg viewBox="0 0 10 10" fill="currentColor"><path d="M2 1h2v8H2zM6 1h2v8H6z"/></svg>';vp.setAttribute('aria-label','หยุดวิดีโอ')}else{vd.pause();vp.innerHTML='<svg viewBox="0 0 10 10" fill="currentColor"><path d="M3 1.5 8 5 3 8.5z"/></svg>';vp.setAttribute('aria-label','เล่นวิดีโอ')}};
+// counters
+const cnt=el=>{const n=+el.dataset.n,t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/1400),e=1-Math.pow(1-k,3);el.textContent=Math.round(n*e).toLocaleString()+(k<1?'':'+');if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');const b=e.target.querySelector('[data-n]');if(b)cnt(b);io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+// product slider
+const pt=document.getElementById('pt');document.querySelectorAll('.pn button').forEach(b=>b.onclick=()=>pt.scrollBy({left:+b.dataset.d*314}));
+// form
+const qf=document.getElementById('qf');
+document.querySelectorAll('.pc').forEach(c=>c.addEventListener('click',()=>{qf.g.value=c.dataset.g}));
+qf.onsubmit=e=>{e.preventDefault();document.getElementById('lm').textContent=`คำขอใบเสนอราคาเหล็ก\nบริษัท: ${qf.c.value}\nผู้ติดต่อ: ${qf.n.value} · ${qf.p.value}\nเกรด: ${qf.g.value} · ${qf.t.value} × ${qf.w.value} มม.\nปริมาณ: ${qf.q.value} ตัน/เดือน\nตัวอย่าง: ${qf.s.value}\nการใช้งาน: ${qf.m.value}`;document.getElementById('ok').classList.add('show')};
+</script>
+</body>
+</html>

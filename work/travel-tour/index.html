@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>เพื่อนทาง Small Group Journeys · ทัวร์กรุ๊ปเล็ก ญี่ปุ่น เกาหลี และในประเทศ</title>
+<meta name="description" content="เพื่อนทาง ทัวร์กรุ๊ปเล็กไม่เกิน 12 คน ญี่ปุ่น เกาหลี และในประเทศ ไกด์ไทยดูแลตลอดทริป ไม่แวะร้านช้อปปิ้ง">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Serif+Thai:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#202020;--ink2:#4A4A4A;--muted:#717171;--cream:#FBF8F2;--beige:#EDE8DC;--sage:#EBF0E1;--sage2:#DFE6D2;
+  --line:#E4DED2;--mint:#CDEFDD;--pink:#F6DDE2;--green:#0F4D3A;--deal:#D3F2E3;--dealt:#0E6B4A;--warn:#C2410C;--ease:cubic-bezier(.22,.8,.24,1);
+  --serif:"Young Serif","Noto Serif Thai",Georgia,serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{font-family:"Plus Jakarta Sans","IBM Plex Sans Thai",sans-serif;color:var(--ink);background:#fff;font-size:16px;line-height:1.6;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img,video{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:-.01em}
+.wrap{max-width:1240px;margin:0 auto;padding:0 40px}
+.wrap-s{max-width:1100px;margin:0 auto;padding:0 40px}
+:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+.demo{position:relative;z-index:90;background:#202020;color:#cfcfcf;font-size:13px;text-align:center;height:32px;line-height:32px;padding:0 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.demo b{color:#fff;font-weight:600}
+
+/* top strip + nav */
+.util{background:#F4F4F2;font-size:12.5px;color:#444}
+.util .wrap{display:flex;justify-content:flex-end;gap:22px;height:30px;align-items:center;max-width:none;padding:0 32px}
+.util span{display:inline-flex;align-items:center;gap:6px}
+.util svg{width:13px;height:13px}
+header{position:sticky;top:0;z-index:80;background:#fff;transition:box-shadow .3s}
+header.sh{box-shadow:0 4px 18px rgba(0,0,0,.07)}
+.nav{display:flex;align-items:center;height:64px;padding:0 32px;gap:12px}
+.logo{display:flex;flex-direction:column;line-height:1;font-weight:800;letter-spacing:.2em;font-size:17px;margin-right:22px;flex-shrink:0}
+.logo small{font-size:9px;letter-spacing:.16em;font-weight:600;color:var(--muted);margin-top:4px}
+.menu{display:flex;align-items:center;font-size:14.5px;font-weight:600;height:100%}
+.menu>a,.menu>div>a{display:flex;align-items:center;gap:5px;padding:0 13px;height:64px;position:relative}
+.menu>a:first-child{border-right:1px solid #E6E6E6;padding-left:0;padding-right:16px;margin-right:4px}
+.menu svg{width:15px;height:15px}
+.menu .cv{width:8px;height:8px;opacity:.6}
+.menu>div{position:relative}
+.menu>div:hover .sub,.menu>div:focus-within .sub{opacity:1;visibility:visible;transform:none}
+.sub{position:absolute;top:58px;left:0;background:#fff;border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.12);padding:12px;min-width:250px;opacity:0;visibility:hidden;transform:translateY(-6px);transition:.25s var(--ease)}
+.sub a{display:flex;justify-content:space-between;gap:16px;padding:9px 12px;border-radius:8px;font-weight:500;font-size:14px}
+.sub a:hover{background:var(--cream)}
+.sub a span{color:var(--muted);font-size:12.5px}
+.new{font-size:9px;font-weight:800;background:#202020;color:#fff;border-radius:3px;padding:2px 4px;letter-spacing:.04em}
+.nav-r{margin-left:auto;display:flex;align-items:center;gap:10px}
+.pillsm{display:inline-flex;align-items:center;gap:6px;border:1px solid #DADADA;border-radius:99px;padding:6px 12px;font-size:12.5px;color:#555;background:#fff;white-space:nowrap}
+.pillsm svg{width:13px;height:13px}
+.srch{display:flex;align-items:center;gap:8px;border:1px solid #DADADA;border-radius:6px;padding:7px 12px;width:200px;font-size:13px;color:#888}
+.srch input{border:0;outline:0;width:100%;font-size:13px;background:none}
+.srch svg{width:14px;height:14px;flex-shrink:0}
+.ico{width:36px;height:36px;display:grid;place-items:center;position:relative}
+.ico svg{width:21px;height:21px}
+.ico i{position:absolute;top:3px;right:2px;min-width:16px;height:16px;border-radius:99px;background:var(--warn);color:#fff;font-size:10px;font-style:normal;font-weight:700;display:none;place-items:center;padding:0 4px}
+.ico i.on{display:grid}
+.burger{display:none}
+
+/* drawer menu */
+.dm{position:fixed;inset:0;z-index:95;background:rgba(0,0,0,.4);opacity:0;visibility:hidden;transition:.3s}
+.dm.open{opacity:1;visibility:visible}
+.dm aside{position:absolute;right:0;top:0;bottom:0;width:min(360px,88vw);background:#fff;padding:22px 24px;transform:translateX(100%);transition:transform .45s var(--ease);display:flex;flex-direction:column;gap:2px;overflow:auto}
+.dm.open aside{transform:none}
+.dm .x{align-self:flex-end;font-size:30px;line-height:1;margin-bottom:10px}
+.dm a{font-size:18px;font-weight:600;padding:13px 0;border-bottom:1px solid #eee;display:flex;justify-content:space-between}
+.dm a span{font-size:13px;color:var(--muted);font-weight:400}
+
+/* hero */
+.hero{position:relative;height:640px;color:#fff;overflow:hidden;background:#333}
+.hero video,.hero .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.68) 0%,rgba(0,0,0,.45) 38%,rgba(0,0,0,.1) 70%,rgba(0,0,0,0) 85%),linear-gradient(0deg,rgba(0,0,0,.35),transparent 35%)}
+.hin{position:relative;z-index:2;height:100%;max-width:none;padding:0 56px;display:flex;flex-direction:column;justify-content:center}
+.hero h1{font-size:clamp(44px,4.8vw,68px);line-height:1.08;max-width:640px;letter-spacing:-.02em;font-weight:600}
+.hero p{font-size:17px;margin:16px 0 26px;max-width:520px;opacity:.95}
+.hbtn{align-self:flex-start;background:#fff;color:var(--ink);border-radius:99px;padding:16px 40px;font-weight:700;font-size:16px;transition:transform .3s var(--ease),box-shadow .3s}
+.hbtn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.25)}
+.made{position:absolute;left:56px;bottom:34px;z-index:2;display:flex;align-items:center;gap:12px;font-size:14px}
+.made b{font-weight:800}
+.stack{display:flex}
+.stack span{width:34px;height:34px;border-radius:50%;border:2px solid #fff;margin-left:-10px;display:grid;place-items:center;font-size:12px;font-weight:700;color:#fff}
+.stack span:first-child{margin-left:0}
+.hero .rv{transition-duration:1.2s}
+
+/* trust strip */
+.trust{background:#fff;padding:26px 0 22px}
+.t4{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;align-items:center}
+.t4 div{display:flex;align-items:center;gap:14px;font-size:15px;font-weight:500}
+.t4 img{width:46px;height:46px;border-radius:50%;object-fit:cover;flex-shrink:0;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.rate{display:flex;justify-content:center;align-items:center;gap:10px;margin-top:22px;font-size:14px;flex-wrap:wrap}
+.stars{display:flex;gap:2px}
+.stars svg{width:20px;height:20px;background:var(--green);padding:3px;border-radius:2px;fill:#fff}
+.rate b{font-size:16px}
+.rate span{color:var(--muted);font-size:13px}
+
+/* trips */
+.trips{background:var(--cream);padding:30px 0 70px}
+.ttabs{display:flex;gap:10px;flex-wrap:wrap}
+.ttabs button{border:1px solid #CFCAC0;border-radius:60px;padding:10px 24px;font-size:15px;font-weight:500;background:transparent;transition:.25s}
+.ttabs button.on{border:2px solid var(--ink);padding:9px 23px}
+.ttabs button:hover{border-color:var(--ink)}
+.row{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:26px 0 6px;margin-right:-40px}
+.row::-webkit-scrollbar{display:none}
+.row.grid{display:grid;grid-template-columns:repeat(4,1fr);overflow:visible;margin-right:0;row-gap:30px}
+.tc{flex:0 0 260px;scroll-snap-align:start;cursor:pointer}
+.tc .im{position:relative;aspect-ratio:3/4.1;border-radius:8px;overflow:hidden;background:#ddd}
+.tc img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}
+.tc:hover img{transform:scale(1.05)}
+.tc .im::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.55),transparent 42%)}
+.tc .lead{position:absolute;left:14px;bottom:12px;z-index:2;color:#fff;font-size:13px;line-height:1.35}
+.tc .lead b{display:block;font-size:14px;font-weight:600}
+.seat{position:absolute;left:12px;top:12px;z-index:2;background:#fff;border-radius:99px;font-size:12px;font-weight:700;padding:5px 10px}
+.seat.low{background:var(--warn);color:#fff}
+.heart{position:absolute;right:10px;top:10px;z-index:2;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center}
+.heart svg{width:17px;height:17px}
+.heart.on svg{fill:var(--warn);stroke:var(--warn)}
+.tc h3{font-family:"Plus Jakarta Sans","IBM Plex Sans Thai",sans-serif;font-size:16.5px;font-weight:700;margin-top:12px;line-height:1.35;letter-spacing:-.01em}
+.tc .pr{font-size:14px;color:var(--ink2);margin-top:3px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.tc .pr b{color:var(--ink)}
+.dl{background:var(--deal);color:var(--dealt);font-size:11px;font-weight:800;padding:1px 5px;border-radius:3px}
+.tc s{color:#AAA;font-size:12.5px}
+.tc .nx{font-size:12.5px;color:var(--muted);margin-top:3px}
+.ctr{text-align:center;margin-top:28px}
+.btnd{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:#fff;border-radius:4px;padding:15px 30px;font-weight:600;font-size:15.5px;transition:background .3s}
+.btnd:hover{background:#000}
+.btno{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid #CFCFCF;background:#fff;border-radius:4px;padding:12px 18px;font-weight:600;font-size:14px}
+.btno:hover{border-color:var(--ink)}
+.btno svg{width:15px;height:15px}
+
+/* reviews */
+.revs{background:var(--cream);padding:40px 0 70px;overflow:hidden}
+.rh{display:flex;justify-content:space-between;align-items:flex-end;gap:20px}
+.kick{font-size:13px;font-weight:700;letter-spacing:.03em;color:#6F6A5F;text-transform:uppercase}
+.rh h2{font-size:clamp(30px,3vw,40px);line-height:1.2;margin-top:6px}
+.nb{display:flex;gap:10px}
+.nb button{width:38px;height:38px;border-radius:50%;border:1px solid var(--ink);display:grid;place-items:center}
+.nb svg{width:14px;height:14px}
+.rr{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:28px 0 8px;margin-right:-40px}
+.rr::-webkit-scrollbar{display:none}
+.rc{flex:0 0 300px;min-height:260px;scroll-snap-align:start;border-radius:6px;padding:26px 24px 22px;display:flex;flex-direction:column;box-shadow:0 2px 10px rgba(0,0,0,.04)}
+.rc .st{color:#E0522F;font-size:13px;letter-spacing:2px}
+.rc q{display:block;font-family:var(--serif);font-size:19px;line-height:1.5;margin:14px 0 18px;quotes:"“" "”"}
+.rc .who{margin-top:auto;display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700}
+.rc .who i{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:12px;color:#fff;letter-spacing:0}
+.rc .who span{color:#8a8a8a;font-weight:600}
+.c1{background:#fff}.c2{background:#202020;color:#fff}.c2 .who span{color:#aaa}.c3{background:var(--mint)}.c4{background:var(--pink)}.c5{background:#fff}
+.more{display:block;text-align:center;font-size:13px;font-weight:700;letter-spacing:.02em;text-decoration:underline;text-underline-offset:5px;margin-top:20px;text-transform:uppercase}
+
+/* stories */
+.stories{background:var(--cream);padding:30px 0 80px}
+.stories h2{text-align:center;font-size:clamp(30px,3vw,40px);margin-bottom:28px}
+.s3{display:grid;grid-template-columns:repeat(3,1fr);gap:0;max-width:1000px;margin:0 auto}
+.sc{background:#fff;border-bottom:2px solid var(--ink)}
+.sc+.sc{border-left:1px solid var(--line)}
+.sc .im{aspect-ratio:4/3.4;overflow:hidden}
+.sc img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.sc:hover img{transform:scale(1.04)}
+.sc .b{padding:0 24px 24px;position:relative}
+.av{width:58px;height:58px;border-radius:50%;border:3px solid #fff;display:grid;place-items:center;color:#fff;font-weight:700;font-size:20px;margin-top:-29px;position:relative;z-index:2;box-shadow:0 4px 12px rgba(0,0,0,.15)}
+.sc h3{font-family:"Plus Jakarta Sans","IBM Plex Sans Thai",sans-serif;font-size:15.5px;font-weight:700;line-height:1.5;margin:14px 0 6px;letter-spacing:.01em}
+.sc p{font-size:13px;color:var(--muted)}
+
+/* trip page */
+.trip{background:var(--sage);padding:40px 0 70px;scroll-margin-top:70px}
+.gal{display:grid;grid-template-columns:2fr 1fr .9fr;grid-template-rows:200px 190px;gap:12px}
+.gal figure{position:relative;overflow:hidden;border-radius:8px;background:#cfd6c4}
+.gal figure:first-child{grid-row:1/3}
+.gal figure:nth-child(2){grid-column:2/4}
+.gal img{width:100%;height:100%;object-fit:cover}
+.gal .all{position:absolute;right:12px;bottom:12px;background:#fff;border-radius:4px;font-size:13px;font-weight:600;padding:7px 12px}
+.tg{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:56px;margin-top:22px;align-items:start}
+.bc{font-size:12.5px;color:var(--muted)}
+.bc a:hover{text-decoration:underline}
+.trip h2{font-size:clamp(32px,3.2vw,42px);line-height:1.2;margin:8px 0 12px}
+.lv{display:flex;gap:22px;margin:4px 0 16px;flex-wrap:wrap}
+.lv div{display:flex;align-items:center;gap:8px;font-size:13px}
+.lv svg{width:18px;height:18px}
+.lv b{display:block;font-size:13px}
+.lv span{color:var(--muted);font-size:12px}
+.tdesc{font-size:15.5px;color:#333;max-width:640px}
+.box{background:#fff;border-radius:8px;padding:20px 22px;position:sticky;top:90px;box-shadow:0 2px 12px rgba(0,0,0,.05)}
+.box .p1{font-size:17px}
+.box .p1 b{font-size:19px}
+.box .ag{display:flex;gap:6px;margin:10px 0 14px;flex-wrap:wrap}
+.box .ag span{border:1px solid #ddd;border-radius:4px;font-size:11.5px;padding:2px 7px;color:#555}
+.box .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.box .two .btnd{justify-content:center;padding:13px 10px;font-size:14px}
+.box .sm{font-size:12px;color:var(--muted);text-align:center;margin-top:10px}
+.box .hot{font-size:12.5px;color:var(--warn);text-align:center;margin-top:8px;font-weight:600}
+.blk{margin-top:44px}
+.blk h3{font-family:"Plus Jakarta Sans","IBM Plex Sans Thai",sans-serif;font-size:21px;font-weight:700;margin-bottom:16px}
+.inc{display:grid;grid-template-columns:1fr 1fr;gap:12px 30px;font-size:14px;color:#333;max-width:720px}
+.inc div{display:flex;gap:10px;align-items:flex-start}
+.inc svg{width:20px;height:20px;flex-shrink:0;margin-top:1px}
+.why{display:grid;grid-template-columns:1fr 1fr;gap:12px 30px;font-size:14px;max-width:720px}
+.why div{display:flex;gap:10px;align-items:center}
+.why svg{width:20px;height:20px;flex-shrink:0}
+.days{max-width:700px}
+.day{padding:10px 0 34px}
+.day .dn{font-size:12px;font-weight:600;color:var(--muted)}
+.day h4{font-size:17px;font-weight:700;margin:2px 0 10px}
+.day .fl{display:flex;gap:6px;align-items:center;font-size:12.5px;color:var(--muted);margin-bottom:10px}
+.day .fl svg{width:15px;height:15px}
+.day ul{padding-left:20px;font-size:14.5px;color:#333}
+.day li{margin-bottom:10px}
+.day li b{color:var(--ink);font-weight:600}
+.day .ph{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px;max-width:470px}
+.day .ph img{width:100%;aspect-ratio:4/3.3;object-fit:cover;border-radius:8px}
+.day .ph img:only-child{grid-column:1/3;aspect-ratio:16/9}
+.dep{width:100%;border-collapse:collapse;background:#fff;border-radius:8px;overflow:hidden;font-size:14px}
+.dep th{text-align:left;font-size:12px;font-weight:600;color:var(--muted);padding:12px 16px;border-bottom:1px solid #eee;background:#FAFAF7}
+.dep td{padding:14px 16px;border-bottom:1px solid #f0f0f0;vertical-align:middle}
+.dep tr:last-child td{border-bottom:0}
+.dep .d b{display:block;font-weight:700}
+.dep .d span{font-size:12px;color:var(--muted)}
+.bar{width:90px;height:6px;border-radius:9px;background:#eee;overflow:hidden;margin-top:5px}
+.bar i{display:block;height:100%;background:var(--green)}
+.low .bar i{background:var(--warn)}
+.low .sl{color:var(--warn);font-weight:700}
+.full{opacity:.5}
+.dep .btnd{padding:9px 16px;font-size:13.5px;white-space:nowrap}
+.dep .btnd[disabled]{background:#bbb;cursor:not-allowed}
+.faq{max-width:760px}
+.fq{border-bottom:1px solid #D3DAC6}
+.fq button{width:100%;display:flex;align-items:center;gap:16px;padding:18px 0;text-align:left;font-size:15px;font-weight:500}
+.fq button i{width:32px;height:32px;border-radius:50%;border:1px solid var(--ink);display:grid;place-items:center;flex-shrink:0;transition:transform .3s}
+.fq button i svg{width:12px;height:12px}
+.fq.open button i{transform:rotate(45deg)}
+.fq div{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s var(--ease)}
+.fq.open div{grid-template-rows:1fr}
+.fq p{overflow:hidden;font-size:14.5px;color:#444;padding-left:48px}
+.fq.open p{padding-bottom:18px}
+
+/* booking form */
+.bkf{background:#fff;border-radius:10px;padding:30px;display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:860px;box-shadow:0 2px 14px rgba(0,0,0,.05)}
+.bkf .full2{grid-column:1/-1}
+.bkf label{display:grid;gap:6px;font-size:13px;font-weight:600;color:#444}
+.bkf input,.bkf select,.bkf textarea{border:1px solid #D6D6D6;border-radius:6px;padding:11px 12px;font-size:15px;background:#fff;width:100%}
+.bkf textarea{min-height:80px;resize:vertical}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg label{flex:1 1 220px;display:flex;align-items:center;gap:8px;border:1px solid #D6D6D6;border-radius:6px;padding:10px 14px;font-weight:500;cursor:pointer;color:var(--ink)}
+.seg label:has(input:checked){border:2px solid var(--ink);padding:9px 13px}
+.seg input{accent-color:var(--ink)}
+.est{grid-column:1/-1;background:var(--sage);border-radius:8px;padding:14px 16px;font-size:14px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.est b{font-size:17px}
+.bkf .btnd{justify-content:center}
+.bkf .nt{font-size:12.5px;color:var(--muted);align-self:center}
+.okb{display:none;grid-column:1/-1;border-top:1px solid #eee;padding-top:20px}
+.okb.show{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+.okb h4{font-size:22px;font-weight:700}
+.okb p{font-size:14px;color:#555;margin-top:6px}
+.chat{background:#8CABD9;border-radius:8px;padding:14px}
+.chat .top{display:flex;align-items:center;gap:8px;color:#fff;font-size:13px;font-weight:600;margin-bottom:10px}
+.chat .top i{width:28px;height:28px;border-radius:50%;background:#06C755;display:grid;place-items:center;font-style:normal;font-size:9px;font-weight:800}
+.bubble{background:#fff;border-radius:14px;border-top-left-radius:4px;padding:12px 14px;font-size:13.5px;line-height:1.6;white-space:pre-line}
+.chat small{display:block;color:#eef;font-size:10.5px;margin-top:4px}
+
+/* confidence + press */
+.conf{background:var(--beige);padding:44px 0 50px;text-align:center}
+.conf h2{font-size:32px}
+.cf3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:1000px;margin:22px auto 0;text-align:left}
+.cf3 div{border:1px solid #D6CFBF;border-radius:8px;padding:18px 20px;display:flex;gap:14px;background:rgba(255,255,255,.25)}
+.cf3 svg{width:22px;height:22px;flex-shrink:0;margin-top:2px}
+.cf3 b{display:block;font-size:14.5px}
+.cf3 span{font-size:13.5px;color:#4A4A4A;line-height:1.5}
+.press{background:var(--cream);padding:70px 0 74px;text-align:center}
+.press .qm{font-family:var(--serif);font-size:90px;line-height:.5;height:40px}
+.press h2{font-size:clamp(28px,3vw,40px);line-height:1.3;max-width:880px;margin:14px auto 20px}
+.press p{font-family:var(--serif);letter-spacing:.06em;font-size:15px;color:#555}
+.nl{background:linear-gradient(90deg,#FBF8F2,#F3F1EA);padding:64px 0}
+.nlg{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;max-width:900px;margin:0 auto}
+.nl h3{font-family:"Plus Jakarta Sans","IBM Plex Sans Thai",sans-serif;font-size:22px;font-weight:700}
+.nl .s{font-size:16px;color:#444;margin:8px 0 18px}
+.nl form{display:flex;gap:8px}
+.nl input{flex:1;border:1px solid #CFCFCF;padding:11px 12px;font-size:14px;background:#fff}
+.nl button{background:var(--green);color:#fff;font-weight:600;letter-spacing:.06em;padding:0 18px;font-size:14px}
+.nl ul{list-style:none;font-size:14px;color:#444;display:grid;gap:10px}
+.nl .ok{font-size:13px;color:var(--green);margin-top:8px;display:none}
+
+footer{background:#fff;padding:56px 0 40px}
+.fg{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:40px}
+footer h6{font-size:14px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;margin-bottom:18px}
+footer ul{list-style:none;font-size:14px;display:grid;gap:9px;color:#333}
+footer a:hover{text-decoration:underline}
+.lic{text-align:right}
+.badge{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;width:86px;height:86px;border-radius:50%;border:2px solid var(--ink);font-size:9px;font-weight:800;letter-spacing:.08em;line-height:1.3;text-align:center}
+.badge b{font-size:16px;letter-spacing:0}
+.lic p{font-size:12.5px;color:var(--muted);margin-top:12px;line-height:1.7}
+.soc{display:flex;gap:16px}
+.soc a{width:26px;height:26px;border-radius:50%;border:1.5px solid #555;display:grid;place-items:center;font-size:10px;font-weight:800;color:#555}
+.pay{display:flex;gap:8px;flex-wrap:wrap}
+.pay span{border:1px solid #DDD;border-radius:4px;font-size:12px;font-weight:600;padding:6px 10px;color:#444}
+.fb{border-top:1px solid #eee;margin-top:40px;padding-top:20px;font-size:12.5px;color:var(--muted);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+.chatbtn{position:fixed;right:22px;bottom:22px;z-index:70;width:52px;height:52px;border-radius:50%;background:#06C755;color:#fff;display:grid;place-items:center;box-shadow:0 8px 22px rgba(0,0,0,.2)}
+.chatbtn svg{width:26px;height:26px}
+
+.rv{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+.fade{animation:fd .6s var(--ease) both}
+@keyframes fd{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+@media (max-width:1200px){.srch{display:none}.menu>a,.menu>div>a{padding:0 9px}}
+@media (max-width:1020px){
+  .menu,.pillsm,.util{display:none}
+  .burger{display:grid}
+  .nav{padding:0 20px}
+  .t4{grid-template-columns:1fr 1fr;row-gap:18px}
+  .row.grid{grid-template-columns:repeat(2,1fr)}
+  .tg{grid-template-columns:1fr;gap:30px}
+  .box{position:static}
+  .s3{grid-template-columns:1fr 1fr}
+  .cf3{grid-template-columns:1fr}
+  .fg{grid-template-columns:1fr 1fr}
+  .lic{text-align:left;grid-column:1/-1}
+  .nlg{grid-template-columns:1fr;gap:24px}
+}
+@media (max-width:640px){
+  .wrap,.wrap-s{padding:0 16px}
+  html{scroll-padding-top:70px}
+  .demo{font-size:12px}
+  .hero{height:auto;min-height:620px}
+  .hin{padding:40px 20px 120px;justify-content:flex-start}
+  .hero::after{background:linear-gradient(180deg,rgba(0,0,0,.62),rgba(0,0,0,.4) 50%,rgba(0,0,0,.5))}
+  .hero h1{font-size:40px}
+  .hero p{font-size:16px}
+  .hbtn{padding:15px 34px}
+  .made{left:20px;bottom:24px;font-size:13px}
+  .t4 div{font-size:14px;gap:10px}
+  .t4 img{width:40px;height:40px}
+  .trips{padding:26px 0 56px}
+  .ttabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-16px}
+  .ttabs::-webkit-scrollbar{display:none}
+  .ttabs button{white-space:nowrap;padding:9px 18px}
+  .ttabs button.on{padding:8px 17px}
+  .row{margin-right:-16px}
+  .tc{flex-basis:72%}
+  .row.grid{grid-template-columns:1fr 1fr;gap:20px 12px}
+  .row.grid .tc h3{font-size:14.5px}
+  .rh{flex-direction:column;align-items:flex-start}
+  .nb{display:none}
+  .rr{margin-right:-16px}
+  .rc{flex-basis:80%}
+  .s3{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-right:-16px;scrollbar-width:none}
+  .s3::-webkit-scrollbar{display:none}
+  .sc{flex:0 0 82%;scroll-snap-align:start}
+  .gal{grid-template-columns:1fr 1fr;grid-template-rows:230px 120px}
+  .gal figure:first-child{grid-row:auto;grid-column:1/3}
+  .gal figure:nth-child(2){grid-column:auto}
+  .gal figure:nth-child(4){display:none}
+  .inc,.why{grid-template-columns:1fr}
+  .dep thead{display:none}
+  .dep,.dep tbody,.dep tr,.dep td{display:block;width:100%}
+  .dep tr{display:grid;grid-template-columns:1fr auto;padding:12px 14px;border-bottom:1px solid #eee;gap:4px 10px}
+  .dep td{padding:0;border:0}
+  .dep td.st{grid-column:1/2}
+  .dep td.ac{grid-row:1/3;grid-column:2;align-self:center}
+  .bkf{grid-template-columns:1fr;padding:20px}
+  .okb.show{grid-template-columns:1fr}
+  .fq p{padding-left:0}
+  .fg{grid-template-columns:1fr}
+  .press{padding:56px 0}
+  .chatbtn{width:46px;height:46px;right:14px;bottom:14px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="demo">เว็บไซต์ตัวอย่างโดย <b>ทีม SBL</b> · ข้อมูลสมมติ</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-9.2-9.4C1.7 7.4 3.8 4 7.2 4c2 0 3.4 1.1 4.8 2.9C13.4 5.1 14.8 4 16.8 4c3.4 0 5.5 3.4 4.4 6.6C19.5 15.4 12 20 12 20z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-l" viewBox="0 0 16 16"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="i-r" viewBox="0 0 16 16"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 12 12"><path d="M6 0v12M0 6h12" stroke="currentColor" stroke-width="1.3"/></symbol>
+  <symbol id="i-star" viewBox="0 0 20 20"><path d="m10 1.5 2.6 5.6 6 .7-4.5 4.1 1.2 6L10 14.9l-5.3 3 1.2-6L1.4 7.8l6-.7z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="m7.5 12.3 3 3 6-6.3" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="i-plane" viewBox="0 0 24 24"><path d="M2 16h20M4 13l4-1-2-6 2-.5 5 5.5 6-1.5a1.5 1.5 0 0 1 .8 2.9L5 16z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></symbol>
+  <symbol id="i-line" viewBox="0 0 24 24"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5s5.9-3.5 8-6c1.4-1.6 2-3.2 2-4.8C22 6.6 17.5 3 12 3z" fill="currentColor"/></symbol>
+</svg>
+
+<div class="util"><div class="wrap"><span>THB ฿</span><span>ใบอนุญาตนำเที่ยวเลขที่ xx/xxxxx</span><span><svg viewBox="0 0 24 24"><path d="M6 4h3l2 5-2 1a11 11 0 0 0 5 5l1-2 5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 4 6a2 2 0 0 1 2-2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>08x-xxx-xxxx</span><span>เข้าสู่ระบบ <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M4 21a8 8 0 0 1 16 0" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span></div></div>
+
+<header id="hd">
+  <div class="nav">
+    <a class="logo" href="#top" aria-label="เพื่อนทาง หน้าแรก">PHUEN<br>TANG<small>เพื่อนทาง</small></a>
+    <nav class="menu" aria-label="เมนูหลัก">
+      <a href="#trips" data-f="all"><svg><use href="#i-search"/></svg>ดูทริปทั้งหมด</a>
+      <div><a href="#trips" data-f="jp">ญี่ปุ่น <svg class="cv"><use href="#i-r"/></svg></a><div class="sub"><a href="#trip" data-t="kyoto">เกียวโต–โอซาก้า–นารา <span>7 วัน</span></a><a href="#trip" data-t="fuji">โตเกียว–ฟูจิ <span>6 วัน</span></a><a href="#trip" data-t="hokkaido">ฮอกไกโด หิมะ <span>6 วัน</span></a><a href="#trip" data-t="tohoku">โทโฮคุ ออนเซ็น <span>5 วัน</span></a></div></div>
+      <div><a href="#trips" data-f="kr">เกาหลี <svg class="cv"><use href="#i-r"/></svg></a><div class="sub"><a href="#trip" data-t="seoul">โซล ใบไม้เปลี่ยนสี <span>5 วัน</span></a><a href="#trip" data-t="busan">ปูซาน–เชจู <span>6 วัน</span></a></div></div>
+      <div><a href="#trips" data-f="th">ในประเทศ <svg class="cv"><use href="#i-r"/></svg></a><div class="sub"><a href="#trip" data-t="nan">น่าน เมืองเก่า <span>4 วัน</span></a><a href="#trip" data-t="krabi">กระบี่ ทะเลใน <span>4 วัน</span></a><a href="#trip" data-t="inthanon">ดอยอินทนนท์–แม่แจ่ม <span>3 วัน</span></a></div></div>
+      <a href="#trip">ทริปเดี่ยวเที่ยวได้ <span class="new">ใหม่</span></a>
+      <a href="#confidence">เกี่ยวกับเรา</a>
+      <a href="#book">ติดต่อเรา</a>
+    </nav>
+    <div class="nav-r">
+      <span class="pillsm"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M4 21a8 8 0 0 1 16 0" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>อายุ 25–60 ปี</span>
+      <label class="srch"><svg><use href="#i-search"/></svg><span class="sr">ค้นหาทริป</span><input id="q" placeholder="ค้นหา เช่น ใบไม้แดง" list="tripnames"></label>
+      <datalist id="tripnames"></datalist>
+      <a class="ico" href="#trips" aria-label="ทริปที่บันทึกไว้" id="favbtn"><svg><use href="#i-heart"/></svg><i id="favn">0</i></a>
+      <button class="ico burger" id="mb" aria-label="เปิดเมนู"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="1.7"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<div class="dm" id="dm"><aside>
+  <button class="x" id="mx" aria-label="ปิดเมนู">×</button>
+  <a href="#trips" data-f="all">ดูทริปทั้งหมด <span>9 ทริป</span></a>
+  <a href="#trips" data-f="jp">ทัวร์ญี่ปุ่น <span>4 ทริป</span></a>
+  <a href="#trips" data-f="kr">ทัวร์เกาหลี <span>2 ทริป</span></a>
+  <a href="#trips" data-f="th">ทัวร์ในประเทศ <span>3 ทริป</span></a>
+  <a href="#reviews">รีวิวลูกทริป</a>
+  <a href="#confidence">จองอย่างมั่นใจ</a>
+  <a href="#book">สอบถาม / จองที่นั่ง</a>
+  <p style="font-size:13px;color:#717171;margin-top:18px">LINE @phuentang · 08x-xxx-xxxx<br>ใบอนุญาตนำเที่ยวเลขที่ xx/xxxxx</p>
+</aside></div>
+
+<main id="top">
+  <section class="hero">
+    <img class="poster" src="img/hero.jpg" alt="">
+    <video autoplay muted loop playsinline poster="img/hero.jpg" aria-hidden="true"><source src="img/hero.mp4" type="video/mp4"></video><!-- pexels video 38781623 -->
+    <div class="hin">
+      <h1 class="rv">เที่ยวกลุ่มเล็ก<br>ไม่เกิน 12 คน</h1>
+      <p class="rv d1">ทัวร์ญี่ปุ่น เกาหลี และในประเทศ ไกด์ไทยดูแลตลอดทริป พักโรงแรมกลางเมือง และไม่แวะร้านช้อปปิ้งสักร้าน</p>
+      <a class="hbtn rv d2" href="#trips">ค้นหาทริปของคุณ</a>
+    </div>
+    <div class="made"><div class="stack"><span style="background:#C98B6B">น</span><span style="background:#6C8F7E">ก</span><span style="background:#8A7FB0">พ</span></div><span><b>4,812</b> คนเดินทางกับเราแล้ว</span></div>
+  </section>
+
+  <section class="trust">
+    <div class="wrap">
+      <div class="t4">
+        <div><img src="img/st-hanok.jpg" alt="" loading="lazy"><!-- pexels 20325768 -->กรุ๊ปละ 8–12 คนเท่านั้น</div>
+        <div><img src="img/th-north.jpg" alt="" loading="lazy"><!-- pexels 878464 -->ไกด์ไทยดูแลตั้งแต่สนามบิน</div>
+        <div><img src="img/it-ryokan.jpg" alt="" loading="lazy"><!-- pexels 37067835 -->โรงแรม 4 ดาวและเรียวกัง</div>
+        <div><img src="img/it-kaiseki.jpg" alt="" loading="lazy"><!-- pexels 20802565 -->ไม่แวะร้านช้อปปิ้ง ไม่บังคับทิป</div>
+      </div>
+      <div class="rate"><span class="stars" aria-label="5 ดาว"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span><b>4.9 จาก 5</b><span>จากรีวิวลูกทริปจริง 1,240 รายการ</span></div>
+    </div>
+  </section>
+
+  <section class="trips" id="trips">
+    <div class="wrap">
+      <div class="ttabs" role="tablist" id="ttabs">
+        <button class="on" data-f="all">ทริปยอดนิยม</button>
+        <button data-f="jp">ญี่ปุ่น</button>
+        <button data-f="kr">เกาหลี</button>
+        <button data-f="th">ในประเทศ</button>
+        <button data-f="soon">ออกเดินทางเร็วๆ นี้</button>
+      </div>
+      <div class="row" id="row"></div>
+      <div class="ctr"><button class="btnd" id="allbtn">ดูทริปทั้งหมด</button></div>
+    </div>
+  </section>
+
+  <section class="revs" id="reviews">
+    <div class="wrap-s">
+      <div class="rh rv"><div><p class="kick">4.9 / 5 · 1,240 รีวิวจากลูกทริป</p><h2>ลูกทริปเล่าให้ฟัง</h2></div>
+        <div class="nb"><button data-s="rr" data-d="-1" aria-label="ก่อนหน้า"><svg><use href="#i-l"/></svg></button><button data-s="rr" data-d="1" aria-label="ถัดไป"><svg><use href="#i-r"/></svg></button></div></div>
+      <div class="rr" id="rr">
+        <article class="rc c1"><span class="st">★★★★★</span><q>ไปคนเดียวครั้งแรก กลัวจะเหงา สุดท้ายได้เพื่อนกลับมาห้าคน ยังนัดกินข้าวกันทุกเดือน</q><p class="who"><i style="background:#C98B6B">น</i>คุณนุ่น <span>· เกียวโต ต.ค. 69</span></p></article>
+        <article class="rc c2"><span class="st">★★★★★</span><q>ไกด์จองร้านราเมนเล็กๆ ที่คนท้องถิ่นต่อคิวให้ล่วงหน้า ไม่ต้องยืนรอเลย รายละเอียดแบบนี้แหละที่ประทับใจ</q><p class="who"><i style="background:#6C8F7E">ก</i>คุณกอล์ฟ <span>· โตเกียว–ฟูจิ</span></p></article>
+        <article class="rc c3"><span class="st">★★★★★</span><q>พาแม่อายุ 62 ไปด้วย เดินไม่ไหวช่วงไหนไกด์เรียกแท็กซี่ให้ทันที กรุ๊ปเล็กดีกว่าที่คิดมาก</q><p class="who"><i style="background:#2F7A5B">พ</i>คุณพิม <span>· ฮอกไกโด</span></p></article>
+        <article class="rc c4"><span class="st">★★★★★</span><q>ทริปน่านคือดีที่สุดในประเทศที่เคยไป ได้นอนโฮมสเตย์ในนาข้าว ตื่นมาเห็นหมอกทั้งหุบ</q><p class="who"><i style="background:#B5727B">ต</i>คุณต่าย <span>· น่าน พ.ย. 69</span></p></article>
+        <article class="rc c5"><span class="st">★★★★★</span><q>ราคารวมเกือบทุกอย่างจริง จ่ายเพิ่มแค่ค่าขนมกับของฝาก ไม่มีบังคับซื้อหรือทิปแอบแฝง</q><p class="who"><i style="background:#6C7FA0">บ</i>คุณบอส <span>· ปูซาน–เชจู</span></p></article>
+      </div>
+      <a class="more" href="#reviews">อ่านรีวิวทั้งหมด</a>
+    </div>
+  </section>
+
+  <section class="stories">
+    <div class="wrap-s">
+      <h2 class="rv">เรื่องเล่าจากทริป</h2>
+      <div class="s3">
+        <a class="sc rv" href="#trip" data-t="seoul"><div class="im"><img src="img/st-hanok.jpg" alt="ซอยบ้านฮันอกในโซลที่มีนักท่องเที่ยวเดินอยู่" loading="lazy"><!-- pexels 20325768 --></div><div class="b"><span class="av" style="background:#8A7FB0">ม</span><h3>เที่ยวโซลวัย 50 กับเพื่อนใหม่ 9 คน ที่ไม่เคยรู้จักกันมาก่อน</h3><p>คุณมาลี · อ่าน 4 นาที</p></div></a>
+        <a class="sc rv d1" href="#trip" data-t="kyoto"><div class="im"><img src="img/jp-kyoto-night.jpg" alt="วัดในเกียวโตกับใบไม้แดงยามค่ำคืน" loading="lazy"><!-- pexels 34834812 --></div><div class="b"><span class="av" style="background:#C98B6B">อ</span><h3>คืนใบไม้แดงที่เกียวโต และเหตุผลที่เราเลือกเที่ยวกลุ่มเล็ก</h3><p>คุณอ้อม · อ่าน 6 นาที</p></div></a>
+        <a class="sc rv d2" href="#trip" data-t="inthanon"><div class="im"><img src="img/th-waterfall.jpg" alt="น้ำตกสูงท่ามกลางป่าเขียว" loading="lazy"><!-- pexels 28902000 --></div><div class="b"><span class="av" style="background:#2F7A5B">ภ</span><h3>สามวันบนดอย ไม่มีสัญญาณมือถือ แต่มีเรื่องคุยไม่หมด</h3><p>คุณภูมิ · อ่าน 5 นาที</p></div></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRIP PAGE -->
+  <section class="trip" id="trip" aria-live="polite">
+    <div class="wrap" id="tripwrap"></div>
+  </section>
+
+  <section class="conf" id="confidence">
+    <div class="wrap">
+      <h2 class="rv">จองอย่างมั่นใจ</h2>
+      <div class="cf3">
+        <div class="rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg><p><b>มัดจำเพียง ฿10,000</b><span>จองที่นั่งได้ทันที ชำระส่วนที่เหลือก่อนเดินทาง 30 วัน</span></p></div>
+        <div class="rv d1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 14h2M14 14h2M8 17h2"/></svg><p><b>ผ่อน 0% นาน 3 เดือน</b><span>ผ่านบัตรเครดิตที่ร่วมรายการ หรือแบ่งโอน 3 งวด ไม่มีค่าธรรมเนียม</span></p></div>
+        <div class="rv d2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 3 3 5-6"/></svg><p><b>กรุ๊ปไม่ออก คืนเงินเต็ม</b><span>ถ้าผู้เดินทางไม่ถึง 6 คน เราแจ้งล่วงหน้า 21 วันและคืนเงินทั้งหมด</span></p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="press">
+    <div class="wrap">
+      <div class="qm rv">“</div>
+      <h2 class="rv">ทัวร์กรุ๊ปเล็กที่ใส่ใจรายละเอียดที่สุด ตั้งแต่ร้านอาหารจนถึงเวลาพักระหว่างวัน</h2>
+      <p class="rv">นิตยสารเที่ยวไกล · ฉบับพฤศจิกายน 2569</p>
+    </div>
+  </section>
+
+  <section class="nl">
+    <div class="nlg wrap">
+      <div><h3>รับข่าวทริปใหม่ก่อนใคร</h3><p class="s">ทริปใหม่เปิดจองให้สมาชิกก่อน 48 ชั่วโมง</p>
+        <form id="nlf"><input type="email" required placeholder="อีเมลของคุณ" aria-label="อีเมล"><button type="submit">สมัคร</button></form><p class="ok" id="nlok">สมัครแล้ว (ตัวอย่าง) ขอบคุณครับ</p></div>
+      <ul><li>รู้ก่อนเมื่อมีที่นั่งว่างจากการยกเลิก</li><li>ส่วนลดศิษย์เก่า ฿2,000 ทุกทริปถัดไป</li><li>ทริปพิเศษเฉพาะสมาชิก ปีละ 2 ครั้ง</li><li>เรื่องเล่าและเคล็ดลับจากไกด์ของเรา</li></ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fg">
+      <div><h6>เกี่ยวกับเรา</h6><ul><li><a href="#confidence">เรื่องราวของเพื่อนทาง</a></li><li><a href="#book">ติดต่อเรา</a></li><li><a href="#trip">ทีมไกด์ของเรา</a></li><li><a href="#trips">ทริปส่วนตัวสำหรับครอบครัว</a></li><li><a href="#book">ร่วมงานกับเรา</a></li></ul>
+        <h6 style="margin-top:34px">โซเชียลมีเดีย</h6><div class="soc"><a href="#top" aria-label="Facebook">f</a><a href="#top" aria-label="Instagram">ig</a><a href="#top" aria-label="TikTok">tt</a><a href="#top" aria-label="YouTube">yt</a><a href="#top" aria-label="LINE">L</a></div></div>
+      <div><h6>นโยบาย</h6><ul><li><a href="#faq">คำถามที่พบบ่อย</a></li><li><a href="#book">เงื่อนไขการจองและยกเลิก</a></li><li><a href="#confidence">ประกันการเดินทาง</a></li><li><a href="#book">นโยบายความเป็นส่วนตัว</a></li></ul>
+        <h6 style="margin-top:34px">ช่องทางชำระเงิน</h6><div class="pay"><span>โอนผ่านธนาคาร</span><span>พร้อมเพย์</span><span>บัตรเครดิต</span><span>ผ่อน 0% 3 เดือน</span></div></div>
+      <div class="lic"><h6>จองอย่างมั่นใจ</h6><span class="badge">TAT<b>xx/xxxxx</b>LICENSED</span>
+        <p>บริษัท เพื่อนทาง ทราเวล จำกัด (ชื่อสมมติ)<br>ใบอนุญาตนำเที่ยวเลขที่ xx/xxxxx<br>LINE @phuentang · โทร 08x-xxx-xxxx<br>เปิดทุกวัน 09:00–20:00 น.</p></div>
+    </div>
+    <div class="fb"><span>© 2569 เพื่อนทาง Small Group Journeys (ชื่อสมมติ)</span><span>เว็บไซต์ตัวอย่างโดยทีม SBL</span></div>
+  </div>
+</footer>
+
+<a class="chatbtn" href="#book" aria-label="ทัก LINE"><svg><use href="#i-line"/></svg></a>
+
+<script>
+/* ----- ข้อมูลทริป (แก้ไขได้ที่นี่) ----- */
+const T={
+kyoto:{r:'jp',name:'เกียวโต–โอซาก้า–นารา ใบไม้แดง',short:'คันไซ ใบไม้แดง',days:7,nights:5,price:59900,was:66500,lead:'ไกด์ปอนด์',leadRole:'หัวหน้าทริป · ญี่ปุ่น 11 ปี',img:'jp-kyoto',id:33229939,level:['เดินปานกลาง','วันละ 8–12 กม.'],region:'ญี่ปุ่น',area:'คันไซ',
+ desc:'7 วันในคันไซช่วงใบไม้เปลี่ยนสี เดินเลียบวัดเก่าในเกียวโต ให้อาหารกวางที่นารา นอนเรียวกังมีออนเซ็น 1 คืน และกินข้าวในร้านที่ไกด์ของเราไปเองทุกปี กรุ๊ปละไม่เกิน 12 คน เดินทางด้วยรถไฟและรถตู้ส่วนตัว',
+ gal:[['jp-kyoto','เจดีย์สามชั้นกับใบเมเปิลสีแดงที่เกียวโต',33229939],['it-inari2','อุโมงค์เสาโทริอิสีแดง',29537651],['it-nara','กวางที่สวนนาราใต้ต้นเมเปิล',6249440],['it-yasaka','เจดีย์ยาซากะยามพระอาทิตย์ตก',36664015]],
+ deps:[['2027-01-14','2027-01-20',59900,2,12],['2027-02-11','2027-02-17',62900,5,12],['2027-03-25','2027-03-31',69900,0,12],['2027-11-11','2027-11-17',72900,9,12],['2027-11-25','2027-12-01',72900,11,12]],
+ it:[
+  ['บินสู่คันไซ ค่ำแรกที่โอซาก้า','บินสุวรรณภูมิ → คันไซ (KIX) · ถึง 15:30 น.',['<b>ไกด์ปอนด์รอรับที่สนามบิน</b> พาขึ้นรถไฟด่วนเข้าโอซาก้า เช็คอินโรงแรมย่านนัมบะ','<b>มื้อค่ำต้อนรับที่ร้านคุชิคัตสึ</b> ร้านเล็ก 14 ที่นั่งที่เราจองทั้งร้าน ทำความรู้จักกันก่อนเริ่มทริป'],[['it-osaka','ปราสาทโอซาก้าท่ามกลางต้นไม้',31135433]]],
+  ['ปราสาทโอซาก้า และกวางแห่งนารา','',['<b>เดินเล่นสวนรอบปราสาทโอซาก้าตอนเช้า</b> ก่อนนักท่องเที่ยวกรุ๊ปใหญ่มาถึง','นั่งรถไฟ 40 นาทีไปนารา <b>ให้อาหารกวางและชมพระใหญ่วัดโทไดจิ</b> ช่วงบ่ายเข้าเกียวโต'],[['it-nara','กวางกินหญ้าใต้ต้นเมเปิลที่นารา',6249440]]],
+  ['ฟูชิมิอินาริ และค่ำคืนในกิอง','',['<b>ออกเดิน 07:00 น. ที่ฟูชิมิอินาริ</b> ขึ้นเขาลอดเสาโทริอินับพันต้นตอนคนยังน้อย','บ่ายว่างให้เลือกเอง ตอนค่ำ <b>เดินชมย่านกิองกับไกด์</b> และกินอาหารเกียวโตแบบโอบันไซ'],[['it-inari','ประตูโทริอิสีแดงในศาลเจ้าฟูชิมิอินาริ',30356345],['it-gion','ถนนย่านกิองยามค่ำ',27979598]]],
+  ['อาราชิยามะ และป่าไผ่','',['<b>เดินป่าไผ่อาราชิยามะ</b> ต่อด้วยวัดเทนริวจิและสะพานโทเกตสึ','นั่งรถไฟสายชมวิวเลียบหุบเขาโฮซุ <b>ช่วงใบไม้แดงสวยที่สุดของทริป</b>'],[['it-bamboo','ทางเดินในป่าไผ่อาราชิยามะ',32324289]]],
+  ['คิโยมิสุ และย่านเมืองเก่าฮิงาชิยามะ','',['<b>ขึ้นวัดคิโยมิสุตอนเปิดประตู</b> แล้วเดินลงทางซันเนนซากะ','ช่วงเย็น <b>ชมเจดีย์ยาซากะตอนพระอาทิตย์ตก</b> มุมที่ไกด์ของเราชอบที่สุดในเกียวโต'],[['jp-kyoto','เจดีย์และใบไม้แดงที่วัดคิโยมิสุ',33229939],['it-yasaka','เจดีย์ยาซากะยามเย็น',36664015]]],
+  ['เรียวกังและออนเซ็น','',['เดินทางสู่เมืองออนเซ็นนอกเกียวโต <b>พักเรียวกังห้องเสื่อทาทามิ 1 คืน</b>','<b>มื้อค่ำไคเซกิ 9 คอร์ส</b> และแช่ออนเซ็นได้ตลอดคืน'],[['it-ryokan','ห้องทานอาหารแบบเสื่อทาทามิ',37067835],['it-kaiseki','ชุดอาหารไคเซกิบนถาดไม้',20802565]]],
+  ['บอกลาคันไซ','บินคันไซ (KIX) → สุวรรณภูมิ · ถึง 21:40 น.',['อาหารเช้าที่เรียวกัง <b>รถตู้ส่วนตัวส่งสนามบินคันไซ</b>','แวะซื้อของฝากที่สนามบินก่อนขึ้นเครื่อง'],[]]
+ ]},
+fuji:{r:'jp',name:'โตเกียว–ฟูจิ–คาวากุจิโกะ',short:'โตเกียว–ฟูจิ',days:6,nights:4,price:46900,was:0,lead:'ไกด์มายด์',leadRole:'หัวหน้าทริป · ญี่ปุ่น 7 ปี',img:'jp-fuji',id:30227319,level:['เดินน้อย','วันละ 5–8 กม.'],region:'ญี่ปุ่น',area:'คันโต',
+ desc:'สองคืนในโตเกียว สองคืนริมทะเลสาบคาวากุจิโกะในห้องที่มองเห็นภูเขาไฟฟูจิ เหมาะกับคนที่ไปญี่ปุ่นครั้งแรกและอยากเที่ยวสบายๆ ไม่รีบ',
+ gal:[['jp-fuji','ภูเขาไฟฟูจิกับเมฆสีชมพู',30227319],['jp-fuji2','ภูเขาไฟฟูจิมองจากริมทะเลสาบ',17588260],['jp-kyoto-night','วัดและใบไม้แดงยามค่ำ',34834812],['it-kaiseki','ชุดอาหารญี่ปุ่น',20802565]],
+ deps:[['2027-01-21','2027-01-26',46900,5,12],['2027-02-18','2027-02-23',46900,6,12],['2027-04-01','2027-04-06',54900,10,12]],
+ it:[['ถึงโตเกียว','บินสุวรรณภูมิ → ฮาเนดะ (HND)',['ไกด์รับที่สนามบิน <b>เช็คอินโรงแรมย่านอาซากุสะ</b>','มื้อค่ำร้านยากิโทริใต้รางรถไฟ'],[]],['โตเกียวแบบคนท้องถิ่น','',['ตลาดปลาสึกิจิช่วงเช้า <b>เดินย่านยานากะ</b> ที่ยังมีบรรยากาศโตเกียวเก่า','ค่ำว่างให้เลือกเอง'],[]],['สู่คาวากุจิโกะ','',['รถไฟด่วนสู่ทะเลสาบ <b>เช็คอินห้องวิวฟูจิ</b>','ล่องเรือชมทะเลสาบตอนเย็น'],[['jp-fuji2','ฟูจิมองจากทะเลสาบ',17588260]]],['รอบภูเขาไฟฟูจิ','',['<b>จุดชมวิวเจดีย์ชูเรโตะ</b> ตอนเช้าตรู่','หมู่บ้านโอชิโนะฮักไกและมื้อค่ำโฮโตะ'],[['jp-fuji','ภูเขาไฟฟูจิยามเย็น',30227319]]],['กลับโตเกียว','',['ช้อปปิ้งอิสระย่านชิบุยะ','มื้อค่ำอำลาร้านซูชิ'],[]],['เดินทางกลับ','บินฮาเนดะ (HND) → สุวรรณภูมิ',['รถส่งสนามบิน'],[]]]},
+hokkaido:{r:'jp',name:'ฮอกไกโด หิมะและหมู่บ้านในหุบเขา',short:'ฮอกไกโด หิมะ',days:6,nights:4,price:54900,was:59900,lead:'ไกด์เจ',leadRole:'หัวหน้าทริป · ฮอกไกโด 6 ปี',img:'jp-hokkaido',id:31944781,level:['เดินปานกลาง','อากาศ -5 ถึง 2°C'],region:'ญี่ปุ่น',area:'ฮอกไกโด',
+ desc:'ทริปหิมะกรุ๊ปเล็ก ซัปโปโร โอตารุ และหมู่บ้านบนเขา พร้อมเสื้อกันหนาวให้ยืมฟรีทุกคน และรองเท้ากันลื่นในวันที่ต้องเดินบนหิมะ',
+ gal:[['jp-hokkaido','หมู่บ้านในหุบเขาที่ปกคลุมด้วยหิมะ',31944781],['jp-tohoku','บ้านไม้ญี่ปุ่นริมลำธารท่ามกลางหิมะ',17248880],['it-ryokan','ห้องทาทามิ',37067835],['it-kaiseki','อาหารญี่ปุ่น',20802565]],
+ deps:[['2027-01-08','2027-01-13',54900,8,12],['2027-02-05','2027-02-10',54900,0,12],['2027-02-19','2027-02-24',57900,7,12]],
+ it:[['ถึงซัปโปโร','บินสุวรรณภูมิ → ชิโตเสะ (CTS)',['รับที่สนามบิน แจกเสื้อกันหนาว','มื้อค่ำเจงกิสข่าน'],[]],['โอตารุ','',['คลองโอตารุและโกดังเก่า','ค่ำกินซูชิร้านดังของเมือง'],[]],['หมู่บ้านในหุบเขา','',['<b>นั่งรถไฟท้องถิ่นเข้าหุบเขา</b>','พักเรียวกัง แช่ออนเซ็นกลางหิมะ'],[['jp-hokkaido','หมู่บ้านในหิมะ',31944781]]],['ลานหิมะ','',['เล่นสโนว์โมบิลและสโนว์ทิวบ์','บ่ายพักผ่อน'],[]],['กลับซัปโปโร','',['ตลาดนิโจ','ช้อปปิ้งอิสระ'],[]],['เดินทางกลับ','บินชิโตเสะ (CTS) → สุวรรณภูมิ',['ส่งสนามบิน'],[]]]},
+tohoku:{r:'jp',name:'โทโฮคุ ออนเซ็นหิมะ เมืองไม้เก่า',short:'โทโฮคุ ออนเซ็น',days:5,nights:3,price:49900,was:0,lead:'ไกด์ปอนด์',leadRole:'หัวหน้าทริป · ญี่ปุ่น 11 ปี',img:'jp-tohoku',id:17248880,level:['เดินน้อย','เหมาะกับผู้สูงวัย'],region:'ญี่ปุ่น',area:'โทโฮคุ',
+ desc:'ทริปช้าๆ ไปเมืองออนเซ็นในหุบเขาที่ไฟเปิดตอนกลางคืนท่ามกลางหิมะ นอนเรียวกังทั้ง 3 คืน เหมาะกับคนที่อยากพักจริงๆ',
+ gal:[['jp-tohoku','เมืองออนเซ็นริมลำธารท่ามกลางหิมะ',17248880],['jp-hokkaido','หุบเขาหิมะ',31944781],['it-ryokan','ห้องเสื่อทาทามิ',37067835],['it-kaiseki','อาหารไคเซกิ',20802565]],
+ deps:[['2027-01-28','2027-02-01',49900,4,10],['2027-02-25','2027-03-01',49900,8,10]],
+ it:[['ถึงเซ็นได','บินสุวรรณภูมิ → ฮาเนดะ ต่อชินคันเซ็น',['เช็คอินเรียวกังคืนแรก'],[]],['เมืองออนเซ็นในหุบเขา','',['<b>ชมไฟเมืองออนเซ็นยามค่ำ</b>','แช่ออนเซ็นส่วนตัว'],[['jp-tohoku','เมืองออนเซ็นยามค่ำ',17248880]]],['หมู่บ้านไม้เก่า','',['เดินเล่นถนนเมืองเก่า','ทำขนมโมจิกับชาวบ้าน'],[]],['พักผ่อน','',['วันว่างเต็มวันที่เรียวกัง'],[]],['เดินทางกลับ','บินฮาเนดะ → สุวรรณภูมิ',['ชินคันเซ็นกลับโตเกียว ส่งสนามบิน'],[]]]},
+seoul:{r:'kr',name:'โซล ใบไม้เปลี่ยนสีและบ้านฮันอก',short:'โซล ใบไม้เปลี่ยนสี',days:5,nights:3,price:32900,was:35900,lead:'ไกด์ยูนิ',leadRole:'หัวหน้าทริป · เกาหลี 8 ปี',img:'kr-seoul',id:6178648,level:['เดินปานกลาง','วันละ 7–10 กม.'],region:'เกาหลี',area:'โซล',
+ desc:'พระราชวังเคียงบกกุงในชุดฮันบก หมู่บ้านบุกชอน ตลาดกวางจัง และเดินป่าเขาบุกฮันซานช่วงใบไม้เปลี่ยนสี พักโรงแรมย่านอินซาดง',
+ gal:[['kr-seoul','ประตูพระราชวังเคียงบกกุงกับภูเขาด้านหลัง',6178648],['st-hanok','ซอยบ้านฮันอก',20325768],['kr-busan','หมู่บ้านสีสันบนเนินเขา',33097935],['kr-jeju','ชายฝั่งหินภูเขาไฟ',34350262]],
+ deps:[['2027-03-04','2027-03-08',32900,6,12],['2027-04-08','2027-04-12',35900,7,12],['2027-10-21','2027-10-25',36900,12,12]],
+ it:[['ถึงโซล','บินสุวรรณภูมิ → อินชอน (ICN)',['รับที่สนามบิน เช็คอินอินซาดง','มื้อค่ำหมูย่างร้านท้องถิ่น'],[]],['พระราชวังและบุกชอน','',['<b>ใส่ฮันบกเข้าพระราชวังเคียงบกกุง</b>','เดินหมู่บ้านบุกชอนฮันอก'],[['kr-seoul','พระราชวังเคียงบกกุง',6178648],['st-hanok','ซอยบ้านฮันอก',20325768]]],['เขาบุกฮันซาน','',['เดินป่าระดับง่าย 3 ชั่วโมง','ตลาดกวางจังตอนเย็น'],[]],['วันอิสระ','',['ช้อปปิ้งเมียงดงหรือคาเฟ่ซองซู'],[]],['เดินทางกลับ','บินอินชอน → สุวรรณภูมิ',['ส่งสนามบิน'],[]]]},
+busan:{r:'kr',name:'ปูซาน–เชจู ทะเลและหมู่บ้านสีสัน',short:'ปูซาน–เชจู',days:6,nights:4,price:38900,was:0,lead:'ไกด์ยูนิ',leadRole:'หัวหน้าทริป · เกาหลี 8 ปี',img:'kr-busan',id:33097935,level:['เดินปานกลาง','ขึ้นลงเนินบ้าง'],region:'เกาหลี',area:'ปูซาน · เชจู',
+ desc:'หมู่บ้านคัมชอนบนเนินเขา ตลาดปลาจากัลชี แล้วบินต่อเกาะเชจูเดินเลียบชายฝั่งหินภูเขาไฟ',
+ gal:[['kr-busan','หมู่บ้านสีสันบนเนินเขาที่ปูซาน',33097935],['kr-jeju','ชายฝั่งหินภูเขาไฟบนเกาะเชจู',34350262],['st-hanok','ซอยบ้านฮันอก',20325768],['kr-seoul','พระราชวัง',6178648]],
+ deps:[['2027-03-18','2027-03-23',38900,6,12],['2027-05-06','2027-05-11',38900,11,12]],
+ it:[['ถึงปูซาน','บินสุวรรณภูมิ → ปูซาน (PUS)',['เช็คอินริมหาดแฮอุนแด'],[]],['คัมชอนและจากัลชี','',['<b>หมู่บ้านคัมชอน</b>','มื้อกลางวันที่ตลาดปลา'],[['kr-busan','หมู่บ้านคัมชอน',33097935]]],['บินสู่เชจู','',['บินภายในประเทศ 1 ชั่วโมง','ชายหาดฮยอปแจ'],[]],['ชายฝั่งเชจู','',['<b>เดินเส้นทางโอลเล</b> เลียบหน้าผาหิน'],[['kr-jeju','ชายฝั่งเชจู',34350262]]],['ซองซานอิลชุลบง','',['ขึ้นปากปล่องภูเขาไฟตอนเช้า'],[]],['เดินทางกลับ','บินเชจู → สุวรรณภูมิ',['ส่งสนามบิน'],[]]]},
+nan:{r:'th',name:'น่าน เมืองเก่า นาข้าว และโฮมสเตย์',short:'น่าน เมืองเก่า',days:4,nights:3,price:12900,was:0,lead:'ไกด์ต้น',leadRole:'หัวหน้าทริป · คนน่าน',img:'th-nan',id:730424,level:['เดินน้อย','ปั่นจักรยานได้'],region:'ในประเทศ',area:'น่าน',
+ desc:'ปั่นจักรยานรอบเมืองเก่า กินข้าวกับชาวบ้าน และนอนโฮมสเตย์กลางนาที่บ่อเกลือ เดินทางด้วยรถตู้ VIP 9 ที่นั่ง',
+ gal:[['th-nan','ทุ่งนาและภูเขาในจังหวัดน่าน',730424],['th-north','นักเดินป่าบนสันเขาเหนือทะเลหมอก',878464],['th-waterfall','น้ำตกกลางป่า',28902000],['th-krabi','เรือหางยาว',32076924]],
+ deps:[['2027-01-15','2027-01-18',12900,7,10],['2027-02-12','2027-02-15',12900,9,10],['2027-11-04','2027-11-07',13900,10,10]],
+ it:[['บินสู่น่าน','บินดอนเมือง → น่าน (NNT)',['ปั่นจักรยานรอบเมืองเก่า วัดภูมินทร์'],[]],['บ่อเกลือ','',['<b>ขับรถขึ้นดอยภูคา</b>','นอนโฮมสเตย์กลางนา'],[['th-nan','นาข้าวน่าน',730424]]],['ชีวิตชาวบ้าน','',['ทำเกลือภูเขากับชาวบ้าน','ค่ำกินข้าวเย็นรอบกองไฟ'],[]],['เดินทางกลับ','บินน่าน → ดอนเมือง',['ตลาดเช้าก่อนส่งสนามบิน'],[]]]},
+krabi:{r:'th',name:'กระบี่ พายเรือคายัคทะเลใน',short:'กระบี่ ทะเลใน',days:4,nights:3,price:14900,was:16900,lead:'ไกด์บีม',leadRole:'หัวหน้าทริป · กระบี่ 9 ปี',img:'th-krabi',id:32076924,level:['พายเรือ','ว่ายน้ำเป็นจะสนุกกว่า'],region:'ในประเทศ',area:'กระบี่',
+ desc:'เรือหางยาวเช่าเหมาลำ ออกก่อนเรือทัวร์ใหญ่ พายคายัคในป่าโกงกาง และนอนรีสอร์ตริมหาดไร่เลย์',
+ gal:[['th-krabi','เรือหางยาวจอดบนหาดกับเกาะหินปูน',32076924],['th-waterfall','น้ำตก',28902000],['th-nan','นาข้าว',730424],['th-north','ภูเขา',878464]],
+ deps:[['2027-01-22','2027-01-25',14900,4,10],['2027-03-11','2027-03-14',14900,5,10]],
+ it:[['ถึงกระบี่','บินดอนเมือง → กระบี่ (KBV)',['นั่งเรือเข้าไร่เลย์'],[]],['เกาะห้อง','',['<b>ออกเรือ 07:30 น.</b> ก่อนเรือใหญ่','พายคายัคในทะเลใน'],[['th-krabi','เรือหางยาว',32076924]]],['ป่าโกงกาง','',['พายคายัคอ่าวท่าเลน','ค่ำซีฟู้ดริมหาด'],[]],['เดินทางกลับ','บินกระบี่ → ดอนเมือง',['ส่งสนามบิน'],[]]]},
+inthanon:{r:'th',name:'ดอยอินทนนท์–แม่แจ่ม เดินป่าเบาๆ',short:'ดอยอินทนนท์',days:3,nights:2,price:8900,was:0,lead:'ไกด์ภูมิ',leadRole:'หัวหน้าทริป · นักเดินป่า',img:'th-north',id:878464,level:['เดินปานกลาง','วันละ 6–9 กม.'],region:'ในประเทศ',area:'เชียงใหม่',
+ desc:'เส้นทางกิ่วแม่ปานตอนเช้าเหนือทะเลหมอก น้ำตกแม่กลาง และนาขั้นบันไดแม่แจ่ม พักบ้านไม้ในหมู่บ้านปกาเกอะญอ',
+ gal:[['th-north','นักเดินป่าบนสันเขาเหนือทะเลหมอก',878464],['th-waterfall','น้ำตกกลางป่า',28902000],['th-nan','นาข้าว',730424],['th-krabi','ทะเล',32076924]],
+ deps:[['2027-01-09','2027-01-11',8900,4,10],['2027-01-23','2027-01-25',8900,0,10],['2027-02-06','2027-02-08',8900,8,10]],
+ it:[['สู่ดอยอินทนนท์','รถตู้รับที่สนามบินเชียงใหม่ 07:00 น.',['น้ำตกแม่กลาง','พักบ้านไม้ในหมู่บ้าน'],[['th-waterfall','น้ำตก',28902000]]],['กิ่วแม่ปาน','',['<b>ออกเดิน 05:30 น.</b> ชมทะเลหมอก','บ่ายนาขั้นบันไดแม่แจ่ม'],[['th-north','ทะเลหมอก',878464]]],['กลับเชียงใหม่','',['ทอผ้ากับชาวบ้าน ส่งสนามบิน 16:00 น.'],[]]]}
+};
+const order=['kyoto','fuji','seoul','nan','hokkaido','busan','krabi','tohoku','inthanon'];
+
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const baht=n=>'฿'+n.toLocaleString('en-US');
+const thd=(s,o)=>new Date(s+'T00:00').toLocaleDateString('th-TH',o||{day:'numeric',month:'short',year:'2-digit'});
+const seatsLeft=t=>{const d=T[t].deps.find(d=>d[3]>0);return d};
+const favs=new Set();
+
+/* header */
+addEventListener('scroll',()=>$('#hd').classList.toggle('sh',scrollY>90),{passive:true});
+const dm=$('#dm');$('#mb').onclick=()=>dm.classList.add('open');$('#mx').onclick=()=>dm.classList.remove('open');
+dm.onclick=e=>{if(e.target===dm||e.target.closest('a'))dm.classList.remove('open')};
+
+/* reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
+const watch=r=>r.querySelectorAll('.rv:not(.in)').forEach(el=>io.observe(el));watch(document);
+
+/* trip cards */
+let filter='all',showAll=false;
+function card(k){const t=T[k],n=seatsLeft(k);const left=n?n[3]:0;
+ return `<article class="tc" data-k="${k}" tabindex="0" aria-label="${t.name}"><div class="im"><img src="img/${t.img}.jpg" alt="${t.name}" loading="lazy"><!-- pexels ${t.id} -->
+ <span class="seat ${left<=3?'low':''}">${left?'เหลือ '+left+' ที่':'เต็มทุกรอบ'}</span>
+ <button class="heart ${favs.has(k)?'on':''}" data-h="${k}" aria-label="บันทึกทริป"><svg><use href="#i-heart"/></svg></button>
+ <span class="lead"><b>${t.lead}</b>${t.region} · ${t.area}</span></div>
+ <h3>${t.name}</h3><p class="pr">${t.days} วัน ${t.nights} คืน · เริ่ม <b>${baht(t.price)}</b>${t.was?` <span class="dl">-${Math.round((1-t.price/t.was)*100)}%</span> <s>${baht(t.was)}</s>`:''}</p>
+ <p class="nx">${n?'รอบถัดไป '+thd(n[0],{day:'numeric',month:'short'})+' – '+thd(n[1]):'เปิดจองรอบใหม่เร็วๆ นี้'}</p></article>`}
+function renderRow(){let ks=order.filter(k=>filter==='all'||filter==='soon'||T[k].r===filter);
+ if(filter==='soon')ks=ks.filter(k=>seatsLeft(k)).sort((a,b)=>seatsLeft(a)[0]<seatsLeft(b)[0]?-1:1).slice(0,6);
+ const row=$('#row');row.classList.toggle('grid',showAll);row.innerHTML=ks.map(card).join('');row.scrollLeft=0;
+ $('#allbtn').textContent=showAll?'แสดงแบบแถวเลื่อน':'ดูทริปทั้งหมด ('+ks.length+')';
+ $$('#row .tc').forEach(c=>{c.onclick=e=>{if(e.target.closest('[data-h]'))return;openTrip(c.dataset.k)};c.onkeydown=e=>{if(e.key==='Enter')openTrip(c.dataset.k)}});
+ $$('#row [data-h]').forEach(h=>h.onclick=()=>{const k=h.dataset.h;favs.has(k)?favs.delete(k):favs.add(k);h.classList.toggle('on');$('#favn').textContent=favs.size;$('#favn').classList.toggle('on',favs.size>0)})}
+function setFilter(f){filter=f;$$('#ttabs button').forEach(b=>b.classList.toggle('on',b.dataset.f===f));renderRow()}
+$$('#ttabs button').forEach(b=>b.onclick=()=>setFilter(b.dataset.f));
+$$('[data-f]').forEach(a=>{if(a.tagName==='A')a.addEventListener('click',()=>setFilter(a.dataset.f))});
+$('#allbtn').onclick=()=>{showAll=!showAll;renderRow()};
+$('#tripnames').innerHTML=order.map(k=>`<option value="${T[k].name}">`).join('');
+$('#q').addEventListener('change',e=>{const v=e.target.value.trim();const k=order.find(k=>T[k].name===v)||order.find(k=>v&&(T[k].name+T[k].area+T[k].region).includes(v));if(k){openTrip(k);e.target.value=''}});
+
+/* carousels */
+$$('[data-s]').forEach(b=>b.onclick=()=>{const r=document.getElementById(b.dataset.s);r.scrollBy({left:318*b.dataset.d,behavior:'smooth'})});
+
+/* trip page */
+let cur='kyoto';
+const ico={
+ bed:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 18V7M3 13h18v5M21 13a3 3 0 0 0-3-3h-7v3M7 11.5a1.5 1.5 0 1 0 0-.1"/></svg>',
+ plane:'<svg><use href="#i-plane"/></svg>',
+ food:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 3c-2 0-3 3-3 7h3v11"/></svg>',
+ user:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>',
+ bus:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="4" y="3" width="16" height="15" rx="2"/><path d="M4 11h16M7 21v-3M17 21v-3M8 14.5h.01M16 14.5h.01"/></svg>',
+ shield:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/></svg>',
+ grp:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20a6 6 0 0 1 12 0M15 20a4.5 4.5 0 0 1 7-3.7"/></svg>',
+ lvl:'<svg viewBox="0 0 24 24" fill="currentColor"><rect x="4" y="13" width="4" height="7" rx="1"/><rect x="10" y="9" width="4" height="11" rx="1"/><rect x="16" y="5" width="4" height="15" rx="1" opacity=".25"/></svg>',
+ clock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>'};
+function openTrip(k,noScroll){cur=k;renderTrip();if(!noScroll)document.getElementById('trip').scrollIntoView({behavior:'smooth'})}
+function renderTrip(){const t=T[cur],intl=t.r!=='th';const n=seatsLeft(cur);
+ const w=$('#tripwrap');
+ w.innerHTML=`<div class="fade">
+ <div class="gal">${t.gal.map((g,i)=>`<figure><img src="img/${g[0]}.jpg" alt="${g[1]}" ${i?'loading="lazy"':''}><!-- pexels ${g[2]} -->${i===3?'<span class="all">ดูรูปทั้งหมด</span>':''}</figure>`).join('')}</div>
+ <div class="tg"><div>
+  <p class="bc"><a href="#top">หน้าแรก</a> › <a href="#trips">${t.region}</a> › ${t.area}</p>
+  <h2>${t.name}</h2>
+  <div class="lv"><div>${ico.lvl}<p><b>${t.level[0]}</b><span>${t.level[1]}</span></p></div><div>${ico.grp}<p><b>สูงสุด ${t.deps[0][4]} คน</b><span>ออกเดินทางเมื่อครบ 6 คน</span></p></div><div>${ico.clock}<p><b>${t.days} วัน ${t.nights} คืน</b><span>${intl?'รวมตั๋วเครื่องบิน':'รวมตั๋วเครื่องบินในประเทศ'}</span></p></div></div>
+  <p class="tdesc">${t.desc}</p>
+  <div class="blk"><h3>ราคานี้รวม</h3><div class="inc">
+   <div>${ico.plane}ตั๋วเครื่องบินไป–กลับ ${intl?'พร้อมกระเป๋า 23 กก.':'พร้อมกระเป๋า 15 กก.'}</div><div>${ico.bed}ที่พัก ${t.nights} คืน ห้องพักคู่</div>
+   <div>${ico.food}อาหารตามโปรแกรม ${t.days*2-1} มื้อ</div><div>${ico.bus}รถตู้ส่วนตัวและตั๋วรถไฟทั้งหมด</div>
+   <div>${ico.user}${t.lead} หัวหน้าทริปชาวไทยตลอดทริป</div><div>${ico.shield}ประกันการเดินทาง วงเงิน ${intl?'2 ล้านบาท':'1 ล้านบาท'}</div></div></div>
+  <div class="blk"><h3>ทำไมต้องเพื่อนทาง</h3><div class="why"><div>${ico.grp}กรุ๊ปเล็ก ${t.deps[0][4]} คน คุยกันทั่วถึง</div><div>${ico.user}90% ของลูกทริปมาคนเดียว</div><div>${ico.lvl}คนวัยใกล้กัน 25–60 ปี</div><div>${ico.shield}ไม่แวะร้านช้อปปิ้ง ไม่บังคับทิป</div></div></div>
+  <div class="blk"><h3>โปรแกรมรายวัน</h3><div class="days">${t.it.map((d,i)=>`<div class="day rv"><p class="dn">วันที่ ${i+1}</p><h4>${d[0]}</h4>${d[1]?`<p class="fl">${ico.plane}${d[1]}</p>`:''}<ul>${d[2].map(x=>`<li>${x}</li>`).join('')}</ul>${d[3]&&d[3].length?`<div class="ph">${d[3].map(p=>`<img src="img/${p[0]}.jpg" alt="${p[1]}" loading="lazy"><!-- pexels ${p[2]} -->`).join('')}</div>`:''}</div>`).join('')}</div></div>
+  <div class="blk" id="dates"><h3>วันเดินทางและราคา</h3><table class="dep"><thead><tr><th>วันเดินทาง</th><th>ราคาต่อท่าน</th><th>ที่นั่งเหลือ</th><th></th></tr></thead><tbody>
+   ${t.deps.map((d,i)=>{const low=d[3]>0&&d[3]<=3,full=d[3]===0;return `<tr class="${low?'low':''} ${full?'full':''}"><td class="d"><b>${thd(d[0],{day:'numeric',month:'short'})} – ${thd(d[1])}</b><span>${t.days} วัน ${t.nights} คืน</span></td><td><b>${baht(d[2])}</b></td><td class="st"><span class="sl">${full?'เต็มแล้ว':low?'เหลือ '+d[3]+' ที่':'ว่าง '+d[3]+' จาก '+d[4]+' ที่'}</span><div class="bar"><i style="width:${(1-d[3]/d[4])*100}%"></i></div></td><td class="ac">${full?'<button class="btnd" disabled>รอคิว</button>':`<button class="btnd" data-dep="${i}">จองที่นั่ง</button>`}</td></tr>`}).join('')}
+  </tbody></table></div>
+  <div class="blk" id="faq"><h3>คำถามที่พบบ่อย</h3><div class="faq">
+   ${[['ราคารวมตั๋วเครื่องบินแล้วหรือยัง','รวมแล้วทั้งไปและกลับ สายการบินฟูลเซอร์วิสหรือโลว์คอสต์ตามที่ระบุในใบยืนยัน ถ้ามีตั๋วเองแล้วหักคืนได้ตามราคาจริง'],['มาคนเดียวต้องจ่ายค่าห้องเดี่ยวไหม','ไม่บังคับ เราจับคู่เพื่อนร่วมห้องเพศเดียวกันให้ ถ้าต้องการห้องเดี่ยวจ่ายเพิ่ม '+(intl?'฿9,500':'฿2,800')+' ทั้งทริป'],['ต้องใช้วีซ่าไหม',intl?'ผู้ถือพาสปอร์ตไทยไม่ต้องใช้วีซ่าสำหรับการท่องเที่ยวไม่เกิน '+(t.r==='jp'?'15':'90')+' วัน '+(t.r==='kr'?'ต้องลงทะเบียน K-ETA หรือตามประกาศล่าสุด เราช่วยกรอกให้':''):'ไม่ต้อง ใช้บัตรประชาชนเดินทางได้'],['ร่างกายต้องฟิตแค่ไหน','ระดับ “'+t.level[0]+'” '+t.level[1]+' มีรถตามทุกวัน ถ้าเหนื่อยพักบนรถได้'],['ยกเลิกได้ไหม','ยกเลิกก่อนเดินทาง 45 วันคืนมัดจำเต็มจำนวน 30–44 วันคืน 50% หรือเปลี่ยนเป็นรอบอื่นได้ฟรี 1 ครั้ง'],['ทิปไกด์และคนขับเท่าไร','ไม่บังคับ ให้ตามความพอใจ']].map(q=>`<div class="fq"><button aria-expanded="false"><i><svg><use href="#i-plus"/></svg></i>${q[0]}</button><div><p>${q[1]}</p></div></div>`).join('')}
+  </div></div>
+ </div>
+ <aside class="box"><p class="p1">${t.days} วัน เริ่ม <b>${baht(t.price)}</b></p><div class="ag"><span>อายุ 25–60 ปี</span><span>${t.level[0]}</span><span>${t.region}</span></div>
+  <div class="two"><a class="btnd" href="#dates">วันเดินทางและราคา</a><a class="btno" href="#book" data-pre="1"><svg><use href="#i-line"/></svg>ถามไกด์</a></div>
+  <p class="sm">มัดจำ ฿10,000 · ผ่อน 0% 3 เดือน</p>${n&&n[3]<=3?`<p class="hot">รอบ ${thd(n[0],{day:'numeric',month:'short'})} เหลือเพียง ${n[3]} ที่</p>`:''}
+  <p class="sm" style="margin-top:14px;border-top:1px solid #eee;padding-top:12px">${t.lead} · ${t.leadRole}</p></aside>
+ </div>
+ <div class="blk" id="book"><h3>สอบถาม / จองที่นั่ง</h3>
+  <form class="bkf" id="bkf">
+   <label>ทริป<select name="trip" id="fTrip">${order.map(k=>`<option value="${k}" ${k===cur?'selected':''}>${T[k].name}</option>`).join('')}</select></label>
+   <label>รอบเดินทาง<select name="dep" id="fDep"></select></label>
+   <label>จำนวนผู้เดินทาง<select name="pax" id="fPax">${[1,2,3,4,5,6].map(i=>`<option ${i===1?'selected':''}>${i}</option>`).join('')}</select></label>
+   <div class="full2"><span style="font-size:13px;font-weight:600;color:#444">ห้องพัก</span><div class="seg" style="margin-top:6px"><label><input type="radio" name="room" value="share" checked>พักคู่ / หาเพื่อนร่วมห้องให้</label><label><input type="radio" name="room" value="single">ห้องเดี่ยว</label></div></div>
+   <label>ชื่อ–นามสกุล<input name="nm" required value="คุณแพรวา ใจดี"></label>
+   <label>เบอร์โทร<input name="ph" required value="08x-xxx-xxxx" inputmode="tel"></label>
+   <label>LINE ID<input name="ln" value="praewa.trip"></label>
+   <label class="full2">อายุโดยประมาณ<select name="age"><option>25–34 ปี</option><option selected>35–44 ปี</option><option>45–54 ปี</option><option>55 ปีขึ้นไป</option></select></label>
+   <label class="full2">คำถามหรือคำขอพิเศษ<textarea name="msg" placeholder="เช่น แพ้อาหารทะเล อยากได้ที่นั่งริมหน้าต่าง"></textarea></label>
+   <div class="est" id="est"></div>
+   <button class="btnd" type="submit">ส่งคำขอจองที่นั่ง</button><p class="nt">ยังไม่ต้องจ่ายเงิน ทีมงานยืนยันที่นั่งทาง LINE ภายใน 30 นาที (09:00–20:00 น.)</p>
+   <div class="okb" id="okb" role="status"><div><h4>ส่งแล้ว (ตัวอย่าง)</h4><p>ในเว็บจริง ข้อความนี้จะเข้า LINE ของบริษัททันที และเราจะส่งลิงก์ชำระมัดจำกลับไป ในเว็บตัวอย่างนี้ไม่มีการส่งข้อมูลไปที่ใด</p><button type="button" class="btno" id="again" style="margin-top:16px">ส่งคำขออีกครั้ง</button></div>
+    <div class="chat"><div class="top"><i>LINE</i>เพื่อนทาง · @phuentang</div><div class="bubble" id="lm"></div><small id="tm"></small></div></div>
+  </form>
+ </div></div>`;
+ watch(w);
+ $$('#tripwrap .fq button').forEach(b=>b.onclick=()=>{const f=b.parentElement;f.classList.toggle('open');b.setAttribute('aria-expanded',f.classList.contains('open'))});
+ fillDeps();$('#fTrip').onchange=()=>{fillDeps(),est()};['#fDep','#fPax'].forEach(s=>$(s).onchange=est);$$('#bkf [name=room]').forEach(r=>r.onchange=est);
+ $$('#tripwrap [data-dep]').forEach(b=>b.onclick=()=>{$('#fTrip').value=cur;fillDeps();$('#fDep').value=b.dataset.dep;est();document.getElementById('book').scrollIntoView({behavior:'smooth'})});
+ $('#bkf').onsubmit=submit;$('#again').onclick=()=>{$('#okb').classList.remove('show')};est();
+}
+function fillDeps(){const k=$('#fTrip').value,t=T[k];$('#fDep').innerHTML=t.deps.map((d,i)=>`<option value="${i}" ${d[3]===0?'disabled':''}>${thd(d[0],{day:'numeric',month:'short'})} – ${thd(d[1])} · ${baht(d[2])} · ${d[3]===0?'เต็ม':'เหลือ '+d[3]+' ที่'}</option>`).join('');const f=t.deps.findIndex(d=>d[3]>0);if(f>=0)$('#fDep').value=f}
+function est(){const k=$('#fTrip').value,t=T[k],d=t.deps[+$('#fDep').value]||t.deps[0],p=+$('#fPax').value,single=$('#bkf').room.value==='single',sup=single?(t.r==='th'?2800:9500):0;
+ $('#est').innerHTML=`<span>${p} ท่าน × ${baht(d[2])}${sup?' + ห้องเดี่ยว '+baht(sup)+'/ท่าน':''}<br><span style="color:#717171;font-size:13px">มัดจำ ${baht(10000*p)} ชำระส่วนที่เหลือก่อนเดินทาง 30 วัน</span></span><b>รวม ${baht((d[2]+sup)*p)}</b>`;
+ if(p>d[3]&&d[3]>0)$('#est').innerHTML+=`<span style="color:#C2410C;font-size:13px;width:100%">รอบนี้เหลือ ${d[3]} ที่ ทีมงานจะเสนอรอบใกล้เคียงให้</span>`}
+function submit(e){e.preventDefault();const f=e.target,t=T[f.trip.value],d=t.deps[+f.dep.value],p=+f.pax.value,single=f.room.value==='single',sup=single?(t.r==='th'?2800:9500):0;
+ const ref='PT-'+String(Math.floor(10000+Math.random()*89999));
+ $('#lm').textContent=`[จองที่นั่งใหม่] ${ref}\nทริป: ${t.name}\nรอบ: ${thd(d[0])} – ${thd(d[1])}\nจำนวน: ${p} ท่าน · ${single?'ห้องเดี่ยว':'พักคู่'}\nยอดรวม: ${baht((d[2]+sup)*p)} (มัดจำ ${baht(10000*p)})\nชื่อ: ${f.nm.value} · อายุ ${f.age.value}\nโทร: ${f.ph.value} · LINE: ${f.ln.value||'-'}\nข้อความ: ${f.msg.value||'-'}\nที่นั่งเหลือหลังจองนี้: ${Math.max(0,d[3]-p)} ที่`;
+ $('#tm').textContent='ส่งเมื่อ '+new Date().toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'})+' น.';$('#okb').classList.add('show');$('#okb').scrollIntoView({behavior:'smooth',block:'nearest'})}
+$$('[data-t]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();openTrip(a.dataset.t)}));
+document.addEventListener('click',e=>{const a=e.target.closest('[data-pre]');if(a){$('#fTrip').value=cur;fillDeps();est()}});
+$('#nlf').onsubmit=e=>{e.preventDefault();$('#nlok').style.display='block'};
+addEventListener('keydown',e=>{if(e.key==='Escape')dm.classList.remove('open')});
+renderRow();renderTrip();
+</script>
+</body>
+</html>

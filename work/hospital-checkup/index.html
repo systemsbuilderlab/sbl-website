@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ธัญญา เมดิคอล เซ็นเตอร์ · Thanya Medical Center</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--nv:#004176;--nv2:#00426D;--bl:#006AB8;--gd:#B8A060;--gd2:#a08946;--ink:#26323f;--mut:#6b7684;--line:#e3e8ee;--sky:#EAF3FC;--cream:#FDF9EC;--ease:cubic-bezier(.22,.8,.24,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{overflow-x:clip;scroll-behavior:smooth;scroll-padding-top:90px}
+body{font-family:"Prompt","Poppins",sans-serif;font-weight:300;color:var(--ink);background:#fff;font-size:15px;line-height:1.65;overflow-x:clip}
+b,strong,h1,h2,h3,h4{font-weight:500}
+.en{font-family:"Poppins",sans-serif}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+.wrap{max-width:1180px;margin:0 auto;padding:0 30px}
+:focus-visible{outline:2px solid var(--bl);outline-offset:3px}
+
+.demo{position:relative;z-index:90;background:#0b1d33;color:#c4cfdc;font-size:13px;text-align:center;padding:6px 16px;height:32px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.demo b{color:#fff;font-weight:500}
+
+.tb{border-bottom:1px solid var(--line);font-size:13px}
+.tb .wrap{display:flex;justify-content:space-between;align-items:center;height:46px}
+.so{display:flex;gap:8px}
+.so a{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;color:#fff}
+.so svg{width:12px;height:12px}
+.so a:nth-child(1){background:#1877F2}.so a:nth-child(2){background:#06C755}.so a:nth-child(3){background:#E62117}.so a:nth-child(4){background:#C13584}
+.tr{display:flex;align-items:stretch;height:100%;gap:0}
+.tr .ph{display:flex;align-items:center;gap:6px;padding:0 16px;color:var(--mut)}
+.tr .ph b{color:var(--gd2);font-size:16px;font-family:Poppins}
+.tr .ph svg{width:18px;height:18px;color:var(--nv)}
+.tr .ic{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 14px;border-left:1px solid var(--line);font-size:11px;color:var(--mut);line-height:1.3}
+.tr .ic svg{width:15px;height:15px;color:var(--nv)}
+.cartb{display:flex;align-items:center;gap:8px;margin:7px 0 7px 14px;background:var(--nv);color:#fff;border-radius:4px;padding:0 16px;font-size:13.5px;transition:background .3s}
+.cartb:hover{background:var(--bl)}
+.cartb svg{width:16px;height:16px}
+.cartb .n{min-width:20px;height:20px;border-radius:99px;background:var(--gd);color:#fff;font-size:12px;display:grid;place-items:center;padding:0 5px;font-family:Poppins;font-weight:500}
+.cartb.bump{animation:bump .5s}
+@keyframes bump{40%{transform:scale(1.08)}}
+.fl{display:flex;gap:6px;align-items:center;margin-left:16px}
+.flag{width:22px;height:14px;border-radius:2px;display:inline-block}
+.flag.th{background:linear-gradient(#A51931 0 16.6%,#F4F5F8 16.6% 33.3%,#2D2A4A 33.3% 66.6%,#F4F5F8 66.6% 83.3%,#A51931 83.3%)}
+.flag.en{background:#1f3d8a;position:relative;overflow:hidden}
+.flag.en::before{content:"";position:absolute;inset:0;background:linear-gradient(#fff,#fff) center/100% 30% no-repeat,linear-gradient(#fff,#fff) center/26% 100% no-repeat}
+.flag.en::after{content:"";position:absolute;inset:0;background:linear-gradient(#c8102e,#c8102e) center/100% 16% no-repeat,linear-gradient(#c8102e,#c8102e) center/14% 100% no-repeat}
+
+header{position:sticky;top:0;z-index:60;background:#fff;transition:box-shadow .3s}
+header.solid{box-shadow:0 6px 20px rgba(0,65,118,.1)}
+.hrow{display:flex;align-items:center;justify-content:space-between;height:76px;transition:height .3s}
+header.solid .hrow{height:62px}
+.logo{display:flex;flex-direction:column;line-height:1;color:var(--nv)}
+.logo .t{font-family:Georgia,"Times New Roman",serif;font-size:28px;letter-spacing:-.02em;display:flex;align-items:flex-end;gap:2px}
+.logo .t i{font-style:normal;font-size:36px;line-height:.8;color:var(--gd)}
+.logo .s{font-family:Georgia,serif;font-size:12.5px;letter-spacing:.06em;margin-top:2px}
+.logo small{font-size:9.5px;color:var(--mut);margin-top:3px}
+nav.mn{display:flex;gap:26px;font-size:14px;font-weight:400}
+nav.mn a{position:relative;padding:4px 0;transition:color .3s}
+nav.mn a:hover{color:var(--bl)}
+nav.mn a::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;background:var(--gd);transform:scaleX(0);transition:transform .3s var(--ease)}
+nav.mn a:hover::after{transform:none}
+.burger{display:none;width:40px;height:40px;place-items:center}
+.burger i{display:block;width:22px;height:2px;background:var(--nv);box-shadow:0 -7px 0 var(--nv),0 7px 0 var(--nv)}
+.drawer{position:fixed;inset:0;z-index:95;background:rgba(0,30,60,.45);opacity:0;visibility:hidden;overflow:hidden;transition:opacity .3s,visibility .3s}
+.drawer.open{opacity:1;visibility:visible}
+.drawer aside{position:absolute;right:0;top:0;bottom:0;width:min(320px,86vw);background:#fff;padding:22px 26px;transform:translateX(100%);transition:transform .4s var(--ease);display:flex;flex-direction:column}
+.drawer.open aside{transform:none}
+.drawer .x{align-self:flex-end;font-size:30px;line-height:1;color:var(--nv)}
+.drawer aside a{padding:12px 0;border-bottom:1px solid var(--line);font-size:16px}
+
+/* hero: wood board + polaroid */
+.hero{position:relative;height:500px;overflow:hidden;
+  background:
+   repeating-linear-gradient(180deg,transparent 0 86px,rgba(110,80,40,.16) 86px 88px),
+   repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 3px,rgba(120,90,50,.035) 3px 7px,transparent 7px 13px),
+   linear-gradient(90deg,#f1e7d4,#e8dabe 35%,#efe3cc 70%,#e5d5b8)}
+.sl{position:absolute;inset:0;display:flex;align-items:center;opacity:0;visibility:hidden;transition:opacity .9s ease,visibility .9s}
+.sl.on{opacity:1;visibility:visible}
+.sl .wrap{width:100%;display:grid;grid-template-columns:1fr 1.05fr;gap:50px;align-items:center}
+.pol{position:relative;justify-self:center;background:#fff;padding:14px 14px 52px;box-shadow:0 18px 40px rgba(70,50,20,.28),0 2px 4px rgba(0,0,0,.08);transform:rotate(-4deg) translateY(30px);opacity:0;transition:transform 1.1s var(--ease),opacity .9s}
+.sl.on .pol{transform:rotate(-4deg);opacity:1}
+.pol img{width:430px;height:300px;object-fit:cover}
+.pol figcaption{position:absolute;left:0;right:0;bottom:12px;text-align:center;font-size:13px;color:#7a6a50;font-family:Georgia,serif;font-style:italic}
+.pol::before,.pol::after{content:"";position:absolute;width:110px;height:30px;background:rgba(242,214,140,.72);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.pol::before{left:-34px;top:10px;transform:rotate(-38deg)}
+.pol::after{right:-34px;bottom:30px;transform:rotate(-38deg)}
+.qt{text-align:center;color:var(--nv)}
+.qt .q{font-family:Georgia,serif;font-size:70px;line-height:.6;color:var(--gd);display:block;height:34px}
+.qt .q.e{margin-top:16px}
+.qt h1,.qt h2{font-size:clamp(24px,2.7vw,34px);font-weight:500;line-height:1.45;margin-top:10px}
+.qt p{color:#5d5040;margin-top:8px}
+.qt .pr{display:inline-flex;align-items:baseline;gap:10px;margin-top:14px;background:#fff;padding:6px 18px;border-radius:6px;box-shadow:0 6px 16px rgba(70,50,20,.15)}
+.qt .pr b{font-size:30px;color:#c62f3a;font-family:Poppins;font-weight:600}
+.qt .pr s{color:#98a2b3}
+.qt .add{margin-top:14px}
+.arr{position:absolute;top:50%;z-index:5;width:40px;height:40px;display:grid;place-items:center;color:var(--nv);transform:translateY(-50%);transition:color .3s}
+.arr:hover{color:var(--gd2)}
+.arr svg{width:22px;height:22px}
+.arr.p{left:18px}.arr.n{right:18px}
+.dts{position:absolute;left:50%;bottom:60px;transform:translateX(-50%);display:flex;gap:7px;z-index:5}
+.dts button{width:10px;height:10px;border-radius:50%;border:1.5px solid var(--nv);transition:background .3s}
+.dts button.on{background:var(--nv)}
+.tabs3{position:relative;z-index:6;max-width:1120px;margin:-34px auto 0;display:grid;grid-template-columns:repeat(3,1fr)}
+.tabs3 a{display:flex;align-items:center;justify-content:center;gap:10px;height:56px;color:#fff;font-size:16px;transition:filter .3s}
+.tabs3 a:hover{filter:brightness(1.12)}
+.tabs3 svg{width:22px;height:22px}
+.tabs3 a:nth-child(1){background:var(--nv)}.tabs3 a:nth-child(2){background:var(--bl)}.tabs3 a:nth-child(3){background:var(--gd)}
+
+/* section heads */
+.sec{padding:70px 0}
+.st{display:flex;align-items:center;justify-content:center;gap:12px;color:var(--nv);font-size:clamp(21px,2.2vw,26px);font-weight:500;text-align:center}
+.st i{width:40px;height:40px;border-radius:50%;background:var(--bl);display:grid;place-items:center;flex:none}
+.st i svg{width:20px;height:20px;color:#fff}
+.bar{width:50px;height:3px;background:var(--bl);margin:14px auto 26px;border-radius:2px}
+.sub{text-align:center;color:var(--mut);margin:-14px auto 24px;max-width:620px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:var(--nv);color:#fff;border-radius:99px;padding:6px 26px;font-size:14px;transition:background .3s,transform .3s}
+.btn:hover{background:var(--bl)}
+.btn.g{background:var(--gd)}.btn.g:hover{background:var(--gd2)}
+.btn svg{width:15px;height:15px}
+.ctr{text-align:center;margin-top:30px}
+
+/* packages */
+.chips{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.chips button{border:1px solid #cdd6e0;border-radius:99px;padding:4px 16px;font-size:13.5px;transition:.3s}
+.chips button:hover{border-color:var(--bl);color:var(--bl)}
+.chips button.on{background:var(--nv);border-color:var(--nv);color:#fff}
+.car{position:relative}
+.trk{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;scroll-behavior:smooth;padding:4px 2px 10px}
+.trk::-webkit-scrollbar{display:none}
+.ca{position:absolute;top:40%;width:36px;height:36px;display:grid;place-items:center;color:#8a96a3;transition:color .3s}
+.ca:hover{color:var(--nv)}
+.ca svg{width:22px;height:22px}
+.ca.p{left:-44px}.ca.n{right:-44px}
+.pk{flex:0 0 calc((100% - 44px)/3);scroll-snap-align:start;background:#fff;box-shadow:0 4px 18px rgba(0,40,80,.08);display:flex;flex-direction:column;transition:transform .4s var(--ease),box-shadow .4s}
+.pk:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(0,40,80,.14)}
+.pk .im{position:relative;aspect-ratio:4/3;overflow:hidden}
+.pk .im img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.pk:hover .im img{transform:scale(1.05)}
+.pk .cap{position:absolute;left:0;right:0;bottom:0;background:rgba(0,106,184,.92);color:#fff;padding:8px 14px}
+.pk .cap h3{font-size:15.5px;font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pk .cap span{font-size:12.5px;display:flex;align-items:center;gap:6px;opacity:.92}
+.pk .cap svg{width:12px;height:12px}
+.pk .off{position:absolute;right:12px;top:12px;background:#c62f3a;color:#fff;font-size:12.5px;font-family:Poppins;font-weight:500;border-radius:4px;padding:1px 8px}
+.pk .bd{padding:14px 16px 16px;display:flex;flex-direction:column;gap:10px;flex:1}
+.pk .inc{font-size:13px;color:var(--mut)}
+.pk .pr{display:flex;align-items:baseline;gap:8px}
+.pk .pr b{font-family:Poppins;font-size:22px;font-weight:600;color:var(--nv)}
+.pk .pr s{font-size:13px;color:#98a2b3}
+.pk .act{display:flex;gap:8px;margin-top:auto}
+.pk .act .btn{padding:5px 14px;font-size:13.5px}
+.pk .det{border:1px solid var(--nv);color:var(--nv);border-radius:99px;padding:5px 14px;font-size:13.5px;transition:.3s}
+.pk .det:hover{background:var(--sky)}
+.pk.hide{display:none}
+
+/* services */
+.svc{position:relative;background:url(img/hall.jpg) center/cover}
+.svc::before{content:"";position:absolute;inset:0;background:rgba(255,255,255,.86);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.svc .wrap{position:relative}
+.sv{flex:0 0 calc((100% - 88px)/5);scroll-snap-align:start;text-align:center;font-size:14.5px}
+.sv i{width:120px;height:120px;border-radius:50%;background:var(--gd);display:grid;place-items:center;margin:0 auto 14px;transition:transform .5s var(--ease),background .3s;box-shadow:0 10px 22px rgba(184,160,96,.3)}
+.sv:hover i{transform:translateY(-6px);background:var(--gd2)}
+.sv i svg{width:56px;height:56px;color:#fff}
+.sv small{display:block;color:var(--mut);font-size:12.5px}
+
+/* doctors */
+.dg{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.dc{background:#fff;box-shadow:0 4px 18px rgba(0,40,80,.08);transition:transform .4s var(--ease)}
+.dc:hover{transform:translateY(-4px)}
+.dc .ph{aspect-ratio:1/.92;overflow:hidden;background:#f3f5f8}
+.dc .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 8%}
+.dc .bd{padding:12px 14px 16px;font-size:13.5px}
+.dc h3{font-size:15px;font-weight:400;color:var(--nv)}
+.dc .sp{color:var(--gd2)}
+.dc .tm{display:flex;gap:6px;align-items:flex-start;color:var(--mut);font-size:12.5px;margin-top:6px}
+.dc .tm svg{width:13px;height:13px;margin-top:4px;flex:none}
+.dfil{display:flex;justify-content:center;gap:10px;margin:-6px 0 22px}
+.dfil select{border:1px solid #cdd6e0;border-radius:6px;padding:6px 12px;font-size:14px;background:#fff;min-width:240px}
+.dc.hide{display:none}
+.nodoc{display:none;text-align:center;color:var(--mut);grid-column:1/-1}
+
+/* news + articles */
+.na{display:grid;grid-template-columns:1fr 1fr}
+.na>div{padding:56px max(30px,calc((100vw - 1180px)/2 + 30px)) 50px 30px}
+.na>div:first-child{background:var(--sky);padding-left:max(30px,calc((100vw - 1180px)/2 + 30px));padding-right:30px}
+.na>div:last-child{background:var(--cream)}
+.nh{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.nh i{width:36px;height:36px;border-radius:50%;background:var(--bl);display:grid;place-items:center}
+.nh i svg{width:18px;height:18px;color:#fff}
+.nh h2{font-size:22px;font-weight:500;color:var(--nv);flex:1}
+.nh a{font-size:13px;text-decoration:underline;color:var(--nv)}
+.ng{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.nc{background:#fff;box-shadow:0 3px 14px rgba(0,40,80,.07)}
+.nc img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.nc .bd{padding:12px 14px 16px}
+.nc time{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--bl)}
+.nc time svg{width:12px;height:12px}
+.nc h3{font-size:14.5px;font-weight:400;line-height:1.5;margin:4px 0 10px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.nc .btn{padding:3px 18px;font-size:13px}
+
+/* video + contact */
+.vc{position:relative;background:linear-gradient(120deg,rgba(0,80,160,.88),rgba(0,106,184,.82)),url(img/hall.jpg) center/cover;color:#fff;padding:56px 0}
+.vc .wrap{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:start}
+.vh{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:500;margin-bottom:16px}
+.vh svg{width:26px;height:26px}
+.vbox{position:relative;aspect-ratio:16/9;background:#002a4c;cursor:pointer;overflow:hidden}
+.vbox video{width:100%;height:100%;object-fit:cover;display:block}
+.vbox .pl{position:absolute;inset:0;display:grid;place-items:center;transition:opacity .3s}
+.vbox .pl span{width:62px;height:62px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center}
+.vbox .pl svg{width:22px;height:22px;color:var(--nv);margin-left:3px}
+.vbox.playing .pl{opacity:0}
+.vcap{font-size:13px;margin-top:10px;opacity:.9}
+.ct{background:#fff;color:var(--ink);padding:16px 20px;max-width:420px;font-size:13.5px}
+.ct h3{color:var(--bl);font-size:15px;font-weight:500;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.ct .r{display:grid;grid-template-columns:22px 1fr;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}
+.ct .r svg{width:16px;height:16px;color:var(--bl);margin-top:3px}
+.ct .so{margin-top:12px}
+
+footer{font-size:13.5px}
+.fg{display:grid;grid-template-columns:repeat(4,1fr) 1.2fr;gap:24px;padding:40px 0 34px}
+.fg h4{font-size:14.5px;font-weight:500;color:var(--nv);margin-bottom:10px}
+.fg ul{list-style:none;display:grid;gap:4px;color:var(--mut)}
+.fg ul a:hover{color:var(--bl)}
+.fg .cp{display:flex;gap:10px;align-items:flex-start;color:var(--mut)}
+.fg .cp svg{width:28px;height:28px;color:var(--bl);flex:none}
+.fg .cp b{display:block;color:var(--nv);font-size:18px;font-family:Poppins}
+.fb{background:var(--nv);color:#d7e3ef;text-align:center;font-size:12.5px;padding:11px 16px}
+
+/* cart drawer */
+.ov{position:fixed;inset:0;z-index:100;background:rgba(0,30,60,.5);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.ov.open{opacity:1;visibility:visible}
+.cart{position:fixed;top:0;right:0;bottom:0;z-index:101;width:min(440px,100%);background:#fff;display:flex;flex-direction:column;transform:translateX(100%);visibility:hidden;transition:transform .45s var(--ease),visibility .45s}
+.cart.open{transform:none;visibility:visible}
+.ch{display:flex;justify-content:space-between;align-items:center;padding:18px 22px;border-bottom:1px solid var(--line)}
+.ch h3{font-size:19px;color:var(--nv)}
+.ch .x{font-size:28px;line-height:1;color:var(--mut)}
+.steps{display:flex;gap:6px;padding:10px 22px;font-size:12.5px;color:var(--mut);border-bottom:1px solid var(--line)}
+.steps span{display:flex;align-items:center;gap:6px}
+.steps span i{width:20px;height:20px;border-radius:50%;background:#e3e8ee;display:grid;place-items:center;font-style:normal;font-family:Poppins;font-size:11px}
+.steps span.on{color:var(--nv)}
+.steps span.on i{background:var(--nv);color:#fff}
+.steps em{flex:1;height:1px;background:var(--line);align-self:center}
+.cb{flex:1;overflow:auto;padding:16px 22px}
+.empty{text-align:center;color:var(--mut);padding:40px 0}
+.empty svg{width:46px;height:46px;color:#c2ccd7;margin:0 auto 10px;display:block}
+.ci{display:grid;grid-template-columns:70px 1fr auto;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);align-items:start}
+.ci img{width:70px;height:56px;object-fit:cover}
+.ci h4{font-size:14px;font-weight:400;line-height:1.4}
+.ci .u{font-size:12.5px;color:var(--mut)}
+.qty{display:inline-flex;align-items:center;border:1px solid #cdd6e0;border-radius:6px;margin-top:6px}
+.qty button{width:26px;height:26px;display:grid;place-items:center;font-size:16px;color:var(--nv)}
+.qty span{min-width:22px;text-align:center;font-family:Poppins;font-size:13px}
+.ci .rt{text-align:right}
+.ci .rt b{font-family:Poppins;font-size:15px;color:var(--nv);display:block}
+.ci .rm{font-size:12px;color:#c62f3a;text-decoration:underline;margin-top:6px}
+.cpn{display:flex;gap:8px;margin-top:14px}
+.cpn input{flex:1;border:1px solid #cdd6e0;border-radius:6px;padding:7px 10px;font-size:14px;text-transform:uppercase}
+.cpn button{border:1px solid var(--nv);color:var(--nv);border-radius:6px;padding:0 14px;font-size:13.5px}
+.cmsg{font-size:12.5px;margin-top:6px;min-height:18px}
+.cmsg.ok{color:#0a8a5a}.cmsg.bad{color:#c62f3a}
+.hint{font-size:12px;color:var(--mut)}
+.cf{border-top:1px solid var(--line);padding:14px 22px 18px;background:#fafbfd}
+.tot{display:grid;gap:3px;font-size:14px;margin-bottom:12px}
+.tot div{display:flex;justify-content:space-between}
+.tot .dis{color:#0a8a5a}
+.tot [hidden]{display:none}
+.tot .g{font-size:17px;color:var(--nv);font-weight:500;border-top:1px dashed #cdd6e0;padding-top:6px;margin-top:4px}
+.tot .g b{font-family:Poppins;font-weight:600}
+.go{width:100%;background:var(--nv);color:#fff;border-radius:99px;padding:10px;font-size:15.5px;transition:background .3s}
+.go:hover{background:var(--bl)}
+.go:disabled{opacity:.4;cursor:not-allowed}
+.fld{display:flex;flex-direction:column;gap:4px;font-size:13px;color:#4b5563;margin-bottom:10px}
+.fld input,.fld select{border:1px solid #cdd6e0;border-radius:6px;padding:8px 10px;font-size:14.5px;background:#fff}
+.fld input:focus,.fld select:focus{outline:0;border-color:var(--bl);box-shadow:0 0 0 3px rgba(0,106,184,.12)}
+.pays{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.pays label{border:1px solid #cdd6e0;border-radius:6px;padding:8px 10px;font-size:13.5px;display:flex;gap:8px;align-items:center;cursor:pointer}
+.pays label:has(input:checked){border-color:var(--nv);background:var(--sky)}
+.err{color:#c62f3a;font-size:13px;margin-bottom:8px;display:none}
+.back{font-size:13px;color:var(--bl);text-decoration:underline;margin-bottom:10px}
+.done h4{color:#0a8a5a;font-size:19px}
+.done>p{font-size:13.5px;color:var(--mut);margin-bottom:12px}
+.lm{background:#8CABD8;border-radius:12px;padding:14px}
+.lm .hdr{display:flex;align-items:center;gap:8px;font-size:12.5px;color:#163056;margin-bottom:10px}
+.lm .hdr i{width:24px;height:24px;border-radius:50%;background:#06C755;display:grid;place-items:center;color:#fff;font-style:normal;font-size:11px;font-weight:600}
+.bub{background:#fff;border-radius:4px 16px 16px 16px;padding:10px 14px;font-size:13.5px;line-height:1.7;white-space:pre-line}
+.lm time{display:block;font-size:11px;color:#253f66;margin-top:6px}
+.qr{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px;margin-top:12px;font-size:12.5px;color:var(--mut)}
+.qr svg{width:64px;height:64px;flex:none}
+
+/* detail modal */
+.md{position:fixed;inset:0;z-index:102;display:grid;place-items:center;padding:16px;background:rgba(0,30,60,.5);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.md.open{opacity:1;visibility:visible}
+.mb{background:#fff;width:min(720px,100%);max-height:calc(100vh - 32px);overflow:auto;display:grid;grid-template-columns:.9fr 1.1fr;transform:translateY(16px);transition:transform .4s var(--ease)}
+.md.open .mb{transform:none}
+.mb>img{width:100%;height:100%;object-fit:cover;min-height:260px}
+.mb .in{padding:22px 24px;position:relative}
+.mb .x{position:absolute;right:12px;top:8px;font-size:28px;color:var(--mut)}
+.mb h3{color:var(--nv);font-size:19px;padding-right:24px;line-height:1.4}
+.mb .meta{font-size:12.5px;color:var(--bl);margin:4px 0 10px}
+.mb ul{list-style:none;display:grid;gap:4px;font-size:13.5px;margin-bottom:14px}
+.mb li{display:grid;grid-template-columns:18px 1fr;gap:6px}
+.mb li svg{width:14px;height:14px;color:var(--gd2);margin-top:4px}
+.mb .pr{display:flex;align-items:baseline;gap:8px;margin-bottom:12px}
+.mb .pr b{font-family:Poppins;font-size:26px;color:var(--nv);font-weight:600}
+.mb .pr s{color:#98a2b3}
+.mb .note{font-size:12px;color:var(--mut);margin-top:10px}
+
+.toast{position:fixed;left:50%;bottom:24px;z-index:110;transform:translate(-50%,120px);background:var(--nv);color:#fff;border-radius:99px;padding:9px 20px;font-size:14px;display:flex;gap:10px;align-items:center;transition:transform .4s var(--ease),opacity .3s,visibility .4s;white-space:nowrap;opacity:0;visibility:hidden;max-width:calc(100vw - 32px)}
+.toast.show{transform:translate(-50%,0);opacity:1;visibility:visible}
+.toast span{overflow:hidden;text-overflow:ellipsis}
+.toast button{color:var(--gd);text-decoration:underline;font-size:13.5px}
+.fcart{display:none}
+
+.up{opacity:0;transform:translateY(24px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.up.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.up{opacity:1;transform:none}}
+
+@media (max-width:1180px){.ca.p{left:-10px}.ca.n{right:-10px}.ca{background:#fff;border-radius:50%;box-shadow:0 2px 8px rgba(0,0,0,.15);z-index:2}}
+@media (max-width:1040px){nav.mn{gap:16px;font-size:13px}.tr .ic{display:none}}
+@media (max-width:860px){
+  .wrap{padding:0 18px}
+  .tb .wrap{height:40px}
+  .tr .ph span,.cartb,.fl{display:none}
+  nav.mn{display:none}.burger{display:grid}
+  .hrow{height:64px}
+  .logo .t{font-size:24px}.logo .t i{font-size:30px}
+  .hero{height:600px}
+  .sl{align-items:flex-start;padding-top:40px}
+  .sl .wrap{grid-template-columns:1fr;gap:20px}
+  .pol{padding:10px 10px 38px}
+  .pol img{width:min(300px,72vw);height:200px}
+  .pol figcaption{bottom:8px;font-size:12px}
+  .pol::before,.pol::after{width:80px;height:22px}
+  .qt .q{font-size:50px;height:22px}
+  .qt h1,.qt h2{font-size:20px}
+  .qt p{font-size:13.5px}
+  .qt .pr b{font-size:22px}
+  .arr{display:none}
+  .dts{bottom:52px}
+  .tabs3{margin:-30px 12px 0;grid-template-columns:repeat(3,1fr)}
+  .tabs3 a{flex-direction:column;gap:2px;height:64px;font-size:12.5px;text-align:center;line-height:1.3}
+  .sec{padding:54px 0}
+  .pk{flex-basis:82%}
+  .sv{flex-basis:44%}
+  .sv i{width:96px;height:96px}.sv i svg{width:44px;height:44px}
+  .dg{grid-template-columns:1fr 1fr;gap:14px}
+  .dfil select{min-width:0;width:100%}
+  .na{grid-template-columns:1fr}
+  .na>div,.na>div:first-child{padding:44px 18px}
+  .ng{gap:12px}
+  .vc .wrap{grid-template-columns:1fr;gap:30px}
+  .fg{grid-template-columns:1fr 1fr;gap:22px}
+  .fg>div:last-child{grid-column:1/-1}
+  .mb{grid-template-columns:1fr}
+  .mb>img{min-height:0;height:180px}
+  .fcart{position:fixed;right:14px;bottom:16px;z-index:70;width:54px;height:54px;border-radius:50%;background:var(--nv);color:#fff;display:grid;place-items:center;box-shadow:0 8px 20px rgba(0,40,80,.35)}
+  .fcart svg{width:24px;height:24px}
+  .fcart .n{position:absolute;right:-2px;top:-2px;min-width:20px;height:20px;border-radius:99px;background:var(--gd);font-size:12px;display:grid;place-items:center;font-family:Poppins;padding:0 5px}
+  .fb{padding-right:80px;padding-left:18px}
+  .toast{bottom:84px}
+}
+</style>
+</head>
+<body>
+<div class="demo">เว็บไซต์ตัวอย่างโดย <b>ทีม SBL</b> · ข้อมูลสมมติ</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-fb" viewBox="0 0 24 24"><path fill="currentColor" d="M14 8V6.2c0-.8.2-1.2 1.4-1.2H17V2h-2.6C11.3 2 10.5 3.6 10.5 6v2H8v3h2.5v11H14V11h2.6l.4-3z"/></symbol>
+  <symbol id="i-line" viewBox="0 0 24 24"><path fill="currentColor" d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.6 1.1-.5 6-3.5 8.2-6 1.5-1.7 1.8-3.3 1.8-4.9C22 6.6 17.5 3 12 3z"/></symbol>
+  <symbol id="i-yt" viewBox="0 0 24 24"><path fill="currentColor" d="M22 8.2c-.2-1.6-1-2.7-2.7-2.9C16.6 5 12 5 12 5s-4.6 0-7.3.3C3 5.5 2.2 6.6 2 8.2 1.8 10 1.8 12 1.8 12s0 2 .2 3.8c.2 1.6 1 2.7 2.7 2.9C7.4 19 12 19 12 19s4.6 0 7.3-.3c1.7-.2 2.5-1.3 2.7-2.9.2-1.8.2-3.8.2-3.8s0-2-.2-3.8zM10 15V9l5.2 3z"/></symbol>
+  <symbol id="i-ig" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></g></symbol>
+  <symbol id="i-tel" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></symbol>
+  <symbol id="i-s" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></g></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><g fill="currentColor"><circle cx="12" cy="7" r="4.5"/><path d="M3 22a9 9 0 0 1 18 0z"/></g></symbol>
+  <symbol id="i-cart" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M2 3h3l2.6 12.4a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 2-1.6L22 7H6"/><circle cx="9.5" cy="20.5" r="1.3"/><circle cx="18" cy="20.5" r="1.3"/></g></symbol>
+  <symbol id="i-l" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" d="m15 4-8 8 8 8"/></symbol>
+  <symbol id="i-r" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" d="m9 4 8 8-8 8"/></symbol>
+  <symbol id="i-cam" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="6" width="20" height="14" rx="2"/><circle cx="12" cy="13" r="4"/><path d="M8 6l1.5-2.5h5L16 6"/></g></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 2h10l4 4v16H5z"/><path d="M8 9h8M8 13h8M8 17h5"/></g></symbol>
+  <symbol id="i-steth" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 3v6a5 5 0 0 0 10 0V3"/><path d="M11 14v2a4.5 4.5 0 0 0 9 0v-2"/><circle cx="20" cy="12" r="2"/></g></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></g></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></g></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.3 7 13 7 13s7-7.7 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></symbol>
+  <symbol id="i-fax" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="9" rx="2"/><path d="M6 15h12v6H6z"/></g></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 6 10 7 10-7"/></g></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4l14 8-14 8z"/></symbol>
+  <symbol id="i-yt2" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path fill="currentColor" stroke="none" d="M10 8.5v7l6-3.5z"/></g></symbol>
+  <symbol id="i-news" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M7 8h10M7 12h4M7 16h4M14 12h3v4h-3z"/></g></symbol>
+  <symbol id="i-ok" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="3" d="m4 12 5 5L20 6"/></symbol>
+  <!-- service icons -->
+  <symbol id="s1" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 6v12a9 9 0 0 0 18 0V6"/><path d="M21 27v4a9 9 0 0 0 18 0v-6"/><circle cx="39" cy="21" r="4"/><path d="M9 6h6M27 6h6"/></g></symbol>
+  <symbol id="s2" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path d="M24 41S6 30 6 17a9 9 0 0 1 18-3 9 9 0 0 1 18 3c0 13-18 24-18 24z"/><path d="M8 24h9l3-6 5 11 3-5h12"/></g></symbol>
+  <symbol id="s3" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M28 6c-8 2-14 10-12 20 1 6 6 10 6 16"/><path d="M34 10c-5 3-8 9-6 16 1 5 5 8 5 14"/><path d="M22 14c-4 2-7 6-6 11"/></g></symbol>
+  <symbol id="s4" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="24" cy="26" r="15"/><path d="M24 11c0-4 4-5 6-3"/><circle cx="18.5" cy="25" r="1.6" fill="currentColor"/><circle cx="29.5" cy="25" r="1.6" fill="currentColor"/><path d="M19 32c3 3 7 3 10 0"/></g></symbol>
+  <symbol id="s5" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M14 8a5 5 0 0 1 8 4l-2 6 8 8 6-2a5 5 0 0 1 4 8 5 5 0 0 1-5 4 5 5 0 0 1-4 5 5 5 0 0 1-8-4l2-6-8-8-6 2a5 5 0 0 1-4-8 5 5 0 0 1 5-4 5 5 0 0 1 4-5z"/></g></symbol>
+  <symbol id="s6" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"><path d="M16 7c-6 0-9 5-8 11 1 5 3 7 4 13 1 5 2 10 5 10 3 0 3-6 4-10 1-3 5-3 6 0 1 4 1 10 4 10 3 0 4-5 5-10 1-6 3-8 4-13 1-6-2-11-8-11-4 0-6 2-8 2s-4-2-8-2z"/></g></symbol>
+  <symbol id="s7" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M19 8c-7 0-11 7-9 15s6 13 10 11 2-9 1-14 0-12-2-12z"/><path d="M29 8c7 0 11 7 9 15s-6 13-10 11-2-9-1-14 0-12 2-12z"/><path d="M24 22v20"/></g></symbol>
+  <symbol id="s8" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><rect x="7" y="14" width="34" height="26" rx="3"/><path d="M18 14V9h12v5M24 21v12M18 27h12"/></g></symbol>
+</svg>
+
+<div class="tb"><div class="wrap">
+  <div class="so"><a href="#" aria-label="Facebook"><svg><use href="#i-fb"/></svg></a><a href="#" aria-label="LINE"><svg><use href="#i-line"/></svg></a><a href="#" aria-label="YouTube"><svg><use href="#i-yt"/></svg></a><a href="#" aria-label="Instagram"><svg><use href="#i-ig"/></svg></a></div>
+  <div class="tr">
+    <a href="tel:08xxxxxxxx" class="ph"><svg><use href="#i-tel"/></svg><span>ติดต่อสอบถาม</span><b>08x-xxx-xxxx</b></a>
+    <a href="#packages" class="ic"><svg><use href="#i-s"/></svg>ค้นหา</a>
+    <a href="#" class="ic"><svg><use href="#i-user"/></svg>สมาชิก</a>
+    <button class="cartb" id="cartb" data-open-cart><svg><use href="#i-cart"/></svg>ตะกร้าแพ็กเกจ <span class="n" data-count>0</span></button>
+    <span class="fl"><i class="flag en"></i><i class="flag th"></i></span>
+  </div>
+</div></div>
+
+<header id="hd">
+  <div class="wrap hrow">
+    <a href="#" class="logo" aria-label="ธัญญา เมดิคอล เซ็นเตอร์"><span class="t"><i>T</i>hanya</span><span class="s">Medical Center</span><small>โรงพยาบาล ธัญญา เมดิคอลเซ็นเตอร์</small></a>
+    <nav class="mn" aria-label="เมนูหลัก"><a href="#about">เกี่ยวกับเรา</a><a href="#services">บริการทางการแพทย์</a><a href="#packages">แพ็กเกจ/โปรโมชั่น</a><a href="#doctors">ค้นหาแพทย์</a><a href="#news">บทความ</a><a href="#news">ข่าวสารและกิจกรรม</a><a href="#contact">ติดต่อเรา</a></nav>
+    <button class="burger" id="burger" aria-label="เปิดเมนู"><i></i></button>
+  </div>
+</header>
+<div class="drawer" id="drawer"><aside>
+  <button class="x" id="dx" aria-label="ปิดเมนู">&times;</button>
+  <a href="#services">บริการทางการแพทย์</a><a href="#packages">แพ็กเกจ/โปรโมชั่น</a><a href="#doctors">ค้นหาแพทย์</a><a href="#news">ข่าวสารและบทความ</a><a href="#contact">ติดต่อเรา</a><a href="#" data-open-cart>ตะกร้าแพ็กเกจ (<span data-count>0</span>)</a>
+</aside></div>
+
+<section class="hero" id="about">
+  <div class="sl on">
+    <div class="wrap">
+      <figure class="pol"><img src="img/bld.jpg" alt="อาคารโรงพยาบาลสีขาวตัดแดงใต้ท้องฟ้าสีน้ำเงิน"><figcaption>อาคาร 2 · เปิดปี 2564</figcaption></figure>
+      <div class="qt"><span class="q">&ldquo;</span><h1>เพราะเราเข้าใจแก่นแท้<br>ของความกังวล ความหวัง<br>และความไว้ใจของผู้ป่วย</h1><span class="q e">&rdquo;</span></div>
+    </div>
+  </div>
+  <div class="sl">
+    <div class="wrap">
+      <figure class="pol"><img src="img/k-basic.jpg" alt="พยาบาลเตรียมเจาะเลือดผู้ป่วยหญิง"><figcaption>ตรวจเสร็จใน 2 ชั่วโมง</figcaption></figure>
+      <div class="qt"><span class="q">&ldquo;</span><h2>ตรวจสุขภาพประจำปี 18 รายการ<br>จองออนไลน์ จ่ายน้อยกว่าหน้าเคาน์เตอร์</h2><div class="pr"><b>2,490.-</b><s>3,560</s></div><br><button class="btn g add" data-add="basic">หยิบใส่ตะกร้า</button></div>
+    </div>
+  </div>
+  <div class="sl">
+    <div class="wrap">
+      <figure class="pol"><img src="img/d3.jpg" alt="แพทย์หญิงในเสื้อกาวน์สีขาวยิ้ม" style="object-position:50% 15%"><figcaption>ทีมแพทย์เฉพาะทาง 64 ท่าน</figcaption></figure>
+      <div class="qt"><span class="q">&ldquo;</span><h2>คุยกับแพทย์คนเดิม<br>ทุกครั้งที่กลับมาตรวจ</h2><p>ประวัติการรักษาอยู่ในระบบเดียว แพทย์เห็นผลตรวจย้อนหลัง 10 ปีก่อนเข้าห้อง</p></div>
+    </div>
+  </div>
+  <button class="arr p" id="hp" aria-label="สไลด์ก่อนหน้า"><svg><use href="#i-l"/></svg></button>
+  <button class="arr n" id="hn" aria-label="สไลด์ถัดไป"><svg><use href="#i-r"/></svg></button>
+  <div class="dts" id="dts"><button class="on" aria-label="สไลด์ 1"></button><button aria-label="สไลด์ 2"></button><button aria-label="สไลด์ 3"></button></div>
+</section>
+<div class="tabs3"><a href="#services"><svg><use href="#i-cam"/></svg>บริการทางการแพทย์</a><a href="#packages"><svg><use href="#i-doc"/></svg>แพ็กเกจ/โปรโมชั่น</a><a href="#doctors"><svg><use href="#i-steth"/></svg>ค้นหาแพทย์</a></div>
+
+<section class="sec" id="packages">
+  <div class="wrap">
+    <h2 class="st up"><i><svg><use href="#i-doc"/></svg></i>แพ็กเกจและโปรโมชั่น</h2>
+    <div class="bar"></div>
+    <p class="sub">ซื้อออนไลน์ได้ทันที ใช้ได้ 90 วันนับจากวันชำระเงิน เลือกวันเข้าตรวจทีหลังได้</p>
+    <div class="chips" id="chips"><button class="on" data-f="all">ทั้งหมด</button><button data-f="check">ตรวจสุขภาพ</button><button data-f="women">สุขภาพสตรี</button><button data-f="senior">ผู้สูงอายุ</button><button data-f="chronic">หัวใจและโรคเรื้อรัง</button></div>
+    <div class="car">
+      <button class="ca p" data-t="ptrk" data-d="-1" aria-label="ก่อนหน้า"><svg><use href="#i-l"/></svg></button>
+      <div class="trk" id="ptrk"></div>
+      <button class="ca n" data-t="ptrk" data-d="1" aria-label="ถัดไป"><svg><use href="#i-r"/></svg></button>
+    </div>
+    <div class="ctr"><button class="btn" data-open-cart>ดูตะกร้าของฉัน (<span data-count>0</span>)</button></div>
+  </div>
+</section>
+
+<section class="sec svc" id="services">
+  <div class="wrap">
+    <h2 class="st up"><i><svg><use href="#i-cam"/></svg></i>บริการทางการแพทย์</h2>
+    <div class="bar"></div>
+    <div class="car">
+      <button class="ca p" data-t="strk" data-d="-1" aria-label="ก่อนหน้า"><svg><use href="#i-l"/></svg></button>
+      <div class="trk" id="strk">
+        <a href="#packages" class="sv"><i><svg><use href="#s1"/></svg></i>ศูนย์ตรวจสุขภาพ<small>ชั้น 2 · 07:00–16:00</small></a>
+        <a href="#doctors" class="sv"><i><svg><use href="#s2"/></svg></i>ศูนย์หัวใจ<small>Echo · EST · Holter</small></a>
+        <a href="#doctors" class="sv"><i><svg><use href="#s3"/></svg></i>ศูนย์สุขภาพสตรี<small>ฝากครรภ์ · คลอด</small></a>
+        <a href="#doctors" class="sv"><i><svg><use href="#s4"/></svg></i>ศูนย์สุขภาพเด็ก<small>วัคซีน · พัฒนาการ</small></a>
+        <a href="#doctors" class="sv"><i><svg><use href="#s5"/></svg></i>ศูนย์กระดูกและข้อ<small>ข้อเข่า · กายภาพ</small></a>
+        <a href="#doctors" class="sv"><i><svg><use href="#s6"/></svg></i>ทันตกรรม<small>จัดฟัน · รากเทียม</small></a>
+        <a href="#doctors" class="sv"><i><svg><use href="#s7"/></svg></i>ศูนย์ไตเทียม<small>ฟอกไต 18 เครื่อง</small></a>
+        <a href="#contact" class="sv"><i><svg><use href="#s8"/></svg></i>ฉุกเฉิน 24 ชม.<small>รถพยาบาล 4 คัน</small></a>
+      </div>
+      <button class="ca n" data-t="strk" data-d="1" aria-label="ถัดไป"><svg><use href="#i-r"/></svg></button>
+    </div>
+    <div class="ctr"><a href="#services" class="btn">ดูทั้งหมด</a></div>
+  </div>
+</section>
+
+<section class="sec" id="doctors">
+  <div class="wrap">
+    <h2 class="st up"><i><svg><use href="#i-steth"/></svg></i>ค้นหาแพทย์</h2>
+    <div class="bar"></div>
+    <div class="dfil"><select id="dsel" aria-label="เลือกสาขาแพทย์"><option value="all">ทุกสาขา</option><option value="gp">อายุรกรรม / ตรวจสุขภาพ</option><option value="ob">สูติ-นรีเวช</option><option value="cardio">หัวใจ</option><option value="ped">กุมารเวช</option></select></div>
+    <div class="dg" id="dg">
+      <article class="dc up" data-sp="ob"><div class="ph"><img src="img/d1.jpg" alt="แพทย์หญิงในเสื้อกาวน์ยิ้ม" loading="lazy"></div><div class="bd"><h3>พญ.ปวีณา ศรีสุข</h3><div class="sp">สูติ-นรีแพทย์</div><div class="tm"><svg><use href="#i-clock"/></svg>จ., พ., ศ. 09:00–15:00</div></div></article>
+      <article class="dc up" data-sp="gp"><div class="ph"><img src="img/d2.jpg" alt="แพทย์ชายใส่แว่นในเสื้อกาวน์" loading="lazy"></div><div class="bd"><h3>นพ.สุรเชษฐ์ วงศ์ไทย</h3><div class="sp">อายุรแพทย์ · ตรวจสุขภาพ</div><div class="tm"><svg><use href="#i-clock"/></svg>ทุกวัน 08:00–12:00</div></div></article>
+      <article class="dc up" data-sp="cardio"><div class="ph"><img src="img/d3.jpg" alt="แพทย์หญิงผมยาวในเสื้อกาวน์" loading="lazy"></div><div class="bd"><h3>พญ.ณัฐชา ทองดี</h3><div class="sp">อายุรแพทย์โรคหัวใจ</div><div class="tm"><svg><use href="#i-clock"/></svg>อ., พฤ. 13:00–19:00</div></div></article>
+      <article class="dc up" data-sp="ped"><div class="ph"><img src="img/d4.jpg" alt="แพทย์ชายใส่แว่นถือหูฟัง" loading="lazy" style="object-position:50% 20%"></div><div class="bd"><h3>นพ.ภูริ เจริญผล</h3><div class="sp">กุมารแพทย์</div><div class="tm"><svg><use href="#i-clock"/></svg>ส.–อา. 09:00–17:00</div></div></article>
+      <p class="nodoc" id="nodoc">ไม่พบแพทย์ในสาขานี้</p>
+    </div>
+    <div class="ctr"><a href="#contact" class="btn">ดูทั้งหมด</a></div>
+  </div>
+</section>
+
+<section class="na" id="news">
+  <div>
+    <div class="nh"><i><svg><use href="#i-news"/></svg></i><h2>ข่าวสารและกิจกรรม</h2><a href="#news">ดูทั้งหมด</a></div>
+    <div class="ng">
+      <article class="nc"><img src="img/n1.jpg" alt="ทีมแพทย์และพยาบาลยืนยิ้ม" loading="lazy"><div class="bd"><time><svg><use href="#i-cal"/></svg>12 ธันวาคม 2569</time><h3>ธัญญาฯ เปิดศูนย์ตรวจสุขภาพใหม่ ชั้น 2 รองรับวันละ 180 คน</h3><a href="#news" class="btn">อ่านต่อ</a></div></article>
+      <article class="nc"><img src="img/n2.jpg" alt="แพทย์อ่านฟิล์มเอกซเรย์ร่วมกับผู้ป่วย" loading="lazy"><div class="bd"><time><svg><use href="#i-cal"/></svg>28 พฤศจิกายน 2569</time><h3>ตรวจคัดกรองมะเร็งปอดฟรี 300 สิทธิ์ ร่วมกับชุมชนสายไหม</h3><a href="#news" class="btn">อ่านต่อ</a></div></article>
+    </div>
+  </div>
+  <div>
+    <div class="nh"><i><svg><use href="#i-doc"/></svg></i><h2>บทความสุขภาพ</h2><a href="#news">ดูทั้งหมด</a></div>
+    <div class="ng">
+      <article class="nc"><img src="img/a1.jpg" alt="ข้าวโอ๊ตกับผลไม้และชา" loading="lazy"><div class="bd"><time><svg><use href="#i-cal"/></svg>03 ธันวาคม 2569</time><h3>ก่อนตรวจสุขภาพ ต้องงดอาหารกี่ชั่วโมง กินน้ำได้ไหม</h3><a href="#news" class="btn">อ่านต่อ</a></div></article>
+      <article class="nc"><img src="img/a2.jpg" alt="เจาะเลือดปลายนิ้ว" loading="lazy"><div class="bd"><time><svg><use href="#i-cal"/></svg>20 พฤศจิกายน 2569</time><h3>HbA1c คืออะไร ทำไมแม่นกว่าการตรวจน้ำตาลครั้งเดียว</h3><a href="#news" class="btn">อ่านต่อ</a></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="vc" id="contact">
+  <div class="wrap">
+    <div>
+      <div class="vh"><svg><use href="#i-yt2"/></svg>สื่อวีดีโอ</div>
+      <div class="vbox" id="vbox"><video src="img/tour.mp4" poster="img/tour.jpg" muted loop playsinline preload="metadata"></video><div class="pl"><span><svg><use href="#i-play"/></svg></span></div></div>
+      <p class="vcap">พาชมจุดรับลงทะเบียนตรวจสุขภาพ ชั้น 2 · ธัญญา เมดิคอล เซ็นเตอร์</p>
+    </div>
+    <div>
+      <div class="vh"><svg><use href="#i-tel"/></svg>ติดต่อเรา</div>
+      <div class="ct">
+        <h3>โรงพยาบาล ธัญญา เมดิคอลเซ็นเตอร์</h3>
+        <div class="r"><svg><use href="#i-pin"/></svg><span>ถนนพหลโยธิน เขตสายไหม กรุงเทพมหานคร (ที่อยู่สมมติ)</span></div>
+        <div class="r"><svg><use href="#i-tel"/></svg><span>โทรศัพท์ : 08x-xxx-xxxx<br>โทรสาร : 0x-xxx-xxxx</span></div>
+        <div class="r"><svg><use href="#i-mail"/></svg><span>อีเมล : contact@thanya-demo.example</span></div>
+        <div class="so"><a href="#" aria-label="Facebook"><svg><use href="#i-fb"/></svg></a><a href="#" aria-label="LINE"><svg><use href="#i-line"/></svg></a><a href="#" aria-label="YouTube"><svg><use href="#i-yt"/></svg></a><a href="#" aria-label="Instagram"><svg><use href="#i-ig"/></svg></a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap fg">
+    <div><h4>บริการทางการแพทย์</h4><ul><li><a href="#doctors">ค้นหาแพทย์</a></li><li><a href="#services">ศูนย์บริการทางการแพทย์</a></li><li><a href="#packages">แพ็กเกจตรวจสุขภาพ</a></li></ul></div>
+    <div><h4>บริการทั่วไป</h4><ul><li><a href="#">ห้องพัก 96 ห้อง</a></li><li><a href="#">ขอเอกสารทางการแพทย์</a></li><li><a href="#">ร้านค้าและร้านอาหาร</a></li><li><a href="#">บริษัทประกันที่รับ</a></li></ul></div>
+    <div><h4>ข้อมูลบัตร</h4><ul><li><a href="#">บัตรสมาชิก</a></li><li><a href="#">ชำระด้วยบัตรเครดิต</a></li><li><a href="#">ผ่อน 0% 10 เดือน</a></li></ul></div>
+    <div><h4>นโยบาย</h4><ul><li><a href="#">นโยบายคุ้มครองข้อมูลส่วนบุคคล</a></li><li><a href="#">ประกาศความเป็นส่วนตัว</a></li><li><a href="#">เงื่อนไขการซื้อแพ็กเกจ</a></li><li><a href="#">นโยบายการใช้คุกกี้</a></li></ul></div>
+    <div><div class="cp"><svg><use href="#i-tel"/></svg><span>ติดต่อสอบถาม<b>08x-xxx-xxxx</b>ทุกวัน 24 ชั่วโมง</span></div></div>
+  </div>
+  <div class="fb">© 2569 Thanya Medical Center (ชื่อสมมติ) · เว็บไซต์ตัวอย่าง · ภาพจาก Pexels และวิดีโอจาก Mixkit</div>
+</footer>
+
+<button class="fcart" data-open-cart aria-label="เปิดตะกร้า"><svg><use href="#i-cart"/></svg><span class="n" data-count>0</span></button>
+<div class="toast" id="toast" role="status"><span id="tmsg">เพิ่มลงตะกร้าแล้ว</span><button data-open-cart>ดูตะกร้า</button></div>
+
+<div class="md" id="md" role="dialog" aria-modal="true" aria-labelledby="mdt"><div class="mb">
+  <img id="mdi" src="img/k-basic.jpg" alt="">
+  <div class="in"><button class="x" id="mdx" aria-label="ปิด">&times;</button><h3 id="mdt"></h3><div class="meta" id="mdm"></div><ul id="mdl"></ul><div class="pr" id="mdp"></div><button class="btn g" id="mda">หยิบใส่ตะกร้า</button><p class="note">งดอาหารและน้ำหวาน 8–10 ชั่วโมงก่อนตรวจ ดื่มน้ำเปล่าได้</p></div>
+</div></div>
+
+<div class="ov" id="ov"></div>
+<aside class="cart" id="cart" role="dialog" aria-modal="true" aria-labelledby="cartt">
+  <div class="ch"><h3 id="cartt">ตะกร้าแพ็กเกจ</h3><button class="x" id="cx" aria-label="ปิดตะกร้า">&times;</button></div>
+  <div class="steps"><span class="on" id="st1"><i>1</i>ตะกร้า</span><em></em><span id="st2"><i>2</i>ข้อมูลผู้ตรวจ</span><em></em><span id="st3"><i>3</i>เสร็จสิ้น</span></div>
+  <div class="cb" id="cb"></div>
+  <div class="cf" id="cf">
+    <div class="tot"><div><span>ยอดรวม</span><span id="sub">0 บาท</span></div><div class="dis" id="disr" hidden><span>ส่วนลดคูปอง</span><span id="dis"></span></div><div class="g"><span>ยอดชำระ</span><b id="grand">0 บาท</b></div></div>
+    <button class="go" id="next" disabled>ดำเนินการต่อ</button>
+  </div>
+</aside>
+
+<script>
+(()=>{
+  const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+  const hd=$('#hd');const sc=()=>hd.classList.toggle('solid',scrollY>40);sc();addEventListener('scroll',sc,{passive:true});
+  const dw=$('#drawer');$('#burger').onclick=()=>dw.classList.add('open');$('#dx').onclick=()=>dw.classList.remove('open');
+  dw.addEventListener('click',e=>{if(e.target===dw||e.target.tagName==='A')dw.classList.remove('open')});
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
+  $$('.up').forEach(el=>io.observe(el));
+
+  // hero
+  const sl=$$('.sl'),dt=$$('#dts button');let c=0,tm;
+  const go=i=>{c=(i+sl.length)%sl.length;sl.forEach((x,k)=>x.classList.toggle('on',k===c));dt.forEach((x,k)=>x.classList.toggle('on',k===c));clearInterval(tm);tm=setInterval(()=>go(c+1),6500)};
+  dt.forEach((d,k)=>d.onclick=()=>go(k));$('#hp').onclick=()=>go(c-1);$('#hn').onclick=()=>go(c+1);go(0);
+
+  // products
+  const P=[
+    {id:'basic',cat:'check',img:'k-basic',name:'ตรวจสุขภาพพื้นฐาน 18 รายการ',until:'ถึง 31 มี.ค. 2570',price:2490,old:3560,inc:'อายุ 18–40 ปี · รู้ผลใน 2 ชม.',list:['ตรวจร่างกายโดยแพทย์','ความสมบูรณ์ของเม็ดเลือด CBC','น้ำตาล FBS และไขมัน 4 ชนิด','การทำงานของไต BUN, Creatinine','การทำงานของตับ SGOT, SGPT','เอกซเรย์ปอด','ตรวจปัสสาวะ']},
+    {id:'blood',cat:'check',img:'k-blood',name:'ตรวจเลือดประจำปี 12 รายการ',until:'ถึง 28 ก.พ. 2570',price:1290,old:1850,inc:'เจาะเลือดอย่างเดียว · ไม่ต้องพบแพทย์',list:['CBC','น้ำตาล FBS และ HbA1c','ไขมัน Cholesterol, LDL, HDL, TG','กรดยูริก','ค่าไต eGFR','ค่าตับ ALT']},
+    {id:'women',cat:'women',img:'k-women',name:'ตรวจสุขภาพสตรี + อัลตราซาวด์',until:'ถึง 31 มี.ค. 2570',price:6900,old:9800,inc:'อายุ 30 ปีขึ้นไป · แพทย์หญิงตรวจ',list:['ตรวจภายในและมะเร็งปากมดลูก (Pap smear)','อัลตราซาวด์ช่องท้องส่วนบนและล่าง','อัลตราซาวด์เต้านม','ตรวจไทรอยด์ TSH','ตรวจเลือด 10 รายการ']},
+    {id:'preg',cat:'women',img:'k-preg',name:'แพ็กเกจฝากครรภ์ 12 ครั้ง',until:'ซื้อได้ตลอดปี',price:24900,old:31000,inc:'ตั้งแต่ตรวจครั้งแรกจนคลอด',list:['พบสูติแพทย์ 12 ครั้ง','อัลตราซาวด์ 4 ครั้ง (รวม 4 มิติ 1 ครั้ง)','ตรวจเลือดคัดกรองครบตามมาตรฐาน','คัดกรองเบาหวานขณะตั้งครรภ์','วิตามินบำรุงครรภ์ 6 เดือน']},
+    {id:'senior',cat:'senior',img:'k-senior',name:'ตรวจสุขภาพผู้สูงอายุ 60+',until:'ถึง 30 เม.ย. 2570',price:8900,old:12400,inc:'มีผู้ช่วยพาตรวจตลอด · ใช้เวลา 3 ชม.',list:['ตรวจร่างกายโดยอายุรแพทย์','คลื่นไฟฟ้าหัวใจ EKG','มวลกระดูก BMD','ตรวจตาและความดันลูกตา','ตรวจการได้ยิน','ตรวจเลือด 16 รายการ','ประเมินความจำ']},
+    {id:'heart',cat:'chronic',img:'k-heart',name:'อัลตราซาวด์หัวใจ (Echo)',until:'ถึง 31 มี.ค. 2570',price:4500,old:6200,inc:'แปลผลโดยแพทย์โรคหัวใจ',list:['อัลตราซาวด์หัวใจ Echocardiogram','คลื่นไฟฟ้าหัวใจ EKG','พบแพทย์โรคหัวใจฟังผล']},
+    {id:'dm',cat:'chronic',img:'k-dm',name:'คัดกรองเบาหวานและไต',until:'ถึง 28 ก.พ. 2570',price:990,old:1400,inc:'เจาะเลือด + ปัสสาวะ · รู้ผลใน 1 ชม.',list:['น้ำตาล FBS','HbA1c น้ำตาลสะสม 3 เดือน','ค่าไต eGFR','โปรตีนรั่วในปัสสาวะ']}
+  ];
+  const fmt=n=>n.toLocaleString('th-TH');
+  const trk=$('#ptrk');
+  trk.innerHTML=P.map(p=>`<article class="pk" data-cat="${p.cat}"><div class="im"><img src="img/${p.img}.jpg" alt="${p.name}" loading="lazy"><span class="off">-${Math.round((1-p.price/p.old)*100)}%</span><div class="cap"><h3>${p.name}</h3><span><svg><use href="#i-cal"/></svg>${p.until}</span></div></div><div class="bd"><div class="inc">${p.inc}</div><div class="pr"><b>${fmt(p.price)}</b><span>บาท</span><s>${fmt(p.old)}</s></div><div class="act"><button class="btn g" data-add="${p.id}"><svg><use href="#i-cart"/></svg>หยิบใส่ตะกร้า</button><button class="det" data-det="${p.id}">รายละเอียด</button></div></div></article>`).join('');
+  $('#chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;$$('#chips button').forEach(x=>x.classList.toggle('on',x===b));const f=b.dataset.f;$$('.pk').forEach(k=>k.classList.toggle('hide',f!=='all'&&k.dataset.cat!==f));trk.scrollLeft=0};
+  $$('.ca').forEach(b=>b.onclick=()=>{const t=document.getElementById(b.dataset.t);t.scrollBy({left:+b.dataset.d*t.clientWidth*.9})});
+
+  // doctors filter
+  $('#dsel').onchange=e=>{const v=e.target.value;let n=0;$$('.dc').forEach(d=>{const s=v==='all'||d.dataset.sp===v;d.classList.toggle('hide',!s);if(s){n++;d.classList.add('in')}});$('#nodoc').style.display=n?'none':'block'};
+
+  // video
+  const vb=$('#vbox'),v=vb.querySelector('video');
+  vb.onclick=()=>{if(v.paused){v.play().catch(()=>{});vb.classList.add('playing')}else{v.pause();vb.classList.remove('playing')}};
+  new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){v.play().then(()=>vb.classList.add('playing')).catch(()=>{})}else{v.pause();vb.classList.remove('playing')}}),{threshold:.4}).observe(vb);
+
+  // detail modal
+  const md=$('#md');let cur=null;
+  const openDet=id=>{const p=P.find(x=>x.id===id);cur=id;$('#mdi').src=`img/${p.img}.jpg`;$('#mdi').alt=p.name;$('#mdt').textContent=p.name;$('#mdm').textContent=p.inc+' · '+p.until;$('#mdl').innerHTML=p.list.map(x=>`<li><svg><use href="#i-ok"/></svg>${x}</li>`).join('');$('#mdp').innerHTML=`<b>${fmt(p.price)}</b>บาท <s>${fmt(p.old)}</s>`;md.classList.add('open')};
+  const closeDet=()=>md.classList.remove('open');
+  $('#mdx').onclick=closeDet;md.onclick=e=>{if(e.target===md)closeDet()};$('#mda').onclick=()=>{add(cur);closeDet()};
+
+  // cart
+  const cart={};let step=1,coupon=null;const CP={THANYA10:.1,NEWYEAR500:500};
+  const cartEl=$('#cart'),ov=$('#ov'),cb=$('#cb'),nx=$('#next');
+  const count=()=>Object.values(cart).reduce((a,b)=>a+b,0);
+  const subtotal=()=>Object.entries(cart).reduce((a,[id,q])=>a+P.find(p=>p.id===id).price*q,0);
+  const discount=()=>{if(!coupon)return 0;const s=subtotal(),v=CP[coupon];return v<1?Math.round(s*v):Math.min(v,s)};
+  const toast=$('#toast');let tt;
+  function add(id){cart[id]=(cart[id]||0)+1;sync();$('#tmsg').textContent='เพิ่ม "'+P.find(p=>p.id===id).name+'" แล้ว';toast.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('show'),2600);const cbn=$('#cartb');cbn.classList.remove('bump');void cbn.offsetWidth;cbn.classList.add('bump')}
+  const openCart=()=>{toast.classList.remove('show');dw.classList.remove('open');if(step===3){step=1;Object.keys(cart).forEach(k=>delete cart[k]);coupon=null}render();cartEl.classList.add('open');ov.classList.add('open')};
+  const closeCart=()=>{cartEl.classList.remove('open');ov.classList.remove('open')};
+  document.addEventListener('click',e=>{const a=e.target.closest('[data-add]');if(a){add(a.dataset.add);return}const d=e.target.closest('[data-det]');if(d){openDet(d.dataset.det);return}const o=e.target.closest('[data-open-cart]');if(o){e.preventDefault();openCart()}});
+  $('#cx').onclick=closeCart;ov.onclick=closeCart;addEventListener('keydown',e=>{if(e.key==='Escape'){closeCart();closeDet()}});
+  function sync(){$$('[data-count]').forEach(x=>x.textContent=count());if(cartEl.classList.contains('open'))render()}
+  function totals(){const s=subtotal(),d=discount();$('#sub').textContent=fmt(s)+' บาท';$('#disr').hidden=!d;$('#dis').textContent='-'+fmt(d)+' บาท';$('#grand').textContent=fmt(s-d)+' บาท'}
+  function render(){
+    ['st1','st2','st3'].forEach((s,i)=>$('#'+s).classList.toggle('on',i<step));
+    $('#cf').style.display=step===3?'none':'';
+    totals();
+    if(step===1){
+      const ids=Object.keys(cart);
+      nx.textContent='ดำเนินการต่อ';nx.disabled=!ids.length;
+      cb.innerHTML=ids.length?ids.map(id=>{const p=P.find(x=>x.id===id);return `<div class="ci"><img src="img/${p.img}.jpg" alt=""><div><h4>${p.name}</h4><div class="u">${fmt(p.price)} บาท / ท่าน</div><div class="qty"><button data-q="${id}" data-v="-1" aria-label="ลด">−</button><span>${cart[id]}</span><button data-q="${id}" data-v="1" aria-label="เพิ่ม">+</button></div></div><div class="rt"><b>${fmt(p.price*cart[id])}</b><button class="rm" data-rm="${id}">ลบ</button></div></div>`}).join('')+`<div class="cpn"><input id="cpi" placeholder="โค้ดส่วนลด" value="${coupon||''}" aria-label="โค้ดส่วนลด"><button id="cpb">ใช้โค้ด</button></div><div class="cmsg ${coupon?'ok':''}" id="cpm">${coupon?'ใช้โค้ด '+coupon+' แล้ว':''}</div><p class="hint">ลองโค้ด THANYA10 (ลด 10%) · จำนวน = จำนวนผู้เข้าตรวจ</p>`
+        :`<div class="empty"><svg><use href="#i-cart"/></svg>ยังไม่มีแพ็กเกจในตะกร้า<br><a href="#packages" class="btn" style="margin-top:14px" id="browse">เลือกแพ็กเกจ</a></div>`;
+      const br=$('#browse');if(br)br.onclick=closeCart;
+      const cpb=$('#cpb');if(cpb)cpb.onclick=()=>{const v=$('#cpi').value.trim().toUpperCase(),m=$('#cpm');if(CP[v]){coupon=v;m.className='cmsg ok';m.textContent='ใช้โค้ด '+v+' แล้ว'}else{coupon=null;m.className='cmsg bad';m.textContent='ไม่พบโค้ดนี้ หรือโค้ดหมดอายุแล้ว'}totals()};
+    }else if(step===2){
+      nx.textContent='ยืนยันคำสั่งซื้อ';nx.disabled=false;
+      const t=new Date();t.setDate(t.getDate()+1);
+      cb.innerHTML=`<button class="back" id="bk">‹ กลับไปแก้ตะกร้า</button>
+        <label class="fld">ชื่อ-นามสกุล ผู้เข้าตรวจ<input id="fn" autocomplete="name"></label>
+        <label class="fld">เบอร์โทร<input id="fp" inputmode="tel" placeholder="08x-xxx-xxxx"></label>
+        <label class="fld">วันที่สะดวกเข้าตรวจ (เปลี่ยนได้ภายหลัง)<input type="date" id="fd" min="${t.toISOString().slice(0,10)}"></label>
+        <label class="fld">ช่วงเวลา<select id="ft"><option>07:00–09:00 (แนะนำ ต้องงดอาหาร)</option><option>09:00–11:00</option><option>13:00–15:00</option></select></label>
+        <div class="fld">ชำระเงินด้วย</div>
+        <div class="pays"><label><input type="radio" name="pay" value="พร้อมเพย์ QR" checked>พร้อมเพย์ QR</label><label><input type="radio" name="pay" value="บัตรเครดิต">บัตรเครดิต</label><label><input type="radio" name="pay" value="ผ่อน 0% 10 เดือน">ผ่อน 0%</label><label><input type="radio" name="pay" value="ชำระที่โรงพยาบาล">จ่ายที่ รพ.</label></div>
+        <div class="err" id="ferr" role="alert"></div><p class="hint">ตัวอย่างระบบ ไม่มีการตัดเงินจริง ข้อมูลไม่ถูกส่งไปที่ใด</p>`;
+      $('#bk').onclick=()=>{step=1;render()};
+    }else{
+      const s=subtotal()-discount(),no='TMC-'+String(Date.now()).slice(-6),n=new Date();
+      const lines=Object.entries(cart).map(([id,q])=>{const p=P.find(x=>x.id===id);return `• ${p.name} x${q} = ${fmt(p.price*q)}`}).join('\n');
+      const d=new Date($('#fd').value+'T00:00');
+      cb.innerHTML=`<div class="done"><h4>ส่งแล้ว (ตัวอย่าง)</h4><p>เลขที่คำสั่งซื้อ ${no} · ฝ่ายตรวจสุขภาพได้รับข้อความนี้ทาง LINE ทันที</p>
+        <div class="lm"><div class="hdr"><i>L</i>LINE OA · ธัญญา เมดิคอล เซ็นเตอร์</div><div class="bub"></div><time>${String(n.getHours()).padStart(2,'0')}:${String(n.getMinutes()).padStart(2,'0')} · อ่านแล้ว</time></div>
+        ${pay==='พร้อมเพย์ QR'?`<div class="qr"><svg viewBox="0 0 21 21" shape-rendering="crispEdges">${qr()}</svg><span>QR ตัวอย่าง ยอด ${fmt(s)} บาท<br>สแกนไม่ได้จริง</span></div>`:''}
+        <button class="btn" style="margin-top:16px" id="again">กลับไปดูแพ็กเกจ</button></div>`;
+      cb.querySelector('.bub').textContent=`คำสั่งซื้อแพ็กเกจใหม่ ${no}\nผู้เข้าตรวจ: ${info.n}\nโทร: ${info.p}\n${lines}\n${discount()?`ส่วนลด ${coupon}: -${fmt(discount())}\n`:''}ยอดชำระ: ${fmt(s)} บาท (${pay})\nวันที่สะดวก: ${d.toLocaleDateString('th-TH',{weekday:'short',day:'numeric',month:'short',year:'numeric'})} ${info.t.split(' ')[0]}\n→ โทรยืนยันนัดภายใน 2 ชม.`;
+      $('#again').onclick=()=>{closeCart();location.hash='packages'};
+    }
+  }
+  let info={},pay='';
+  function qr(){let r='<rect width="21" height="21" fill="#fff"/>';let x=7;for(let i=0;i<21;i++)for(let j=0;j<21;j++){x=(x*73+19)%101;const f=(i<7&&j<7)||(i<7&&j>13)||(i>13&&j<7);const on=f?((i%6===0||j%6===0||(i>13&&(i-14)%6===0)||(j>13&&(j-14)%6===0))||((i%7>1&&i%7<5)&&(j%7>1&&j%7<5))):x%2;if(on)r+=`<rect x="${j}" y="${i}" width="1" height="1" fill="#004176"/>`}return r}
+  cb.addEventListener('click',e=>{const q=e.target.closest('[data-q]');if(q){const id=q.dataset.q;cart[id]+=+q.dataset.v;if(cart[id]<1)delete cart[id];sync();render();return}const r=e.target.closest('[data-rm]');if(r){delete cart[r.dataset.rm];sync();render()}});
+  nx.onclick=()=>{
+    if(step===1){if(count()){step=2;render()}return}
+    const n=$('#fn').value.trim(),p=$('#fp').value.trim(),d=$('#fd').value,er=$('#ferr');
+    const m=!n?'กรุณากรอกชื่อผู้เข้าตรวจ':!/^[0-9\- ]{9,12}$/.test(p)?'กรุณากรอกเบอร์โทรให้ถูกต้อง':!d?'กรุณาเลือกวันที่สะดวกเข้าตรวจ':'';
+    if(m){er.textContent=m;er.style.display='block';return}
+    info={n,p,t:$('#ft').value};pay=document.querySelector('[name=pay]:checked').value;step=3;render();
+  };
+})();
+</script>
+</body>
+</html>

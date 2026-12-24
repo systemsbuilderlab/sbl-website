@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corvane Diagnostics · คอร์เวน ไดแอกนอสติกส์</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=Prompt:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bl:#1078A7;--bl2:#0b5f86;--dk:#231F20;--dk2:#1a1718;--ink:#222;--mut:#666;--line:#e5e5e5;--ease:cubic-bezier(.22,.8,.24,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{overflow-x:clip;scroll-behavior:smooth}
+body{font-family:"Poppins","Prompt",sans-serif;font-weight:400;color:var(--ink);background:#fff;font-size:15px;line-height:1.7;overflow-x:clip}
+.th{font-family:"Prompt","Poppins",sans-serif;font-weight:300}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+.wrap{max-width:1300px;margin:0 auto;padding:0 48px}
+:focus-visible{outline:2px solid var(--bl);outline-offset:3px}
+
+.demo{position:relative;z-index:90;background:#0e0c0d;color:#bdb8b9;font-size:13px;text-align:center;padding:6px 16px;height:32px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:Prompt}
+.demo b{color:#fff;font-weight:500}
+
+/* nav */
+header{position:absolute;left:0;right:0;top:32px;z-index:60;transition:background .4s}
+header.fix{position:fixed;top:0;background:rgba(20,18,19,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.hrow{display:flex;align-items:center;justify-content:space-between;height:84px;gap:20px;transition:height .3s}
+header.fix .hrow{height:66px}
+.logo{display:flex;align-items:center;gap:10px;color:#fff;line-height:1}
+.logo svg{width:40px;height:40px}
+.logo b{display:block;font-weight:600;letter-spacing:.14em;font-size:15px}
+.logo small{display:block;font-size:9px;letter-spacing:.32em;opacity:.75;margin-top:3px}
+nav.mn{display:flex;gap:4px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);border-radius:99px;padding:5px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+nav.mn a{color:#fff;font-size:13px;padding:7px 18px;border-radius:99px;transition:background .3s}
+nav.mn a:hover{background:rgba(255,255,255,.16)}
+.hr{display:flex;align-items:center;gap:14px;color:#fff}
+.sbtn{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.88);color:var(--dk);display:grid;place-items:center}
+.sbtn svg{width:15px;height:15px}
+.lang{display:flex;gap:2px;font-size:12px;border:1px solid rgba(255,255,255,.35);border-radius:99px;padding:2px}
+.lang button{color:#fff;padding:2px 9px;border-radius:99px;font-size:12px}
+.lang button.on{background:#fff;color:var(--dk)}
+.burger{display:none;width:40px;height:40px;place-items:center}
+.burger i{display:block;width:22px;height:1.5px;background:#fff;box-shadow:0 -7px 0 #fff,0 7px 0 #fff}
+.drawer{position:fixed;inset:0;z-index:95;background:rgba(0,0,0,.5);opacity:0;visibility:hidden;overflow:hidden;transition:opacity .3s,visibility .3s}
+.drawer.open{opacity:1;visibility:visible}
+.drawer aside{position:absolute;right:0;top:0;bottom:0;width:min(310px,86vw);background:var(--dk);color:#fff;padding:22px 26px;transform:translateX(100%);transition:transform .4s var(--ease);display:flex;flex-direction:column}
+.drawer.open aside{transform:none}
+.drawer .x{align-self:flex-end;font-size:30px;line-height:1;color:#fff}
+.drawer aside a{padding:12px 0;border-bottom:1px solid rgba(255,255,255,.12);font-size:16px}
+
+/* hero */
+.hero{position:relative;height:100vh;min-height:560px;max-height:900px;background:#0b1720;overflow:hidden;color:#fff}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,20,30,.55) 0,rgba(10,20,30,0) 30%,rgba(10,20,30,0) 50%,rgba(10,20,30,.75))}
+.hc{position:absolute;left:0;right:0;bottom:70px;z-index:2}
+.hc h1{font-size:clamp(30px,3.6vw,52px);font-weight:500;line-height:1.2;letter-spacing:-.01em;max-width:760px}
+.hc h1 span{display:block;overflow:hidden}
+.hc h1 span i{display:block;font-style:normal;transform:translateY(105%);animation:rise 1.1s var(--ease) forwards}
+.hc h1 span:nth-child(2) i{animation-delay:.15s}
+@keyframes rise{to{transform:none}}
+.hc p{font-family:Prompt;font-weight:300;font-size:16px;margin-top:12px;opacity:0;animation:fade 1s .6s forwards;max-width:560px}
+@keyframes fade{to{opacity:.9}}
+.scroll{position:absolute;right:34px;bottom:70px;z-index:2;writing-mode:vertical-rl;font-size:10.5px;letter-spacing:.3em;display:flex;align-items:center;gap:12px}
+.scroll::after{content:"";width:1px;height:60px;background:linear-gradient(#fff,transparent);animation:drip 2s infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.vt{position:absolute;right:34px;top:130px;z-index:2;width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.5);display:grid;place-items:center;color:#fff}
+.vt svg{width:14px;height:14px}
+
+/* intro */
+.intro{position:relative;padding:60px 0 100px;overflow:hidden}
+.ghost{position:absolute;left:50%;transform:translateX(-50%);top:40px;font-size:min(14vw,190px);font-weight:600;letter-spacing:.02em;color:#f3f3f3;white-space:nowrap;line-height:1;pointer-events:none;user-select:none}
+.tag{display:inline-block;border:1px solid #333;border-radius:99px;padding:4px 16px;font-size:11px;letter-spacing:.16em;position:relative}
+.ig{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;margin-top:30px}
+.ig .im{position:relative;aspect-ratio:1/1;border-radius:50%;overflow:hidden;max-width:440px;justify-self:center;width:100%}
+.ig .im img{width:100%;height:100%;object-fit:cover;transform:scale(1.12);transition:transform 1.6s var(--ease)}
+.ig .im.in img{transform:none}
+.ig .im::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 0 0 10px rgba(255,255,255,.6)}
+.h2{font-size:clamp(26px,2.6vw,36px);font-weight:500;line-height:1.3;letter-spacing:-.01em}
+.h2 em{font-style:normal;color:var(--bl);display:block}
+.ig p{font-family:Prompt;font-weight:300;color:#444;margin-top:14px;font-size:15px}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);margin:26px 0 28px}
+.nums div{border-left:1px solid #ccc;padding:0 18px}
+.nums b{display:block;font-size:40px;font-weight:400;line-height:1.1;letter-spacing:-.02em}
+.nums span{font-size:12.5px;color:var(--mut);font-family:Prompt;font-weight:300}
+.pill{display:inline-flex;align-items:center;gap:12px;background:var(--dk);color:#fff;border-radius:99px;padding:6px 6px 6px 20px;font-size:13px;transition:background .3s,gap .3s}
+.pill:hover{background:var(--bl);gap:16px}
+.pill i{width:24px;height:24px;border-radius:50%;background:#fff;color:var(--dk);display:grid;place-items:center}
+.pill i svg{width:11px;height:11px}
+.pill.w{background:#fff;color:var(--dk)}.pill.w i{background:var(--dk);color:#fff}
+.pill.w:hover{background:var(--bl);color:#fff}
+
+/* commitment */
+.cm{position:relative;padding:90px 0;background:linear-gradient(120deg,#f4f7f9,#e9eef2 50%,#f6f8fa)}
+.cm::before{content:"";position:absolute;inset:0;background:url(img/lab.jpg) center/cover;opacity:.08;filter:blur(4px)}
+.cg{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:center}
+.cg h2{color:var(--bl);font-size:clamp(24px,2.4vw,32px);font-weight:500;line-height:1.35}
+.cg blockquote{font-weight:500;font-size:14.5px;margin:18px 0 8px;line-height:1.7}
+.cg p{font-family:Prompt;font-weight:300;font-size:13.5px;color:#666}
+.cg .im{position:relative;aspect-ratio:4/4.3;overflow:hidden}
+.cg .im img{width:100%;height:100%;object-fit:cover}
+.cg .im figcaption{position:absolute;left:16px;bottom:16px;background:rgba(255,255,255,.92);font-size:12px;padding:8px 12px;max-width:80%;line-height:1.5}
+.cg .im figcaption b{display:block;font-size:13.5px;color:var(--bl)}
+
+/* solutions */
+.sol{background:var(--dk);color:#fff;padding:90px 0}
+.sh{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:30px}
+.sh small{display:block;color:#3aa7d8;letter-spacing:.2em;font-size:10.5px}
+.sh h2{font-size:clamp(28px,2.8vw,40px);font-weight:500;line-height:1.2}
+.sh p{font-family:Prompt;font-weight:300;font-size:13.5px;color:#cfcfcf}
+.acc{border-top:1px solid rgba(255,255,255,.14)}
+.ai{border-bottom:1px solid rgba(255,255,255,.14)}
+.ai>button{width:100%;display:flex;align-items:center;gap:10px;padding:24px 0;text-align:left;color:#fff;font-size:17px;font-weight:400;transition:color .3s,padding .4s var(--ease)}
+.ai>button:hover{color:#7cc6e8;padding-left:10px}
+.ai>button span{color:#3aa7d8;font-size:12px}
+.ai>button em{font-style:normal;font-family:Prompt;font-weight:300;font-size:13px;color:#9a9a9a;margin-left:10px}
+.ai>button svg{margin-left:auto;width:16px;height:16px;transition:transform .4s var(--ease)}
+.ai.open>button svg{transform:rotate(90deg)}
+.ap{display:grid;grid-template-rows:0fr;transition:grid-template-rows .55s var(--ease)}
+.ai.open .ap{grid-template-rows:1fr}
+.ap>div{overflow:hidden}
+.apc{display:grid;grid-template-columns:320px 1fr auto;gap:30px;padding:0 0 30px;align-items:start}
+.apc img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.apc p{font-family:Prompt;font-weight:300;font-size:14px;color:#d4d4d4}
+.apc ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.apc li{border:1px solid rgba(255,255,255,.25);border-radius:99px;padding:2px 12px;font-size:12.5px}
+.apc .pill{white-space:nowrap}
+
+/* videos */
+.pv{position:relative;color:#fff;padding:80px 0 90px;background:#0b1720;overflow:hidden}
+.pv::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,20,32,.75),rgba(8,20,32,.92)),url(img/lab.jpg) center/cover}
+.pv .wrap{position:relative}
+.pv small{letter-spacing:.2em;font-size:10.5px}
+.pv h2{font-size:clamp(26px,2.6vw,36px);font-weight:500;line-height:1.3;max-width:640px;margin:8px 0 30px}
+.vtrk{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.vc{text-align:center}
+.vb{position:relative;aspect-ratio:16/10;background:#000;overflow:hidden;cursor:pointer}
+.vb video{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.vb:hover video{transform:scale(1.04)}
+.vb .pl{position:absolute;left:50%;top:50%;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;border:1.5px solid rgba(255,255,255,.85);display:grid;place-items:center;transition:opacity .3s,transform .3s}
+.vb .pl svg{width:13px;height:13px;margin-left:2px}
+.vb.playing .pl{opacity:0;transform:scale(1.4)}
+.vb .dur{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.6);font-size:11px;padding:0 6px;border-radius:3px}
+.vc h3{font-size:16px;font-weight:500;margin:16px 0 6px}
+.vc p{font-family:Prompt;font-weight:300;font-size:13px;color:#cdd6de;max-width:340px;margin:0 auto}
+
+/* news */
+.news{position:relative;padding:90px 0;background:linear-gradient(180deg,#f7f7f7,#fff)}
+.news h2.c{text-align:center;font-size:clamp(26px,2.6vw,36px);font-weight:500;margin-bottom:30px}
+.ng{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.nb img{width:100%;aspect-ratio:16/11;object-fit:cover}
+.nd{display:flex;align-items:center;gap:6px;font-size:11.5px;color:#777;margin-top:14px}
+.nd svg{width:12px;height:12px;color:var(--bl)}
+.nb h3{font-size:17px;font-weight:500;margin-top:4px;line-height:1.45}
+.nb p,.ns p{font-family:Prompt;font-weight:300;font-size:13px;color:#777;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.nl{display:grid;gap:20px}
+.ns{display:grid;grid-template-columns:200px 1fr;gap:20px;align-items:start}
+.ns img{width:100%;aspect-ratio:16/11;object-fit:cover}
+.ns .nd{margin-top:0}
+.ns h3{font-size:15px;font-weight:500;line-height:1.45;margin:2px 0 4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.nb a:hover h3,.ns:hover h3{color:var(--bl)}
+.nmore{text-align:right;margin-top:20px}
+
+/* partners */
+.pt{padding:30px 0 60px;border-top:1px solid var(--line)}
+.pth{display:flex;justify-content:space-between;align-items:center;margin:30px 0 20px}
+.pth h2{font-size:28px;font-weight:500}
+.pth div{display:flex;gap:8px}
+.pth button{width:34px;height:34px;display:grid;place-items:center;color:#888;transition:color .3s}
+.pth button:hover{color:var(--dk)}
+.pth button svg{width:18px;height:18px}
+.ptrk{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;scroll-behavior:smooth}
+.ptrk::-webkit-scrollbar{display:none}
+.lg{flex:0 0 calc((100% - 70px)/6);scroll-snap-align:start;height:96px;border:1px solid #eee;display:flex;align-items:center;justify-content:center;gap:8px;color:#333;font-weight:600;font-size:16px;transition:border-color .3s,box-shadow .3s;filter:grayscale(1);opacity:.75}
+.lg:hover{filter:none;opacity:1;border-color:#d6e6ee;box-shadow:0 6px 18px rgba(0,0,0,.06)}
+.lg svg{width:26px;height:26px}
+.lg small{display:block;font-size:8.5px;font-weight:400;letter-spacing:.1em;color:#888}
+
+/* career / contact */
+.cc{display:grid;grid-template-columns:1fr 1fr}
+.ccc{position:relative;min-height:340px;color:#fff;display:flex;align-items:center;overflow:hidden}
+.ccc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.ccc:hover img{transform:scale(1.05)}
+.ccc::after{content:"";position:absolute;inset:0;background:rgba(20,24,30,.6)}
+.ccc .in{position:relative;z-index:2;padding:0 50px;max-width:560px}
+.ccc h3{font-size:26px;font-weight:500}
+.ccc p{font-family:Prompt;font-weight:300;font-size:14px;opacity:.9;margin:6px 0 16px}
+.ccc .ob{display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);padding:6px 20px;font-size:11.5px;letter-spacing:.16em;transition:background .3s}
+.ccc .ob:hover{background:var(--bl);border-color:var(--bl)}
+
+footer{position:relative;background:var(--dk2);color:#cfcfcf;overflow:hidden;font-size:13px}
+.fg{position:relative;z-index:1;display:grid;grid-template-columns:1.6fr .8fr 1fr;gap:40px;padding:56px 0 40px}
+.fl{display:flex;gap:20px}
+.fl .logo svg{width:52px;height:52px}
+.fl b{display:block;color:#fff;letter-spacing:.06em;font-weight:500;font-size:14px;margin-bottom:6px}
+.fl p{font-family:Prompt;font-weight:300;line-height:1.8}
+.fl .ct{margin-top:12px;color:#fff;font-weight:500;line-height:1.9}
+.fg h4{color:#8a8a8a;font-weight:400;font-size:12.5px;margin-bottom:12px}
+.fg ul{list-style:none;display:grid;gap:8px;color:#fff}
+.fg ul a:hover{color:#7cc6e8}
+.fg .q{display:grid;grid-template-columns:1fr 1fr;gap:8px 20px}
+.fgh{position:absolute;left:50%;bottom:-40px;transform:translateX(-50%);font-size:min(16vw,220px);font-weight:600;color:rgba(255,255,255,.035);white-space:nowrap;line-height:1}
+.fb{position:relative;z-index:1;border-top:1px solid rgba(255,255,255,.12);display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0 22px;flex-wrap:wrap}
+.so{display:flex;gap:10px}
+.so a{width:26px;height:26px;border-radius:50%;border:1px solid rgba(255,255,255,.5);display:grid;place-items:center}
+.so svg{width:12px;height:12px}
+.fb span{font-size:12px}
+.bar{height:5px;background:linear-gradient(90deg,var(--bl),#3aa7d8)}
+
+/* modal */
+.md{position:fixed;inset:0;z-index:100;background:rgba(10,14,18,.6);display:grid;place-items:center;padding:16px;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.md.open{opacity:1;visibility:visible}
+.mb{background:#fff;width:min(620px,100%);max-height:calc(100vh - 32px);overflow:auto;padding:28px 30px;transform:translateY(18px);transition:transform .45s var(--ease)}
+.md.open .mb{transform:none}
+.mh{display:flex;justify-content:space-between;align-items:flex-start}
+.mh h3{font-size:22px;font-weight:500}
+.mh small{display:block;color:var(--bl);letter-spacing:.18em;font-size:10.5px}
+.mh .x{font-size:28px;line-height:1;color:#888}
+.mb .sub{font-family:Prompt;font-weight:300;font-size:13.5px;color:#666;margin:4px 0 16px}
+.r2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fld{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:#555;margin-bottom:12px;font-family:Prompt}
+.fld input,.fld select,.fld textarea{border:1px solid #d5d5d5;padding:9px 12px;font-size:14.5px;background:#fff;border-radius:0;font-family:Prompt;font-weight:300}
+.fld textarea{min-height:80px;resize:vertical}
+.fld input:focus,.fld select:focus,.fld textarea:focus{outline:0;border-color:var(--bl);box-shadow:0 0 0 3px rgba(16,120,167,.12)}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.seg button{border:1px solid #d5d5d5;padding:5px 14px;font-size:13px;font-family:Prompt;transition:.25s}
+.seg button.on{background:var(--dk);border-color:var(--dk);color:#fff}
+.lab{display:block;font-size:12.5px;color:#555;margin-bottom:6px;font-family:Prompt}
+.go{width:100%;background:var(--bl);color:#fff;padding:12px;font-size:14.5px;letter-spacing:.06em;transition:background .3s}
+.go:hover{background:var(--bl2)}
+.err{color:#c0392b;font-size:13px;margin-top:8px;display:none;font-family:Prompt}
+.note{font-size:12px;color:#999;margin-top:8px;text-align:center;font-family:Prompt}
+.ok{display:none;font-family:Prompt}.ok.show{display:block}
+.ok h4{font-size:20px;color:var(--bl);font-weight:500}
+.ok>p{font-size:13.5px;color:#666;margin-bottom:12px;font-weight:300}
+.lm{background:#8CABD8;border-radius:12px;padding:14px}
+.lm .hdr{display:flex;align-items:center;gap:8px;font-size:12.5px;color:#163056;margin-bottom:10px}
+.lm .hdr i{width:24px;height:24px;border-radius:50%;background:#06C755;display:grid;place-items:center;color:#fff;font-style:normal;font-size:11px;font-weight:500}
+.bub{background:#fff;border-radius:4px 16px 16px 16px;padding:10px 14px;font-size:13.5px;line-height:1.7;white-space:pre-line}
+.lm time{display:block;font-size:11px;color:#253f66;margin-top:6px}
+
+.rv{opacity:0;transform:translateY(26px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.hc h1 span i{transform:none}.hc p{opacity:.9}}
+
+@media (max-width:1100px){nav.mn a{padding:7px 12px}.wrap{padding:0 30px}}
+@media (max-width:900px){
+  .wrap{padding:0 20px}
+  nav.mn,.lang,.sbtn{display:none}.burger{display:grid}
+  .hrow{height:64px}
+  .hero{height:640px;min-height:0}
+  .hc{bottom:50px}
+  .hc p{font-size:14px}
+  .scroll{display:none}
+  .vt{top:110px;right:20px}
+  .intro{padding:40px 0 64px}
+  .ghost{top:30px}
+  .ig{grid-template-columns:1fr;gap:30px}
+  .ig .im{max-width:280px}
+  .nums b{font-size:30px}.nums div{padding:0 10px}
+  .cm{padding:64px 0}
+  .cg{grid-template-columns:1fr;gap:28px}
+  .sol{padding:64px 0}
+  .sh{grid-template-columns:1fr;gap:12px}
+  .ai>button{font-size:15.5px;padding:20px 0;flex-wrap:wrap}
+  .ai>button em{display:none}
+  .apc{grid-template-columns:1fr;gap:14px}
+  .apc .pill{justify-self:start}
+  .pv{padding:64px 0}
+  .vtrk{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;scrollbar-width:none}
+  .vtrk::-webkit-scrollbar{display:none}
+  .vc{flex:0 0 84%;scroll-snap-align:start}
+  .news{padding:64px 0}
+  .ng{grid-template-columns:1fr}
+  .ns{grid-template-columns:120px 1fr;gap:14px}
+  .lg{flex-basis:calc((100% - 14px)/2)}
+  .pth h2{font-size:22px}
+  .cc{grid-template-columns:1fr}
+  .ccc{min-height:280px}.ccc .in{padding:0 24px}
+  .fg{grid-template-columns:1fr;gap:28px}
+  .fl{flex-direction:column}
+  .r2{grid-template-columns:1fr}
+  .mb{padding:22px 18px}
+}
+</style>
+</head>
+<body>
+<div class="demo">เว็บไซต์ตัวอย่างโดย <b>ทีม SBL</b> · ข้อมูลสมมติ</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="4.4" stroke-linecap="round"><path d="M22 10a14 14 0 1 0 0 28"/><path d="M28 14l7 20 7-20"/></g><circle cx="22" cy="24" r="3.4" fill="#3aa7d8"/></symbol>
+  <symbol id="i-s" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.6"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></g></symbol>
+  <symbol id="i-r" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.6" d="m9 4 8 8-8 8"/></symbol>
+  <symbol id="i-l" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" d="m15 4-8 8 8 8"/></symbol>
+  <symbol id="i-ar" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M7 17 17 7M8 7h9v9"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4l14 8-14 8z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4h4v16H6zM14 4h4v16h-4z"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></g></symbol>
+  <symbol id="i-fb" viewBox="0 0 24 24"><path fill="currentColor" d="M14 8V6.2c0-.8.2-1.2 1.4-1.2H17V2h-2.6C11.3 2 10.5 3.6 10.5 6v2H8v3h2.5v11H14V11h2.6l.4-3z"/></symbol>
+  <symbol id="i-in" viewBox="0 0 24 24"><path fill="currentColor" d="M4 9h4v12H4zM6 3a2.2 2.2 0 1 1 0 4.4A2.2 2.2 0 0 1 6 3zm5 6h3.8v1.7c.6-1 1.9-2 3.9-2 4 0 4.3 2.6 4.3 6V21h-4v-5.6c0-1.4 0-3.2-2-3.2s-2.2 1.5-2.2 3.1V21H11z"/></symbol>
+  <symbol id="i-line" viewBox="0 0 24 24"><path fill="currentColor" d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.6 1.1-.5 6-3.5 8.2-6 1.5-1.7 1.8-3.3 1.8-4.9C22 6.6 17.5 3 12 3z"/></symbol>
+  <!-- fictional partner marks -->
+  <symbol id="p1" viewBox="0 0 32 32"><path d="M16 3 29 26H3z" fill="none" stroke="#1078A7" stroke-width="3"/></symbol>
+  <symbol id="p2" viewBox="0 0 32 32"><circle cx="11" cy="16" r="8" fill="#e2574c"/><circle cx="21" cy="16" r="8" fill="#1078A7" opacity=".85"/></symbol>
+  <symbol id="p3" viewBox="0 0 32 32"><path d="M6 6c10 0 10 20 20 20M6 26c10 0 10-20 20-20" fill="none" stroke="#2c9a6a" stroke-width="3"/></symbol>
+  <symbol id="p4" viewBox="0 0 32 32"><rect x="5" y="5" width="22" height="22" rx="4" transform="rotate(45 16 16)" fill="none" stroke="#7a4bd1" stroke-width="3"/></symbol>
+  <symbol id="p5" viewBox="0 0 32 32"><path d="M16 4c5 7 8 11 8 15a8 8 0 0 1-16 0c0-4 3-8 8-15z" fill="#3aa7d8"/></symbol>
+  <symbol id="p6" viewBox="0 0 32 32"><path d="M16 3l11 6v14l-11 6-11-6V9z" fill="none" stroke="#e39b2c" stroke-width="3"/></symbol>
+  <symbol id="p7" viewBox="0 0 32 32"><path d="M4 22h6l4-12 4 16 3-8h7" fill="none" stroke="#1078A7" stroke-width="3" stroke-linejoin="round"/></symbol>
+</svg>
+
+<header id="hd">
+  <div class="wrap hrow">
+    <a href="#" class="logo" aria-label="Corvane Diagnostics"><svg><use href="#logo"/></svg><span><b>CORVANE</b><small>DIAGNOSTICS</small></span></a>
+    <nav class="mn" aria-label="เมนูหลัก"><a href="#about">About us</a><a href="#solutions">Our Solutions</a><a href="#news">News &amp; Article</a><a href="#career">Career</a><a href="#videos">Download</a><a href="#" data-q>Contact Us</a></nav>
+    <div class="hr"><button class="sbtn" aria-label="ค้นหา"><svg><use href="#i-s"/></svg></button><div class="lang"><button class="on">TH</button><button>EN</button></div><button class="burger" id="burger" aria-label="เปิดเมนู"><i></i></button></div>
+  </div>
+</header>
+<div class="drawer" id="drawer"><aside>
+  <button class="x" id="dx" aria-label="ปิดเมนู">&times;</button>
+  <a href="#about">About us</a><a href="#solutions">Our Solutions</a><a href="#videos">Product Videos</a><a href="#news">News &amp; Article</a><a href="#career">Career</a><a href="#" data-q>ขอใบเสนอราคา / Contact</a>
+</aside></div>
+
+<section class="hero">
+  <video id="hv" src="img/hero.mp4" poster="img/hero.jpg" autoplay muted loop playsinline></video>
+  <button class="vt" id="vt" aria-label="หยุดวิดีโอ"><svg><use href="#i-pause"/></svg></button>
+  <div class="wrap hc">
+    <h1><span><i>Precise Diagnostics,</i></span><span><i>Confident Clinical Decisions.</i></span></h1>
+    <p>ผู้นำเข้าและดูแลระบบตรวจวินิจฉัยทางห้องแล็บ สำหรับโรงพยาบาลและห้องปฏิบัติการทั่วประเทศไทย</p>
+  </div>
+  <div class="scroll">SCROLL DOWN</div>
+</section>
+
+<section class="intro" id="about">
+  <div class="ghost">CORVANE</div>
+  <div class="wrap">
+    <span class="tag">INTRODUCTION</span>
+    <div class="ig">
+      <figure class="im rv"><img src="img/intro.jpg" alt="ภาพเนื้อเยื่อย้อมสีม่วงใต้กล้องจุลทรรศน์"></figure>
+      <div class="rv">
+        <h2 class="h2"><em>Connecting Lab Technology</em>with Thai Hospitals</h2>
+        <p>คอร์เวน ไดแอกนอสติกส์ นำเข้า ติดตั้ง และดูแลเครื่องมือตรวจวินิจฉัยจากผู้ผลิต 9 รายในยุโรปและเอเชีย ครอบคลุมงานพยาธิวิทยา อณูชีววิทยา มะเร็งวิทยา และระบบอัตโนมัติในห้องแล็บ ทีมวิศวกรบริการ 28 คน ประจำ 4 ภูมิภาค รับประกันเข้าหน้างานภายใน 24 ชั่วโมงในกรุงเทพฯ และปริมณฑล</p>
+        <div class="nums"><div><b data-n="186">0</b><span>เครื่องที่ติดตั้งแล้ว</span></div><div><b data-n="64">0</b><span>โรงพยาบาลและแล็บลูกค้า</span></div><div><b data-n="9">0</b><span>พาร์ทเนอร์ต่างประเทศ</span></div></div>
+        <a href="#solutions" class="pill">Discover Our History <i><svg><use href="#i-r"/></svg></i></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cm">
+  <div class="wrap cg">
+    <div class="rv">
+      <h2>Our commitment to partners<br>and customers</h2>
+      <blockquote>"ปีนี้ Nordlyte Biosystems มอบรางวัลตัวแทนจำหน่ายยอดเยี่ยมแห่งภูมิภาคเอเชียตะวันออกเฉียงใต้ ให้คอร์เวนเป็นปีที่สองติดต่อกัน จากเวลาติดตั้งเฉลี่ย 11 วัน และอัตราเครื่องพร้อมใช้งาน 99.2%"</blockquote>
+      <p>ทุกเครื่องที่เราติดตั้งมีแผนบำรุงรักษารายไตรมาส อะไหล่สำรองในคลังกรุงเทพฯ และการอบรมเจ้าหน้าที่แล็บจนผ่านการประเมินก่อนเริ่มใช้งานจริง</p>
+      <blockquote>"เราวัดผลงานจากเวลาที่เครื่องของลูกค้าหยุดทำงาน ไม่ใช่จากยอดขาย" — ฝ่ายบริการลูกค้า คอร์เวน</blockquote>
+      <p>ชื่อบริษัท รางวัล และตัวเลขในหน้านี้เป็นข้อมูลสมมติเพื่อแสดงตัวอย่างเว็บไซต์</p>
+    </div>
+    <figure class="im rv"><img src="img/award.jpg" alt="ถ้วยรางวัลรูปดาวสีทองบนพื้นสีเข้ม" loading="lazy"><figcaption><b>Distributor of the Year 2568</b>Nordlyte Biosystems · SEA Region (ชื่อสมมติ)</figcaption></figure>
+  </div>
+</section>
+
+<section class="sol" id="solutions">
+  <div class="wrap">
+    <div class="sh rv"><div><small>SOLUTIONS</small><h2>Discover Our Solutions</h2></div><p>คอร์เวนเชื่อมโรงพยาบาลและห้องปฏิบัติการเข้ากับเทคโนโลยีตรวจวินิจฉัยจากผู้ผลิตชั้นนำ ตั้งแต่การเตรียมชิ้นเนื้อจนถึงการตรวจยีน พร้อมทีมดูแลหลังการขาย</p></div>
+    <div class="acc" id="acc">
+      <div class="ai"><button aria-expanded="false"><span>01.</span>Oncology<em>มะเร็งวิทยา</em><svg><use href="#i-ar"/></svg></button><div class="ap"><div><div class="apc"><img src="img/s-onco.jpg" alt="เซลล์เม็ดเลือดย้อมสีใต้กล้องจุลทรรศน์" loading="lazy"><div><p>ตรวจการกลายพันธุ์ของยีนในมะเร็งปอดและลำไส้ใหญ่ด้วยระบบอัตโนมัติ ใส่ตัวอย่างชิ้นเนื้อแล้วได้ผลใน 150 นาที ไม่ต้องสกัด DNA แยก</p><ul><li>Rapid Mutation Panel</li><li>Digital PCR</li><li>FISH Probes</li><li>Reference Standards</li></ul></div><button class="pill w" data-q="Oncology">ขอใบเสนอราคา <i><svg><use href="#i-r"/></svg></i></button></div></div></div></div>
+      <div class="ai"><button aria-expanded="false"><span>02.</span>Pathology Solutions<em>พยาธิวิทยา</em><svg><use href="#i-ar"/></svg></button><div class="ap"><div><div class="apc"><img src="img/s-path.jpg" alt="เจ้าหน้าที่ถือสไลด์ตัวอย่างหน้าตู้เก็บสไลด์" loading="lazy"><div><p>เครื่องตัดชิ้นเนื้อ เครื่องย้อมสี และระบบติดฉลากสไลด์ด้วยเลเซอร์ ลดความผิดพลาดในการสลับตัวอย่าง ติดตามได้ทุกขั้นด้วยบาร์โค้ด</p><ul><li>Automated Microtome</li><li>Slide Stainer</li><li>Laser Slide Labeler</li></ul></div><button class="pill w" data-q="Pathology Solutions">ขอใบเสนอราคา <i><svg><use href="#i-r"/></svg></i></button></div></div></div></div>
+      <div class="ai"><button aria-expanded="false"><span>03.</span>Pathology Automation<em>ระบบอัตโนมัติ</em><svg><use href="#i-ar"/></svg></button><div class="ap"><div><div class="apc"><img src="img/s-auto.jpg" alt="เครื่องวิเคราะห์ตัวอย่างอัตโนมัติหลายช่อง" loading="lazy"><div><p>ระบบจัดเก็บบล็อกชิ้นเนื้อและสไลด์แบบหุ่นยนต์ เก็บได้ 60,000 สไลด์ในพื้นที่ 4 ตารางเมตร ค้นหาและดึงออกได้ใน 30 วินาที</p><ul><li>Robotic Archive</li><li>Sample Tracking</li><li>Digital Slide Scanner</li></ul></div><button class="pill w" data-q="Pathology Automation">ขอใบเสนอราคา <i><svg><use href="#i-r"/></svg></i></button></div></div></div></div>
+      <div class="ai"><button aria-expanded="false"><span>04.</span>Molecular Diagnostics<em>อณูชีววิทยา</em><svg><use href="#i-ar"/></svg></button><div class="ap"><div><div class="apc"><img src="img/s-mol.jpg" alt="ปิเปตหลายช่องดูดน้ำยาสีแดงลงเพลต" loading="lazy"><div><p>แพลตฟอร์มตรวจโมเลกุลแบบครบวงจร ตั้งแต่สกัดสารพันธุกรรมถึงรายงานผล ตรวจได้ 96 ตัวอย่างต่อรอบ ใช้น้ำยาสำเร็จรูปพร้อมใช้</p><ul><li>Sample-to-Result Platform</li><li>Respiratory Panel</li><li>STI Panel</li></ul></div><button class="pill w" data-q="Molecular Diagnostics">ขอใบเสนอราคา <i><svg><use href="#i-r"/></svg></i></button></div></div></div></div>
+      <div class="ai"><button aria-expanded="false"><span>05.</span>Women's Health<em>สุขภาพสตรี</em><svg><use href="#i-ar"/></svg></button><div class="ap"><div><div class="apc"><img src="img/s-women.jpg" alt="เจ้าหน้าที่จัดหลอดเลือดตัวอย่างบนโต๊ะแล็บ" loading="lazy"><div><p>ตรวจคัดกรองมะเร็งปากมดลูกด้วยการตรวจ HPV และเซลล์วิทยาแบบน้ำ เก็บตัวอย่างครั้งเดียวตรวจได้ทั้งสองแบบ</p><ul><li>HPV mRNA Assay</li><li>Liquid-based Cytology</li><li>Prenatal Screening</li></ul></div><button class="pill w" data-q="Women's Health">ขอใบเสนอราคา <i><svg><use href="#i-r"/></svg></i></button></div></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="pv" id="videos">
+  <div class="wrap">
+    <small>PRODUCT VIDEOS</small>
+    <h2 class="rv">Discover our technologies, products and solutions through video.</h2>
+    <div class="vtrk">
+      <div class="vc rv"><div class="vb"><video src="img/v-cells.mp4" poster="img/v-cells.jpg" muted loop playsinline preload="none"></video><span class="pl"><svg><use href="#i-play"/></svg></span><span class="dur">0:09</span></div><h3>Digital PCR — นับสารพันธุกรรมทีละโมเลกุล</h3><p>วัดปริมาณยีนเป้าหมายได้แม่นยำโดยไม่ต้องใช้กราฟมาตรฐาน เหมาะกับการติดตามผลการรักษามะเร็งเม็ดเลือด</p></div>
+      <div class="vc rv"><div class="vb"><video src="img/v-micro.mp4" poster="img/v-micro.jpg" muted loop playsinline preload="none"></video><span class="pl"><svg><use href="#i-play"/></svg></span><span class="dur">0:09</span></div><h3>Liquid-based Cytology — ทุกสไลด์อ่านง่ายขึ้น</h3><p>เตรียมสไลด์ด้วยเครื่องอัตโนมัติ เซลล์กระจายเป็นชั้นเดียว ลดสไลด์ที่ต้องเก็บตัวอย่างซ้ำ</p></div>
+      <div class="vc rv"><div class="vb"><video src="img/v-tech.mp4" poster="img/v-tech.jpg" muted loop playsinline preload="none"></video><span class="pl"><svg><use href="#i-play"/></svg></span><span class="dur">0:09</span></div><h3>Inside Our Training Lab</h3><p>ศูนย์อบรมที่บางนา เจ้าหน้าที่แล็บลูกค้าฝึกใช้เครื่องจริงก่อนติดตั้ง หลักสูตร 2–3 วัน</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="news" id="news">
+  <div class="wrap">
+    <h2 class="c rv">News &amp; Articles</h2>
+    <div class="ng">
+      <article class="nb rv"><a href="#news"><img src="img/n1.jpg" alt="เครื่องวิเคราะห์อัตโนมัติพร้อมจอสัมผัสและหลอดตัวอย่าง" loading="lazy"><div class="nd"><svg><use href="#i-cal"/></svg>18 ธันวาคม 2569</div><h3>จากการระบุตัวอย่างถึงความปลอดภัยผู้ป่วย: ทำไมแล็บพยาธิควรเลิกเขียนฉลากด้วยมือ</h3><p>ข้อมูลจากแล็บลูกค้า 12 แห่งพบว่าการติดฉลากด้วยเลเซอร์ลดการสลับสไลด์จาก 3 ใน 10,000 เหลือเกือบศูนย์ ภายใน 6 เดือนแรก</p></a></article>
+      <div class="nl">
+        <a href="#news" class="ns rv"><img src="img/n2.jpg" alt="แขนหุ่นยนต์ดูดตัวอย่างลงเพลต" loading="lazy"><div><div class="nd"><svg><use href="#i-cal"/></svg>10 ธันวาคม 2569</div><h3>อนาคตของการจัดเก็บสไลด์: หุ่นยนต์ ระบบดิจิทัล และการค้นหาใน 30 วินาที</h3><p>ระบบจัดเก็บอัตโนมัติช่วยแล็บที่มีสไลด์เกิน 1 ล้านชิ้นอย่างไร</p></div></a>
+        <a href="#news" class="ns rv"><img src="img/n3.jpg" alt="ปิเปตหลายช่องในห้องแล็บ" loading="lazy"><div><div class="nd"><svg><use href="#i-cal"/></svg>2 ธันวาคม 2569</div><h3>เมื่อเทคโนโลยีเซมิคอนดักเตอร์มาเจอการตรวจโมเลกุล</h3><p>ชิป PCR ขนาดเล็กทำให้เครื่องตรวจเล็กลงและเร็วขึ้นได้อย่างไร</p></div></a>
+        <a href="#news" class="ns rv"><img src="img/n4.jpg" alt="หลอดเลือดตัวอย่างหน้าเครื่องปั่นเหวี่ยง" loading="lazy"><div><div class="nd"><svg><use href="#i-cal"/></svg>25 พฤศจิกายน 2569</div><h3>คัดกรองมะเร็งปากมดลูกด้วย HPV mRNA: ต่างจาก HPV DNA ตรงไหน</h3><p>สรุปงานวิจัยและแนวทางการใช้ในโรงพยาบาลรัฐ</p></div></a>
+      </div>
+    </div>
+    <div class="nmore"><a href="#news" class="pill">View All News &amp; Articles <i><svg><use href="#i-r"/></svg></i></a></div>
+  </div>
+</section>
+
+<section class="pt">
+  <div class="wrap">
+    <div class="pth"><h2>Our Partners</h2><div><button id="pp" aria-label="ก่อนหน้า"><svg><use href="#i-l"/></svg></button><button id="pn" aria-label="ถัดไป"><svg><use href="#i-r"/></svg></button></div></div>
+    <div class="ptrk" id="ptrk">
+      <div class="lg"><svg><use href="#p1"/></svg><span>Nordlyte<small>BIOSYSTEMS</small></span></div>
+      <div class="lg"><svg><use href="#p2"/></svg><span>Helixa<small>MOLECULAR</small></span></div>
+      <div class="lg"><svg><use href="#p3"/></svg><span>Genvora</span></div>
+      <div class="lg"><svg><use href="#p4"/></svg><span>Quanta<small>PATHOLOGY</small></span></div>
+      <div class="lg"><svg><use href="#p5"/></svg><span>Aquilab</span></div>
+      <div class="lg"><svg><use href="#p6"/></svg><span>Hexacyte</span></div>
+      <div class="lg"><svg><use href="#p7"/></svg><span>Pulsegen<small>DIAGNOSTICS</small></span></div>
+    </div>
+    <p class="th" style="font-size:12px;color:#999;margin-top:10px">ชื่อและโลโก้พาร์ทเนอร์ทั้งหมดเป็นชื่อสมมติ</p>
+  </div>
+</section>
+
+<section class="cc" id="career">
+  <div class="ccc"><img src="img/career.jpg" alt="นักวิทยาศาสตร์สองคนทำงานร่วมกันในห้องแล็บ" loading="lazy"><div class="in"><h3>Career</h3><p>เปิดรับวิศวกรบริการ 4 ตำแหน่ง (กรุงเทพฯ เชียงใหม่ ขอนแก่น หาดใหญ่) และผู้เชี่ยวชาญผลิตภัณฑ์ด้านอณูชีววิทยา รับนักเทคนิคการแพทย์จบใหม่</p><a href="#" class="ob" data-q="สมัครงาน">VIEW MORE</a></div></div>
+  <div class="ccc"><img src="img/contact.jpg" alt="นักวิทยาศาสตร์คุยกันพร้อมแท็บเล็ต" loading="lazy"><div class="in"><h3>Get In Contact</h3><p>ขอใบเสนอราคา นัดสาธิตเครื่อง หรือแจ้งซ่อม ทีมงานตอบกลับภายใน 1 วันทำการ</p><a href="#" class="ob" data-q>CONTACT NOW</a></div></div>
+</section>
+
+<footer>
+  <div class="fgh">CORVANE</div>
+  <div class="wrap">
+    <div class="fg">
+      <div class="fl"><span class="logo"><svg><use href="#logo"/></svg></span><div><b>CORVANE DIAGNOSTICS CO., LTD. (ชื่อสมมติ)</b><p>อาคารสำนักงาน ถนนบางนา-ตราด กรุงเทพมหานคร (ที่อยู่สมมติ)</p><div class="ct">Email : sales@corvane-demo.example<br>Tel. 08x-xxx-xxxx</div></div></div>
+      <div><h4>Our Solutions</h4><ul><li><a href="#solutions">Oncology</a></li><li><a href="#solutions">Pathology Solutions</a></li><li><a href="#solutions">Pathology Automation</a></li><li><a href="#solutions">Molecular Diagnostics</a></li><li><a href="#solutions">Women's Health</a></li></ul></div>
+      <div><h4>Quick Links</h4><ul class="q"><li><a href="#about">About Us</a></li><li><a href="#news">News &amp; Articles</a></li><li><a href="#videos">Download</a></li><li><a href="#career">Career</a></li><li><a href="#" data-q>Contact Us</a></li><li><a href="#">Privacy Policy</a></li></ul></div>
+    </div>
+    <div class="fb"><div class="so"><a href="#" aria-label="Facebook"><svg><use href="#i-fb"/></svg></a><a href="#" aria-label="LinkedIn"><svg><use href="#i-in"/></svg></a><a href="#" aria-label="LINE"><svg><use href="#i-line"/></svg></a></div><span class="th">ภาพจาก Pexels และวิดีโอจาก Mixkit · เว็บไซต์ตัวอย่าง ข้อมูลสมมติ</span><span>© 2026 Corvane Diagnostics (fictional)</span></div>
+  </div>
+  <div class="bar"></div>
+</footer>
+
+<div class="md" id="md" role="dialog" aria-modal="true" aria-labelledby="mt">
+  <div class="mb">
+    <div class="mh"><div><small>GET IN CONTACT</small><h3 id="mt">ขอใบเสนอราคา / นัดสาธิต</h3></div><button class="x" id="mx" aria-label="ปิด">&times;</button></div>
+    <p class="sub">กรอกข้อมูลหน่วยงาน ผู้เชี่ยวชาญผลิตภัณฑ์จะติดต่อกลับภายใน 1 วันทำการ</p>
+    <form id="qf" novalidate>
+      <div id="fbody">
+        <span class="lab">ต้องการ</span>
+        <div class="seg" id="seg"><button type="button" class="on">ใบเสนอราคา</button><button type="button">นัดสาธิตเครื่อง</button><button type="button">แจ้งซ่อม/บริการ</button><button type="button">สมัครงาน</button></div>
+        <div class="r2"><label class="fld">ชื่อหน่วยงาน / โรงพยาบาล<input id="org"></label><label class="fld">ชื่อผู้ติดต่อ<input id="nm" autocomplete="name"></label></div>
+        <div class="r2"><label class="fld">เบอร์โทร<input id="ph" inputmode="tel" placeholder="08x-xxx-xxxx"></label><label class="fld">อีเมล<input id="em" type="email" placeholder="name@hospital.example"></label></div>
+        <label class="fld">กลุ่มผลิตภัณฑ์<select id="sl"><option>Oncology</option><option>Pathology Solutions</option><option>Pathology Automation</option><option>Molecular Diagnostics</option><option>Women's Health</option><option>ยังไม่แน่ใจ</option></select></label>
+        <label class="fld">รายละเอียด (ปริมาณตัวอย่างต่อวัน, เครื่องที่ใช้อยู่)<textarea id="msg" placeholder="เช่น ตรวจ HPV ประมาณ 120 ตัวอย่าง/วัน ใช้เครื่องเดิมมา 7 ปี"></textarea></label>
+        <button class="go" type="submit">SEND REQUEST</button>
+        <div class="err" id="err" role="alert"></div>
+        <p class="note">ตัวอย่างระบบ ข้อมูลไม่ถูกส่งไปที่ใด</p>
+      </div>
+      <div class="ok" id="ok" role="status">
+        <h4>ส่งแล้ว (ตัวอย่าง)</h4>
+        <p>ทีมขายได้รับข้อความนี้ในกลุ่ม LINE ทันที</p>
+        <div class="lm"><div class="hdr"><i>L</i>LINE · Corvane Sales Team</div><div class="bub" id="lm"></div><time id="lt"></time></div>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+(()=>{
+  const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+  const hd=$('#hd'),hero=$('.hero');const sc=()=>hd.classList.toggle('fix',scrollY>hero.offsetHeight-80);sc();addEventListener('scroll',sc,{passive:true});
+  const dw=$('#drawer');$('#burger').onclick=()=>dw.classList.add('open');$('#dx').onclick=()=>dw.classList.remove('open');
+  dw.addEventListener('click',e=>{if(e.target===dw||e.target.tagName==='A')dw.classList.remove('open')});
+  $$('.lang button').forEach(b=>b.onclick=()=>$$('.lang button').forEach(x=>x.classList.toggle('on',x===b)));
+
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);e.target.querySelectorAll('[data-n]').forEach(count)}}),{threshold:.12});
+  $$('.rv').forEach(el=>io.observe(el));
+  function count(el){const n=+el.dataset.n,t0=performance.now(),d=1400,suf='+';if(matchMedia('(prefers-reduced-motion: reduce)').matches){el.textContent=n+suf;return}
+    const f=t=>{const p=Math.min(1,(t-t0)/d),e=1-Math.pow(1-p,3);el.textContent=Math.round(n*e)+(p===1?suf:'');if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+
+  // hero video toggle
+  const hv=$('#hv'),vt=$('#vt');vt.onclick=()=>{if(hv.paused){hv.play();vt.innerHTML='<svg><use href="#i-pause"/></svg>';vt.setAttribute('aria-label','หยุดวิดีโอ')}else{hv.pause();vt.innerHTML='<svg><use href="#i-play"/></svg>';vt.setAttribute('aria-label','เล่นวิดีโอ')}};
+
+  // accordion
+  $$('.ai>button').forEach(b=>b.onclick=()=>{const it=b.parentElement,open=!it.classList.contains('open');$$('.ai').forEach(x=>{x.classList.remove('open');x.firstElementChild.setAttribute('aria-expanded','false')});if(open){it.classList.add('open');b.setAttribute('aria-expanded','true')}});
+  $('.ai').classList.add('open');$('.ai>button').setAttribute('aria-expanded','true');
+
+  // product videos
+  $$('.vb').forEach(vb=>{const v=vb.querySelector('video');vb.onclick=()=>{if(v.paused){$$('.vb video').forEach(o=>{if(o!==v){o.pause();o.parentElement.classList.remove('playing')}});v.play().catch(()=>{});vb.classList.add('playing')}else{v.pause();vb.classList.remove('playing')}}});
+
+  // partners
+  const pt=$('#ptrk');$('#pp').onclick=()=>pt.scrollBy({left:-pt.clientWidth/2});$('#pn').onclick=()=>pt.scrollBy({left:pt.clientWidth/2});
+
+  // modal form
+  const md=$('#md'),seg=$('#seg');let kind='ใบเสนอราคา';
+  const pickSeg=t=>{[...seg.children].forEach(x=>x.classList.toggle('on',x.textContent===t));kind=t};
+  seg.onclick=e=>{const b=e.target.closest('button');if(b)pickSeg(b.textContent)};
+  document.addEventListener('click',e=>{const q=e.target.closest('[data-q]');if(!q)return;e.preventDefault();dw.classList.remove('open');const v=q.dataset.q;
+    if(v==='สมัครงาน')pickSeg('สมัครงาน');else{pickSeg('ใบเสนอราคา');if(v)$('#sl').value=v}
+    $('#fbody').style.display='';$('#ok').classList.remove('show');md.classList.add('open');setTimeout(()=>$('#org').focus(),300)});
+  const close=()=>md.classList.remove('open');$('#mx').onclick=close;md.onclick=e=>{if(e.target===md)close()};addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+  $('#qf').addEventListener('submit',e=>{e.preventDefault();const org=$('#org').value.trim(),nm=$('#nm').value.trim(),ph=$('#ph').value.trim(),em=$('#em').value.trim(),er=$('#err');
+    const m=!org?'กรุณากรอกชื่อหน่วยงาน':!nm?'กรุณากรอกชื่อผู้ติดต่อ':!/^[0-9\- ]{9,12}$/.test(ph)?'กรุณากรอกเบอร์โทรให้ถูกต้อง':(em&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em))?'รูปแบบอีเมลไม่ถูกต้อง':'';
+    if(m){er.textContent=m;er.style.display='block';return}er.style.display='none';
+    const msg=$('#msg').value.trim();
+    $('#lm').textContent=`คำขอใหม่จากเว็บไซต์: ${kind}\nหน่วยงาน: ${org}\nผู้ติดต่อ: ${nm}\nโทร: ${ph}${em?'\nอีเมล: '+em:''}\nกลุ่มผลิตภัณฑ์: ${$('#sl').value}${msg?'\nรายละเอียด: '+msg:''}\n→ ผู้เชี่ยวชาญผลิตภัณฑ์ติดต่อกลับภายใน 1 วันทำการ`;
+    const t=new Date();$('#lt').textContent=`${String(t.getHours()).padStart(2,'0')}:${String(t.getMinutes()).padStart(2,'0')} · อ่านแล้ว 3`;
+    $('#fbody').style.display='none';$('#ok').classList.add('show')});
+})();
+</script>
+</body>
+</html>

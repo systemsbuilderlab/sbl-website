@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>ละมุน Frames · ช่างภาพพรีเวดดิ้ง งานแต่ง ชุดไทย รับปริญญา</title>
+<meta name="description" content="ช่างภาพคู่ ต้น & ฝน ถ่ายพรีเวดดิ้ง งานแต่ง ชุดไทย รับปริญญา และครอบครัว แสงธรรมชาติ โทนอบอุ่น เช็กวันว่างและคำนวณแพ็กเกจได้ทันที">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Maitree:wght@400;600&family=KoHo:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bone:#FBF7F4;--blush:#F2E4DE;--blush2:#E7CFC6;--wine:#6B1E2A;--wine2:#541621;--ink:#2B1B1E;--mu:#7D6A6C;--line:#E6D6CF}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'KoHo',sans-serif;background:var(--bone);color:var(--ink);font-size:17px;line-height:1.75;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.demo{position:relative;z-index:70;background:#1E1214;color:#BFAEB0;font-size:13px;text-align:center;padding:6px 16px;height:32px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.demo b{color:#fff}
+.wrap{max-width:1260px;margin:0 auto;padding:0 36px}
+.is{font-family:'Instrument Serif',serif;font-weight:400}
+.ey{font-family:'Instrument Serif';font-style:italic;font-size:22px;color:var(--wine)}
+h2{font-family:'Maitree',serif;font-weight:600;font-size:clamp(32px,3.8vw,50px);line-height:1.3;margin:6px 0 16px}
+h2 em{font-style:normal;color:var(--wine)}
+.lead{color:var(--mu);max-width:560px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:52px;padding:0 28px;font-weight:600;font-size:16px;transition:.25s;white-space:nowrap}
+.btn svg{width:19px;height:19px}
+.bw{background:var(--wine);color:#fff}.bw:hover{background:var(--wine2)}
+.bl{border:1px solid currentColor}.bl:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .9s,transform .9s}
+.rv.in{opacity:1;transform:none}
+
+header{position:absolute;left:0;right:0;top:32px;z-index:60}
+.hb{display:flex;align-items:center;justify-content:space-between;height:84px}
+.logo{font-family:'Instrument Serif';font-size:30px;line-height:1;display:flex;align-items:baseline;gap:8px}
+.logo span{font-family:'Maitree';font-size:20px;font-weight:600}
+nav{display:flex;gap:30px;font-weight:500;font-size:16px}
+nav a{position:relative}
+nav a::after{content:'';position:absolute;left:0;right:100%;bottom:0;height:1px;background:currentColor;transition:right .3s}
+nav a:hover::after{right:0}
+.hr{display:flex;gap:12px;align-items:center}
+.hr .btn{height:44px;padding:0 20px;font-size:15px}
+.mb{display:none;width:44px;height:44px;border:1px solid var(--ink);align-items:center;justify-content:center}
+.mb svg{width:20px}
+.dr{position:fixed;inset:0;z-index:80;background:var(--blush);padding:30px;display:flex;flex-direction:column;justify-content:center;gap:6px;opacity:0;visibility:hidden;transition:.35s}
+.dr.show{opacity:1;visibility:visible}
+.dr a{font-family:'Maitree';font-weight:600;font-size:32px}
+.dr .dx{position:absolute;right:22px;top:22px;width:46px;height:46px;border:1px solid var(--ink);display:flex;align-items:center;justify-content:center}
+.dr .dx svg{width:20px}
+
+/* hero */
+.hero{padding-top:150px;background:var(--blush);overflow:hidden;position:relative}
+.htop{display:grid;grid-template-columns:1fr auto;align-items:end;gap:40px}
+.word{font-family:'Instrument Serif';font-style:italic;font-size:clamp(110px,19vw,300px);line-height:.78;letter-spacing:-.03em;color:var(--wine);margin-left:-.04em}
+.hside{max-width:340px;padding-bottom:26px}
+.hside p{font-size:17px}
+.hside .btn{margin-top:20px}
+.avail{display:inline-flex;align-items:center;gap:8px;font-size:14px;margin-bottom:14px;background:var(--bone);padding:4px 14px;border-radius:999px}
+.avail i{width:8px;height:8px;border-radius:50%;background:#3F9B5F}
+.strip{margin-top:46px;display:flex;gap:16px;width:max-content;animation:run 60s linear infinite;padding-bottom:46px}
+.strip:hover{animation-play-state:paused}
+.strip figure{position:relative;flex:none}
+.strip img{height:400px;width:auto;object-fit:cover}
+.strip figure:nth-child(even) img{height:330px;margin-top:70px}
+.strip figcaption{position:absolute;left:12px;bottom:10px;font-family:'Instrument Serif';font-style:italic;color:#fff;font-size:19px;text-shadow:0 1px 8px rgba(0,0,0,.4)}
+@keyframes run{to{transform:translateX(-50%)}}
+.hsub{position:absolute;left:36px;bottom:14px;font-size:13px;color:var(--mu)}
+
+/* intro */
+.sec{padding:120px 0}
+.intro{display:grid;grid-template-columns:1.1fr 1fr;gap:80px;align-items:center}
+.intro .big{font-family:'Maitree';font-size:clamp(24px,2.4vw,32px);line-height:1.6}
+.intro .big em{font-style:normal;color:var(--wine);font-weight:600}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.duo img{aspect-ratio:3/4;object-fit:cover;width:100%}
+.duo figure:last-child{margin-top:60px}
+.duo figcaption{font-size:14px;color:var(--mu);margin-top:8px}
+.duo figcaption b{color:var(--ink);font-family:'Maitree';font-weight:600;font-size:16px;display:block}
+.nums{display:flex;gap:44px;margin-top:36px;flex-wrap:wrap}
+.nums b{font-family:'Instrument Serif';font-size:52px;line-height:1;display:block;color:var(--wine)}
+.nums span{font-size:14.5px;color:var(--mu)}
+
+/* portfolio */
+.pf-h{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap}
+.filters{display:flex;gap:6px;flex-wrap:wrap}
+.filters button{height:40px;padding:0 18px;border:1px solid var(--line);border-radius:999px;font-size:15px;font-weight:500;transition:.2s}
+.filters button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.grid{columns:3;column-gap:16px;margin-top:40px}
+.grid button{display:block;width:100%;margin-bottom:16px;break-inside:avoid;position:relative;overflow:hidden;text-align:left}
+.grid img{width:100%;transition:transform .8s}
+.grid button:hover img{transform:scale(1.04)}
+.grid button span{position:absolute;left:0;right:0;bottom:0;padding:30px 16px 12px;background:linear-gradient(transparent,rgba(43,27,30,.6));color:#fff;font-size:14px;opacity:0;transition:.3s}
+.grid button:hover span,.grid button:focus-visible span{opacity:1}
+.grid button.hide{display:none}
+
+.lb{position:fixed;inset:0;z-index:90;background:rgba(30,18,20,.94);display:none;align-items:center;justify-content:center;padding:60px 80px}
+.lb.show{display:flex}
+.lb img{max-height:82vh;max-width:100%;object-fit:contain}
+.lb p{position:absolute;left:0;right:0;bottom:22px;text-align:center;color:#E8DADA;font-size:15px}
+.lb button{position:absolute;color:#fff;width:52px;height:52px;border:1px solid rgba(255,255,255,.3);border-radius:50%;display:flex;align-items:center;justify-content:center}
+.lb button svg{width:22px}
+.lb .lx{right:22px;top:22px}.lb .lp{left:18px;top:50%;transform:translateY(-50%)}.lb .ln{right:18px;top:50%;transform:translateY(-50%)}
+
+/* packages */
+.pk{background:var(--ink);color:var(--bone)}
+.pk .ey{color:#E9B8B2}
+.pk .lead{color:#C7B6B8}
+.pkg{display:grid;grid-template-columns:1.25fr 1fr;gap:50px;margin-top:50px;align-items:start}
+.types{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.type{position:relative;border:1px solid rgba(251,247,244,.18);padding:20px 22px;text-align:left;transition:.2s;display:block}
+.type:hover{border-color:rgba(251,247,244,.45)}
+.type[aria-pressed=true]{background:var(--bone);color:var(--ink);border-color:var(--bone)}
+.type b{font-family:'Maitree';font-weight:600;font-size:19px;display:block}
+.type small{display:block;font-size:14px;opacity:.75;line-height:1.5;margin-top:2px}
+.type .p{font-family:'Instrument Serif';font-size:28px;line-height:1;margin-top:14px;display:block}
+.adds{margin-top:30px}
+.adds h3{font-family:'Instrument Serif';font-style:italic;font-weight:400;font-size:24px;margin-bottom:10px;color:#E9B8B2}
+.add{display:flex;align-items:center;gap:14px;padding:12px 0;border-top:1px solid rgba(251,247,244,.12);cursor:pointer}
+.add input{appearance:none;width:22px;height:22px;border:1.5px solid rgba(251,247,244,.5);flex:none;display:grid;place-content:center;cursor:pointer}
+.add input:checked{background:#E9B8B2;border-color:#E9B8B2}
+.add input:checked::after{content:'';width:10px;height:6px;border-left:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:rotate(-45deg) translate(1px,-1px)}
+.add span{flex:1}
+.add small{display:block;font-size:13.5px;color:#A99597}
+.add em{font-style:normal;font-family:'Instrument Serif';font-size:22px}
+.add.off{opacity:.35;pointer-events:none}
+.sum{background:var(--blush);color:var(--ink);padding:34px;position:sticky;top:30px}
+.sum h3{font-family:'Maitree';font-weight:600;font-size:24px}
+.sum ul{list-style:none;margin:16px 0;font-size:15.5px}
+.sum li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px dashed var(--blush2)}
+.sum li span:last-child{font-family:'Instrument Serif';font-size:19px;white-space:nowrap}
+.get{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:18px 0}
+.get div{background:var(--bone);padding:10px;text-align:center}
+.get b{font-family:'Instrument Serif';font-size:30px;line-height:1.1;display:block;color:var(--wine)}
+.get span{font-size:12.5px;color:var(--mu)}
+.tot{display:flex;justify-content:space-between;align-items:baseline;margin-top:8px}
+.tot b{font-family:'Instrument Serif';font-size:54px;line-height:1;color:var(--wine)}
+.dep{font-size:14px;color:var(--mu);margin-top:6px}
+.sum .btn{width:100%;margin-top:20px}
+
+/* calendar */
+.calw{display:grid;grid-template-columns:1fr 1.15fr;gap:70px;align-items:center}
+.cal{background:#fff;border:1px solid var(--line);padding:30px}
+.ch{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.ch b{font-family:'Maitree';font-weight:600;font-size:22px}
+.ch button{width:40px;height:40px;border:1px solid var(--line);border-radius:50%;display:flex;align-items:center;justify-content:center}
+.ch button:disabled{opacity:.3;cursor:default}
+.ch svg{width:18px}
+.dow,.days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center}
+.dow span{font-size:13px;color:var(--mu);padding-bottom:4px}
+.days button{aspect-ratio:1/1;font-family:'Instrument Serif';font-size:21px;position:relative;border:1px solid transparent;transition:.15s}
+.days button:hover:not(:disabled){border-color:var(--ink)}
+.days button.full{color:#C9B9B6;text-decoration:line-through;cursor:not-allowed}
+.days button.few::after{content:'';position:absolute;left:50%;bottom:6px;width:5px;height:5px;border-radius:50%;background:#D98A2B;transform:translateX(-50%)}
+.days button.lucky{background:var(--blush)}
+.days button[aria-pressed=true]{background:var(--wine);color:#fff}
+.days .pad{visibility:hidden}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:13.5px;color:var(--mu);margin-top:18px}
+.legend i{display:inline-block;width:14px;height:14px;vertical-align:-2px;margin-right:6px}
+.pick{margin-top:16px;font-size:15px;min-height:26px}
+.pick b{color:var(--wine)}
+
+/* process */
+.proc{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:50px;border-top:1px solid var(--ink)}
+.proc div{padding:26px 26px 0 0}
+.proc div+div{padding-left:26px;border-left:1px solid var(--line)}
+.proc .n{font-family:'Instrument Serif';font-style:italic;font-size:46px;color:var(--wine);line-height:1}
+.proc h3{font-family:'Maitree';font-weight:600;font-size:20px;margin:10px 0 6px}
+.proc p{font-size:15px;color:var(--mu)}
+
+/* ceremony band */
+.cer{display:grid;grid-template-columns:1fr 1fr;background:var(--blush)}
+.cer .ci{min-height:560px;position:relative}
+.cer .ci img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cer .ct{padding:90px 70px;align-self:center}
+.cer ol{list-style:none;margin-top:20px}
+.cer li{display:grid;grid-template-columns:84px 1fr;gap:16px;padding:12px 0;border-top:1px solid var(--blush2);font-size:15.5px}
+.cer li b{font-family:'Instrument Serif';font-size:22px;color:var(--wine)}
+
+/* reviews */
+.revs{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:20px;margin-top:46px}
+.rev{border-top:2px solid var(--ink);padding-top:22px}
+.rev q{quotes:none;display:block;font-family:'Maitree';font-size:18px;line-height:1.7}
+.rev:first-child q{font-size:23px}
+.who{display:flex;align-items:center;gap:12px;margin-top:18px;font-size:14.5px}
+.who i{width:42px;height:42px;border-radius:50%;background:var(--blush);color:var(--wine);display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:600}
+.who span{display:block;color:var(--mu);font-size:13px}
+
+/* contact */
+.ct2{display:grid;grid-template-columns:1fr 1.1fr;gap:70px;align-items:start}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:18px 20px}
+.form .full{grid-column:1/-1}
+.form label{display:block;font-size:14px;color:var(--mu);margin-bottom:4px}
+input,select,textarea{width:100%;height:50px;border:0;border-bottom:1px solid var(--ink);background:transparent;font:inherit;font-size:17px;color:var(--ink);padding:0 2px;border-radius:0}
+textarea{height:100px;padding-top:10px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-bottom:2px solid var(--wine)}
+.err{grid-column:1/-1;color:#B3261E;font-size:14.5px;min-height:20px}
+.cinfo{margin-top:30px;font-size:16px}
+.cinfo div{padding:14px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:20px}
+.cinfo span{color:var(--mu)}
+
+footer{background:var(--wine);color:#F0DCDB;padding:70px 0 26px;margin-top:120px}
+.fw{font-family:'Instrument Serif';font-style:italic;font-size:clamp(70px,12vw,170px);line-height:.85;color:#F2E4DE}
+.fg{display:flex;justify-content:space-between;gap:40px;margin-top:40px;flex-wrap:wrap;font-size:15px}
+.fg h4{font-family:'Instrument Serif';font-style:italic;font-weight:400;font-size:20px;color:#fff}
+.fb{border-top:1px solid rgba(255,255,255,.18);margin-top:40px;padding-top:20px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:13.5px}
+
+.ok{position:fixed;inset:0;z-index:95;background:rgba(30,18,20,.6);display:none;align-items:center;justify-content:center;padding:20px}
+.ok.show{display:flex}
+.okb{background:var(--bone);max-width:420px;width:100%;padding:30px;text-align:center}
+.okb .tk{width:56px;height:56px;border-radius:50%;background:var(--wine);color:#fff;display:flex;align-items:center;justify-content:center;margin:0 auto 12px}
+.okb .tk svg{width:26px}
+.okb h3{font-family:'Maitree';font-weight:600;font-size:26px}
+.okb>p{font-size:14.5px;color:var(--mu);margin:4px 0 16px}
+.lchat{background:#8CABD9;border-radius:14px;padding:12px;text-align:left}
+.lh{display:flex;align-items:center;gap:8px;font-size:12.5px;color:#fff;font-weight:600;margin-bottom:10px}
+.lh i{width:26px;height:26px;border-radius:50%;background:var(--wine);display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12px}
+.bub{background:#fff;border-radius:4px 14px 14px 14px;padding:12px 14px;font-size:14.5px;white-space:pre-line;line-height:1.6;max-height:46vh;overflow:auto}
+.okb .btn{margin-top:18px;width:100%;background:var(--ink);color:#fff}
+
+@media(max-width:1060px){
+  nav{display:none}.mb{display:flex}
+  .htop{grid-template-columns:1fr}
+  .hside{padding-bottom:0}
+  .intro,.pkg,.calw,.ct2{grid-template-columns:1fr;gap:50px}
+  .grid{columns:2}
+  .proc{grid-template-columns:1fr 1fr}
+  .proc div:nth-child(3){padding-left:0;border-left:0}
+  .cer{grid-template-columns:1fr}
+  .cer .ci{min-height:380px}
+  .revs{grid-template-columns:1fr}
+  .sum{position:static}
+}
+@media(max-width:640px){
+  .demo{font-size:12px}
+  .wrap{padding:0 20px}
+  .hb{height:70px}
+  .hr .bw{display:none}
+  .hero{padding-top:120px}
+  .word{font-size:31vw}
+  .strip img{height:260px}
+  .strip figure:nth-child(even) img{height:210px;margin-top:50px}
+  .hsub{left:20px}
+  .sec{padding:80px 0}
+  .grid{columns:2;column-gap:10px}
+  .grid button{margin-bottom:10px}
+  .types{grid-template-columns:1fr}
+  .sum{padding:24px}
+  .tot b{font-size:44px}
+  .cal{padding:18px}
+  .days button{font-size:18px}
+  .proc{grid-template-columns:1fr}
+  .proc div,.proc div+div{padding:22px 0;border-left:0;border-bottom:1px solid var(--line)}
+  .cer .ct{padding:60px 20px}
+  .form{grid-template-columns:1fr}
+  .lb{padding:60px 10px}
+  .lb .lp,.lb .ln{top:auto;bottom:60px;transform:none}
+  .nums{gap:28px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="demo">เว็บไซต์ตัวอย่างโดย <b>ทีม SBL</b> · ข้อมูลสมมติ</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="line" viewBox="0 0 24 24"><path fill="currentColor" d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5s5.9-3.5 8-6C21.4 14.2 22 12.7 22 11c0-4.4-4.5-8-10-8Z"/></symbol>
+  <symbol id="ck" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="l" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="r" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="cam" viewBox="0 0 24 24"><path d="M4 8h3l1.5-2.5h7L17 8h3v11H4Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.5" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+</svg>
+
+<header>
+  <div class="wrap hb">
+    <a href="#top" class="logo">Lamun <span>ละมุน</span></a>
+    <nav aria-label="เมนูหลัก"><a href="#work">ผลงาน</a><a href="#pkg">แพ็กเกจ</a><a href="#date">วันว่าง</a><a href="#contact">ติดต่อ</a></nav>
+    <div class="hr"><a class="btn bw" href="#date">เช็กวันว่าง</a><button class="mb" id="mb" aria-label="เปิดเมนู"><svg viewBox="0 0 24 24"><path d="M4 8h16M4 16h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div>
+  </div>
+</header>
+<div class="dr" id="dr" aria-hidden="true">
+  <button class="dx" id="dx" aria-label="ปิดเมนู"><svg><use href="#x"/></svg></button>
+  <a href="#work">ผลงาน</a><a href="#pkg">แพ็กเกจ</a><a href="#date">เช็กวันว่าง</a><a href="#contact">ติดต่อ</a>
+</div>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap htop">
+    <h1 class="word" aria-label="Lamun Frames ช่างภาพ">Lamun</h1>
+    <div class="hside rv">
+      <span class="avail"><i></i>เปิดรับคิว ม.ค.–มี.ค. 2570</span>
+      <p>ช่างภาพคู่ <b>ต้น & ฝน</b> ถ่ายพรีเวดดิ้ง งานแต่ง ชุดไทย และรับปริญญา แสงธรรมชาติ โทนอุ่น ไม่จัดท่าจนแข็ง</p>
+      <a class="btn bw" href="#pkg">ดูแพ็กเกจและราคา</a>
+    </div>
+  </div>
+  <div class="strip" id="strip" aria-label="ตัวอย่างผลงาน">
+    <figure><!-- pexels 19126437 --><img src="img/thai1.jpg" alt="คู่บ่าวสาวชุดไทยถือพวงมาลัย"><figcaption>Thai attire</figcaption></figure>
+    <figure><!-- pexels 12591970 --><img src="img/window.jpg" alt="คู่รักพรีเวดดิ้งริมหน้าต่างไม้"><figcaption>Pre-wedding</figcaption></figure>
+    <figure><!-- pexels 18402059 --><img src="img/dress.jpg" alt="เจ้าสาวชุดไทยหน้าซุ้มดอกไม้"><figcaption>Bridal</figcaption></figure>
+    <figure><!-- pexels 13955159 --><img src="img/shophouse.jpg" alt="คู่รักหน้าตึกเก่าสีเหลือง"><figcaption>Old town</figcaption></figure>
+    <figure><!-- pexels 28354754 --><img src="img/family.jpg" alt="ครอบครัวพ่อแม่ลูก"><figcaption>Family</figcaption></figure>
+    <figure><!-- pexels 38947303 --><img src="img/gold.jpg" alt="หญิงสาวชุดไทยสีทองพิงกำแพงเก่า"><figcaption>Thai attire</figcaption></figure>
+  </div>
+  <span class="hsub">วางเมาส์เพื่อหยุดภาพ</span>
+</section>
+
+<section class="sec">
+  <div class="wrap intro">
+    <div class="rv">
+      <span class="ey">about us</span>
+      <p class="big">เราเชื่อว่ารูปที่ดีที่สุด<br>คือรูปที่คุณ<em>ลืมไปแล้ว</em>ว่ากำลังถูกถ่าย</p>
+      <p class="lead" style="margin-top:18px">ต้นถ่ายภาพหลัก ฝนดูแสง ชุด และคุยกับคู่บ่าวสาวให้หายเกร็ง ทำงานด้วยกันมาตั้งแต่ 2562 ทุกงานเราไปเองทั้งสองคน ไม่ส่งช่างภาพอื่นแทน</p>
+      <div class="nums"><div><b>320+</b><span>คู่ที่ถ่ายให้</span></div><div><b>21</b><span>วัน ส่งไฟล์ครบ</span></div><div><b>5.0</b><span>คะแนนรีวิวเฉลี่ย</span></div></div>
+    </div>
+    <div class="duo rv">
+      <figure><!-- pexels 20527983 --><img src="img/shooter2.jpg" alt="ช่างภาพกำลังดูภาพบนจอกล้อง" loading="lazy"><figcaption><b>ต้น</b>ช่างภาพหลัก · ดูแลภาพทั้งหมด</figcaption></figure>
+      <figure><!-- pexels 13324792 --><img src="img/bride.jpg" alt="เจ้าสาวหลังกิ่งไม้สีเขียว" loading="lazy"><figcaption><b>ฝน</b>ช่างภาพคนที่ 2 · ดูแลแสงและโพส</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="work" style="padding-top:0">
+  <div class="wrap">
+    <div class="pf-h rv"><div><span class="ey">selected work</span><h2>ผลงานล่าสุด</h2></div>
+      <div class="filters" id="filters"><button aria-pressed="true" data-f="all">ทั้งหมด</button><button aria-pressed="false" data-f="pre">พรีเวดดิ้ง</button><button aria-pressed="false" data-f="thai">ชุดไทย</button><button aria-pressed="false" data-f="grad">รับปริญญา</button><button aria-pressed="false" data-f="fam">ครอบครัว</button></div></div>
+    <div class="grid" id="grid">
+      <button data-c="thai" data-t="ชุดไทยจักรีวงศ์ · สวนในเชียงใหม่"><!-- pexels 19126437 --><img src="img/thai1.jpg" alt="คู่บ่าวสาวชุดไทย" loading="lazy"><span>ชุดไทยจักรีวงศ์ · เชียงใหม่</span></button>
+      <button data-c="pre" data-t="พรีเวดดิ้งบ้านไม้ · เขาใหญ่"><!-- pexels 12591970 --><img src="img/window.jpg" alt="คู่รักริมหน้าต่าง" loading="lazy"><span>บ้านไม้ · เขาใหญ่</span></button>
+      <button data-c="grad" data-t="รับปริญญากับเพื่อนสนิท · กรุงเทพฯ"><!-- pexels 12885681 --><img src="img/grad.jpg" alt="บัณฑิตหญิงช่วยกันจัดหมวก" loading="lazy"><span>รับปริญญา · กรุงเทพฯ</span></button>
+      <button data-c="thai" data-t="ชุดไทยบรมพิมาน · สตูดิโอดอกไม้"><!-- pexels 18402059 --><img src="img/dress.jpg" alt="เจ้าสาวชุดไทยหน้าดอกไม้" loading="lazy"><span>ชุดไทยบรมพิมาน · สตูดิโอ</span></button>
+      <button data-c="pre" data-t="พรีเวดดิ้งในสวน · ปทุมธานี"><!-- pexels 8687022 --><img src="img/bench.jpg" alt="คู่รักนั่งในสวน" loading="lazy"><span>สวนหลังบ้าน · ปทุมธานี</span></button>
+      <button data-c="fam" data-t="ครอบครัวสามคน · ถ่ายนอกบ้าน"><!-- pexels 28354754 --><img src="img/family.jpg" alt="ครอบครัวพ่อแม่ลูก" loading="lazy"><span>ครอบครัว · กรุงเทพฯ</span></button>
+      <button data-c="pre" data-t="พรีเวดดิ้งย่านเมืองเก่า · ภูเก็ต"><!-- pexels 13955159 --><img src="img/shophouse.jpg" alt="คู่รักหน้าตึกเก่า" loading="lazy"><span>เมืองเก่า · ภูเก็ต</span></button>
+      <button data-c="fam" data-t="นิวบอร์น 12 วัน · ถ่ายที่บ้าน"><!-- pexels 30330147 --><img src="img/newborn.jpg" alt="ทารกแรกเกิดนอนในมือแม่" loading="lazy"><span>นิวบอร์น · ถ่ายที่บ้าน</span></button>
+      <button data-c="thai" data-t="ชุดไทยประยุกต์ · กำแพงเก่า อยุธยา"><!-- pexels 38947303 --><img src="img/gold.jpg" alt="หญิงสาวชุดไทยสีทอง" loading="lazy"><span>ชุดไทยประยุกต์ · อยุธยา</span></button>
+      <button data-c="pre" data-t="พรีเวดดิ้งสวนสาธารณะ · กรุงเทพฯ"><!-- pexels 30311858 --><img src="img/park.jpg" alt="คู่รักถือช่อดอกไม้สีเหลือง" loading="lazy"><span>สวนสาธารณะ · กรุงเทพฯ</span></button>
+      <button data-c="thai" data-t="ชุดไทยคู่ · ทางเดินสวนร่มรื่น"><!-- pexels 17820062 --><img src="img/thai2.jpg" alt="คู่บ่าวสาวชุดไทยเดินในสวน" loading="lazy"><span>ชุดไทยคู่ · นครปฐม</span></button>
+    </div>
+  </div>
+</section>
+
+<section class="sec pk" id="pkg">
+  <div class="wrap">
+    <div class="rv"><span class="ey">packages</span><h2>เลือกแพ็กเกจ <em>ดูราคาทันที</em></h2><p class="lead">ราคารวมแต่งภาพทุกไฟล์ ส่งผ่านแกลเลอรีออนไลน์ ดาวน์โหลดไฟล์ความละเอียดเต็มได้ 1 ปี</p></div>
+    <div class="pkg">
+      <div class="rv">
+        <div class="types" id="types"></div>
+        <div class="adds"><h3>add-ons</h3><div id="adds"></div></div>
+      </div>
+      <aside class="sum rv" aria-live="polite">
+        <h3 id="sname"></h3>
+        <div class="get"><div><b id="gh"></b><span>ชั่วโมง</span></div><div><b id="gp"></b><span>ภาพแต่งแล้ว</span></div><div><b id="gd"></b><span>วันส่งไฟล์</span></div></div>
+        <ul id="slist"></ul>
+        <div class="tot"><span>รวม</span><b id="stot"></b></div>
+        <p class="dep" id="sdep"></p>
+        <a class="btn bw" href="#date" id="sgo">เลือกวันถ่าย</a>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="date">
+  <div class="wrap calw">
+    <div class="rv">
+      <span class="ey">availability</span><h2>เช็กวันว่าง<br><em>ก่อนคิวเต็ม</em></h2>
+      <p class="lead">ฤกษ์แต่งงานยอดนิยมเต็มเร็ว เราถ่ายงานแต่งได้วันละ 1 งานเท่านั้น จองด้วยมัดจำ 30% แล้ววันนั้นเป็นของคุณ</p>
+      <p class="pick" id="pick">ยังไม่ได้เลือกวัน</p>
+    </div>
+    <div class="cal rv">
+      <div class="ch"><button id="cp" aria-label="เดือนก่อน"><svg><use href="#l"/></svg></button><b id="cm"></b><button id="cn" aria-label="เดือนถัดไป"><svg><use href="#r"/></svg></button></div>
+      <div class="dow"><span>จ</span><span>อ</span><span>พ</span><span>พฤ</span><span>ศ</span><span>ส</span><span>อา</span></div>
+      <div class="days" id="days"></div>
+      <div class="legend"><span><i style="background:var(--blush)"></i>ฤกษ์ดีตามปฏิทิน</span><span><i style="background:#D98A2B;border-radius:50%;width:8px;height:8px"></i>เหลือคิวครึ่งวัน</span><span><i style="background:#eee"></i><s>เต็มแล้ว</s></span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    <div class="rv"><span class="ey">how we work</span><h2>ตั้งแต่ทักมา จนได้รูป</h2></div>
+    <div class="proc">
+      <div class="rv"><span class="n">01</span><h3>คุยกันก่อน 30 นาที</h3><p>วิดีโอคอลฟรี ฟังเรื่องของคู่คุณ สไตล์ที่ชอบ และงบที่ตั้งไว้</p></div>
+      <div class="rv"><span class="n">02</span><h3>วางแผนวันถ่าย</h3><p>ส่งไทม์ไลน์ สถานที่ ชุด และเวลาแสงสวยให้ล่วงหน้า 2 สัปดาห์</p></div>
+      <div class="rv"><span class="n">03</span><h3>วันถ่ายจริง</h3><p>มาก่อนเวลา 45 นาที เช็กแสงและมุม ช่วยจัดชุดและโพสให้เป็นธรรมชาติ</p></div>
+      <div class="rv"><span class="n">04</span><h3>ได้ภาพใน 21 วัน</h3><p>ส่งภาพตัวอย่าง 30 รูปใน 3 วัน แกลเลอรีเต็มภายใน 21 วัน</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="cer">
+  <div class="ci"><!-- pexels 38547540 --><img src="img/ceremony.jpg" alt="พานพุ่มดอกดาวเรืองในขันเงิน พิธีไทย" loading="lazy"></div>
+  <div class="ct rv">
+    <span class="ey">wedding day</span><h2>งานแต่งแบบไทย<br>เราไม่พลาดช่วงสำคัญ</h2>
+    <p class="lead">ช่างภาพสองคนยืนคนละมุม ทุกพิธีจึงได้ทั้งภาพกว้างและสีหน้าของพ่อแม่</p>
+    <ol>
+      <li><b>07:09</b><span>ตักบาตร ทำบุญเลี้ยงพระ</span></li>
+      <li><b>09:09</b><span>แห่ขันหมาก กั้นประตูเงินประตูทอง</span></li>
+      <li><b>10:19</b><span>สู่ขอ นับสินสอด สวมแหวน</span></li>
+      <li><b>11:09</b><span>รดน้ำสังข์ ผูกข้อมือ</span></li>
+      <li><b>18:30</b><span>งานฉลองช่วงเย็น (แพ็กเต็มวัน)</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="rv"><span class="ey">kind words</span><h2>จากคู่ที่ถ่ายกับเรา</h2></div>
+    <div class="revs">
+      <div class="rev rv"><q>ตอนแรกเกร็งมาก ฝนคุยเล่นตลอดจนลืมกล้อง รูปที่ชอบที่สุดคือตอนหัวเราะกันจนน้ำตาไหล</q><div class="who"><i>ม</i><div><b>มิ้นท์ & บอส</b><span>พรีเวดดิ้งเขาใหญ่ · พ.ย. 2569</span></div></div></div>
+      <div class="rev rv"><q>ได้รูปพ่อที่แอบร้องไห้ตอนรดน้ำสังข์ ซึ่งเราเองไม่เห็นในวันนั้น</q><div class="who"><i>ก</i><div><b>แก้ม & ต่อ</b><span>งานแต่งเต็มวัน · ธ.ค. 2569</span></div></div></div>
+      <div class="rev rv"><q>ส่งรูปตัวอย่างใน 2 วัน ทันลงโพสต์ขอบคุณแขก ไฟล์เต็มมาก่อนกำหนด</q><div class="who"><i>น</i><div><b>น้ำหวาน</b><span>รับปริญญา · ต.ค. 2569</span></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="contact" style="padding-top:0">
+  <div class="wrap ct2">
+    <div class="rv">
+      <span class="ey">say hello</span><h2>เล่าให้เราฟัง<br>ว่าอยากได้รูปแบบไหน</h2>
+      <p class="lead">ตอบทาง LINE ภายในวัน (ยกเว้นวันที่มีงานถ่าย จะตอบหลัง 20:00)</p>
+      <div class="cinfo"><div><span>LINE</span><b>@lamun.frames</b></div><div><span>โทร</span><b>08x-xxx-xxxx</b></div><div><span>พื้นที่</span><b>กรุงเทพฯ และต่างจังหวัด</b></div></div>
+    </div>
+    <form class="form rv" id="cf" novalidate>
+      <div><label for="fn">ชื่อคุณ (และคู่)</label><input id="fn" placeholder="เช่น มิ้นท์ & บอส"></div>
+      <div><label for="ft">เบอร์โทรหรือ LINE</label><input id="ft" placeholder="08x-xxx-xxxx"></div>
+      <div><label for="fk">ประเภทงาน</label><select id="fk"></select></div>
+      <div><label for="fd">วันที่ต้องการ</label><input id="fd" placeholder="เลือกจากปฏิทินด้านบน" readonly></div>
+      <div class="full"><label for="fp">สถานที่</label><input id="fp" placeholder="เช่น โรงแรมริมแม่น้ำ หรือ ยังไม่แน่ใจ"></div>
+      <div class="full"><label for="fm">เล่าเพิ่มเติม</label><textarea id="fm" placeholder="จำนวนแขก สไตล์ที่ชอบ หรือรูปตัวอย่างที่อยากได้"></textarea></div>
+      <p class="err" id="ferr" role="status"></p>
+      <div class="full"><button class="btn bw" type="submit"><svg><use href="#line"/></svg>ส่งข้อความทาง LINE</button></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fw">Lamun Frames</div>
+    <div class="fg">
+      <div><h4>บริการ</h4>พรีเวดดิ้ง · งานแต่ง · ชุดไทย · รับปริญญา · ครอบครัว</div>
+      <div><h4>ติดต่อ</h4>LINE @lamun.frames · 08x-xxx-xxxx</div>
+      <div><h4>ฐาน</h4>นนทบุรี · รับงานทั่วประเทศ</div>
+    </div>
+    <div class="fb"><span>© 2570 ละมุน Frames</span><span>ภาพทั้งหมดได้รับอนุญาตจากลูกค้าให้ใช้เป็นผลงาน</span></div>
+  </div>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="ดูภาพขยาย">
+  <img id="lbi" src="img/thai1.jpg" alt="">
+  <p id="lbt"></p>
+  <button class="lx" id="lbx" aria-label="ปิด"><svg><use href="#x"/></svg></button>
+  <button class="lp" id="lbp" aria-label="ภาพก่อนหน้า"><svg><use href="#l"/></svg></button>
+  <button class="ln" id="lbn" aria-label="ภาพถัดไป"><svg><use href="#r"/></svg></button>
+</div>
+
+<div class="ok" id="ok" role="dialog" aria-modal="true" aria-labelledby="okt">
+  <div class="okb">
+    <div class="tk"><svg><use href="#ck"/></svg></div>
+    <h3 id="okt">ส่งแล้ว (ตัวอย่าง)</h3>
+    <p>ข้อความนี้จะเข้า LINE ของเรา ต้นหรือฝนจะตอบกลับภายในวัน</p>
+    <div class="lchat"><div class="lh"><i>LF</i>LINE · ละมุน Frames</div><div class="bub" id="lm"></div></div>
+    <button class="btn" id="okx">ปิด</button>
+  </div>
+</div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);const fmt=n=>n.toLocaleString('th-TH');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08});
+$$('.rv').forEach(el=>io.observe(el));
+const dr=$('#dr');const tog=o=>{dr.classList.toggle('show',o);dr.setAttribute('aria-hidden',!o)};
+$('#mb').onclick=()=>tog(true);$('#dx').onclick=()=>tog(false);dr.onclick=e=>{if(e.target.closest('a'))tog(false)};
+
+// seamless strip: duplicate once
+const st=$('#strip');st.innerHTML+=st.innerHTML.replace(/<!--[^>]*-->/g,'').replace(/<figure>/g,'<figure aria-hidden="true">');
+
+// portfolio filter + lightbox
+const items=[...$$('#grid button')];let vis=items,cur=0;
+$$('#filters button').forEach(b=>b.onclick=()=>{const f=b.dataset.f;$$('#filters button').forEach(x=>x.setAttribute('aria-pressed',x===b));items.forEach(i=>i.classList.toggle('hide',f!=='all'&&i.dataset.c!==f));vis=items.filter(i=>!i.classList.contains('hide'))});
+const lb=$('#lb');function openLb(i){cur=i;const it=vis[i],im=it.querySelector('img');$('#lbi').src=im.getAttribute('src');$('#lbi').alt=im.alt;$('#lbt').textContent=`${it.dataset.t}  ·  ${i+1}/${vis.length}`;lb.classList.add('show');$('#lbx').focus()}
+items.forEach(it=>it.onclick=()=>openLb(vis.indexOf(it)));
+$('#lbx').onclick=()=>lb.classList.remove('show');$('#lbn').onclick=()=>openLb((cur+1)%vis.length);$('#lbp').onclick=()=>openLb((cur-1+vis.length)%vis.length);
+lb.onclick=e=>{if(e.target===lb)lb.classList.remove('show')};
+
+// packages
+const T=[{n:'พรีเวดดิ้ง',s:'1 สถานที่ เปลี่ยนชุดได้ 2 ชุด',p:12900,h:4,ph:150,d:14,a:[0,1,2,4]},
+ {n:'งานแต่ง ครึ่งวัน',s:'พิธีเช้า ถึงรดน้ำสังข์',p:18900,h:6,ph:400,d:21,a:[0,1,2,3]},
+ {n:'งานแต่ง เต็มวัน',s:'พิธีเช้า + งานฉลองเย็น',p:29900,h:12,ph:800,d:21,a:[0,1,2,3],two:1},
+ {n:'รับปริญญา',s:'ถ่ายวันซ้อมหรือวันจริง',p:4500,h:3,ph:120,d:7,a:[0,2,4]},
+ {n:'ครอบครัว / นิวบอร์น',s:'ที่บ้านหรือนอกสถานที่',p:5900,h:2,ph:80,d:10,a:[2]}];
+const A=[{n:'ช่างภาพคนที่ 2',s:'ได้มุมเพิ่ม ภาพเพิ่มอีก 50%',p:6000,more:.5},{n:'ถ่ายโดรน',s:'ภาพมุมสูง 20 ภาพ (ถ้าสถานที่อนุญาต)',p:3500,more:20},{n:'อัลบั้มปกผ้า 20 หน้า',s:'ขนาด 12×12 นิ้ว ออกแบบให้',p:4900},{n:'สไลด์ภาพในงานเย็น (Same-day)',s:'ฉายภาพเช้าวันเดียวกันในงานเลี้ยง',p:8000},{n:'เช่าชุดไทย + แต่งหน้า',s:'ชุดละ 1 คน · รวมทำผม',p:5500}];
+let ti=0,on=new Set();
+const tw=$('#types');T.forEach((t,i)=>{const b=document.createElement('button');b.className='type';b.setAttribute('aria-pressed',i===0);b.innerHTML=`<b>${t.n}</b><small>${t.s}</small><span class="p">฿${fmt(t.p)}</span>`;b.onclick=()=>{ti=i;$$('.type').forEach((x,j)=>x.setAttribute('aria-pressed',i===j));calc()};tw.appendChild(b)});
+const aw=$('#adds');A.forEach((a,i)=>{const l=document.createElement('label');l.className='add';l.innerHTML=`<input type="checkbox" data-i="${i}"><span>${a.n}<small>${a.s}</small></span><em>+${fmt(a.p)}</em>`;l.querySelector('input').onchange=e=>{e.target.checked?on.add(i):on.delete(i);calc()};aw.appendChild(l)});
+function calc(){const t=T[ti];const ok=new Set(t.a);
+ $$('.add').forEach((l,i)=>{const inp=l.querySelector('input');const dis=!ok.has(i)||(i===0&&t.two);l.classList.toggle('off',dis);if(dis){inp.checked=false;on.delete(i)}});
+ let ph=t.ph,tot=t.p;const rows=[[t.n,t.p]];
+ if(t.two)rows.push(['ช่างภาพ 2 คน (รวมแล้ว)',0]);
+ [...on].sort().forEach(i=>{const a=A[i];tot+=a.p;rows.push([a.n,a.p]);if(a.more<1)ph=Math.round(ph*(1+a.more));else if(a.more)ph+=a.more});
+ $('#sname').textContent=t.n;$('#gh').textContent=t.h;$('#gp').textContent=ph+'+';$('#gd').textContent=t.d;
+ $('#slist').innerHTML=rows.map(r=>`<li><span>${r[0]}</span><span>${r[1]?'฿'+fmt(r[1]):'รวม'}</span></li>`).join('');
+ $('#stot').textContent='฿'+fmt(tot);$('#sdep').textContent=`มัดจำ 30% = ฿${fmt(Math.round(tot*.3))} · ส่วนที่เหลือชำระวันถ่าย`;
+ $('#fk').value=t.n;return tot}
+T.forEach(t=>{const o=document.createElement('option');o.textContent=t.n;$('#fk').appendChild(o)});
+$('#fk').onchange=()=>{ti=$('#fk').selectedIndex;$$('.type').forEach((x,j)=>x.setAttribute('aria-pressed',ti===j));calc()};
+calc();
+
+// calendar Jan–Mar 2027
+const TH=['มกราคม','กุมภาพันธ์','มีนาคม'],DN=['อาทิตย์','จันทร์','อังคาร','พุธ','พฤหัสบดี','ศุกร์','เสาร์'];
+const FULL={0:[9,10,16,17,23,30],1:[13,14,20,27],2:[6,13,20,27]},FEW={0:[24,31],1:[6,7,21,28],2:[7,14,21]},LUCKY={0:[10,17,24],1:[14,21,24],2:[6,13,26]};
+let mo=1,sel=null;
+function cal(){const y=2027;$('#cm').textContent=TH[mo]+' 2570';$('#cp').disabled=mo===0;$('#cn').disabled=mo===2;
+ const first=(new Date(y,mo,1).getDay()+6)%7,n=new Date(y,mo+1,0).getDate();const g=$('#days');g.innerHTML='';
+ for(let i=0;i<first;i++){const s=document.createElement('span');s.className='pad';g.appendChild(s)}
+ for(let d=1;d<=n;d++){const b=document.createElement('button');b.textContent=d;const full=FULL[mo].includes(d);
+  if(full){b.className='full';b.disabled=true;b.setAttribute('aria-label',d+' เต็มแล้ว')}
+  else{if(FEW[mo].includes(d))b.classList.add('few');if(LUCKY[mo].includes(d))b.classList.add('lucky');
+   b.setAttribute('aria-pressed',!!sel&&sel.m===mo&&sel.d===d);b.onclick=()=>{sel={m:mo,d};cal();pick()}}
+  g.appendChild(b)}}
+function pick(){const dt=new Date(2027,sel.m,sel.d);const t=`วัน${DN[dt.getDay()]}ที่ ${sel.d} ${TH[sel.m]} 2570`;
+ const tags=[LUCKY[sel.m].includes(sel.d)?'ฤกษ์ดี':'',FEW[sel.m].includes(sel.d)?'เหลือคิวครึ่งวัน':'ว่างทั้งวัน'].filter(Boolean).join(' · ');
+ $('#pick').innerHTML=`เลือก <b>${t}</b> — ${tags}`;$('#fd').value=t}
+$('#cp').onclick=()=>{if(mo>0){mo--;cal()}};$('#cn').onclick=()=>{if(mo<2){mo++;cal()}};cal();
+
+// contact
+$('#cf').onsubmit=e=>{e.preventDefault();const er=$('#ferr');er.textContent='';
+ for(const [id,m] of [['fn','กรอกชื่อของคุณ'],['ft','กรอกเบอร์โทรหรือ LINE']]){const f=$('#'+id);if(!f.value.trim()){er.textContent=m;f.focus();return}}
+ if(!$('#fd').value){er.textContent='เลือกวันที่จากปฏิทินด้านบนก่อนนะคะ';$('#date').scrollIntoView();return}
+ const tot=calc();const ad=[...on].map(i=>A[i].n);
+ show(`สวัสดีค่ะ สนใจถ่าย${T[ti].n}\nวันที่: ${$('#fd').value}${$('#fp').value?'\nสถานที่: '+$('#fp').value:''}${ad.length?'\nเพิ่ม: '+ad.join(', '):''}\nราคาประเมิน ฿${fmt(tot)}${$('#fm').value?'\nรายละเอียด: '+$('#fm').value:''}\nชื่อ: ${$('#fn').value} · ${$('#ft').value}`)};
+
+const ok=$('#ok');function show(t){$('#lm').textContent=t;ok.classList.add('show');$('#okx').focus()}
+const close=()=>ok.classList.remove('show');$('#okx').onclick=close;ok.onclick=e=>{if(e.target===ok)close()};
+addEventListener('keydown',e=>{if(e.key==='Escape'){close();tog(false);lb.classList.remove('show')}
+ if(lb.classList.contains('show')){if(e.key==='ArrowRight')$('#lbn').click();if(e.key==='ArrowLeft')$('#lbp').click()}});
+</script>
+</body>
+</html>

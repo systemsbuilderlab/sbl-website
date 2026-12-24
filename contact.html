@@ -1,169 +1,105 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ติดต่อเรา | Systems Builder Lab</title>
-  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Thai:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <style>
-    :root{--navy:#0A1628;--blue:#1B6CF8;--cyan:#22D3EE;--indigo:#6366F1;--line:#06C755;--orange:#F59E0B;--white:#FFFFFF;--w70:rgba(255,255,255,0.70);--w40:rgba(255,255,255,0.40);--w10:rgba(255,255,255,0.07);--w06:rgba(255,255,255,0.06);--border:rgba(255,255,255,0.08)}
-    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-    body{font-family:'Inter','Noto Sans Thai',sans-serif;background:var(--navy);color:var(--white);line-height:1.65;overflow-x:hidden}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ติดต่อเรา ส่งคำถามหรือขอใบเสนอราคา | System Builder Lab</title>
+<meta name="description" content="ส่งฟอร์มเล่าเรื่องงานของคุณ เลือกบริการที่สนใจ ระบบหลังบ้าน ระบบอัตโนมัติ AI เว็บไซต์ เซิร์ฟเวอร์ หรือเวิร์กช็อป Claude ทีมติดต่อกลับภายใน 1 วันทำการ หรือโทร แอด LINE ทัก Facebook และจ้างผ่าน FastWork">
+<link rel="canonical" href="https://systemsbuilderlab.com/contact">
 
-    nav{position:fixed;top:0;left:0;right:0;z-index:200;padding:14px 48px;display:flex;align-items:center;justify-content:space-between;gap:24px;background:rgba(10,22,40,0.80);backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
-    .nav-brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--white)}
-    .nav-brand-text{font-size:15px;font-weight:700;letter-spacing:-.3px;line-height:1.2}
-    .nav-brand-sub{font-size:11px;color:var(--w40);font-weight:400}
-    .nav-links{display:flex;gap:28px;list-style:none}
-    .nav-links a{color:var(--w70);text-decoration:none;font-size:14px;font-weight:500;transition:color .2s}
-    .nav-links a:hover,.nav-links a.active{color:var(--white)}
-    .nav-line-btn{display:flex;align-items:center;gap:8px;background:rgba(6,199,85,.15);border:1px solid rgba(6,199,85,.30);color:#06C755;padding:8px 18px;border-radius:8px;font-size:14px;font-weight:600;text-decoration:none;white-space:nowrap;transition:background .2s}
-    .nav-line-btn:hover{background:rgba(6,199,85,.25)}
-
-    .page-wrap{max-width:860px;margin:0 auto;padding:130px 24px 100px}
-
-    .page-header{text-align:center;margin-bottom:64px;position:relative}
-    .page-header::before{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 70% 80% at 50% 40%,rgba(6,199,85,.07) 0%,transparent 70%)}
-    .label{font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--cyan);margin-bottom:14px}
-    h1{font-size:clamp(36px,5.5vw,60px);font-weight:900;line-height:1.08;letter-spacing:-1.5px;margin-bottom:16px}
-    .g{background:linear-gradient(130deg,#fff 0%,#06C755 60%,#22D3EE 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-    .page-sub{font-size:16px;color:var(--w70);line-height:1.75;max-width:480px;margin:0 auto}
-
-    .options-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;margin-bottom:48px}
-
-    .opt-card{background:var(--w06);border:1px solid var(--border);border-radius:20px;padding:36px;display:flex;flex-direction:column;transition:border-color .3s,transform .2s,box-shadow .3s}
-    .opt-card:hover{transform:translateY(-4px);box-shadow:0 16px 48px rgba(0,0,0,.25)}
-    .opt-card-services:hover{border-color:rgba(27,108,248,.35)}
-    .opt-card-buy:hover{border-color:rgba(245,158,11,.35)}
-    .opt-card-ask:hover{border-color:rgba(34,211,238,.35)}
-
-    .opt-num{font-size:48px;font-weight:900;letter-spacing:-2px;line-height:1;margin-bottom:20px}
-    .num-1{background:linear-gradient(135deg,var(--indigo),var(--blue));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-    .num-2{background:linear-gradient(135deg,var(--orange),#F97316);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-    .num-3{background:linear-gradient(135deg,var(--cyan),var(--blue));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-
-    .opt-title{font-size:18px;font-weight:800;margin-bottom:12px;line-height:1.3}
-    .opt-desc{font-size:13.5px;color:var(--w70);line-height:1.7;flex:1;margin-bottom:28px}
-    .opt-price{display:inline-block;background:rgba(245,158,11,.14);border:1px solid rgba(245,158,11,.28);color:var(--orange);font-size:13px;font-weight:700;padding:4px 14px;border-radius:100px;margin-bottom:20px}
-
-    .line-btn{display:flex;align-items:center;justify-content:center;gap:9px;padding:13px 20px;border-radius:10px;font-size:14px;font-weight:700;text-decoration:none;transition:transform .2s,box-shadow .2s,background .2s;margin-top:auto}
-    .line-btn-default{background:rgba(6,199,85,.15);border:1px solid rgba(6,199,85,.30);color:#06C755}
-    .line-btn-default:hover{background:rgba(6,199,85,.25);transform:translateY(-1px)}
-    .line-btn-buy{background:linear-gradient(135deg,#F59E0B,#F97316);color:var(--white);border:none;box-shadow:0 4px 20px rgba(245,158,11,.3)}
-    .line-btn-buy:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(245,158,11,.45)}
-
-    .line-icon{width:18px;height:18px;flex-shrink:0}
-
-    .line-id-box{text-align:center;padding:28px;background:rgba(6,199,85,.07);border:1px solid rgba(6,199,85,.18);border-radius:16px;display:flex;align-items:center;justify-content:center;gap:12px;max-width:360px;margin:0 auto}
-    .line-id-box img{width:28px;height:28px}
-    .line-id-text{font-size:18px;font-weight:700;color:var(--white);letter-spacing:.3px}
-    .line-id-sub{font-size:12px;color:var(--w40);margin-top:3px}
-
-    footer{border-top:1px solid var(--border);padding:28px 48px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px}
-    .footer-copy{font-size:12px;color:var(--w40)}
-    .footer-links{display:flex;gap:20px}
-    .footer-links a{font-size:12.5px;color:var(--w40);text-decoration:none;transition:color .2s}
-    .footer-links a:hover{color:var(--w70)}
-
-    @media(max-width:860px){nav{padding:14px 20px}.nav-links{display:none}.page-wrap{padding:110px 16px 80px}footer{padding:24px 20px;flex-direction:column}}
-  </style>
+<link rel="alternate" hreflang="th" href="https://systemsbuilderlab.com/contact">
+<link rel="alternate" hreflang="en" href="https://systemsbuilderlab.com/en/contact">
+<link rel="alternate" hreflang="x-default" href="https://systemsbuilderlab.com/contact">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="System Builder Lab">
+<meta property="og:locale" content="th_TH">
+<meta property="og:title" content="ติดต่อ System Builder Lab">
+<meta property="og:description" content="ส่งฟอร์มเล่าเรื่องงานของคุณ เลือกบริการที่สนใจ ระบบหลังบ้าน ระบบอัตโนมัติ AI เว็บไซต์ เซิร์ฟเวอร์ หรือเวิร์กช็อป Claude ทีมติดต่อกลับภายใน 1 วันทำการ หรือโทร แอด LINE ทัก Facebook และจ้างผ่าน FastWork">
+<meta property="og:url" content="https://systemsbuilderlab.com/contact">
+<meta name="theme-color" content="#fafafc">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/noto-sans-thai-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=45cf0f13">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"หน้าแรก","item":"https://systemsbuilderlab.com/"},{"@type":"ListItem","position":2,"name":"ติดต่อ","item":"https://systemsbuilderlab.com/contact"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"ปรึกษาครั้งแรกเสียเงินไหม","acceptedAnswer":{"@type":"Answer","text":"ไม่เสีย คุยครั้งแรกฟรี ไม่มีข้อผูกมัด เราช่วยดูว่าปัญหาของคุณควรแก้ด้วยอะไร แล้วส่งใบเสนอราคาให้ถ้าอยากไปต่อ"}},{"@type":"Question","name":"ส่งฟอร์มแล้วจะได้คำตอบเมื่อไหร่","acceptedAnswer":{"@type":"Answer","text":"ภายใน 1 วันทำการ ทางช่องทางที่คุณเลือก ถ้ารีบ ทัก LINE ได้เลย"}},{"@type":"Question","name":"ยังไม่รู้ว่าต้องใช้บริการไหน ส่งได้ไหม","acceptedAnswer":{"@type":"Answer","text":"ได้ เลือก \"ยังไม่แน่ใจ\" แล้วเล่าปัญหาที่เจอ เช่น ตอบแชตไม่ทัน หรือข้อมูลอยู่ใน Excel หลายไฟล์ เราจะแนะนำทางที่คุ้มที่สุดให้"}},{"@type":"Question","name":"อยู่ต่างจังหวัด ทำงานด้วยกันได้ไหม","acceptedAnswer":{"@type":"Answer","text":"ได้ เราทำงานออนไลน์ทั่วประเทศ ประชุมผ่าน Google Meet หรือ LINE และส่งงานให้ดูเป็นระยะ"}}]}]}</script>
 </head>
 <body>
-
-<nav>
-  <a href="index.html" class="nav-brand">
-    <svg width="34" height="34" viewBox="0 0 34 34" fill="none">
-      <line x1="17" y1="17" x2="5"  y2="9"  stroke="#6366F1" stroke-width="1.5" stroke-linecap="round"/>
-      <line x1="17" y1="17" x2="29" y2="7"  stroke="#6366F1" stroke-width="1.5" stroke-linecap="round"/>
-      <line x1="17" y1="17" x2="29" y2="25" stroke="#22D3EE" stroke-width="1.5" stroke-linecap="round"/>
-      <line x1="17" y1="17" x2="9"  y2="28" stroke="#22D3EE" stroke-width="1.5" stroke-linecap="round"/>
-      <line x1="17" y1="17" x2="27" y2="17" stroke="#6366F1" stroke-width="1.5" stroke-linecap="round"/>
-      <circle cx="5"  cy="9"  r="3.5" fill="#6366F1"/>
-      <circle cx="29" cy="7"  r="2.8" fill="#6366F1"/>
-      <circle cx="29" cy="25" r="2.8" fill="#22D3EE"/>
-      <circle cx="9"  cy="28" r="3.5" fill="#22D3EE"/>
-      <circle cx="27" cy="17" r="2.2" fill="#6366F1"/>
-      <circle cx="17" cy="17" r="5.2" fill="#22D3EE"/>
-    </svg>
-    <div>
-      <div class="nav-brand-text">Systems Builder Lab</div>
-      <div class="nav-brand-sub">AI Automation</div>
-    </div>
-  </a>
-  <ul class="nav-links">
-    <li><a href="index.html#how">วิธีที่เราทำงาน</a></li>
-    <li><a href="guides.html">คู่มือ</a></li>
-    <li><a href="blog.html">Blog</a></li>
-    <li><a href="contact.html" class="active">ติดต่อ</a></li>
-  </ul>
-  <a href="https://line.me/R/ti/p/@systemsbuilderlab" target="_blank" rel="noopener" class="nav-line-btn">
-    <img src="icons/line.svg" width="16" height="16" alt="LINE" style="filter:none">
-    LINE @systemsbuilderlab
-  </a>
+<a class="skip" href="#main">ข้ามไปเนื้อหา</a>
+<div class="preview-bar" role="note"><b>Preview v6</b> · ข้อความพื้นเหลือง <span class="tbc">แบบนี้</span> ต้องยืนยันก่อนขึ้นเว็บจริง</div>
+<header class="gnav">
+  <nav class="gnav-in" aria-label="เมนูหลัก">
+    <ul class="gnav-list">
+      <li class="logo"><a class="gnav-link gnav-logo" href="index.html" aria-label="System Builder Lab"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M23 9.5H13.3a3.25 3.25 0 0 0 0 6.5h5.4a3.25 3.25 0 0 1 0 6.5H9" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/></svg><span class="wm" aria-hidden="true">System Builder Lab</span></a></li>
+      <li class="d"><a class="gnav-link" href="services/consulting.html">ที่ปรึกษา</a></li><li class="d"><a class="gnav-link" href="workshop.html" data-fly="fly-learn" aria-expanded="false" aria-controls="fly-learn">เวิร์กช็อป Claude</a></li><li class="d"><a class="gnav-link" href="services/database.html" data-fly="fly-services" aria-expanded="false" aria-controls="fly-services">ระบบหลังบ้าน</a></li><li class="d"><a class="gnav-link" href="services/automation.html" data-fly="fly-services" aria-expanded="false" aria-controls="fly-services">ระบบอัตโนมัติ</a></li><li class="d"><a class="gnav-link" href="services/website.html" data-fly="fly-services" aria-expanded="false" aria-controls="fly-services">เว็บไซต์</a></li><li class="d"><a class="gnav-link" href="services/server.html" data-fly="fly-services" aria-expanded="false" aria-controls="fly-services">เซิร์ฟเวอร์</a></li><li class="d"><a class="gnav-link" href="blog/index.html" data-fly="fly-learn" aria-expanded="false" aria-controls="fly-learn">บล็อก</a></li><li class="d"><a class="gnav-link" href="about.html">เกี่ยวกับเรา</a></li><li class="d"><a class="gnav-link" href="contact.html">ติดต่อ</a></li>
+      <li class="d"><a class="gnav-link gnav-lang" href="en/contact.html" hreflang="en" lang="en" aria-label="English version"><b>TH</b>&nbsp;/&nbsp;EN</a></li>
+      <li><a class="gnav-link gnav-icon" href="contact.html" aria-label="คุยทาง LINE"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.2c3.5 0 6.3 2.2 6.3 5s-2.8 5-6.3 5c-.6 0-1.2-.1-1.8-.2L3 13.6l.8-2.6C2.5 10 1.7 8.7 1.7 7.2c0-2.8 2.8-5 6.3-5z" stroke-linejoin="round"/></svg></a></li>
+      <li><button class="gnav-link gnav-burger" aria-label="เปิดเมนู" aria-expanded="false" aria-controls="mnav"><span></span></button></li>
+    </ul>
+  </nav>
+  <div class="flyout" id="fly-services"><div class="flyout-in"><div class="group big"><h3>บริการทั้งหมด</h3><a href="services/consulting.html">ที่ปรึกษาระบบและ AI</a><a href="services/database.html">ระบบหลังบ้าน (ฐานข้อมูล)</a><a href="services/automation.html">ระบบอัตโนมัติและ AI</a><a href="services/website.html">เว็บไซต์</a><a href="services/server.html">เซิร์ฟเวอร์ของคุณเอง</a></div><div class="group small"><h3>เลือกบริการ</h3><a href="services/index.html">บริการทั้งหมด</a><a href="services/index.html#compare">เปรียบเทียบแพ็กเกจ</a><a href="about.html#how">วิธีทำงานกับเรา</a><a href="services/index.html#faq">คำถามที่พบบ่อย</a></div><div class="group small"><h3>ธุรกิจที่เราช่วย</h3><a href="services/index.html#shop">ร้านค้าออนไลน์</a><a href="services/index.html#clinic">คลินิกและบริการ</a><a href="services/index.html#food">ร้านอาหารและคาเฟ่</a><a href="services/index.html#b2b">ขายส่งและ B2B</a></div></div></div>
+  <div class="flyout" id="fly-learn"><div class="flyout-in"><div class="group big"><h3>เรียนรู้</h3><a href="workshop.html">เวิร์กช็อป Claude</a><a href="guides.html">คู่มือฟรี</a><a href="blog/index.html">บล็อก</a></div><div class="group small"><h3>คู่มือ</h3><a href="guides/ep1.html">EP1 รู้จัก Claude</a><a href="guides/ep2.html">EP2 สร้างระบบอัตโนมัติ</a><a href="guides.html#ep3">EP3 เซิร์ฟเวอร์ของคุณเอง</a></div><div class="group small"><h3>ชุมชน</h3><a href="https://www.facebook.com/systemsbuilderlab">Facebook</a><a href="https://www.tiktok.com/@systemsbuilderlab">TikTok</a></div></div></div>
+</header>
+<div class="curtain" aria-hidden="true"></div>
+<nav class="mnav" id="mnav" aria-label="เมนูมือถือ">
+  <a href="services/consulting.html">ที่ปรึกษา</a><a href="workshop.html">เวิร์กช็อป Claude</a><a href="services/database.html">ระบบหลังบ้าน</a><a href="services/automation.html">ระบบอัตโนมัติ</a><a href="services/website.html">เว็บไซต์</a><a href="services/server.html">เซิร์ฟเวอร์</a><a href="blog/index.html">บล็อก</a><a href="about.html">เกี่ยวกับเรา</a><a href="contact.html">ติดต่อ</a>
+  <h3>คุยทาง LINE</h3><div class="sub"><a href="https://line.me/R/ti/p/@systemsbuilderlab">LINE @systemsbuilderlab</a><a href="en/contact.html" lang="en">English</a></div>
 </nav>
+<main id="main" class="cx kx kx-ct cf" style="--ac:#0071e3;--ac2:#0071e3;--acs:#f5f5f7">
+  <section class="cx-hero ctx-hero" aria-labelledby="h"><div class="wrap"><p class="cx-eyebrow kx-c reveal">ติดต่อเรา</p><h1 class="cx-h1 reveal" id="h">คุยกับทีม<br>System Builder Lab</h1><p class="cx-from reveal">เลือกช่องทางที่สะดวก ทุกช่องทางคุยกับทีมเราโดยตรง คุยครั้งแรกฟรี ไม่มีข้อผูกมัด</p><div class="ctx-grid reveal" id="channels"><a class="ctx-card" href="https://line.me/R/ti/p/@systemsbuilderlab"><span class="ctx-ic"><img src="assets/logos/brand/line.svg" alt="" width="40" height="40"></span><span class="ctx-tag">แนะนำ</span><h3>LINE Official</h3><p class="ctx-h">@systemsbuilderlab</p><p class="ctx-d">ตอบเร็วที่สุด ส่งรูป ไฟล์ หรือตัวอย่างงานที่อยากได้มาได้เลย</p><span class="ctx-go">แอด LINE <i aria-hidden="true">›</i></span></a><a class="ctx-card" href="https://www.facebook.com/systemsbuilderlab" target="_blank" rel="noopener"><span class="ctx-ic"><img src="assets/logos/brand/facebook.svg" alt="" width="40" height="40"></span><h3>Facebook</h3><p class="ctx-h">System Builder Lab</p><p class="ctx-d">ทักแชทเพจ ดูผลงานและบทความใหม่</p><span class="ctx-go">ไปที่เพจ <i aria-hidden="true">›</i></span></a><a class="ctx-card" href="https://fastwork.com/user/systembuilder" target="_blank" rel="noopener"><span class="ctx-ic"><img src="assets/logos/brand/fastwork.png" alt="" width="40" height="40"></span><h3>FastWork</h3><p class="ctx-h">systembuilder</p><p class="ctx-d">จ้างผ่านแพลตฟอร์ม จ่ายเงินผ่านระบบคุ้มครองของ FastWork</p><span class="ctx-go">ดูโปรไฟล์และรีวิว <i aria-hidden="true">›</i></span></a><a class="ctx-card" href="#form"><span class="ctx-ic"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="7" y="5" width="26" height="30" rx="4" fill="none" stroke="#1d1d1f" stroke-width="2.2"/><path d="M13 14h14M13 20h14M13 26h8" stroke="#1d1d1f" stroke-width="2.2" stroke-linecap="round"/></svg></span><h3>ฟอร์มออนไลน์</h3><p class="ctx-h">ตอบกลับใน 1 วันทำการ</p><p class="ctx-d">เล่าเรื่องงานและเลือกบริการ ทีมติดต่อกลับทางที่คุณสะดวก</p><span class="ctx-go">กรอกฟอร์ม <i aria-hidden="true">›</i></span></a></div><p class="ctx-base reveal">อยู่เชียงใหม่ ทำงานออนไลน์กับลูกค้าทั่วประเทศ</p></div></section>
 
-<div class="page-wrap">
-  <div class="page-header">
-    <div class="label">CONTACT — ติดต่อเรา</div>
-    <h1>คุยกับเรา<br><span class="g">ผ่าน LINE</span></h1>
-    <p class="page-sub">เลือกหัวข้อที่ตรงกับคุณแล้วกดได้เลย เราตอบทุกวันครับ</p>
-  </div>
+  <section class="cx-sec bg-mist cf-sec" id="form" aria-labelledby="form-h"><div class="wrap cf-wrap">
+    <div class="cf-card reveal">
+      <form class="cf-form" data-cf data-endpoint="https://web.systemsbuilderlab.com/api/contact" novalidate>
+        <h2 class="cf-h2" id="form-h">ส่งคำถามหรือขอใบเสนอราคา</h2>
+        <p class="cf-lead">ช่องที่มี * ต้องกรอก ที่เหลือใส่เท่าที่สะดวก</p>
 
-  <div class="options-grid">
+        <fieldset class="cf-step"><legend><span class="cf-no">1</span>สนใจบริการไหน<em>*</em></legend><p class="cf-hint">เลือกได้มากกว่า 1 อย่าง</p>
+          <div class="cf-svcs"><label class="cf-svc"><input type="checkbox" name="service" value="consulting"><span class="cf-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="cf-svc-t"><b>ที่ปรึกษาระบบและ AI</b><small>วางแผนก่อนลงมือ</small></span></label><label class="cf-svc"><input type="checkbox" name="service" value="database"><span class="cf-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="cf-svc-t"><b>ระบบหลังบ้าน</b><small>ออเดอร์ สต็อก ลูกค้า ใน Airtable</small></span></label><label class="cf-svc"><input type="checkbox" name="service" value="automation"><span class="cf-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="cf-svc-t"><b>ระบบอัตโนมัติและ AI</b><small>LINE OA, Make, n8n, Claude</small></span></label><label class="cf-svc"><input type="checkbox" name="service" value="website"><span class="cf-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="cf-svc-t"><b>เว็บไซต์</b><small>เว็บธุรกิจ รับจอง ร้านค้าออนไลน์</small></span></label><label class="cf-svc"><input type="checkbox" name="service" value="server"><span class="cf-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="cf-svc-t"><b>เซิร์ฟเวอร์ของคุณเอง</b><small>ย้ายระบบมาไว้ที่ของคุณ</small></span></label><label class="cf-svc"><input type="checkbox" name="service" value="workshop"><span class="cf-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="cf-svc-t"><b>เวิร์กช็อป Claude</b><small>สอนทีมใช้ AI ทำงานจริง</small></span></label><label class="cf-svc"><input type="checkbox" name="service" value="unsure"><span class="cf-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="cf-svc-t"><b>ยังไม่แน่ใจ</b><small>เล่าปัญหามา เราช่วยแนะนำ</small></span></label></div><p class="cf-err" data-err="service" role="alert"></p></fieldset>
 
-    <div class="opt-card opt-card-services">
-      <div class="opt-num num-1">01</div>
-      <div class="opt-title">จ้างสร้างระบบ AI</div>
-      <div class="opt-desc">อยากให้เราออกแบบหรือสร้างระบบ AI Automation ให้ธุรกิจของคุณ ปรึกษาครั้งแรกฟรี ไม่มีข้อผูกมัด</div>
-      <a href="https://line.me/R/ti/p/@systemsbuilderlab" target="_blank" rel="noopener" class="line-btn line-btn-default">
-        <img src="icons/line.svg" alt="LINE" class="line-icon">
-        แชทกับเราบน LINE
-      </a>
+        <fieldset class="cf-step"><legend><span class="cf-no">2</span>เล่าเรื่องงานของคุณ</legend>
+          <div class="cf-row"><div class="cf-f"><label for="cf-msg">อยากให้เราช่วยเรื่องอะไร<em>*</em></label><textarea id="cf-msg" name="message" rows="5" maxlength="2000" required placeholder="เช่น ร้านมีออเดอร์ทาง LINE วันละ 50 รายการ จดลง Excel ไม่ทัน อยากให้ลูกค้าสั่งและจ่ายเงินได้เอง"></textarea><p class="cf-err" data-err="message" role="alert"></p></div></div>
+          <div class="cf-row two"><div class="cf-f"><label for="cf-budget">งบประมาณโดยประมาณ</label><select id="cf-budget" name="budget"><option value="">ยังไม่แน่ใจ</option><option value="<10k">ไม่เกิน 10,000 บาท</option><option value="10-30k">10,000–30,000 บาท</option><option value="30-100k">30,000–100,000 บาท</option><option value=">100k">มากกว่า 100,000 บาท</option></select></div>
+          <div class="cf-f"><label for="cf-when">อยากเริ่มเมื่อไหร่</label><select id="cf-when" name="when"><option value="">ยังไม่แน่ใจ</option><option value="now">ภายในเดือนนี้</option><option value="1-3m">ภายใน 1–3 เดือน</option><option value="later">แค่หาข้อมูลก่อน</option></select></div></div>
+        </fieldset>
+
+        <fieldset class="cf-step"><legend><span class="cf-no">3</span>ให้เราติดต่อกลับทางไหน</legend>
+          <div class="cf-row two"><div class="cf-f"><label for="cf-name">ชื่อของคุณ<em>*</em></label><input id="cf-name" name="name" autocomplete="name" maxlength="100" required><p class="cf-err" data-err="name" role="alert"></p></div>
+          <div class="cf-f"><label for="cf-biz">ชื่อธุรกิจหรือบริษัท</label><input id="cf-biz" name="business" autocomplete="organization" maxlength="120"></div></div>
+          <div class="cf-row two"><div class="cf-f"><label for="cf-tel">เบอร์โทร<em>*</em></label><input id="cf-tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" required placeholder="08x-xxx-xxxx"><p class="cf-err" data-err="tel" role="alert"></p></div>
+          <div class="cf-f"><label for="cf-email">อีเมล</label><input id="cf-email" name="email" type="email" autocomplete="email" maxlength="120" placeholder="name@company.com"><p class="cf-err" data-err="email" role="alert"></p></div></div>
+          <div class="cf-f"><span class="cf-lbl" id="cf-way-l">ช่องทางที่สะดวก</span><div class="cf-pills" role="radiogroup" aria-labelledby="cf-way-l"><label class="cf-pill"><input type="radio" name="way" value="LINE" checked><span>LINE</span></label><label class="cf-pill"><input type="radio" name="way" value="tel"><span>โทร</span></label><label class="cf-pill"><input type="radio" name="way" value="email"><span>อีเมล</span></label></div></div>
+          <div class="cf-f" data-show="LINE"><label for="cf-lineid">LINE ID</label><input id="cf-lineid" name="line_id" maxlength="60" placeholder="ไม่ใส่ก็ได้ เราแอดจากเบอร์โทร"></div>
+        </fieldset>
+
+        <div class="cf-hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
+        <label class="cf-consent"><input type="checkbox" name="consent" required><span class="cf-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>ยินยอมให้ System Builder Lab เก็บข้อมูลนี้เพื่อติดต่อกลับเรื่องที่สอบถาม ตาม<a href="privacy.html">นโยบายความเป็นส่วนตัว</a><em>*</em></span></label><p class="cf-err" data-err="consent" role="alert"></p>
+        <div class="cf-send"><button class="btn cf-btn" type="submit"><span>ส่งข้อความ</span></button><p class="cf-note">ไม่มีค่าใช้จ่าย ไม่มีข้อผูกมัด</p></div>
+        <p class="cf-fail" role="alert" hidden>ส่งไม่สำเร็จ ลองอีกครั้ง หรือทักเราทาง LINE</p>
+      </form>
+      <div class="cf-done" hidden tabindex="-1" aria-live="polite"><span class="cf-done-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><h2 class="cf-h2">ได้รับข้อความแล้ว</h2><p>ขอบคุณ <b data-done-name></b> ทีมจะติดต่อกลับทาง <b data-done-way></b> ภายใน <span class="tbc">1 วันทำการ</span></p><p class="cf-done-svc" data-done-svc></p><p class="cf-preview" data-preview hidden><span class="tbc">หน้าตัวอย่าง: ฟอร์มยังไม่ได้ต่อกับระบบรับข้อมูล ข้อความนี้ยังไม่ถูกส่ง</span></p><div class="ctas"><a class="btn cf-line" href="https://line.me/R/ti/p/@systemsbuilderlab"><img src="assets/logos/brand/line.svg" alt="" width="22" height="22">อยากคุยเร็วขึ้น แอด LINE</a><button class="link cf-again" type="button">ส่งอีกเรื่อง</button></div></div>
     </div>
+    <aside class="cf-aside reveal" aria-label="หลังส่งฟอร์ม">
+      <h2>หลังส่งฟอร์ม</h2>
+      <ol class="cf-next"><li><b>เราอ่านเรื่องของคุณ</b><span>ดูว่าปัญหาคืออะไร และบริการไหนช่วยได้</span></li><li><b>นัดคุย 30 นาที ฟรี</b><span>ทาง LINE โทร หรือ Google Meet ตามที่คุณสะดวก</span></li><li><b>ส่งแผนและใบเสนอราคา</b><span>บอกขอบเขตงาน ระยะเวลา และราคาชัดเจนก่อนเริ่ม</span></li></ol>
+      <div class="cf-direct"><small>รีบไหม ทัก LINE คุยกับทีมได้ทันที</small><a class="btn cf-line" href="https://line.me/R/ti/p/@systemsbuilderlab"><img src="assets/logos/brand/line.svg" alt="" width="22" height="22">LINE @systemsbuilderlab</a></div>
+    </aside>
+  </div></section>
 
-    <div class="opt-card opt-card-buy">
-      <div class="opt-num num-2">02</div>
-      <div class="opt-title">ซื้อคู่มือ EP3</div>
-      <div class="opt-desc">Server ตัวเอง + n8n Self-Hosted ฟรีตลอด + PostgreSQL + Mini Project ด้วย Claude Code ไม่ต้องเขียนโค้ด</div>
-      <div class="opt-price">999 บาท</div>
-      <a href="https://line.me/R/ti/p/@systemsbuilderlab" target="_blank" rel="noopener" class="line-btn line-btn-buy">
-        <img src="icons/line.svg" alt="LINE" class="line-icon">
-        สั่งซื้อผ่าน LINE
-      </a>
-    </div>
-
-    <div class="opt-card opt-card-ask">
-      <div class="opt-num num-3">03</div>
-      <div class="opt-title">ถามคำถาม / ขอคำแนะนำ</div>
-      <div class="opt-desc">มีคำถามเกี่ยวกับ Claude AI, n8n, Airtable หรืออยากขอคำแนะนำก่อนตัดสินใจ ถามได้เลย ยินดีช่วยเสมอครับ</div>
-      <a href="https://line.me/R/ti/p/@systemsbuilderlab" target="_blank" rel="noopener" class="line-btn line-btn-default">
-        <img src="icons/line.svg" alt="LINE" class="line-icon">
-        ถามเลย
-      </a>
-    </div>
-
-  </div>
-
-  <div class="line-id-box">
-    <img src="icons/line.svg" alt="LINE">
-    <div>
-      <div class="line-id-text">@systemsbuilderlab</div>
-      <div class="line-id-sub">หรือค้นหาใน LINE</div>
-    </div>
-  </div>
-</div>
-
-<footer>
-  <div class="footer-copy">© 2026 Systems Builder Lab. All rights reserved.</div>
-  <div class="footer-links">
-    <a href="index.html">หน้าหลัก</a>
-    <a href="guides.html">คู่มือ</a>
-    <a href="https://www.facebook.com/systemsbuilderlab" target="_blank" rel="noopener">Facebook</a>
-    <a href="https://line.me/R/ti/p/@systemsbuilderlab" target="_blank" rel="noopener">LINE</a>
+  <section class="cx-sec bg-mist" id="faq" aria-labelledby="faq-h"><div class="wrap"><h2 class="cx-h2 reveal" id="faq-h" style="text-align:center">คำถามก่อนติดต่อ</h2><div class="faq"><details><summary>ปรึกษาครั้งแรกเสียเงินไหม</summary><div class="ans">ไม่เสีย คุยครั้งแรกฟรี ไม่มีข้อผูกมัด เราช่วยดูว่าปัญหาของคุณควรแก้ด้วยอะไร แล้วส่งใบเสนอราคาให้ถ้าอยากไปต่อ</div></details><details><summary>ส่งฟอร์มแล้วจะได้คำตอบเมื่อไหร่</summary><div class="ans">ภายใน <span class="tbc">1 วันทำการ</span> ทางช่องทางที่คุณเลือก ถ้ารีบ ทัก LINE ได้เลย</div></details><details><summary>ยังไม่รู้ว่าต้องใช้บริการไหน ส่งได้ไหม</summary><div class="ans">ได้ เลือก "ยังไม่แน่ใจ" แล้วเล่าปัญหาที่เจอ เช่น ตอบแชตไม่ทัน หรือข้อมูลอยู่ใน Excel หลายไฟล์ เราจะแนะนำทางที่คุ้มที่สุดให้</div></details><details><summary>อยู่ต่างจังหวัด ทำงานด้วยกันได้ไหม</summary><div class="ans">ได้ เราทำงานออนไลน์ทั่วประเทศ ประชุมผ่าน Google Meet หรือ LINE และส่งงานให้ดูเป็นระยะ</div></details></div></div></section>
+</main>
+<footer class="footer">
+  <div class="footer-in">
+    <div class="note"><p>ราคาทั้งหมดเป็นราคาเริ่มต้น ราคาจริงขึ้นกับขอบเขตงาน และสรุปในใบเสนอราคาก่อนเริ่มงาน</p><p>ค่าบริการของแพลตฟอร์ม เช่น LINE OA, Airtable และค่าใช้งาน AI ลูกค้าชำระกับผู้ให้บริการโดยตรง</p><p>ชื่อ ตัวเลข และข้อความในภาพตัวอย่างเป็นข้อมูลสมมุติ เพื่อแสดงหน้าตาของระบบ</p></div>
+    <nav class="crumbs" aria-label="breadcrumb"><a href="index.html" aria-label="หน้าแรก"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M23 9.5H13.3a3.25 3.25 0 0 0 0 6.5h5.4a3.25 3.25 0 0 1 0 6.5H9" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/></svg></a> › <span>ติดต่อ</span></nav>
+    <div class="footer-cols"><div class="fcol"><h4><button class="fcol-btn" type="button">บริการ</button></h4><div class="fcol-links"><a href="services/consulting.html">ที่ปรึกษาระบบและ AI</a><a href="services/database.html">ระบบหลังบ้าน (ฐานข้อมูล)</a><a href="services/automation.html">ระบบอัตโนมัติและ AI</a><a href="services/website.html">เว็บไซต์</a><a href="services/server.html">เซิร์ฟเวอร์ของคุณเอง</a></div></div><div class="fcol"><h4><button class="fcol-btn" type="button">เรียนรู้</button></h4><div class="fcol-links"><a href="workshop.html">เวิร์กช็อป Claude</a><a href="guides.html">คู่มือฟรี</a><a href="blog/index.html">บล็อก</a><a href="guides/ep1.html">EP1 รู้จัก Claude</a><a href="guides/ep2.html">EP2 สร้างระบบอัตโนมัติ</a></div></div><div class="fcol"><h4><button class="fcol-btn" type="button">เลือกบริการ</button></h4><div class="fcol-links"><a href="services/index.html">บริการทั้งหมด</a><a href="services/index.html#compare">เปรียบเทียบแพ็กเกจ</a><a href="about.html#how">วิธีทำงานกับเรา</a><a href="services/index.html#faq">คำถามที่พบบ่อย</a></div></div><div class="fcol"><h4><button class="fcol-btn" type="button">เกี่ยวกับเรา</button></h4><div class="fcol-links"><a href="about.html">ทีมของเรา</a><a href="about.html#how">วิธีทำงาน</a><a href="contact.html">ติดต่อ</a></div></div><div class="fcol"><h4><button class="fcol-btn" type="button">ติดตาม</button></h4><div class="fcol-links"><a href="https://line.me/R/ti/p/@systemsbuilderlab">LINE @systemsbuilderlab</a><a href="https://www.facebook.com/systemsbuilderlab">Facebook</a><a href="https://www.tiktok.com/@systemsbuilderlab">TikTok</a></div></div></div>
+    <p class="shop">ช่องทางอื่น: <a href="https://line.me/R/ti/p/@systemsbuilderlab">คุยกับเราทาง LINE</a> หรือดู <a href="contact.html">ช่องทางติดต่อทั้งหมด</a></p>
+    <div class="base"><span>© 2026 System Builder Lab สงวนลิขสิทธิ์</span><nav><a href="privacy.html">นโยบายความเป็นส่วนตัว</a><a href="terms.html">ข้อกำหนดการใช้งาน</a></nav><span>ประเทศไทย · <a href="en/contact.html" lang="en" hreflang="en">English</a></span></div>
   </div>
 </footer>
-
+<script src="assets/site.js?v=104ae1e4" defer></script>
 </body>
 </html>

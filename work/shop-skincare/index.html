@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RAAK Thai Botanicals · รากไทย สกินแคร์สมุนไพร</title>
+<meta name="claude:search" content="เว็บไซต์ร้านค้าออนไลน์แบรนด์สกินแคร์สมุนไพรไทย โทนครีมเขียวเข้มและเหลืองขมิ้น หมวดสินค้า กรองตามสภาพผิว ดูรายละเอียดสินค้าและส่วนผสม ตะกร้าสินค้า ส่งฟรีเมื่อครบยอด โค้ดส่วนลด และชำระเงินด้วยพร้อมเพย์ QR">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=IBM+Plex+Sans+Thai+Looped:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f2eff5;--card:#fffdf8;--ink:#2a1f21;--green:#5a3a78;--green2:#7a56a0;--tur:#b98fc9;--clay:#a27ab8;--mute:#6c7366;--line:#dfd7e5;--mint:#e8e2ed}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.75 "IBM Plex Sans Thai Looped",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;font-weight:500;line-height:1.3}
+h2{font-size:clamp(28px,3.4vw,42px)}
+p{margin:0 0 12px}
+a{color:inherit}
+img{display:block;max-width:100%;height:auto}
+button,input,select,textarea{font:inherit;color:inherit}
+.in{max-width:1240px;margin:0 auto}
+.band{padding:clamp(60px,8vw,108px) max(4vw,16px)}
+.fr{font-family:"Fraunces",serif;font-weight:500}
+.ey{display:block;font-family:"Fraunces",serif;font-style:italic;font-size:19px;color:var(--clay);margin-bottom:6px}
+.mute{color:var(--mute)}
+.c{text-align:center}
+
+.demo{position:relative;z-index:80;background:#1c1622;color:#c5b4d2;font-size:13px;text-align:center;padding:6px 16px;height:32px;line-height:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.demo b{color:#ffffff;font-weight:500}
+.ann{background:var(--green);color:#e6e0eb;font-size:14px;text-align:center;padding:8px 16px}
+.ann b{color:var(--tur);font-weight:600}
+
+header.top{position:sticky;top:0;z-index:60;background:var(--card);border-bottom:1px solid var(--line);padding:0 max(4vw,16px)}
+header.top .in{display:flex;align-items:center;gap:32px;height:74px}
+.logo{text-decoration:none;display:flex;align-items:center;gap:10px;line-height:1}
+.logo svg{width:34px;height:34px;color:var(--green)}
+.logo b{font-family:"Fraunces",serif;font-weight:600;font-size:24px;letter-spacing:.14em;color:var(--green)}
+.logo small{display:block;font-size:11px;color:var(--mute);letter-spacing:.08em;margin-top:3px}
+header.top nav{display:flex;gap:26px;font-size:16px}
+header.top nav a{text-decoration:none}
+header.top nav a:hover{color:var(--clay)}
+.cartbtn{margin-left:auto;display:inline-flex;align-items:center;gap:10px;border:1px solid var(--green);background:transparent;border-radius:999px;padding:8px 18px;cursor:pointer;font-size:15px}
+.cartbtn svg{width:20px;height:20px}
+.cartbtn b{background:var(--green);color:#ffffff;border-radius:999px;min-width:24px;height:24px;display:grid;place-items:center;font-size:13px;font-weight:500;padding:0 6px}
+.cartbtn.bump{animation:bump .4s}
+@keyframes bump{50%{transform:scale(1.08)}}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 24px;border-radius:999px;border:1px solid var(--green);background:transparent;font-size:16px;font-weight:500;text-decoration:none;cursor:pointer;transition:background .2s,color .2s}
+.btn:hover{background:var(--green);color:#ffffff}
+.btn.g{background:var(--green);color:#ffffff}
+.btn.g:hover{background:var(--green2)}
+.btn.t{background:var(--tur);border-color:var(--tur);color:var(--ink)}
+.btn.sm{min-height:40px;padding:6px 16px;font-size:15px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--clay);outline-offset:3px}
+
+/* hero: product stage */
+.hero{background:radial-gradient(120% 90% at 50% 40%,#3c2752 0%,#22162f 70%);color:#e9def2;padding:0 max(4vw,16px);overflow:hidden}
+.hero .in{display:grid;grid-template-columns:1fr 1.15fr 230px;gap:clamp(20px,3vw,48px);align-items:center;min-height:min(80vh,720px);padding:40px 0}
+.hero .ey{color:#cdb3e6}
+.hx-n{font-family:Fraunces,serif;font-size:14px;letter-spacing:.2em;color:#a98cc4;margin:14px 0 6px}
+.hero h1{font-size:clamp(32px,3.4vw,48px);line-height:1.25;margin:0 0 14px;color:#fff}
+.hero p{font-size:16.5px;color:#d3c2e2;max-width:30em;margin-bottom:18px}
+.hx-ing{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.hx-ing span{border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:5px 14px;font-size:14px;color:#efe6f7}
+.hx-buy{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.hx-pr{font-family:Fraunces,serif;font-size:40px;color:#fff;margin-right:6px}
+.hx-pr s{font-size:18px;color:#a98cc4;margin-left:8px}
+.hero .btn.g{background:#e9d8f7;color:#2a1a3a;border-color:#e9d8f7}
+.hero .btn.gh{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.35)}
+.hero .ticks{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:28px;font-size:14px;color:#bfa9d3}
+.hero .ticks span{display:inline-flex;align-items:center;gap:8px}
+.hero .ticks svg{width:16px;height:16px;color:#cdb3e6}
+.hx-stage{position:relative;aspect-ratio:1;display:grid;place-items:center}
+.hx-word{position:absolute;inset:0;display:grid;place-items:center;font-family:Fraunces,serif;font-weight:600;font-size:clamp(52px,6.6vw,104px);letter-spacing:.04em;color:transparent;-webkit-text-stroke:1.5px rgba(233,216,247,.28);pointer-events:none;white-space:nowrap}
+.hx-disc{width:78%;aspect-ratio:1;border-radius:50%;overflow:hidden;box-shadow:0 40px 80px -30px rgba(0,0,0,.7),0 0 0 14px rgba(233,216,247,.06),0 0 0 28px rgba(233,216,247,.04);position:relative;z-index:1}
+.hx-disc img{width:100%;height:100%;object-fit:cover;transition:opacity .45s,transform .7s}
+.hx-stage.sw .hx-disc img{opacity:0;transform:scale(1.08)}
+.hx-f{position:absolute;z-index:2;background:#fff;color:#2a1a3a;border-radius:14px;padding:9px 14px;font-size:13.5px;font-weight:500;box-shadow:0 14px 30px -12px rgba(0,0,0,.5);display:flex;gap:8px;align-items:center;transition:.45s}
+.hx-f i{width:8px;height:8px;border-radius:50%;background:#a27ab8}
+.hx-f.f1{left:0;top:16%}.hx-f.f2{right:0;bottom:20%}
+.hx-stage.sw .hx-f{opacity:0;transform:translateY(8px)}
+.hx-rt{position:absolute;bottom:2%;left:50%;transform:translateX(-50%);z-index:2;font-size:13.5px;color:#d3c2e2;white-space:nowrap}
+.hx-rt b{color:#f3d46b;letter-spacing:1px}
+.hx-list{display:flex;flex-direction:column;gap:10px}
+.hx-list button{display:grid;grid-template-columns:56px 1fr;gap:12px;align-items:center;text-align:left;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:8px;color:#e9def2;cursor:pointer;position:relative;overflow:hidden;font:inherit}
+.hx-list button img{width:56px;height:56px;border-radius:12px;object-fit:cover}
+.hx-list button b{display:block;font-weight:500;font-size:14px;line-height:1.35}
+.hx-list button small{color:#a98cc4;font-size:13px}
+.hx-list button.on{background:rgba(255,255,255,.1);border-color:rgba(233,216,247,.45)}
+.hx-list button.on::after{content:"";position:absolute;left:0;bottom:0;height:2px;background:#e9d8f7;animation:hxp 6s linear forwards}
+.hx-list:hover button.on::after{animation-play-state:paused}
+@keyframes hxp{from{width:0}to{width:100%}}
+.hx-list .lbl{font-size:12.5px;letter-spacing:.14em;color:#a98cc4;margin-bottom:2px}
+
+/* categories */
+.cats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:34px}
+.cat{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;cursor:pointer;text-align:left;padding:0;transition:transform .25s,box-shadow .25s}
+.cat:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(42,31,33,.08)}
+.cat img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.cat div{padding:14px 18px 16px;display:flex;justify-content:space-between;align-items:center}
+.cat b{font-weight:500;font-size:17px}
+.cat small{color:var(--mute);font-size:14px}
+
+/* shop */
+.shop{background:var(--card);border-block:1px solid var(--line)}
+.shop-head{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:flex-end}
+.filters{display:flex;flex-wrap:wrap;gap:14px 28px;margin:28px 0 8px;align-items:center}
+.fg{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.fg>span{font-size:13px;color:var(--mute);margin-right:4px}
+.fg button{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:5px 14px;font-size:14px;cursor:pointer}
+.fg button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#ffffff}
+.sort{margin-left:auto;font-size:14px;display:flex;gap:8px;align-items:center}
+.sort select{border:1px solid var(--line);border-radius:999px;background:var(--bg);padding:6px 12px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:28px 20px;margin-top:20px}
+.pc{display:flex;flex-direction:column}
+.pc .im{position:relative;border-radius:18px;overflow:hidden;background:var(--mint);cursor:pointer;border:0;padding:0}
+.pc .im img{width:100%;aspect-ratio:1;object-fit:cover;transition:transform .5s}
+.pc .im:hover img{transform:scale(1.04)}
+.badge{position:absolute;left:12px;top:12px;background:var(--card);border-radius:999px;font-size:12px;padding:2px 10px;font-weight:500}
+.badge.hot{background:var(--tur)}
+.badge.sale{background:var(--clay);color:#ffffff}
+.pc h3{font-size:17px;font-weight:500;margin:12px 0 2px;line-height:1.45}
+.pc .sub{font-size:14px;color:var(--mute);line-height:1.5}
+.pc .rt{font-size:13px;color:var(--mute);margin-top:4px}
+.pc .rt i{font-style:normal;color:var(--tur);letter-spacing:1px}
+.pc .bt{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:12px;gap:8px}
+.price{font-family:"Fraunces",serif;font-size:21px;font-weight:500}
+.price s{font-family:"IBM Plex Sans Thai Looped";font-size:14px;color:var(--mute);margin-left:6px;font-weight:400}
+.add{border:0;background:var(--green);color:#ffffff;border-radius:999px;height:40px;padding:0 16px;cursor:pointer;font-size:14px;display:inline-flex;align-items:center;gap:6px}
+.add svg{width:16px;height:16px}
+.add.ok{background:var(--tur);color:var(--ink)}
+.none{grid-column:1/-1;color:var(--mute);padding:30px 0}
+
+/* ingredients */
+.ing .in>.top{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:40px}
+.ings{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:18px}
+.ig{position:relative;border-radius:22px;overflow:hidden;min-height:380px;color:#ffffff;display:flex;flex-direction:column;justify-content:flex-end;padding:24px;isolation:isolate}
+.ig img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.ig::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(27,20,21,.86),rgba(27,20,21,.05) 65%)}
+.ig .fr{font-size:15px;font-style:italic;color:#ecd9c0;font-weight:400}
+.ig h3{font-size:26px;margin:2px 0 6px}
+.ig p{font-size:15px;color:#e0d9e5;margin:0}
+.ig .src{display:inline-block;margin-top:12px;font-size:13px;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:2px 12px}
+
+/* values (Rejuran-style list) */
+.vals{background:var(--green);color:#e8e2ec}
+.vals .in{display:grid;grid-template-columns:1fr 1.25fr;gap:clamp(30px,5vw,80px);align-items:center}
+.vals h2{color:#ffffff}
+.vals img{border-radius:22px;width:100%;aspect-ratio:4/3.2;object-fit:cover}
+.vl{list-style:none;margin:24px 0 0;padding:0}
+.vl li{display:grid;grid-template-columns:62px 1fr;gap:14px;padding:16px 0;border-top:1px solid rgba(255,255,255,.18)}
+.vl li b.n{font-family:"Fraunces",serif;font-size:40px;font-weight:400;color:var(--tur);line-height:1}
+.vl li strong{display:block;font-weight:500;color:#ffffff;font-size:18px}
+.vl li span{font-size:15px;color:#c8b8d4}
+
+/* routine band */
+.rout .in{display:grid;grid-template-columns:1.05fr 1fr;border-radius:26px;overflow:hidden;background:#e8e2ec}
+.rout img{width:100%;height:100%;object-fit:cover;min-height:420px}
+.rout .tx{padding:clamp(28px,4vw,56px)}
+.rout ol{list-style:none;padding:0;margin:20px 0 24px;counter-reset:r}
+.rout li{counter-increment:r;display:flex;gap:14px;align-items:center;padding:10px 0;border-bottom:1px dashed #c9b9d5}
+.rout li::before{content:counter(r);width:30px;height:30px;border-radius:50%;background:var(--green);color:#ffffff;display:grid;place-items:center;font-size:14px;flex:none}
+.rout li em{font-style:normal;color:var(--mute);margin-left:auto;font-size:15px;white-space:nowrap}
+.rout .pr{display:flex;align-items:baseline;gap:12px;margin-bottom:18px}
+.rout .pr b{font-family:"Fraunces",serif;font-size:40px;font-weight:500;color:var(--green)}
+.rout .pr s{color:var(--mute)}
+.rout .pr span{background:var(--clay);color:#ffffff;border-radius:999px;padding:2px 12px;font-size:14px;white-space:nowrap}
+.rout .pr{flex-wrap:wrap}
+
+/* reviews */
+.rvs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:34px}
+.rv{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px}
+.rv .st{color:var(--tur);letter-spacing:2px}
+.rv p{margin:8px 0 14px;font-size:16px}
+.rv .who{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--mute)}
+.rv .who i{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:#ffffff;font-style:normal}
+.rv .who b{color:var(--ink);font-weight:500}
+.rv .pd{font-size:13px;background:var(--mint);border-radius:999px;padding:2px 10px;display:inline-block}
+.sum{display:flex;gap:30px;align-items:center;flex-wrap:wrap}
+.sum b{font-family:"Fraunces",serif;font-size:56px;font-weight:500;color:var(--green);line-height:1}
+
+/* faq */
+.faq{max-width:820px;margin:30px auto 0}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;padding:18px 40px 18px 0;font-weight:500;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";position:absolute;right:8px;top:26px;width:12px;height:12px;border-right:2px solid var(--green);border-bottom:2px solid var(--green);transform:rotate(45deg);transition:transform .2s}
+details[open] summary::after{transform:rotate(-135deg);top:32px}
+details p{color:var(--mute);font-size:16px}
+
+footer{background:#1c1622;color:#ae96c0;padding:56px max(4vw,16px) 40px;font-size:15px}
+footer .in{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:30px}
+footer h4{color:#ffffff;font-weight:500;margin:0 0 12px;font-size:16px}
+footer ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+footer a{text-decoration:none}
+footer a:hover{color:#ffffff}
+footer .logo b{color:#ffffff}.footer .logo small{color:#ae96c0}
+footer .logo svg{color:var(--tur)}
+.pay{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.pay span{border:1px solid #45393b;border-radius:8px;padding:3px 10px;font-size:13px}
+.legal{max-width:1240px;margin:30px auto 0;padding-top:20px;border-top:1px solid #352b2d;font-size:13px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+/* product modal */
+dialog{border:0;padding:0;border-radius:24px;width:min(880px,calc(100vw - 24px));max-height:calc(100dvh - 24px);background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgba(27,20,21,.55)}
+.pm{display:grid;grid-template-columns:1fr 1fr}
+.pm img{width:100%;height:100%;object-fit:cover;min-height:360px}
+.pm .tx{padding:30px 30px 26px;position:relative}
+.pm h3{font-size:26px;line-height:1.35;margin:4px 0 6px;padding-right:34px}
+.x{position:absolute;right:14px;top:12px;width:40px;height:40px;border:0;background:var(--bg);border-radius:50%;cursor:pointer;font-size:22px;line-height:1}
+.pm .tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:16px 0 10px}
+.pm .tabs button{border:0;background:transparent;padding:8px 12px;cursor:pointer;font-size:15px;border-bottom:2px solid transparent;margin-bottom:-1px}
+.pm .tabs button[aria-selected=true]{border-color:var(--green);color:var(--green);font-weight:500}
+.pm .pane{font-size:15px;color:#523b62;min-height:96px}
+.pm .opts{display:flex;gap:8px;margin:14px 0}
+.pm .opts button{border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:6px 14px;cursor:pointer;font-size:14px;line-height:1.4}
+.pm .opts button[aria-pressed=true]{border-color:var(--green);background:var(--mint)}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px}
+.qty button{width:40px;height:44px;border:0;background:transparent;cursor:pointer;font-size:18px}
+.qty span{min-width:28px;text-align:center}
+.pm .row{display:flex;gap:10px;align-items:center;margin-top:14px}
+.pm .row .btn{flex:1}
+.pm .fda{font-size:12px;color:var(--mute);margin-top:12px}
+
+/* cart drawer */
+.drawer{position:fixed;inset:0;z-index:100;display:none}
+.drawer.open{display:block}
+.drawer .sh{position:absolute;inset:0;background:rgba(27,20,21,.5)}
+.drawer aside{position:absolute;right:0;top:0;bottom:0;width:min(460px,100vw);background:var(--card);display:flex;flex-direction:column;box-shadow:-20px 0 40px rgba(0,0,0,.15)}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:18px 22px;border-bottom:1px solid var(--line)}
+.dh h3{font-size:20px}
+.dh .x{position:static}
+.steps{display:flex;gap:6px;padding:12px 22px;font-size:13px;color:var(--mute);border-bottom:1px solid var(--line)}
+.steps span{flex:1;text-align:center;padding:4px 0;border-radius:999px;background:var(--bg)}
+.steps span.on{background:var(--green);color:#ffffff}
+.db{flex:1;overflow:auto;padding:18px 22px}
+.ship{background:var(--mint);border-radius:14px;padding:12px 14px;font-size:14px;margin-bottom:16px}
+.ship .bar{height:6px;background:#ffffff;border-radius:99px;margin-top:8px;overflow:hidden}
+.ship .bar i{display:block;height:100%;background:var(--green2);border-radius:99px;transition:width .3s}
+.ci{display:grid;grid-template-columns:72px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.ci img{width:72px;height:72px;border-radius:12px;object-fit:cover}
+.ci b{font-weight:500;font-size:15px;display:block;line-height:1.4}
+.ci small{color:var(--mute);font-size:13px}
+.ci .qty button{width:32px;height:34px}
+.ci .rm{border:0;background:none;color:var(--mute);font-size:13px;cursor:pointer;text-decoration:underline;padding:0;margin-top:4px}
+.empty{color:var(--mute);text-align:center;padding:40px 0}
+.coupon{display:flex;gap:8px;margin-top:16px}
+.coupon input{flex:1;border:1px solid var(--line);border-radius:999px;padding:8px 14px;background:var(--bg);text-transform:uppercase}
+.cmsg{font-size:13px;margin-top:6px;min-height:1.2em}
+.df{border-top:1px solid var(--line);padding:16px 22px 20px}
+.tot{display:grid;grid-template-columns:1fr auto;gap:4px;font-size:15px;margin-bottom:14px}
+.tot .g{font-size:18px;font-weight:600}
+.tot .g+.g{font-family:"Fraunces",serif;font-size:24px}
+.df .btn{width:100%}
+.df div .btn:first-child{width:auto;flex:none}
+.fld{display:block;margin-bottom:12px}
+.fld span{display:block;font-size:13px;color:var(--mute);margin-bottom:4px}
+.fld input,.fld textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg);font-size:16px}
+.fld textarea{min-height:76px;resize:vertical}
+.r2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt{display:grid;gap:8px;margin-bottom:12px}
+.opt label{display:grid;grid-template-columns:22px 1fr auto;gap:8px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer;font-size:15px}
+.opt label:has(input:checked){border-color:var(--green);background:var(--mint)}
+.opt input{accent-color:var(--green)}
+.qr{background:#ffffff;border:1px solid var(--line);border-radius:18px;padding:18px;text-align:center}
+.qr .pp{display:inline-block;background:#113566;color:#ffffff;font-weight:600;border-radius:6px;padding:2px 12px;font-size:14px;letter-spacing:.04em}
+.qr svg{width:200px;height:200px;margin:12px auto;display:block}
+.qr .amt{font-family:"Fraunces",serif;font-size:30px}
+.qr small{display:block;color:var(--mute);font-size:13px}
+.err{color:var(--clay);font-size:14px;min-height:1.2em;margin-top:6px}
+.done{text-align:center}
+.done .ck{width:64px;height:64px;border-radius:50%;background:var(--green);color:#ffffff;display:grid;place-items:center;margin:10px auto 14px}
+.done .ck svg{width:30px;height:30px}
+.lm{margin-top:12px;text-align:left;background:#f1e9f6;border-left:3px solid #5d347a;padding:12px 14px;white-space:pre-line;font-size:14px;line-height:1.65;border-radius:0 10px 10px 0}
+
+@media(max-width:1040px){
+  header.top nav{display:none}
+  .grid{grid-template-columns:repeat(3,1fr)}
+  .cats{grid-template-columns:repeat(2,1fr)}
+  footer .in{grid-template-columns:1fr 1fr}
+}
+@media(max-width:760px){
+  body{font-size:16px}
+  .demo{font-size:12px}
+  .ann{font-size:13px}
+  header.top .in{height:62px}
+  .logo b{font-size:20px}.logo small{display:none}
+  .cartbtn{padding:6px 12px}
+  .cartbtn .lbl{display:none}
+  .hero .in{grid-template-columns:1fr;min-height:0;padding:24px 0 36px;gap:22px}
+  .hx-stage{order:-1;width:min(340px,100%);margin:0 auto}
+  .hx-f{font-size:12.5px;padding:7px 11px}
+  .hx-list{flex-direction:row;overflow-x:auto;scrollbar-width:none}
+  .hx-list button{flex:0 0 220px}
+  .hx-list .lbl{display:none}
+  .hx-pr{font-size:32px}
+  .cats{gap:10px}
+  .cat div{padding:10px 12px;flex-direction:column;align-items:flex-start}
+  .grid{grid-template-columns:1fr 1fr;gap:22px 12px}
+  .pc h3{font-size:15px}
+  .pc .sub{display:none}
+  .pc .bt{flex-direction:column;align-items:stretch}
+  .add{justify-content:center}
+  .sort{margin-left:0}
+  .ing .in>.top{grid-template-columns:1fr;gap:10px}
+  .ings{grid-template-columns:1fr}
+  .ig{min-height:300px}
+  .vals .in,.rout .in{grid-template-columns:1fr}
+  .rout img{min-height:260px;max-height:320px}
+  .rvs{grid-template-columns:1fr}
+  .pm{grid-template-columns:1fr}
+  .pm img{min-height:0;aspect-ratio:4/3;max-height:260px}
+  .pm .tx{padding:22px 18px}
+  .r2{grid-template-columns:1fr}
+  footer .in{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="demo">เว็บไซต์ตัวอย่างโดย <b>ทีม SBL</b> · ข้อมูลสมมติ · ตะกร้าและชำระเงินทดลองกดได้ ไม่มีการตัดเงินจริง</div>
+<div class="ann">ส่งฟรีเมื่อซื้อครบ <b>990 บาท</b> · สั่งก่อน 14:00 ส่งออกวันเดียวกัน · ลูกค้าใหม่ใช้โค้ด <b>RAAK10</b> ลด 10%</div>
+
+<header class="top"><div class="in">
+  <a class="logo" href="#top" aria-label="RAAK Thai Botanicals หน้าแรก"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 4c6 5 6 13 0 18-6-5-6-13 0-18z"/><path d="M20 22v14M20 30c-3 0-6 2-8 5M20 30c3 0 6 2 8 5M20 26c-2 0-4-1-5-3M20 26c2 0 4-1 5-3"/></svg><span><b>RAAK</b><small>รากไทย · THAI BOTANICALS</small></span></a>
+  <nav aria-label="เมนูหลัก"><a href="#shop">สินค้าทั้งหมด</a><a href="#ingredients">ส่วนผสม</a><a href="#routine">เซ็ตเริ่มต้น</a><a href="#reviews">รีวิว</a><a href="#faq">คำถาม</a></nav>
+  <button class="cartbtn" type="button" id="openCart" aria-label="เปิดตะกร้าสินค้า"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="lbl">ตะกร้า</span><b id="cCount">0</b></button>
+</div></header>
+
+<section class="hero" id="top"><div class="in">
+  <div>
+    <span class="ey">Thai herbs, made simple · สินค้าแนะนำ</span>
+    <div class="hx-n" id="hxN">01 / 03</div>
+    <h1 id="hxT">เซรั่มขมิ้นชัน + ไนอะซินาไมด์</h1>
+    <p id="hxD">เซรั่มเนื้อน้ำ ซึมเร็ว ช่วยให้ผิวดูสม่ำเสมอและกระจ่างขึ้นเมื่อใช้ต่อเนื่อง</p>
+    <div class="hx-ing" id="hxI"></div>
+    <div class="hx-buy"><span class="hx-pr" id="hxP">690.-</span><button class="btn g" type="button" id="hxAdd" data-add="serum">ใส่ตะกร้า</button><button class="btn gh" type="button" id="hxMore" data-open="serum">ดูรายละเอียด</button></div>
+    <div class="ticks">
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12l5 5L20 6"/></svg>ไม่ใส่น้ำหอม แอลกอฮอล์</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12l5 5L20 6"/></svg>ฟาร์มเกษตรกร 12 ราย</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12l5 5L20 6"/></svg>เปลี่ยนได้ใน 14 วัน</span>
+    </div>
+  </div>
+  <div class="hx-stage" id="hxS">
+    <span class="hx-word" id="hxW">SERUM</span>
+    <div class="hx-disc"><!-- pexels 8101525 --><img id="hxImg" src="img/p-serum.jpg" alt="เซรั่มขมิ้นชัน" width="800" height="800" fetchpriority="high"></div>
+    <span class="hx-f f1" id="hxF1"><i></i>ซึมไว ไม่เหนียว</span>
+    <span class="hx-f f2" id="hxF2"><i></i>ไม่ทิ้งคราบเหลือง</span>
+    <div class="hx-rt" id="hxR"><b>★★★★★</b> 4.8 · 812 รีวิว</div>
+  </div>
+  <div class="hx-list" id="hxL">
+    <span class="lbl">BEST SELLERS</span>
+    <button type="button" data-i="0" class="on"><!-- pexels 8101525 --><img src="img/p-serum.jpg" alt="" width="800" height="800"><span><b>เซรั่มขมิ้นชัน</b><small>690.- · ขายดีอันดับ 1</small></span></button>
+    <button type="button" data-i="1"><!-- pexels 8049849 --><img src="img/p-cleanser.jpg" alt="" width="800" height="800" loading="lazy"><span><b>เจลล้างหน้าบัวบก</b><small>390.- · ผิวแพ้ง่ายใช้ได้</small></span></button>
+    <button type="button" data-i="2"><!-- pexels 8100774 --><img src="img/p-set.jpg" alt="" width="800" height="800" loading="lazy"><span><b>เซ็ตเริ่มต้น 3 ขั้น</b><small>1,390.- · ส่งฟรี</small></span></button>
+  </div>
+</div></section>
+
+<section class="band"><div class="in">
+  <div class="c"><span class="ey">Shop by category</span><h2>เลือกตามขั้นตอนดูแลผิว</h2></div>
+  <div class="cats">
+    <button class="cat" type="button" data-cat="clean"><!-- pexels 8049849 --><img src="img/p-cleanser.jpg" alt="หลอดเจลล้างหน้าสีขาว" width="800" height="800" loading="lazy"><div><b>ทำความสะอาด</b><small>3 รายการ</small></div></button>
+    <button class="cat" type="button" data-cat="treat"><!-- pexels 11741348 --><img src="img/p-toner.jpg" alt="ขวดน้ำตบแก้วฝ้าบนจานไม้" width="800" height="800" loading="lazy"><div><b>น้ำตบ &amp; เซรั่ม</b><small>2 รายการ</small></div></button>
+    <button class="cat" type="button" data-cat="moist"><!-- pexels 8101525 --><img src="img/p-cream.jpg" alt="กระปุกครีมฝาไม้" width="800" height="800" loading="lazy"><div><b>บำรุง &amp; กันแดด</b><small>2 รายการ</small></div></button>
+    <button class="cat" type="button" data-cat="set"><!-- pexels 8100774 --><img src="img/p-set.jpg" alt="ชุดขวดเซรั่มและกระปุกครีมบนผ้าลินินสีชมพู" width="800" height="800" loading="lazy"><div><b>เซ็ตสุดคุ้ม</b><small>ประหยัด 210 บาท</small></div></button>
+  </div>
+</div></section>
+
+<section class="band shop" id="shop"><div class="in">
+  <div class="shop-head"><div><span class="ey">All products</span><h2>สินค้าทั้งหมด</h2></div><p class="mute" style="margin:0;max-width:30em">ไม่แน่ใจว่าผิวแบบไหน เลือก "ผิวแพ้ง่าย" ไว้ก่อน ทุกตัวในหมวดนี้ไม่มีน้ำหอมและน้ำมันหอมระเหย</p></div>
+  <div class="filters">
+    <div class="fg" id="fCat" role="group" aria-label="หมวดสินค้า"><span>หมวด</span><button type="button" data-v="all" aria-pressed="true">ทั้งหมด</button><button type="button" data-v="clean" aria-pressed="false">ทำความสะอาด</button><button type="button" data-v="treat" aria-pressed="false">น้ำตบ/เซรั่ม</button><button type="button" data-v="moist" aria-pressed="false">บำรุง/กันแดด</button><button type="button" data-v="set" aria-pressed="false">เซ็ต</button></div>
+    <div class="fg" id="fSkin" role="group" aria-label="สภาพผิว"><span>สภาพผิว</span><button type="button" data-v="all" aria-pressed="true">ทุกสภาพผิว</button><button type="button" data-v="oily" aria-pressed="false">ผิวมัน</button><button type="button" data-v="dry" aria-pressed="false">ผิวแห้ง</button><button type="button" data-v="sens" aria-pressed="false">ผิวแพ้ง่าย</button></div>
+    <label class="sort">เรียงตาม <select id="sort"><option value="pop">ขายดี</option><option value="lo">ราคาต่ำ → สูง</option><option value="hi">ราคาสูง → ต่ำ</option></select></label>
+  </div>
+  <div class="grid" id="grid" aria-live="polite"></div>
+</div></section>
+
+<section class="band ing" id="ingredients"><div class="in">
+  <div class="top"><div><span class="ey">Key ingredients</span><h2>3 สมุนไพรหลัก ที่เรารู้ที่มาทุกกิโล</h2></div><p class="mute" style="margin:0">เราซื้อตรงจากเกษตรกร สกัดเองในห้องแล็บของพาร์ทเนอร์ที่นครปฐม และระบุเปอร์เซ็นต์สารสกัดบนฉลากทุกขวด</p></div>
+  <div class="ings">
+    <article class="ig"><!-- pexels 18237448 --><img src="img/h-centella.jpg" alt="ใบบัวบกสีเขียวสด" width="1000" height="667" loading="lazy"><span class="fr">Centella asiatica</span><h3>บัวบก</h3><p>ช่วยให้ผิวรู้สึกสงบ สบายผิวหลังออกแดด เป็นตัวหลักในเจลล้างหน้า น้ำตบ และกันแดด</p><span class="src">ฟาร์ม 5 ราย · ลำพูน</span></article>
+    <article class="ig"><!-- pexels 7988018 --><img src="img/h-turmeric.jpg" alt="เหง้าขมิ้นชันสดและผงขมิ้น" width="1000" height="667" loading="lazy"><span class="fr">Curcuma longa</span><h3>ขมิ้นชัน</h3><p>ใช้คู่ไนอะซินาไมด์ 4% ช่วยให้ผิวดูสม่ำเสมอขึ้นเมื่อใช้ต่อเนื่อง สกัดแบบไม่ทิ้งคราบเหลือง</p><span class="src">ฟาร์ม 4 ราย · สุพรรณบุรี</span></article>
+    <article class="ig"><!-- pexels 9939416 --><img src="img/h-aloe.jpg" alt="ใบว่านหางจระเข้มีหยดน้ำ" width="1000" height="667" loading="lazy"><span class="fr">Aloe barbadensis</span><h3>ว่านหางจระเข้</h3><p>เติมความชุ่มชื้นแบบเบา ไม่เหนอะหนะ เหมาะกับอากาศร้อนชื้น อยู่ในมอยส์เจอไรเซอร์และสลีปปิ้งเจล</p><span class="src">ฟาร์ม 3 ราย · ราชบุรี</span></article>
+  </div>
+</div></section>
+
+<section class="band vals"><div class="in">
+  <!-- pexels 5852210 --><img src="img/farm.jpg" alt="มือถือถุงผ้าใส่ขมิ้นสดจากฟาร์ม" width="1100" height="733" loading="lazy">
+  <div>
+    <span class="ey" style="color:var(--tur)">What we promise</span>
+    <h2>4 ข้อที่รากไทยยึดไว้</h2>
+    <ul class="vl">
+      <li><b class="n">01</b><div><strong>บอกที่มาของสมุนไพร</strong><span>ทุกล็อตมีชื่อฟาร์มและวันเก็บเกี่ยว สแกน QR หลังกล่องดูได้</span></div></li>
+      <li><b class="n">02</b><div><strong>สูตรสั้น ไม่ใส่สิ่งที่ไม่จำเป็น</strong><span>ไม่มีน้ำหอม แอลกอฮอล์ พาราเบน และสีสังเคราะห์</span></div></li>
+      <li><b class="n">03</b><div><strong>ผลิตในโรงงานมาตรฐาน GMP</strong><span>จดแจ้งเครื่องสำอางถูกต้องทุกตัว เลขจดแจ้งพิมพ์อยู่บนฉลาก</span></div></li>
+      <li><b class="n">04</b><div><strong>รีฟิลถูกกว่า 15%</strong><span>ส่งขวดเปล่ากลับมาทางไปรษณีย์ แลกส่วนลดครั้งถัดไป</span></div></li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="band rout" id="routine"><div class="in">
+  <!-- pexels 5468632 --><img src="img/life.jpg" alt="ผู้หญิงโพกผ้าเช็ดผมใส่เสื้อคลุม กำลังทาครีมบำรุงที่บ้าน" width="1400" height="934" loading="lazy">
+  <div class="tx">
+    <span class="ey">Starter routine</span>
+    <h2>เซ็ตเริ่มต้น 3 ขั้น เช้า-เย็นจบใน 3 นาที</h2>
+    <ol>
+      <li>เจลล้างหน้าบัวบก 150 ml<em>390.-</em></li>
+      <li>เซรั่มขมิ้นชัน + ไนอะซินาไมด์ 30 ml<em>690.-</em></li>
+      <li>มอยส์เจอไรเซอร์ว่านหางจระเข้ 50 g<em>520.-</em></li>
+    </ol>
+    <div class="pr"><b>1,390.-</b><s>1,600.-</s><span>ประหยัด 210</span></div>
+    <button class="btn g" type="button" data-add="set">ใส่ตะกร้า · ส่งฟรีเมื่อรวมอีก 1 ชิ้น</button>
+  </div>
+</div></section>
+
+<section class="band" id="reviews" style="padding-top:0"><div class="in">
+  <div class="sum"><div><span class="ey">Reviews</span><h2>รีวิวจากคนใช้จริง</h2></div><div style="display:flex;align-items:center;gap:14px"><b>4.8</b><span class="mute">จาก 2,316 รีวิว<br>ซื้อซ้ำ 64%</span></div></div>
+  <div class="rvs">
+    <div class="rv"><span class="st">★★★★★</span><p>ผิวแพ้ง่าย ใช้อะไรก็แดง เจลล้างหน้าบัวบกตัวนี้ล้างแล้วไม่ตึง ใช้มา 3 ขวดแล้ว</p><div class="who"><i style="background:#7a56a0">ป</i><span><b>ปราง</b> · ผิวแพ้ง่าย</span></div><span class="pd" style="margin-top:12px">เจลล้างหน้าบัวบก</span></div>
+    <div class="rv"><span class="st">★★★★★</span><p>เซรั่มขมิ้นเนื้อบาง ซึมไว ไม่มีกลิ่นขมิ้นแรงอย่างที่กลัว ใช้คู่กันแดดตอนเช้า หน้าดูสม่ำเสมอขึ้นในเดือนที่สอง</p><div class="who"><i style="background:#a27ab8">ม</i><span><b>เมย์</b> · ผิวผสม</span></div><span class="pd" style="margin-top:12px">เซรั่มขมิ้นชัน</span></div>
+    <div class="rv"><span class="st">★★★★☆</span><p>กันแดดไม่วอก ไม่เหนียว ขี่มอเตอร์ไซค์ทั้งวันก็ไม่ไหลเข้าตา หักดาวเพราะหลอดเล็กไปหน่อย</p><div class="who"><i style="background:#8f6aa6">บ</i><span><b>บีม</b> · ผิวมัน</span></div><span class="pd" style="margin-top:12px">กันแดดบัวบก SPF50</span></div>
+  </div>
+</div></section>
+
+<section class="band" id="faq" style="background:var(--card);border-top:1px solid var(--line)"><div class="in">
+  <div class="c"><span class="ey">FAQ</span><h2>คำถามที่พบบ่อย</h2></div>
+  <div class="faq">
+    <details open><summary>ผิวแพ้ง่ายมาก ควรเริ่มตัวไหน</summary><p>เริ่มจากเจลล้างหน้าบัวบกกับมอยส์เจอไรเซอร์ว่านหางจระเข้ก่อน 2 สัปดาห์ แล้วค่อยเพิ่มเซรั่ม ทดสอบที่ใต้คางหรือหลังหูก่อนใช้ทั้งหน้าทุกครั้ง</p></details>
+    <details><summary>ใช้ระหว่างตั้งครรภ์ได้ไหม</summary><p>สูตรของเราไม่มีเรตินอยด์และกรดผลัดเซลล์ความเข้มข้นสูง แต่แนะนำให้ถามแพทย์ที่ดูแลครรภ์ก่อนใช้ผลิตภัณฑ์ใหม่ทุกชนิด</p></details>
+    <details><summary>เห็นผลเมื่อไหร่</summary><p>ความชุ่มชื้นรู้สึกได้ตั้งแต่วันแรก ส่วนผิวที่ดูสม่ำเสมอขึ้นขึ้นกับแต่ละคน ส่วนใหญ่ใช้ต่อเนื่อง 4–8 สัปดาห์ ผลลัพธ์แต่ละคนไม่เหมือนกัน</p></details>
+    <details><summary>ใช้แล้วไม่เหมาะ เปลี่ยนได้ไหม</summary><p>เปลี่ยนเป็นสินค้าตัวอื่นได้ภายใน 14 วัน แม้เปิดใช้แล้ว (ใช้ไปไม่เกิน 1/3 ขวด) ทักทาง LINE พร้อมรูปสินค้า</p></details>
+    <details><summary>ส่งกี่วัน และมีเก็บเงินปลายทางไหม</summary><p>กรุงเทพฯ 1–2 วัน ต่างจังหวัด 2–4 วัน มีเก็บเงินปลายทาง (+20 บาท) ส่งฟรีเมื่อซื้อครบ 990 บาท</p></details>
+  </div>
+</div></section>
+
+<footer><div class="in">
+  <div><a class="logo" href="#top"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 4c6 5 6 13 0 18-6-5-6-13 0-18z"/><path d="M20 22v14M20 30c-3 0-6 2-8 5M20 30c3 0 6 2 8 5"/></svg><span><b>RAAK</b></span></a><p style="margin-top:14px">สกินแคร์สมุนไพรไทย สูตรอ่อนโยน ผลิตในไทย</p><div class="pay"><span>พร้อมเพย์</span><span>บัตรเครดิต</span><span>โอนธนาคาร</span><span>เก็บเงินปลายทาง</span></div></div>
+  <div><h4>สินค้า</h4><ul><li><a href="#shop">ทำความสะอาด</a></li><li><a href="#shop">น้ำตบ &amp; เซรั่ม</a></li><li><a href="#shop">บำรุง &amp; กันแดด</a></li><li><a href="#routine">เซ็ตเริ่มต้น</a></li></ul></div>
+  <div><h4>ช่วยเหลือ</h4><ul><li><a href="#faq">คำถามที่พบบ่อย</a></li><li><a href="#faq">การจัดส่ง</a></li><li><a href="#faq">เปลี่ยนสินค้า</a></li><li><a href="#faq">รีฟิล</a></li></ul></div>
+  <div><h4>ติดต่อ</h4><ul><li>LINE ของแบรนด์ (ตอบ 09:00–21:00)</li><li>โทร 08x-xxx-xxxx</li><li>หน้าร้านทดลองสินค้า: ย่านอารีย์ (ที่อยู่สมมติ)</li></ul></div>
+</div>
+<div class="legal"><span>© 2570 RAAK Thai Botanicals (แบรนด์สมมติ) · เว็บไซต์ตัวอย่างโดยทีม SBL</span><span>เครื่องสำอาง ไม่ใช่ยา ผลลัพธ์ขึ้นอยู่กับแต่ละบุคคล</span></div></footer>
+
+<dialog id="pm" aria-labelledby="pmT"><div class="pm">
+  <img id="pmImg" src="img/p-serum.jpg" alt="" width="800" height="800">
+  <div class="tx">
+    <button class="x" type="button" id="pmX" aria-label="ปิด">×</button>
+    <span class="ey" id="pmEy"></span>
+    <h3 id="pmT"></h3>
+    <div class="rt" id="pmRt" style="font-size:14px;color:var(--mute)"></div>
+    <div class="price" id="pmP" style="margin-top:8px"></div>
+    <div class="opts" id="pmOpt" role="group" aria-label="ขนาด"></div>
+    <div class="tabs" role="tablist"><button type="button" role="tab" aria-selected="true" data-t="0">รายละเอียด</button><button type="button" role="tab" aria-selected="false" data-t="1">ส่วนผสม</button><button type="button" role="tab" aria-selected="false" data-t="2">วิธีใช้</button></div>
+    <div class="pane" id="pmPane"></div>
+    <div class="row"><div class="qty"><button type="button" id="qm" aria-label="ลดจำนวน">−</button><span id="qv">1</span><button type="button" id="qp" aria-label="เพิ่มจำนวน">+</button></div><button class="btn g" type="button" id="pmAdd">ใส่ตะกร้า</button></div>
+    <p class="fda">เลขที่ใบรับจดแจ้ง: 10-x-xxxxxxxxxx (ตัวอย่าง) · เครื่องสำอาง ไม่ใช่ยา</p>
+  </div>
+</div></dialog>
+
+<div class="drawer" id="dr" aria-hidden="true">
+  <div class="sh" id="drSh"></div>
+  <aside role="dialog" aria-modal="true" aria-labelledby="drT">
+    <div class="dh"><h3 id="drT">ตะกร้าสินค้า</h3><button class="x" type="button" id="drX" aria-label="ปิดตะกร้า">×</button></div>
+    <div class="steps" id="steps"><span class="on">1 ตะกร้า</span><span>2 ที่อยู่จัดส่ง</span><span>3 ชำระเงิน</span></div>
+    <div class="db" id="db"></div>
+    <div class="df" id="df"></div>
+  </aside>
+</div>
+
+<script>
+const $=s=>document.querySelector(s),fmt=n=>n.toLocaleString('th-TH');
+/* products */
+const PR=[
+ {id:'serum',n:'เซรั่มขมิ้นชัน + ไนอะซินาไมด์',en:'Turmeric Clarity Serum',cat:'treat',skin:['oily','dry'],img:'p-serum',px:8101525,sz:[['30 ml',690],['50 ml',990]],old:null,rate:4.8,rv:812,pop:1,badge:['ขายดี','hot'],
+  d:'เซรั่มเนื้อน้ำ ซึมเร็ว ช่วยให้ผิวดูสม่ำเสมอและกระจ่างขึ้นเมื่อใช้ต่อเนื่อง สกัดขมิ้นแบบไม่ทิ้งคราบเหลืองบนผ้าเช็ดหน้า',i:'Water, Niacinamide 4%, Curcuma Longa Root Extract 1%, Centella Asiatica Extract, Glycerin, Panthenol, Sodium Hyaluronate',u:'เช้า-เย็น หลังล้างหน้า หยด 3–4 หยด ตบให้ทั่วหน้า ตามด้วยมอยส์เจอไรเซอร์ ตอนเช้าใช้คู่กันแดดเสมอ'},
+ {id:'cleanser',n:'เจลล้างหน้าบัวบก',en:'Centella Gentle Gel Cleanser',cat:'clean',skin:['oily','sens'],img:'p-cleanser',px:8049849,sz:[['150 ml',390],['รีฟิล 300 ml',590]],old:null,rate:4.9,rv:604,pop:2,badge:['ผิวแพ้ง่ายใช้ได้',''],
+  d:'เจลใส pH 5.5 ล้างเครื่องสำอางบางเบาและครีมกันแดดได้ ล้างแล้วไม่ตึง ไม่มีฟองมาก เหมาะกับผิวแพ้ง่าย',i:'Water, Coco-Glucoside, Glycerin, Centella Asiatica Extract 2%, Aloe Barbadensis Leaf Juice, Allantoin',u:'ทำหน้าให้เปียก ปั๊ม 1–2 ครั้ง นวดเบาๆ 30 วินาที แล้วล้างออก ใช้ได้ทั้งเช้าและเย็น'},
+ {id:'sun',n:'กันแดดบัวบก SPF50 PA++++',en:'Centella Daily Sun Fluid',cat:'moist',skin:['oily','sens','dry'],img:'p-sun',px:8015809,sz:[['40 ml',590]],old:null,rate:4.7,rv:388,pop:3,badge:['ใหม่',''],
+  d:'กันแดดเนื้อฟลูอิด ไม่ทิ้งคราบขาว ไม่มีน้ำหอม ทาก่อนออกแดด 15 นาที และทาซ้ำทุก 2–3 ชั่วโมงเมื่ออยู่กลางแจ้ง',i:'Water, Ethylhexyl Methoxycinnamate, Bis-Ethylhexyloxyphenol Methoxyphenyl Triazine, Centella Asiatica Extract, Niacinamide, Silica',u:'ขั้นตอนสุดท้ายตอนเช้า ใช้ปริมาณ 2 ข้อนิ้ว ทาให้ทั่วหน้าและลำคอ'},
+ {id:'cream',n:'มอยส์เจอไรเซอร์ว่านหางจระเข้',en:'Aloe Water Cream',cat:'moist',skin:['dry','sens'],img:'p-cream',px:8101525,sz:[['50 g',520],['รีฟิล 50 g',440]],old:null,rate:4.8,rv:271,pop:4,badge:null,
+  d:'ครีมเจลเนื้อบาง เติมความชุ่มชื้นแบบไม่เหนอะหนะ เหมาะกับอากาศร้อนชื้นของไทย ใช้ได้ทั้งเช้าและก่อนนอน',i:'Aloe Barbadensis Leaf Juice 40%, Water, Squalane, Glycerin, Ceramide NP, Oryza Sativa (Rice) Extract',u:'ใช้หลังเซรั่ม ปริมาณเท่าเมล็ดถั่วเขียว 2 จุด ลูบไล้ให้ทั่วหน้า'},
+ {id:'toner',n:'น้ำตบบัวบก ใบเตย',en:'Centella Pandan Essence',cat:'treat',skin:['sens','dry'],img:'p-toner',px:11741348,sz:[['120 ml',450]],old:520,rate:4.6,rv:190,pop:5,badge:['ลด 70.-','sale'],
+  d:'น้ำตบเนื้อน้ำ ช่วยให้ผิวรู้สึกสดชื่นหลังล้างหน้า เตรียมผิวก่อนเซรั่ม กลิ่นใบเตยจางๆ จากสารสกัดจริง',i:'Water, Centella Asiatica Leaf Water 30%, Pandanus Amaryllifolius Leaf Extract, Butylene Glycol, Beta-Glucan',u:'เทใส่ฝ่ามือ 3–4 หยด ตบเบาๆ ให้ทั่วหน้า ทาซ้ำ 2 รอบได้ถ้าผิวแห้ง'},
+ {id:'oil',n:'คลีนซิ่งออยล์มะพร้าว',en:'Coconut Melting Cleansing Oil',cat:'clean',skin:['dry'],img:'p-oil',px:6621461,sz:[['200 ml',490]],old:null,rate:4.7,rv:153,pop:6,badge:null,
+  d:'ออยล์ล้างเครื่องสำอางและกันแดดกันน้ำ เมื่อโดนน้ำจะกลายเป็นน้ำนม ล้างออกง่าย ไม่ทิ้งฟิล์มมัน',i:'Caprylic/Capric Triglyceride, Cocos Nucifera (Coconut) Oil, Polyglyceryl-4 Oleate, Rice Bran Oil, Tocopherol',u:'ปั๊ม 2–3 ครั้งบนมือแห้ง นวดหน้าแห้ง 1 นาที เติมน้ำเล็กน้อยให้เป็นน้ำนม แล้วล้างออก ตามด้วยเจลล้างหน้า'},
+ {id:'soap',n:'สบู่มะขามน้ำผึ้ง',en:'Tamarind Honey Bar',cat:'clean',skin:['oily','dry'],img:'p-soap',px:8102128,sz:[['100 g',159],['แพ็ก 3 ก้อน',420]],old:null,rate:4.5,rv:96,pop:7,badge:null,
+  d:'สบู่ก้อนทำแบบโคลด์โพรเซส บ่ม 6 สัปดาห์ สำหรับผิวกาย ฟองนุ่ม ไม่ทำให้ผิวแห้งตึง',i:'Saponified Coconut Oil, Rice Bran Oil, Tamarindus Indica Pulp, Honey 3%, Glycerin',u:'ถูกับฟองน้ำหรือมือให้เกิดฟอง ฟอกตัวแล้วล้างออก วางบนที่วางสบู่ที่ระบายน้ำได้'},
+ {id:'set',n:'เซ็ตเริ่มต้น 3 ขั้น',en:'Starter Routine Set',cat:'set',skin:['oily','dry','sens'],img:'p-set',px:8100774,sz:[['เจล + เซรั่ม + มอยส์',1390]],old:1600,rate:4.9,rv:402,pop:0,badge:['ประหยัด 210','sale'],
+  d:'ชุดที่ขายดีที่สุด เจลล้างหน้าบัวบก 150 ml + เซรั่มขมิ้นชัน 30 ml + มอยส์เจอไรเซอร์ว่านหางจระเข้ 50 g บรรจุกล่องกระดาษรีไซเคิล',i:'ดูส่วนผสมของแต่ละตัวในหน้าสินค้าเดี่ยว',u:'เช้า: เจลล้างหน้า → เซรั่ม → มอยส์ → กันแดด · เย็น: เจลล้างหน้า → เซรั่ม → มอยส์'}
+];
+const byId=id=>PR.find(p=>p.id===id);
+const F={cat:'all',skin:'all',sort:'pop'};
+const cart=[];/* {id,sz,q} */
+function stars(r){return '★'.repeat(Math.round(r))+'☆'.repeat(5-Math.round(r))}
+function renderGrid(){
+  let list=PR.filter(p=>(F.cat==='all'||p.cat===F.cat)&&(F.skin==='all'||p.skin.includes(F.skin)));
+  list.sort((a,b)=>F.sort==='lo'?a.sz[0][1]-b.sz[0][1]:F.sort==='hi'?b.sz[0][1]-a.sz[0][1]:a.pop-b.pop);
+  $('#grid').innerHTML=list.length?list.map(p=>`<article class="pc"><button type="button" class="im" data-open="${p.id}" aria-label="ดูรายละเอียด ${p.n}"><!-- pexels ${p.px} --><img src="img/${p.img}.jpg" alt="${p.n}" width="800" height="800" loading="lazy">${p.badge?`<span class="badge ${p.badge[1]}">${p.badge[0]}</span>`:''}</button><h3>${p.n}</h3><span class="sub">${p.en} · ${p.sz[0][0]}</span><span class="rt"><i>${stars(p.rate)}</i> ${p.rate} (${fmt(p.rv)})</span><div class="bt"><span class="price">${fmt(p.sz[0][1])}.-${p.old?`<s>${fmt(p.old)}</s>`:''}</span><button type="button" class="add" data-add="${p.id}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>ใส่ตะกร้า</button></div></article>`).join(''):'<p class="none">ยังไม่มีสินค้าที่ตรงกับตัวกรองนี้ ลองเลือกสภาพผิวอื่น</p>';
+}
+function grp(id,key){$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;F[key]=b.dataset.v;$(id).querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderGrid()})}
+grp('#fCat','cat');grp('#fSkin','skin');
+$('#sort').addEventListener('change',e=>{F.sort=e.target.value;renderGrid()});
+document.querySelectorAll('.cat').forEach(c=>c.addEventListener('click',()=>{F.cat=c.dataset.cat;$('#fCat').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v===F.cat));renderGrid();$('#shop').scrollIntoView()}));
+renderGrid();
+
+/* hero product stage */
+(function(){const H=[{id:'serum',w:'SERUM',ing:['ขมิ้นชัน 1%','ไนอะซินาไมด์ 4%','บัวบก'],f:['ซึมไว ไม่เหนียว','ไม่ทิ้งคราบเหลือง']},
+ {id:'cleanser',w:'CLEANSE',ing:['บัวบก 2%','ว่านหางจระเข้','pH 5.5'],f:['ผิวแพ้ง่ายใช้ได้','ล้างแล้วไม่ตึง']},
+ {id:'set',w:'ROUTINE',ing:['เจลล้างหน้า','เซรั่ม','มอยส์เจอไรเซอร์'],f:['ประหยัด 210 บาท','ยอดเกิน 990 ส่งฟรี']}];
+ const st=$('#hxS'),btns=[...document.querySelectorAll('#hxL button')];let cur=0,t,hov=false;
+ function show(i){cur=i;const h=H[i],p=byId(h.id);btns.forEach((b,j)=>b.classList.toggle('on',j===i));st.classList.add('sw');
+  setTimeout(()=>{$('#hxImg').src=`img/${p.img}.jpg`;$('#hxImg').alt=p.n;$('#hxW').textContent=h.w;$('#hxF1').innerHTML='<i></i>'+h.f[0];$('#hxF2').innerHTML='<i></i>'+h.f[1];$('#hxR').innerHTML=`<b>${stars(p.rate)}</b> ${p.rate} · ${fmt(p.rv)} รีวิว`;st.classList.remove('sw')},300);
+  $('#hxN').textContent=`0${i+1} / 03`;$('#hxT').textContent=p.n;$('#hxD').textContent=p.d;
+  $('#hxI').innerHTML=h.ing.map(x=>`<span>${x}</span>`).join('');$('#hxP').innerHTML=`${fmt(p.sz[0][1])}.-${p.old?`<s>${fmt(p.old)}.-</s>`:''}`;
+  $('#hxAdd').dataset.add=p.id;$('#hxMore').dataset.open=p.id;clearTimeout(t);t=setTimeout(()=>show(hov?cur:(cur+1)%H.length),6000)}
+ btns.forEach((b,i)=>b.onclick=()=>show(i));const l=$('#hxL');l.addEventListener('mouseenter',()=>hov=true);l.addEventListener('mouseleave',()=>hov=false);
+ show(0);})();
+
+/* cart core */
+function addToCart(id,sz=0,q=1){const it=cart.find(c=>c.id===id&&c.sz===sz);it?it.q+=q:cart.push({id,sz,q});updCount()}
+function updCount(){const n=cart.reduce((a,c)=>a+c.q,0);$('#cCount').textContent=n;const b=$('#openCart');b.classList.remove('bump');void b.offsetWidth;b.classList.add('bump')}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-add]');if(a){addToCart(a.dataset.add);if(a.classList.contains('add')){const t=a.innerHTML;a.classList.add('ok');a.textContent='เพิ่มแล้ว ✓';setTimeout(()=>{a.classList.remove('ok');a.innerHTML=t},1200)}else openDrawer()}
+  const o=e.target.closest('[data-open]');if(o){e.preventDefault();openPM(o.dataset.open)}});
+
+/* product modal */
+const pm=$('#pm');let cur=null,curSz=0,curQ=1,curTab=0;
+function openPM(id){cur=byId(id);curSz=0;curQ=1;curTab=0;$('#pmImg').src=`img/${cur.img}.jpg`;$('#pmImg').alt=cur.n;$('#pmEy').textContent=cur.en;$('#pmT').textContent=cur.n;$('#pmRt').innerHTML=`<span style="color:var(--tur)">${stars(cur.rate)}</span> ${cur.rate} · ${fmt(cur.rv)} รีวิว`;renderPM();pm.showModal()}
+function renderPM(){$('#pmP').innerHTML=`${fmt(cur.sz[curSz][1])}.-${cur.old&&curSz===0?` <s>${fmt(cur.old)}</s>`:''}`;$('#pmOpt').innerHTML=cur.sz.map((s,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===curSz}">${s[0]}<br><b>${fmt(s[1])}.-</b></button>`).join('');$('#pmPane').textContent=[cur.d,cur.i,cur.u][curTab];document.querySelectorAll('.pm .tabs button').forEach(b=>b.setAttribute('aria-selected',+b.dataset.t===curTab));$('#qv').textContent=curQ}
+$('#pmOpt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;curSz=+b.dataset.i;renderPM()});
+document.querySelector('.pm .tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;curTab=+b.dataset.t;renderPM()});
+$('#qm').onclick=()=>{curQ=Math.max(1,curQ-1);renderPM()};$('#qp').onclick=()=>{curQ=Math.min(9,curQ+1);renderPM()};
+$('#pmX').onclick=()=>pm.close();pm.addEventListener('click',e=>{if(e.target===pm)pm.close()});
+$('#pmAdd').onclick=()=>{addToCart(cur.id,curSz,curQ);pm.close();openDrawer()};
+
+/* drawer & checkout */
+const FREE=990;let step=1,coupon=null,ship='std',orderNo='';
+const sub=()=>cart.reduce((a,c)=>a+byId(c.id).sz[c.sz][1]*c.q,0);
+const disc=()=>coupon?Math.round(sub()*.1):0;
+const shipFee=()=>{if(!cart.length)return 0;if(sub()-disc()>=FREE&&ship!=='cod')return 0;return ship==='exp'?60:ship==='cod'?(sub()-disc()>=FREE?20:55):40};
+const total=()=>sub()-disc()+shipFee();
+function openDrawer(){step=1;render();$('#dr').classList.add('open');$('#dr').setAttribute('aria-hidden','false');document.body.style.overflow='hidden';setTimeout(()=>$('#drX').focus(),20)}
+function closeDrawer(){$('#dr').classList.remove('open');$('#dr').setAttribute('aria-hidden','true');document.body.style.overflow=''}
+$('#openCart').onclick=openDrawer;$('#drX').onclick=closeDrawer;$('#drSh').onclick=closeDrawer;
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#dr').classList.contains('open'))closeDrawer()});
+function totals(){return `<div class="tot"><span>ยอดสินค้า</span><span>${fmt(sub())}.-</span>${disc()?`<span>โค้ด RAAK10 (-10%)</span><span>-${fmt(disc())}.-</span>`:''}<span>ค่าจัดส่ง</span><span>${shipFee()?fmt(shipFee())+'.-':'ฟรี'}</span><span class="g">รวม</span><span class="g">${fmt(total())}.-</span></div>`}
+function render(){
+  document.querySelectorAll('#steps span').forEach((s,i)=>s.classList.toggle('on',i<step));
+  const db=$('#db'),df=$('#df');$('#drT').textContent=['ตะกร้าสินค้า','ที่อยู่จัดส่ง','ชำระเงิน','สั่งซื้อสำเร็จ'][step-1];
+  if(step===1){
+    if(!cart.length){db.innerHTML='<p class="empty">ตะกร้ายังว่างอยู่<br>เริ่มจากเซ็ต 3 ขั้นก็ได้ ประหยัด 210 บาท</p>';df.innerHTML='<button class="btn g" type="button" id="goShop">เลือกสินค้า</button>';$('#goShop').onclick=()=>{closeDrawer();$('#shop').scrollIntoView()};return}
+    const left=Math.max(0,FREE-(sub()-disc()));
+    db.innerHTML=`<div class="ship">${left?`ซื้ออีก <b>${fmt(left)} บาท</b> ส่งฟรี`:'<b>ได้ส่งฟรีแล้ว</b>'}<div class="bar"><i style="width:${Math.min(100,(sub()-disc())/FREE*100)}%"></i></div></div>`+
+      cart.map((c,i)=>{const p=byId(c.id);return `<div class="ci"><img src="img/${p.img}.jpg" alt=""><div><b>${p.n}</b><small>${p.sz[c.sz][0]} · ${fmt(p.sz[c.sz][1])}.-</small><br><button class="rm" type="button" data-rm="${i}">ลบ</button></div><div class="qty"><button type="button" data-dq="${i}" aria-label="ลด">−</button><span>${c.q}</span><button type="button" data-iq="${i}" aria-label="เพิ่ม">+</button></div></div>`}).join('')+
+      `<div class="coupon"><input id="cp" placeholder="โค้ดส่วนลด" value="${coupon||''}" aria-label="โค้ดส่วนลด"><button class="btn sm" type="button" id="cpBtn">ใช้โค้ด</button></div><div class="cmsg" id="cmsg">${coupon?'<span style="color:var(--green2)">ใช้โค้ด RAAK10 แล้ว ลด 10%</span>':'<span class="mute">ลองใช้ RAAK10</span>'}</div>`;
+    df.innerHTML=totals()+'<button class="btn g" type="button" id="next1">ไปขั้นตอนจัดส่ง</button>';
+    $('#next1').onclick=()=>{step=2;render()};
+    $('#cpBtn').onclick=()=>{const v=$('#cp').value.trim().toUpperCase();if(v==='RAAK10'){coupon='RAAK10';render()}else{$('#cmsg').innerHTML='<span style="color:var(--clay)">โค้ดไม่ถูกต้อง หรือหมดอายุแล้ว</span>'}};
+  }
+  if(step===2){
+    db.innerHTML=`<label class="fld"><span>ชื่อผู้รับ *</span><input id="sN" autocomplete="name" value="${S2.n||''}"></label><label class="fld"><span>เบอร์โทร *</span><input id="sT" type="tel" autocomplete="tel" placeholder="08x-xxx-xxxx" value="${S2.t||''}"></label><label class="fld"><span>ที่อยู่ *</span><textarea id="sA" autocomplete="street-address" placeholder="บ้านเลขที่ ถนน แขวง/ตำบล เขต/อำเภอ จังหวัด รหัสไปรษณีย์">${S2.a||''}</textarea></label>
+      <div class="opt" id="shipOpt">${[['std','ส่งธรรมดา 2–4 วัน',sub()-disc()>=FREE?'ฟรี':'40.-'],['exp','ส่งด่วน 1–2 วัน',sub()-disc()>=FREE?'ฟรี':'60.-'],['cod','เก็บเงินปลายทาง',sub()-disc()>=FREE?'+20.-':'55.-']].map(o=>`<label><input type="radio" name="ship" value="${o[0]}" ${ship===o[0]?'checked':''}><span>${o[1]}</span><b>${o[2]}</b></label>`).join('')}</div><div class="err" id="e2" role="alert"></div>`;
+    df.innerHTML=totals()+`<div style="display:flex;gap:8px"><button class="btn" type="button" id="back2">ย้อนกลับ</button><button class="btn g" type="button" id="next2" style="flex:1">${ship==='cod'?'ยืนยันคำสั่งซื้อ':'ไปชำระเงิน'}</button></div>`;
+    $('#shipOpt').onchange=e=>{keep2();ship=e.target.value;render()};
+    $('#back2').onclick=()=>{keep2();step=1;render()};
+    $('#next2').onclick=()=>{keep2();if(!S2.n||S2.t.replace(/\D/g,'').length<9&&!/x/i.test(S2.t)||S2.a.length<10){$('#e2').textContent='กรุณากรอกชื่อ เบอร์โทร และที่อยู่ให้ครบ';return}orderNo='RK'+(27000+Math.floor(Math.random()*900));step=ship==='cod'?4:3;render()};
+  }
+  if(step===3){
+    db.innerHTML=`<div class="qr"><span class="pp">PromptPay</span>${qr()}<div class="amt">${fmt(total())}.-</div><small>บริษัท รากไทย โบทานิคอลส์ จำกัด (ชื่อสมมติ)</small><small>คำสั่งซื้อ ${orderNo} · QR นี้เป็นตัวอย่าง สแกนไม่ได้</small></div><p class="mute" style="font-size:14px;margin-top:14px">สแกนด้วยแอปธนาคารใดก็ได้ แล้วกด "แจ้งชำระเงิน" ระบบจะตรวจยอดอัตโนมัติภายใน 1–2 นาที</p>`;
+    df.innerHTML=`<div style="display:flex;gap:8px"><button class="btn" type="button" id="back3">ย้อนกลับ</button><button class="btn g" type="button" id="paid" style="flex:1">แจ้งชำระเงินแล้ว</button></div>`;
+    $('#back3').onclick=()=>{step=2;render()};$('#paid').onclick=()=>{step=4;render()};
+  }
+  if(step===4){
+    const items=cart.map(c=>{const p=byId(c.id);return `- ${p.n} (${p.sz[c.sz][0]}) x${c.q}`}).join('\n');
+    db.innerHTML=`<div class="done"><div class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 12l5 5L20 6"/></svg></div><h3>สั่งซื้อแล้ว (ตัวอย่าง)</h3><p class="mute">คำสั่งซื้อ ${orderNo} · ไม่มีการตัดเงินหรือส่งของจริง</p><p style="font-size:14px;margin:12px 0 0;text-align:left">ร้านได้รับข้อความนี้ทาง LINE:</p><div class="lm">ออเดอร์ใหม่ ${orderNo}\n${items}\nยอดสินค้า ${fmt(sub())}.-${disc()?` ลด ${fmt(disc())}.-`:''}\nค่าส่ง ${shipFee()?fmt(shipFee())+'.-':'ฟรี'} (${{std:'ธรรมดา',exp:'ด่วน',cod:'เก็บเงินปลายทาง'}[ship]})\nรวม ${fmt(total())}.- · ${ship==='cod'?'เก็บเงินปลายทาง':'ชำระพร้อมเพย์แล้ว รอตรวจยอด'}\nผู้รับ: ${S2.n} ${S2.t}\nที่อยู่: ${S2.a}</div></div>`;
+    df.innerHTML='<button class="btn g" type="button" id="fin">กลับไปเลือกสินค้าต่อ</button>';
+    $('#fin').onclick=()=>{cart.length=0;coupon=null;updCount();closeDrawer()};
+  }
+}
+const S2={n:'',t:'',a:''};
+function keep2(){S2.n=$('#sN').value.trim();S2.t=$('#sT').value.trim();S2.a=$('#sA').value.trim()}
+$('#db').addEventListener('click',e=>{const t=e.target;if(t.dataset.rm!==undefined){cart.splice(+t.dataset.rm,1);updCount();render()}if(t.dataset.iq!==undefined){cart[+t.dataset.iq].q++;updCount();render()}if(t.dataset.dq!==undefined){const c=cart[+t.dataset.dq];c.q>1?c.q--:cart.splice(+t.dataset.dq,1);updCount();render()}});
+function qr(){let s=7,r='';const N=25,c=8;const rnd=()=>(s=(s*9301+49297)%233280)/233280;
+  const fin=(x,y)=>`<rect x="${x*c}" y="${y*c}" width="${7*c}" height="${7*c}" fill="#111111"/><rect x="${x*c+c}" y="${y*c+c}" width="${5*c}" height="${5*c}" fill="#ffffff"/><rect x="${x*c+2*c}" y="${y*c+2*c}" width="${3*c}" height="${3*c}" fill="#111111"/>`;
+  for(let y=0;y<N;y++)for(let x=0;x<N;x++){const inF=(x<8&&y<8)||(x>N-9&&y<8)||(x<8&&y>N-9);if(!inF&&rnd()>.52)r+=`<rect x="${x*c}" y="${y*c}" width="${c}" height="${c}" fill="#111111"/>`}
+  return `<svg viewBox="0 0 ${N*c} ${N*c}" role="img" aria-label="QR พร้อมเพย์ตัวอย่าง"><rect width="100%" height="100%" fill="#ffffff"/>${r}${fin(0,0)}${fin(N-7,0)}${fin(0,N-7)}</svg>`}
+</script>
+</body>
+</html>

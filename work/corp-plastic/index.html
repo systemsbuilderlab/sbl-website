@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wattana Polymer · บริษัท วัฒนาโพลิเมอร์ จำกัด (มหาชน)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&family=Noto+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--red:#E3141E;--red2:#B80E16;--ink:#111;--body:#444;--dark:#333;--line:#E5E5E5;--ease:cubic-bezier(.22,.8,.24,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:100px}
+body{font-family:"Noto Sans Thai","Noto Sans",sans-serif;color:var(--body);background:#fff;font-size:15px;line-height:1.75;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.wrap{max-width:1180px;margin:0 auto;padding:0 30px}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+
+.demo{position:relative;z-index:70;background:#1E1E1E;color:#D6D6D6;font-size:13px;text-align:center;padding:6px 16px;height:32px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.demo b{color:#fff;font-weight:500}
+
+/* header */
+header{position:sticky;top:0;z-index:60;background:#fff;transition:box-shadow .3s}
+header.solid{box-shadow:0 4px 18px rgba(0,0,0,.08)}
+.hb{display:flex;align-items:center;justify-content:space-between;height:96px;gap:24px;transition:height .3s}
+header.solid .hb{height:72px}
+.logo{display:flex;align-items:center;gap:10px;color:var(--red)}
+.logo i{width:42px;height:42px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-style:normal;font-family:"Noto Sans";font-weight:700;font-size:22px;letter-spacing:-.04em;transition:width .3s,height .3s}
+header.solid .logo i{width:36px;height:36px;font-size:19px}
+.logo b{font-family:"Noto Sans";font-weight:700;font-size:26px;letter-spacing:-.02em;line-height:1}
+.logo small{display:block;font-size:10.5px;color:#777;font-weight:500;letter-spacing:.06em;margin-top:3px}
+.hr{display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.top{display:flex;align-items:center;gap:14px;background:var(--red);color:#fff;border-radius:99px;padding:5px 8px 5px 18px;font-size:13px;transition:margin .3s,opacity .3s}
+header.solid .top{display:none}
+.top a{display:flex;align-items:center;gap:6px;font-weight:500}
+.top svg{width:14px;height:14px}
+.top input{border:0;border-radius:99px;padding:3px 12px;font:inherit;font-size:12px;width:170px}
+.top .fl{display:flex;gap:4px}
+.top .fl button{font-size:11px;font-weight:600;padding:2px 6px;border-radius:4px}
+.top .fl button.on{background:#fff;color:var(--red)}
+.menu{display:flex;gap:4px;font-size:14px;font-weight:600;color:var(--ink)}
+.menu>a,.menu>div>button{padding:6px 10px;border-radius:4px;display:flex;align-items:center;gap:4px;transition:color .2s}
+.menu>a:hover,.menu>div>button:hover,.menu .on{color:var(--red)}
+.menu>div{position:relative}
+.menu>div>button::after{content:"";border:4px solid transparent;border-top-color:currentColor;margin-top:4px}
+.dd{position:absolute;left:0;top:100%;background:#fff;min-width:240px;box-shadow:0 12px 30px rgba(0,0,0,.12);border-top:3px solid var(--red);padding:8px 0;opacity:0;visibility:hidden;transform:translateY(8px);transition:all .25s}
+.menu>div:hover .dd,.menu>div:focus-within .dd{opacity:1;visibility:visible;transform:none}
+.dd a{display:block;padding:8px 18px;font-weight:500}
+.dd a:hover{background:#FFF1F1;color:var(--red)}
+.burger{display:none;width:40px;height:40px;border-radius:50%;background:var(--red);position:relative}
+.burger i{position:absolute;left:11px;right:11px;height:2px;background:#fff}
+.burger i:nth-child(1){top:14px}.burger i:nth-child(2){top:19px}.burger i:nth-child(3){top:24px}
+.drawer{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .3s}
+.drawer.open{opacity:1;pointer-events:auto}
+.drawer aside{position:absolute;right:0;top:0;bottom:0;width:min(340px,86vw);background:#fff;padding:28px;transform:translateX(100%);transition:transform .4s var(--ease);display:flex;flex-direction:column;overflow:auto}
+.drawer.open aside{transform:none}
+.drawer aside a{padding:12px 0;border-bottom:1px solid var(--line);font-weight:600;color:var(--ink)}
+.drawer .x{align-self:flex-end;font-size:30px;line-height:1}
+
+/* hero */
+.hero{position:relative;height:540px;overflow:hidden;background:var(--red)}
+.sl{position:absolute;inset:0;opacity:0;transition:opacity .9s}
+.sl.on{opacity:1;z-index:1}
+.sl img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sl::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(184,14,22,.92) 0%,rgba(227,20,30,.72) 42%,rgba(227,20,30,0) 72%)}
+.sl .t{position:absolute;z-index:2;left:max(30px,calc(50% - 560px));top:90px;max-width:540px;color:#fff}
+.sl .k{display:inline-block;border:1px solid rgba(255,255,255,.7);border-radius:99px;padding:2px 14px;font-size:13px;margin-bottom:14px}
+.sl h2{font-size:clamp(28px,3.4vw,44px);line-height:1.3;font-weight:700}
+.sl p{margin-top:12px;font-size:17px;opacity:.95}
+.sl .t>*{opacity:0;transform:translateX(-30px);transition:all .8s var(--ease)}
+.sl.on .t>*{opacity:1;transform:none}
+.sl.on .t>*:nth-child(2){transition-delay:.12s}.sl.on .t>*:nth-child(3){transition-delay:.24s}
+.harr{position:absolute;z-index:3;top:42%;width:34px;height:34px;border-radius:50%;background:rgba(0,0,0,.35);color:#fff;display:grid;place-items:center;transition:background .2s}
+.harr:hover{background:#000}
+.harr svg{width:16px;height:16px}
+.harr.p{left:20px}.harr.n{right:20px}
+
+/* intro card */
+.intro{position:relative;z-index:5;margin-top:-90px}
+.ic{background:#fff;box-shadow:0 10px 40px rgba(0,0,0,.08);display:grid;grid-template-columns:1fr 1fr;gap:40px;padding:36px 40px 46px;align-items:center}
+.pics{position:relative;height:280px}
+.pics img{position:absolute;object-fit:cover;border-radius:10px}
+.pics img:nth-child(1){right:0;top:-20px;width:72%;height:220px;box-shadow:0 10px 24px rgba(0,0,0,.12)}
+.pics img:nth-child(2){left:0;bottom:0;width:40%;height:190px;border:6px solid #fff;box-shadow:0 10px 24px rgba(0,0,0,.15)}
+.tag{display:inline-block;background:var(--red);color:#fff;font-weight:600;font-size:17px;padding:6px 18px;border-radius:12px 12px 12px 0;margin-bottom:14px}
+.rbtn{display:inline-flex;align-items:center;gap:10px;background:var(--red);color:#fff;border-radius:99px;padding:6px 18px;font-size:13px;margin-top:22px;transition:background .25s,gap .25s}
+.rbtn:hover{background:var(--red2);gap:16px}
+.rbtn svg{width:14px;height:10px}
+.figs{display:grid;grid-template-columns:repeat(4,1fr);margin-top:22px;border-top:1px solid var(--line)}
+.figs div{padding:14px 10px 0 0}
+.figs b{display:block;font-family:"Noto Sans";font-size:24px;color:var(--red);line-height:1.2}
+.figs span{font-size:12.5px;color:#666}
+
+/* products tabs */
+.prod{padding:90px 0 100px}
+h2.c{text-align:center;color:var(--ink);font-size:clamp(22px,2.2vw,28px);font-weight:600;margin-bottom:40px}
+.pw{display:grid;grid-template-columns:110px 1fr;align-items:start}
+.tabs{display:flex;flex-direction:column;gap:4px;padding-top:10px}
+.tabs button{height:94px;display:grid;place-items:center;border:1px solid transparent;border-right:0;border-radius:14px 0 0 14px;color:var(--red);position:relative;transition:background .25s}
+.tabs button svg{width:46px;height:46px}
+.tabs button span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.tabs button.on{background:#fff;border-color:#D6D6D6;box-shadow:-4px 4px 12px rgba(0,0,0,.05);z-index:2;margin-right:-1px}
+.tabs button:not(.on):hover{background:#FFF4F4}
+.panel{border:1px solid #D6D6D6;padding:40px;min-height:440px;display:grid;grid-template-columns:.95fr 1.05fr;gap:40px;align-items:center}
+.pane{display:contents}
+.pane[hidden]{display:none}
+.pane h3{color:var(--red);font-size:20px;font-weight:600;margin-bottom:12px}
+.pane ul{margin-top:12px;padding-left:18px;font-size:14px}
+.ps{position:relative;aspect-ratio:3/2;overflow:hidden;border-radius:2px;background:#eee}
+.ps img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .7s}
+.ps img.on{opacity:1}
+.ps .harr{top:calc(50% - 17px)}.ps .harr.p{left:10px}.ps .harr.n{right:10px}
+.pd{display:flex;gap:6px;justify-content:center;margin-top:10px}
+.pd i{width:6px;height:6px;border-radius:50%;background:#ccc}
+.pd i.on{background:var(--red)}
+
+/* news */
+.news{padding:80px 0 90px;background:#F2F2F2 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E")}
+.ng{display:grid;grid-template-columns:repeat(3,1fr);gap:16px 14px;max-width:1080px;margin:0 auto}
+.nc{position:relative;background:#fff;transition:transform .35s var(--ease),box-shadow .35s}
+.nc:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(0,0,0,.1)}
+.nc img{width:100%;aspect-ratio:16/11;object-fit:cover}
+.nc .b{display:grid;grid-template-columns:62px 1fr;margin-top:-26px;position:relative}
+.nc time{background:var(--red);color:#fff;text-align:center;font-family:"Noto Sans";font-weight:700;font-size:18px;line-height:1.1;padding:10px 0 8px}
+.nc time small{display:block;font-size:15px}
+.nc h4{background:#fff;color:var(--ink);font-size:14.5px;font-weight:600;line-height:1.5;padding:10px 12px 0;border-bottom:10px solid #fff;margin-top:26px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.all{display:flex;justify-content:center;margin-top:40px}
+.obtn{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--red2);color:var(--ink);border-radius:99px;padding:6px 20px;font-size:13.5px;transition:background .25s,color .25s}
+.obtn:hover{background:var(--red);color:#fff;border-color:var(--red)}
+.obtn i{width:16px;height:16px;border-radius:50%;background:currentColor;display:grid;place-items:center}
+.obtn i svg{width:10px;height:10px;color:#fff}
+.obtn:hover i svg{color:var(--red)}
+
+/* brands */
+.brands{padding:44px 0 70px}
+.bw{display:grid;grid-template-columns:32px 1fr 32px;gap:20px;align-items:center}
+.bw>button{width:30px;height:30px;border-radius:50%;background:#7A1B1F;color:#fff;display:grid;place-items:center}
+.bw>button svg{width:14px;height:14px}
+.bt{display:flex;gap:16px;overflow-x:auto;scrollbar-width:none;scroll-behavior:smooth}
+.bt::-webkit-scrollbar{display:none}
+.bt a{flex:0 0 calc((100% - 80px)/6);height:74px;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:6px;text-align:center;line-height:1.15;color:#555;transition:background .2s}
+.bt a:hover{background:#F6F6F6}
+.bt b{font-family:"Noto Sans";font-size:15px;color:var(--ink);letter-spacing:.02em}
+.bt b em{font-style:normal;color:var(--red)}
+.bt small{font-size:10.5px;color:#888;margin-top:3px}
+
+/* newsletter + footer */
+footer{background:var(--dark);color:#DADADA;font-size:14px;position:relative;margin-top:40px}
+.nl{position:relative;top:-34px;background:#E6E6E6;border-radius:10px;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:16px 26px 16px 36px;box-shadow:0 6px 18px rgba(0,0,0,.08)}
+.nl b{color:var(--ink);font-size:16.5px;font-weight:600}
+.nl form{display:flex;flex:0 1 480px}
+.nl input{flex:1;border:0;border-radius:99px 0 0 99px;padding:9px 18px;font:inherit;font-size:13px;min-width:0}
+.nl button{background:#7A1B1F;color:#fff;border-radius:0 99px 99px 0;padding:9px 26px;font-size:13px;font-weight:600;font-family:"Noto Sans";letter-spacing:.04em}
+.nl .ok{flex-basis:100%}
+.fg{display:grid;grid-template-columns:1.25fr 1fr 1.25fr .7fr;gap:30px;padding:6px 0 40px}
+footer h5{color:#fff;font-size:14.5px;font-weight:600;margin-bottom:14px}
+footer p,footer li{line-height:1.9}
+footer ul{list-style:none}
+footer a:hover{color:#fff;text-decoration:underline}
+.ct{display:flex;align-items:center;gap:10px;margin-top:10px}
+.ct i{width:26px;height:26px;border-radius:50%;border:1px solid #ccc;display:grid;place-items:center}
+.ct i svg{width:13px;height:13px}
+.so{display:flex;gap:10px}
+.so a{width:34px;height:34px;border-radius:50%;border:1px solid #ccc;display:grid;place-items:center;font-size:12px;font-weight:700;font-family:"Noto Sans"}
+.cp{border-top:1px solid #666;text-align:center;padding:16px 0 20px;font-size:12px;color:#BDBDBD}
+
+/* modal */
+.md{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.55);display:grid;place-items:center;padding:20px;opacity:0;pointer-events:none;transition:opacity .3s}
+.md.open{opacity:1;pointer-events:auto}
+.md .box{background:#fff;width:min(560px,100%);max-height:calc(100svh - 40px);overflow:auto;border-top:4px solid var(--red);padding:28px;transform:translateY(20px);transition:transform .35s var(--ease)}
+.md.open .box{transform:none}
+.md h3{color:var(--ink);font-size:20px;font-weight:600}
+.md .x{float:right;font-size:28px;line-height:1;margin:-6px -4px 0 0}
+#qf{display:grid;gap:12px;margin-top:16px}
+#qf label{font-size:13px;color:#555;display:grid;gap:4px}
+#qf input,#qf select,#qf textarea{font:inherit;font-size:14px;border:1px solid #D6D6D6;border-radius:6px;padding:9px 12px}
+#qf .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#qf .rbtn{border:0;justify-self:start;padding:9px 24px;font-size:14px;margin-top:4px}
+.ok{display:none;background:#F0FAF3;border:1px solid #BFE6CB;border-radius:8px;padding:14px;font-size:14px;color:#333}
+.ok.show{display:block}
+.ok .lm{margin-top:8px;background:#fff;border-radius:8px;padding:10px 12px;border-left:4px solid #06C755;font-size:13.5px;white-space:pre-line}
+
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}
+
+@media (max-width:1100px){
+  .menu,.top{display:none}
+  .burger{display:block}
+  .hb{height:72px}
+}
+@media (max-width:900px){
+  .hero{height:520px}
+  .sl::after{background:linear-gradient(180deg,rgba(184,14,22,.9),rgba(227,20,30,.6) 60%,rgba(227,20,30,.2))}
+  .sl .t{top:44px;right:30px}
+  .intro{margin-top:-70px}
+  .ic{grid-template-columns:1fr;padding:30px 24px 34px;gap:28px}
+  .pw{grid-template-columns:1fr}
+  .tabs{flex-direction:row;padding:0;overflow-x:auto}
+  .tabs button{flex:1;height:72px;border-radius:12px 12px 0 0;border:1px solid transparent;border-bottom:0}
+  .tabs button svg{width:36px;height:36px}
+  .tabs button.on{margin:0 0 -1px;box-shadow:none}
+  .panel{grid-template-columns:1fr;padding:24px;gap:24px}
+  .pane .ps{order:-1}
+  .ng{grid-template-columns:1fr 1fr}
+  .bt a{flex-basis:calc((100% - 32px)/3)}
+  .fg{grid-template-columns:1fr 1fr}
+  .nl{flex-direction:column;align-items:stretch;padding:18px 20px}
+  .nl form{flex-basis:auto}
+}
+@media (max-width:600px){
+  .wrap{padding:0 18px}
+  .logo b{font-size:21px}.logo small{font-size:9px}
+  .hero{height:480px}
+  .sl .t{left:18px;right:18px}
+  .pics{height:220px}.pics img:nth-child(1){height:170px;top:0}.pics img:nth-child(2){height:140px;width:46%}
+  .figs{grid-template-columns:1fr 1fr;row-gap:6px}
+  .ng{grid-template-columns:1fr}
+  .bt a{flex-basis:calc((100% - 16px)/2)}
+  .fg{grid-template-columns:1fr}
+  #qf .two{grid-template-columns:1fr}
+  .hero>.harr{top:auto;bottom:86px}.hero>.harr.p{left:auto;right:58px}.hero>.harr.n{right:18px}
+  .sl h2 br{display:none}
+  .demo{font-size:12px}
+  .prod{padding:70px 0}
+}
+@media (prefers-reduced-motion:reduce){.rv,.sl .t>*{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+<div class="demo">เว็บไซต์ตัวอย่างโดย <b>ทีม SBL</b> · ข้อมูลสมมติ</div>
+
+<header id="hd">
+  <div class="wrap hb">
+    <a class="logo" href="#top" aria-label="Wattana Polymer หน้าแรก"><i>W</i><span><b>Wattana</b><small>POLYMER PCL.</small></span></a>
+    <div class="hr">
+      <div class="top">
+        <a href="#brands"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M1 2h2l2 8h8l2-6H4.5"/><circle cx="6" cy="13.5" r="1.3"/><circle cx="12" cy="13.5" r="1.3"/></svg>Shopping Online</a>
+        <input type="search" placeholder="ค้นหาสินค้า..." aria-label="ค้นหา">
+        <div class="fl"><button class="on">TH</button><button>EN</button></div>
+      </div>
+      <nav class="menu" aria-label="เมนูหลัก">
+        <a class="on" href="#top">หน้าหลัก</a>
+        <div><button>รู้จักวัฒนา</button><div class="dd"><a href="#about">ประวัติบริษัท</a><a href="#about">วิสัยทัศน์และพันธกิจ</a><a href="#about">โรงงานและกำลังการผลิต</a><a href="#about">รางวัลและมาตรฐาน</a></div></div>
+        <div><button>สินค้าและบริการ</button><div class="dd"><a href="#products" data-go="0">บรรจุภัณฑ์อาหารและเครื่องดื่ม</a><a href="#products" data-go="1">พลาสติกเพื่องานอุตสาหกรรม</a><a href="#products" data-go="2">เมลามีนเครื่องใช้ในครัวเรือน</a><a href="#products" data-go="3">ออกแบบและพิมพ์ 3 มิติ</a></div></div>
+        <a href="#news">การกำกับดูแลกิจการและความยั่งยืน</a>
+        <a href="#news">นักลงทุนสัมพันธ์</a>
+        <a href="#news">ข่าวสาร</a>
+        <a href="#brands">ร่วมงานกับเรา</a>
+        <a href="#contact">ติดต่อเรา</a>
+      </nav>
+    </div>
+    <button class="burger" id="mb" aria-label="เปิดเมนู"><i></i><i></i><i></i></button>
+  </div>
+</header>
+
+<div class="drawer" id="dr" aria-hidden="true">
+  <aside>
+    <button class="x" id="dx" aria-label="ปิดเมนู">×</button>
+    <a href="#top">หน้าหลัก</a><a href="#about">รู้จักวัฒนา</a><a href="#products">สินค้าและบริการ</a><a href="#news">ความยั่งยืน</a><a href="#news">นักลงทุนสัมพันธ์</a><a href="#news">ข่าวสาร</a><a href="#brands">ร่วมงานกับเรา</a><a href="#contact">ติดต่อเรา</a><a href="#brands">Shopping Online</a>
+  </aside>
+</div>
+
+<main id="top">
+  <section class="hero" aria-label="แบนเนอร์">
+    <div class="sl on"><img src="img/hero1.jpg" alt="ไลน์เครื่องฉีดพลาสติกในโรงงาน"><div class="t"><span class="k">ครบรอบ 48 ปี</span><h2>ผลิตพลาสติกคุณภาพ<br>ส่งออก 32 ประเทศ</h2><p>เครื่องฉีดพลาสติก 210 เครื่อง ใน 3 โรงงาน<br>สมุทรปราการ ระยอง และนครราชสีมา</p></div></div>
+    <div class="sl"><img src="img/hero2.jpg" alt="วิศวกรตรวจเครื่องจักรในโรงงาน"><div class="t"><span class="k">นักลงทุนสัมพันธ์</span><h2>ประกาศจ่ายเงินปันผล<br>ระหว่างกาล 0.12 บาท/หุ้น</h2><p>ขึ้นเครื่องหมาย XD วันที่ 8 ม.ค. 2570<br>จ่ายเงินปันผลวันที่ 23 ม.ค. 2570</p></div></div>
+    <div class="sl"><img src="img/hero3.jpg" alt="ลังพลาสติกสีแดงและส้มวางซ้อนกัน"><div class="t"><span class="k">สินค้าใหม่</span><h2>ลังพลาสติก Re-Crate<br>จากพลาสติกรีไซเคิล 60%</h2><p>รับน้ำหนัก 35 กก. ซ้อนได้ 12 ชั้น<br>รับสกรีนโลโก้ตั้งแต่ 500 ใบ</p></div></div>
+    <button class="harr p" data-h="-1" aria-label="ก่อนหน้า"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 3 5 8l5 5"/></svg></button>
+    <button class="harr n" data-h="1" aria-label="ถัดไป"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 3 5 5-5 5"/></svg></button>
+  </section>
+
+  <section class="intro" id="about">
+    <div class="wrap">
+      <div class="ic rv">
+        <div class="pics"><img src="img/ab1.jpg" alt="กล่องถนอมอาหารพลาสติกใสฝาส้มซ้อนกัน"><img src="img/ab2.jpg" alt="แม่พิมพ์ฉีดพลาสติกสีดำ"></div>
+        <div>
+          <span class="tag">บริษัท วัฒนาโพลิเมอร์ จำกัด (มหาชน)</span>
+          <p>ก่อตั้งเมื่อปี พ.ศ. 2521 จากโรงงานทำถังน้ำพลาสติกในซอยแบริ่ง เข้าจดทะเบียนในตลาดหลักทรัพย์ฯ ปี พ.ศ. 2537 วันนี้วัฒนาผลิตและจำหน่ายสินค้าพลาสติกทั้งในและต่างประเทศ แบ่งเป็น 4 กลุ่ม คือ บรรจุภัณฑ์อาหารและเครื่องดื่ม พลาสติกเพื่องานอุตสาหกรรม เมลามีนเครื่องใช้ในครัวเรือน และบริการออกแบบผลิตภัณฑ์ด้วยการพิมพ์ 3 มิติ</p>
+          <div class="figs"><div><b>48</b><span>ปีที่ดำเนินธุรกิจ</span></div><div><b>3</b><span>โรงงานผลิต</span></div><div><b>2,600</b><span>พนักงาน</span></div><div><b>32</b><span>ประเทศที่ส่งออก</span></div></div>
+          <a class="rbtn" href="#products">อ่านต่อ <svg viewBox="0 0 14 10" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M0 5h12M8.5 1.5 12 5l-3.5 3.5"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="prod" id="products">
+    <div class="wrap">
+      <h2 class="c rv">สินค้าและบริการ</h2>
+      <div class="pw rv">
+        <div class="tabs" role="tablist">
+          <button class="on" role="tab" aria-selected="true"><svg viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><path d="M8 20h32l-2 16a3 3 0 0 1-3 2.6H13A3 3 0 0 1 10 36z" opacity=".9"/><rect x="6" y="14" width="36" height="5" rx="1.5"/><path d="M14 8h20l2 5H12z" opacity=".6"/></svg><span>บรรจุภัณฑ์อาหาร</span></button>
+          <button role="tab" aria-selected="false"><svg viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><path d="M7 16h34v20a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2z" opacity=".9"/><path d="M5 12h38v5H5z"/><path d="M13 22h4v10h-4zM22 22h4v10h-4zM31 22h4v10h-4z" fill="#fff"/></svg><span>พลาสติกอุตสาหกรรม</span></button>
+          <button role="tab" aria-selected="false"><svg viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><ellipse cx="22" cy="30" rx="17" ry="7" opacity=".9"/><ellipse cx="22" cy="27" rx="13" ry="4.5" fill="#fff"/><path d="M28 12c6 0 12 3 14 8l-4 1c-2-3-6-5-10-5z"/><ellipse cx="22" cy="22" rx="10" ry="3"/></svg><span>เมลามีน</span></button>
+          <button role="tab" aria-selected="false"><svg viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><path d="M6 8h36v6H6zM6 14h4v26H6zM38 14h4v26h-4z"/><path d="M20 14h8v6l-4 4-4-4z"/><path d="M14 34h20l-3-8H17z" opacity=".75"/></svg><span>3D Design</span></button>
+        </div>
+        <div class="panel">
+          <div class="pane">
+            <div><h3>บรรจุภัณฑ์อาหารและเครื่องดื่ม</h3><p>ผลิตกล่องอาหาร ถ้วย ฝา และแก้วพลาสติกสำหรับร้านอาหาร เบเกอรี่ โรงงานอาหาร และร้านเครื่องดื่ม ใช้เม็ดพลาสติก PP และ PET ที่ผ่านมาตรฐานสัมผัสอาหาร อุ่นไมโครเวฟได้ตามรุ่น</p><ul><li>กล่องอาหารใส 1–3 ช่อง ขนาด 500–1,000 ml</li><li>แก้วพลาสติกปาก 90 และ 95 มม. พร้อมฝาโดม</li><li>รับพิมพ์โลโก้บนฝาและแก้ว ขั้นต่ำ 10,000 ชิ้น</li></ul><button class="rbtn" data-q="บรรจุภัณฑ์อาหารและเครื่องดื่ม">More Details <svg viewBox="0 0 14 10" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M0 5h12M8.5 1.5 12 5l-3.5 3.5"/></svg></button></div>
+            <div><div class="ps"><img class="on" src="img/f1.jpg" alt="กล่องพลาสติกใสฝาฟ้าซ้อนกัน" loading="lazy"><img src="img/f2.jpg" alt="กล่องอาหารพลาสติกเรียงบนชั้น" loading="lazy"><img src="img/f3.jpg" alt="แก้วพลาสติกใสวางเรียง" loading="lazy"><button class="harr p" aria-label="รูปก่อนหน้า"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 3 5 8l5 5"/></svg></button><button class="harr n" aria-label="รูปถัดไป"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 3 5 5-5 5"/></svg></button></div><div class="pd"></div></div>
+          </div>
+          <div class="pane" hidden>
+            <div><h3>ผลิตภัณฑ์พลาสติกเพื่องานอุตสาหกรรม</h3><p>ลังพลาสติก พาเลท ถังเก็บสารเคมี และชิ้นส่วนพลาสติกตามแบบของลูกค้า สำหรับโรงงานเกษตร ประมง โลจิสติกส์ และชิ้นส่วนยานยนต์ ออกแบบแม่พิมพ์และผลิตในโรงงานเดียว</p><ul><li>ลังผลไม้และลังปลา ซ้อนได้ 10–12 ชั้น</li><li>พาเลทพลาสติก 1,000 × 1,200 มม. รับน้ำหนัก 1.5 ตัน</li><li>ฉีดชิ้นส่วนตามแบบ ตั้งแต่ 5 กรัมถึง 8 กิโลกรัม</li></ul><button class="rbtn" data-q="พลาสติกเพื่องานอุตสาหกรรม">More Details <svg viewBox="0 0 14 10" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M0 5h12M8.5 1.5 12 5l-3.5 3.5"/></svg></button></div>
+            <div><div class="ps"><img class="on" src="img/i1.jpg" alt="ลังพลาสติกหลากสีซ้อนเป็นกำแพง" loading="lazy"><img src="img/i2.jpg" alt="ถาดพลาสติกซ้อนบนชั้น" loading="lazy"><img src="img/i3.jpg" alt="พาเลทพลาสติกสีน้ำเงินกองหน้าคลังสินค้า" loading="lazy"><button class="harr p" aria-label="รูปก่อนหน้า"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 3 5 8l5 5"/></svg></button><button class="harr n" aria-label="รูปถัดไป"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 3 5 5-5 5"/></svg></button></div><div class="pd"></div></div>
+          </div>
+          <div class="pane" hidden>
+            <div><h3>ผลิตภัณฑ์เมลามีนเครื่องใช้ในครัวเรือน</h3><p>จาน ชาม ถาด และแก้วเมลามีนสำหรับบ้าน โรงเรียน โรงพยาบาล และร้านอาหาร ทนความร้อนถึง 120 องศา ไม่แตกง่าย พิมพ์ลายได้ทั้งใบ จำหน่ายผ่านห้างสรรพสินค้าและร้าน Factory Outlet</p><ul><li>มากกว่า 1,800 แบบ และ 60 ลวดลาย</li><li>ผ่านการทดสอบสารตกค้างตามมาตรฐาน มอก.</li><li>รับผลิตลายพิเศษสำหรับโรงแรมและร้านอาหาร</li></ul><button class="rbtn" data-q="เมลามีนเครื่องใช้ในครัวเรือน">More Details <svg viewBox="0 0 14 10" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M0 5h12M8.5 1.5 12 5l-3.5 3.5"/></svg></button></div>
+            <div><div class="ps"><img class="on" src="img/m1.jpg" alt="จานและแก้วสีแดงจัดบนโต๊ะสีขาว" loading="lazy"><img src="img/m2.jpg" alt="จานชามและแก้วหลากสีซ้อนบนชั้นไม้" loading="lazy"><button class="harr p" aria-label="รูปก่อนหน้า"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 3 5 8l5 5"/></svg></button><button class="harr n" aria-label="รูปถัดไป"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 3 5 5-5 5"/></svg></button></div><div class="pd"></div></div>
+          </div>
+          <div class="pane" hidden>
+            <div><h3>ออกแบบผลิตภัณฑ์ งานพิมพ์ 3 มิติ และสแกน 3 มิติ</h3><p>ทีมออกแบบ 14 คน ช่วยลูกค้าตั้งแต่ร่างแบบ ทำต้นแบบด้วยเครื่องพิมพ์ 3 มิติ ทดลองใช้จริง จนถึงสร้างแม่พิมพ์สำหรับผลิตจำนวนมาก ลดเวลาพัฒนาสินค้าจาก 6 เดือนเหลือ 8 สัปดาห์</p><ul><li>พิมพ์ต้นแบบได้ภายใน 3 วันทำการ</li><li>สแกนชิ้นงานเดิมเพื่อทำแบบ 3D ความละเอียด 0.05 มม.</li><li>บริการสำหรับลูกค้าภายนอก เริ่มต้น 2,500 บาทต่อชิ้น</li></ul><button class="rbtn" data-q="ออกแบบและพิมพ์ 3 มิติ">More Details <svg viewBox="0 0 14 10" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M0 5h12M8.5 1.5 12 5l-3.5 3.5"/></svg></button></div>
+            <div><div class="ps"><img class="on" src="img/d1.jpg" alt="เครื่องพิมพ์ 3 มิติกำลังทำงาน" loading="lazy"><img src="img/d2.jpg" alt="ชิ้นงานพลาสติกบนแท่นพิมพ์ 3 มิติ" loading="lazy"><img src="img/d3.jpg" alt="แม่พิมพ์และชิ้นส่วนในไลน์ผลิต" loading="lazy"><button class="harr p" aria-label="รูปก่อนหน้า"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 3 5 8l5 5"/></svg></button><button class="harr n" aria-label="รูปถัดไป"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 3 5 5-5 5"/></svg></button></div><div class="pd"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="news" id="news">
+    <div class="wrap">
+      <h2 class="c rv">ข่าวประชาสัมพันธ์</h2>
+      <div class="ng">
+        <a class="nc rv" href="#news"><img src="img/n1.jpg" alt="วิศวกรสวมหมวกนิรภัยตรวจงานในโรงงาน" loading="lazy"><div class="b"><time>16<small>Dec.</small></time><h4>วัฒนาโพลิเมอร์ ผ่านการตรวจประเมินความปลอดภัยในการทำงาน ระดับประเทศ 5 ปีติดต่อกัน</h4></div></a>
+        <a class="nc rv d1" href="#news"><img src="img/n2.jpg" alt="พนักงานหญิงประกอบชิ้นงานในไลน์ผลิต" loading="lazy"><div class="b"><time>09<small>Dec.</small></time><h4>เปิดรับพนักงานฝ่ายผลิต 120 อัตรา โรงงานนครราชสีมา พร้อมรถรับส่งและหอพัก</h4></div></a>
+        <a class="nc rv d2" href="#news"><img src="img/n3.jpg" alt="คลังสินค้ามีชั้นวางสูงเรียงยาว" loading="lazy"><div class="b"><time>28<small>Nov.</small></time><h4>ศูนย์กระจายสินค้าแห่งใหม่ที่บางนา เพิ่มพื้นที่จัดเก็บ 18,000 ตารางเมตร</h4></div></a>
+        <a class="nc rv" href="#news"><img src="img/n4.jpg" alt="ช่างเทคนิคหญิงซ่อมบำรุงเครื่องจักร" loading="lazy"><div class="b"><time>14<small>Nov.</small></time><h4>โครงการพัฒนาช่างเทคนิคหญิง รุ่นที่ 6 ร่วมกับวิทยาลัยเทคนิคในพื้นที่</h4></div></a>
+        <a class="nc rv d1" href="#news"><img src="img/n5.jpg" alt="เก้าอี้พลาสติกสีขาวซ้อนกันกลางแจ้ง" loading="lazy"><div class="b"><time>30<small>Oct.</small></time><h4>รับคืนเก้าอี้และลังพลาสติกเก่า นำกลับมารีไซเคิลแล้วกว่า 420 ตัน</h4></div></a>
+        <a class="nc rv d2" href="#news"><img src="img/n6.jpg" alt="จานและกล่องพลาสติกหลากสีซ้อนกัน" loading="lazy"><div class="b"><time>17<small>Oct.</small></time><h4>รายงานผลการดำเนินงานไตรมาส 3/2569 รายได้เพิ่มขึ้น 6.4% จากช่วงเดียวกันของปีก่อน</h4></div></a>
+      </div>
+      <div class="all rv"><a class="obtn" href="#news">ดูข่าวสารทั้งหมด <i><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 5h6M5.5 2.5 8 5 5.5 7.5"/></svg></i></a></div>
+    </div>
+  </section>
+
+  <section class="brands" id="brands" aria-label="ช่องทางและแบรนด์ในเครือ">
+    <div class="wrap bw">
+      <button data-b="-1" aria-label="ก่อนหน้า"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 3 5 8l5 5"/></svg></button>
+      <div class="bt" id="bt">
+        <a href="#contact"><b><em>W</em> Online</b><small>ช้อปออนไลน์</small></a>
+        <a href="#contact"><b><em>W</em> Direct</b><small>ขายตรงองค์กร</small></a>
+        <a href="#contact"><b>Factory <em>Outlet</em></b><small>ร้านโรงงาน 4 สาขา</small></a>
+        <a href="#products"><b>KRUA<em>WAN</em></b><small>เมลามีนลายไทย</small></a>
+        <a href="#products"><b>Re<em>·</em>Crate</b><small>ลังรีไซเคิล</small></a>
+        <a href="#products"><b>Form<em>3D</em> Lab</b><small>ออกแบบและต้นแบบ</small></a>
+        <a href="#contact"><b>W <em>Careers</em></b><small>ร่วมงานกับเรา</small></a>
+        <a href="#news"><b>IR <em>Center</em></b><small>นักลงทุนสัมพันธ์</small></a>
+      </div>
+      <button data-b="1" aria-label="ถัดไป"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 3 5 5-5 5"/></svg></button>
+    </div>
+  </section>
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="nl">
+      <b>ลงทะเบียนเพื่อรับข่าวสารจากวัฒนา</b>
+      <form id="nf"><input type="email" required placeholder="Email" aria-label="อีเมล" value="purchasing@example.co.th"><button type="submit">SUBSCRIBE</button></form>
+      <div class="ok" id="nok" role="status"><b>สมัครแล้ว (ตัวอย่าง)</b> ระบบส่งอีเมลยืนยันและแจ้งทีมสื่อสารองค์กรทาง LINE:<div class="lm" id="nlm"></div></div>
+    </div>
+    <div class="fg">
+      <div><h5>บริษัท วัฒนาโพลิเมอร์ จำกัด (มหาชน)</h5><p>สำนักงานใหญ่และโรงงาน 1<br>จังหวัดสมุทรปราการ (ที่อยู่สมมติ)</p><p class="ct"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></i>08x-xxx-xxxx</p><p class="ct"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></i>sales@wattana-polymer.example</p></div>
+      <div><h5>เกี่ยวกับวัฒนา</h5><ul><li><a href="#about">รู้จักวัฒนา</a></li><li><a href="#news">การกำกับดูแลกิจการและความยั่งยืน</a></li><li><a href="#news">นักลงทุนสัมพันธ์</a></li><li><a href="#contact">ติดต่อเรา</a></li></ul></div>
+      <div><h5>สินค้าและบริการ</h5><ul><li><a href="#products">บรรจุภัณฑ์อาหารและเครื่องดื่ม</a></li><li><a href="#products">พลาสติกเพื่องานอุตสาหกรรม</a></li><li><a href="#products">เมลามีนเครื่องใช้ในครัวเรือน</a></li><li><a href="#products">ออกแบบผลิตภัณฑ์ งานพิมพ์ 3 มิติ</a></li></ul><button class="obtn" style="margin-top:14px;color:#fff;border-color:#bbb" data-q="สอบถามทั่วไป">ขอใบเสนอราคา <i><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 5h6M5.5 2.5 8 5 5.5 7.5"/></svg></i></button></div>
+      <div><h5>ติดตามเรา</h5><div class="so"><a href="#contact" aria-label="Facebook">f</a><a href="#contact" aria-label="LINE">L</a><a href="#contact" aria-label="YouTube">▶</a></div></div>
+    </div>
+    <p class="cp">© 2569 Wattana Polymer Public Company Limited (ชื่อสมมติ) · เว็บไซต์ตัวอย่างโดยทีม SBL · ภาพจาก Pexels</p>
+  </div>
+</footer>
+
+<div class="md" id="md" aria-hidden="true" role="dialog" aria-labelledby="mt">
+  <div class="box">
+    <button class="x" id="mx" aria-label="ปิด">×</button>
+    <h3 id="mt">ขอใบเสนอราคา / ติดต่อฝ่ายขาย</h3>
+    <p style="font-size:14px;margin-top:4px">ฝ่ายขายองค์กรติดต่อกลับภายใน 1 วันทำการ</p>
+    <form id="qf">
+      <label>กลุ่มสินค้า<select name="g"><option>บรรจุภัณฑ์อาหารและเครื่องดื่ม</option><option>พลาสติกเพื่องานอุตสาหกรรม</option><option>เมลามีนเครื่องใช้ในครัวเรือน</option><option>ออกแบบและพิมพ์ 3 มิติ</option><option>สอบถามทั่วไป</option></select></label>
+      <div class="two"><label>ชื่อบริษัท<input name="c" required value="บจก. ครัวสุขใจ ฟู้ดส์"></label><label>ผู้ติดต่อ<input name="n" required value="คุณเอ็ม"></label></div>
+      <div class="two"><label>จำนวนโดยประมาณ<select name="q"><option>ต่ำกว่า 10,000 ชิ้น</option><option selected>10,000–50,000 ชิ้น</option><option>50,000 ชิ้นขึ้นไป</option></select></label><label>เบอร์โทร<input name="t" required value="08x-xxx-xxxx"></label></div>
+      <label>รายละเอียด<textarea name="m" rows="3">กล่องข้าว 2 ช่อง ฝาใส พิมพ์โลโก้บนฝา ใช้ประมาณ 20,000 ใบต่อเดือน</textarea></label>
+      <button class="rbtn" type="submit">ส่งคำขอ</button>
+      <div class="ok" id="ok" role="status"><b>ส่งแล้ว (ตัวอย่าง)</b> ฝ่ายขายได้รับข้อความนี้ทาง LINE:<div class="lm" id="lm"></div></div>
+    </form>
+  </div>
+</div>
+
+<script>
+const hd=document.getElementById('hd');const onS=()=>hd.classList.toggle('solid',scrollY>20);addEventListener('scroll',onS,{passive:true});onS();
+const dr=document.getElementById('dr');const tog=o=>{dr.classList.toggle('open',o);dr.setAttribute('aria-hidden',!o)};
+document.getElementById('mb').onclick=()=>tog(true);document.getElementById('dx').onclick=()=>tog(false);dr.onclick=e=>{if(e.target===dr||e.target.tagName==='A')tog(false)};
+// hero
+const hs=[...document.querySelectorAll('.sl')];let hi=0,ht;
+const hgo=i=>{hs[hi].classList.remove('on');hi=(i+hs.length)%hs.length;hs[hi].classList.add('on');clearInterval(ht);ht=setInterval(()=>hgo(hi+1),6000)};
+document.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>hgo(hi+ +b.dataset.h));hgo(0);
+// tabs
+const tabs=[...document.querySelectorAll('.tabs button')],panes=[...document.querySelectorAll('.pane')];
+const tab=i=>{tabs.forEach((t,j)=>{t.classList.toggle('on',i===j);t.setAttribute('aria-selected',i===j)});panes.forEach((p,j)=>p.hidden=i!==j)};
+tabs.forEach((t,i)=>t.onclick=()=>tab(i));
+document.querySelectorAll('[data-go]').forEach(a=>a.addEventListener('click',()=>tab(+a.dataset.go)));
+// pane sliders
+document.querySelectorAll('.ps').forEach(ps=>{const im=[...ps.querySelectorAll('img')],pd=ps.nextElementSibling;let k=0;
+  im.forEach(()=>pd.appendChild(document.createElement('i')));
+  const go=n=>{im[k].classList.remove('on');pd.children[k].classList.remove('on');k=(n+im.length)%im.length;im[k].classList.add('on');pd.children[k].classList.add('on')};
+  ps.querySelector('.p').onclick=()=>go(k-1);ps.querySelector('.n').onclick=()=>go(k+1);go(0);
+  setInterval(()=>{if(!ps.closest('.pane').hidden)go(k+1)},4500)});
+// brands
+const bt=document.getElementById('bt');document.querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>bt.scrollBy({left:+b.dataset.b*bt.clientWidth/2}));
+// reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+// modal form
+const md=document.getElementById('md'),qf=document.getElementById('qf');
+const mo=o=>{md.classList.toggle('open',o);md.setAttribute('aria-hidden',!o)};
+document.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{qf.g.value=b.dataset.q;document.getElementById('ok').classList.remove('show');mo(true)});
+document.getElementById('mx').onclick=()=>mo(false);md.onclick=e=>{if(e.target===md)mo(false)};
+addEventListener('keydown',e=>{if(e.key==='Escape'){mo(false);tog(false)}});
+qf.onsubmit=e=>{e.preventDefault();document.getElementById('lm').textContent=`ลูกค้าองค์กรขอใบเสนอราคา\nกลุ่มสินค้า: ${qf.g.value}\nบริษัท: ${qf.c.value}\nผู้ติดต่อ: ${qf.n.value} · ${qf.t.value}\nจำนวน: ${qf.q.value}\nรายละเอียด: ${qf.m.value}`;document.getElementById('ok').classList.add('show')};
+const nf=document.getElementById('nf');nf.onsubmit=e=>{e.preventDefault();document.getElementById('nlm').textContent=`ผู้สมัครรับข่าวสารใหม่\nอีเมล: ${nf[0].value}\nหัวข้อ: ข่าวบริษัท · นักลงทุนสัมพันธ์`;document.getElementById('nok').classList.add('show')};
+</script>
+</body>
+</html>

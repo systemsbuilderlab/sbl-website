@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>รอสบาย — แอปจองคิวร้านอาหาร ร้านทำผม คลินิก ไม่ต้องยืนรอหน้าร้าน</title>
+<meta name="description" content="จองคิวล่วงหน้า ดูคิวสด แจ้งเตือนก่อนถึงคิว 3 คิว ใช้ได้กับร้านกว่า 8,600 ร้านทั่วไทย ดาวน์โหลดฟรี">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bk:#050608;--bk2:#0F1216;--bk3:#171B21;--line:#242931;--ice:#9CCBFF;--ice2:#D6E9FF;--deep:#1F6FEB;--wh:#F4F6F8;--mute:#8A939E;--ok:#3CCB8A;--warn:#F2B84B}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Kanit',sans-serif;font-weight:300;color:var(--wh);background:var(--bk);line-height:1.6;-webkit-font-smoothing:antialiased}
+.m{font-family:'Montserrat','Kanit',sans-serif}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.wrap{max-width:1220px;margin:0 auto;padding:0 28px}
+.demo{position:relative;z-index:70;background:#1A1E24;color:#AEB6C0;font-size:13px;text-align:center;padding:6px 16px;height:32px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.demo b{color:#fff;font-weight:500}
+.hd{position:sticky;top:0;z-index:60;background:rgba(5,6,8,.82);backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:border-color .2s}
+.hd.s{border-color:var(--line)}
+.hd .wrap{display:flex;align-items:center;height:70px;gap:30px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:500;font-size:20px}
+.logo svg{width:34px;height:34px}
+.logo .m{font-size:11px;letter-spacing:.2em;color:var(--mute);display:block;line-height:1;font-weight:600}
+.nav{display:flex;gap:26px;margin-left:auto;font-size:15px;color:#B9C0C9}
+.nav a:hover{color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:50px;padding:0 24px;border-radius:999px;font-weight:500;font-size:15.5px;transition:background .2s,transform .2s;white-space:nowrap}
+.btn svg{width:20px;height:20px}
+.btn-i{background:var(--ice);color:#06101E}.btn-i:hover{background:var(--ice2)}
+.btn-g{border:1px solid #3A414B;color:#fff}.btn-g:hover{background:var(--bk3)}
+.burger{display:none;margin-left:auto;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);align-items:center;justify-content:center}
+.burger svg{width:20px;height:20px}
+.mnav{display:none}
+/* hero */
+.hero{padding:70px 0 0;text-align:center;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;left:50%;top:330px;width:1100px;height:1100px;margin-left:-550px;border-radius:50%;background:radial-gradient(circle,#13253F 0%,rgba(5,6,8,0) 62%)}
+.hero .wrap{position:relative}
+.badge{display:inline-flex;align-items:center;gap:10px;font-size:13.5px;color:#B9C0C9;border:1px solid var(--line);padding:6px 16px 6px 6px;border-radius:999px;background:var(--bk2)}
+.badge b{background:var(--ice);color:#06101E;font-weight:500;padding:2px 10px;border-radius:999px;font-size:12.5px}
+.hero h1{font-size:76px;line-height:1.1;font-weight:600;letter-spacing:-.01em;margin:26px auto 20px;max-width:900px}
+.hero h1 span{color:var(--ice)}
+.hero .lead{font-size:19px;color:#AEB6C0;max-width:600px;margin:0 auto}
+.dl{display:flex;gap:12px;justify-content:center;margin-top:34px;flex-wrap:wrap}
+.store{display:inline-flex;align-items:center;gap:12px;height:58px;padding:0 22px 0 16px;border-radius:16px;background:var(--wh);color:#06101E;text-align:left;transition:transform .2s}
+.store:hover{transform:translateY(-2px)}
+.store.dk{background:var(--bk3);color:#fff;border:1px solid var(--line)}
+.store svg{width:28px;height:28px}
+.store small{display:block;font-size:11.5px;line-height:1.2;opacity:.7}
+.store b{display:block;font-weight:500;font-size:16px;line-height:1.2}
+.rate{display:flex;gap:22px;justify-content:center;margin-top:22px;font-size:14px;color:var(--mute);flex-wrap:wrap}
+.rate b{color:#fff;font-weight:500}
+.rate .st{color:var(--warn);letter-spacing:2px}
+/* phones */
+.phones{position:relative;height:600px;margin-top:60px;display:flex;justify-content:center;align-items:flex-start}
+.ph{width:270px;border-radius:42px;background:#1B1F25;padding:9px;box-shadow:0 40px 80px -30px rgba(0,0,0,.9),inset 0 0 0 1px #2C323B;flex:none}
+.scr{background:#F6F8FB;border-radius:34px;overflow:hidden;height:560px;color:#0B1220;font-size:12.5px;position:relative;text-align:left;font-weight:400}
+.scr .sb{display:flex;justify-content:space-between;padding:12px 22px 4px;font-family:'Montserrat';font-weight:600;font-size:11.5px}
+.notch{position:absolute;left:50%;top:9px;width:86px;height:24px;margin-left:-43px;background:#0B0D10;border-radius:20px}
+.phones .l,.phones .r{position:absolute;top:70px;opacity:.95}
+.phones .l{left:calc(50% - 420px);transform:rotate(-7deg)}
+.phones .r{left:calc(50% + 150px);transform:rotate(7deg)}
+.phones .c{position:relative;z-index:2}
+/* app ui */
+.ap{padding:8px 16px}
+.ap h4{font-size:17px;font-weight:600;margin:6px 0 2px}
+.ap .sub{color:#6B7684;font-size:12px}
+.srch{display:flex;align-items:center;gap:8px;background:#fff;border-radius:12px;padding:9px 12px;margin:10px 0;color:#9AA3AE;border:1px solid #E6EAF0}
+.srch svg{width:15px;height:15px}
+.chipr{display:flex;gap:6px;margin-bottom:10px}
+.chipr span{font-size:11px;padding:4px 10px;border-radius:999px;background:#fff;border:1px solid #E6EAF0}
+.chipr span.on{background:#0B1220;color:#fff;border-color:#0B1220}
+.shop{display:flex;gap:10px;background:#fff;border-radius:14px;padding:9px;margin-bottom:8px;border:1px solid #EDF0F4}
+.shop .ic{width:44px;height:44px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-weight:600;color:#fff;flex:none;font-size:15px}
+.shop div{flex:1;line-height:1.35}
+.shop b{font-weight:500;font-size:12.5px;display:block}
+.shop small{color:#6B7684;font-size:11px}
+.shop em{font-style:normal;font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px;align-self:center;white-space:nowrap}
+.q-ok{background:#E3F8EE;color:#178A57}.q-mid{background:#FFF4DC;color:#A26C00}.q-hi{background:#FDE7E5;color:#B83A2E}
+.tk{margin:10px 16px;background:#0B1220;color:#fff;border-radius:22px;padding:18px;text-align:center}
+.tk small{color:#9AA6B7;font-size:11.5px}
+.tk .no{font-family:'Montserrat';font-weight:800;font-size:54px;line-height:1.05;letter-spacing:-.02em;color:var(--ice)}
+.tk .wait{display:flex;justify-content:space-around;margin-top:12px;padding-top:12px;border-top:1px dashed #2B3546}
+.tk .wait b{display:block;font-family:'Montserrat';font-size:20px}
+.prog{margin:4px 16px 0;background:#E6EAF0;border-radius:9px;height:8px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--deep);border-radius:9px;transition:width .8s}
+.tl{list-style:none;margin:12px 16px;display:grid;gap:8px}
+.tl li{display:flex;gap:10px;align-items:center;font-size:12px;color:#6B7684}
+.tl li i{width:10px;height:10px;border-radius:50%;background:#D3D9E1;flex:none}
+.tl li.d{color:#0B1220}.tl li.d i{background:var(--deep)}
+.tl li.n i{background:#fff;border:3px solid var(--deep)}
+.abtn{margin:8px 16px;display:block;text-align:center;background:var(--deep);color:#fff;border-radius:12px;padding:11px;font-weight:500}
+.abtn.ol{background:#fff;color:#0B1220;border:1px solid #E1E6ED}
+.lock{background:linear-gradient(180deg,#1A2B45 0%,#0B1220 100%);color:#fff;height:100%;padding:60px 14px 0}
+.lock .time{text-align:center;font-family:'Montserrat';font-weight:600;font-size:58px;line-height:1}
+.lock .date{text-align:center;font-size:13px;color:#B9C6D8;margin-bottom:30px}
+.nt{background:rgba(255,255,255,.14);backdrop-filter:blur(10px);border-radius:18px;padding:11px 13px;margin-bottom:8px;display:flex;gap:10px}
+.nt .ai{width:30px;height:30px;border-radius:8px;background:var(--ice);flex:none;display:flex;align-items:center;justify-content:center}
+.nt .ai svg{width:18px;height:18px;color:#06101E}
+.nt b{display:flex;justify-content:space-between;font-weight:500;font-size:12px}
+.nt b small{font-weight:300;color:#B9C6D8}
+.nt p{font-size:12px;color:#E3EAF3;line-height:1.4}
+/* sections */
+section{padding:120px 0}
+.k{font-family:'Montserrat';font-size:12.5px;font-weight:700;letter-spacing:.2em;color:var(--ice);text-transform:uppercase}
+.h2{font-size:50px;line-height:1.15;font-weight:600;letter-spacing:-.01em;margin-top:14px}
+.h2 span{color:var(--mute)}
+.sh{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-bottom:56px;flex-wrap:wrap}
+.sh p{max-width:420px;color:#AEB6C0}
+/* before after */
+.ba{position:relative;border-radius:30px;overflow:hidden;aspect-ratio:5/3;user-select:none;background:#111}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ba .af{clip-path:inset(0 0 0 var(--x,50%))}
+.ba .lbl{position:absolute;top:22px;padding:8px 16px;border-radius:999px;font-size:14px;font-weight:500;background:rgba(5,6,8,.7);backdrop-filter:blur(6px)}
+.ba .lbl.b{left:22px}.ba .lbl.a{right:22px;background:var(--ice);color:#06101E}
+.ba .cap{position:absolute;bottom:22px;max-width:340px;font-size:15px;line-height:1.5;padding:14px 18px;border-radius:16px;background:rgba(5,6,8,.72);backdrop-filter:blur(6px)}
+.ba .cap.b{left:22px}.ba .cap.a{right:22px;text-align:right}
+.ba .cap b{display:block;font-family:'Montserrat';font-size:28px;font-weight:700;line-height:1.1}
+.ba .hd2{position:absolute;top:0;bottom:0;left:var(--x,50%);width:2px;background:#fff;transform:translateX(-1px);pointer-events:none}
+.ba .hd2 i{position:absolute;top:50%;left:50%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;color:#06101E}
+.ba .hd2 svg{width:24px;height:24px}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+/* features */
+.feat{display:grid;grid-template-columns:1fr 340px 1fr;gap:40px;align-items:center}
+.fl{list-style:none;display:grid;gap:14px}
+.fl button{width:100%;text-align:left;padding:22px;border-radius:22px;border:1px solid var(--line);background:var(--bk2);transition:border-color .2s,background .2s;display:grid;grid-template-columns:44px 1fr;gap:14px}
+.fl button svg{width:44px;height:44px;padding:11px;border-radius:12px;background:var(--bk3);color:var(--ice)}
+.fl button b{display:block;font-weight:500;font-size:18px;color:#fff}
+.fl button span{font-size:14.5px;color:#AEB6C0}
+.fl button.on{border-color:var(--ice);background:#0E1825}
+.fl button.on svg{background:var(--ice);color:#06101E}
+.feat .ph{margin:0 auto}
+.scrv{display:none;height:100%}
+.scrv.on{display:block}
+/* screens carousel */
+.car{display:flex;gap:26px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 28px 30px;scrollbar-width:none;max-width:1220px;margin:0 auto}
+.car::-webkit-scrollbar{display:none}
+.car figure{scroll-snap-align:start;flex:none;width:250px}
+.car .ph{width:250px;border-radius:38px}
+.car .scr{height:500px;border-radius:30px}
+.car figcaption{margin-top:16px;font-size:15px;color:#AEB6C0}
+.car figcaption b{display:block;color:#fff;font-weight:500;font-size:16.5px}
+.carnav{display:flex;gap:10px}
+.carnav button{width:50px;height:50px;border-radius:50%;border:1px solid var(--line);display:flex;align-items:center;justify-content:center}
+.carnav button:hover{background:var(--bk3)}
+.carnav svg{width:20px;height:20px}
+.menu-r{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #EDF0F4;font-size:12px}
+.pts{margin:10px 16px;border-radius:18px;padding:16px;background:linear-gradient(135deg,#0B1220,#1F3A66);color:#fff}
+.pts b{font-family:'Montserrat';font-size:34px;font-weight:800}
+.stamp{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:10px}
+.stamp i{aspect-ratio:1;border-radius:50%;border:1.5px dashed #4D6488}
+.stamp i.f{background:var(--ice);border:0}
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.sc{background:var(--bk2);border:1px solid var(--line);border-radius:26px;padding:28px}
+.sc h3{font-size:17px;font-weight:400;color:#AEB6C0}
+.sc .big{font-family:'Montserrat';font-size:58px;font-weight:700;line-height:1.1;margin:10px 0 18px;letter-spacing:-.02em}
+.sc .big small{font-size:20px;color:var(--mute);font-weight:600}
+.bar{margin-top:12px}
+.bar label{display:flex;justify-content:space-between;font-size:13.5px;color:#AEB6C0;margin-bottom:6px}
+.bar label b{font-family:'Montserrat';color:#fff;font-weight:600}
+.bar div{height:10px;border-radius:9px;background:var(--bk3);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:9px;width:0;transition:width 1.2s cubic-bezier(.2,.7,.2,1)}
+.bar .o{background:#4A525D}.bar .n{background:var(--ice)}
+.stats .note{grid-column:1/-1;font-size:13px;color:var(--mute)}
+/* for shops */
+.biz{display:grid;grid-template-columns:1.1fr 1fr;gap:60px;align-items:center}
+.tab{background:#1B1F25;border-radius:26px;padding:12px;box-shadow:inset 0 0 0 1px #2C323B}
+.tab-in{background:#F6F8FB;border-radius:18px;color:#0B1220;padding:18px;font-size:13px;font-weight:400}
+.tab-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.tab-h b{font-size:16px;font-weight:600}
+.tab-h span{font-size:12px;color:#178A57;background:#E3F8EE;padding:3px 10px;border-radius:999px}
+.tab-g{display:grid;grid-template-columns:1.3fr 1fr;gap:12px}
+.qlist{background:#fff;border-radius:14px;border:1px solid #EDF0F4;overflow:hidden}
+.qlist div{display:grid;grid-template-columns:58px 1fr auto;gap:8px;align-items:center;padding:10px 12px;border-bottom:1px solid #F0F2F5}
+.qlist div b{font-family:'Montserrat';font-weight:700}
+.qlist div small{color:#6B7684}
+.qlist div button{font-size:11.5px;padding:5px 10px;border-radius:8px;background:#0B1220;color:#fff}
+.qlist div.called{background:#F3F8FF}
+.qlist div.called button{background:var(--ok)}
+.kpi{display:grid;gap:10px}
+.kpi div{background:#fff;border-radius:14px;border:1px solid #EDF0F4;padding:12px}
+.kpi small{color:#6B7684;font-size:11.5px;display:block}
+.kpi b{font-family:'Montserrat';font-size:22px;font-weight:700}
+.biz ul.bl{list-style:none;margin:24px 0;display:grid;gap:12px}
+.biz ul.bl li{display:flex;gap:12px;color:#C9D0D8}
+.biz ul.bl svg{width:22px;height:22px;color:var(--ice);flex:none;margin-top:2px}
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:26px 0}
+.plans div{border:1px solid var(--line);border-radius:18px;padding:18px;background:var(--bk2)}
+.plans div.p{border-color:var(--ice)}
+.plans small{color:var(--mute);font-size:13px}
+.plans b{display:block;font-family:'Montserrat';font-size:30px;font-weight:700}
+.plans b span{font-family:'Kanit';font-size:14px;font-weight:300;color:var(--mute)}
+.plans p{font-size:13.5px;color:#AEB6C0}
+/* map */
+.mapw{display:grid;grid-template-columns:1.5fr 1fr;gap:20px}
+.map{position:relative;background:#0D1117;border:1px solid var(--line);border-radius:28px;overflow:hidden;min-height:500px}
+.map svg.bgm{position:absolute;inset:0;width:100%;height:100%}
+.pin{position:absolute;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center;gap:4px;z-index:2}
+.pin span{background:#fff;color:#06101E;font-size:12.5px;font-weight:500;padding:5px 11px;border-radius:999px;white-space:nowrap;box-shadow:0 8px 20px -8px rgba(0,0,0,.8);display:flex;gap:6px;align-items:center}
+.pin span em{font-style:normal;font-family:'Montserrat';font-weight:700;font-size:11.5px;padding:1px 7px;border-radius:999px}
+.pin:after{content:"";width:12px;height:12px;border-radius:50%;background:var(--ice);box-shadow:0 0 0 5px rgba(156,203,255,.18)}
+.pin.on span{background:var(--ice)}
+.me{position:absolute;left:47%;top:58%;width:18px;height:18px;border-radius:50%;background:var(--deep);border:3px solid #fff;transform:translate(-50%,-50%)}
+.me:before{content:"";position:absolute;inset:-14px;border-radius:50%;background:rgba(31,111,235,.18)}
+.mapcard{background:var(--bk2);border:1px solid var(--line);border-radius:28px;padding:26px;display:flex;flex-direction:column}
+.mapcard .ph2{border-radius:18px;overflow:hidden;aspect-ratio:16/10;margin-bottom:18px}
+.mapcard .ph2 img{width:100%;height:100%;object-fit:cover}
+.mapcard h3{font-size:22px;font-weight:500}
+.mapcard .meta{color:var(--mute);font-size:14px}
+.mapcard dl{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:18px 0}
+.mapcard dl div{background:var(--bk3);border-radius:14px;padding:12px}
+.mapcard dt{font-size:12px;color:var(--mute)}
+.mapcard dd{font-family:'Montserrat';font-weight:700;font-size:20px}
+.mapcard .btn{margin-top:auto}
+/* reviews */
+.revs{columns:3;column-gap:18px}
+.rv-c{break-inside:avoid;background:var(--bk2);border:1px solid var(--line);border-radius:22px;padding:22px;margin-bottom:18px}
+.rv-c p{font-size:15.5px;color:#D5DBE2}
+.rv-c .st{color:var(--warn);letter-spacing:2px;font-size:14px;margin-bottom:8px}
+.who{display:flex;align-items:center;gap:12px;margin-top:16px}
+.av{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:500;color:#06101E;background:var(--c,#9CCBFF);flex:none}
+.who b{display:block;font-weight:500}
+.who small{color:var(--mute);font-size:13px}
+/* faq */
+.faq{max-width:820px;margin:0 auto}
+.qa{border-bottom:1px solid var(--line)}
+.qa button{width:100%;display:flex;justify-content:space-between;gap:20px;text-align:left;padding:24px 0;font-size:18px;font-weight:400}
+.qa button svg{width:22px;height:22px;flex:none;transition:transform .25s;color:var(--ice)}
+.qa.open button svg{transform:rotate(45deg)}
+.qa .ans{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s}
+.qa.open .ans{grid-template-rows:1fr}
+.qa .ans>div{overflow:hidden}
+.qa .ans p{padding:0 40px 24px 0;color:#AEB6C0}
+/* final cta */
+.end{border-radius:36px;background:var(--wh);color:#06101E;padding:60px;display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:center}
+.end h2{font-size:48px;line-height:1.15;font-weight:600}
+.end p{color:#4B5563;margin:14px 0 26px;font-size:17px}
+.end .store.dk{background:#06101E;border:0}
+.qrbox{display:flex;gap:22px;align-items:center;justify-content:flex-end}
+.qr{width:170px;height:170px;background:#fff;border-radius:20px;padding:12px;box-shadow:0 0 0 1px #E2E6EC}
+.qrbox p{font-size:14px;color:#4B5563;max-width:160px;margin:0}
+.contact{display:flex;gap:12px;margin-top:22px;flex-wrap:wrap}
+.cbtn{display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 18px;border-radius:999px;font-weight:500;font-size:14.5px}
+.cbtn svg{width:20px;height:20px}
+.cbtn.ln{background:#06C755;color:#fff}
+.cbtn.tl{border:1.5px solid #06101E}
+/* forms + modal */
+form.f{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}
+.f label{display:flex;flex-direction:column;gap:6px;font-size:13.5px;color:#AEB6C0}
+.f .full{grid-column:1/-1}
+.f input,.f select{height:48px;border:1px solid #2C323B;border-radius:12px;padding:0 14px;font:inherit;font-weight:300;font-size:15px;color:#fff;background:var(--bk3);width:100%}
+.f input:focus,.f select:focus{outline:none;border-color:var(--ice)}
+.f .err{grid-column:1/-1;color:#FF8A7A;font-size:13.5px;display:none}
+.f .btn{grid-column:1/-1}
+.ok{display:none;grid-column:1/-1;background:#0E2A1F;border:1px solid #1D5A40;border-radius:16px;padding:16px;font-size:14px;color:#B8F0D5}
+.ok.show{display:block}
+.lm-h{display:flex;align-items:center;gap:8px;font-size:12.5px;color:#9AA3AE;margin-top:10px}
+.lm-h i{width:20px;height:20px;border-radius:6px;background:#06C755;display:inline-block}
+.lm{margin-top:8px;background:#fff;border-radius:14px;padding:14px;color:#0B1220;font-size:13.5px;white-space:pre-line;border-left:4px solid #06C755;line-height:1.6;font-weight:400}
+.modal{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.7);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:18px}
+.modal.open{display:flex}
+.mbox{background:var(--bk2);border:1px solid var(--line);border-radius:26px;padding:28px;width:100%;max-width:460px;max-height:calc(100vh - 36px);overflow:auto;position:relative}
+.mbox h3{font-size:22px;font-weight:500}
+.mbox .meta{color:var(--mute);font-size:14px;margin-bottom:10px}
+.mx{position:absolute;right:16px;top:16px;width:38px;height:38px;border-radius:50%;background:var(--bk3);display:flex;align-items:center;justify-content:center}
+.mx svg{width:18px;height:18px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{height:42px;min-width:48px;padding:0 14px;border-radius:12px;border:1px solid #2C323B;background:var(--bk3);font-family:'Montserrat';font-weight:600}
+.seg button.on{background:var(--ice);color:#06101E;border-color:var(--ice)}
+.tkt{display:none;text-align:center;background:var(--wh);color:#06101E;border-radius:20px;padding:20px;margin-top:6px}
+.tkt.show{display:block}
+.tkt .no{font-family:'Montserrat';font-weight:800;font-size:56px;line-height:1.05;color:var(--deep)}
+.tkt small{color:#4B5563}
+footer{border-top:1px solid var(--line);padding:46px 0 30px;margin-top:100px;font-size:14px;color:var(--mute)}
+.ft{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;align-items:center}
+.ft nav{display:flex;gap:22px;flex-wrap:wrap}
+.ft nav a:hover{color:#fff}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}
+.rv.in{opacity:1;transform:none}
+@media (max-width:1080px){
+ .nav,.hd .btn{display:none}.burger{display:flex}
+ .mnav.open{display:flex;flex-direction:column;position:fixed;top:102px;left:0;right:0;background:var(--bk);padding:8px 28px 24px;z-index:59;border-bottom:1px solid var(--line)}
+ .mnav a{padding:14px 0;border-bottom:1px solid var(--line);font-size:17px}
+ .phones .l{left:calc(50% - 360px)}.phones .r{left:calc(50% + 90px)}
+ .feat{grid-template-columns:1fr 1fr}.feat .ph{grid-row:1/3;grid-column:2}
+ .stats,.biz,.mapw,.end{grid-template-columns:1fr}
+ .revs{columns:2}
+ .qrbox{justify-content:flex-start}
+}
+@media (max-width:640px){
+ .demo{font-size:12px}
+ .wrap{padding:0 18px}
+ .hd .wrap{height:62px}.mnav.open{top:94px}
+ .hero{padding-top:44px}
+ .hero h1{font-size:42px}
+ .hero .lead{font-size:16px}
+ .store{height:54px;flex:1;min-width:150px}
+ .phones{height:520px;margin-top:40px}
+ .phones .l,.phones .r{display:none}
+ .ph{width:250px}.scr{height:510px}
+ section{padding:80px 0}
+ .h2{font-size:32px}
+ .ba{aspect-ratio:4/5;border-radius:22px}
+ .ba .cap{max-width:150px;font-size:12.5px;padding:10px 12px;bottom:14px}.ba .cap b{font-size:20px}
+ .ba .cap.b{left:12px}.ba .cap.a{right:12px}
+ .ba .lbl{top:12px;font-size:12.5px}.ba .lbl.b{left:12px}.ba .lbl.a{right:12px}
+ .feat{grid-template-columns:1fr}.feat .ph{grid-row:auto;grid-column:auto;order:-1}
+ .fl button{padding:16px}
+ .car{padding:10px 18px 24px}
+ .sc .big{font-size:46px}
+ .tab-g{grid-template-columns:1fr}
+ .plans{grid-template-columns:1fr}
+ form.f{grid-template-columns:1fr}
+ .map{min-height:420px}
+ .pin span .pn{display:none}.pin.on span .pn{display:inline}.pin.on{z-index:3}
+ .mapcard dl{grid-template-columns:1fr 1fr 1fr;gap:6px}.mapcard dd{font-size:17px}
+ .revs{columns:1}
+ .end{padding:30px 20px;border-radius:26px}.end h2{font-size:32px}
+ .qr{width:130px;height:130px}
+}
+</style>
+</head>
+<body>
+<div class="demo">เว็บไซต์ตัวอย่างโดย <b>ทีม SBL</b> · ข้อมูลสมมติ</div>
+<header class="hd" id="hd">
+ <div class="wrap">
+  <a href="#top" class="logo"><svg viewBox="0 0 34 34" fill="none"><rect width="34" height="34" rx="10" fill="#9CCBFF"/><circle cx="17" cy="17" r="8.5" stroke="#06101E" stroke-width="2.4"/><path d="M17 12.5V17l3 2" stroke="#06101E" stroke-width="2.4" stroke-linecap="round"/></svg><span>รอสบาย<span class="m">RORSABAI</span></span></a>
+  <nav class="nav"><a href="#how">ก่อน / หลัง</a><a href="#features">ฟีเจอร์</a><a href="#screens">หน้าจอแอป</a><a href="#near">ร้านใกล้คุณ</a><a href="#biz">สำหรับร้านค้า</a><a href="#faq">คำถาม</a></nav>
+  <a href="#download" class="btn btn-i">ดาวน์โหลดฟรี</a>
+  <button class="burger" id="burger" aria-label="เปิดเมนู" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+ </div>
+</header>
+<nav class="mnav" id="mnav"><a href="#how">ก่อน / หลัง</a><a href="#features">ฟีเจอร์</a><a href="#screens">หน้าจอแอป</a><a href="#near">ร้านใกล้คุณ</a><a href="#biz">สำหรับร้านค้า</a><a href="#download">ดาวน์โหลดฟรี</a></nav>
+
+<main id="top">
+<section class="hero">
+ <div class="wrap">
+  <span class="badge"><b>ใหม่ 2.0</b>ดูคิวสดของร้านก่อนออกจากบ้าน · ม.ค. 2570</span>
+  <h1>ไม่ต้องยืนรอ<br><span>คิวมาหาคุณ</span></h1>
+  <p class="lead">จองคิวร้านอาหาร ร้านทำผม คลินิก ได้จากมือถือ แอปเตือนก่อนถึงคิว 3 คิว ไปทันพอดี ไม่ต้องยืนตากแดดหน้าร้าน</p>
+  <div class="dl">
+   <a href="#download" class="store"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg><span><small>ดาวน์โหลดสำหรับ</small><b>iPhone</b></span></a>
+   <a href="#download" class="store dk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M6 6h12M6 18h12"/></svg><span><small>ดาวน์โหลดสำหรับ</small><b>Android</b></span></a>
+  </div>
+  <div class="rate"><span><span class="st">★★★★★</span> <b>4.8</b> จาก 46,000 รีวิว</span><span><b>1.2 ล้าน</b> ผู้ใช้</span><span><b>8,600</b> ร้านทั่วไทย</span></div>
+  <div class="phones">
+   <div class="ph l" aria-hidden="true"><div class="scr"><div class="notch"></div><div class="sb"><span>12:24</span><span>5G</span></div>
+    <div class="ap"><h4>ร้านใกล้คุณ</h4><p class="sub">ลาดพร้าว · ภายใน 2 กม.</p><div class="srch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>ค้นหาร้าน เมนู</div>
+     <div class="chipr"><span class="on">ทั้งหมด</span><span>อาหาร</span><span>ทำผม</span><span>คลินิก</span></div>
+     <div class="shop"><span class="ic" style="background:#E2574C">ห</span><div><b>หมูกระทะริมคลอง</b><small>0.6 กม. · ปิ้งย่าง</small></div><em class="q-hi">18 คิว</em></div>
+     <div class="shop"><span class="ic" style="background:#1F6FEB">B</span><div><b>Barber Nueng</b><small>0.9 กม. · ตัดผมชาย</small></div><em class="q-ok">2 คิว</em></div>
+     <div class="shop"><span class="ic" style="background:#178A57">ส</span><div><b>ส้มตำยายจันทร์</b><small>1.1 กม. · อีสาน</small></div><em class="q-mid">7 คิว</em></div>
+     <div class="shop"><span class="ic" style="background:#8B5CF6">ฟ</span><div><b>ฟันดีคลินิก</b><small>1.4 กม. · ทันตกรรม</small></div><em class="q-ok">ว่าง 15:00</em></div>
+    </div></div></div>
+   <div class="ph c"><div class="scr"><div class="notch"></div><div class="sb"><span>12:31</span><span>5G</span></div>
+    <div class="ap"><p class="sub" style="margin-top:8px">คิวของคุณ</p><h4>หมูกระทะริมคลอง</h4><p class="sub">2 ท่าน · โต๊ะในร้าน</p></div>
+    <div class="tk"><small>หมายเลขคิว</small><div class="no">A-024</div><div class="wait"><div><b id="hQ">5</b><small>คิวก่อนหน้า</small></div><div><b id="hM">~20</b><small>นาที</small></div></div></div>
+    <div class="prog"><i id="hP" style="width:58%"></i></div>
+    <ul class="tl"><li class="d"><i></i>จองคิว 12:05</li><li class="d"><i></i>ร้านยืนยันแล้ว</li><li class="n"><i></i>แจ้งเตือนเมื่อเหลือ 3 คิว</li><li><i></i>ถึงคิว · แสดงหมายเลขที่หน้าร้าน</li></ul>
+    <a class="abtn ol">ขอเลื่อนคิว 1 ครั้ง</a>
+   </div></div>
+   <div class="ph r" aria-hidden="true"><div class="scr lock"><div class="notch"></div><div class="time">12:46</div><div class="date">พฤหัสบดี 14 มกราคม</div>
+    <div class="nt"><span class="ai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></span><div><b>รอสบาย <small>ตอนนี้</small></b><p>อีก 3 คิวถึงคุณแล้ว (A-024) ออกเดินทางตอนนี้ไปทันพอดี ~10 นาที</p></div></div>
+    <div class="nt"><span class="ai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg></span><div><b>รอสบาย <small>11:58</small></b><p>Barber Nueng ยืนยันคิวพรุ่งนี้ 10:30 แล้ว</p></div></div>
+   </div></div>
+  </div>
+ </div>
+</section>
+
+<section id="how" style="padding-top:60px">
+ <div class="wrap">
+  <div class="sh rv"><div><span class="k">Before / After</span><h2 class="h2">ลากเส้นตรงกลาง<br><span>ดูว่าชีวิตเปลี่ยนแค่ไหน</span></h2></div><p>คิวร้านดังวันเสาร์ ลูกค้ายืนรอเฉลี่ย 42 นาที ร้านที่ใช้รอสบาย ลูกค้านั่งรอที่ไหนก็ได้ แล้วมาถึงตอนใกล้คิวพอดี</p></div>
+  <div class="ba rv" id="ba">
+   <!-- pexels 13646957 --><img src="img/before.jpg" alt="คนจำนวนมากยืนต่อแถวยาวริมถนน" loading="lazy">
+   <!-- pexels 20881325 --><img class="af" src="img/after.jpg" alt="ผู้หญิงนั่งเล่นมือถือสบายๆ ในคาเฟ่ระหว่างรอคิว" loading="lazy">
+   <span class="lbl b">ก่อน</span><span class="lbl a">หลังใช้รอสบาย</span>
+   <div class="cap b"><b class="m">42 นาที</b>ยืนรอหน้าร้านโดยไม่รู้ว่าอีกนานแค่ไหน</div>
+   <div class="cap a"><b class="m">9 นาที</b>ที่หน้าร้าน ที่เหลือนั่งรอในคาเฟ่ใกล้ๆ</div>
+   <div class="hd2"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></i></div>
+   <input type="range" min="0" max="100" value="50" id="baR" aria-label="เลื่อนเปรียบเทียบก่อนและหลัง">
+  </div>
+ </div>
+</section>
+
+<section id="features" style="padding-top:40px">
+ <div class="wrap">
+  <div class="sh rv" style="justify-content:center;text-align:center"><div><span class="k">Features</span><h2 class="h2">4 อย่างที่ทำให้การรอคิว<br><span>ไม่เสียเวลาอีกต่อไป</span></h2></div></div>
+  <div class="feat rv">
+   <ul class="fl" id="fl1">
+    <li><button class="on" data-s="0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><div><b>จองคิวล่วงหน้า</b><span>เลือกวัน เวลา จำนวนคน หรือรับคิวทันทีแบบ walk-in จากที่บ้าน</span></div></button></li>
+    <li><button data-s="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg><div><b>ดูคิวสดก่อนออกจากบ้าน</b><span>เห็นจำนวนคิวและเวลารอจริงของทุกร้าน อัปเดตทุก 30 วินาที</span></div></button></li>
+   </ul>
+   <div class="ph"><div class="scr" id="fscr"><div class="notch"></div><div class="sb"><span>18:02</span><span>5G</span></div>
+    <div class="scrv on"><div class="ap"><h4>จองคิว</h4><p class="sub">ส้มตำยายจันทร์ · สาขาลาดพร้าว 101</p>
+     <p style="margin:12px 0 6px;font-weight:500">วันที่</p><div class="chipr"><span>พฤ. 14</span><span class="on">ศ. 15</span><span>ส. 16</span><span>อา. 17</span></div>
+     <p style="margin:6px 0;font-weight:500">เวลา</p><div class="chipr" style="flex-wrap:wrap"><span>17:30</span><span class="on">18:00</span><span>18:30</span><span style="opacity:.4;text-decoration:line-through">19:00</span></div>
+     <p style="margin:6px 0;font-weight:500">จำนวนคน</p><div class="chipr"><span>1</span><span>2</span><span class="on">4</span><span>6+</span></div></div>
+     <a class="abtn">ยืนยันจองคิว · ศ. 15 ม.ค. 18:00</a><p class="sub" style="text-align:center;padding:0 16px">ยกเลิกฟรีก่อนเวลา 1 ชั่วโมง</p></div>
+    <div class="scrv"><div class="ap"><h4>คิวสด · ตอนนี้</h4><p class="sub">อัปเดต 18:02:30</p></div>
+     <div class="ap"><div class="shop"><span class="ic" style="background:#E2574C">ห</span><div><b>หมูกระทะริมคลอง</b><small>รอ ~55 นาที</small></div><em class="q-hi">22</em></div><div class="shop"><span class="ic" style="background:#178A57">ส</span><div><b>ส้มตำยายจันทร์</b><small>รอ ~15 นาที</small></div><em class="q-mid">6</em></div><div class="shop"><span class="ic" style="background:#F59E0B">ก</span><div><b>ก๋วยเตี๋ยวเรือป้าอ้วน</b><small>เข้าได้เลย</small></div><em class="q-ok">0</em></div><div class="shop"><span class="ic" style="background:#0EA5E9">ช</span><div><b>ชาบูนางฟ้า</b><small>รอ ~25 นาที</small></div><em class="q-mid">9</em></div></div></div>
+    <div class="scrv lock" style="padding-top:60px"><div class="time">18:21</div><div class="date">ศุกร์ 15 มกราคม</div><div class="nt"><span class="ai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/></svg></span><div><b>รอสบาย <small>ตอนนี้</small></b><p>อีก 3 คิวถึงคุณ (B-017) ส้มตำยายจันทร์ ประมาณ 8 นาที</p></div></div><div class="nt"><span class="ai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/></svg></span><div><b>รอสบาย <small>18:29</small></b><p>ถึงคิวคุณแล้ว แสดงหมายเลข B-017 ที่หน้าร้านได้เลย</p></div></div></div>
+    <div class="scrv"><div class="ap"><h4>แต้มของฉัน</h4><p class="sub">สะสมทุกครั้งที่มาตามคิว</p></div><div class="pts"><small>แต้มสะสม</small><br><b>1,240</b><div class="stamp"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i></i></div><p style="font-size:11.5px;margin-top:8px;color:#C9D6EA">อีก 1 ครั้ง รับส่วนลด 50.- ที่ร้านร่วมรายการ</p></div><div class="ap"><div class="menu-r"><span>คูปองส่วนลด 50.-</span><b>500 แต้ม</b></div><div class="menu-r"><span>ข้ามคิว 1 ครั้ง (บางร้าน)</span><b>800 แต้ม</b></div><div class="menu-r"><span>เครื่องดื่มฟรี 1 แก้ว</span><b>350 แต้ม</b></div></div></div>
+   </div></div>
+   <ul class="fl" id="fl2">
+    <li><button data-s="2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg><div><b>เตือนก่อนถึง 3 คิว</b><span>แจ้งผ่านแอปและ LINE ตั้งได้ว่าจะให้เตือนก่อนกี่คิว</span></div></button></li>
+    <li><button data-s="3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21l1.4-7L2 9.3l7-.8z"/></svg><div><b>มาตามคิว ได้แต้ม</b><span>แลกส่วนลดหรือเครื่องดื่มฟรีที่ร้านร่วมรายการกว่า 3,000 ร้าน</span></div></button></li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<section id="screens" style="padding-top:40px">
+ <div class="wrap"><div class="sh rv"><div><span class="k">Screens</span><h2 class="h2">หน้าจอแอป<br><span>เลื่อนดูได้เลย</span></h2></div><div class="carnav"><button id="cp" aria-label="ก่อนหน้า"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></button><button id="cn" aria-label="ถัดไป"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button></div></div></div>
+ <div class="car" id="car">
+  <figure><div class="ph"><div class="scr"><div class="notch"></div><div class="sb"><span>09:41</span><span>5G</span></div><div class="ap" style="padding-top:30px;text-align:center"><svg viewBox="0 0 34 34" width="64" height="64" fill="none" style="margin:0 auto 16px"><rect width="34" height="34" rx="10" fill="#9CCBFF"/><circle cx="17" cy="17" r="8.5" stroke="#06101E" stroke-width="2.4"/><path d="M17 12.5V17l3 2" stroke="#06101E" stroke-width="2.4" stroke-linecap="round"/></svg><h4 style="font-size:22px">ยินดีต้อนรับ</h4><p class="sub">เข้าสู่ระบบด้วยเบอร์โทร<br>ไม่ต้องจำรหัสผ่าน</p><div class="srch" style="margin-top:20px;color:#0B1220">+66 &nbsp;08x-xxx-xxxx</div></div><a class="abtn">รับรหัส OTP</a><a class="abtn ol">เข้าสู่ระบบด้วย LINE</a></div></div><figcaption><b>สมัครใน 20 วินาที</b>ใช้เบอร์โทรหรือบัญชี LINE</figcaption></figure>
+  <figure><div class="ph"><div class="scr"><div class="notch"></div><div class="sb"><span>11:20</span><span>5G</span></div><div class="ap"><h4>Barber Nueng</h4><p class="sub">ตัดผมชาย · ★ 4.9 (812)</p></div><!-- pexels 6690788 --><img src="img/salon.jpg" alt="" style="height:150px;width:100%;object-fit:cover;margin:8px 0" loading="lazy"><div class="ap"><div class="menu-r"><span>ตัดผม + สระ</span><b>250.-</b></div><div class="menu-r"><span>ตัด + โกนหนวด</span><b>320.-</b></div><div class="menu-r"><span>ทำสีผม</span><b>890.-</b></div></div><a class="abtn">เลือกช่าง + เวลา</a></div></div><figcaption><b>หน้าร้านครบ</b>เมนู ราคา รีวิว เลือกช่างได้</figcaption></figure>
+  <figure><div class="ph"><div class="scr"><div class="notch"></div><div class="sb"><span>12:31</span><span>5G</span></div><div class="ap"><p class="sub" style="margin-top:8px">คิวของคุณ</p><h4>ฟันดีคลินิก</h4><p class="sub">ขูดหินปูน · ทพ.ญ. แพรว</p></div><div class="tk"><small>นัดหมาย</small><div class="no" style="font-size:40px">15:00</div><div class="wait"><div><b>ศ. 15</b><small>ม.ค. 2570</small></div><div><b>ห้อง 2</b><small>ชั้น 3</small></div></div></div><ul class="tl"><li class="d"><i></i>คลินิกยืนยันนัดแล้ว</li><li class="n"><i></i>เตือนล่วงหน้า 1 วัน + 1 ชม.</li></ul></div></div><figcaption><b>นัดคลินิกล่วงหน้า</b>เตือนก่อนวันนัดอัตโนมัติ</figcaption></figure>
+  <figure><div class="ph"><div class="scr"><div class="notch"></div><div class="sb"><span>19:05</span><span>5G</span></div><div class="ap"><h4>ประวัติของฉัน</h4><p class="sub">มกราคม 2570</p><div class="shop"><span class="ic" style="background:#178A57">ส</span><div><b>ส้มตำยายจันทร์</b><small>15 ม.ค. · รอ 11 นาที</small></div><em class="q-ok">+40</em></div><div class="shop"><span class="ic" style="background:#1F6FEB">B</span><div><b>Barber Nueng</b><small>10 ม.ค. · ตรงเวลา</small></div><em class="q-ok">+40</em></div><div class="shop"><span class="ic" style="background:#E2574C">ห</span><div><b>หมูกระทะริมคลอง</b><small>3 ม.ค. · รอ 18 นาที</small></div><em class="q-ok">+40</em></div><p class="sub" style="margin-top:10px">ประหยัดเวลายืนรอเดือนนี้</p><h4 style="font-size:28px;font-family:Montserrat">2 ชม. 14 นาที</h4></div></div></div><figcaption><b>เห็นเวลาที่ประหยัดได้</b>สรุปทุกเดือน</figcaption></figure>
+  <figure><div class="ph"><div class="scr"><div class="notch"></div><div class="sb"><span>20:10</span><span>5G</span></div><div class="ap"><h4>ชวนเพื่อนจองโต๊ะ</h4><p class="sub">หมูกระทะริมคลอง · 6 ท่าน</p></div><!-- pexels 7968591 --><img src="img/friends.jpg" alt="" style="height:150px;width:100%;object-fit:cover;margin:8px 0" loading="lazy"><div class="ap"><div class="menu-r"><span>คุณมิ้นท์ (ผู้จอง)</span><b style="color:#178A57">มาแน่</b></div><div class="menu-r"><span>คุณเจ</span><b style="color:#178A57">มาแน่</b></div><div class="menu-r"><span>คุณบีม</span><b style="color:#A26C00">รอตอบ</b></div></div><a class="abtn">ส่งลิงก์ทาง LINE</a></div></div><figcaption><b>จองเป็นกลุ่ม</b>เพื่อนกดยืนยันผ่านลิงก์</figcaption></figure>
+ </div>
+</section>
+
+<section style="padding-top:40px">
+ <div class="wrap">
+  <div class="sh rv"><div><span class="k">Results</span><h2 class="h2">ตัวเลขจากร้านที่ใช้จริง<br><span>ไม่ใช่แค่สบายลูกค้า</span></h2></div><p>เฉลี่ยจากร้านอาหารและร้านทำผม 1,140 ร้านที่ใช้รอสบายครบ 6 เดือน (ก.ค.–ธ.ค. 2569)</p></div>
+  <div class="stats">
+   <div class="sc rv"><h3>เวลายืนรอหน้าร้าน</h3><div class="big m">−79<small>%</small></div><div class="bar"><label>ก่อนใช้ <b>42 นาที</b></label><div><i class="o" data-w="100"></i></div></div><div class="bar"><label>หลังใช้ <b>9 นาที</b></label><div><i class="n" data-w="21"></i></div></div></div>
+   <div class="sc rv"><h3>ลูกค้าเดินหนีเพราะคิวยาว</h3><div class="big m">−38<small>%</small></div><div class="bar"><label>ก่อนใช้ <b>1 ใน 4 คน</b></label><div><i class="o" data-w="100"></i></div></div><div class="bar"><label>หลังใช้ <b>1 ใน 6 คน</b></label><div><i class="n" data-w="62"></i></div></div></div>
+   <div class="sc rv"><h3>ลูกค้าไม่มาตามนัด (no-show)</h3><div class="big m">−64<small>%</small></div><div class="bar"><label>ก่อนใช้ <b>14%</b></label><div><i class="o" data-w="100"></i></div></div><div class="bar"><label>หลังใช้ <b>5%</b></label><div><i class="n" data-w="36"></i></div></div></div>
+  </div>
+ </div>
+</section>
+
+<section id="near" style="padding-top:40px">
+ <div class="wrap">
+  <div class="sh rv"><div><span class="k">Near you</span><h2 class="h2">ร้านใกล้คุณ<br><span>แตะหมุดเพื่อดูคิวตอนนี้</span></h2></div><p>ตัวอย่างพื้นที่ลาดพร้าว–โชคชัย 4 ในแอปจริงแสดงร้านรอบตัวคุณภายใน 5 กม.</p></div>
+  <div class="mapw rv">
+   <div class="map" id="map">
+    <svg class="bgm" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+     <rect width="800" height="500" fill="#0D1117"/>
+     <g fill="#131921"><rect x="30" y="30" width="200" height="120" rx="8"/><rect x="260" y="30" width="150" height="80" rx="8"/><rect x="440" y="30" width="330" height="90" rx="8"/><rect x="30" y="180" width="120" height="140" rx="8"/><rect x="180" y="150" width="200" height="110" rx="8"/><rect x="420" y="150" width="140" height="160" rx="8"/><rect x="590" y="150" width="180" height="120" rx="8"/><rect x="30" y="350" width="260" height="120" rx="8"/><rect x="320" y="290" width="240" height="180" rx="8"/><rect x="590" y="300" width="180" height="170" rx="8"/></g>
+     <path d="M0 135 C200 128 420 140 800 132" stroke="#2A323D" stroke-width="16" fill="none"/>
+     <path d="M0 135 C200 128 420 140 800 132" stroke="#3A4350" stroke-width="2" stroke-dasharray="10 10" fill="none"/>
+     <path d="M402 0 C398 150 408 300 400 500" stroke="#2A323D" stroke-width="12" fill="none"/>
+     <path d="M0 335 C220 340 500 280 800 290" stroke="#222932" stroke-width="8" fill="none"/>
+     <path d="M165 0 L170 500M575 0 L580 500" stroke="#1C222A" stroke-width="6"/>
+     <path d="M250 500 C300 420 360 380 470 360 S700 330 800 360" stroke="#12324F" stroke-width="10" fill="none" opacity=".7"/>
+     <g fill="#4A5462" font-family="Kanit" font-size="13"><text x="40" y="125">ถ.ลาดพร้าว</text><text x="412" y="480">ซ.โชคชัย 4</text><text x="640" y="350">คลองลาดพร้าว</text></g>
+    </svg>
+    <div class="me" title="ตำแหน่งของคุณ"></div>
+   </div>
+   <aside class="mapcard" id="mapcard" aria-live="polite"></aside>
+  </div>
+ </div>
+</section>
+
+<section id="biz" style="padding-top:40px">
+ <div class="wrap biz">
+  <div class="tab rv"><div class="tab-in">
+   <div class="tab-h"><b>หน้าจอร้าน · ส้มตำยายจันทร์</b><span>เปิดรับคิว</span></div>
+   <div class="tab-g">
+    <div class="qlist" id="ql">
+     <div><b>B-015</b><span>คุณต่อ · 2 ท่าน<br><small>รอ 14 นาที</small></span><button>เรียกคิว</button></div>
+     <div><b>B-016</b><span>คุณนิด · 4 ท่าน<br><small>รอ 11 นาที</small></span><button>เรียกคิว</button></div>
+     <div><b>B-017</b><span>คุณมิ้นท์ · 4 ท่าน<br><small>จองล่วงหน้า 18:00</small></span><button>เรียกคิว</button></div>
+     <div><b>W-031</b><span>walk-in · 1 ท่าน<br><small>รอ 3 นาที</small></span><button>เรียกคิว</button></div>
+    </div>
+    <div class="kpi"><div><small>คิววันนี้</small><b id="kq">128</b></div><div><small>รอเฉลี่ย</small><b>11 นาที</b></div><div><small>No-show</small><b>3%</b></div></div>
+   </div>
+  </div></div>
+  <div class="rv">
+   <span class="k">For shops</span>
+   <h2 class="h2">เจ้าของร้าน<br><span>เปิดรับคิวได้ในวันนี้</span></h2>
+   <ul class="bl">
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg>ใช้แท็บเล็ตหรือมือถือเครื่องเดียว ไม่ต้องซื้อเครื่องกดบัตรคิว</li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg>ลูกค้า walk-in สแกน QR หน้าร้านรับคิวได้ แม้ไม่มีแอป</li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg>เรียกคิวแล้วลูกค้าไม่มาใน 5 นาที ข้ามคิวอัตโนมัติ</li>
+   </ul>
+   <div class="plans"><div><small>ร้านเล็ก</small><b>ฟรี <span>ตลอดไป</span></b><p>สูงสุด 300 คิว/เดือน</p></div><div class="p"><small>Pro</small><b>390.- <span>/เดือน</span></b><p>ไม่จำกัดคิว · จองล่วงหน้า · ส่ง LINE ลูกค้า</p></div></div>
+   <form class="f" id="fs" novalidate>
+    <label>ชื่อร้าน<input name="shop" required placeholder="เช่น ส้มตำยายจันทร์"></label>
+    <label>ประเภทร้าน<select name="type"><option>ร้านอาหาร</option><option>ร้านทำผม / บาร์เบอร์</option><option>คลินิก / สปา</option><option>ศูนย์บริการ / อื่นๆ</option></select></label>
+    <label>ชื่อเจ้าของ<input name="name" required placeholder="ชื่อเล่นก็ได้"></label>
+    <label>เบอร์โทร<input name="tel" required placeholder="08x-xxx-xxxx"></label>
+    <p class="err" id="es">กรุณากรอกชื่อร้าน ชื่อเจ้าของ และเบอร์โทร</p>
+    <button class="btn btn-i" type="submit">สมัครร้าน ทีมโทรกลับช่วยตั้งค่า</button>
+    <div class="ok" id="oks"><b>ส่งแล้ว (ตัวอย่าง)</b> · ทีมจะโทรกลับภายใน 1 วันทำการ<div class="lm-h"><i></i>ข้อความที่ทีมดูแลร้านค้าได้รับทาง LINE</div><div class="lm" id="lms"></div></div>
+   </form>
+  </div>
+ </div>
+</section>
+
+<section style="padding-top:40px">
+ <div class="wrap">
+  <div class="sh rv"><div><span class="k">Reviews</span><h2 class="h2">คนใช้จริงพูดถึงเรา</h2></div></div>
+  <div class="revs">
+   <div class="rv-c rv"><div class="st">★★★★★</div><p>"ร้านหมูกระทะแถวบ้านคิวยาวทุกเสาร์ ตอนนี้กดคิวจากคอนโด แอปเด้งตอนเหลือสามคิวค่อยเดินลงไป พอดีเป๊ะ"</p><div class="who"><div class="av">ม</div><div><b>มิ้นท์</b><small>ลาดพร้าว</small></div></div></div>
+   <div class="rv-c rv"><div class="st">★★★★★</div><p>"จองช่างตัดผมคนเดิมได้ ไม่ต้องโทรถามว่าว่างไหม"</p><div class="who"><div class="av" style="--c:#D6E9FF">จ</div><div><b>เจ</b><small>บางกะปิ</small></div></div></div>
+   <div class="rv-c rv"><div class="st">★★★★☆</div><p>"พาลูกไปหาหมอฟัน ไม่ต้องนั่งรอในคลินิกเป็นชั่วโมง อยากให้มีคลินิกเพิ่มอีกในโซนบางนา"</p><div class="who"><div class="av" style="--c:#F2B84B">ป</div><div><b>แม่ปุ๋ย</b><small>บางนา</small></div></div></div>
+   <div class="rv-c rv"><div class="st">★★★★★</div><p>"ในฐานะเจ้าของร้าน ลูกค้าบ่นเรื่องรอคิวน้อยลงชัดเจน รีวิวในแอปแผนที่ดีขึ้นจาก 3.9 เป็น 4.5"</p><div class="who"><div class="av" style="--c:#3CCB8A">ย</div><div><b>ยายจันทร์ (ลูกสาวตอบแทน)</b><small>เจ้าของร้านส้มตำ</small></div></div></div>
+   <div class="rv-c rv"><div class="st">★★★★★</div><p>"ชวนเพื่อนหกคนจองโต๊ะเดียว ใครมาไม่มาเห็นในแอปหมด"</p><div class="who"><div class="av" style="--c:#9CCBFF">บ</div><div><b>บีม</b><small>รัชดา</small></div></div></div>
+   <div class="rv-c rv"><div class="st">★★★★★</div><p>"ใช้ฟรีมาสามเดือน ร้านเล็กคิวไม่ถึงสามร้อยต่อเดือนพอดี"</p><div class="who"><div class="av" style="--c:#D6E9FF">ต</div><div><b>ต้อง</b><small>Barber · ห้วยขวาง</small></div></div></div>
+  </div>
+ </div>
+</section>
+
+<section id="faq" style="padding-top:40px">
+ <div class="wrap">
+  <div class="sh rv" style="justify-content:center;text-align:center"><div><span class="k">FAQ</span><h2 class="h2">คำถามที่พบบ่อย</h2></div></div>
+  <div class="faq">
+   <div class="qa open"><button aria-expanded="true">ใช้แอปเสียเงินไหม<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button><div class="ans"><div><p>สำหรับลูกค้าใช้ฟรีทั้งหมด ไม่มีค่าจองคิว ร้านค้าใช้ฟรีได้ถึง 300 คิว/เดือน เกินกว่านั้นแพ็ก Pro 390 บาท/เดือน</p></div></div></div>
+   <div class="qa"><button aria-expanded="false">ถ้าไปไม่ทันคิว จะเป็นอย่างไร<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button><div class="ans"><div><p>กด "ขอเลื่อนคิว" ได้ 1 ครั้ง ระบบจะเลื่อนคุณไปหลังคิวถัดไป 3 คิว ถ้าไม่มาภายใน 5 นาทีหลังเรียก คิวจะถูกข้ามและไม่ได้แต้ม</p></div></div></div>
+   <div class="qa"><button aria-expanded="false">ต้องเปิดตำแหน่ง (GPS) ตลอดเวลาไหม<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button><div class="ans"><div><p>ไม่จำเป็น ใช้ตำแหน่งเฉพาะตอนค้นหาร้านใกล้คุณ และคำนวณเวลาเดินทางตอนแจ้งเตือน ปิดได้ในหน้าตั้งค่า</p></div></div></div>
+   <div class="qa"><button aria-expanded="false">ร้านที่ไม่มีในแอปจะขอให้เพิ่มได้ไหม<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button><div class="ans"><div><p>กด "แนะนำร้าน" ในแอป ทีมจะติดต่อร้านให้ ถ้าร้านเปิดใช้งาน คุณได้ 200 แต้มทันที</p></div></div></div>
+  </div>
+ </div>
+</section>
+
+<section id="download" style="padding-top:20px">
+ <div class="wrap">
+  <div class="end rv">
+   <div>
+    <h2>ดาวน์โหลดรอสบาย<br>ฟรี วันนี้</h2>
+    <p>รองรับ iOS 15 ขึ้นไป และ Android 9 ขึ้นไป ขนาดแอป 38 MB</p>
+    <div class="dl" style="justify-content:flex-start;margin:0">
+     <a href="#download" class="store dk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg><span><small>ดาวน์โหลดสำหรับ</small><b>iPhone</b></span></a>
+     <a href="#download" class="store dk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M6 6h12M6 18h12"/></svg><span><small>ดาวน์โหลดสำหรับ</small><b>Android</b></span></a>
+    </div>
+    <div class="contact">
+     <a href="#download" class="cbtn ln"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 .9l-.1.9c0 .3-.2 1 .9.5s6-3.5 8.2-6C21.4 14.2 22 12.7 22 11c0-4.4-4.5-8-10-8Z"/></svg>LINE @rorsabai</a>
+     <a href="#download" class="cbtn tl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>08x-xxx-xxxx (ร้านค้า)</a>
+    </div>
+   </div>
+   <div class="qrbox"><svg class="qr" id="qr" viewBox="0 0 25 25" shape-rendering="crispEdges" aria-label="คิวอาร์โค้ดตัวอย่าง"></svg><p>สแกนด้วยกล้องมือถือ<br>เพื่อดาวน์โหลด<br><small style="color:#9AA3AE">(คิวอาร์ตัวอย่าง)</small></p></div>
+  </div>
+ </div>
+</section>
+</main>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mT">
+ <div class="mbox">
+  <button class="mx" id="mx" aria-label="ปิด"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <h3 id="mT">จองคิว</h3><p class="meta" id="mM"></p>
+  <form class="f" id="fb" novalidate>
+   <div class="full"><p style="font-size:13.5px;color:#AEB6C0;margin-bottom:6px">จำนวนคน</p><div class="seg" id="sp"><button type="button">1</button><button type="button" class="on">2</button><button type="button">3</button><button type="button">4</button><button type="button">6+</button></div></div>
+   <div class="full"><p style="font-size:13.5px;color:#AEB6C0;margin-bottom:6px">รับคิว</p><div class="seg" id="st"><button type="button" class="on" style="font-family:Kanit;font-weight:400">ตอนนี้</button><button type="button">18:30</button><button type="button">19:00</button><button type="button">19:30</button></div></div>
+   <label>ชื่อเล่น<input name="nick" required placeholder="เช่น มิ้นท์"></label>
+   <label>เบอร์โทร<input name="tel" required placeholder="08x-xxx-xxxx"></label>
+   <p class="err" id="eb">กรุณากรอกชื่อเล่นและเบอร์โทร</p>
+   <button class="btn btn-i" type="submit" id="bsub">ยืนยันรับคิว</button>
+  </form>
+  <div class="tkt" id="tkt"><small>ส่งแล้ว (ตัวอย่าง) · หมายเลขคิวของคุณ</small><div class="no" id="tNo">A-031</div><small id="tW"></small>
+   <div class="lm-h" style="justify-content:center"><i></i>ข้อความที่ร้านได้รับทาง LINE</div><div class="lm" id="lmb" style="text-align:left"></div></div>
+ </div>
+</div>
+
+<footer><div class="wrap ft">
+ <a href="#top" class="logo"><svg viewBox="0 0 34 34" fill="none"><rect width="34" height="34" rx="10" fill="#9CCBFF"/><circle cx="17" cy="17" r="8.5" stroke="#06101E" stroke-width="2.4"/><path d="M17 12.5V17l3 2" stroke="#06101E" stroke-width="2.4" stroke-linecap="round"/></svg><span>รอสบาย<span class="m">RORSABAI</span></span></a>
+ <nav><a href="#features">ฟีเจอร์</a><a href="#biz">สำหรับร้านค้า</a><a href="#faq">คำถาม</a><a href="#download">ติดต่อ</a><a href="#top">นโยบายความเป็นส่วนตัว</a></nav>
+ <span>© 2570 Rorsabai Co., Ltd. (ข้อมูลสมมติ)</span>
+</div></footer>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const hd=$('#hd');addEventListener('scroll',()=>hd.classList.toggle('s',scrollY>10),{passive:true});
+const bg=$('#burger'),mn=$('#mnav');bg.onclick=()=>{const o=mn.classList.toggle('open');bg.setAttribute('aria-expanded',o)};mn.querySelectorAll('a').forEach(a=>a.onclick=()=>mn.classList.remove('open'));
+// hero ticket countdown
+let q=5;setInterval(()=>{q=q<=0?5:q-1;$('#hQ').textContent=q||'ถึงคิว';$('#hM').textContent=q?'~'+q*4:'0';$('#hP').style.width=(100-q*8.4)+'%'},2600);
+// before/after
+const ba=$('#ba'),r=$('#baR');r.oninput=()=>ba.style.setProperty('--x',r.value+'%');
+// features
+const sv=$$('#fscr .scrv');$$('.fl button').forEach(b=>b.onclick=()=>{$$('.fl button').forEach(x=>x.classList.toggle('on',x===b));sv.forEach((s,i)=>s.classList.toggle('on',i==b.dataset.s))});
+// carousel
+const car=$('#car');$('#cp').onclick=()=>car.scrollBy({left:-276,behavior:'smooth'});$('#cn').onclick=()=>car.scrollBy({left:276,behavior:'smooth'});
+// map
+const S=[
+ {n:'หมูกระทะริมคลอง',t:'ปิ้งย่าง · เปิด 16:00–24:00',d:'0.6 กม.',q:18,w:55,x:62,y:72,c:'#E2574C',img:'friends',pid:'7968591'},
+ {n:'ส้มตำยายจันทร์',t:'อาหารอีสาน · เปิด 10:00–21:00',d:'1.1 กม.',q:6,w:15,x:30,y:44,c:'#178A57',img:'somtam',pid:'13533951'},
+ {n:'Barber Nueng',t:'ตัดผมชาย · เปิด 10:00–20:00',d:'0.9 กม.',q:2,w:20,x:78,y:30,c:'#1F6FEB',img:'salon',pid:'6690788'},
+ {n:'Cafe Kloey',t:'คาเฟ่ · เปิด 08:00–18:00',d:'0.3 กม.',q:0,w:0,x:52,y:40,c:'#F59E0B',img:'after',pid:'20881325'},
+ {n:'ฟันดีคลินิก',t:'ทันตกรรม · เปิด 10:00–20:00',d:'1.4 กม.',q:3,w:30,x:20,y:80,c:'#8B5CF6',img:'phone-woman',pid:'36715580'}];
+const map=$('#map'),mc=$('#mapcard');let cur=0;
+const lvl=s=>s.q>=12?'q-hi':s.q>=5?'q-mid':'q-ok';
+S.forEach((s,i)=>{const p=document.createElement('button');p.className='pin';p.style.left=s.x+'%';p.style.top=s.y+'%';p.innerHTML='<span><b class="pn" style="font-weight:500">'+s.n+'</b> <em class="'+lvl(s)+'">'+(s.q?s.q+' คิว':'ว่าง')+'</em></span>';p.onclick=()=>show(i);map.appendChild(p)});
+function show(i){cur=i;const s=S[i];$$('.pin').forEach((p,j)=>p.classList.toggle('on',j===i));
+ mc.innerHTML='<!-- pexels '+s.pid+' --><div class="ph2"><img src="img/'+s.img+'.jpg" alt="'+s.n+'"></div><h3>'+s.n+'</h3><p class="meta">'+s.t+' · ห่างจากคุณ '+s.d+'</p><dl><div><dt>คิวตอนนี้</dt><dd>'+s.q+'</dd></div><div><dt>รอประมาณ</dt><dd>'+(s.w?s.w+'′':'0′')+'</dd></div><div><dt>เดินทาง</dt><dd>'+Math.round(parseFloat(s.d)*12)+'′</dd></div></dl><button class="btn btn-i" id="bk">'+(s.q?'รับคิวออนไลน์':'จองโต๊ะ / เวลา')+'</button>';
+ $('#bk').onclick=()=>openM(i)}
+show(0);
+// modal
+const md=$('#modal');function openM(i){const s=S[i];$('#mT').textContent='จองคิว · '+s.n;$('#mM').textContent=s.t+' · ตอนนี้ '+s.q+' คิว';$('#fb').style.display='';$('#tkt').classList.remove('show');$('#fb').reset();md.classList.add('open');setTimeout(()=>md.querySelector('input').focus(),50)}
+const closeM=()=>md.classList.remove('open');$('#mx').onclick=closeM;md.onclick=e=>{if(e.target===md)closeM()};addEventListener('keydown',e=>{if(e.key==='Escape')closeM()});
+const seg=w=>w.onclick=e=>{const b=e.target.closest('button');if(!b)return;w.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))};seg($('#sp'));seg($('#st'));
+$('#fb').onsubmit=e=>{e.preventDefault();const f=e.target,nk=f.elements.nick.value.trim(),tl=f.elements.tel.value.trim();if(!nk||!tl){$('#eb').style.display='block';return}$('#eb').style.display='none';
+ const s=S[cur],p=$('#sp .on').textContent,t=$('#st .on').textContent,no=(t==='ตอนนี้'?'A-':'R-')+String(31+Math.floor(Math.random()*9)).padStart(3,'0');
+ $('#tNo').textContent=no;$('#tW').textContent=t==='ตอนนี้'?('ก่อนหน้าคุณ '+s.q+' คิว · ประมาณ '+s.w+' นาที · เตือนเมื่อเหลือ 3 คิว'):('จองเวลา '+t+' น. วันนี้ · เตือนก่อน 30 นาที');
+ $('#lmb').textContent='[คิวใหม่ · รอสบาย]\nร้าน: '+s.n+'\nคิว: '+no+' · '+p+' ท่าน\nลูกค้า: คุณ'+nk+' · '+tl+'\nประเภท: '+(t==='ตอนนี้'?'รับคิวทันที (walk-in ออนไลน์)':'จองล่วงหน้า '+t+' น.');
+ f.style.display='none';$('#tkt').classList.add('show')};
+// shop queue demo
+$$('#ql button').forEach(b=>b.onclick=()=>{const r=b.parentElement;r.classList.add('called');b.textContent='เรียกแล้ว';const k=$('#kq');k.textContent=+k.textContent+0});
+// shop signup
+$('#fs').onsubmit=e=>{e.preventDefault();const f=e.target,v=n=>f.elements[n].value.trim();if(!v('shop')||!v('name')||!v('tel')){$('#es').style.display='block';return}$('#es').style.display='none';
+ $('#lms').textContent='[ร้านค้าสมัครใหม่]\nร้าน: '+v('shop')+' · '+f.elements.type.value+'\nเจ้าของ: '+v('name')+' · '+v('tel')+'\nขอให้โทรกลับช่วยตั้งค่าระบบ';$('#oks').classList.add('show');const b=f.querySelector('.btn');b.textContent='ส่งแล้ว (ตัวอย่าง)';b.disabled=true};
+// faq
+$$('.qa button').forEach(b=>b.onclick=()=>{const o=b.parentElement.classList.toggle('open');b.setAttribute('aria-expanded',o)});
+// sample QR (decorative, not scannable to anything)
+(function(){const n=25,g=$('#qr');let h='<rect width="25" height="25" fill="#fff"/>';let seed=7;const rnd=()=>(seed=(seed*9301+49297)%233280)/233280;
+ const fin=(x,y)=>{h+='<rect x="'+x+'" y="'+y+'" width="7" height="7" fill="#06101E"/><rect x="'+(x+1)+'" y="'+(y+1)+'" width="5" height="5" fill="#fff"/><rect x="'+(x+2)+'" y="'+(y+2)+'" width="3" height="3" fill="#06101E"/>'};
+ const inF=(x,y)=>(x<8&&y<8)||(x>16&&y<8)||(x<8&&y>16);
+ for(let y=0;y<n;y++)for(let x=0;x<n;x++){if(inF(x,y))continue;if(rnd()<.47)h+='<rect x="'+x+'" y="'+y+'" width="1" height="1" fill="#06101E"/>'}
+ g.innerHTML=h;fin(0,0);fin(18,0);fin(0,18);g.innerHTML=h})();
+// reveal + bars
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');en.target.querySelectorAll('.bar i').forEach(i=>i.style.width=i.dataset.w+'%');io.unobserve(en.target)}}),{threshold:.1});$$('.rv').forEach(el=>io.observe(el));
+})();
+</script>
+</body>
+</html>

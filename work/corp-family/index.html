@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>ศรีเพชร กรุ๊ป · ร้านอาหาร ที่พัก และของฝากเมืองเพชร</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--m:#6A1E2A;--m2:#4E1520;--gold:#C9A05A;--gold2:#E2C48E;--cream:#F8F3EA;--ink:#24171A;--body:#5B4E50;--line:#E8DFD2;--ease:cubic-bezier(.22,.8,.24,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{font-family:Kanit,sans-serif;font-weight:300;color:var(--ink);background:#fff;font-size:16.5px;line-height:1.75;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+b,strong{font-weight:500}
+.wrap{max-width:1240px;margin:0 auto;padding:0 32px}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+.demo{position:relative;z-index:90;background:#1A0F11;color:#D9CCC4;font-size:13px;text-align:center;padding:6px 16px;height:32px;line-height:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.demo b{color:#fff}
+
+header{position:fixed;left:0;right:0;top:32px;z-index:60;color:#fff;transition:background .4s,top .3s,color .4s,box-shadow .4s}
+header.solid{top:0;background:rgba(255,255,255,.97);backdrop-filter:blur(10px);color:var(--ink);box-shadow:0 1px 0 var(--line)}
+.nav{display:flex;align-items:center;gap:30px;height:84px}
+.logo{display:flex;align-items:center;gap:12px;flex:none}
+.logo .em{width:44px;height:44px;border-radius:50%;border:1.5px solid currentColor;display:grid;place-items:center}
+.logo .em svg{width:26px;height:26px}
+.logo b{display:block;font-size:19px;font-weight:500;letter-spacing:.16em;line-height:1}
+.logo small{display:block;font-size:11px;letter-spacing:.08em;opacity:.8;margin-top:4px}
+nav.mn{display:flex;gap:28px;margin-left:auto;font-size:15.5px;font-weight:400}
+nav.mn a{position:relative;padding:6px 0;opacity:.92}
+nav.mn a::after{content:"";position:absolute;left:50%;right:50%;bottom:0;height:1.5px;background:var(--gold);transition:left .3s,right .3s}
+nav.mn a:hover::after{left:0;right:0}
+.tools{display:flex;align-items:center;gap:16px;font-size:14px}
+.tools .sep{width:1px;height:18px;background:currentColor;opacity:.3}
+.tools b{font-weight:500}
+.burger{display:none;width:44px;height:44px;border-radius:50%;border:1px solid currentColor;place-items:center}
+.burger svg{width:20px;height:20px}
+.drawer{position:fixed;inset:0;z-index:95;background:rgba(26,15,17,.6);opacity:0;pointer-events:none;transition:opacity .35s}
+.drawer.open{opacity:1;pointer-events:auto}
+.drawer aside{position:absolute;right:0;top:0;bottom:0;width:min(360px,86vw);background:var(--m2);color:#fff;padding:28px;display:flex;flex-direction:column;transform:translateX(100%);transition:transform .45s var(--ease)}
+.drawer.open aside{transform:none}
+.drawer aside a{font-size:20px;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.14)}
+.drawer .x{align-self:flex-end;font-size:30px;width:40px;height:40px;color:#fff}
+
+/* hero slider */
+.hero{position:relative;height:100svh;min-height:700px;color:#fff;overflow:hidden}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity 1.2s ease}
+.slide.on{opacity:1}
+.slide img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);transition:transform 7s ease-out}
+.slide.on img{transform:scale(1)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(30,10,14,.82) 0%,rgba(30,10,14,.45) 50%,rgba(30,10,14,.15)),linear-gradient(0deg,rgba(30,10,14,.75),transparent 45%);pointer-events:none}
+.hcap{position:absolute;z-index:3;left:0;right:0;top:30%}
+.hcap .k{display:inline-flex;align-items:center;gap:10px;font-size:14.5px;letter-spacing:.06em;color:var(--gold2);margin-bottom:14px}
+.hcap .k::before{content:"";width:30px;height:1px;background:currentColor}
+.hcap h1{font-size:clamp(46px,7vw,100px);line-height:.98;font-weight:500;letter-spacing:.01em;text-transform:uppercase;max-width:900px}
+.hcap h1 span{display:block;color:transparent;-webkit-text-stroke:1.5px #fff}
+.hcap p{font-size:19px;max-width:560px;margin-top:22px;color:#EFE4DD;font-weight:300}
+.hcap .t{transition:opacity .6s,transform .8s var(--ease)}
+.hcap.chg .t{opacity:0;transform:translateY(14px)}
+.hctl{position:absolute;z-index:3;right:32px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:12px;align-items:center}
+.hctl button{width:10px;height:10px;border-radius:50%;border:1.5px solid #fff;transition:background .3s,height .3s}
+.hctl button.on{background:#fff;height:30px;border-radius:99px}
+.tiles{position:absolute;z-index:3;left:0;right:0;bottom:0}
+.tiles .wrap{display:flex;justify-content:space-between;align-items:flex-end;gap:24px}
+.tl{display:flex;gap:2px}
+.tl a{width:170px;padding:20px 18px;background:rgba(255,255,255,.1);backdrop-filter:blur(10px);border-top:2px solid transparent;transition:background .3s,border-color .3s}
+.tl a:hover,.tl a.on{background:rgba(106,30,42,.78);border-color:var(--gold)}
+.tl svg{width:30px;height:30px;margin-bottom:10px;color:var(--gold2)}
+.tl b{display:block;font-size:16px;font-weight:500}
+.tl small{font-size:13px;color:#E3D6CF}
+.hmeta{padding-bottom:24px;text-align:right;font-size:13.5px;color:#E3D6CF;letter-spacing:.04em}
+.hmeta b{display:block;font-size:30px;color:#fff;font-weight:300;letter-spacing:0}
+
+/* sections */
+.sec{padding:110px 0;position:relative}
+.ey{font-size:15px;color:var(--gold);font-weight:400;margin-bottom:10px;letter-spacing:.02em}
+h2{font-size:clamp(30px,3.2vw,44px);line-height:1.25;font-weight:400;color:var(--m)}
+h2.up{text-transform:uppercase;letter-spacing:.01em;font-weight:500}
+.lead{color:var(--body);max-width:620px;margin-top:14px}
+
+/* business split */
+.biz{display:grid;grid-template-columns:1fr 1fr;min-height:640px}
+.biz .l{padding:90px 64px 70px max(32px,calc((100vw - 1240px)/2 + 32px));display:flex;flex-direction:column;position:relative;overflow:hidden}
+.biz .l::after{content:"";position:absolute;left:30px;right:30px;bottom:150px;height:230px;opacity:.07;background:repeating-linear-gradient(90deg,var(--m) 0 2px,transparent 2px 46px),repeating-linear-gradient(0deg,var(--m) 0 2px,transparent 2px 46px);mask-image:linear-gradient(180deg,transparent,#000 60%,transparent)}
+.blist{margin-top:auto;position:relative;z-index:1}
+.blist button{width:100%;display:flex;justify-content:space-between;align-items:center;text-align:left;padding:20px 0;border-bottom:1px solid var(--line);font-size:23px;font-weight:400;color:#8A7B7D;transition:color .3s,padding .3s}
+.blist button small{display:block;font-size:14px;color:#A09294;font-weight:300}
+.blist button svg{width:26px;height:26px;transition:transform .3s,color .3s}
+.blist button.on{color:var(--m);border-color:var(--m)}
+.blist button.on svg{color:var(--gold);transform:translateX(6px)}
+.blist button:hover{color:var(--m)}
+.biz .r{position:relative;overflow:hidden;min-height:520px}
+.biz .r img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s,transform 6s ease-out;transform:scale(1.06)}
+.biz .r img.on{opacity:1;transform:scale(1)}
+.glass{position:absolute;z-index:2;left:56px;top:50%;transform:translateY(-50%);width:min(380px,calc(100% - 60px));background:rgba(52,14,22,.58);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.3);color:#fff;padding:30px;border-radius:4px}
+.glass .ic{width:42px;height:42px;color:var(--gold2);margin-bottom:12px}
+.glass h3{font-size:26px;font-weight:500;line-height:1.3}
+.glass p{font-size:15px;color:#F2E9E3;margin:8px 0 16px}
+.glass ul{list-style:none;font-size:14.5px;display:grid;gap:6px;margin-bottom:20px}
+.glass li{display:flex;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,.22);padding-bottom:6px}
+.glass li span{color:var(--gold2)}
+.prog{display:flex;gap:6px;margin-bottom:18px}
+.prog i{flex:1;height:2px;background:rgba(255,255,255,.3);position:relative;overflow:hidden}
+.prog i.on::after{content:"";position:absolute;inset:0;background:#fff;animation:pg 6s linear forwards;transform-origin:left}
+.prog i.done{background:#fff}
+@keyframes pg{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.sbtn{display:inline-flex;align-items:center;gap:12px;font-size:14.5px;font-weight:400;border:1px solid currentColor;padding:7px 8px 7px 16px;transition:background .25s,color .25s}
+.sbtn i{width:24px;height:24px;background:#fff;color:var(--m);display:grid;place-items:center}
+.sbtn i svg{width:14px;height:14px}
+.sbtn:hover{background:#fff;color:var(--m)}
+.sbtn.dk{color:var(--m)}.sbtn.dk i{background:var(--m);color:#fff}.sbtn.dk:hover{background:var(--m);color:#fff}.sbtn.dk:hover i{background:#fff;color:var(--m)}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);background:var(--m)}
+.stats div{padding:40px 36px;color:#fff;border-right:1px solid rgba(255,255,255,.14);position:relative}
+.stats div:last-child{border:0}
+.stats small{font-size:14.5px;color:#E7D3CB}
+.stats b{display:block;font-size:52px;font-weight:300;line-height:1.1;color:var(--gold2);margin:6px 0 2px}
+.stats b em{font-style:normal;font-size:20px;color:#fff;margin-left:6px}
+.stats span{font-size:14px;color:#D8C2BA}
+.stats svg{position:absolute;right:24px;top:28px;width:18px;height:18px;color:rgba(255,255,255,.5)}
+
+/* brands */
+.brands{background:var(--cream)}
+.bh{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-bottom:44px}
+.bf{display:flex;gap:6px;flex-wrap:wrap}
+.bf button{padding:8px 18px;border:1px solid #DCCFBF;font-size:15px;transition:all .25s;background:#fff}
+.bf button.on{background:var(--m);border-color:var(--m);color:#fff}
+.bg{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.bc{background:#fff;display:flex;flex-direction:column;transition:box-shadow .35s,transform .35s var(--ease)}
+.bc:hover{box-shadow:0 22px 46px rgba(78,21,32,.12);transform:translateY(-5px)}
+.bc.hide{display:none}
+.bc .im{aspect-ratio:4/3;overflow:hidden;position:relative}
+.bc .im img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease)}
+.bc:hover .im img{transform:scale(1.06)}
+.bc .tag{position:absolute;left:14px;top:14px;background:rgba(36,23,26,.75);backdrop-filter:blur(4px);color:#fff;font-size:13px;padding:3px 10px}
+.bc .b{padding:24px 26px 26px;display:flex;flex-direction:column;flex:1}
+.wm{font-size:24px;font-weight:500;color:var(--m);line-height:1.25}
+.wm small{display:block;font-size:12.5px;letter-spacing:.2em;color:var(--gold);font-weight:400;margin-top:2px}
+.bc p{font-size:15px;color:var(--body);margin:12px 0 16px;flex:1}
+.bc .meta{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:14px;font-size:14px;color:var(--body)}
+.bc .meta b{color:var(--m)}
+.bc .meta a{color:var(--m);font-weight:400;display:inline-flex;align-items:center;gap:6px}
+.bc .meta svg{width:15px;height:15px}
+
+/* branches */
+.bfind{display:grid;grid-template-columns:330px 1fr;gap:40px;margin-top:44px;align-items:start}
+.fpanel{background:var(--cream);padding:28px;position:sticky;top:110px}
+.fpanel h4{font-size:15px;font-weight:500;margin-bottom:10px;color:var(--m)}
+.fpanel .grp{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:22px}
+.fpanel .grp button{border:1px solid #DCCFBF;background:#fff;padding:6px 14px;font-size:14.5px;transition:all .2s}
+.fpanel .grp button.on{background:var(--m);color:#fff;border-color:var(--m)}
+.fpanel select{width:100%;border:1px solid #DCCFBF;padding:10px 12px;background:#fff;font-size:15px}
+.fpanel .cnt{margin-top:22px;font-size:14.5px;color:var(--body)}
+.fpanel .cnt b{font-size:30px;color:var(--m);font-weight:400;margin-right:6px}
+.blst{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.br{border:1px solid var(--line);padding:20px 22px;display:grid;grid-template-columns:auto 1fr;gap:14px;animation:fd .45s var(--ease) both;background:#fff}
+.br .dot{width:12px;height:12px;border-radius:50%;margin-top:9px}
+.br b{display:block;font-size:17.5px;color:var(--ink);line-height:1.4}
+.br .bn{font-size:13.5px;color:var(--gold);font-weight:400}
+.br p{font-size:14.5px;color:var(--body);line-height:1.6;margin-top:6px}
+.br .ac{display:flex;gap:16px;margin-top:10px;font-size:14px}
+.br .ac a{color:var(--m);display:inline-flex;align-items:center;gap:5px;font-weight:400}
+.br .ac svg{width:15px;height:15px}
+.br .open{display:inline-block;font-size:12.5px;padding:1px 8px;margin-left:6px;vertical-align:2px}
+.open.y{background:#E7F5EC;color:#1E6B3B}.open.n{background:#F4E9E4;color:#8A4B3C}
+@keyframes fd{from{opacity:0;transform:translateY(10px)}}
+
+/* timeline */
+.heritage{background:var(--m2);color:#fff;overflow:hidden}
+.heritage h2{color:#fff}
+.heritage .lead{color:#D9C6BF}
+.tlw{position:relative;margin-top:60px}
+.tline{display:flex;gap:0;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:10px}
+.tline::-webkit-scrollbar{display:none}
+.ti{flex:0 0 300px;scroll-snap-align:start;padding:0 30px 0 0;position:relative}
+.ti::before{content:"";position:absolute;left:0;right:0;top:44px;height:1px;background:rgba(255,255,255,.22)}
+.ti .yr{font-size:34px;font-weight:300;color:var(--gold2);line-height:1}
+.ti .yr small{font-size:13px;color:#BFA9A2;margin-left:6px}
+.ti i{display:block;width:13px;height:13px;border-radius:50%;background:var(--m2);border:2px solid var(--gold2);margin:16px 0 18px;position:relative}
+.ti h4{font-size:18px;font-weight:500;line-height:1.4}
+.ti p{font-size:14.5px;color:#D3BFB8;margin-top:6px}
+.tnav{display:flex;gap:10px;margin-top:30px}
+.tnav button{width:46px;height:46px;border:1px solid rgba(255,255,255,.3);display:grid;place-items:center;color:#fff;transition:background .2s}
+.tnav button:hover{background:rgba(255,255,255,.12)}
+.tnav svg{width:18px;height:18px}
+
+/* community */
+.comm{position:relative;color:#fff;padding:120px 0 60px;overflow:hidden}
+.comm>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.comm::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(30,10,14,.72),rgba(30,10,14,.25) 70%),linear-gradient(180deg,rgba(30,10,14,.55),rgba(30,10,14,.2) 45%,rgba(30,10,14,.85))}
+.comm .wrap{position:relative;z-index:2}
+.comm h2{color:#fff;max-width:620px}
+.comm .lead{color:#F0E4DE}
+.cst{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:150px}
+.cst div{background:rgba(255,255,255,.14);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.22);padding:22px 24px}
+.cst small{font-size:14.5px;color:#F3E8E2}
+.cst b{display:block;font-size:30px;font-weight:400;color:var(--gold2);line-height:1.2;margin-top:4px}
+
+/* news */
+.ng{display:grid;grid-template-columns:1.25fr 1fr;gap:40px}
+.nf{position:relative;overflow:hidden;min-height:440px;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:30px}
+.nf img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}
+.nf:hover img{transform:scale(1.04)}
+.nf::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,transparent 40%,rgba(30,10,14,.88))}
+.nf>*:not(img){position:relative;z-index:2}
+.nf time,.nl time{font-size:14px;color:var(--gold2)}
+.nf h3{font-size:25px;font-weight:400;line-height:1.4;margin-top:4px;max-width:520px}
+.nl{display:flex;flex-direction:column}
+.nl a{padding:20px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center}
+.nl a:first-child{padding-top:0}
+.nl time{color:var(--gold)}
+.nl h4{font-size:18px;font-weight:400;line-height:1.45;color:var(--ink)}
+.nl .pl{width:34px;height:34px;border:1px solid var(--line);display:grid;place-items:center;color:var(--m);transition:background .2s,color .2s}
+.nl a:hover .pl{background:var(--m);color:#fff}
+.nl svg{width:16px;height:16px}
+
+/* split */
+.split{display:grid;grid-template-columns:1fr 1fr}
+.sp{position:relative;min-height:430px;overflow:hidden;color:#fff;padding:70px 56px;display:flex;flex-direction:column;justify-content:flex-start}
+.sp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.sp:hover img{transform:scale(1.04)}
+.sp::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(30,10,14,.75),rgba(30,10,14,.2))}
+.sp>*:not(img){position:relative;z-index:2}
+.sp small{font-size:15px;color:#EBDCD4}
+.sp h3{font-size:34px;font-weight:400;line-height:1.3;margin:6px 0 22px}
+.sp .sbtn{align-self:flex-start}
+
+/* contact */
+.ctg{display:grid;grid-template-columns:.9fr 1.1fr;gap:60px;align-items:start}
+.hq{margin-top:28px;display:grid;gap:14px}
+.hq div{display:grid;grid-template-columns:28px 1fr;gap:12px;font-size:15.5px;color:var(--body)}
+.hq svg{width:22px;height:22px;color:var(--gold);margin-top:3px}
+.hq b{display:block;color:var(--ink)}
+form{background:var(--cream);padding:36px;display:grid;gap:16px}
+form h3{font-size:24px;font-weight:400;color:var(--m)}
+form label,.fl{font-size:14px;font-weight:400;color:#4A3D3F;display:grid;gap:6px}
+form input,form select,form textarea{font-size:16px;border:1px solid #DCCFBF;padding:11px 14px;background:#fff;font-weight:300;border-radius:0}
+form input:focus,form select:focus,form textarea:focus{outline:none;border-color:var(--m)}
+form textarea{min-height:90px;resize:vertical}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg label{display:block}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg span{display:inline-block;border:1px solid #DCCFBF;background:#fff;padding:7px 14px;font-size:14.5px;cursor:pointer;transition:all .2s}
+.seg input:checked+span{background:var(--m);border-color:var(--m);color:#fff}
+.seg input:focus-visible+span{outline:2px solid var(--gold);outline-offset:2px}
+.sub{display:flex;justify-content:center;align-items:center;gap:10px;background:var(--m);color:#fff;padding:14px;font-size:16px;font-weight:400;transition:background .25s}
+.sub:hover{background:var(--m2)}
+.ok{display:none;background:#F0FAF4;border:1px solid #BFE6CB;padding:16px 18px;font-size:14.5px}
+.ok.show{display:block;animation:fd .5s var(--ease)}
+.ok .lm{margin-top:10px;background:#fff;padding:12px 14px;border-left:4px solid #06C755;font-size:14px;white-space:pre-line;line-height:1.65}
+
+footer{background:#1E0E12;color:#B9A6A2;padding:70px 0 28px;font-size:14.5px}
+footer .g{display:grid;grid-template-columns:1.3fr repeat(3,1fr);gap:36px}
+footer .logo{color:#fff}
+footer h5{color:#fff;font-size:16px;font-weight:400;margin-bottom:12px}
+footer li{list-style:none;padding:3px 0}
+footer a:hover{color:#fff}
+footer .cp{border-top:1px solid rgba(255,255,255,.1);margin-top:48px;padding-top:20px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;color:#8A7672}
+
+.rv{opacity:0;transform:translateY(30px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+
+@media (max-width:1120px){
+  nav.mn,.tools{display:none}.burger{display:grid;margin-left:auto}
+  .bg{grid-template-columns:1fr 1fr}
+  .stats{grid-template-columns:1fr 1fr}.stats div:nth-child(2){border-right:0}.stats div:nth-child(-n+2){border-bottom:1px solid rgba(255,255,255,.14)}
+}
+@media (max-width:900px){
+  .biz,.ng,.split,.ctg,.bfind{grid-template-columns:1fr}
+  .biz .l{padding:80px 32px 40px}
+  .biz .r{min-height:560px}
+  .glass{left:24px;right:24px;width:auto}
+  .fpanel{position:static}
+  .cst{grid-template-columns:1fr;margin-top:80px}
+  .hmeta{display:none}
+  footer .g{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+  html{scroll-padding-top:70px}
+  .hctl{display:none}
+  .wrap{padding:0 20px}
+  .nav{height:70px}
+  .logo .em{width:38px;height:38px}.logo b{font-size:16px}.logo small{font-size:10px}
+  .hero{min-height:740px}
+  .hcap{top:20%}
+  .hcap p{font-size:16.5px}
+  .hctl{right:14px;top:36%}
+  .tl{width:100%}.tl a{flex:1;width:auto;padding:14px 10px}.tl small{display:none}.tl b{font-size:14px}
+  .tl svg{width:24px;height:24px;margin-bottom:6px}
+  .tiles .wrap{padding:0}
+  .sec{padding:78px 0}
+  .biz .l{padding:70px 20px 30px}
+  .blist button{font-size:19px;padding:16px 0}
+  .biz .r{min-height:600px}
+  .glass{padding:22px}
+  .stats div{padding:26px 20px}.stats b{font-size:36px}.stats b em{font-size:15px}.stats svg{display:none}
+  .bg,.blst{grid-template-columns:1fr}
+  .ti{flex-basis:250px}
+  .comm{padding:84px 0 40px}
+  .nf{min-height:360px;padding:22px}.nf h3{font-size:21px}
+  .sp{padding:50px 24px;min-height:340px}.sp h3{font-size:27px}
+  form{padding:24px 18px}
+  .two{grid-template-columns:1fr}
+  footer .g{grid-template-columns:1fr}
+  .demo{font-size:12px}
+}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.slide img{transition:none;transform:none}}
+</style>
+</head>
+<body>
+<div class="demo">เว็บไซต์ตัวอย่างโดย <b>ทีม SBL</b> · ข้อมูลสมมติ</div>
+
+<header id="hd">
+  <div class="wrap nav">
+    <a class="logo" href="#top" aria-label="ศรีเพชร กรุ๊ป หน้าแรก">
+      <span class="em"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M16 4 26 13 16 28 6 13Z"/><path d="M6 13h20M11 13l5 15 5-15M11 13l5-9 5 9"/></svg></span>
+      <span><b>SRI PHET</b><small>GROUP · ศรีเพชร กรุ๊ป</small></span>
+    </a>
+    <nav class="mn" aria-label="เมนูหลัก"><a href="#about">เกี่ยวกับกลุ่ม</a><a href="#business">ธุรกิจของเรา</a><a href="#brands">แบรนด์</a><a href="#branches">สาขา</a><a href="#news">ข่าวสาร</a><a href="#contact">ติดต่อ</a></nav>
+    <div class="tools"><span><b>TH</b> / EN</span><span class="sep"></span><a href="#careers">ร่วมงานกับเรา</a></div>
+    <button class="burger" id="mb" aria-label="เปิดเมนู"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 8h16M4 16h16"/></svg></button>
+  </div>
+</header>
+<div class="drawer" id="dr" aria-hidden="true"><aside><button class="x" id="dx" aria-label="ปิดเมนู">×</button><a href="#about">เกี่ยวกับกลุ่ม</a><a href="#business">ธุรกิจของเรา</a><a href="#brands">แบรนด์ในเครือ</a><a href="#branches">ค้นหาสาขา</a><a href="#heritage">เส้นทาง 48 ปี</a><a href="#news">ข่าวสาร</a><a href="#careers">ร่วมงานกับเรา</a><a href="#contact">ติดต่อ</a></aside></div>
+
+<main id="top">
+  <section class="hero" id="hero">
+    <div class="slide on"><!-- pexels 37279442 --><img src="img/hero-1.jpg" alt="สำรับอาหารไทยหลายจานบนโต๊ะไม้"></div>
+    <div class="slide"><!-- pexels 30588145 --><img src="img/hero-2.jpg" alt="ที่พักริมทะเลพร้อมสระว่ายน้ำ"></div>
+    <div class="slide"><!-- pexels 34508169 --><img src="img/hero-3.jpg" alt="ขนมผิงและขนมไทยในชามลายคราม"></div>
+    <div class="hcap" id="hcap">
+      <div class="wrap">
+        <p class="k t" id="hk">กลุ่มธุรกิจครอบครัวจากเพชรบุรี ตั้งแต่ปี 2521</p>
+        <h1 class="t" id="ht">Three Generations<span>of Hospitality</span></h1>
+        <p class="t" id="hp">จากเตาขนมหม้อแกงของคุณยาย สู่ร้านอาหาร ที่พัก และร้านของฝาก 14 สาขา ในเพชรบุรี ชะอำ หัวหิน และกรุงเทพฯ</p>
+      </div>
+    </div>
+    <div class="hctl" id="hctl"><button class="on" aria-label="สไลด์ 1"></button><button aria-label="สไลด์ 2"></button><button aria-label="สไลด์ 3"></button></div>
+    <div class="tiles">
+      <div class="wrap">
+        <div class="tl" id="tl">
+          <a href="#business" data-s="0" class="on"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M6 17h20a10 10 0 0 1-20 0Z"/><path d="M4 27h24M11 12c-1-2 1-3 0-5M16 12c-1-2 1-3 0-5M21 12c-1-2 1-3 0-5"/></svg><b>ร้านอาหาร</b><small>2 แบรนด์ · 6 สาขา</small></a>
+          <a href="#business" data-s="1"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15 16 5l12 10"/><path d="M7 13v14h18V13"/><path d="M13 27v-7h6v7"/></svg><b>ที่พัก</b><small>2 แห่ง · 44 ห้อง</small></a>
+          <a href="#business" data-s="2"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11h22v16H5z"/><path d="M3 11h26M12 11c-3-6 4-7 4 0 0-7 7-6 4 0M16 11v16"/></svg><b>ของฝาก</b><small>1 แบรนด์ · 6 สาขา</small></a>
+        </div>
+        <div class="hmeta"><b>14</b>สาขา ใน 5 จังหวัด</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="biz" id="business">
+    <div class="l" id="about">
+      <p class="ey rv">ธุรกิจของเรา</p>
+      <h2 class="rv">ครอบครัวเดียว<br>สามธุรกิจ ดูแลด้วยมาตรฐานเดียวกัน</h2>
+      <p class="lead rv">ศรีเพชร กรุ๊ป บริหารโดยครอบครัวศรีเพชรรุ่นที่ 2 และ 3 ทุกแบรนด์ใช้วัตถุดิบจากชุมชนในเพชรบุรี ครัวกลางเดียวกัน และทีมงานที่โตมาด้วยกัน พนักงานกว่า 40% อยู่กับเรามากกว่า 10 ปี</p>
+      <div class="blist" id="blist">
+        <button class="on" data-b="0"><span>ธุรกิจร้านอาหาร<small>ครัวศรีเพชร · ศรีเพชร คาเฟ่</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12h16M14 6l6 6-6 6"/></svg></button>
+        <button data-b="1"><span>ธุรกิจที่พัก<small>บ้านริมเล ชะอำ · เรือนไม้ศรีเพชร</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12h16M14 6l6 6-6 6"/></svg></button>
+        <button data-b="2"><span>ธุรกิจของฝาก<small>ขนมบ้านศรีเพชร</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12h16M14 6l6 6-6 6"/></svg></button>
+      </div>
+    </div>
+    <div class="r" id="bizr">
+      <!-- pexels 33454120 --><img class="on" src="img/biz-food.jpg" alt="ห้องอาหารไทยตกแต่งไม้" loading="lazy">
+      <!-- pexels 41389822 --><img src="img/biz-stay.jpg" alt="ห้องพักบรรยากาศอบอุ่นริมทะเล" loading="lazy">
+      <!-- pexels 38859908 --><img src="img/biz-sweet.jpg" alt="ขนมไทยในร้านของฝาก" loading="lazy">
+      <div class="glass" id="glass"></div>
+    </div>
+  </section>
+
+  <section class="stats" aria-label="ตัวเลขของกลุ่ม">
+    <div class="rv"><small>ก่อตั้ง</small><b data-n="2521">0</b><span>จากร้านขนมห้องแถวในตัวเมืองเพชรบุรี</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 17 17 7M9 7h8v8"/></svg></div>
+    <div class="rv d1"><small>สาขาทั้งหมด</small><b data-n="14">0<em>สาขา</em></b><span>ร้านอาหาร 6 · ที่พัก 2 · ของฝาก 6</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 17 17 7M9 7h8v8"/></svg></div>
+    <div class="rv d2"><small>พนักงาน</small><b data-n="620">0<em>คน</em></b><span>80% เป็นคนในพื้นที่เพชรบุรีและประจวบฯ</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 17 17 7M9 7h8v8"/></svg></div>
+    <div class="rv d3"><small>ลูกค้าต่อปี</small><b data-n="1.2" data-dec="1">0<em>ล้านคน</em></b><span>ข้อมูลปีบัญชี 2569</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 17 17 7M9 7h8v8"/></svg></div>
+  </section>
+
+  <section class="sec brands" id="brands">
+    <div class="wrap">
+      <div class="bh">
+        <div><p class="ey rv">แบรนด์ในเครือ</p><h2 class="rv">5 แบรนด์ ในครอบครัวศรีเพชร</h2></div>
+        <div class="bf rv" id="bf"><button class="on" data-f="all">ทั้งหมด</button><button data-f="food">ร้านอาหาร</button><button data-f="stay">ที่พัก</button><button data-f="sweet">ของฝาก</button></div>
+      </div>
+      <div class="bg">
+        <article class="bc rv" data-f="food"><div class="im"><!-- pexels 37279469 --><img src="img/b-krua.jpg" alt="อาหารไทยพื้นบ้านจัดเสิร์ฟ" loading="lazy"><span class="tag">ร้านอาหาร · ตั้งแต่ 2538</span></div><div class="b"><span class="wm">ครัวศรีเพชร<small>KRUA SRI PHET</small></span><p>อาหารเพชรบุรีตำรับบ้าน แกงหัวตาล ข้าวแช่ ยำทุเรียนเทศ ใช้น้ำตาลโตนดจากสวนของชุมชน รองรับงานเลี้ยงสูงสุด 220 ที่</p><div class="meta"><span><b>4 สาขา</b> · 11:00–21:30</span><a href="#branches" data-go="ครัวศรีเพชร">ดูสาขา <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div></article>
+        <article class="bc rv d1" data-f="food"><div class="im"><!-- pexels 37996941 --><img src="img/b-cafe.jpg" alt="กาแฟและขนมในคาเฟ่" loading="lazy"><span class="tag">คาเฟ่ · ตั้งแต่ 2563</span></div><div class="b"><span class="wm">ศรีเพชร คาเฟ่<small>SRI PHET CAFÉ</small></span><p>กาแฟและขนมไทยร่วมสมัย ลาเต้น้ำตาลโตนด และเค้กขนมหม้อแกง จุดแวะพักบนถนนเพชรเกษมและในโรงแรมของกลุ่ม</p><div class="meta"><span><b>2 สาขา</b> · 07:30–18:00</span><a href="#branches" data-go="ศรีเพชร คาเฟ่">ดูสาขา <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div></article>
+        <article class="bc rv d2" data-f="sweet"><div class="im"><!-- pexels 32278418 --><img src="img/b-khanom.jpg" alt="ข้าวเหนียวมะม่วงจัดจาน" loading="lazy"><span class="tag">ของฝาก · ตั้งแต่ 2521</span></div><div class="b"><span class="wm">ขนมบ้านศรีเพชร<small>BAAN SRI PHET SWEETS</small></span><p>ขนมหม้อแกง ทองหยิบ ฝอยทอง สูตรคุณยายบุญเรือน ทำสดวันต่อวัน ส่งทั่วประเทศแบบแช่เย็น และรับทำของขวัญองค์กร</p><div class="meta"><span><b>6 สาขา</b> · 08:00–19:00</span><a href="#branches" data-go="ขนมบ้านศรีเพชร">ดูสาขา <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div></article>
+        <article class="bc rv" data-f="stay"><div class="im"><!-- pexels 27379639 --><img src="img/b-sea.jpg" alt="ที่พักบรรยากาศริมทะเล" loading="lazy"><span class="tag">ที่พัก · ตั้งแต่ 2552</span></div><div class="b"><span class="wm">บ้านริมเล ชะอำ<small>BAAN RIM LAY CHA-AM</small></span><p>บูทีครีสอร์ต 32 ห้อง ติดหาดชะอำ ห้องพักเริ่ม 2,900 บาทต่อคืน รวมอาหารเช้าจากครัวศรีเพชร รับงานสัมมนาไม่เกิน 80 คน</p><div class="meta"><span><b>32 ห้อง</b> · เช็คอิน 14:00</span><a href="#contact" data-topic="จองห้องพัก / งานกลุ่ม">สอบถามห้องพัก <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div></article>
+        <article class="bc rv d1" data-f="stay"><div class="im"><!-- pexels 2416472 --><img src="img/b-ruen.jpg" alt="เรือนไม้ไทยท่ามกลางสวน" loading="lazy"><span class="tag">โฮมสเตย์ · ตั้งแต่ 2560</span></div><div class="b"><span class="wm">เรือนไม้ศรีเพชร<small>RUEN MAI SRI PHET</small></span><p>บ้านไม้เก่าอายุกว่า 80 ปีของครอบครัวที่บูรณะเป็นที่พัก 12 ห้อง เดินถึงย่านเมืองเก่าเพชรบุรีได้ใน 10 นาที</p><div class="meta"><span><b>12 ห้อง</b> · เริ่ม 1,800/คืน</span><a href="#contact" data-topic="จองห้องพัก / งานกลุ่ม">สอบถามห้องพัก <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div></article>
+        <article class="bc rv d2" data-f="sweet"><div class="im"><!-- pexels 1666070 --><img src="img/b-gift.jpg" alt="กล่องของขวัญผูกริบบิ้น" loading="lazy"><span class="tag">B2B · ของขวัญองค์กร</span></div><div class="b"><span class="wm">ศรีเพชร ของขวัญองค์กร<small>CORPORATE GIFTS</small></span><p>กล่องของขวัญขนมไทยพิมพ์โลโก้บริษัท สั่งขั้นต่ำ 50 กล่อง เริ่ม 290 บาท ส่งพร้อมกันหลายที่อยู่ได้ เทศกาลปีใหม่ 2570 รับออเดอร์ถึง 20 ม.ค.</p><div class="meta"><span><b>ขั้นต่ำ 50 กล่อง</b></span><a href="#contact" data-topic="ของขวัญองค์กร">ขอใบเสนอราคา <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="branches">
+    <div class="wrap">
+      <p class="ey rv">ค้นหาสาขา</p>
+      <h2 class="rv">14 สาขา ใน 5 จังหวัด</h2>
+      <div class="bfind">
+        <aside class="fpanel rv">
+          <h4>ประเภทธุรกิจ</h4>
+          <div class="grp" id="ftype"><button class="on" data-t="all">ทั้งหมด</button><button data-t="food">ร้านอาหาร</button><button data-t="stay">ที่พัก</button><button data-t="sweet">ของฝาก</button></div>
+          <h4>จังหวัด</h4>
+          <select id="fprov" aria-label="เลือกจังหวัด"><option value="all">ทุกจังหวัด</option><option>เพชรบุรี</option><option>ประจวบคีรีขันธ์</option><option>กรุงเทพฯ</option><option>นครปฐม</option></select>
+          <h4 style="margin-top:22px">แบรนด์</h4>
+          <select id="fbrand" aria-label="เลือกแบรนด์"><option value="all">ทุกแบรนด์</option><option>ครัวศรีเพชร</option><option>ศรีเพชร คาเฟ่</option><option>ขนมบ้านศรีเพชร</option><option>บ้านริมเล ชะอำ</option><option>เรือนไม้ศรีเพชร</option></select>
+          <p class="cnt" id="cnt"><b>14</b>สาขาที่ตรงเงื่อนไข</p>
+        </aside>
+        <div class="blst" id="blst"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec heritage" id="heritage">
+    <div class="wrap">
+      <p class="ey rv">เส้นทาง 48 ปี</p>
+      <h2 class="rv">จากเตาขนมหนึ่งเตา สู่กลุ่มธุรกิจของครอบครัว</h2>
+      <p class="lead rv">สามรุ่นที่ยังทำงานด้วยกันทุกวัน คุณยายยังชิมขนมหม้อแกงทุกถาดแรกของวัน</p>
+      <div class="tlw rv">
+        <div class="tline" id="tline">
+          <div class="ti"><span class="yr">2521</span><i></i><h4>ร้านขนมห้องแถวแห่งแรก</h4><p>คุณยายบุญเรือนเปิดร้านขนมหม้อแกงหน้าบ้านในตัวเมืองเพชรบุรี วันละ 40 ถาด</p></div>
+          <div class="ti"><span class="yr">2538</span><i></i><h4>ครัวศรีเพชรสาขาแรก</h4><p>รุ่นที่ 2 เปิดร้านอาหารพื้นบ้านเมืองเพชร 60 ที่นั่ง ใช้น้ำตาลโตนดจากสวนญาติ</p></div>
+          <div class="ti"><span class="yr">2552</span><i></i><h4>เข้าสู่ธุรกิจที่พัก</h4><p>เปิดบ้านริมเล ชะอำ 18 ห้อง ต่อมาขยายเป็น 32 ห้องในปี 2561</p></div>
+          <div class="ti"><span class="yr">2560</span><i></i><h4>บูรณะบ้านไม้ของครอบครัว</h4><p>เรือนไม้อายุ 80 ปี กลายเป็นโฮมสเตย์ 12 ห้อง และพิพิธภัณฑ์ขนมเล็ก ๆ</p></div>
+          <div class="ti"><span class="yr">2563</span><i></i><h4>ครัวกลางและขายออนไลน์</h4><p>ตั้งครัวกลางมาตรฐาน อย. ส่งขนมแช่เย็นทั่วประเทศ และเปิดศรีเพชร คาเฟ่</p></div>
+          <div class="ti"><span class="yr">2570</span><i></i><h4>รุ่นที่ 3 และสาขาที่ 15</h4><p>เตรียมเปิดครัวศรีเพชร สาขาบางนา ไตรมาส 3 ปี 2570 พร้อมระบบสมาชิกร่วมทุกแบรนด์</p></div>
+        </div>
+        <div class="tnav"><button id="tp" aria-label="ย้อนกลับ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m15 6-6 6 6 6"/></svg></button><button id="tn" aria-label="ถัดไป"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m9 6 6 6-6 6"/></svg></button></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="comm" id="community">
+    <!-- pexels 29350588 --><img src="img/comm.jpg" alt="ต้นตาลโตนดในทุ่งนา" loading="lazy">
+    <div class="wrap">
+      <p class="ey rv" style="color:var(--gold2)">ชุมชนและความยั่งยืน</p>
+      <h2 class="rv">GROW WITH<br>OUR COMMUNITY</h2>
+      <p class="lead rv">เราซื้อวัตถุดิบตรงจากเกษตรกรเพชรบุรีในราคาประกัน เพื่อให้ตาลโตนดและอาชีพทำน้ำตาลยังอยู่กับเมืองเพชรต่อไป</p>
+      <div class="cst">
+        <div class="rv"><small>เกษตรกรผู้ส่งน้ำตาลโตนด</small><b>86 ครัวเรือน</b></div>
+        <div class="rv d1"><small>วัตถุดิบจากในจังหวัด</small><b>72% ของต้นทุนอาหาร</b></div>
+        <div class="rv d2"><small>ทุนการศึกษาบุตรพนักงาน ปี 2569</small><b>54 ทุน</b></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="news">
+    <div class="wrap">
+      <div class="bh"><div><p class="ey rv">ข่าวสารและกิจกรรม</p><h2 class="rv">อัปเดตล่าสุด</h2></div><a class="sbtn dk rv" href="#news">ข่าวทั้งหมด <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a></div>
+      <div class="ng">
+        <a class="nf rv" href="#news"><!-- pexels 6984066 --><img src="img/news-1.jpg" alt="เกษตรกรหาบกระบอกน้ำตาลโตนดในสวน" loading="lazy"><time>10 ม.ค. 2570</time><h3>ครัวศรีเพชร เปิดเมนูประจำฤดูหนาว "แกงหัวตาลกุ้งแม่น้ำ" ทุกสาขา ถึง 28 ก.พ. 2570</h3></a>
+        <div class="nl rv d1">
+          <a href="#news"><div><time>5 ม.ค. 2570</time><h4>ขนมบ้านศรีเพชร รับออเดอร์กล่องของขวัญตรุษจีน 2570 ถึง 20 ม.ค.</h4></div><span class="pl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+          <a href="#news"><div><time>22 ธ.ค. 2569</time><h4>บ้านริมเล ชะอำ ได้รับคะแนนรีวิวเฉลี่ย 9.1 จากผู้เข้าพักตลอดปี 2569</h4></div><span class="pl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+          <a href="#news"><div><time>14 ธ.ค. 2569</time><h4>มอบทุนการศึกษาบุตรพนักงาน 54 ทุน ที่เรือนไม้ศรีเพชร</h4></div><span class="pl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+          <a href="#careers"><div><time>1 ธ.ค. 2569</time><h4>รับสมัครพนักงาน 42 อัตรา สำหรับสาขาบางนาที่จะเปิดปี 2570</h4></div><span class="pl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="split" id="careers">
+    <a class="sp" href="#contact" data-topic="ของขวัญองค์กร"><!-- pexels 1303087 --><img src="img/sp-b2b.jpg" alt="กล่องของขวัญวางเรียงบนโต๊ะ" loading="lazy"><small>สำหรับองค์กรและพันธมิตร</small><h3>ของขวัญองค์กร จัดเลี้ยง<br>และงานสัมมนา</h3><span class="sbtn">ติดต่อฝ่ายขายองค์กร <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></span></a>
+    <a class="sp" href="#contact" data-topic="สมัครงาน"><!-- pexels 27135625 --><img src="img/sp-career.jpg" alt="พนักงานครัวกำลังเตรียมอาหาร" loading="lazy"><small>ร่วมงานกับเรา</small><h3>เติบโตไปกับครอบครัวศรีเพชร<br>เปิดรับ 42 อัตรา</h3><span class="sbtn">ดูตำแหน่งงาน <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></span></a>
+  </section>
+
+  <section class="sec" id="contact">
+    <div class="wrap ctg">
+      <div class="rv">
+        <p class="ey">ติดต่อเรา</p>
+        <h2>สำนักงานใหญ่ ศรีเพชร กรุ๊ป</h2>
+        <p class="lead">ติดต่อเรื่องจัดเลี้ยง ห้องพักกลุ่ม ของขวัญองค์กร หรือสมัครงาน ทีมที่ดูแลแต่ละเรื่องจะติดต่อกลับภายใน 1 วันทำการ</p>
+        <div class="hq">
+          <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span><b>สำนักงานใหญ่และครัวกลาง</b>อ.เมือง จ.เพชรบุรี</span></div>
+          <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span><b>โทรศัพท์</b>08x-xxx-xxxx (จันทร์–เสาร์ 08:30–17:30)</span></div>
+          <div><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5s5.9-3.5 8-6c1.4-1.6 2-3.2 2-4.8C22 6.6 17.5 3 12 3z"/></svg><span><b>LINE Official</b>@sriphetgroup</span></div>
+        </div>
+      </div>
+      <form id="cf" class="rv d1">
+        <h3>ส่งเรื่องถึงทีมที่ดูแล</h3>
+        <div class="fl">เรื่องที่ติดต่อ<div class="seg" id="topics">
+          <label><input type="radio" name="topic" value="จัดเลี้ยง / จองโต๊ะหมู่คณะ" checked><span>จัดเลี้ยง / หมู่คณะ</span></label>
+          <label><input type="radio" name="topic" value="จองห้องพัก / งานกลุ่ม"><span>ห้องพัก / สัมมนา</span></label>
+          <label><input type="radio" name="topic" value="ของขวัญองค์กร"><span>ของขวัญองค์กร</span></label>
+          <label><input type="radio" name="topic" value="สมัครงาน"><span>สมัครงาน</span></label>
+          <label><input type="radio" name="topic" value="ติชมบริการ"><span>ติชมบริการ</span></label>
+        </div></div>
+        <label>สาขาหรือแบรนด์<select name="br" id="cbr"></select></label>
+        <div class="two"><label>ชื่อผู้ติดต่อ<input name="n" required value="คุณแพรวา"></label><label>เบอร์โทร<input name="tel" required value="08x-xxx-xxxx"></label></div>
+        <div class="two"><label>วันที่ต้องการ<input type="date" name="d" required></label><label>จำนวน (คน / กล่อง)<input type="number" name="q" min="1" value="60"></label></div>
+        <label>รายละเอียด<textarea name="note">งานเลี้ยงปีใหม่บริษัท 60 ท่าน อยากได้ห้องแยก และเมนูอาหารเพชรบุรี</textarea></label>
+        <button class="sub" type="submit">ส่งข้อความ <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        <div class="ok" id="ok" role="status"><b>ส่งแล้ว (ตัวอย่าง)</b><br>ทีมที่ดูแลได้รับข้อความนี้ทาง LINE:<div class="lm" id="lm"></div></div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="g">
+      <div><a class="logo" href="#top"><span class="em"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M16 4 26 13 16 28 6 13Z"/><path d="M6 13h20M11 13l5 15 5-15M11 13l5-9 5 9"/></svg></span><span><b>SRI PHET</b><small>GROUP · ศรีเพชร กรุ๊ป</small></span></a><p style="margin-top:16px;max-width:300px">บริษัท ศรีเพชร กรุ๊ป จำกัด (ชื่อสมมติ) กลุ่มธุรกิจครอบครัว ร้านอาหาร ที่พัก และของฝาก จังหวัดเพชรบุรี</p></div>
+      <div><h5>แบรนด์ในเครือ</h5><ul><li>ครัวศรีเพชร</li><li>ศรีเพชร คาเฟ่</li><li>ขนมบ้านศรีเพชร</li><li>บ้านริมเล ชะอำ</li><li>เรือนไม้ศรีเพชร</li></ul></div>
+      <div><h5>เกี่ยวกับกลุ่ม</h5><ul><li><a href="#business">ธุรกิจของเรา</a></li><li><a href="#heritage">เส้นทาง 48 ปี</a></li><li><a href="#community">ชุมชนและความยั่งยืน</a></li><li><a href="#news">ข่าวสาร</a></li></ul></div>
+      <div><h5>ติดต่อ</h5><ul><li><a href="#branches">ค้นหาสาขา</a></li><li><a href="#careers">ร่วมงานกับเรา</a></li><li>08x-xxx-xxxx</li><li>LINE @sriphetgroup</li></ul></div>
+    </div>
+    <div class="cp"><span>© 2570 Sri Phet Group (ชื่อสมมติ)</span><span>เว็บไซต์ตัวอย่างโดยทีม SBL</span></div>
+  </div>
+</footer>
+
+<script>
+const hd=document.getElementById('hd');const onS=()=>hd.classList.toggle('solid',scrollY>60);addEventListener('scroll',onS,{passive:true});onS();
+const dr=document.getElementById('dr');const tog=o=>{dr.classList.toggle('open',o);dr.setAttribute('aria-hidden',!o)};
+document.getElementById('mb').onclick=()=>tog(true);document.getElementById('dx').onclick=()=>tog(false);
+dr.onclick=e=>{if(e.target===dr||e.target.tagName==='A')tog(false)};
+
+/* hero slider */
+const H=[
+ {k:'กลุ่มธุรกิจครอบครัวจากเพชรบุรี ตั้งแต่ปี 2521',t:'Three Generations<span>of Hospitality</span>',p:'จากเตาขนมหม้อแกงของคุณยาย สู่ร้านอาหาร ที่พัก และร้านของฝาก 14 สาขา ในเพชรบุรี ชะอำ หัวหิน และกรุงเทพฯ'},
+ {k:'บ้านริมเล ชะอำ · เรือนไม้ศรีเพชร',t:'Stay by the Sea<span>Sleep in History</span>',p:'ที่พัก 2 แห่ง 44 ห้อง ทั้งริมหาดชะอำและบ้านไม้เก่าในเมืองเพชร อาหารเช้าทุกเช้าจากครัวศรีเพชร'},
+ {k:'ขนมบ้านศรีเพชร · สูตรเดิมตั้งแต่ 2521',t:'The Taste<span>of Phetchaburi</span>',p:'ขนมหม้อแกง ทองหยิบ ฝอยทอง ทำสดทุกเช้าด้วยน้ำตาลโตนดจากเกษตรกร 86 ครัวเรือน ส่งแช่เย็นทั่วประเทศ'}
+];
+const slides=[...document.querySelectorAll('.slide')],dots=[...document.querySelectorAll('#hctl button')],tiles=[...document.querySelectorAll('#tl a')],cap=document.getElementById('hcap');
+let hi=0,ht;
+function hs(i){if(i===hi)return;hi=i;slides.forEach((s,k)=>s.classList.toggle('on',k===i));dots.forEach((d,k)=>d.classList.toggle('on',k===i));tiles.forEach((d,k)=>d.classList.toggle('on',k===i));
+  cap.classList.add('chg');setTimeout(()=>{document.getElementById('hk').textContent=H[i].k;document.getElementById('ht').innerHTML=H[i].t;document.getElementById('hp').textContent=H[i].p;cap.classList.remove('chg')},450)}
+const hauto=()=>{clearInterval(ht);ht=setInterval(()=>hs((hi+1)%3),6500)};
+dots.forEach((d,k)=>d.onclick=()=>{hs(k);hauto()});
+tiles.forEach((t,k)=>{t.addEventListener('mouseenter',()=>{hs(k);hauto()});t.addEventListener('click',()=>showB(k))});
+hauto();
+
+/* business glass card */
+const B=[
+ {ic:'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M6 17h20a10 10 0 0 1-20 0Z"/><path d="M4 27h24M11 12c-1-2 1-3 0-5M16 12c-1-2 1-3 0-5M21 12c-1-2 1-3 0-5"/></svg>',t:'ธุรกิจร้านอาหาร',p:'อาหารพื้นบ้านเมืองเพชรและคาเฟ่ ขนมไทยร่วมสมัย ครัวกลางเดียวกันทุกสาขา',l:[['แบรนด์','ครัวศรีเพชร · ศรีเพชร คาเฟ่'],['สาขา','6 สาขา'],['ที่นั่งรวม','780 ที่'],['รับจัดเลี้ยง','สูงสุด 220 ท่าน']]},
+ {ic:'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15 16 5l12 10"/><path d="M7 13v14h18V13"/><path d="M13 27v-7h6v7"/></svg>',t:'ธุรกิจที่พัก',p:'รีสอร์ตริมหาดชะอำ และบ้านไม้เก่าของครอบครัวกลางเมืองเพชรบุรี',l:[['แบรนด์','บ้านริมเล · เรือนไม้ศรีเพชร'],['ห้องพัก','44 ห้อง'],['อัตราเข้าพักปี 2569','81%'],['ห้องสัมมนา','80 ท่าน']]},
+ {ic:'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11h22v16H5z"/><path d="M3 11h26M12 11c-3-6 4-7 4 0 0-7 7-6 4 0M16 11v16"/></svg>',t:'ธุรกิจของฝาก',p:'ขนมไทยสูตรคุณยาย ทำสดทุกวันจากครัวกลางมาตรฐาน อย. ขายหน้าร้าน ออนไลน์ และของขวัญองค์กร',l:[['แบรนด์','ขนมบ้านศรีเพชร'],['สาขา','6 สาขา + ออนไลน์'],['ผลิตต่อวัน','1,400 ถาด'],['ส่งทั่วประเทศ','แช่เย็น 2 วัน']]}
+];
+const glass=document.getElementById('glass'),bimgs=[...document.querySelectorAll('#bizr img')],bbtn=[...document.querySelectorAll('#blist button')];let bi=0,bt;
+function showB(i){bi=i;const b=B[i];
+  glass.innerHTML=`<div class="prog">${B.map((_,k)=>`<i class="${k<i?'done':k===i?'on':''}"></i>`).join('')}</div><div class="ic">${b.ic}</div><h3>${b.t}</h3><p>${b.p}</p><ul>${b.l.map(x=>`<li>${x[0]}<span>${x[1]}</span></li>`).join('')}</ul><a class="sbtn" href="#brands" data-f="${['food','stay','sweet'][i]}">ดูแบรนด์ในธุรกิจนี้ <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>`;
+  bimgs.forEach((m,k)=>m.classList.toggle('on',k===i));bbtn.forEach((m,k)=>m.classList.toggle('on',k===i));
+  clearTimeout(bt);bt=setTimeout(()=>showB((bi+1)%3),6000)}
+bbtn.forEach((b,k)=>b.onclick=()=>showB(k));
+glass.addEventListener('click',e=>{const a=e.target.closest('[data-f]');if(a)filterBrands(a.dataset.f)});
+const bio=new IntersectionObserver(es=>{if(es[0].isIntersecting){showB(0);bio.disconnect()}},{threshold:.3});bio.observe(glass);
+glass.innerHTML='';
+
+/* brand filter */
+function filterBrands(f){document.querySelectorAll('#bf button').forEach(b=>b.classList.toggle('on',b.dataset.f===f));
+  document.querySelectorAll('.bc').forEach(c=>{const s=f==='all'||c.dataset.f===f;c.classList.toggle('hide',!s);if(s)c.classList.add('in')})}
+document.getElementById('bf').onclick=e=>{const b=e.target.closest('button');if(b)filterBrands(b.dataset.f)};
+
+/* branches */
+const BR=[
+ ['ครัวศรีเพชร','food','สาขาเมืองเพชร (สาขาแรก)','เพชรบุรี','อ.เมือง ใกล้ย่านเมืองเก่า · 140 ที่นั่ง','11:00–21:30',[11,21.5]],
+ ['ครัวศรีเพชร','food','สาขาถนนเพชรเกษม','เพชรบุรี','อ.ท่ายาง ริมถนนขาล่องใต้ · จอดรถบัสได้','10:30–21:00',[10.5,21]],
+ ['ครัวศรีเพชร','food','สาขาหัวหิน','ประจวบคีรีขันธ์','อ.หัวหิน ใกล้ตลาดกลางคืน · 160 ที่นั่ง','11:00–22:00',[11,22]],
+ ['ครัวศรีเพชร','food','สาขาราชพฤกษ์','นนทบุรี','ถนนราชพฤกษ์ · ห้องจัดเลี้ยง 220 ที่','11:00–21:30',[11,21.5]],
+ ['ศรีเพชร คาเฟ่','food','สาขาเพชรเกษม','เพชรบุรี','อ.ชะอำ จุดพักรถขาล่องใต้','07:30–18:00',[7.5,18]],
+ ['ศรีเพชร คาเฟ่','food','สาขาบ้านริมเล','ประจวบคีรีขันธ์','ในบ้านริมเล ชะอำ หน้าหาด','07:00–19:00',[7,19]],
+ ['บ้านริมเล ชะอำ','stay','รีสอร์ตริมหาด 32 ห้อง','ประจวบคีรีขันธ์','ติดหาดชะอำ · สระว่ายน้ำ · ห้องสัมมนา','เช็คอิน 14:00',[0,24]],
+ ['เรือนไม้ศรีเพชร','stay','โฮมสเตย์บ้านไม้ 12 ห้อง','เพชรบุรี','อ.เมือง เดินถึงย่านเมืองเก่า 10 นาที','เช็คอิน 14:00',[0,24]],
+ ['ขนมบ้านศรีเพชร','sweet','ร้านต้นตำรับ','เพชรบุรี','อ.เมือง ร้านเดิมตั้งแต่ 2521','08:00–19:00',[8,19]],
+ ['ขนมบ้านศรีเพชร','sweet','สาขาเพชรเกษม ท่ายาง','เพชรบุรี','ข้างครัวศรีเพชร สาขาถนนเพชรเกษม','07:00–20:00',[7,20]],
+ ['ขนมบ้านศรีเพชร','sweet','สาขาชะอำ','เพชรบุรี','อ.ชะอำ ถนนเลียบหาด','08:00–20:00',[8,20]],
+ ['ขนมบ้านศรีเพชร','sweet','สาขาหัวหิน','ประจวบคีรีขันธ์','อ.หัวหิน ใกล้สถานีรถไฟ','09:00–20:00',[9,20]],
+ ['ขนมบ้านศรีเพชร','sweet','สาขาจุดพักรถนครชัยศรี','นครปฐม','ปั๊มน้ำมันขาล่องใต้','06:00–20:00',[6,20]],
+ ['ขนมบ้านศรีเพชร','sweet','สาขาสาทร','กรุงเทพฯ','อาคารสำนักงานย่านสาทร ชั้น G','08:00–19:00',[8,19]]
+];
+const prov=document.getElementById('fprov');
+prov.innerHTML='<option value="all">ทุกจังหวัด</option>'+[...new Set(BR.map(b=>b[3]))].map(p=>`<option>${p}</option>`).join('');
+const col={food:'#6A1E2A',stay:'#3E6B74',sweet:'#C9A05A'};
+let ft='all';
+function renderBR(){const pv=prov.value,bd=document.getElementById('fbrand').value,now=new Date(),h=now.getHours()+now.getMinutes()/60;
+  const L=BR.filter(b=>(ft==='all'||b[1]===ft)&&(pv==='all'||b[3]===pv)&&(bd==='all'||b[0]===bd));
+  document.getElementById('cnt').innerHTML=`<b>${L.length}</b>สาขาที่ตรงเงื่อนไข`;
+  document.getElementById('blst').innerHTML=L.length?L.map((b,i)=>{const o=b[1]==='stay'||(h>=b[6][0]&&h<b[6][1]);return `<div class="br" style="animation-delay:${i*.04}s"><span class="dot" style="background:${col[b[1]]}"></span><div><span class="bn">${b[0]}</span><b>${b[2]}</b><p>${b[4]}<br>จังหวัด${b[3]} · ${b[5]} ${b[1]==='stay'?'':`<span class="open ${o?'y':'n'}">${o?'เปิดอยู่':'ปิดแล้ว'}</span>`}</p><div class="ac"><a href="#branches"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>แผนที่</a><a href="#branches"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>08x-xxx-xxxx</a></div></div></div>`}).join(''):'<p style="color:var(--body)">ไม่พบสาขาตามเงื่อนไข ลองเลือกจังหวัดอื่น</p>'}
+document.getElementById('ftype').onclick=e=>{const b=e.target.closest('button');if(!b)return;ft=b.dataset.t;document.querySelectorAll('#ftype button').forEach(x=>x.classList.toggle('on',x===b));renderBR()};
+prov.onchange=renderBR;document.getElementById('fbrand').onchange=renderBR;renderBR();
+document.querySelectorAll('[data-go]').forEach(a=>a.addEventListener('click',()=>{document.getElementById('fbrand').value=a.dataset.go;ft='all';document.querySelectorAll('#ftype button').forEach(x=>x.classList.toggle('on',x.dataset.t==='all'));prov.value='all';renderBR()}));
+
+/* timeline */
+const tl=document.getElementById('tline');
+document.getElementById('tp').onclick=()=>tl.scrollBy({left:-300,behavior:'smooth'});document.getElementById('tn').onclick=()=>tl.scrollBy({left:300,behavior:'smooth'});
+
+/* reveal + counters */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');io.unobserve(e.target);
+  e.target.querySelectorAll('[data-n]').forEach(b=>{const to=+b.dataset.n,dec=+(b.dataset.dec||0),em=b.querySelector('em'),emh=em?em.outerHTML:'',t0=performance.now(),from=to>2000?2400:0;
+    const step=t=>{const k=Math.min(1,(t-t0)/1500),v=from+(to-from)*(1-Math.pow(1-k,3));b.innerHTML=(dec?v.toFixed(dec):Math.round(v))+emh;if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)})}),{threshold:.15});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+/* contact */
+const f=document.getElementById('cf'),cbr=document.getElementById('cbr');
+cbr.innerHTML='<option>ไม่ระบุสาขา</option>'+BR.map(b=>`<option>${b[0]} · ${b[2]}</option>`).join('');
+f.d.value=new Date(2027,0,15).toISOString().slice(0,10);
+document.querySelectorAll('[data-topic]').forEach(a=>a.addEventListener('click',()=>{const r=f.querySelector(`input[name=topic][value="${a.dataset.topic}"]`);if(r){r.checked=true;r.dispatchEvent(new Event('change',{bubbles:true}))}}));
+const NOTES={'จัดเลี้ยง / จองโต๊ะหมู่คณะ':['งานเลี้ยงปีใหม่บริษัท 60 ท่าน อยากได้ห้องแยก และเมนูอาหารเพชรบุรี',60,3],'จองห้องพัก / งานกลุ่ม':['สัมมนาพนักงาน 2 วัน 1 คืน 40 ท่าน ต้องการห้องประชุมและอาหาร 3 มื้อ',40,6],'ของขวัญองค์กร':['กล่องขนมไทยพิมพ์โลโก้บริษัท 150 กล่อง ส่ง 3 สาขา',150,0],'สมัครงาน':['สนใจตำแหน่งพนักงานต้อนรับ สาขาบางนา ประสบการณ์ร้านอาหาร 2 ปี',1,0],'ติชมบริการ':['ทานที่สาขาหัวหินเมื่อวาน พนักงานบริการดีมาก อยากชมน้องที่ดูแลโต๊ะ 12',2,2]};
+document.getElementById('topics').addEventListener('change',e=>{const n=NOTES[e.target.value];if(!n)return;f.note.value=n[0];f.q.value=n[1];cbr.selectedIndex=n[2]?n[2]+1:0});
+f.onsubmit=e=>{e.preventDefault();const d=new Date(f.d.value);
+  document.getElementById('lm').textContent=`[เว็บไซต์] ข้อความใหม่จากเว็บไซต์\nเรื่อง: ${f.topic.value}\nสาขา/แบรนด์: ${f.br.value}\nผู้ติดต่อ: ${f.n.value} · ${f.tel.value}\nวันที่: ${d.toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'numeric'})} · จำนวน ${f.q.value}\nรายละเอียด: ${f.note.value}`;
+  document.getElementById('ok').classList.add('show')};
+</script>
+</body>
+</html>

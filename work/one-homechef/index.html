@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>ครัวบ้านนิ่ม · Baan Nim Kitchen ข้าวกล่องบ้านๆ ส่งลาดพร้าว</title>
+<meta name="description" content="ข้าวกล่องทำเองที่บ้าน เมนูเปลี่ยนทุกสัปดาห์ สั่งผ่าน LINE ก่อน 20:00 ส่งเที่ยงวันถัดไป ย่านลาดพร้าว–โชคชัย 4 มีขนมโฮมเมดสั่งล่วงหน้าเสาร์-อาทิตย์">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kodchasan:wght@400;500;600;700&family=Shantell+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--pap:#FFFCF5;--pap2:#F5EEDF;--blue:#2D5DA1;--blue2:#21497F;--yolk:#F6B93B;--ink:#22252B;--mu:#6A6A70;--line:#E7DFCF;--ok:#2E8B57}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Kodchasan',sans-serif;background:var(--pap);color:var(--ink);font-size:16.5px;line-height:1.75;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.demo{position:relative;z-index:70;background:#14213A;color:#AEB9CC;font-size:13px;text-align:center;padding:6px 16px;height:32px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.demo b{color:#fff}
+.wrap{max-width:1200px;margin:0 auto;padding:0 30px}
+.hand{font-family:'Shantell Sans',cursive}
+h1,h2,h3{font-weight:700;line-height:1.3}
+h2{font-size:clamp(30px,3.6vw,46px);margin:6px 0 12px}
+.note{font-family:'Shantell Sans';font-weight:600;color:var(--blue);font-size:18px;transform:rotate(-2deg);display:inline-block}
+.lead{color:var(--mu);max-width:560px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;height:52px;padding:0 24px;border-radius:999px;font-weight:700;font-size:16px;transition:.2s;white-space:nowrap}
+.btn svg{width:20px;height:20px}
+.bb{background:var(--blue);color:#fff}.bb:hover{background:var(--blue2)}
+.by{background:var(--yolk);color:var(--ink)}.by:hover{background:#E9A922}
+.bo{border:2px solid var(--ink)}
+.ging{background-color:#fff;background-image:linear-gradient(90deg,rgba(45,93,161,.22) 50%,transparent 50%),linear-gradient(rgba(45,93,161,.22) 50%,transparent 50%);background-size:28px 28px}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}
+.rv.in{opacity:1;transform:none}
+
+header{position:sticky;top:0;z-index:60;background:var(--pap);border-bottom:1px solid var(--line)}
+.hb{display:flex;align-items:center;justify-content:space-between;height:72px;gap:20px}
+.logo{display:flex;align-items:center;gap:10px}
+.logo i{width:42px;height:42px;border-radius:50%;background:var(--yolk);display:flex;align-items:center;justify-content:center;border:2px solid var(--ink)}
+.logo i svg{width:24px;height:24px}
+.logo b{font-size:21px;line-height:1;display:block}
+.logo small{font-family:'Shantell Sans';font-size:13px;color:var(--blue)}
+nav{display:flex;gap:26px;font-weight:600;font-size:15.5px}
+nav a:hover{color:var(--blue)}
+.hr{display:flex;align-items:center;gap:12px}
+.hr .btn{height:44px;padding:0 18px;font-size:15px}
+.bag{position:relative;width:46px;height:46px;border-radius:50%;border:2px solid var(--ink);display:flex;align-items:center;justify-content:center}
+.bag svg{width:22px}
+.bag b{position:absolute;top:-6px;right:-6px;min-width:22px;height:22px;border-radius:11px;background:var(--blue);color:#fff;font-size:12px;display:flex;align-items:center;justify-content:center;padding:0 5px}
+.mb{display:none;width:46px;height:46px;border-radius:50%;border:2px solid var(--ink);align-items:center;justify-content:center}
+.mb svg{width:20px}
+.dr{position:fixed;inset:0;z-index:80;background:var(--yolk);padding:30px;display:flex;flex-direction:column;justify-content:center;gap:8px;opacity:0;visibility:hidden;transition:.3s}
+.dr.show{opacity:1;visibility:visible}
+.dr a{font-weight:700;font-size:32px}
+.dr .dx{position:absolute;right:22px;top:22px;width:46px;height:46px;border-radius:50%;border:2px solid var(--ink);display:flex;align-items:center;justify-content:center}
+.dr .dx svg{width:20px}
+
+/* hero */
+.hero{padding:50px 0 80px}
+.hg{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.hcard{border-radius:28px;padding:16px;position:relative}
+.hin{background:var(--pap);border-radius:20px;padding:44px 40px}
+.hero h1{font-size:clamp(38px,4vw,56px);line-height:1.22;margin:10px 0 16px}
+.hero h1 span{color:var(--blue)}
+.hero p{color:var(--mu);font-size:17.5px;max-width:460px}
+.hbtns{display:flex;gap:10px;margin-top:26px;flex-wrap:wrap}
+.cut{display:flex;align-items:center;gap:12px;margin-top:26px;background:var(--pap2);border-radius:16px;padding:12px 16px;font-size:15px}
+.cut b{font-family:'Shantell Sans';font-size:22px;color:var(--blue)}
+.cut svg{width:26px;height:26px;color:var(--blue);flex:none}
+.bento{display:grid;grid-template-columns:1.2fr 1fr;grid-template-rows:240px 200px;gap:14px;position:relative}
+.bento img{width:100%;height:100%;object-fit:cover;border-radius:22px}
+.bento .a{grid-row:span 2}
+.tag{position:absolute;background:#fff;border:2px solid var(--ink);border-radius:14px;padding:8px 14px;font-size:14px;box-shadow:4px 4px 0 var(--ink)}
+.tag b{font-family:'Shantell Sans';font-size:20px;display:block;line-height:1.1;color:var(--blue)}
+.t1{left:-20px;bottom:30px;transform:rotate(-4deg)}
+.t2{right:-10px;top:-14px;transform:rotate(5deg);background:var(--yolk)}
+.t2 b{color:var(--ink)}
+
+/* how */
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:10px;border-top:2px dashed var(--line);border-bottom:2px dashed var(--line)}
+.how>div{padding:26px 26px 26px 0;display:grid;grid-template-columns:52px 1fr;gap:14px}
+.how>div+div{padding-left:26px;border-left:2px dashed var(--line)}
+.how i{width:52px;height:52px;border-radius:50%;background:var(--pap2);display:flex;align-items:center;justify-content:center;font-family:'Shantell Sans';font-style:normal;font-weight:700;font-size:22px;color:var(--blue)}
+.how b{display:block;font-size:17px}
+.how span{font-size:14.5px;color:var(--mu)}
+
+/* weekly menu */
+.sec{padding:100px 0}
+.wk-h{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.days{display:flex;gap:8px;margin-top:34px;overflow-x:auto;padding-bottom:4px}
+.days button{flex:1;min-width:110px;border:2px solid var(--ink);border-radius:16px;padding:10px 12px;text-align:left;background:#fff;transition:.15s;position:relative}
+.days button b{display:block;font-size:17px}
+.days button span{font-size:13px;color:var(--mu)}
+.days button[aria-selected=true]{background:var(--blue);color:#fff;border-color:var(--blue)}
+.days button[aria-selected=true] span{color:#C9D8EF}
+.days button i{position:absolute;top:-8px;right:-6px;background:var(--yolk);color:var(--ink);font-style:normal;font-size:12px;font-weight:700;border-radius:10px;padding:0 7px;border:2px solid var(--ink)}
+.days button.off{opacity:.45}
+.menu{display:grid;grid-template-columns:1.1fr 1fr;gap:28px;margin-top:22px}
+.mimg{border-radius:26px;overflow:hidden;position:relative;min-height:420px}
+.mimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .3s}
+.mimg .stk{position:absolute;left:18px;top:18px;background:var(--yolk);border:2px solid var(--ink);border-radius:50%;width:96px;height:96px;display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(-8deg);font-size:12.5px;line-height:1.2;text-align:center}
+.mimg .stk b{font-family:'Shantell Sans';font-size:24px}
+.dishes{display:flex;flex-direction:column;gap:10px}
+.dish{display:grid;grid-template-columns:1fr auto;gap:6px 14px;align-items:center;background:#fff;border:2px solid var(--line);border-radius:18px;padding:14px 16px;transition:.15s}
+.dish:hover{border-color:var(--ink)}
+.dish h3{font-size:17.5px}
+.dish p{font-size:14px;color:var(--mu);grid-column:1}
+.dish .tags{grid-column:1;display:flex;gap:6px;flex-wrap:wrap}
+.dish .tags span{font-size:12px;border-radius:999px;padding:0 9px;background:var(--pap2)}
+.dish .tags .hot{background:#FDE2D9;color:#B23A1B}
+.dish .tags .veg{background:#DFF1E4;color:#1E6B3A}
+.dish .ctr{grid-column:2;grid-row:1/4;display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.dish .pr{font-family:'Shantell Sans';font-weight:700;font-size:19px}
+.stp{display:flex;align-items:center;border:2px solid var(--ink);border-radius:999px;height:38px;overflow:hidden}
+.stp button{width:36px;height:100%;font-weight:700;font-size:18px}
+.stp output{min-width:24px;text-align:center;font-weight:700}
+.sz{display:flex;gap:8px;align-items:center;margin-top:4px;font-size:14.5px;flex-wrap:wrap}
+.sz button{border:2px solid var(--line);border-radius:999px;padding:3px 12px;font-weight:600;font-size:14px}
+.sz button[aria-pressed=true]{border-color:var(--ink);background:var(--yolk)}
+.closed{background:var(--pap2);border-radius:18px;padding:30px;text-align:center;color:var(--mu)}
+
+/* snacks */
+.snk{background:var(--blue);color:#fff;border-radius:34px;padding:60px;display:grid;grid-template-columns:1fr 1.1fr;gap:50px;align-items:center}
+.snk .note{color:var(--yolk)}
+.snk .lead{color:#D2DEF0}
+.sgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.sitem{background:var(--pap);color:var(--ink);border-radius:22px;overflow:hidden}
+.sitem img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.sitem div{padding:14px 16px}
+.sitem b{display:block;font-size:17px}
+.sitem span{font-size:14px;color:var(--mu)}
+.sitem .row{display:flex;justify-content:space-between;align-items:center;margin-top:8px;gap:8px;padding:0}
+.sitem .pr{font-family:'Shantell Sans';font-weight:700;font-size:19px}
+.mini{height:36px;padding:0 14px;border-radius:999px;background:var(--blue);color:#fff;font-weight:700;font-size:14px}
+.mini.added{background:var(--ok)}
+
+/* zone */
+.zone{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.map{background:#fff;border:2px solid var(--ink);border-radius:26px;padding:14px;box-shadow:8px 8px 0 var(--pap2)}
+.map svg{width:100%;height:auto;display:block}
+.map .z{cursor:pointer;transition:.2s}
+.map .z:hover{opacity:.85}
+.map .z.sel{stroke:var(--ink);stroke-width:3}
+.zres{margin-top:20px;background:var(--pap2);border-radius:18px;padding:18px 20px;min-height:96px}
+.zres b{font-size:18px}
+.zsel{margin-top:14px}
+select,input,textarea{width:100%;height:50px;border:2px solid var(--line);border-radius:14px;background:#fff;padding:0 14px;font:inherit;font-size:16px;color:var(--ink)}
+select:focus,input:focus,textarea:focus{outline:none;border-color:var(--blue)}
+
+/* office + kitchen */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.card{border:2px solid var(--ink);border-radius:26px;padding:34px;background:#fff}
+.card.y{background:var(--yolk)}
+.card ul{list-style:none;margin-top:14px}
+.card li{display:flex;gap:10px;padding:8px 0;border-top:1px dashed rgba(0,0,0,.15);font-size:15.5px}
+.card li svg{width:18px;height:18px;flex:none;margin-top:5px;color:var(--ok)}
+.card table{width:100%;border-collapse:collapse;margin-top:14px;font-size:15.5px}
+.card td{padding:9px 0;border-top:1px dashed rgba(0,0,0,.2)}
+.card td:last-child{text-align:right;font-family:'Shantell Sans';font-weight:700}
+.kimg{border-radius:20px;overflow:hidden;margin:-10px -10px 18px;height:220px}
+.kimg img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+
+.revs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:36px}
+.rev{background:#fff;border-radius:22px;padding:24px;border:2px solid var(--line);position:relative}
+.rev:nth-child(2){transform:rotate(1deg);background:#FFF6DD}
+.rev q{quotes:none;display:block;font-size:16px}
+.who{display:flex;align-items:center;gap:10px;margin-top:14px;font-size:14px}
+.who i{width:40px;height:40px;border-radius:50%;background:var(--blue);color:#fff;font-style:normal;font-weight:700;display:flex;align-items:center;justify-content:center}
+.who span{display:block;color:var(--mu);font-size:13px}
+
+footer{background:#14213A;color:#AEB9CC;padding:60px 0 26px;margin-top:20px}
+.fg{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:30px;font-size:15px}
+footer .logo b{color:#fff}
+footer h4{color:#fff;font-size:16px;margin-bottom:6px}
+.fb{border-top:1px solid #2B3A57;margin-top:36px;padding-top:18px;font-size:13.5px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+/* cart drawer */
+.cart{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);z-index:90;background:var(--pap);border-left:2px solid var(--ink);transform:translateX(100%);visibility:hidden;transition:transform .35s,visibility .35s;display:flex;flex-direction:column}
+.cart.show{transform:none;visibility:visible}
+.ch{display:flex;justify-content:space-between;align-items:center;padding:20px 22px;border-bottom:2px dashed var(--line)}
+.ch h3{font-size:22px}
+.ch button{width:42px;height:42px;border-radius:50%;border:2px solid var(--ink);display:flex;align-items:center;justify-content:center}
+.ch svg{width:18px}
+.cb{flex:1;overflow:auto;padding:16px 22px}
+.cday{margin-bottom:14px}
+.cday h4{font-size:14px;color:var(--blue);margin-bottom:4px}
+.cl{display:flex;justify-content:space-between;gap:10px;font-size:15px;padding:4px 0}
+.cf{padding:18px 22px;border-top:2px dashed var(--line);display:grid;gap:10px}
+.cf .row{display:flex;justify-content:space-between;font-size:15px}
+.cf .tot{font-size:18px;font-weight:700}
+.cf .tot b{font-family:'Shantell Sans';font-size:26px;color:var(--blue)}
+.cerr{color:#B23A1B;font-size:14px;min-height:20px}
+.empty{color:var(--mu);text-align:center;padding:40px 0}
+.veil{position:fixed;inset:0;z-index:85;background:rgba(20,33,58,.45);opacity:0;visibility:hidden;transition:.3s}
+.veil.show{opacity:1;visibility:visible}
+
+.ok{position:fixed;inset:0;z-index:95;background:rgba(20,33,58,.6);display:none;align-items:center;justify-content:center;padding:20px}
+.ok.show{display:flex}
+.okb{background:var(--pap);border:2px solid var(--ink);border-radius:26px;max-width:420px;width:100%;padding:28px;text-align:center}
+.okb .tk{width:56px;height:56px;border-radius:50%;background:var(--ok);color:#fff;display:flex;align-items:center;justify-content:center;margin:0 auto 10px}
+.okb .tk svg{width:26px}
+.okb h3{font-size:24px}
+.okb>p{font-size:14.5px;color:var(--mu);margin:4px 0 14px}
+.lchat{background:#8CABD9;border-radius:16px;padding:12px;text-align:left}
+.lh{display:flex;align-items:center;gap:8px;font-size:12.5px;color:#fff;font-weight:700;margin-bottom:10px}
+.lh i{width:26px;height:26px;border-radius:50%;background:var(--yolk);color:var(--ink);display:flex;align-items:center;justify-content:center;font-style:normal;font-size:11px}
+.bub{background:#fff;border-radius:4px 14px 14px 14px;padding:12px 14px;font-size:14.5px;white-space:pre-line;line-height:1.6;max-height:46vh;overflow:auto}
+.okb .btn{margin-top:16px;width:100%}
+
+@media(max-width:1020px){
+  nav{display:none}.mb{display:flex}
+  .hg,.menu,.zone,.two{grid-template-columns:1fr}
+  .snk{grid-template-columns:1fr;padding:40px}
+  .how{grid-template-columns:1fr}
+  .how>div,.how>div+div{padding:18px 0;border-left:0;border-bottom:2px dashed var(--line)}
+  .how>div:last-child{border-bottom:0}
+  .revs{grid-template-columns:1fr}
+  .fg{grid-template-columns:1fr}
+}
+@media(max-width:640px){
+  .demo{font-size:12px}
+  .wrap{padding:0 18px}
+  .hr .by{display:none}
+  .hero{padding:24px 0 60px}
+  .hcard{padding:10px}
+  .hin{padding:28px 22px}
+  .hero h1{font-size:38px}
+  .bento{grid-template-rows:170px 140px}
+  .t1{left:-6px;bottom:-14px}
+  .t2{right:-4px}
+  .sec{padding:70px 0}
+  .mimg{min-height:280px}
+  .snk{padding:28px 20px;border-radius:26px}
+  .sgrid{grid-template-columns:1fr}
+  .card{padding:24px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="demo">เว็บไซต์ตัวอย่างโดย <b>ทีม SBL</b> · ข้อมูลสมมติ</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="line" viewBox="0 0 24 24"><path fill="currentColor" d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5s5.9-3.5 8-6C21.4 14.2 22 12.7 22 11c0-4.4-4.5-8-10-8Z"/></symbol>
+  <symbol id="ck" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="pot" viewBox="0 0 24 24"><path d="M4 10h16v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5Zm-2 0h2m16 0h2M9 6c0-1 1-1 1-2m4 2c0-1 1-1 1-2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="bagi" viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6Zm4 0V6a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+</svg>
+
+<header>
+  <div class="wrap hb">
+    <a href="#top" class="logo"><i><svg><use href="#pot"/></svg></i><span><b>ครัวบ้านนิ่ม</b><small>Baan Nim Kitchen</small></span></a>
+    <nav aria-label="เมนูหลัก"><a href="#week">เมนูสัปดาห์นี้</a><a href="#snack">ขนมเสาร์-อาทิตย์</a><a href="#zone">พื้นที่ส่ง</a><a href="#office">สั่งให้ออฟฟิศ</a></nav>
+    <div class="hr"><a class="btn by" href="#week">สั่งข้าวกล่อง</a><button class="bag" id="bag" aria-label="ดูตะกร้า"><svg><use href="#bagi"/></svg><b id="bagN">0</b></button><button class="mb" id="mb" aria-label="เปิดเมนู"><svg viewBox="0 0 24 24"><path d="M4 8h16M4 16h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
+  </div>
+</header>
+<div class="dr" id="dr" aria-hidden="true">
+  <button class="dx" id="dx" aria-label="ปิดเมนู"><svg><use href="#x"/></svg></button>
+  <a href="#week">เมนูสัปดาห์นี้</a><a href="#snack">ขนมเสาร์-อาทิตย์</a><a href="#zone">พื้นที่ส่ง</a><a href="#office">สั่งให้ออฟฟิศ</a>
+</div>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap hg">
+    <div class="hcard ging rv">
+      <div class="hin">
+        <span class="note">อร่อยแบบกับข้าวที่บ้าน</span>
+        <h1>ข้าวกล่องบ้านๆ<br><span>ส่งถึงโต๊ะ<wbr>ทำงาน</span></h1>
+        <p>พี่นิ่มทำกับข้าวทุกเช้าในครัวบ้าน ย่านลาดพร้าว เมนูเปลี่ยนทุกสัปดาห์ ไม่ซ้ำ ไม่ใส่ผงชูรส ข้าวหอมมะลิหุงใหม่ทุกวัน</p>
+        <div class="hbtns"><a class="btn bb" href="#week">ดูเมนูสัปดาห์นี้</a><a class="btn bo" href="#zone">เช็กว่าส่งถึงไหม</a></div>
+        <div class="cut"><svg><use href="#clock"/></svg><span>สั่งก่อน <b>20:00</b> ส่งวันถัดไป 11:00–12:30 น.</span></div>
+      </div>
+    </div>
+    <div class="bento rv">
+      <!-- pexels 26390890 --><img class="a" src="img/kaprao.jpg" alt="กะเพราหมูสับไข่ดาวในกระทะ">
+      <!-- pexels 38906797 --><img src="img/curry.jpg" alt="แกงเขียวหวานไก่">
+      <!-- pexels 35049883 --><img src="img/omelette.jpg" alt="ไข่เจียวกับข้าวสวย">
+      <div class="tag t1"><b>65.-</b>กล่องละเริ่มต้น</div>
+      <div class="tag t2"><b>4.9 ★</b>รีวิวใน LINE 860+</div>
+    </div>
+  </div>
+  <div class="wrap" style="margin-top:56px">
+    <div class="how rv">
+      <div><i>1</i><div><b>เลือกเมนูรายวัน</b><span>สั่งล่วงหน้าได้ทั้งสัปดาห์ จันทร์–ศุกร์</span></div></div>
+      <div><i>2</i><div><b>ส่งออร์เดอร์ทาง LINE</b><span>ร้านยืนยันยอด โอนพร้อมเพย์</span></div></div>
+      <div><i>3</i><div><b>รับข้าวร้อนๆ ตอนเที่ยง</b><span>ไรเดอร์ประจำ ส่งพร้อมกันเป็นรอบ</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="week" style="padding-top:20px">
+  <div class="wrap">
+    <div class="wk-h rv"><div><span class="note">เมนูประจำสัปดาห์</span><h2>11–15 มกราคม 2570</h2><p class="lead">กล่องปกติ 65.- / กล่องจัมโบ้ (ข้าวและกับเพิ่ม) +20.- สั่ง 3 กล่องขึ้นไปต่อวันเพื่อรับส่งฟรีในโซนเขียว</p></div><span class="note" id="cnt">ยังไม่ได้เลือก</span></div>
+    <div class="days" role="tablist" id="days"></div>
+    <div class="menu">
+      <div class="mimg rv"><img id="mimg" src="img/kaprao2.jpg" alt=""><div class="stk"><b id="stkD">จ.</b>เมนูเด็ด<br>ของวัน</div></div>
+      <div class="dishes rv" id="dishes"></div>
+    </div>
+    <!-- pexels 12824401 kaprao2 · 18765531 tomyum · 31582169 friedrice · 6249398 box — ใช้ในเมนูรายวันด้านบน -->
+  </div>
+</section>
+
+<section class="sec" id="snack" style="padding-top:0">
+  <div class="wrap">
+    <div class="snk">
+      <div class="rv">
+        <span class="note">ขนมโฮมเมด สั่งล่วงหน้า</span>
+        <h2>เสาร์-อาทิตย์<br>มีขนมจากเตาบ้าน</h2>
+        <p class="lead">ทำตามจำนวนสั่งเท่านั้น ปิดรับออร์เดอร์ทุกวันพฤหัสบดี 18:00 รับเองที่บ้านหรือส่งพร้อมรอบเสาร์ 10:00</p>
+      </div>
+      <div class="sgrid">
+        <div class="sitem rv"><!-- pexels 7833950 --><img src="img/chiffon.jpg" alt="ชิฟฟ่อนใบเตยหั่นชิ้น" loading="lazy"><div><b>ชิฟฟ่อนใบเตยคั้นสด</b><span>ปอนด์ละ 8 ชิ้น · หอมกะทิ</span><div class="row"><span class="pr">180.-</span><button class="mini" data-s="ชิฟฟ่อนใบเตย 1 ปอนด์" data-p="180">ใส่ตะกร้า</button></div></div></div>
+        <div class="sitem rv"><!-- pexels 36050910 --><img src="img/bananas.jpg" alt="กล้วยบวชชีในถ้วยแก้ว" loading="lazy"><div><b>กล้วยบวชชี</b><span>กล้วยน้ำว้าสุก กะทิสด · 4 ถ้วย</span><div class="row"><span class="pr">120.-</span><button class="mini" data-s="กล้วยบวชชี 4 ถ้วย" data-p="120">ใส่ตะกร้า</button></div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="zone" style="padding-top:0">
+  <div class="wrap zone">
+    <div class="rv">
+      <span class="note">พื้นที่ส่ง</span><h2>ส่งถึงไหนบ้าง</h2>
+      <p class="lead">ส่งเป็นรอบด้วยไรเดอร์ประจำ 2 คน ข้าวยังร้อนเมื่อถึงมือ กดบนแผนที่หรือเลือกย่านของคุณ</p>
+      <div class="zsel"><select id="zsel" aria-label="เลือกย่าน"><option value="">เลือกย่านของคุณ</option></select></div>
+      <div class="zres" id="zres" aria-live="polite">เลือกย่านเพื่อดูค่าส่งและเวลาถึง</div>
+    </div>
+    <div class="map rv">
+      <svg viewBox="0 0 520 380" role="img" aria-label="แผนที่โซนส่งข้าวกล่อง">
+        <rect width="520" height="380" rx="16" fill="#F7F3EA"/>
+        <path d="M0 190H520" stroke="#E2D9C6" stroke-width="22"/><path d="M260 0V380" stroke="#E2D9C6" stroke-width="18"/>
+        <text x="12" y="178" font-family="Kodchasan" font-size="13" fill="#8A8370">ถ.ลาดพร้าว</text>
+        <circle class="z" data-z="0" cx="260" cy="190" r="70" fill="#9BD3A9"/>
+        <path class="z" data-z="1" d="M260 30a160 160 0 0 1 160 160h-90a70 70 0 0 0-70-70Z" fill="#CFE6B8"/>
+        <path class="z" data-z="2" d="M420 190a160 160 0 0 1-160 160v-90a70 70 0 0 0 70-70Z" fill="#CFE6B8"/>
+        <path class="z" data-z="3" d="M260 350a160 160 0 0 1-160-160h90a70 70 0 0 0 70 70Z" fill="#F7D98C"/>
+        <path class="z" data-z="4" d="M100 190A160 160 0 0 1 260 30v90a70 70 0 0 0-70 70Z" fill="#F7D98C"/>
+        <circle cx="260" cy="190" r="16" fill="#2D5DA1" stroke="#fff" stroke-width="3"/>
+        <text x="260" y="226" font-family="Kodchasan" font-weight="700" font-size="13" text-anchor="middle" fill="#22252B">ครัวบ้านนิ่ม</text>
+        <text x="350" y="110" font-family="Kodchasan" font-size="13" text-anchor="middle" fill="#22252B">โชคชัย 4</text>
+        <text x="350" y="285" font-family="Kodchasan" font-size="13" text-anchor="middle" fill="#22252B">วังหิน</text>
+        <text x="170" y="285" font-family="Kodchasan" font-size="13" text-anchor="middle" fill="#22252B">ลาดพร้าว 71</text>
+        <text x="170" y="110" font-family="Kodchasan" font-size="13" text-anchor="middle" fill="#22252B">เลียบด่วน</text>
+        <g font-family="Kodchasan" font-size="12" fill="#22252B"><rect x="380" y="320" width="14" height="14" rx="3" fill="#9BD3A9"/><text x="400" y="332">ส่งฟรี</text><rect x="440" y="320" width="14" height="14" rx="3" fill="#F7D98C"/><text x="460" y="332">+20.-</text></g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="office" style="padding-top:0">
+  <div class="wrap two">
+    <div class="card y rv">
+      <span class="note" style="color:var(--ink)">สั่งให้ทีม · ประชุม · อบรม</span><h2>ข้าวกล่องออฟฟิศ</h2>
+      <p>สั่ง 10 กล่องขึ้นไป เลือกเมนูให้ทีมได้ 2 แบบต่อวัน แปะชื่อหน้ากล่อง ออกใบเสร็จในนามบริษัท</p>
+      <table><tbody><tr><td>10–29 กล่อง</td><td>65.- / กล่อง</td></tr><tr><td>30–59 กล่อง</td><td>60.- / กล่อง</td></tr><tr><td>60 กล่องขึ้นไป</td><td>55.- + ผลไม้</td></tr></tbody></table>
+      <a class="btn bb" style="margin-top:20px" href="#week" id="officeBtn"><svg><use href="#line"/></svg>ขอใบเสนอราคา</a>
+    </div>
+    <div class="card rv">
+      <div class="kimg"><!-- pexels 9016640 --><img src="img/cook.jpg" alt="แม่ครัวกำลังผัดกับข้าวในครัวบ้าน" loading="lazy"></div>
+      <h3 style="font-size:24px">ครัวเล็ก แต่ใส่ใจ</h3>
+      <ul>
+        <li><svg><use href="#ck"/></svg>ซื้อผักและเนื้อสัตว์จากตลาดทุกเช้า 05:30</li>
+        <li><svg><use href="#ck"/></svg>ไม่ใส่ผงชูรส ใช้น้ำซุปเคี่ยวกระดูกเอง</li>
+        <li><svg><use href="#ck"/></svg>บอกส่วนผสมที่แพ้ได้ เช่น กุ้ง ถั่ว นม</li>
+        <li><svg><use href="#ck"/></svg>กล่องชานอ้อย เข้าไมโครเวฟได้</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    <div class="rv"><span class="note">จาก LINE ลูกค้า</span><h2>คนที่กินทุกวัน</h2></div>
+    <div class="revs">
+      <div class="rev rv"><q>สั่งแพ็กทั้งสัปดาห์มา 4 เดือนแล้ว ไม่ต้องคิดว่าเที่ยงนี้กินอะไร แกงเขียวหวานวันพุธดีที่สุด</q><div class="who"><i>ก</i><div><b>กิ๊ฟ</b><span>พนักงานบัญชี · โชคชัย 4</span></div></div></div>
+      <div class="rev rv"><q>สั่ง 25 กล่องให้ทีมตอนอบรม ไรเดอร์มาตรงเวลา มีชื่อแปะทุกกล่อง ไม่มีใครได้ผิดเมนู</q><div class="who"><i>ต</i><div><b>คุณต้น</b><span>ฝ่ายบุคคล · ลาดพร้าว 71</span></div></div></div>
+      <div class="rev rv"><q>รสชาติเหมือนแม่ทำ ไม่เค็มไม่หวานเกิน ชิฟฟ่อนใบเตยต้องรีบสั่งตั้งแต่วันอังคาร</q><div class="who"><i>บ</i><div><b>บีม</b><span>ลูกค้าประจำ · วังหิน</span></div></div></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fg">
+      <div><a href="#top" class="logo"><i><svg style="color:#22252B"><use href="#pot"/></svg></i><span><b>ครัวบ้านนิ่ม</b><small style="color:#AEB9CC">Baan Nim Kitchen</small></span></a><p style="margin-top:14px">ข้าวกล่องทำเองที่บ้าน ส่งจันทร์–ศุกร์ ขนมโฮมเมดเสาร์-อาทิตย์</p></div>
+      <div><h4>สั่งอาหาร</h4>LINE @baannim.kitchen<br>โทร 08x-xxx-xxxx<br>ตอบแชท 08:00–20:30</div>
+      <div><h4>รอบส่ง</h4>จันทร์–ศุกร์ 11:00–12:30<br>ขนม เสาร์ 10:00<br>หยุดวันนักขัตฤกษ์</div>
+    </div>
+    <div class="fb"><span>© 2570 ครัวบ้านนิ่ม</span><span>ผ่านการอบรมสุขาภิบาลอาหาร · ครัวตรวจสะอาดทุกเดือน</span></div>
+  </div>
+</footer>
+
+<div class="veil" id="veil"></div>
+<aside class="cart" id="cart" aria-hidden="true" aria-label="ตะกร้า">
+  <div class="ch"><h3>ตะกร้าของคุณ</h3><button id="cx" aria-label="ปิดตะกร้า"><svg><use href="#x"/></svg></button></div>
+  <div class="cb" id="cb"></div>
+  <div class="cf">
+    <select id="cz" aria-label="ย่านจัดส่ง"><option value="">เลือกย่านจัดส่ง</option></select>
+    <input id="cn" placeholder="ชื่อ และ ตึก/ชั้น เช่น กิ๊ฟ ตึก B ชั้น 5">
+    <input id="ct" inputmode="tel" placeholder="เบอร์โทร 08x-xxx-xxxx">
+    <div class="row"><span>ค่าอาหาร</span><span id="cs">0.-</span></div>
+    <div class="row"><span>ค่าส่ง</span><span id="cd">-</span></div>
+    <div class="row tot"><span>รวม</span><b id="ctot">0.-</b></div>
+    <p class="cerr" id="cerr" role="status"></p>
+    <button class="btn bb" id="csend"><svg><use href="#line"/></svg>ส่งออร์เดอร์ทาง LINE</button>
+  </div>
+</aside>
+
+<div class="ok" id="ok" role="dialog" aria-modal="true" aria-labelledby="okt">
+  <div class="okb">
+    <div class="tk"><svg><use href="#ck"/></svg></div>
+    <h3 id="okt">ส่งแล้ว (ตัวอย่าง)</h3>
+    <p>ข้อความนี้จะเข้า LINE ของร้าน พี่นิ่มจะยืนยันยอดและส่ง QR พร้อมเพย์</p>
+    <div class="lchat"><div class="lh"><i>นิ่ม</i>LINE · ครัวบ้านนิ่ม</div><div class="bub" id="lm"></div></div>
+    <button class="btn bb" id="okx">ปิด</button>
+  </div>
+</div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.06});
+$$('.rv').forEach(el=>io.observe(el));
+const dr=$('#dr');const tog=o=>{dr.classList.toggle('show',o);dr.setAttribute('aria-hidden',!o)};
+$('#mb').onclick=()=>tog(true);$('#dx').onclick=()=>tog(false);dr.onclick=e=>{if(e.target.closest('a'))tog(false)};
+
+const W=[{d:'จ.',full:'จันทร์',date:11,img:'img/kaprao2.jpg',alt:'กะเพราไก่ไข่ดาว',m:[['กะเพราไก่ไข่ดาว','ใบกะเพราป่า พริกสวน',65,['hot']],['ผัดผักรวมกุ้ง','คะน้า แครอท ถั่วงอก',70,[]],['ไข่เจียวหมูสับ + น้ำพริกเผา','เมนูเด็กทานได้',60,['kid']]]},
+ {d:'อ.',full:'อังคาร',date:12,img:'img/tomyum.jpg',alt:'ต้มยำกุ้งน้ำข้น',m:[['ไข่เจียวฟูหมูสับ','ทอดน้ำมันใหม่ทุกกระทะ',60,['kid']],['ต้มยำกุ้งน้ำข้น (แยกถ้วย)','กุ้งขาว 4 ตัว',85,['hot']],['ผัดผักบุ้งไฟแดง','ใส่หมูกรอบได้ +15',60,['veg']]]},
+ {d:'พ.',full:'พุธ',date:13,img:'img/curry.jpg',alt:'แกงเขียวหวานไก่',m:[['แกงเขียวหวานไก่','พริกแกงตำเอง มะเขือเปราะ',70,['hot']],['ไข่พะโล้หมูสามชั้น','เคี่ยวข้ามคืน',70,['kid']],['ผัดเต้าหู้ทรงเครื่อง','ไม่ใส่เนื้อสัตว์',60,['veg']]],hot:'ขายดี'},
+ {d:'พฤ.',full:'พฤหัสบดี',date:14,img:'img/friedrice.jpg',alt:'ข้าวผัดหมู',m:[['ข้าวผัดหมูใส่ไข่','มะนาว แตงกวา พริกน้ำปลา',65,['kid']],['ต้มจืดเต้าหู้หมูสับ (แยกถ้วย)','สาหร่าย ผักกาดขาว',65,[]],['ผัดพริกขิงถั่วฝักยาว','ไม่ใส่เนื้อสัตว์',60,['veg','hot']]]},
+ {d:'ศ.',full:'ศุกร์',date:15,img:'img/box.jpg',alt:'ข้าวกล่องไก่ทอด',m:[['ไก่ทอดน้ำปลา + น้ำจิ้มแจ่ว','ไก่สะโพกหมักข้ามคืน',70,['kid']],['ผัดซีอิ๊วเส้นใหญ่หมู','กระทะเหล็ก หอมกลิ่นไหม้',65,[]],['ผัดผักรวมเต้าหู้','ไม่ใส่เนื้อสัตว์',60,['veg']]]}];
+const TAGS={hot:['เผ็ด','hot'],veg:['มังสวิรัติ','veg'],kid:['เด็กทานได้','']};
+const Z=[{n:'ลาดพร้าว 80–101 (รอบครัว)',f:0,t:'11:00–11:30'},{n:'โชคชัย 4',f:0,t:'11:20–11:50'},{n:'วังหิน',f:0,t:'11:40–12:10'},{n:'ลาดพร้าว 71',f:20,t:'11:50–12:20'},{n:'เลียบทางด่วน',f:20,t:'12:00–12:30'}];
+// cart: key `${day}|${dish}|${size}` -> qty ; snacks separately
+const cart=new Map(),snacks=new Map();let day=0,size=0;
+const dt=$('#days');W.forEach((w,i)=>{const b=document.createElement('button');b.setAttribute('role','tab');b.innerHTML=`<b>${w.full}</b><span>${w.date} ม.ค. 2570</span>${w.hot?`<i>${w.hot}</i>`:''}`;b.onclick=()=>{day=i;draw()};dt.appendChild(b)});
+function k(d,m,s){return `${d}|${m}|${s}`}
+function draw(){const w=W[day];$$('#days button').forEach((b,i)=>b.setAttribute('aria-selected',i===day));
+ const im=$('#mimg');im.style.opacity=0;setTimeout(()=>{im.src=w.img;im.alt=w.alt;im.style.opacity=1},150);$('#stkD').textContent=w.d;
+ $('#dishes').innerHTML=`<div class="sz">ขนาดกล่อง: <button data-s="0" aria-pressed="${size===0}">ปกติ</button><button data-s="1" aria-pressed="${size===1}">จัมโบ้ +20.-</button></div>`+
+ w.m.map((m,j)=>{const q=cart.get(k(day,j,size))||0;return `<div class="dish"><h3>${m[0]}</h3><p>${m[1]}</p><div class="tags">${m[3].map(t=>`<span class="${TAGS[t][1]}">${TAGS[t][0]}</span>`).join('')}</div><div class="ctr"><span class="pr">${m[2]+size*20}.-</span><div class="stp"><button data-j="${j}" data-v="-1" aria-label="ลด ${m[0]}">−</button><output>${q}</output><button data-j="${j}" data-v="1" aria-label="เพิ่ม ${m[0]}">+</button></div></div></div>`}).join('');
+ $$('#dishes .sz button').forEach(b=>b.onclick=()=>{size=+b.dataset.s;draw()});
+ $$('#dishes .stp button').forEach(b=>b.onclick=()=>{const key=k(day,+b.dataset.j,size);const v=Math.max(0,Math.min(30,(cart.get(key)||0)+(+b.dataset.v)));v?cart.set(key,v):cart.delete(key);draw()});
+ count()}
+function count(){let n=0;cart.forEach(v=>n+=v);let s=0;snacks.forEach(v=>s+=v);$('#bagN').textContent=n+s;
+ const per={};cart.forEach((v,key)=>{const d=key.split('|')[0];per[d]=(per[d]||0)+v});
+ $$('#days button').forEach((b,i)=>{b.querySelector('span').textContent=per[i]?`${per[i]} กล่อง`:`${W[i].date} ม.ค. 2570`});
+ $('#cnt').textContent=n?`เลือกแล้ว ${n} กล่อง · ${Object.keys(per).length} วัน`:'ยังไม่ได้เลือก'}
+draw();
+
+// snacks
+$$('.mini').forEach(b=>b.onclick=()=>{const s=b.dataset.s;snacks.set(s,(snacks.get(s)||0)+1);b.textContent=`ในตะกร้า ${snacks.get(s)}`;b.classList.add('added');count()});
+
+// zones
+[$('#zsel'),$('#cz')].forEach(s=>Z.forEach((z,i)=>{const o=document.createElement('option');o.value=i;o.textContent=z.n;s.appendChild(o)}));
+function zone(i){$$('.map .z').forEach(p=>p.classList.toggle('sel',p.dataset.z==i));$('#zsel').value=i;if(i===''){$('#zres').textContent='เลือกย่านเพื่อดูค่าส่งและเวลาถึง';return}
+ const z=Z[i];$('#zres').innerHTML=`<b>${z.n}</b><br>${z.f?`ค่าส่ง ${z.f}.- ต่อวัน (ฟรีเมื่อสั่ง 6 กล่องขึ้นไปต่อวัน)`:'ส่งฟรีเมื่อสั่ง 3 กล่องขึ้นไปต่อวัน (ต่ำกว่านั้น +15.-)'}<br>ถึงประมาณ ${z.t} น.`;$('#cz').value=i;cartDraw()}
+$$('.map .z').forEach(p=>p.onclick=()=>zone(+p.dataset.z));$('#zsel').onchange=e=>zone(e.target.value===''?'':+e.target.value);
+
+// cart drawer
+const cartEl=$('#cart'),veil=$('#veil');
+function openCart(o){cartEl.classList.toggle('show',o);veil.classList.toggle('show',o);cartEl.setAttribute('aria-hidden',!o);if(o)cartDraw()}
+$('#bag').onclick=()=>openCart(true);$('#cx').onclick=()=>openCart(false);veil.onclick=()=>openCart(false);
+function calc(){const per={};let food=0;cart.forEach((v,key)=>{const [d,j,s]=key.split('|').map(Number);food+=(W[d].m[j][2]+s*20)*v;per[d]=(per[d]||0)+v});
+ let sn=0;snacks.forEach((v,s)=>{sn+=v*(s.startsWith('ชิฟฟ่อน')?180:120)});
+ const zi=$('#cz').value;let ship=null;if(zi!==''){const z=Z[+zi];ship=0;Object.values(per).forEach(n=>{ship+=z.f?(n>=6?0:z.f):(n>=3?0:15)})}
+ return {per,food:food+sn,ship}}
+function cartDraw(){const {per,food,ship}=calc();const cb=$('#cb');
+ if(!cart.size&&!snacks.size){cb.innerHTML='<p class="empty">ยังไม่มีอะไรในตะกร้า<br>เลือกเมนูรายวันด้านบนได้เลย</p>'}
+ else{let h='';Object.keys(per).sort().forEach(d=>{h+=`<div class="cday"><h4>${W[d].full} ${W[d].date} ม.ค.</h4>`;cart.forEach((v,key)=>{const [dd,j,s]=key.split('|').map(Number);if(dd==d)h+=`<div class="cl"><span>${W[dd].m[j][0]}${s?' (จัมโบ้)':''} × ${v}</span><span>${(W[dd].m[j][2]+s*20)*v}.-</span></div>`});h+='</div>'});
+  if(snacks.size){h+='<div class="cday"><h4>ขนม เสาร์ 16 ม.ค.</h4>';snacks.forEach((v,s)=>h+=`<div class="cl"><span>${s} × ${v}</span><span>${v*(s.startsWith('ชิฟฟ่อน')?180:120)}.-</span></div>`);h+='</div>'}cb.innerHTML=h}
+ $('#cs').textContent=food.toLocaleString('th-TH')+'.-';$('#cd').textContent=ship===null?'เลือกย่าน':(ship?ship+'.-':'ฟรี');$('#ctot').textContent=(food+(ship||0)).toLocaleString('th-TH')+'.-'}
+$('#cz').onchange=()=>{zone($('#cz').value===''?'':+$('#cz').value)};
+$('#csend').onclick=()=>{const e=$('#cerr');e.textContent='';if(!cart.size&&!snacks.size){e.textContent='ยังไม่ได้เลือกเมนู';return}
+ if($('#cz').value===''){e.textContent='เลือกย่านจัดส่งก่อน';$('#cz').focus();return}
+ if(!$('#cn').value.trim()){e.textContent='กรอกชื่อและจุดรับของ';$('#cn').focus();return}
+ if(!$('#ct').value.trim()){e.textContent='กรอกเบอร์โทร';$('#ct').focus();return}
+ const {per,food,ship}=calc();let lines=[];Object.keys(per).sort().forEach(d=>{lines.push(`${W[d].full} ${W[d].date} ม.ค.`);cart.forEach((v,key)=>{const [dd,j,s]=key.split('|').map(Number);if(dd==d)lines.push(`  · ${W[dd].m[j][0]}${s?' (จัมโบ้)':''} × ${v}`)})});
+ snacks.forEach((v,s)=>lines.push(`ขนม: ${s} × ${v}`));
+ show(`สั่งข้าวกล่อง สัปดาห์ 11–15 ม.ค. 2570\n${lines.join('\n')}\nส่งที่: ${Z[+$('#cz').value].n} · ${$('#cn').value}\nค่าอาหาร ${food}.- · ค่าส่ง ${ship?ship+'.-':'ฟรี'}\nรวม ${(food+ship).toLocaleString('th-TH')}.-\nโทร ${$('#ct').value}`)};
+$('#officeBtn').onclick=e=>{e.preventDefault();show('สนใจข้าวกล่องออฟฟิศ\nจำนวนประมาณ: 25 กล่อง/วัน\nวันที่: (ระบุ)\nรบกวนส่งใบเสนอราคาและเมนูให้หน่อยค่ะ')};
+
+const ok=$('#ok');function show(t){$('#lm').textContent=t;ok.classList.add('show');$('#okx').focus()}
+const close=()=>ok.classList.remove('show');$('#okx').onclick=close;ok.onclick=e=>{if(e.target===ok)close()};
+addEventListener('keydown',e=>{if(e.key==='Escape'){close();tog(false);openCart(false)}});
+</script>
+</body>
+</html>

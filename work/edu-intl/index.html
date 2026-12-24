@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+<title>โรงเรียนนานาชาติฮาลเดน กรุงเทพฯ · Halden International School Bangkok</title>
+<meta name="description" content="โรงเรียนนานาชาติหลักสูตรอังกฤษ อายุ 2–18 ปี 2 วิทยาเขต สาทรและพระราม 9 นัดเยี่ยมชมโรงเรียนออนไลน์ เลือกวันและเวลาได้เอง">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Noto+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--nv:#001E3B;--nv2:#0B3462;--gd:#CFAC67;--gd2:#B8924A;--gdl:#F6EFE1;--mr:#7A2232;--bl:#0A4592;--ink:#1B2433;--mu:#5A6473;--ln:#E7E1D4;--bg:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:100px}
+body{font-family:'Montserrat','Noto Sans Thai',sans-serif;color:var(--ink);background:var(--bg);font-size:15.5px;line-height:1.75;overflow-x:hidden}
+img,video{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+.wrap{max-width:1360px;margin:0 auto;padding:0 40px}
+.demo{height:32px;background:#0E1622;color:#DCE3EC;font-size:13px;display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden;position:relative;z-index:70}
+.demo b{color:#fff;margin:0 4px}
+header{position:sticky;top:0;z-index:60;background:#fff;transition:box-shadow .3s}
+header.sc{box-shadow:0 4px 18px rgba(0,30,59,.12)}
+.hd{display:flex;justify-content:space-between;align-items:center;height:112px;transition:height .3s}
+header.sc .hd{height:84px}
+header.sc .hr{gap:6px}
+.logo{display:flex;align-items:center;gap:12px}
+.logo svg{width:52px;height:62px;flex:none;transition:.3s}
+header.sc .logo svg{width:42px;height:50px}
+.logo .t{line-height:1.05;color:var(--nv)}
+.logo .t b{display:block;font-weight:700;font-size:19px;letter-spacing:.06em}
+.logo .t span{display:block;font-weight:400;font-size:17px;letter-spacing:.04em}
+.logo .t small{display:block;font-size:9.5px;letter-spacing:.42em;margin-top:5px;color:var(--gd2);font-weight:600}
+.hr{display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.util{display:flex;align-items:center;gap:22px;font-size:13.5px;font-weight:600}
+.util a{display:inline-flex;align-items:center;gap:7px;color:var(--gd2)}
+.util a.ic{color:var(--nv)}
+.util svg{width:17px;height:17px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--gd);color:#fff;font-weight:600;padding:10px 20px;transition:background .2s,transform .2s;white-space:nowrap;font-size:14.5px}
+.btn:hover{background:var(--gd2)}
+.btn.nv{background:var(--nv)}.btn.nv:hover{background:var(--nv2)}
+.btn.ol{background:transparent;border:1.5px solid #fff;color:#fff}
+.btn.ol:hover{background:#fff;color:var(--nv)}
+nav ul{display:flex;list-style:none;gap:4px}
+nav a{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;font-size:13px;font-weight:600;color:var(--nv);letter-spacing:.04em;white-space:nowrap;border-bottom:2px solid transparent}
+nav a:hover{border-color:var(--gd)}
+nav a i{width:0;height:0;border-left:3.5px solid transparent;border-right:3.5px solid transparent;border-top:4px solid currentColor;opacity:.6}
+.burger{display:none;width:44px;height:44px;background:var(--nv);align-items:center;justify-content:center}
+.burger span,.burger span:before,.burger span:after{display:block;width:20px;height:2px;background:#fff;position:relative}
+.burger span:before,.burger span:after{content:"";position:absolute;left:0}
+.burger span:before{top:-6px}.burger span:after{top:6px}
+.drawer{position:fixed;inset:0;z-index:90;background:rgba(0,20,40,.55);opacity:0;visibility:hidden;transition:.3s}
+.drawer.op{opacity:1;visibility:visible}
+.drawer .pn{position:absolute;right:0;top:0;bottom:0;width:min(340px,86vw);background:var(--nv);color:#fff;padding:26px;transform:translateX(100%);transition:transform .35s;overflow:auto}
+.drawer.op .pn{transform:none}
+.drawer .x{position:absolute;right:18px;top:16px;font-size:30px;color:#fff;line-height:1}
+.drawer ul{list-style:none;margin-top:44px}
+.drawer li a{display:block;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.12);font-weight:600;letter-spacing:.04em}
+.drawer .btn{margin-top:22px;width:100%}
+.drawer p{font-size:13.5px;opacity:.75;margin-top:20px}
+.hero{position:relative;height:calc(100vh - 144px);min-height:560px;max-height:880px;overflow:hidden;background:var(--nv);color:#fff}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,20,40,.74) 0%,rgba(0,20,40,.3) 55%,rgba(0,20,40,.05) 100%)}
+.cap{position:absolute;left:0;right:0;bottom:120px;z-index:2}
+.cap .in{position:relative}
+.cap .s{position:absolute;left:40px;right:40px;bottom:0;opacity:0;transform:translateY(26px);transition:opacity .8s,transform .8s;pointer-events:none}
+.cap .s.on{opacity:1;transform:none;pointer-events:auto}
+.cap .kick{display:inline-block;font-size:13px;letter-spacing:.24em;font-weight:600;color:var(--gd);margin-bottom:14px}
+.cap h1,.cap h2{font-weight:700;font-size:clamp(32px,4.4vw,60px);line-height:1.18;max-width:780px}
+.cap p{max-width:560px;margin-top:16px;font-size:17px;opacity:.92}
+.cap .big{display:flex;gap:44px;margin-top:10px}
+.cap .big div{border-left:3px solid var(--gd);padding-left:16px}
+.cap .big b{display:block;font-size:clamp(40px,5vw,72px);font-weight:600;line-height:1}
+.cap .big span{font-size:14px;opacity:.85}
+.cap .btn{margin-top:26px}
+.dots{position:absolute;left:0;right:0;bottom:0;height:56px;background:rgba(0,20,40,.55);z-index:3;display:flex;align-items:center;justify-content:center;gap:10px}
+.dots button{width:30px;height:4px;background:rgba(255,255,255,.35);transition:.3s}
+.dots button.on{background:var(--gd);width:46px}
+.dn{position:absolute;right:0;bottom:0;width:56px;height:56px;background:var(--nv);z-index:4;display:flex;align-items:center;justify-content:center}
+.dn svg{width:22px;height:22px;stroke:#fff;animation:bob 1.8s infinite}
+@keyframes bob{50%{transform:translateY(4px)}}
+.pp{position:absolute;right:72px;bottom:12px;z-index:4;width:32px;height:32px;border:1px solid rgba(255,255,255,.6);border-radius:50%;display:flex;align-items:center;justify-content:center}
+.pp svg{width:12px;height:12px;fill:#fff}
+.tg{font-weight:700;color:var(--gd);font-size:clamp(32px,4.2vw,58px);line-height:1.2;text-align:center}
+.tl{font-weight:700;color:var(--nv);font-size:22px;display:inline-block;padding-bottom:8px;border-bottom:1.5px solid var(--gd);padding-right:30px;margin-bottom:18px}
+section{position:relative}
+.wel{padding:44px 0 20px;overflow:hidden}
+.wel .wm{position:absolute;left:3%;top:10px;width:300px;opacity:.045;pointer-events:none}
+.wel .in{max-width:1080px;margin:0 auto;padding:0 40px;position:relative}
+.wel p{text-align:left;margin-top:16px;color:#22304A}
+.wel .bt{display:flex;justify-content:center;gap:22px;margin-top:26px;flex-wrap:wrap}
+.wel .bt .btn{padding:14px 26px;font-size:15.5px}
+.exs{padding:50px 0 10px;overflow:hidden}
+.exs .wm2{position:absolute;right:8%;top:40px;width:300px;opacity:.05}
+.rv{max-width:1160px;margin:34px auto 0;position:relative;display:grid;grid-template-columns:1.15fr 1fr;background:var(--nv);color:#fff;overflow:hidden}
+.rv .ph{position:relative;min-height:420px}
+.rv .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.rv .ph:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,20,40,.85),rgba(0,20,40,0) 60%)}
+.rv .ph .t{position:absolute;left:30px;right:30px;bottom:28px;z-index:2}
+.rv .ph .t b{display:block;font-size:26px;line-height:1.3}
+.rv .ph .t span{font-size:14px;opacity:.85;letter-spacing:.04em}
+.rv .pa{padding:36px 34px;display:flex;flex-direction:column;gap:18px}
+.rv .pa h3{font-size:19px;text-align:center;font-weight:600}
+.rv .tri{display:grid;grid-template-columns:repeat(3,1fr);text-align:center}
+.rv .tri div+div{border-left:1px solid rgba(255,255,255,.25)}
+.rv .tri small{display:block;color:var(--gd);font-weight:600;letter-spacing:.1em;font-size:12px}
+.rv .tri b{display:block;font-size:44px;font-weight:600;line-height:1.1}
+.rv .tri b sup{font-size:18px}
+.rv .tri span.g{font-size:12.5px;opacity:.85}
+.rv .dest{background:var(--mr);padding:16px 18px;display:grid;grid-template-columns:1.2fr repeat(4,1fr);gap:8px;align-items:center;text-align:center}
+.rv .dest p{font-size:12.5px;text-align:left;line-height:1.45}
+.rv .dest b{display:block;font-size:20px}
+.rv .dest span{font-size:11.5px;opacity:.85}
+.rv .nt{font-size:13px;opacity:.85;line-height:1.6}
+.rv .nt a{color:var(--gd);font-weight:600}
+.plc{padding:64px 0 30px}
+.plc .grid{display:grid;grid-template-columns:1.1fr 1fr;gap:50px;align-items:center;margin-top:12px}
+.bars{display:flex;flex-direction:column;gap:16px}
+.bar{display:grid;grid-template-columns:150px 1fr 54px;gap:14px;align-items:center;font-size:14.5px;font-weight:500}
+.bar i{display:block;height:12px;background:var(--gdl);position:relative;overflow:hidden}
+.bar i:after{content:"";position:absolute;left:0;top:0;bottom:0;width:var(--w);background:var(--nv);transform-origin:left;transform:scaleX(0);transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.bars.in .bar i:after{transform:scaleX(1)}
+.bar b{text-align:right;color:var(--nv)}
+.fac{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--ln)}
+.fac div{padding:22px 24px;border-bottom:1px solid var(--ln)}
+.fac div:nth-child(odd){border-right:1px solid var(--ln)}
+.fac div:nth-last-child(-n+2){border-bottom:0}
+.fac b{display:block;font-size:36px;font-weight:600;color:var(--mr);line-height:1.1}
+.fac span{font-size:13.5px;color:var(--mu)}
+.awd{padding:40px 0 50px}
+.lau{display:grid;grid-template-columns:1fr 1.25fr 1fr;align-items:end;text-align:center;margin-top:24px;color:var(--gd)}
+.lau .l{position:relative;width:170px;height:110px;margin:0 auto}
+.lau .mid .l{width:230px;height:140px}
+.lau .l svg{position:absolute;inset:0;width:100%;height:100%}
+.lau .l b{position:absolute;left:0;right:0;top:50%;transform:translateY(-58%);font-size:46px;font-weight:300;color:var(--gd2)}
+.lau .mid .l b{font-size:64px}
+.lau h5{font-size:15px;font-weight:700;line-height:1.4;margin-top:6px}
+.lau .mid h5{font-size:21px}
+.band{background:var(--bl);color:#fff}
+.band .wrap{display:grid;grid-template-columns:repeat(5,1fr);text-align:center;padding-top:22px;padding-bottom:22px}
+.band b{display:block;font-size:20px;font-weight:500;line-height:1.3}
+.band span{font-size:13.5px;opacity:.85}
+.life{background:var(--bl);color:#fff;margin-top:14px;padding:26px 0;overflow:hidden}
+.life .wm3{position:absolute;right:12%;bottom:40px;width:240px;opacity:.08}
+.life .g{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:stretch}
+.life .im{position:relative;aspect-ratio:4/3.3;overflow:hidden}
+.life .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .45s}
+.life .im img.fd{opacity:0}
+.life .tx{display:flex;flex-direction:column;padding:16px 10px 6px 0;position:relative}
+.life h2{font-weight:400;color:var(--gd);font-size:clamp(30px,3.2vw,46px);line-height:1.2}
+.life h4{font-size:18px;margin-top:14px;font-weight:700}
+.life p{font-size:14.5px;margin-top:8px;text-align:left;opacity:.95;min-height:130px}
+.life .th{display:flex;gap:12px;margin-top:auto;padding-top:24px}
+.life .th button{flex:1;aspect-ratio:1.1;border:3px solid transparent;opacity:.65;transition:.25s;overflow:hidden;background:#000}
+.life .th button img{width:100%;height:100%;object-fit:cover}
+.life .th button.on,.life .th button:hover{border-color:#fff;opacity:1}
+.spot{padding:56px 0 64px;background:#F3F4F6;overflow:hidden}
+.spot .trk{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 4*18px)/5);gap:18px;margin-top:34px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.spot .trk::-webkit-scrollbar{display:none}
+.nw{background:#fff;display:flex;flex-direction:column;scroll-snap-align:start;cursor:pointer;transition:transform .25s,box-shadow .25s}
+.nw:hover{transform:translateY(-4px);box-shadow:0 12px 30px rgba(0,30,59,.12)}
+.nw .b{padding:16px 16px 12px;flex:1}
+.nw h3{font-size:15.5px;line-height:1.45;color:var(--nv);font-weight:700}
+.nw time{display:block;font-size:12px;color:var(--gd2);margin:6px 0}
+.nw p{font-size:13px;color:var(--mu);line-height:1.6;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.nw img{aspect-ratio:4/3;object-fit:cover;width:100%}
+.ar{display:flex;justify-content:center;gap:10px;margin-top:24px}
+.ar button{width:46px;height:46px;border:1.5px solid var(--nv);display:flex;align-items:center;justify-content:center;color:var(--nv);transition:.2s}
+.ar button:hover{background:var(--nv);color:#fff}
+.ar svg{width:18px;height:18px}
+.aca{padding:70px 0 30px}
+.stg{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:40px}
+.stg .im{aspect-ratio:3/4.4;overflow:hidden}
+.stg img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.stg article:hover img{transform:scale(1.05)}
+.stg h3{font-size:26px;font-weight:700;color:var(--nv);padding:14px 0 10px;border-bottom:1.5px solid var(--gd);display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.stg h3 small{font-size:13px;font-weight:600;color:var(--gd2);white-space:nowrap}
+.stg p{font-size:13.5px;margin-top:14px;text-align:left;color:#22304A}
+.stg .fee{font-size:13px;margin-top:10px;color:var(--nv);font-weight:600}
+.cam{padding:60px 0 40px}
+.cg{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:36px}
+.cg .c{position:relative;aspect-ratio:1.5;overflow:hidden;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px}
+.cg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1s}
+.cg .c:hover img{transform:scale(1.04)}
+.cg .c:after{content:"";position:absolute;inset:0;background:rgba(0,20,40,.42)}
+.cg .c>*:not(img){position:relative;z-index:2}
+.cg h3{font-size:clamp(34px,3.8vw,58px);font-weight:700;line-height:1.15}
+.cg h4{font-size:16px;font-weight:600;margin:4px 0 6px}
+.cg p{font-size:13.5px;opacity:.92;max-width:380px;margin-bottom:20px}
+.tour{padding:70px 0 80px;background:var(--gdl)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);margin:40px 0 44px;counter-reset:s}
+.steps div{padding:0 22px 0 0;position:relative}
+.steps div:before{counter-increment:s;content:"0" counter(s);display:block;font-size:34px;font-weight:300;color:var(--gd2);line-height:1}
+.steps div:after{content:"";position:absolute;left:62px;right:22px;top:17px;height:1px;background:var(--gd)}
+.steps div:last-child:after{display:none}
+.steps b{display:block;font-size:16.5px;color:var(--nv);margin-top:10px}
+.steps p{font-size:13.5px;color:var(--mu);margin-top:4px}
+.bk{display:grid;grid-template-columns:1.55fr 1fr;background:#fff;box-shadow:0 20px 50px rgba(0,30,59,.08)}
+.bk .l{padding:34px 36px;min-width:0}
+.bk .r{background:var(--nv);color:#fff;padding:34px 32px;display:flex;flex-direction:column}
+.fl{font-size:12.5px;font-weight:700;letter-spacing:.12em;color:var(--nv);margin:24px 0 10px;display:flex;align-items:center;gap:10px}
+.fl:first-child{margin-top:0}
+.fl i{display:inline-flex;width:22px;height:22px;border-radius:50%;background:var(--nv);color:#fff;font-style:normal;font-size:11.5px;align-items:center;justify-content:center;letter-spacing:0}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.seg button{border:1.5px solid var(--ln);padding:12px 14px;text-align:left;transition:.2s;line-height:1.4}
+.seg button b{display:block;color:var(--nv);font-size:15px}
+.seg button span{font-size:12.5px;color:var(--mu)}
+.seg button.on{border-color:var(--nv);background:#F2F5F9;box-shadow:inset 0 0 0 1px var(--nv)}
+.cal{border:1.5px solid var(--ln);padding:14px 16px}
+.cal .mh{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.cal .mh b{color:var(--nv);font-size:15.5px}
+.cal .mh button{width:34px;height:34px;border:1px solid var(--ln);display:flex;align-items:center;justify-content:center}
+.cal .mh button:disabled{opacity:.3;cursor:default}
+.cal .mh svg{width:15px;height:15px}
+.cal .gr{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.cal .gr .w{font-size:11.5px;color:var(--mu);font-weight:600;padding:4px 0}
+.cal .gr button{height:40px;font-size:14px;font-weight:500;position:relative;transition:.15s}
+.cal .gr button:not(:disabled):hover{background:#F2F5F9}
+.cal .gr button:disabled{color:#C3C8CF;cursor:default}
+.cal .gr button.full{text-decoration:line-through}
+.cal .gr button.oh:after{content:"";position:absolute;left:50%;bottom:5px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--gd)}
+.cal .gr button.on{background:var(--nv);color:#fff}
+.cal .lg{display:flex;gap:18px;font-size:12px;color:var(--mu);margin-top:10px;flex-wrap:wrap}
+.cal .lg span{display:inline-flex;align-items:center;gap:6px}
+.cal .lg i{width:8px;height:8px;border-radius:50%;background:var(--gd)}
+.cal .lg s{color:#C3C8CF}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.slots button{border:1.5px solid var(--ln);padding:10px 6px;font-weight:600;color:var(--nv);font-size:14.5px;line-height:1.3}
+.slots button small{display:block;font-weight:400;font-size:11.5px;color:var(--mu)}
+.slots button.on{background:var(--nv);color:#fff;border-color:var(--nv)}
+.slots button.on small{color:#CFD8E3}
+.slots button:disabled{opacity:.4;cursor:default}
+.hint{font-size:13px;color:var(--mu)}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fg label{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:600;color:var(--nv);min-width:0}
+.fg label.w2{grid-column:span 2}
+.fg input,.fg select,.fg textarea{border:1.5px solid var(--ln);padding:11px 12px;font-weight:400;font-size:14.5px;color:var(--ink);background:#fff;outline:none;border-radius:0;width:100%}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--nv)}
+.fg .er{border-color:#C0392B}
+.bk .r h3{font-size:20px;font-weight:600;color:var(--gd)}
+.bk .r .sm{margin-top:18px;display:flex;flex-direction:column;font-size:14px}
+.bk .r .sm div{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.14)}
+.bk .r .sm span{opacity:.7;white-space:nowrap}
+.bk .r .sm b{text-align:right;font-weight:600}
+.bk .r .inc{font-size:13px;margin-top:20px;opacity:.88}
+.bk .r .inc li{list-style:none;padding-left:22px;position:relative;margin-top:6px}
+.bk .r .inc li:before{content:"";position:absolute;left:2px;top:7px;width:10px;height:6px;border-left:2px solid var(--gd);border-bottom:2px solid var(--gd);transform:rotate(-45deg)}
+.bk .r .btn{margin-top:auto;padding:15px;font-size:16px;width:100%}
+.bk .r .pv{font-size:12px;opacity:.6;margin-top:10px;text-align:center}
+.bk .r .msg{font-size:13px;color:#FFD9A0;margin-top:10px;min-height:20px;text-align:center}
+.pri{padding:70px 0 50px}
+.pg{max-width:1000px;margin:30px auto 0;display:grid;grid-template-columns:1fr 1fr}
+.pg img{width:100%;aspect-ratio:1;object-fit:cover}
+.pg .t{padding:30px 0 30px 28px;display:flex;flex-direction:column;justify-content:center}
+.pg .t.rt{padding:30px 28px 30px 0}
+.pg h3{font-size:24px;color:var(--nv);font-weight:700}
+.pg .rl{color:var(--nv);font-size:14.5px;margin-top:4px}
+.pg q{display:block;font-size:14px;margin-top:18px;text-align:left;color:#22304A}
+.pg .btn{align-self:center;margin-top:22px;padding:12px 22px}
+.mem{border-top:1px solid var(--ln);border-bottom:1px solid var(--nv);padding:34px 0}
+.mem .wrap{display:flex;justify-content:space-around;align-items:center;flex-wrap:wrap;gap:26px 40px}
+.mem div{display:flex;align-items:center;gap:10px;color:#7D8696;font-weight:700;letter-spacing:.06em;font-size:14px;line-height:1.15}
+.mem svg{width:34px;height:34px;flex:none}
+.mem small{display:block;font-weight:500;font-size:10.5px;letter-spacing:.1em}
+footer{padding:44px 0 0;position:relative;overflow:hidden}
+.fg2{display:grid;grid-template-columns:.8fr 1fr 1.3fr 1.3fr;gap:34px}
+.fg2 .lg{display:flex;flex-direction:column;align-items:center;text-align:center;color:var(--nv)}
+.fg2 .lg svg{width:96px;height:114px}
+.fg2 .lg b{font-size:16px;letter-spacing:.12em;margin-top:10px}
+.fg2 .lg small{font-size:11px;letter-spacing:.3em;font-weight:600;color:var(--gd2)}
+.fg2 h4{font-size:14px;color:var(--nv);font-weight:700;display:inline-block;border-bottom:2px solid var(--nv);padding-bottom:3px;margin-bottom:10px}
+.fg2 h5{font-size:15.5px;color:var(--nv);font-weight:700;line-height:1.35;margin-bottom:12px}
+.fg2 ul{list-style:none;margin-bottom:20px}
+.fg2 li{font-size:14px;color:#22304A;padding:2px 0}
+.fg2 .ct{font-size:13.5px;display:flex;gap:10px;margin-bottom:10px;color:#22304A}
+.fg2 .ct svg{width:17px;height:17px;flex:none;margin-top:3px;stroke:var(--nv)}
+.fg2 .so{display:flex;gap:10px;margin:6px 0 18px}
+.fg2 .so a{width:32px;height:32px;display:flex;align-items:center;justify-content:center;color:var(--nv);border:1px solid var(--ln)}
+.fg2 .so svg{width:16px;height:16px}
+.fg2 .ob{display:inline-block;border:1.5px solid var(--nv);color:var(--nv);font-weight:700;padding:9px 16px;font-size:14px}
+.fb{border-top:1px solid #C9D2DE;margin-top:34px;padding:18px 0;font-size:13px;color:var(--mu);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.md{position:fixed;inset:0;z-index:95;background:rgba(0,20,40,.6);display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;visibility:hidden;transition:.3s}
+.md.op{opacity:1;visibility:visible}
+.md .bx{background:#fff;max-width:620px;width:100%;max-height:90vh;overflow:auto;position:relative;transform:translateY(20px);transition:.3s}
+.md.op .bx{transform:none}
+.md .x{position:absolute;right:12px;top:8px;font-size:30px;color:#fff;z-index:2;width:40px;height:40px;background:rgba(0,30,59,.6);line-height:1}
+.md .bx>img{width:100%;aspect-ratio:16/8;object-fit:cover}
+.md .bd{padding:26px 30px 30px}
+.md .bd time{font-size:13px;color:var(--gd2);font-weight:600}
+.md .bd h3{font-size:22px;color:var(--nv);line-height:1.4;margin:4px 0 12px}
+.md .bd p{font-size:14.5px;color:#22304A;margin-bottom:12px}
+.ok .bd{text-align:center;padding-top:40px}
+.ok .ck{width:62px;height:62px;border-radius:50%;background:var(--nv);margin:6px auto 14px;display:flex;align-items:center;justify-content:center}
+.ok .ck svg{width:30px;height:30px;stroke:var(--gd)}
+.line{background:#8CABD9;border-radius:14px;padding:12px;margin:16px 0 8px;text-align:left}
+.line .lh{display:flex;align-items:center;gap:8px;color:#fff;font-weight:600;font-size:13.5px;margin-bottom:10px}
+.line .lh i{background:#06C755;color:#fff;font-style:normal;font-size:10px;font-weight:800;padding:3px 6px;border-radius:5px}
+.line .bub{background:#fff;border-radius:4px 16px 16px 16px;padding:12px 14px;font-size:13.5px;white-space:pre-line;line-height:1.6;max-width:92%}
+.line small{display:block;font-size:11px;color:#fff;margin-top:6px}
+.up{opacity:0;transform:translateY(34px);transition:opacity .9s,transform .9s}
+.up.in{opacity:1;transform:none}
+.d1{transition-delay:.12s}.d2{transition-delay:.24s}.d3{transition-delay:.36s}
+@media (max-width:1180px){
+ nav,.util .ph{display:none}
+ .burger{display:flex}
+ .hd,header.sc .hd{height:84px}
+header.sc .hr{gap:6px}
+ .spot .trk{grid-auto-columns:calc((100% - 2*18px)/3)}
+ .hero{height:calc(100vh - 116px)}
+}
+@media (max-width:900px){
+ .wrap{padding:0 22px}
+ .cap .s{left:22px;right:22px}
+ .rv,.plc .grid,.life .g,.bk,.cg{grid-template-columns:1fr}
+ .rv .ph{min-height:300px}
+ .stg{grid-template-columns:1fr 1fr}
+ .steps{grid-template-columns:1fr 1fr;gap:26px 0}
+ .steps div:nth-child(2):after{display:none}
+ .band .wrap{grid-template-columns:repeat(3,1fr);gap:16px 0}
+ .fg2{grid-template-columns:1fr 1fr}
+ .pg{grid-template-columns:1fr}
+ .pg .t,.pg .t.rt{padding:24px 4px 34px}
+ .pg .p2img{order:3}.pg .p2t{order:4}
+ .lau{grid-template-columns:1fr;gap:26px}
+}
+@media (max-width:600px){
+ body{font-size:15px}
+ .hd,header.sc .hd{height:72px}
+ .logo{gap:9px}
+ .logo svg,header.sc .logo svg{width:36px;height:44px}
+ .logo .t b{font-size:15px}.logo .t span{font-size:11.5px}.logo .t small{font-size:8px;letter-spacing:.3em;margin-top:3px}
+ .util{gap:8px}.util .bk1 span{display:none}.util .bk1{padding:10px 12px}
+ .util a.ic{display:none}
+ .hero{height:calc(100svh - 104px);min-height:560px}
+ .cap{bottom:84px}
+ .cap .s{left:22px;right:22px}
+ .cap .kick{font-size:11px;letter-spacing:.16em}
+ .tg{font-size:30px}
+ .cap .big{gap:18px}
+ .cap .big b{font-size:38px}
+ .cap p{font-size:15px}
+ .wel .in{padding:0 22px}
+ .rv .pa{padding:26px 18px}
+ .rv .tri b{font-size:34px}
+ .rv .dest{grid-template-columns:repeat(4,1fr)}
+ .rv .dest p{grid-column:span 4}
+ .bar{grid-template-columns:104px 1fr 40px;font-size:13.5px;gap:10px}
+ .fac div{padding:16px}
+ .fac b{font-size:28px}
+ .band .wrap{grid-template-columns:1fr 1fr}
+ .band .wrap div:last-child{grid-column:span 2}
+ .life .th{gap:6px}
+ .spot .trk{grid-auto-columns:78%}
+ .stg{grid-template-columns:1fr}
+ .stg .im{aspect-ratio:4/3}
+ .cg .c{aspect-ratio:auto;min-height:340px}
+ .steps{grid-template-columns:1fr}
+ .steps div:after{display:none}
+ .bk .l{padding:24px 16px}.bk .r{padding:26px 18px}
+ .seg,.fg{grid-template-columns:1fr}
+ .fg label.w2{grid-column:auto}
+ .slots{grid-template-columns:1fr 1fr}
+ .cal{padding:12px 6px}
+ .cal .gr{gap:2px}
+ .cal .gr button{height:38px}
+ .fg2{grid-template-columns:1fr}
+ .md .bd{padding:22px 18px 24px}
+}
+</style>
+</head>
+<body>
+<div class="demo">เว็บไซต์ตัวอย่างโดย <b>ทีม SBL</b> · ข้อมูลสมมติ</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <symbol id="crest" viewBox="0 0 100 120">
+   <path d="M50 4 L92 14 V58 C92 86 72 104 50 116 C28 104 8 86 8 58 V14 Z" fill="#001E3B"/>
+   <path d="M50 10 L86 19 V58 C86 82 69 98 50 109 C31 98 14 82 14 58 V19 Z" fill="none" stroke="#CFAC67" stroke-width="2"/>
+   <path d="M50 22 l3.2 6.6 7.2 1 -5.2 5 1.2 7.2 -6.4-3.4 -6.4 3.4 1.2-7.2 -5.2-5 7.2-1z" fill="#CFAC67"/>
+   <path d="M24 60 Q37 53 50 60 Q63 53 76 60 V78 Q63 71 50 78 Q37 71 24 78 Z" fill="#fff"/>
+   <path d="M50 60 V78" stroke="#001E3B" stroke-width="1.6"/>
+   <path d="M22 88 Q29 84 36 88 T50 88 T64 88 T78 88" fill="none" stroke="#CFAC67" stroke-width="2.4"/>
+   <path d="M28 96 Q34 92 40 96 T52 96 T64 96 T72 96" fill="none" stroke="#CFAC67" stroke-width="2"/>
+  </symbol>
+  <symbol id="i-ph" viewBox="0 0 24 24"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s7-6 7-12a7 7 0 0 0-14 0c0 6 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></g></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+  <symbol id="i-fb" viewBox="0 0 24 24"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H7v4h3v7h4v-7h3l1-4h-4V8z" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="i-ig" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/></g></symbol>
+  <symbol id="i-yt" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.5v5l4.5-2.5z"/></g></symbol>
+ </defs>
+</svg>
+
+<header id="hdr">
+ <div class="wrap hd">
+  <a href="#top" class="logo" aria-label="Halden International School Bangkok">
+   <svg><use href="#crest"/></svg>
+   <span class="t"><b>HALDEN</b><span>INTERNATIONAL SCHOOL</span><small>BANGKOK</small></span>
+  </a>
+  <div class="hr">
+   <div class="util">
+    <a href="#tour" class="ic" aria-label="ค้นหา"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+    <a href="#contact" class="ic" aria-label="อีเมล"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14"/><path d="m3 6 9 7 9-7"/></svg></a>
+    <a href="tel:08x-xxx-xxxx" class="ph"><svg><use href="#i-ph"/></svg>สาทร</a>
+    <a href="tel:08x-xxx-xxxx" class="ph"><svg><use href="#i-ph"/></svg>พระราม 9</a>
+    <a href="#tour" class="btn bk1" style="color:#fff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>นัดเยี่ยมชมโรงเรียน</span></a>
+    <button class="burger" id="bg" aria-label="เมนู"><span></span></button>
+   </div>
+   <nav aria-label="เมนูหลัก">
+    <ul>
+     <li><a href="#tour">การรับสมัคร<i></i></a></li>
+     <li><a href="#welcome">เกี่ยวกับโรงเรียน<i></i></a></li>
+     <li><a href="#academic">หลักสูตร<i></i></a></li>
+     <li><a href="#campus">วิทยาเขต<i></i></a></li>
+     <li><a href="#spot">ข่าวและกิจกรรม<i></i></a></li>
+     <li><a href="#contact">ติดต่อเรา</a></li>
+    </ul>
+   </nav>
+  </div>
+ </div>
+</header>
+
+<div class="drawer" id="dw">
+ <div class="pn">
+  <button class="x" aria-label="ปิด">×</button>
+  <ul>
+   <li><a href="#tour">การรับสมัคร</a></li>
+   <li><a href="#welcome">เกี่ยวกับโรงเรียน</a></li>
+   <li><a href="#academic">หลักสูตร</a></li>
+   <li><a href="#campus">วิทยาเขต</a></li>
+   <li><a href="#spot">ข่าวและกิจกรรม</a></li>
+   <li><a href="#contact">ติดต่อเรา</a></li>
+  </ul>
+  <a href="#tour" class="btn">นัดเยี่ยมชมโรงเรียน</a>
+  <p>สาทร 08x-xxx-xxxx · พระราม 9 08x-xxx-xxxx<br>ฝ่ายรับสมัคร จันทร์–ศุกร์ 08:00–16:30 น.</p>
+ </div>
+</div>
+
+<main id="top">
+<section class="hero">
+ <video autoplay muted loop playsinline poster="img/hero.jpg" id="hv"><source src="img/hero.mp4" type="video/mp4"></video><!-- pexels video 12724042 -->
+ <div class="cap">
+  <div class="wrap in">
+   <div class="s on">
+    <span class="kick">HALDEN INTERNATIONAL SCHOOL BANGKOK</span>
+    <h1>โรงเรียนนานาชาติหลักสูตรอังกฤษ<br>สำหรับเด็ก 2–18 ปี</h1>
+    <p>2 วิทยาเขตใจกลางกรุงเทพฯ ห้องเรียนไม่เกิน 20 คน นักเรียนจาก 46 สัญชาติ</p>
+    <a href="#tour" class="btn">นัดเยี่ยมชมโรงเรียน</a>
+   </div>
+   <div class="s">
+    <span class="kick">ผลสอบปีการศึกษา 2569</span>
+    <div class="big"><div><b>71%</b><span>A-Level · A*/A</span></div><div><b>83%</b><span>AS Level · A/B</span></div><div><b>78%</b><span>IGCSE · A*/A</span></div></div>
+   </div>
+   <div class="s">
+    <span class="kick">OPEN HOUSE · 23 มกราคม 2570</span>
+    <h2>Open House ปฐมวัย<br>เสาร์ 23 ม.ค. 09:30–11:30 น.</h2>
+    <p>ชมห้องเรียน ทดลองเรียนกับครูประจำชั้น และคุยกับฝ่ายรับสมัครแบบตัวต่อตัว</p>
+    <a href="#tour" class="btn" data-oh>จองที่นั่ง Open House</a>
+   </div>
+  </div>
+ </div>
+ <div class="dots" id="dots"><button class="on" aria-label="สไลด์ 1"></button><button aria-label="สไลด์ 2"></button><button aria-label="สไลด์ 3"></button></div>
+ <button class="pp" id="pp" aria-label="หยุดวิดีโอ"><svg viewBox="0 0 12 12" id="ppi"><rect x="2" y="1" width="3" height="10"/><rect x="7" y="1" width="3" height="10"/></svg></button>
+ <a href="#welcome" class="dn" aria-label="เลื่อนลง"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="m5 9 7 7 7-7"/></svg></a>
+</section>
+
+<section class="wel" id="welcome">
+ <svg class="wm" viewBox="0 0 100 120"><use href="#crest"/></svg>
+ <div class="in">
+  <h2 class="tg up">ยินดีต้อนรับสู่ฮาลเดน</h2>
+  <p class="up">โรงเรียนนานาชาติฮาลเดน กรุงเทพฯ สอนตามหลักสูตรอังกฤษ (English National Curriculum) สำหรับนักเรียนชายและหญิงอายุ 2–18 ปี ใน 2 วิทยาเขต คือ สาทร และพระราม 9 เปิดสอนมาตั้งแต่ปี 2549 ปัจจุบันมีนักเรียน 1,240 คน และครู 168 คน ครูประจำชั้นทุกคนมีใบประกอบวิชาชีพครูจากประเทศต้นทาง</p>
+  <p class="up d1">นักเรียนสอบ IGCSE ในชั้น Year 11 และ A-Level ในชั้น Year 13 ผลสอบของเราสูงกว่าค่าเฉลี่ยโลกต่อเนื่องมา 12 ปี ศิษย์เก่าศึกษาต่อทั้งในสหราชอาณาจักร สหรัฐอเมริกา ออสเตรเลีย และมหาวิทยาลัยชั้นนำในไทย</p>
+  <p class="up d2">นอกจากวิชาการ เราให้น้ำหนักกับการดูแลรายบุคคล (Pastoral Care) นักเรียนทุกคนมีครูที่ปรึกษาประจำบ้าน (House Tutor) ที่ติดตามทั้งผลการเรียน สุขภาพใจ และกิจกรรมนอกห้องเรียน และนัดคุยกับผู้ปกครองทุกภาคเรียน</p>
+  <div class="bt up d3"><a href="#tour" class="btn" data-camp="0">วิทยาเขตสาทร</a><a href="#tour" class="btn" data-camp="1">วิทยาเขตพระราม 9</a></div>
+ </div>
+</section>
+
+<section class="exs">
+ <svg class="wm2" viewBox="0 0 100 120"><use href="#crest"/></svg>
+ <div class="wrap">
+  <h2 class="tg up">ผลสอบ IGCSE / A-Level</h2>
+  <div class="rv up">
+   <div class="ph"><img src="img/res.jpg" alt="นักเรียนชั้น Year 13 ในชุดครุยวันจบการศึกษา" loading="lazy"><!-- pexels 38594994 -->
+    <div class="t"><b>ผลสอบโดดเด่น<br>รุ่นปีการศึกษา 2569</b><span>ยินดีกับนักเรียนทุกคน</span></div></div>
+   <div class="pa">
+    <h3>ผลสอบวิทยาเขตสาทร ปี 2569</h3>
+    <div class="tri">
+     <div><small>IGCSE</small><b><span data-n="78">0</span><sup>%</sup></b><span class="g">A*/A</span></div>
+     <div><small>AS LEVEL</small><b><span data-n="83">0</span><sup>%</sup></b><span class="g">A/B</span></div>
+     <div><small>A LEVEL</small><b><span data-n="71">0</span><sup>%</sup></b><span class="g">A*/A</span></div>
+    </div>
+    <div class="dest">
+     <p><b style="font-size:14px;display:inline">รุ่นปี 2569</b><br>ได้รับข้อเสนอจากมหาวิทยาลัย 112 แห่ง</p>
+     <div><b>38%</b><span>อังกฤษ</span></div><div><b>27%</b><span>สหรัฐฯ</span></div><div><b>21%</b><span>ไทย</span></div><div><b>14%</b><span>อื่นๆ</span></div>
+    </div>
+    <p class="nt">เปิดรับสมัครชั้น Nursery ถึง Year 12 สำหรับเปิดเรียนสิงหาคม 2570 ที่นั่งมีจำกัด <a href="#tour">นัดเยี่ยมชมโรงเรียนกับฝ่ายรับสมัคร →</a></p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="plc">
+ <div class="wrap">
+  <h3 class="tl up">ศึกษาต่อมหาวิทยาลัย รุ่นปี 2569</h3>
+  <div class="grid">
+   <div class="bars up" id="bars">
+    <div class="bar"><span>สหราชอาณาจักร</span><i style="--w:76%"></i><b>38%</b></div>
+    <div class="bar"><span>สหรัฐอเมริกา</span><i style="--w:54%"></i><b>27%</b></div>
+    <div class="bar"><span>ไทย</span><i style="--w:42%"></i><b>21%</b></div>
+    <div class="bar"><span>ออสเตรเลีย</span><i style="--w:16%"></i><b>8%</b></div>
+    <div class="bar"><span>ญี่ปุ่น / เกาหลี</span><i style="--w:8%"></i><b>4%</b></div>
+    <div class="bar"><span>ประเทศอื่นๆ</span><i style="--w:4%"></i><b>2%</b></div>
+   </div>
+   <div class="fac up d1">
+    <div><b>96</b><span>นักเรียนจบ Year 13</span></div>
+    <div><b>112</b><span>มหาวิทยาลัยที่ส่งข้อเสนอรับเข้า</span></div>
+    <div><b>14</b><span>คนได้ที่นั่งคณะแพทย์ / ทันตแพทย์</span></div>
+    <div><b>31</b><span>คนได้ทุนการศึกษาบางส่วนหรือเต็มจำนวน</span></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="awd">
+ <div class="wrap">
+  <h3 class="tl up">รางวัลนักเรียนผลสอบดีเด่น ปี 2569</h3>
+  <div class="lau">
+   <div class="up"><div class="l"><svg class="lw" viewBox="0 0 200 130"></svg><b>12</b></div><h5>นักเรียนได้คะแนน<br>สูงสุดในประเทศไทย</h5></div>
+   <div class="mid up d1"><div class="l"><svg class="lw" viewBox="0 0 200 130"></svg><b>37</b></div><h5>รางวัลผลสอบดีเด่น<br>ปี 2569</h5></div>
+   <div class="up d2"><div class="l"><svg class="lw" viewBox="0 0 200 130"></svg><b>6</b></div><h5>นักเรียนได้คะแนน<br>สูงสุดในเอเชีย</h5></div>
+  </div>
+ </div>
+</section>
+<div class="band"><div class="wrap">
+ <div><b>1,240</b><span>นักเรียน</span></div>
+ <div><b>46</b><span>สัญชาติ</span></div>
+ <div><b>1 : 8</b><span>ครูต่อนักเรียน</span></div>
+ <div><b>70+</b><span>ชมรมและกิจกรรม</span></div>
+ <div><b>2</b><span>วิทยาเขตในกรุงเทพฯ</span></div>
+</div></div>
+
+<section class="life" id="life">
+ <svg class="wm3" viewBox="0 0 100 120"><use href="#crest"/></svg>
+ <div class="wrap g">
+  <div class="im"><img id="limg" src="img/life1.jpg" alt="นักเรียนชั้นประถมในห้องเรียน"><!-- pexels 11273200 --></div>
+  <div class="tx">
+   <h2>ชีวิตในฮาลเดน</h2>
+   <h4 id="lh">วิชาการคือรากฐาน</h4>
+   <p id="lp">ห้องเรียนไม่เกิน 20 คน ครูประจำชั้นและผู้ช่วยครูดูแลคู่กันจนถึง Year 6 นักเรียนได้ฝึกคิดวิเคราะห์ ตั้งคำถาม และนำเสนองานเป็นภาษาอังกฤษตั้งแต่ชั้นประถม มีรายงานผลการเรียนละเอียดทุกภาคเรียนพร้อมเป้าหมายรายวิชา</p>
+   <div class="th" id="lth">
+    <button class="on" aria-label="วิชาการ"><img src="img/life1.jpg" alt=""><!-- pexels 11273200 --></button>
+    <button aria-label="วิทยาศาสตร์"><img src="img/life2.jpg" alt=""><!-- pexels 8471829 --></button>
+    <button aria-label="ดนตรี"><img src="img/life3.jpg" alt=""><!-- pexels 8471849 --></button>
+    <button aria-label="กีฬา"><img src="img/life4.jpg" alt=""><!-- pexels 17113551 --></button>
+    <button aria-label="ห้องสมุด"><img src="img/life5.jpg" alt=""><!-- pexels 10638213 --></button>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="spot" id="spot">
+ <div class="wrap">
+  <h2 class="tg up">ข่าวและกิจกรรม</h2>
+  <div class="trk" id="trk">
+   <article class="nw" data-n="0"><div class="b"><h3>Open House ปฐมวัย | 23 มกราคม 2570</h3><time>ประกาศ 5 ม.ค. 2570</time><p>ชวนผู้ปกครองพาลูกวัย 2–5 ขวบมาทดลองเรียนในห้อง Early Years พร้อมทัวร์โรงเรียนกับฝ่ายรับสมัคร</p></div><img src="img/n1.jpg" alt="เด็กปฐมวัยเล่นที่สนามเด็กเล่น" loading="lazy"><!-- pexels 35107666 --></article>
+   <article class="nw" data-n="1"><div class="b"><h3>ทีมหุ่นยนต์ Year 8 เข้ารอบชิงระดับภูมิภาค</h3><time>12 ม.ค. 2570</time><p>ทีม Halden Builders 6 คน ผ่านรอบคัดเลือกการแข่งขันหุ่นยนต์ของโรงเรียนนานาชาติในเอเชียตะวันออกเฉียงใต้</p></div><img src="img/n2.jpg" alt="นักเรียนประกอบหุ่นยนต์ในชมรม" loading="lazy"><!-- pexels 7869040 --></article>
+   <article class="nw" data-n="2"><div class="b"><h3>นิทรรศการศิลปะ Early Years และประถม</h3><time>19 ม.ค. 2570</time><p>ผลงานโคมกระดาษและงานพิมพ์ลายของนักเรียน 340 ชิ้น จัดแสดงที่ห้องโถงวิทยาเขตพระราม 9 ตลอดสัปดาห์</p></div><img src="img/n3.jpg" alt="นักเรียนประถมทำงานศิลปะโคมกระดาษ" loading="lazy"><!-- pexels 39722519 --></article>
+   <article class="nw" data-n="3"><div class="b"><h3>คอนเสิร์ตวงออร์เคสตรานักเรียน ครั้งที่ 9</h3><time>6 ก.พ. 2570</time><p>วงเครื่องสายและวงเครื่องลมรวม 72 คน บรรเลงที่หอประชุมวิทยาเขตสาทร ผู้ปกครองลงทะเบียนที่นั่งได้ทางแอป</p></div><img src="img/n4.jpg" alt="นักเรียนเล่นไวโอลินในวงออร์เคสตรา" loading="lazy"><!-- pexels 4750682 --></article>
+   <article class="nw" data-n="4"><div class="b"><h3>งานแนะแนวมหาวิทยาลัย Sixth Form</h3><time>13 ก.พ. 2570</time><p>ตัวแทนมหาวิทยาลัยกว่า 40 แห่งจาก 9 ประเทศ พบนักเรียน Year 11–13 และผู้ปกครอง พร้อมเวิร์กช็อปเขียน Personal Statement</p></div><img src="img/n5.jpg" alt="นักเรียน Sixth Form ปรึกษาเรื่องเรียนต่อ" loading="lazy"><!-- pexels 8518812 --></article>
+  </div>
+  <div class="ar"><button id="ap" aria-label="ก่อนหน้า"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg></button><button id="an" aria-label="ถัดไป"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5l7 7-7 7"/></svg></button></div>
+ </div>
+</section>
+
+<section class="aca" id="academic">
+ <div class="wrap">
+  <h2 class="tg up">หลักสูตรและกิจกรรม</h2>
+  <div class="stg">
+   <article class="up"><div class="im"><img src="img/st1.jpg" alt="เด็กปฐมวัยเล่นของเล่นในห้องเรียน" loading="lazy"><!-- pexels 18830131 --></div><h3>Early Years <small>2–5 ปี</small></h3><p>ระดับ Nursery, EY1 และ EY2 เรียนผ่านการเล่นตามกรอบ Early Years Foundation Stage ห้องละ 16 คน มีครูและผู้ช่วยครู 2 คน เน้นภาษา การเข้าสังคม และกล้ามเนื้อมัดเล็ก</p><p class="fee">ค่าเล่าเรียนเริ่ม 398,000 บาท/ปี</p></article>
+   <article class="up d1"><div class="im"><img src="img/st2.jpg" alt="นักเรียนประถมวาดภาพในห้องเรียน" loading="lazy"><!-- pexels 1822375 --></div><h3>Junior <small>5–11 ปี</small></h3><p>Year 1–6 เรียนตามหลักสูตรอังกฤษ Key Stage 1–2 ภาษาไทยและจีนกลางทุกวัน ว่ายน้ำสัปดาห์ละ 2 คาบ และเลือกเครื่องดนตรี 1 ชิ้นตั้งแต่ Year 3</p><p class="fee">ค่าเล่าเรียนเริ่ม 548,000 บาท/ปี</p></article>
+   <article class="up d2"><div class="im"><img src="img/st3.jpg" alt="นักเรียนมัธยมทำการทดลองในห้องวิทยาศาสตร์" loading="lazy"><!-- pexels 8471913 --></div><h3>Senior <small>11–16 ปี</small></h3><p>Year 7–11 ครอบคลุม Key Stage 3–4 เลือกวิชา IGCSE 9–10 วิชา ห้องปฏิบัติการวิทยาศาสตร์ 8 ห้อง และโปรแกรมผู้นำผ่านระบบบ้าน (House) 4 บ้าน</p><p class="fee">ค่าเล่าเรียนเริ่ม 712,000 บาท/ปี</p></article>
+   <article class="up d3"><div class="im"><img src="img/st4.jpg" alt="นักเรียน Sixth Form ทำงานด้วยแล็ปท็อป" loading="lazy"><!-- pexels 9159077 --></div><h3>Sixth Form <small>16–18 ปี</small></h3><p>Year 12–13 เลือกเรียน A-Level 3–4 วิชา จาก 24 วิชา มีที่ปรึกษาด้านการศึกษาต่อ 3 คน ช่วยวางแผนยื่นมหาวิทยาลัยทั้งในไทยและต่างประเทศตั้งแต่ Year 12</p><p class="fee">ค่าเล่าเรียนเริ่ม 798,000 บาท/ปี</p></article>
+  </div>
+ </div>
+</section>
+
+<section class="cam" id="campus">
+ <div class="wrap">
+  <h2 class="tg up">วิทยาเขตของเรา</h2>
+  <div class="cg">
+   <div class="c up"><img src="img/c1.jpg" alt="ภาพมุมสูงวิทยาเขตสาทรพร้อมสนามกีฬา" loading="lazy"><!-- pexels 21862234 --><h3>สาทร</h3><h4>Nursery – Year 13 · 22 ไร่</h4><p>สนามฟุตบอลหญ้าเทียม ลู่วิ่ง 400 เมตร สระว่ายน้ำ 25 เมตร และหอประชุม 600 ที่นั่ง</p><a href="#tour" class="btn ol" data-camp="0">นัดเยี่ยมชมวิทยาเขตนี้</a></div>
+   <div class="c up d1"><img src="img/c2.jpg" alt="ลานกลางอาคารเรียนวิทยาเขตพระราม 9" loading="lazy"><!-- pexels 41758842 --><h3>พระราม 9</h3><h4>Nursery – Year 9 · 9 ไร่</h4><p>อาคารเรียนล้อมลานสีเขียว ห้องสมุด 2 ชั้น สตูดิโอศิลปะ และสระว่ายน้ำในร่ม</p><a href="#tour" class="btn ol" data-camp="1">นัดเยี่ยมชมวิทยาเขตนี้</a></div>
+  </div>
+ </div>
+</section>
+
+<section class="tour" id="tour">
+ <div class="wrap">
+  <h2 class="tg up">ก้าวแรกสู่ฮาลเดน</h2>
+  <div class="steps up">
+   <div><b>นัดเยี่ยมชม</b><p>เลือกวิทยาเขต วัน และเวลาที่สะดวกจากปฏิทินด้านล่าง</p></div>
+   <div><b>ทัวร์และพูดคุย</b><p>เดินชมโรงเรียน 60 นาทีกับเจ้าหน้าที่รับสมัคร</p></div>
+   <div><b>ประเมินความพร้อม</b><p>นักเรียนทำแบบประเมินภาษาอังกฤษและคณิตศาสตร์</p></div>
+   <div><b>ยืนยันที่นั่ง</b><p>รับจดหมายตอบรับภายใน 5 วันทำการ</p></div>
+  </div>
+  <div class="bk up" id="bk">
+   <div class="l">
+    <div class="fl"><i>1</i>วิทยาเขต</div>
+    <div class="seg" id="sCamp">
+     <button class="on" data-v="0"><b>สาทร</b><span>Nursery – Year 13</span></button>
+     <button data-v="1"><b>พระราม 9</b><span>Nursery – Year 9</span></button>
+    </div>
+    <div class="fl"><i>2</i>รูปแบบการเยี่ยมชม</div>
+    <div class="seg" id="sType">
+     <button class="on" data-v="0"><b>ทัวร์ส่วนตัว</b><span>60 นาที · ครอบครัวเดียว</span></button>
+     <button data-v="1"><b>Open House ปฐมวัย</b><span>เสาร์ 23 ม.ค. 2570 · สาทร</span></button>
+    </div>
+    <div class="fl"><i>3</i>เลือกวัน</div>
+    <div class="cal">
+     <div class="mh"><button id="mp" aria-label="เดือนก่อน"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg></button><b id="mt"></b><button id="mn" aria-label="เดือนถัดไป"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5l7 7-7 7"/></svg></button></div>
+     <div class="gr" id="cg"></div>
+     <div class="lg"><span><i></i>วัน Open House</span><span><s>12</s> เต็มแล้ว</span><span>ทัวร์ส่วนตัว จันทร์–เสาร์</span></div>
+    </div>
+    <div class="fl"><i>4</i>เลือกเวลา</div>
+    <div class="slots" id="sl"></div>
+    <p class="hint" id="slh" style="margin-top:8px">เลือกวันก่อน แล้วเวลาที่ว่างจะแสดงที่นี่</p>
+    <div class="fl"><i>5</i>ข้อมูลผู้ปกครองและนักเรียน</div>
+    <div class="fg">
+     <label>ชื่อผู้ปกครอง<input id="fn" placeholder="เช่น คุณพิมพ์ชนก" autocomplete="name"></label>
+     <label>เบอร์โทร<input id="fp" placeholder="08x-xxx-xxxx" inputmode="tel"></label>
+     <label>ชั้นที่สนใจ (ปีการศึกษา 2570)
+      <select id="fy">
+       <option>Nursery (2–3 ปี)</option><option>EY1 (3–4 ปี)</option><option selected>EY2 (4–5 ปี)</option><option>Year 1 (5–6 ปี)</option><option>Year 2–3</option><option>Year 4–6</option><option>Year 7–9</option><option>Year 10–11 (IGCSE)</option><option>Year 12 (A-Level)</option>
+      </select></label>
+     <label>จำนวนผู้ร่วมเยี่ยมชม
+      <select id="fc"><option>1 คน</option><option selected>2 คน</option><option>3 คน</option><option>4 คน</option></select></label>
+     <label class="w2">คำถามถึงฝ่ายรับสมัคร (ไม่บังคับ)<textarea id="fq" rows="2" placeholder="เช่น ลูกพูดภาษาอังกฤษได้น้อย มีคลาสปรับพื้นฐานไหม"></textarea></label>
+    </div>
+   </div>
+   <aside class="r">
+    <h3>สรุปการนัดหมาย</h3>
+    <div class="sm" id="sum"></div>
+    <ul class="inc">
+     <li>เดินชมห้องเรียน ห้องสมุด สระว่ายน้ำ และโรงอาหาร</li>
+     <li>พูดคุยกับเจ้าหน้าที่รับสมัครเรื่องค่าเล่าเรียนและทุน</li>
+     <li>ไม่มีค่าใช้จ่าย จอดรถในโรงเรียนได้</li>
+    </ul>
+    <button class="btn" id="go" style="margin-top:26px">ยืนยันการนัดหมาย</button>
+    <p class="msg" id="msg"></p>
+    <p class="pv">เว็บไซต์ตัวอย่าง ข้อมูลจะไม่ถูกส่งไปที่ใด</p>
+   </aside>
+  </div>
+ </div>
+</section>
+
+<section class="pri">
+ <div class="wrap">
+  <h2 class="tg up">สารจากครูใหญ่</h2>
+  <div class="pg up">
+   <img src="img/p1.jpg" alt="ครูใหญ่วิทยาเขตสาทร" loading="lazy"><!-- pexels 11563212 -->
+   <div class="t"><h3>ดร.ศศิธร วงศ์ไพศาล</h3><p class="rl">ครูใหญ่ วิทยาเขตสาทร</p><q>เด็กทุกคนควรได้เรียนกับครูที่ใส่ใจและรู้จักเขาจริงๆ ไม่ใช่แค่จากผลสอบ เราจึงจำกัดห้องเรียนไม่เกิน 20 คน และให้ครูที่ปรึกษาคุยกับนักเรียนแบบตัวต่อตัวทุกสัปดาห์</q><a href="#tour" class="btn" data-camp="0">วิทยาเขตสาทร</a></div>
+   <div class="t rt p2t"><h3>Mr. Daniel Hartley</h3><p class="rl">ครูใหญ่ วิทยาเขตพระราม 9</p><q>ช่วงประถมคือช่วงสร้างนิสัยรักการเรียน เราอยากให้เด็กกล้าถาม กล้าลอง และภูมิใจในความเป็นตัวเอง ทั้งในห้องเรียน สนามกีฬา และบนเวที</q><a href="#tour" class="btn" data-camp="1">วิทยาเขตพระราม 9</a></div>
+   <img class="p2img" src="img/p2.jpg" alt="ครูใหญ่วิทยาเขตพระราม 9" loading="lazy"><!-- pexels 8617730 -->
+  </div>
+ </div>
+</section>
+
+<div class="mem"><div class="wrap">
+ <div><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2"><circle cx="20" cy="20" r="16"/><path d="M12 21l5 5 11-12"/></svg><span>SEA SCHOOLS<small>ACCREDITED MEMBER</small></span></div>
+ <div><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 4l14 6v10c0 9-6 14-14 16C12 34 6 29 6 20V10z"/></svg><span>ASIA BRITISH<small>SCHOOLS FORUM</small></span></div>
+ <div><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 30l14-20 14 20z"/><path d="M13 30l7-10 7 10"/></svg><span>BANGKOK<small>SCHOOLS SPORTS LEAGUE</small></span></div>
+ <div><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 12h24v18H8z"/><path d="M8 12l12 9 12-9"/></svg><span>GLOBAL EXAM<small>REGISTERED CENTRE</small></span></div>
+ <div><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2"><circle cx="20" cy="14" r="6"/><path d="M9 34c1-7 6-10 11-10s10 3 11 10"/></svg><span>YOUTH SERVICE<small>AWARD PROGRAMME</small></span></div>
+</div></div>
+</main>
+
+<footer id="contact">
+ <div class="wrap fg2">
+  <div class="lg"><svg viewBox="0 0 100 120"><use href="#crest"/></svg><b>HALDEN</b><small>BANGKOK</small></div>
+  <div>
+   <h4>สำหรับผู้ปกครอง</h4>
+   <ul><li>Parent Portal วิทยาเขตสาทร</li><li>Parent Portal วิทยาเขตพระราม 9</li></ul>
+   <h4>ลิงก์ที่ใช้บ่อย</h4>
+   <ul><li>ปฏิทินการศึกษา 2570</li><li>ร่วมงานกับเรา</li><li>ค่าเล่าเรียนและทุน</li><li>นโยบายโรงเรียน</li></ul>
+  </div>
+  <div>
+   <h5>โรงเรียนนานาชาติฮาลเดน<br>วิทยาเขตสาทร</h5>
+   <div class="ct"><svg><use href="#i-pin"/></svg><span>ถนนตัวอย่าง แขวงตัวอย่าง เขตสาทร กรุงเทพฯ (ที่อยู่สมมติ)</span></div>
+   <div class="ct"><svg><use href="#i-ph"/></svg><span>08x-xxx-xxxx</span></div>
+   <div class="ct"><svg><use href="#i-chat"/></svg><span>LINE @haldensathorn</span></div>
+   <div class="so"><a href="#contact" aria-label="Facebook"><svg><use href="#i-fb"/></svg></a><a href="#contact" aria-label="Instagram"><svg><use href="#i-ig"/></svg></a><a href="#contact" aria-label="YouTube"><svg><use href="#i-yt"/></svg></a><a href="#contact" aria-label="LINE"><svg><use href="#i-chat"/></svg></a></div>
+   <a href="#contact" class="ob">จดหมายข่าววิทยาเขตสาทร</a>
+  </div>
+  <div>
+   <h5>โรงเรียนนานาชาติฮาลเดน<br>วิทยาเขตพระราม 9</h5>
+   <div class="ct"><svg><use href="#i-pin"/></svg><span>ถนนตัวอย่าง แขวงตัวอย่าง เขตห้วยขวาง กรุงเทพฯ (ที่อยู่สมมติ)</span></div>
+   <div class="ct"><svg><use href="#i-ph"/></svg><span>08x-xxx-xxxx</span></div>
+   <div class="ct"><svg><use href="#i-chat"/></svg><span>LINE @haldenrama9</span></div>
+   <div class="so"><a href="#contact" aria-label="Facebook"><svg><use href="#i-fb"/></svg></a><a href="#contact" aria-label="Instagram"><svg><use href="#i-ig"/></svg></a><a href="#contact" aria-label="YouTube"><svg><use href="#i-yt"/></svg></a><a href="#contact" aria-label="LINE"><svg><use href="#i-chat"/></svg></a></div>
+   <a href="#contact" class="ob">จดหมายข่าววิทยาเขตพระราม 9</a>
+  </div>
+ </div>
+ <div class="wrap fb"><span>© 2570 โรงเรียนนานาชาติฮาลเดน (ชื่อสมมติ)</span><span>เว็บไซต์ตัวอย่างโดยทีม SBL</span></div>
+</footer>
+
+<div class="md" id="nm"><div class="bx"><button class="x" aria-label="ปิด">×</button><img id="nmi" src="img/n1.jpg" alt=""><div class="bd" id="nmb"></div></div></div>
+<div class="md ok" id="om"><div class="bx"><button class="x" aria-label="ปิด" style="background:var(--nv)">×</button><div class="bd">
+ <div class="ck"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.6"><path d="M5 12l5 5 9-10"/></svg></div>
+ <h3>ส่งแล้ว (ตัวอย่าง)</h3>
+ <p>ฝ่ายรับสมัครจะโทรยืนยันภายใน 1 วันทำการ ด้านล่างคือตัวอย่างข้อความที่โรงเรียนจะได้รับทาง LINE</p>
+ <div class="line"><div class="lh"><i>LINE</i>Halden Admissions</div><div class="bub" id="lmsg"></div><small id="ltime"></small></div>
+ <button class="btn nv" id="okc" style="margin-top:10px">ปิดหน้าต่าง</button>
+</div></div></div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const hdr=$('#hdr');addEventListener('scroll',()=>hdr.classList.toggle('sc',scrollY>20),{passive:true});
+const dw=$('#dw');$('#bg').onclick=()=>dw.classList.add('op');
+dw.onclick=e=>{if(e.target===dw||e.target.closest('.x')||e.target.closest('a'))dw.classList.remove('op')};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+$$('.up,#bars').forEach(el=>io.observe(el));
+const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target,n=+el.dataset.n,t0=performance.now();
+ const st=t=>{const p=Math.min(1,(t-t0)/1500);el.textContent=Math.round(n*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(st)};requestAnimationFrame(st);cio.unobserve(el)}),{threshold:.5});
+$$('span[data-n]').forEach(el=>cio.observe(el));
+/* hero captions */
+const caps=$$('.cap .s'),dots=$$('#dots button');let ci=0,ct;
+function cap(i){ci=i;caps.forEach((c,j)=>c.classList.toggle('on',j===i));dots.forEach((d,j)=>d.classList.toggle('on',j===i))}
+const autoCap=()=>{clearInterval(ct);ct=setInterval(()=>cap((ci+1)%caps.length),6500)};
+dots.forEach((d,i)=>d.onclick=()=>{cap(i);autoCap()});autoCap();
+const hv=$('#hv');$('#pp').onclick=()=>{if(hv.paused){hv.play();$('#ppi').innerHTML='<rect x="2" y="1" width="3" height="10"/><rect x="7" y="1" width="3" height="10"/>'}else{hv.pause();$('#ppi').innerHTML='<path d="M3 1l8 5-8 5z"/>'}};
+/* laurels */
+$$('.lw').forEach(s=>{let h='';for(let k=0;k<9;k++){const th=(252-k*13)*Math.PI/180,R=56,x=100+R*Math.cos(th),y=72-R*Math.sin(th),r=180-(252-k*13)+(k%2?14:-14);
+ [[x,r],[200-x,-r]].forEach(([X,Rt])=>h+=`<ellipse cx="${X.toFixed(1)}" cy="${y.toFixed(1)}" rx="4.6" ry="10.5" fill="#CFAC67" transform="rotate(${Rt.toFixed(1)} ${X.toFixed(1)} ${y.toFixed(1)})"/>`)}s.innerHTML=h});
+/* life */
+const LIFE=[['life1','วิชาการคือรากฐาน','ห้องเรียนไม่เกิน 20 คน ครูประจำชั้นและผู้ช่วยครูดูแลคู่กันจนถึง Year 6 นักเรียนได้ฝึกคิดวิเคราะห์ ตั้งคำถาม และนำเสนองานเป็นภาษาอังกฤษตั้งแต่ชั้นประถม มีรายงานผลการเรียนละเอียดทุกภาคเรียนพร้อมเป้าหมายรายวิชา','นักเรียนชั้นประถมในห้องเรียน'],
+ ['life2','ลงมือทดลองจริงทุกสัปดาห์','ห้องปฏิบัติการวิทยาศาสตร์ 8 ห้อง และห้อง STEM สำหรับประถม นักเรียน Year 3 ขึ้นไปทำการทดลองด้วยตัวเองอย่างน้อยสัปดาห์ละ 1 คาบ มีชมรมหุ่นยนต์ เขียนโค้ด และทีมแข่งขันวิทยาศาสตร์ระดับภูมิภาค','นักเรียนทดลองวิทยาศาสตร์'],
+ ['life3','ดนตรีและศิลปะการแสดง','เรียนเครื่องดนตรีตัวต่อตัวกับครูดนตรี 14 คน มีวงออร์เคสตรา วงแจ๊ส คณะนักร้องประสานเสียง และละครเวทีประจำปี นักเรียนสอบเกรดดนตรีสากลได้ที่โรงเรียน','นักเรียนเล่นไวโอลิน'],
+ ['life4','กีฬาทุกวัน','สนามหญ้าเทียม สระว่ายน้ำ 25 เมตร และโรงยิม 2 หลัง ทีมฟุตบอล ว่ายน้ำ บาสเกตบอล และกรีฑาแข่งในลีกโรงเรียนนานาชาติกรุงเทพฯ ทุกภาคเรียน มีโค้ชประจำ 11 คน','นักเรียนเล่นฟุตบอลที่สนามโรงเรียน'],
+ ['life5','ห้องสมุดและรักการอ่าน','ห้องสมุด 2 แห่ง หนังสือกว่า 38,000 เล่ม ทั้งภาษาอังกฤษ ไทย และจีน นักเรียนประถมยืมหนังสือได้สัปดาห์ละ 4 เล่ม และมีชั่วโมงอ่านเงียบทุกเช้า 20 นาที','นักเรียนอ่านหนังสือในห้องสมุด']];
+const limg=$('#limg');let li=0,lt;
+function life(i){li=i;const d=LIFE[i];$$('#lth button').forEach((b,j)=>b.classList.toggle('on',j===i));limg.classList.add('fd');
+ setTimeout(()=>{limg.src='img/'+d[0]+'.jpg';limg.alt=d[3];limg.onload=()=>limg.classList.remove('fd')},250);$('#lh').textContent=d[1];$('#lp').textContent=d[2]}
+$$('#lth button').forEach((b,i)=>b.onclick=()=>{life(i);clearInterval(lt)});
+lt=setInterval(()=>life((li+1)%LIFE.length),7000);
+/* spotlight */
+const trk=$('#trk');const stepW=()=>trk.querySelector('.nw').offsetWidth+18;
+$('#an').onclick=()=>{if(trk.scrollLeft+trk.clientWidth>=trk.scrollWidth-4)trk.scrollTo({left:0,behavior:'smooth'});else trk.scrollBy({left:stepW(),behavior:'smooth'})};
+$('#ap').onclick=()=>trk.scrollBy({left:-stepW(),behavior:'smooth'});
+const NEWS=[
+ ['ประกาศ 5 ม.ค. 2570','Open House ปฐมวัย | เสาร์ 23 มกราคม 2570',['ขอเชิญผู้ปกครองที่มีบุตรหลานอายุ 2–5 ปี ร่วมงาน Open House ที่วิทยาเขตสาทร เวลา 09:30–11:30 น. เด็กๆ จะได้ทดลองเรียนในห้อง Early Years กับครูประจำชั้น 40 นาที ระหว่างนั้นผู้ปกครองฟังบรรยายเรื่องหลักสูตรและการรับสมัคร','รับจำนวนจำกัด 30 ครอบครัว จองที่นั่งได้ในส่วน "ก้าวแรกสู่ฮาลเดน" โดยเลือกรูปแบบ Open House ปฐมวัย']],
+ ['12 ม.ค. 2570','ทีมหุ่นยนต์ Year 8 เข้ารอบชิงระดับภูมิภาค',['ทีม Halden Builders นักเรียน Year 8 จำนวน 6 คน ผ่านรอบคัดเลือกด้วยหุ่นยนต์คัดแยกขยะอัตโนมัติ ที่ออกแบบและเขียนโปรแกรมเองทั้งหมดในชมรมหุ่นยนต์หลังเลิกเรียน','รอบชิงจะจัดขึ้นในเดือนมีนาคม 2570 โรงเรียนสนับสนุนค่าเดินทางและอุปกรณ์ทั้งหมด']],
+ ['19 ม.ค. 2570','นิทรรศการศิลปะ Early Years และประถม',['ผลงานศิลปะของนักเรียน Nursery ถึง Year 6 รวม 340 ชิ้น ทั้งโคมกระดาษ งานพิมพ์ลาย และภาพสีน้ำ จัดแสดงที่ห้องโถงวิทยาเขตพระราม 9 วันที่ 19–23 มกราคม 2570','ผู้ปกครองเข้าชมได้ทุกวันเวลา 14:30–17:00 น. ไม่ต้องลงทะเบียนล่วงหน้า']],
+ ['6 ก.พ. 2570','คอนเสิร์ตวงออร์เคสตรานักเรียน ครั้งที่ 9',['วงเครื่องสายและวงเครื่องลมของโรงเรียนรวม 72 คน บรรเลงบทเพลงคลาสสิกและเพลงไทยเรียบเรียงใหม่ ที่หอประชุมวิทยาเขตสาทร เวลา 18:00 น.','ลงทะเบียนที่นั่งได้ทาง Parent Portal ครอบครัวละไม่เกิน 4 ที่']],
+ ['13 ก.พ. 2570','งานแนะแนวมหาวิทยาลัย Sixth Form',['ตัวแทนมหาวิทยาลัยกว่า 40 แห่งจาก 9 ประเทศ พบนักเรียน Year 11–13 และผู้ปกครอง ที่หอประชุมวิทยาเขตสาทร เวลา 13:00–17:00 น.','มีเวิร์กช็อปเขียน Personal Statement และการเตรียมสัมภาษณ์คณะแพทย์ โดยที่ปรึกษาด้านการศึกษาต่อของโรงเรียน']]];
+const nm=$('#nm');
+$$('.nw').forEach(a=>a.onclick=()=>{const n=NEWS[a.dataset.n];$('#nmi').src=a.querySelector('img').src;$('#nmi').alt=a.querySelector('img').alt;
+ $('#nmb').innerHTML=`<time>${n[0]}</time><h3>${n[1]}</h3>${n[2].map(p=>`<p>${p}</p>`).join('')}<a href="#tour" class="btn" ${a.dataset.n==='0'?'data-oh':''}>นัดเยี่ยมชมโรงเรียน</a>`;nm.classList.add('op')});
+nm.onclick=e=>{if(e.target===nm||e.target.closest('.x')||e.target.closest('a'))nm.classList.remove('op')};
+/* booking */
+const CAMP=['สาทร','พระราม 9'],TYPE=['ทัวร์ส่วนตัว','Open House ปฐมวัย'];
+const MTH=['มกราคม','กุมภาพันธ์','มีนาคม'],MS=['ม.ค.','ก.พ.','มี.ค.'],WD=['อา.','จ.','อ.','พ.','พฤ.','ศ.','ส.'];
+const OH=new Date(2027,0,23);
+const S={camp:0,type:0,m:0,date:null,time:null};
+const SLOTS=['09:00','10:30','13:30','15:00'];
+const same=(a,b)=>a&&b&&a.toDateString()===b.toDateString();
+const hash=(d,c)=>((d.getDate()*7+d.getMonth()*13+c*5)%11);
+function dayState(d){const dow=d.getDay(),min=new Date(2027,0,4);
+ if(S.type===1)return same(d,OH)?'ok':'off';
+ if(d<min||dow===0)return 'off';
+ if(d.getMonth()===1&&d.getDate()===11)return 'off';
+ if(hash(d,S.camp)===3)return 'full';return 'ok'}
+function drawCal(){const y=2027,m=S.m,first=new Date(y,m,1),days=new Date(y,m+1,0).getDate();
+ $('#mt').textContent=MTH[m]+' '+(y+543);$('#mp').disabled=m===0;$('#mn').disabled=m===2;
+ let h=WD.map(w=>`<div class="w">${w}</div>`).join('');for(let i=0;i<first.getDay();i++)h+='<span></span>';
+ for(let dd=1;dd<=days;dd++){const d=new Date(y,m,dd),st=dayState(d);
+  h+=`<button data-d="${dd}" ${st!=='ok'?'disabled':''} class="${st==='full'?'full':''} ${same(d,OH)?'oh':''} ${same(d,S.date)?'on':''}" aria-label="${dd} ${MTH[m]}${st==='full'?' เต็ม':''}">${dd}</button>`}
+ $('#cg').innerHTML=h;
+ $$('#cg button').forEach(b=>b.onclick=()=>{S.date=new Date(y,m,+b.dataset.d);S.time=null;drawCal();drawSlots();sum()})}
+function drawSlots(){const sl=$('#sl');if(!S.date){sl.innerHTML='';$('#slh').style.display='block';return}$('#slh').style.display='none';
+ if(S.type===1){sl.innerHTML=`<button class="on" style="grid-column:span 2">09:30–11:30<small>Open House · เหลือ 9 ที่</small></button>`;S.time='09:30–11:30';return}
+ const sat=S.date.getDay()===6;const list=sat?SLOTS.slice(0,2):SLOTS;
+ sl.innerHTML=list.map((t,i)=>{const full=(hash(S.date,S.camp)+i)%5===0;
+  return `<button data-t="${t}" ${full?'disabled':''} class="${S.time===t?'on':''}">${t}<small>${full?'เต็มแล้ว':'ว่าง'}</small></button>`}).join('');
+ $$('#sl button').forEach(b=>b.onclick=()=>{S.time=b.dataset.t;drawSlots();sum()})}
+const fmtD=d=>`${WD[d.getDay()]} ${d.getDate()} ${MS[d.getMonth()]} ${d.getFullYear()+543}`;
+function sum(){$('#sum').innerHTML=[['วิทยาเขต',CAMP[S.camp]],['รูปแบบ',TYPE[S.type]+(S.type===0?' · 60 นาที':'')],['วันที่',S.date?fmtD(S.date):'—'],['เวลา',S.time||'—'],['ชั้นที่สนใจ',$('#fy').value],['ผู้ร่วมชม',$('#fc').value]].map(r=>`<div><span>${r[0]}</span><b>${r[1]}</b></div>`).join('')}
+function seg(id,key){$$('#'+id+' button').forEach(b=>b.onclick=()=>setSeg(id,key,+b.dataset.v))}
+function setSeg(id,key,v){
+ if(key==='camp'&&S.type===1&&v===1){S.type=0;$$('#sType button').forEach(x=>x.classList.toggle('on',x.dataset.v==='0'));S.date=null}
+ S[key]=v;$$('#'+id+' button').forEach(x=>x.classList.toggle('on',+x.dataset.v===v));
+ if(key==='type'){if(v===1){S.m=0;S.date=new Date(OH);S.camp=0;$$('#sCamp button').forEach(x=>x.classList.toggle('on',x.dataset.v==='0'));const fy=$('#fy');if(fy.selectedIndex>2)fy.selectedIndex=2}else{S.date=null}}
+ else if(S.date&&dayState(S.date)!=='ok')S.date=null;
+ S.time=null;drawCal();drawSlots();sum()}
+seg('sCamp','camp');seg('sType','type');
+$('#mp').onclick=()=>{if(S.m>0){S.m--;drawCal()}};$('#mn').onclick=()=>{if(S.m<2){S.m++;drawCal()}};
+['fy','fc'].forEach(id=>$('#'+id).onchange=sum);
+drawCal();drawSlots();sum();
+document.addEventListener('click',e=>{const c=e.target.closest('[data-camp]');if(c){if(S.type!==0)setSeg('sType','type',0);setSeg('sCamp','camp',+c.dataset.camp)}
+ const o=e.target.closest('[data-oh]');if(o)setSeg('sType','type',1)});
+const om=$('#om');
+$('#go').onclick=()=>{const fn=$('#fn'),fp=$('#fp');let bad=[];[fn,fp].forEach(i=>i.classList.remove('er'));
+ if(!S.date||!S.time)bad.push('วันและเวลา');if(!fn.value.trim()){fn.classList.add('er');bad.push('ชื่อผู้ปกครอง')}if(fp.value.replace(/\D/g,'').length<9&&!/x/i.test(fp.value)){fp.classList.add('er');bad.push('เบอร์โทร')}
+ if(bad.length){$('#msg').textContent='กรุณากรอก: '+bad.join(' · ');return}$('#msg').textContent='';
+ $('#lmsg').textContent=`[นัดเยี่ยมชมใหม่ · ${CAMP[S.camp]}]\nรูปแบบ: ${TYPE[S.type]}\nวันที่: ${fmtD(S.date)} เวลา ${S.time}\nชั้นที่สนใจ: ${$('#fy').value}\nผู้ปกครอง: ${fn.value.trim()} · ${fp.value.trim()}\nผู้ร่วมชม: ${$('#fc').value}`+($('#fq').value.trim()?`\nคำถาม: ${$('#fq').value.trim()}`:'')+`\n\nโปรดโทรยืนยันกับผู้ปกครองภายใน 1 วันทำการ`;
+ const n=new Date();$('#ltime').textContent='ส่งเมื่อ '+n.getHours().toString().padStart(2,'0')+':'+n.getMinutes().toString().padStart(2,'0')+' น.';om.classList.add('op')};
+om.onclick=e=>{if(e.target===om||e.target.closest('.x')||e.target.id==='okc')om.classList.remove('op')};
+addEventListener('keydown',e=>{if(e.key==='Escape')[nm,om,dw].forEach(m=>m.classList.remove('op'))});
+</script>
+</body>
+</html>

@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>นครา ไอที โซลูชั่น — ดูแลระบบไอทีองค์กรหลายสาขาทั่วประเทศ</title>
+<meta name="description" content="Managed IT, เครือข่ายหลายสาขา, Cloud & Backup, Cybersecurity สำหรับ SME และองค์กร 6 ศูนย์บริการทั่วประเทศ">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bk:#0A1422;--bk2:#111F33;--blue:#0E74C9;--blue-d:#0A5A9E;--ice:#E7F0F8;--gray:#F2F4F6;--line:#DDE3EA;--ink:#0A1422;--ink2:#455468;--mute:#7C8899;--ok:#1E9E6A;--warn:#D98E04}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'IBM Plex Sans Thai',sans-serif;color:var(--ink);background:#fff;line-height:1.6;-webkit-font-smoothing:antialiased}
+.mono{font-family:'IBM Plex Mono',monospace;letter-spacing:.02em}
+img,video{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.wrap{max-width:1280px;margin:0 auto;padding:0 32px}
+.demo{position:relative;z-index:70;background:#000;color:#B9C4D2;font-size:13px;text-align:center;padding:6px 16px;height:32px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.demo b{color:#fff;font-weight:600}
+.util{background:var(--bk);color:#8FA0B5;font-size:13px;border-bottom:1px solid #1C2B40}
+.util .wrap{display:flex;justify-content:space-between;align-items:center;height:38px;gap:20px}
+.util .l{display:flex;gap:22px}
+.util span{display:inline-flex;align-items:center;gap:7px}
+.util i{width:7px;height:7px;border-radius:50%;background:var(--ok);display:inline-block}
+.util b{color:#fff;font-weight:500}
+.util .r{display:flex;gap:18px}
+.util .r a:hover{color:#fff}
+.hd{position:sticky;top:0;z-index:60;background:var(--bk);color:#fff;border-bottom:1px solid #1C2B40}
+.hd .wrap{display:flex;align-items:center;height:76px;gap:34px}
+.logo{display:flex;align-items:center;gap:12px}
+.logo svg{width:40px;height:40px}
+.logo b{display:block;font-size:19px;font-weight:700;line-height:1.1;letter-spacing:.01em}
+.logo small{display:block;font-family:'IBM Plex Mono';font-size:10.5px;letter-spacing:.2em;color:#8FA0B5}
+.nav{display:flex;gap:28px;font-size:15px;color:#C6D0DC;margin-left:auto}
+.nav a{position:relative;padding:26px 0}
+.nav a:hover{color:#fff}
+.nav a:after{content:"";position:absolute;left:0;right:100%;bottom:0;height:2px;background:var(--blue);transition:right .25s}
+.nav a:hover:after{right:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:50px;padding:0 24px;font-weight:600;font-size:15px;border-radius:2px;transition:background .2s,color .2s;white-space:nowrap}
+.btn svg{width:18px;height:18px}
+.btn-b{background:var(--blue);color:#fff}.btn-b:hover{background:var(--blue-d)}
+.btn-w{background:#fff;color:var(--bk)}.btn-w:hover{background:var(--ice)}
+.btn-o{border:1.5px solid var(--bk);color:var(--bk)}.btn-o:hover{background:var(--bk);color:#fff}
+.btn-ow{border:1.5px solid rgba(255,255,255,.4);color:#fff}.btn-ow:hover{background:rgba(255,255,255,.1)}
+.burger{display:none;margin-left:auto;width:46px;height:46px;border:1px solid #2A3A50;align-items:center;justify-content:center}
+.burger svg{width:22px;height:22px}
+.mnav{display:none}
+/* hero */
+.hero{position:relative;min-height:calc(100vh - 146px);max-height:880px;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;background:var(--bk)}
+.hero video,.hero .pst{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(10,20,34,.92) 0%,rgba(10,20,34,.7) 45%,rgba(10,20,34,.35) 100%),linear-gradient(0deg,rgba(10,20,34,.9) 0%,rgba(10,20,34,0) 40%)}
+.hero .wrap{position:relative;z-index:2;width:100%}
+.h-tx{max-width:720px;padding:70px 0 56px}
+.kick{font-family:'IBM Plex Mono';font-size:13px;color:#7FB8EA;letter-spacing:.14em;display:flex;align-items:center;gap:12px}
+.kick:before{content:"";width:34px;height:1px;background:#7FB8EA}
+.hero h1{font-size:60px;line-height:1.14;font-weight:700;margin:20px 0 20px;letter-spacing:-.01em}
+.hero p{font-size:18.5px;color:#C6D0DC;max-width:580px;font-weight:300}
+.hero .cta{display:flex;gap:12px;margin-top:34px;flex-wrap:wrap}
+.h-stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid rgba(255,255,255,.16)}
+.h-stats div{padding:24px 24px 30px 0}
+.h-stats div+div{padding-left:24px;border-left:1px solid rgba(255,255,255,.16)}
+.h-stats b{display:block;font-size:40px;font-weight:600;line-height:1.1;letter-spacing:-.01em}
+.h-stats b small{font-size:20px;font-weight:500;color:#7FB8EA}
+.h-stats span{font-size:14px;color:#9FB0C4}
+.noc{position:absolute;right:32px;top:40px;z-index:2;background:rgba(10,20,34,.75);backdrop-filter:blur(6px);border:1px solid #233650;padding:16px 18px;width:290px;font-size:13px}
+.noc header{display:flex;justify-content:space-between;align-items:center;font-family:'IBM Plex Mono';font-size:11.5px;color:#7FB8EA;letter-spacing:.1em;margin-bottom:10px}
+.noc header i{width:8px;height:8px;border-radius:50%;background:var(--ok);animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.3}}
+.noc ul{list-style:none;display:grid;gap:7px}
+.noc li{display:flex;justify-content:space-between;color:#B9C4D2}
+.noc li b{font-family:'IBM Plex Mono';color:#fff;font-weight:500}
+.noc .bar{height:4px;background:#1C2B40;margin-top:10px}
+.noc .bar i{display:block;height:100%;background:var(--blue);width:93%}
+/* sections */
+section{padding:110px 0}
+.lab{font-family:'IBM Plex Mono';font-size:13px;color:var(--blue);letter-spacing:.14em;display:inline-flex;align-items:center;gap:10px}
+.lab:before{content:"";width:24px;height:1px;background:var(--blue)}
+.ttl{font-size:44px;line-height:1.18;font-weight:700;letter-spacing:-.01em;margin-top:14px}
+.sh{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-bottom:50px;flex-wrap:wrap}
+.sh p{max-width:440px;color:var(--ink2)}
+/* services list */
+.svc{display:grid;grid-template-columns:.8fr 1.6fr;gap:70px}
+.svc-l{position:sticky;top:120px;align-self:start}
+.svc-l p{color:var(--ink2);margin:18px 0 28px}
+.svc-l .ph{position:relative;aspect-ratio:4/3;overflow:hidden}
+.svc-l .ph img{width:100%;height:100%;object-fit:cover}
+.svc-l .ph span{position:absolute;left:0;bottom:0;background:var(--blue);color:#fff;font-size:13px;padding:8px 14px}
+.rows{border-top:1px solid var(--line)}
+.srow{border-bottom:1px solid var(--line)}
+.srow>button{width:100%;display:grid;grid-template-columns:60px 1fr auto 28px;gap:20px;align-items:center;padding:28px 0;text-align:left}
+.srow .no{font-family:'IBM Plex Mono';color:var(--mute);font-size:14px}
+.srow h3{font-size:23px;font-weight:600}
+.srow .sla{font-family:'IBM Plex Mono';font-size:12px;color:var(--blue);background:var(--ice);padding:4px 10px;white-space:nowrap}
+.srow .pl{width:28px;height:28px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;transition:transform .25s,background .2s}
+.srow .pl svg{width:14px;height:14px}
+.srow.open .pl{transform:rotate(45deg);background:var(--bk);color:#fff;border-color:var(--bk)}
+.srow .det{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s}
+.srow.open .det{grid-template-rows:1fr}
+.srow .det>div{overflow:hidden}
+.srow .det .in{padding:0 48px 30px 80px;display:grid;grid-template-columns:1.2fr 1fr;gap:30px}
+.srow .det p{color:var(--ink2);font-size:15.5px}
+.srow .det ul{list-style:none;display:grid;gap:8px;font-size:14.5px}
+.srow .det li{display:flex;gap:10px}
+.srow .det li:before{content:"";width:6px;height:6px;background:var(--blue);margin-top:9px;flex:none}
+/* industries */
+.ind{background:var(--gray)}
+.cols{display:flex;gap:10px;height:540px}
+.col{position:relative;flex:1;overflow:hidden;color:#fff;transition:flex .5s cubic-bezier(.2,.7,.2,1);cursor:pointer}
+.col.on{flex:2.6}
+.col img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.col:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,20,34,.1) 0%,rgba(10,20,34,.88) 75%)}
+.col .in{position:absolute;left:0;right:0;bottom:0;z-index:1;padding:26px}
+.col .tag{font-family:'IBM Plex Mono';font-size:12px;color:#9DCBF2;letter-spacing:.1em}
+.col h3{font-size:24px;font-weight:600;margin-top:6px;line-height:1.25}
+.col .more{max-height:0;opacity:0;overflow:hidden;transition:max-height .5s,opacity .4s}
+.col.on .more{max-height:260px;opacity:1}
+.col .more p{font-size:14.5px;color:#C6D0DC;margin-top:10px;max-width:440px}
+.col .more ul{list-style:none;display:flex;gap:22px;margin-top:16px;flex-wrap:wrap}
+.col .more li b{display:block;font-size:26px;font-weight:600}
+.col .more li span{font-size:12.5px;color:#9FB0C4}
+/* branches */
+.br{background:var(--bk);color:#fff}
+.br-g{display:grid;grid-template-columns:70px 1fr 380px;gap:30px}
+.vt{writing-mode:vertical-rl;transform:rotate(180deg);font-size:40px;font-weight:700;letter-spacing:.02em;line-height:1;white-space:nowrap}
+.vt span{color:#7FB8EA}
+.stack{display:grid;gap:4px}
+.brow{position:relative;height:92px;overflow:hidden;display:flex;align-items:center;justify-content:space-between;padding:0 26px;text-align:left;width:100%;color:#fff;transition:height .45s}
+.brow img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.brow:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,20,34,.88) 0%,rgba(10,20,34,.45) 70%,rgba(10,20,34,.25) 100%);transition:background .3s}
+.brow>*{position:relative;z-index:1}
+.brow h3{font-size:26px;font-weight:600;line-height:1.2}
+.brow small{display:block;font-family:'IBM Plex Mono';font-size:12px;color:#9DCBF2;letter-spacing:.08em}
+.brow .ar{width:44px;height:44px;border-radius:50%;background:#fff;color:var(--bk);display:flex;align-items:center;justify-content:center;flex:none;transition:transform .3s,background .3s}
+.brow .ar svg{width:18px;height:18px}
+.brow:hover img{transform:scale(1.04)}
+.brow.on{height:150px}
+.brow.on .ar{background:var(--blue);color:#fff;transform:rotate(-45deg)}
+.brow.on:after{background:linear-gradient(90deg,rgba(14,116,201,.85) 0%,rgba(10,20,34,.4) 75%)}
+.bdet{background:var(--bk2);border:1px solid #1F3049;padding:30px;align-self:start;position:sticky;top:120px}
+.bdet .lab{color:#7FB8EA}.bdet .lab:before{background:#7FB8EA}
+.bdet h3{font-size:28px;font-weight:600;margin:10px 0 4px}
+.bdet .sub{color:#9FB0C4;font-size:14px}
+.bdet dl{display:grid;grid-template-columns:auto 1fr;gap:12px 16px;margin:22px 0;padding:20px 0;border-top:1px solid #1F3049;border-bottom:1px solid #1F3049;font-size:14.5px}
+.bdet dt{color:#8FA0B5}
+.bdet dd{text-align:right}
+.bdet .cov{font-size:13.5px;color:#B9C4D2;line-height:1.7}
+.bdet .cov b{display:block;color:#fff;font-weight:500;margin-bottom:4px}
+.bdet .btn{width:100%;margin-top:22px}
+/* plans */
+.tbl{border:1px solid var(--line);overflow-x:auto}
+.tbl table{width:100%;border-collapse:collapse;min-width:760px}
+.tbl th,.tbl td{padding:16px 20px;text-align:left;border-bottom:1px solid var(--line);font-size:15px;vertical-align:top}
+.tbl thead th{background:var(--gray);vertical-align:bottom;padding:26px 20px}
+.tbl thead th:first-child{width:28%}
+.tbl thead h3{font-size:20px;font-weight:600}
+.tbl thead .pr{font-size:30px;font-weight:700;margin-top:6px;line-height:1.1}
+.tbl thead .pr small{font-size:14px;font-weight:400;color:var(--mute)}
+.tbl thead p{font-size:13.5px;color:var(--mute);font-weight:400;margin-top:4px}
+.tbl thead th.hl{background:var(--bk);color:#fff}
+.tbl thead th.hl p,.tbl thead th.hl .pr small{color:#9FB0C4}
+.tbl td.hl{background:#F6F9FC}
+.tbl tbody th{font-weight:500;color:var(--ink2)}
+.tbl .y{color:var(--ok);font-weight:600}
+.tbl .n{color:#B5BFCB}
+.tbl tfoot td{border:0;padding:20px}
+.tbl tfoot .btn{width:100%}
+.swipe{display:none;font-size:13px;color:var(--mute);margin-bottom:8px}
+.pnote{font-size:13.5px;color:var(--mute);margin-top:16px}
+/* cases */
+.cases{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.case{border:1px solid var(--line);display:grid;grid-template-rows:280px auto}
+.case .ph{position:relative;overflow:hidden}
+.case .ph img{width:100%;height:100%;object-fit:cover}
+.case .ph span{position:absolute;left:0;top:0;background:var(--bk);color:#fff;font-family:'IBM Plex Mono';font-size:12px;padding:8px 14px;letter-spacing:.06em}
+.case .bd{padding:30px}
+.case h3{font-size:22px;font-weight:600;line-height:1.35}
+.case .bd>p{color:var(--ink2);margin-top:10px;font-size:15px}
+.case .met{display:grid;grid-template-columns:repeat(3,1fr);margin-top:24px;border-top:1px solid var(--line)}
+.case .met div{padding:18px 16px 0 0}
+.case .met div+div{padding-left:16px;border-left:1px solid var(--line)}
+.case .met b{display:block;font-size:28px;font-weight:700;color:var(--blue);line-height:1.1}
+.case .met span{font-size:13px;color:var(--ink2)}
+.quote{margin-top:22px;padding:18px 20px;background:var(--gray);font-size:15px;display:flex;gap:14px;align-items:flex-start}
+.av{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:600;color:#fff;background:var(--c,#0E74C9);flex:none}
+.quote small{display:block;color:var(--mute);font-size:13px;margin-top:6px}
+/* clients */
+.clients{display:grid;grid-template-columns:repeat(6,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line);margin-top:30px}
+.clients div{border-right:1px solid var(--line);border-bottom:1px solid var(--line);height:96px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:10px;transition:background .2s}
+.clients div:hover{background:var(--gray)}
+.clients b{font-size:15.5px;font-weight:600;color:#3B4A5E;line-height:1.25}
+.clients b.en{font-family:'IBM Plex Mono';letter-spacing:.06em;font-size:14px}
+.clients small{font-size:11.5px;color:var(--mute)}
+.certs{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
+.cert{display:flex;align-items:center;gap:12px;border:1px solid var(--line);padding:12px 18px}
+.cert svg{width:30px;height:30px;color:var(--blue)}
+.cert b{display:block;font-size:14px;font-weight:600}
+.cert small{font-size:12px;color:var(--mute)}
+/* news */
+.news{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:24px}
+.nw{display:flex;flex-direction:column;border-bottom:2px solid var(--bk);padding-bottom:22px}
+.nw .ph{aspect-ratio:16/10;overflow:hidden;margin-bottom:18px}
+.nw .ph img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.nw:hover .ph img{transform:scale(1.04)}
+.nw .meta{display:flex;gap:12px;font-family:'IBM Plex Mono';font-size:12.5px;color:var(--mute)}
+.nw .meta b{color:var(--blue);font-weight:500}
+.nw h3{font-size:19px;font-weight:600;line-height:1.4;margin-top:8px}
+.nw p{font-size:14.5px;color:var(--ink2);margin-top:8px}
+/* careers */
+.car{display:grid;grid-template-columns:.9fr 1.4fr;gap:60px}
+.car-ph{position:relative;aspect-ratio:4/5;overflow:hidden}
+.car-ph img{width:100%;height:100%;object-fit:cover}
+.car-ph .q{position:absolute;left:20px;right:20px;bottom:20px;background:#fff;padding:18px 20px;font-size:14.5px}
+.car-ph .q small{display:block;color:var(--mute);font-size:12.5px;margin-top:6px}
+.perks{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin:26px 0 34px}
+.perks div{background:#fff;padding:18px}
+.perks b{display:block;font-size:22px;font-weight:700;color:var(--blue)}
+.perks span{font-size:13.5px;color:var(--ink2)}
+.jobs{border-top:1px solid var(--bk)}
+.job{display:grid;grid-template-columns:1fr auto auto;gap:20px;align-items:center;padding:20px 0;border-bottom:1px solid var(--line)}
+.job b{display:block;font-size:17px;font-weight:600}
+.job small{font-size:13.5px;color:var(--mute)}
+.job .tg{font-family:'IBM Plex Mono';font-size:12px;padding:4px 10px;background:var(--ice);color:var(--blue-d);white-space:nowrap}
+.job button{height:40px;padding:0 16px;border:1.5px solid var(--bk);font-weight:600;font-size:14px;white-space:nowrap}
+.job button:hover{background:var(--bk);color:#fff}
+.job.done button{background:var(--ok);border-color:var(--ok);color:#fff}
+.jobmsg{display:none;margin-top:16px;background:#E9F6F0;padding:16px;font-size:14px;color:#145C3B}
+.jobmsg.show{display:block}
+/* contact */
+.ct{background:var(--gray)}
+.ct-g{display:grid;grid-template-columns:.85fr 1.15fr;gap:60px}
+.ct-l p{color:var(--ink2);margin:16px 0 28px}
+.hot{background:var(--bk);color:#fff;padding:24px}
+.hot small{font-family:'IBM Plex Mono';font-size:12px;color:#7FB8EA;letter-spacing:.1em}
+.hot b{display:block;font-size:30px;font-weight:700;margin:4px 0}
+.hot span{font-size:14px;color:#9FB0C4}
+.ct-list{list-style:none;margin-top:22px;display:grid;gap:14px;font-size:15px}
+.ct-list li{display:flex;gap:12px}
+.ct-list svg{width:20px;height:20px;color:var(--blue);flex:none;margin-top:3px}
+form.f{background:#fff;padding:34px;display:grid;grid-template-columns:1fr 1fr;gap:16px;border-top:4px solid var(--blue)}
+.f h3{grid-column:1/-1;font-size:22px;font-weight:600}
+.f label{display:flex;flex-direction:column;gap:6px;font-size:13.5px;font-weight:500;color:var(--ink2)}
+.f .full{grid-column:1/-1}
+.f input,.f select,.f textarea{height:48px;border:1px solid var(--line);border-radius:0;padding:0 14px;font:inherit;font-size:15px;color:var(--ink);background:#fff;width:100%}
+.f textarea{height:90px;padding:12px 14px;resize:vertical}
+.f input:focus,.f select:focus,.f textarea:focus{outline:2px solid var(--blue);outline-offset:-2px}
+.f fieldset{border:0;grid-column:1/-1}
+.f legend{font-size:13.5px;font-weight:500;color:var(--ink2);margin-bottom:8px}
+.chk{display:flex;flex-wrap:wrap;gap:8px}
+.chk button{height:40px;padding:0 14px;border:1px solid var(--line);font-size:14px;display:inline-flex;align-items:center;gap:8px}
+.chk button:before{content:"";width:14px;height:14px;border:1.5px solid var(--mute)}
+.chk button.on{border-color:var(--blue);background:var(--ice);color:var(--blue-d)}
+.chk button.on:before{background:var(--blue);border-color:var(--blue);box-shadow:inset 0 0 0 2px #fff}
+.f .err{grid-column:1/-1;color:#C8372D;font-size:13.5px;display:none}
+.f .sub{grid-column:1/-1}
+.ok{display:none;grid-column:1/-1;background:#E9F6F0;padding:18px;font-size:14px;color:#145C3B}
+.ok.show{display:block}
+.lm-h{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--mute);margin-top:10px}
+.lm-h i{width:20px;height:20px;border-radius:6px;background:#06C755;display:inline-block}
+.lm{margin-top:8px;background:#fff;padding:14px;color:var(--ink);font-size:13.5px;white-space:pre-line;border-left:4px solid #06C755;line-height:1.6}
+/* footer */
+footer{background:var(--bk);color:#8FA0B5;font-size:14px;padding:70px 0 26px}
+.ft{display:grid;grid-template-columns:1.3fr 1fr 1fr 1.4fr;gap:40px;padding-bottom:40px;border-bottom:1px solid #1C2B40}
+.ft p{margin-top:16px;max-width:300px}
+footer .logo{color:#fff}
+.ft h5{color:#fff;font-size:14.5px;font-weight:600;margin-bottom:14px}
+.ft ul{list-style:none;display:grid;gap:8px}
+.ft a:hover{color:#fff}
+.ft .brl li{display:flex;justify-content:space-between;gap:10px}
+.ft .brl b{color:#C6D0DC;font-weight:500}
+.fb{display:flex;justify-content:space-between;gap:20px;padding-top:22px;font-size:13px;flex-wrap:wrap}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}
+.rv.in{opacity:1;transform:none}
+@media (max-width:1100px){
+ .nav,.hd .btn{display:none}.burger{display:flex}
+ .mnav.open{display:flex;flex-direction:column;position:fixed;top:108px;left:0;right:0;background:var(--bk);color:#fff;padding:8px 32px 24px;z-index:59;border-bottom:1px solid #1C2B40}
+ .mnav a{padding:14px 0;border-bottom:1px solid #1C2B40;font-size:17px}
+ .noc{display:none}
+ .svc,.ct-g,.car{grid-template-columns:1fr;gap:40px}.svc-l{position:static}
+ .cols{flex-direction:column;height:auto}.col{min-height:150px}.col.on{min-height:420px}
+ .br-g{grid-template-columns:1fr}.vt{writing-mode:horizontal-tb;transform:none;font-size:34px}.bdet{position:static}
+ .cases,.news{grid-template-columns:1fr}
+ .clients{grid-template-columns:repeat(3,1fr)}
+ .ft{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+ .demo{font-size:12px}
+ .wrap{padding:0 18px}
+ .util .l span+span,.util .r a:not(:last-child){display:none}
+ .hd .wrap{height:66px}
+ .mnav.open{top:98px}
+ .logo b{font-size:17px}
+ .hero{min-height:0;max-height:none}
+ .h-tx{padding:70px 0 40px}
+ .hero h1{font-size:36px}
+ .hero p{font-size:16px}
+ .hero .cta .btn{flex:1}
+ .h-stats{grid-template-columns:1fr 1fr}
+ .h-stats div,.h-stats div+div{padding:18px 12px 18px 0;border-left:0}
+ .h-stats div:nth-child(even){padding-left:16px;border-left:1px solid rgba(255,255,255,.16)}
+ .h-stats div:nth-child(-n+2){border-bottom:1px solid rgba(255,255,255,.16)}
+ .h-stats b{font-size:30px}
+ section{padding:76px 0}
+ .ttl{font-size:30px}
+ .srow>button{grid-template-columns:36px 1fr 24px;gap:12px;padding:22px 0}
+ .srow .sla{display:none}
+ .srow h3{font-size:18px}
+ .srow .det .in{padding:0 0 24px 48px;grid-template-columns:1fr;gap:14px}
+ .col .in{padding:20px}.col h3{font-size:20px}
+ .brow{height:86px;padding:0 16px}.brow.on{height:120px}.brow h3{font-size:20px}
+ .bdet{padding:22px}
+ .case{grid-template-rows:200px auto}.case .bd{padding:22px}
+ .case .met b{font-size:22px}
+ .clients{grid-template-columns:repeat(2,1fr)}
+ .perks{grid-template-columns:1fr}
+ .swipe{display:block}
+ .job{grid-template-columns:1fr auto}.job .tg{display:none}
+ .car-ph{aspect-ratio:4/3}
+ form.f{grid-template-columns:1fr;padding:22px}
+ .ft{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){.hero video{display:none}}
+</style>
+</head>
+<body>
+<div class="demo">เว็บไซต์ตัวอย่างโดย <b>ทีม SBL</b> · ข้อมูลสมมติ</div>
+<div class="util"><div class="wrap">
+ <div class="l"><span><i></i>ระบบ NOC ปกติ · <b>24/7</b></span><span>สายด่วนแจ้งปัญหา <b>08x-xxx-xxxx</b></span></div>
+ <div class="r"><a href="#contact">พอร์ทัลลูกค้า</a><a href="#careers">ร่วมงานกับเรา</a><a href="#top"><b>TH</b> / EN</a></div>
+</div></div>
+<header class="hd">
+ <div class="wrap">
+  <a href="#top" class="logo">
+   <svg viewBox="0 0 40 40" fill="none"><rect width="40" height="40" fill="#0E74C9"/><path d="M10 29V11l10 12V11M20 23l10 6V11" stroke="#fff" stroke-width="2.6" stroke-linejoin="round"/><circle cx="30" cy="29" r="2.4" fill="#fff"/></svg>
+   <span><b>นครา ไอที</b><small>NAKRA IT SOLUTIONS</small></span>
+  </a>
+  <nav class="nav"><a href="#services">บริการ</a><a href="#industries">อุตสาหกรรม</a><a href="#branches">ศูนย์บริการ</a><a href="#plans">แพ็กเกจ</a><a href="#cases">ผลงาน</a><a href="#careers">ร่วมงาน</a></nav>
+  <a href="#contact" class="btn btn-b">ประเมินระบบฟรี</a>
+  <button class="burger" id="burger" aria-label="เปิดเมนู" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+ </div>
+</header>
+<nav class="mnav" id="mnav"><a href="#services">บริการ</a><a href="#industries">อุตสาหกรรม</a><a href="#branches">ศูนย์บริการ</a><a href="#plans">แพ็กเกจ</a><a href="#cases">ผลงาน</a><a href="#careers">ร่วมงาน</a><a href="#contact">ติดต่อ / ประเมินระบบฟรี</a></nav>
+
+<main id="top">
+<section class="hero" style="padding:0">
+ <!-- pexels video 5028622 -->
+ <img class="pst" src="img/hero-poster.jpg" alt="">
+ <video autoplay muted loop playsinline poster="img/hero-poster.jpg" aria-hidden="true"><source src="img/hero.mp4" type="video/mp4"></video>
+ <aside class="noc" aria-label="สถานะศูนย์ปฏิบัติการ">
+  <header><span>NOC · LIVE</span><i></i></header>
+  <ul>
+   <li>เคสเปิดวันนี้ <b id="nOpen">184</b></li>
+   <li>ปิดแล้ว <b id="nDone">171</b></li>
+   <li>เวลาตอบรับเฉลี่ย <b>06:12 นาที</b></li>
+   <li>อุปกรณ์ที่เฝ้าระวัง <b>38,450</b></li>
+  </ul>
+  <div class="bar"><i id="nBar"></i></div>
+ </aside>
+ <div class="wrap">
+  <div class="h-tx">
+   <span class="kick">MANAGED IT · SINCE 2551</span>
+   <h1>ระบบไอทีทุกสาขา<br>ดูแลโดยทีมเดียว</h1>
+   <p>เครือข่าย คอมพิวเตอร์ เซิร์ฟเวอร์ และความปลอดภัยข้อมูล สำหรับธุรกิจที่มีหลายสาขา ช่างพร้อมเข้าหน้างานจาก 6 ศูนย์บริการทั่วประเทศ</p>
+   <div class="cta">
+    <a href="#contact" class="btn btn-b">นัดประเมินระบบฟรี <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <a href="#services" class="btn btn-ow">ดูบริการทั้งหมด</a>
+   </div>
+  </div>
+  <div class="h-stats">
+   <div><b>420<small>+</small></b><span>ลูกค้าองค์กรที่ดูแลรายเดือน</span></div>
+   <div><b>2,900<small>+</small></b><span>สาขาของลูกค้าทั่วประเทศ</span></div>
+   <div><b>4<small> ชม.</small></b><span>ช่างถึงหน้างานในเขตเมืองหลัก</span></div>
+   <div><b>99.95<small>%</small></b><span>Uptime ตาม SLA ปี 2569</span></div>
+  </div>
+ </div>
+</section>
+
+<section id="services">
+ <div class="wrap svc">
+  <div class="svc-l rv">
+   <span class="lab">SERVICES</span>
+   <h2 class="ttl">6 บริการ ที่ทำให้ฝ่ายไอทีเล็กลง แต่ระบบนิ่งขึ้น</h2>
+   <p>เลือกใช้ทีละบริการ หรือให้เราดูแลแทนฝ่ายไอทีทั้งหมด มีผู้จัดการบัญชีคนเดียวรับผิดชอบทุกสาขาของคุณ</p>
+   <div class="ph"><!-- pexels 442150 --><img src="img/rack.jpg" alt="วิศวกรเครือข่ายกำลังจัดสายแลนในตู้แร็ก" loading="lazy"><span>ทีมวิศวกรประจำ 180 คน</span></div>
+  </div>
+  <div class="rows rv" id="rows">
+   <div class="srow open"><button aria-expanded="true"><span class="no">01</span><h3>ดูแลไอทีรายเดือน (Helpdesk)</h3><span class="sla">ตอบรับ ≤ 15 นาที</span><span class="pl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 4v16M4 12h16"/></svg></span></button>
+    <div class="det"><div><div class="in"><p>แจ้งปัญหาทาง LINE โทร หรืออีเมล ทีมรีโมตแก้ได้ทันทีกว่า 80% ที่เหลือส่งช่างเข้าสาขา มีรายงานเคสทุกเดือนให้ผู้บริหาร</p><ul><li>คอมพิวเตอร์ ปริ้นเตอร์ อีเมล</li><li>ติดตั้งเครื่องพนักงานใหม่ภายใน 1 วัน</li><li>ทะเบียนทรัพย์สินไอทีทุกสาขา</li></ul></div></div></div></div>
+   <div class="srow"><button aria-expanded="false"><span class="no">02</span><h3>เครือข่ายและ Wi-Fi หลายสาขา</h3><span class="sla">SD-WAN · VPN</span><span class="pl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 4v16M4 12h16"/></svg></span></button>
+    <div class="det"><div><div class="in"><p>เชื่อมทุกสาขาเข้าหาสำนักงานใหญ่อย่างปลอดภัย อินเทอร์เน็ตสำรองสลับอัตโนมัติเมื่อเส้นหลักล่ม ระบบ POS และกล้องไม่สะดุด</p><ul><li>ออกแบบผังเครือข่ายและ Wi-Fi heatmap</li><li>เน็ตสำรอง 4G/5G สลับเองภายใน 30 วินาที</li><li>Wi-Fi แขกแยกจากระบบภายใน</li></ul></div></div></div></div>
+   <div class="srow"><button aria-expanded="false"><span class="no">03</span><h3>Cloud, เซิร์ฟเวอร์ และสำรองข้อมูล</h3><span class="sla">กู้คืน ≤ 4 ชม.</span><span class="pl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 4v16M4 12h16"/></svg></span></button>
+    <div class="det"><div><div class="in"><p>ย้ายไฟล์และระบบบัญชีขึ้นคลาวด์ หรือดูแลเซิร์ฟเวอร์ในออฟฟิศ สำรองข้อมูลแบบ 3-2-1 และทดสอบกู้คืนจริงทุกไตรมาส</p><ul><li>สำรองนอกสถานที่ในดาต้าเซ็นเตอร์ไทย</li><li>ป้องกันแรนซัมแวร์ด้วยสำเนาที่แก้ไขไม่ได้</li><li>ย้ายระบบนอกเวลาทำการ</li></ul></div></div></div></div>
+   <div class="srow"><button aria-expanded="false"><span class="no">04</span><h3>ความปลอดภัยไซเบอร์ และ PDPA</h3><span class="sla">SOC 24/7</span><span class="pl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 4v16M4 12h16"/></svg></span></button>
+    <div class="det"><div><div class="in"><p>ไฟร์วอลล์ แอนตี้ไวรัสแบบ EDR และเฝ้าระวังเหตุผิดปกติตลอด 24 ชั่วโมง พร้อมจัดอบรมพนักงานเรื่องอีเมลหลอกลวง</p><ul><li>ประเมินความเสี่ยงและช่องโหว่ปีละ 2 ครั้ง</li><li>เก็บ Log ตาม พ.ร.บ.คอมพิวเตอร์ 90 วัน</li><li>เอกสารประกอบ PDPA ด้านเทคนิค</li></ul></div></div></div></div>
+   <div class="srow"><button aria-expanded="false"><span class="no">05</span><h3>กล้องวงจรปิด และระบบเข้า–ออก</h3><span class="sla">ดูได้จากมือถือ</span><span class="pl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 4v16M4 12h16"/></svg></span></button>
+    <div class="det"><div><div class="in"><p>ติดตั้งกล้อง IP และเครื่องสแกนนิ้ว/ใบหน้า เชื่อมเวลาเข้างานกับระบบ HR ผู้บริหารดูภาพทุกสาขาจากแอปเดียว</p><ul><li>บันทึกภาพย้อนหลัง 30–90 วัน</li><li>แจ้งเตือนเมื่อกล้องหลุด</li></ul></div></div></div></div>
+   <div class="srow"><button aria-expanded="false"><span class="no">06</span><h3>อีเมลองค์กร และซอฟต์แวร์สำนักงาน</h3><span class="sla">ลิขสิทธิ์ถูกต้อง</span><span class="pl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 4v16M4 12h16"/></svg></span></button>
+    <div class="det"><div><div class="in"><p>จัดหาและดูแลไลเซนส์ อีเมลโดเมนบริษัท และไดรฟ์ทีม ย้ายอีเมลเก่ามาให้ครบ ปิดบัญชีพนักงานที่ลาออกในวันเดียวกัน</p><ul><li>ยืนยันตัวตน 2 ชั้นทุกบัญชี</li><li>ใบกำกับภาษีเต็มรูปแบบ</li></ul></div></div></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="ind" id="industries">
+ <div class="wrap">
+  <div class="sh rv"><div><span class="lab">INDUSTRIES</span><h2 class="ttl">เข้าใจงานของแต่ละธุรกิจ<br>ไม่ใช่แค่เครื่องคอมพิวเตอร์</h2></div><p>แตะแต่ละอุตสาหกรรมเพื่อดูว่าเราช่วยลูกค้ากลุ่มนั้นอย่างไร</p></div>
+  <div class="cols rv" id="cols">
+   <div class="col on" tabindex="0"><!-- pexels 6129037 --><img src="img/ind-clinic.jpg" alt="เจ้าหน้าที่คลินิกใช้คอมพิวเตอร์ลงข้อมูลผู้ป่วย" loading="lazy"><div class="in"><span class="tag">HEALTHCARE · 64 ลูกค้า</span><h3>คลินิกและโรงพยาบาลเอกชน</h3><div class="more"><p>ระบบเวชระเบียนต้องไม่ล่มระหว่างตรวจ เราวางเน็ตสำรองและเซิร์ฟเวอร์สำรองแยกห้อง พร้อมควบคุมสิทธิ์ข้อมูลผู้ป่วยตาม PDPA</p><ul><li><b>0</b><span>ชั่วโมงหยุดตรวจปี 2569</span></li><li><b>18</b><span>สาขาของเครือคลินิกใหญ่สุด</span></li></ul></div></div></div>
+   <div class="col" tabindex="0"><!-- pexels 8422732 --><img src="img/ind-retail.jpg" alt="ลูกค้าชำระเงินที่เคาน์เตอร์ร้านค้าปลีก" loading="lazy"><div class="in"><span class="tag">RETAIL · 112 ลูกค้า</span><h3>ร้านค้าปลีกและแฟรนไชส์</h3><div class="more"><p>เปิดสาขาใหม่ได้ใน 5 วัน ชุดเน็ต POS กล้อง ตั้งค่าจากส่วนกลางก่อนส่ง ช่างไปแค่ติดตั้งและทดสอบ</p><ul><li><b>5 วัน</b><span>เปิดระบบสาขาใหม่</span></li><li><b>340</b><span>สาขาที่ดูแลรายเดียว</span></li></ul></div></div></div>
+   <div class="col" tabindex="0"><!-- pexels 28196491 --><img src="img/ind-factory.jpg" alt="วิศวกรโรงงานใส่หมวกนิรภัยกำลังตรวจงาน" loading="lazy"><div class="in"><span class="tag">MANUFACTURING · 87 ลูกค้า</span><h3>โรงงานอุตสาหกรรม</h3><div class="more"><p>แยกเครือข่ายเครื่องจักรออกจากเครือข่ายสำนักงาน ลดความเสี่ยงไวรัสหยุดไลน์ผลิต รองรับการตรวจ ISO และ BOI</p><ul><li><b>3 กะ</b><span>ช่างประจำนิคมฯ ตะวันออก</span></li><li><b>−72%</b><span>เวลาหยุดเครื่องจากไอที</span></li></ul></div></div></div>
+   <div class="col" tabindex="0"><!-- pexels 4483942 --><img src="img/ind-logistics.jpg" alt="พนักงานคลังสินค้าสแกนบาร์โค้ดด้วยเครื่องมือถือ" loading="lazy"><div class="in"><span class="tag">LOGISTICS · 41 ลูกค้า</span><h3>คลังสินค้าและขนส่ง</h3><div class="more"><p>Wi-Fi ครอบคลุมคลังเพดานสูงสำหรับเครื่องสแกน เชื่อมระบบ WMS ระหว่างคลัง ช่างเข้าได้ 24 ชั่วโมงเพราะคลังไม่หยุด</p><ul><li><b>98%</b><span>พื้นที่คลังที่สัญญาณเต็ม</span></li><li><b>9</b><span>คลังของลูกค้ารายใหญ่สุด</span></li></ul></div></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="br" id="branches">
+ <div class="wrap br-g">
+  <h2 class="vt rv">SERVICE <span>CENTERS</span></h2>
+  <div class="stack rv" id="stack">
+   <button class="brow on" data-b="0"><!-- pexels 37391280 --><img src="img/br-bkk.jpg" alt="เส้นขอบฟ้ากรุงเทพริมแม่น้ำเจ้าพระยา" loading="lazy"><div><small>HQ · BANGKOK</small><h3>สำนักงานใหญ่ กรุงเทพฯ</h3></div><span class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
+   <button class="brow" data-b="1"><!-- pexels 4533328 --><img src="img/br-chon.jpg" alt="ตึกสูงริมทะเลในจังหวัดชลบุรี" loading="lazy"><div><small>EAST · CHONBURI</small><h3>ศูนย์บริการชลบุรี</h3></div><span class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
+   <button class="brow" data-b="2"><!-- pexels 2956618 --><img src="img/br-cnx.jpg" alt="ภาพมุมสูงวัดในเมืองเชียงใหม่" loading="lazy"><div><small>NORTH · CHIANG MAI</small><h3>ศูนย์บริการเชียงใหม่</h3></div><span class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
+   <button class="brow" data-b="3"><!-- pexels 21230507 --><img src="img/br-kkc.jpg" alt="ทุ่งนาและถนนในภาคอีสานมุมสูง" loading="lazy"><div><small>NORTHEAST · KHON KAEN</small><h3>ศูนย์บริการขอนแก่น</h3></div><span class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
+   <button class="brow" data-b="4"><!-- pexels 15486655 --><img src="img/br-hdy.jpg" alt="พระพุทธรูปบนเขาในจังหวัดสงขลามุมสูง" loading="lazy"><div><small>SOUTH · HAT YAI</small><h3>ศูนย์บริการหาดใหญ่</h3></div><span class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
+   <button class="brow" data-b="5"><!-- pexels 27059233 --><img src="img/br-ayt.jpg" alt="อาคารริมสระน้ำในจังหวัดพระนครศรีอยุธยา" loading="lazy"><div><small>CENTRAL · AYUTTHAYA</small><h3>ศูนย์บริการอยุธยา</h3></div><span class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
+  </div>
+  <aside class="bdet rv" id="bdet" aria-live="polite"></aside>
+ </div>
+</section>
+
+<section id="plans">
+ <div class="wrap">
+  <div class="sh rv"><div><span class="lab">PLANS</span><h2 class="ttl">ค่าบริการต่อเครื่อง ต่อเดือน<br>รู้งบล่วงหน้าทั้งปี</h2></div><p>คิดตามจำนวนเครื่องพนักงาน รวมช่างเข้าสาขาไม่จำกัดครั้ง (ไม่รวมค่าอะไหล่) สัญญาขั้นต่ำ 12 เดือน</p></div>
+  <p class="swipe">เลื่อนตารางไปทางขวาเพื่อดูแพ็กเกจอื่น →</p>
+  <div class="tbl rv">
+   <table>
+    <thead><tr>
+     <th><span class="lab">COMPARE</span></th>
+     <th><h3>Essential</h3><div class="pr">450.-<small> /เครื่อง</small></div><p>ออฟฟิศ 10–50 เครื่อง</p></th>
+     <th class="hl"><h3>Business</h3><div class="pr">790.-<small> /เครื่อง</small></div><p>หลายสาขา 50–500 เครื่อง</p></th>
+     <th><h3>Enterprise</h3><div class="pr">ตามขอบเขต</div><p>500 เครื่องขึ้นไป / มี IT ภายใน</p></th>
+    </tr></thead>
+    <tbody>
+     <tr><th>เวลาตอบรับเคส</th><td>ภายใน 1 ชม.</td><td class="hl">ภายใน 15 นาที</td><td>ภายใน 15 นาที</td></tr>
+     <tr><th>ช่วงเวลาบริการ</th><td>จ.–ส. 08:00–18:00</td><td class="hl">ทุกวัน 07:00–22:00</td><td>24/7</td></tr>
+     <tr><th>ช่างเข้าหน้างาน (เมืองหลัก)</th><td>วันทำการถัดไป</td><td class="hl">ภายใน 4 ชม.</td><td>ภายใน 4 ชม. + ช่างประจำ</td></tr>
+     <tr><th>เฝ้าระวังเครือข่าย/เซิร์ฟเวอร์</th><td class="n">—</td><td class="hl y">✓</td><td class="y">✓</td></tr>
+     <tr><th>EDR + เฝ้าระวัง SOC 24/7</th><td class="n">—</td><td class="hl y">✓</td><td class="y">✓</td></tr>
+     <tr><th>สำรองข้อมูลนอกสถานที่</th><td>100 GB</td><td class="hl">1 TB</td><td>ตามต้องการ</td></tr>
+     <tr><th>ผู้จัดการบัญชี + รายงานผู้บริหาร</th><td>รายไตรมาส</td><td class="hl">รายเดือน</td><td>รายเดือน + ประชุม</td></tr>
+    </tbody>
+    <tfoot><tr><td></td><td><a href="#contact" class="btn btn-o" data-plan="Essential">ขอใบเสนอราคา</a></td><td class="hl"><a href="#contact" class="btn btn-b" data-plan="Business">ขอใบเสนอราคา</a></td><td><a href="#contact" class="btn btn-o" data-plan="Enterprise">คุยกับที่ปรึกษา</a></td></tr></tfoot>
+   </table>
+  </div>
+  <p class="pnote">ราคายังไม่รวม VAT 7% · ค่าเริ่มต้นระบบครั้งแรก (สำรวจ จัดทำทะเบียนทรัพย์สิน ติดตั้งเอเจนต์) ฟรีสำหรับสัญญาที่เริ่มภายใน 31 มี.ค. 2570</p>
+ </div>
+</section>
+
+<section id="cases" style="padding-top:20px">
+ <div class="wrap">
+  <div class="sh rv"><div><span class="lab">CASE STUDIES</span><h2 class="ttl">ผลงานที่วัดได้</h2></div></div>
+  <div class="cases">
+   <article class="case rv">
+    <div class="ph"><!-- pexels 8101454 --><img src="img/helpdesk.jpg" alt="เจ้าหน้าที่ Helpdesk สวมหูฟังรับแจ้งปัญหา" loading="lazy"><span>HEALTHCARE · 18 สาขา</span></div>
+    <div class="bd"><h3>เครือคลินิกทันตกรรม 18 สาขา ย้ายระบบนัดหมายขึ้นคลาวด์โดยไม่ปิดคลินิกแม้แต่วันเดียว</h3><p>เดิมแต่ละสาขามีเซิร์ฟเวอร์ของตัวเอง เครื่องเสียทีไรต้องปิดนัดคนไข้ เราย้ายข้อมูลทีละ 3 สาขาในคืนวันอาทิตย์ เสร็จใน 6 สัปดาห์</p>
+     <div class="met"><div><b>−41%</b><span>ค่าไอทีรวมต่อปี</span></div><div><b>0</b><span>วันที่ต้องปิดสาขา</span></div><div><b>11 นาที</b><span>เวลาแก้ปัญหาเฉลี่ย</span></div></div>
+     <div class="quote"><div class="av">ภ</div><div>"ตอนนี้ไม่มีใครโทรหาผมตอนสองทุ่มเรื่องเครื่องพิมพ์อีกแล้ว"<small>คุณภูมิ · ผู้อำนวยการฝ่ายปฏิบัติการ</small></div></div>
+    </div>
+   </article>
+   <article class="case rv">
+    <div class="ph"><!-- pexels 442152 --><img src="img/field-eng.jpg" alt="วิศวกรภาคสนามใช้โน้ตบุ๊กตั้งค่าอุปกรณ์เครือข่าย" loading="lazy"><span>LOGISTICS · 9 คลังสินค้า</span></div>
+    <div class="bd"><h3>บริษัทขนส่ง 9 คลังทั่วประเทศ เครื่องสแกนไม่หลุดอีกต่อไปหลังวาง Wi-Fi ใหม่</h3><p>สำรวจสัญญาณทุกคลัง ออกแบบจุดติดตั้งแอคเซสพอยต์ใหม่ และวางเน็ตสำรองให้ระบบ WMS ทำงานแม้เส้นหลักล่ม</p>
+     <div class="met"><div><b>98%</b><span>พื้นที่สัญญาณเต็ม</span></div><div><b>+23%</b><span>ออร์เดอร์ที่แพ็กต่อชั่วโมง</span></div><div><b>45 วัน</b><span>ติดตั้งครบ 9 คลัง</span></div></div>
+     <div class="quote"><div class="av" style="--c:#0A1422">ก</div><div>"ทีมเข้างานกลางคืนให้ทั้งหมด คลังไม่ต้องหยุดส่งของ"<small>คุณกานต์ · IT Manager</small></div></div>
+    </div>
+   </article>
+  </div>
+  <div class="rv">
+   <div class="clients">
+    <div><b>สยามเดนทัลแคร์</b><small>คลินิก · 18 สาขา</small></div>
+    <div><b class="en">KANOK LOGISTICS</b><small>ขนส่ง · 9 คลัง</small></div>
+    <div><b>ข้าวแกงป้าเหมียว</b><small>แฟรนไชส์ · 64 สาขา</small></div>
+    <div><b class="en">TERRA PACK</b><small>โรงงาน · ระยอง</small></div>
+    <div><b>นิวสไมล์ คลินิก</b><small>ความงาม · 11 สาขา</small></div>
+    <div><b class="en">BANGSAI FOODS</b><small>อาหารแช่แข็ง</small></div>
+    <div><b>ศรีเมืองการยาง</b><small>ค้าส่ง · 7 สาขา</small></div>
+    <div><b class="en">LANNA STAYS</b><small>โรงแรม · 5 แห่ง</small></div>
+    <div><b>โรงเรียนอนุบาลบ้านรักษ์</b><small>การศึกษา · 3 วิทยาเขต</small></div>
+    <div><b class="en">PRIMA AUTO</b><small>ศูนย์ซ่อมรถ · 12 สาขา</small></div>
+    <div><b>สหกรณ์ออมทรัพย์ทุ่งทอง</b><small>การเงิน</small></div>
+    <div><b class="en">MERIDIAN LAB</b><small>แล็บตรวจ · 6 สาขา</small></div>
+   </div>
+   <div class="certs">
+    <div class="cert"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6l8-3Z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><div><b>ISO/IEC 27001:2022</b><small>ระบบบริหารความปลอดภัยสารสนเทศ</small></div></div>
+    <div class="cert"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="9" r="6"/><path d="M8.5 14l-1.5 7 5-2.5 5 2.5-1.5-7"/></svg><div><b>ISO 9001:2015</b><small>ระบบบริหารคุณภาพ</small></div></div>
+    <div class="cert"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="4" width="16" height="16"/><path d="M8 9h8M8 13h8M8 17h5"/></svg><div><b>ISO/IEC 20000-1</b><small>มาตรฐานการให้บริการไอที</small></div></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section style="padding-top:0">
+ <div class="wrap">
+  <div class="sh rv"><div><span class="lab">NEWS &amp; INSIGHTS</span><h2 class="ttl">ข่าวและบทความ</h2></div><a href="#contact" class="btn btn-o">ดูทั้งหมด</a></div>
+  <div class="news">
+   <a href="#contact" class="nw rv"><div class="ph"><!-- pexels 7644016 --><img src="img/meeting.jpg" alt="ผู้บริหารประชุมวางแผนในห้องประชุม" loading="lazy"></div><div class="meta"><b>สัมมนา</b><span>21.01.2570</span></div><h3>สัมมนาผู้บริหาร "แผนรับมือแรนซัมแวร์สำหรับธุรกิจหลายสาขา" รับ 60 ที่นั่ง</h3><p>พฤหัสบดี 21 ม.ค. 2570 · 13:30–16:30 · สำนักงานใหญ่ กรุงเทพฯ</p></a>
+   <a href="#branches" class="nw rv"><div class="ph"><!-- pexels 4533328 --><img src="img/br-chon.jpg" alt="เมืองชายทะเลชลบุรี" loading="lazy"></div><div class="meta"><b>ข่าวบริษัท</b><span>05.01.2570</span></div><h3>เปิดศูนย์บริการแห่งที่ 6 ที่ชลบุรี รองรับนิคมอุตสาหกรรมภาคตะวันออก</h3></a>
+   <a href="#services" class="nw rv"><div class="ph"><!-- pexels 7964413 --><img src="img/board.jpg" alt="ทีมงานประชุมหารือในออฟฟิศ" loading="lazy"></div><div class="meta"><b>บทความ</b><span>18.12.2569</span></div><h3>เช็กลิสต์ 12 ข้อก่อนเปิดสาขาใหม่ ฝั่งระบบไอที</h3></a>
+  </div>
+ </div>
+</section>
+
+<section id="careers" style="background:var(--gray)">
+ <div class="wrap car">
+  <div class="car-ph rv"><!-- pexels 8204389 --><img src="img/team.jpg" alt="ทีม Helpdesk สวมหูฟังทำงานในออฟฟิศ" loading="lazy"><div class="q">"เข้ามาเป็นช่าง Helpdesk ตอนนี้ดูแลลูกค้าโรงงาน 12 แห่งในฐานะวิศวกรเครือข่าย"<small>คุณต้น · Network Engineer · ทำงาน 6 ปี</small></div></div>
+  <div class="rv">
+   <span class="lab">CAREERS</span>
+   <h2 class="ttl">ร่วมงานกับทีม 260 คน<br>ใน 6 ศูนย์บริการ</h2>
+   <div class="perks"><div><b>16,000.-</b><span>งบสอบใบเซอร์ฯ ต่อปี/คน</span></div><div><b>Hybrid</b><span>ทีมรีโมต WFH ได้ 3 วัน/สัปดาห์</span></div><div><b>OT + เบี้ยกะ</b><span>จ่ายตามจริงทุกเดือน</span></div></div>
+   <div class="jobs" id="jobs">
+    <div class="job"><div><b>IT Support Engineer (ภาคสนาม)</b><small>ชลบุรี · ระยอง · 4 ตำแหน่ง</small></div><span class="tg">FULL-TIME</span><button>สมัคร</button></div>
+    <div class="job"><div><b>Network Engineer</b><small>กรุงเทพฯ · 2 ตำแหน่ง · CCNA ขึ้นไป</small></div><span class="tg">FULL-TIME</span><button>สมัคร</button></div>
+    <div class="job"><div><b>SOC Analyst (กะดึก)</b><small>กรุงเทพฯ · 3 ตำแหน่ง</small></div><span class="tg">SHIFT</span><button>สมัคร</button></div>
+    <div class="job"><div><b>Helpdesk (นักศึกษาฝึกงาน)</b><small>เชียงใหม่ · ขอนแก่น · หาดใหญ่</small></div><span class="tg">INTERN</span><button>สมัคร</button></div>
+   </div>
+   <div class="jobmsg" id="jobmsg"><b>ส่งใบสมัครแล้ว (ตัวอย่าง)</b><div class="lm-h"><i></i>ข้อความที่ฝ่ายบุคคลได้รับทาง LINE</div><div class="lm" id="jlm"></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="ct" id="contact" style="background:#fff">
+ <div class="wrap ct-g">
+  <div class="ct-l rv">
+   <span class="lab">CONTACT</span>
+   <h2 class="ttl">นัดประเมินระบบไอที<br>ฟรี ไม่มีข้อผูกมัด</h2>
+   <p>วิศวกรจะเข้าตรวจสำนักงานใหญ่และสุ่ม 1–2 สาขา แล้วส่งรายงานความเสี่ยงพร้อมแผนปรับปรุงภายใน 7 วันทำการ</p>
+   <div class="hot"><small>สายด่วนลูกค้าปัจจุบัน 24/7</small><b class="mono">08x-xxx-xxxx</b><span>หรือ LINE @nakra-it · อีเมล support@ (ตัวอย่าง)</span></div>
+   <ul class="ct-list">
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg><span>สำนักงานใหญ่ ถนนพระราม 9 กรุงเทพฯ (ข้อมูลสมมติ)</span></li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>ฝ่ายขาย จ.–ศ. 08:30–17:30 · ฝ่ายเทคนิค 24 ชม.</span></li>
+   </ul>
+  </div>
+  <form class="f rv" id="f" novalidate>
+   <h3>ข้อมูลเบื้องต้นของบริษัท</h3>
+   <label>ชื่อบริษัท<input name="co" required placeholder="บริษัท ตัวอย่าง จำกัด"></label>
+   <label>ชื่อผู้ติดต่อ / ตำแหน่ง<input name="name" required placeholder="เช่น คุณภูมิ · ผู้จัดการฝ่ายบัญชี"></label>
+   <label>จำนวนสาขา<select name="br"><option>1 สาขา</option><option selected>2–10 สาขา</option><option>11–50 สาขา</option><option>มากกว่า 50 สาขา</option></select></label>
+   <label>จำนวนเครื่องพนักงาน<select name="pc"><option>ไม่เกิน 50 เครื่อง</option><option selected>50–200 เครื่อง</option><option>200–500 เครื่อง</option><option>มากกว่า 500 เครื่อง</option></select></label>
+   <fieldset><legend>สนใจบริการ (เลือกได้หลายข้อ)</legend><div class="chk" id="chk"><button type="button" class="on">Helpdesk รายเดือน</button><button type="button">เครือข่ายหลายสาขา</button><button type="button">Cloud / สำรองข้อมูล</button><button type="button">Cybersecurity</button><button type="button">กล้องวงจรปิด</button><button type="button">อีเมลองค์กร</button></div></fieldset>
+   <label class="full">ปัญหาที่เจออยู่ตอนนี้ (ไม่บังคับ)<textarea name="msg" placeholder="เช่น เน็ตสาขาล่มบ่อย ไม่มีใครดูแลเซิร์ฟเวอร์"></textarea></label>
+   <label>เบอร์โทร<input name="tel" required placeholder="08x-xxx-xxxx"></label>
+   <label>อีเมล<input name="mail" type="email" placeholder="name@company.co.th"></label>
+   <p class="err" id="err">กรุณากรอกชื่อบริษัท ชื่อผู้ติดต่อ และเบอร์โทร</p>
+   <button class="btn btn-b sub" type="submit">ส่งคำขอประเมินระบบ</button>
+   <div class="ok" id="ok" role="status"><b>ส่งแล้ว (ตัวอย่าง)</b> · ที่ปรึกษาจะติดต่อกลับภายใน 1 วันทำการ<div class="lm-h"><i></i>ข้อความที่ทีมขายได้รับทาง LINE</div><div class="lm" id="lm"></div></div>
+  </form>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <div class="ft">
+   <div><a href="#top" class="logo"><svg viewBox="0 0 40 40" fill="none"><rect width="40" height="40" fill="#0E74C9"/><path d="M10 29V11l10 12V11M20 23l10 6V11" stroke="#fff" stroke-width="2.6" stroke-linejoin="round"/><circle cx="30" cy="29" r="2.4" fill="#fff"/></svg><span><b>นครา ไอที</b><small>NAKRA IT SOLUTIONS</small></span></a><p>บริษัท นครา ไอที โซลูชั่น จำกัด (สมมติ) ผู้ให้บริการดูแลระบบไอทีองค์กรแบบครบวงจร ก่อตั้งปี 2551</p></div>
+   <div><h5>บริการ</h5><ul><li><a href="#services">Helpdesk รายเดือน</a></li><li><a href="#services">เครือข่ายหลายสาขา</a></li><li><a href="#services">Cloud &amp; Backup</a></li><li><a href="#services">Cybersecurity</a></li></ul></div>
+   <div><h5>บริษัท</h5><ul><li><a href="#cases">ผลงาน</a></li><li><a href="#plans">แพ็กเกจ</a></li><li><a href="#careers">ร่วมงานกับเรา</a></li><li><a href="#contact">ติดต่อ</a></li></ul></div>
+   <div><h5>ศูนย์บริการ</h5><ul class="brl"><li><b>กรุงเทพฯ (สนญ.)</b><span>ช่าง 84 คน</span></li><li><b>ชลบุรี</b><span>ช่าง 36 คน</span></li><li><b>เชียงใหม่</b><span>ช่าง 18 คน</span></li><li><b>ขอนแก่น</b><span>ช่าง 16 คน</span></li><li><b>หาดใหญ่</b><span>ช่าง 14 คน</span></li><li><b>อยุธยา</b><span>ช่าง 12 คน</span></li></ul></div>
+  </div>
+  <div class="fb"><span>© 2570 Nakra IT Solutions (ข้อมูลสมมติ)</span><span>นโยบายความเป็นส่วนตัว · นโยบายคุกกี้</span></div>
+ </div>
+</footer>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const bg=$('#burger'),mn=$('#mnav');bg.onclick=()=>{const o=mn.classList.toggle('open');bg.setAttribute('aria-expanded',o)};mn.querySelectorAll('a').forEach(a=>a.onclick=()=>mn.classList.remove('open'));
+// NOC ticker
+let o=184,d=171;setInterval(()=>{if(Math.random()<.5)o++;if(d<o&&Math.random()<.7)d++;$('#nOpen').textContent=o;$('#nDone').textContent=d;$('#nBar').style.width=(d/o*100).toFixed(0)+'%'},3000);
+// services accordion
+$$('.srow>button').forEach(b=>b.onclick=()=>{const r=b.parentElement,open=!r.classList.contains('open');$$('.srow').forEach(x=>{x.classList.remove('open');x.firstElementChild.setAttribute('aria-expanded',false)});if(open){r.classList.add('open');b.setAttribute('aria-expanded',true)}});
+// industries
+$$('.col').forEach(c=>{const f=()=>{$$('.col').forEach(x=>x.classList.toggle('on',x===c))};c.addEventListener('click',f);c.addEventListener('mouseenter',()=>{if(matchMedia('(hover:hover)').matches)f()});c.addEventListener('keydown',e=>{if(e.key==='Enter')f()})});
+// branches
+const B=[
+ {n:'สำนักงานใหญ่ กรุงเทพฯ',e:'Bangkok HQ · ถนนพระราม 9',eng:84,yr:2551,cl:182,t:'ภายใน 4 ชม.',cov:'กรุงเทพฯ นนทบุรี ปทุมธานี สมุทรปราการ สมุทรสาคร นครปฐม',h:'NOC + SOC ตลอด 24 ชม. · คลังอะไหล่หลัก'},
+ {n:'ศูนย์บริการชลบุรี',e:'Chonburi · ใกล้นิคมฯ อมตะซิตี้',eng:36,yr:2570,cl:71,t:'ภายใน 3 ชม. (ในนิคมฯ)',cov:'ชลบุรี ระยอง ฉะเชิงเทรา จันทบุรี ปราจีนบุรี',h:'เปิดใหม่ ม.ค. 2570 · ช่างประจำ 3 กะ'},
+ {n:'ศูนย์บริการเชียงใหม่',e:'Chiang Mai · ถนนซุปเปอร์ไฮเวย์',eng:18,yr:2558,cl:54,t:'ภายใน 4 ชม. (ในเมือง)',cov:'เชียงใหม่ ลำพูน ลำปาง เชียงราย แม่ฮ่องสอน',h:'ดูแลกลุ่มโรงแรมและคลินิกภาคเหนือ'},
+ {n:'ศูนย์บริการขอนแก่น',e:'Khon Kaen · ถนนมิตรภาพ',eng:16,yr:2561,cl:47,t:'ภายใน 6 ชม.',cov:'ขอนแก่น อุดรธานี มหาสารคาม กาฬสินธุ์ ร้อยเอ็ด',h:'ดูแลเครือร้านค้าปลีกและแฟรนไชส์อีสาน'},
+ {n:'ศูนย์บริการหาดใหญ่',e:'Hat Yai · ถนนกาญจนวนิช',eng:14,yr:2563,cl:38,t:'ภายใน 6 ชม.',cov:'สงขลา สตูล พัทลุง ตรัง ปัตตานี',h:'รองรับลูกค้าโรงงานยางและอาหารทะเล'},
+ {n:'ศูนย์บริการอยุธยา',e:'Ayutthaya · ใกล้นิคมฯ โรจนะ',eng:12,yr:2566,cl:30,t:'ภายใน 3 ชม. (ในนิคมฯ)',cov:'พระนครศรีอยุธยา อ่างทอง สระบุรี ลพบุรี สุพรรณบุรี',h:'ช่างประจำนิคมอุตสาหกรรมภาคกลาง'}];
+const bd=$('#bdet');
+function showB(i){const b=B[i];bd.innerHTML='<span class="lab">CENTER 0'+(i+1)+'</span><h3>'+b.n+'</h3><p class="sub">'+b.e+'</p><dl><dt>วิศวกร/ช่าง</dt><dd class="mono">'+b.eng+' คน</dd><dt>ลูกค้าในพื้นที่</dt><dd class="mono">'+b.cl+' ราย</dd><dt>ช่างถึงหน้างาน</dt><dd>'+b.t+'</dd><dt>เปิดดำเนินการ</dt><dd class="mono">'+b.yr+'</dd></dl><div class="cov"><b>จังหวัดที่ดูแล</b>'+b.cov+'</div><div class="cov" style="margin-top:12px"><b>จุดเด่น</b>'+b.h+'</div><a href="#contact" class="btn btn-b" data-br="'+b.n+'">นัดประเมินระบบในพื้นที่นี้</a>';
+ bd.querySelector('[data-br]').onclick=e=>{window._br=e.currentTarget.dataset.br}}
+$$('.brow').forEach(r=>r.onclick=()=>{$$('.brow').forEach(x=>x.classList.toggle('on',x===r));showB(+r.dataset.b)});showB(0);
+// plan prefill
+$$('[data-plan]').forEach(a=>a.addEventListener('click',()=>{window._plan=a.dataset.plan}));
+// checkboxes
+$('#chk').onclick=e=>{const b=e.target.closest('button');if(b)b.classList.toggle('on')};
+// jobs
+$$('#jobs .job button').forEach(b=>b.onclick=()=>{const j=b.closest('.job');if(j.classList.contains('done'))return;j.classList.add('done');b.textContent='ส่งแล้ว (ตัวอย่าง)';const t=j.querySelector('b').textContent,l=j.querySelector('small').textContent;
+ $('#jlm').textContent='[ใบสมัครใหม่ จากเว็บไซต์]\nตำแหน่ง: '+t+'\nพื้นที่: '+l+'\nผู้สมัคร: (ตัวอย่าง) แนบ Resume 1 ไฟล์\nช่องทางติดต่อกลับ: 08x-xxx-xxxx';$('#jobmsg').classList.add('show')});
+// form
+$('#f').onsubmit=e=>{e.preventDefault();const f=e.target,v=n=>f.elements[n].value.trim();
+ if(!v('co')||!v('name')||!v('tel')){$('#err').style.display='block';return}$('#err').style.display='none';
+ const sv=$$('#chk .on').map(b=>b.textContent).join(', ')||'-';
+ $('#lm').textContent='[ลีดใหม่ · ขอประเมินระบบ]\nบริษัท: '+v('co')+'\nผู้ติดต่อ: '+v('name')+' · '+v('tel')+'\nขนาด: '+f.elements.br.value+' · '+f.elements.pc.value+'\nสนใจ: '+sv+(window._plan?'\nแพ็กเกจ: '+window._plan:'')+(window._br?'\nศูนย์ที่ใกล้: '+window._br:'')+(v('msg')?'\nปัญหา: '+v('msg'):'');
+ $('#ok').classList.add('show');const s=f.querySelector('.sub');s.textContent='ส่งแล้ว (ตัวอย่าง)';s.disabled=true};
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}}),{threshold:.08});$$('.rv').forEach(el=>io.observe(el));
+})();
+</script>
+</body>
+</html>

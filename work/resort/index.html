@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phinya Cove Resort &amp; Spa</title>
+<meta name="claude:search" content="Demo website for a fictional luxury seaside resort with an easy room booking flow. Visitors pick dates on a calendar, set guests, choose a room with live price, fill in details and get a booking code plus a preview of the LINE alert the owner receives. Formal luxury look in deep green, ivory and gold with a sliding hero, image reveals, parallax and a full-screen gallery. Hotel website template, booking engine demo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Trirong:wght@300;400;500&family=Anuphan:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ivory:#F6F2EA; --paper:#FBF9F4; --stone:#E9E2D5;
+  --green:#16241F; --gold:#B4945F; --gold2:#D9C5A0;
+  --ink:#1B211E; --muted:#6E716B; --line:#DED6C7;
+  --ease:cubic-bezier(.22,.8,.24,1);
+}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font-family:"Anuphan",sans-serif;font-weight:300;color:var(--ink);background:var(--ivory);font-size:18.5px;line-height:1.85;overflow-x:clip}
+h1,h2,h3,h4{font-family:"Trirong",serif;font-weight:400;line-height:1.4}
+.en{font-family:"Instrument Serif",serif;font-weight:500;letter-spacing:.06em}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 32px}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+.demo{position:relative;z-index:60;background:#0D1512;color:#BDB6A8;font-size:13px;text-align:center;padding:6px 16px}
+.demo b{color:var(--gold2);font-weight:500}
+
+header{position:fixed;left:0;right:0;top:32px;z-index:50;color:#fff;transition:background .5s,color .5s,top .3s,box-shadow .5s}
+header.mopen{background:var(--ivory);color:var(--ink)}
+header.solid{top:0;background:rgba(246,242,234,.96);color:var(--ink);backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:84px;gap:24px}
+.logo{display:flex;flex-direction:column;align-items:center;line-height:1}
+.logo .en{font-size:26px;letter-spacing:.32em;padding-left:.32em}
+.logo small{font-size:10px;letter-spacing:.42em;margin-top:7px;opacity:.8;font-weight:400}
+.menu{display:flex;gap:34px;list-style:none;font-size:16.5px;font-weight:400}
+.menu a{opacity:.85;transition:opacity .3s;position:relative;padding:4px 0}
+.menu a:hover{opacity:1}
+.menu a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;transform:scaleX(0);transition:transform .4s var(--ease)}
+.menu a:hover::after{transform:scaleX(1)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-family:"Anuphan";font-weight:500;font-size:16.5px;letter-spacing:.04em;
+  padding:14px 30px;min-height:48px;border:1px solid var(--gold);background:var(--gold);color:#fff;transition:background .35s,color .35s,border-color .35s}
+.btn:hover{background:#9E7F4D;border-color:#9E7F4D}
+.btn.ghost{background:transparent;color:currentColor;border-color:currentColor}
+.btn.ghost:hover{background:var(--green);color:#fff;border-color:var(--green)}
+.btn.dark{background:var(--green);border-color:var(--green)}
+.btn.dark:hover{background:#0D1512}
+.btn[disabled]{opacity:.35;cursor:not-allowed}
+header .btn{padding:11px 24px;min-height:44px}
+header:not(.solid) .btn.ghost:hover{background:#fff;color:var(--green);border-color:#fff}
+.nw{white-space:nowrap}
+.m-only{display:none}
+.menu.open .m-only{display:list-item}
+.burger{display:none;width:44px;height:44px}
+.burger span{display:block;width:24px;height:1px;background:currentColor;margin:7px auto}
+
+.hero{position:relative;height:100vh;min-height:640px;color:#fff;overflow:hidden;background:var(--green)}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity 1.6s ease}
+.slide.on{opacity:1}
+.slide img{width:100%;height:100%;object-fit:cover;transform:scale(1.12);transition:transform 9s linear}
+.slide.on img{transform:scale(1)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,18,15,.55) 0%,rgba(10,18,15,.1) 30%,rgba(10,18,15,.25) 60%,rgba(10,18,15,.78) 100%)}
+.hcap{position:absolute;z-index:2;left:0;right:0;bottom:190px;text-align:center}
+.kicker{display:block;font-size:15px;letter-spacing:.5em;color:var(--gold2);margin-bottom:22px;font-weight:400}
+.hero h1{font-size:clamp(40px,5.8vw,80px);font-weight:300;line-height:1.3;margin-bottom:18px}
+.hero p{font-size:21px;color:#ECE6DA;max-width:620px;margin:0 auto}
+.dots{position:absolute;z-index:3;right:32px;bottom:200px;display:flex;flex-direction:column;gap:12px}
+.dots button{width:14px;height:34px;position:relative;display:grid;place-items:center}
+.dots button::before{content:"";width:2px;height:100%;background:rgba(255,255,255,.35)}
+.dots button i{position:absolute;left:6px;top:0;width:2px;height:100%;background:#fff;transform:scaleY(0);transform-origin:top}
+.dots button.on i{animation:fill 6s linear forwards}
+@keyframes fill{to{transform:scaleY(1)}}
+.hbar{position:absolute;z-index:4;left:0;right:0;bottom:56px}
+.hbox{display:grid;grid-template-columns:1.3fr 1.3fr 1fr auto;background:rgba(251,249,244,.97);color:var(--ink);box-shadow:0 30px 60px rgba(0,0,0,.25)}
+.hf{padding:18px 28px;border-right:1px solid var(--line);text-align:left;display:flex;flex-direction:column;justify-content:center;transition:background .3s}
+.hf:hover{background:#fff}
+.hf small{font-size:13.5px;letter-spacing:.25em;color:var(--gold);font-weight:500}
+.hf span{font-family:"Trirong";font-size:19px;margin-top:2px}
+.hbox .btn{min-height:auto;padding:0 44px;font-size:18px}
+.scrollcue{position:absolute;z-index:3;left:50%;bottom:14px;transform:translateX(-50%);font-size:11px;letter-spacing:.4em;color:#D9D3C7}
+
+section{padding:140px 0}
+.eyebrow{display:block;font-family:"Instrument Serif";font-style:italic;font-size:27px;color:var(--gold);margin-bottom:10px;letter-spacing:.02em}
+.h2{font-size:clamp(34px,4.2vw,58px);margin-bottom:22px}
+.lead{color:var(--muted);font-size:20.5px;max-width:680px}
+.center{text-align:center}.center .lead{margin:0 auto}
+
+.up{opacity:0;transform:translateY(36px);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease)}
+.up.vis{opacity:1;transform:none}
+.wipe{position:relative;overflow:hidden}
+.wipe::after{content:"";position:absolute;inset:0;z-index:1;background:var(--wbg,var(--ivory));transform-origin:bottom;transition:transform 1.5s var(--ease);pointer-events:none}
+.wipe img{transform:scale(1.18);transition:transform 2.2s var(--ease)}
+.wipe.vis::after{transform:scaleY(0)}
+.wipe.vis img{transform:scale(1)}
+.rooms .wipe{--wbg:var(--paper)}
+
+.intro{display:grid;grid-template-columns:6fr 5fr;gap:80px;align-items:center}
+.intro .h2{font-size:clamp(32px,3.6vw,50px)}
+.ipics{position:relative;height:640px}
+.ipics .wipe{position:absolute}
+.ipics .a{width:74%;height:78%;top:0;right:0}
+.ipics .b{width:50%;height:46%;left:0;bottom:0;outline:12px solid var(--ivory)}
+.ipics img{width:100%;height:100%;object-fit:cover}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);margin-top:48px;border-top:1px solid var(--line)}
+.stats div{padding-top:24px}
+.stats b{display:block;font-family:"Instrument Serif";font-size:60px;font-weight:400;color:var(--green);line-height:1}
+.stats span{font-size:16px;color:var(--muted)}
+
+.rooms{background:var(--paper)}
+.rrow{display:grid;grid-template-columns:7fr 5fr;gap:80px;align-items:center;margin-top:110px}
+.rrow:nth-child(even){grid-template-columns:5fr 7fr}
+.rrow:nth-child(even) .rimg{order:2}
+.rimg{aspect-ratio:16/10.5;cursor:zoom-in}
+.rimg img{width:100%;height:100%;object-fit:cover}
+.rimg.vis:hover img{transform:scale(1.04);transition:transform 1.6s var(--ease)}
+.rnum{font-family:"Instrument Serif";font-size:21px;color:var(--gold);letter-spacing:.2em}
+.rtxt h3{font-size:clamp(32px,3.2vw,46px);margin:6px 0 0}
+.rtxt .en.sub{display:block;font-style:italic;font-weight:400;color:var(--muted);font-size:24px;margin-bottom:18px}
+.rtxt p{color:var(--muted);font-size:19px}
+.spec{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:8px 34px;margin:26px 0;padding:20px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:16.5px}
+.spec small{display:block;font-size:13px;letter-spacing:.2em;color:var(--gold);font-weight:500}
+.rprice{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.rprice small{display:block;font-size:15px;color:var(--muted)}
+.rprice b{font-family:"Instrument Serif";font-size:48px;font-weight:500;color:var(--green);line-height:1}
+.rprice b em{font-family:"Anuphan";font-style:normal;font-size:17px;color:var(--muted);font-weight:300}
+
+.para{position:relative;height:78vh;min-height:520px;overflow:hidden;display:grid;place-items:center;color:#fff;text-align:center}
+.para img,.cta img{position:absolute;left:0;top:-15%;width:100%;height:130%;object-fit:cover;will-change:transform}
+.para::after{content:"";position:absolute;inset:0;background:rgba(10,18,15,.5)}
+.para blockquote{position:relative;z-index:2;max-width:1100px;padding:0 24px}
+.para q{display:block;font-family:"Trirong";font-weight:300;font-size:clamp(27px,3.4vw,48px);line-height:1.6;quotes:none}
+.para cite{display:block;margin-top:24px;font-style:normal;font-family:"Instrument Serif";letter-spacing:.3em;color:var(--gold2);font-size:17px}
+
+.exp{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:70px}
+.ecard{position:relative;aspect-ratio:3/4.2;overflow:hidden;color:#fff}
+.ecard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.8s var(--ease)}
+.ecard::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,18,15,0) 40%,rgba(10,18,15,.85))}
+.ecard .tx{position:absolute;z-index:2;left:34px;right:34px;bottom:34px}
+.ecard h3{font-size:31px}
+.ecard p{font-size:17.5px;color:#E4DED2;max-height:0;opacity:0;overflow:hidden;transition:max-height .8s var(--ease),opacity .8s,margin .8s}
+.ecard .ln{display:block;width:40px;height:1px;background:var(--gold2);margin:14px 0 0;transition:width .8s var(--ease)}
+.ecard:hover img{transform:scale(1.07)}
+.ecard:hover p{max-height:200px;opacity:1;margin-top:12px}
+.ecard:hover .ln{width:90px}
+
+.incl{background:var(--green);color:#D7D2C6;padding:80px 0}
+.igrid{display:grid;grid-template-columns:repeat(4,1fr)}
+.ii{text-align:center;padding:0 24px;border-right:1px solid rgba(217,197,160,.18)}
+.ii:last-child{border:0}
+.ii svg{width:34px;height:34px;stroke:var(--gold2);margin:0 auto 16px}
+.ii b{display:block;font-family:"Trirong";font-weight:400;color:#fff;font-size:21px}
+.ii span{font-size:16.5px}
+
+.ghead{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.arrows{display:flex;gap:10px}
+.arrows button{width:54px;height:54px;border:1px solid var(--line);display:grid;place-items:center;transition:.3s}
+.arrows button:hover{background:var(--green);color:#fff;border-color:var(--green)}
+.strip{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:56px;padding:0 max(32px,calc((100vw - 1240px)/2 + 32px)) 20px;scrollbar-width:none;scroll-padding:0 max(32px,calc((100vw - 1240px)/2 + 32px))}
+.strip::-webkit-scrollbar{display:none}
+.strip figure{flex:none;width:min(560px,78vw);scroll-snap-align:start;cursor:zoom-in;overflow:hidden;position:relative}
+.strip figure:nth-child(3n+2){width:min(380px,62vw)}
+.strip img{width:100%;height:440px;object-fit:cover;transition:transform 1.4s var(--ease)}
+.strip figure:hover img{transform:scale(1.05)}
+.strip figcaption{position:absolute;left:20px;bottom:16px;color:#fff;font-size:16.5px;letter-spacing:.06em;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+
+.lb{position:fixed;inset:0;z-index:120;background:rgba(8,13,11,.96);display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .5s}
+.lb.on{opacity:1;pointer-events:auto}
+.lb img{max-width:88vw;max-height:80vh;object-fit:contain;transform:scale(.96);transition:transform .6s var(--ease)}
+.lb.on img{transform:none}
+.lb .cap{position:absolute;bottom:30px;left:0;right:0;text-align:center;color:#CFC8BA;font-size:14px;letter-spacing:.08em}
+.lb button{position:absolute;color:#fff;width:56px;height:56px;display:grid;place-items:center;opacity:.75;transition:opacity .3s}
+.lb button:hover{opacity:1}
+.lb .lx{top:22px;right:22px}.lb .lp{left:12px;top:50%;margin-top:-28px}.lb .lnx{right:12px;top:50%;margin-top:-28px}
+
+.reviews{background:var(--stone)}
+.rvwrap{max-width:860px;margin:50px auto 0;text-align:center;display:grid}
+.rv{grid-area:1/1;opacity:0;transform:translateY(14px);transition:opacity .9s,transform .9s var(--ease);pointer-events:none}
+.rv.on{opacity:1;transform:none;pointer-events:auto}
+.rv q{display:block;font-family:"Trirong";font-weight:300;font-size:clamp(22px,2.7vw,33px);line-height:1.75;quotes:none}
+.rv cite{display:block;margin-top:26px;font-style:normal;font-size:16.5px;color:var(--muted);letter-spacing:.05em}
+.stars{color:var(--gold);letter-spacing:.35em;margin-bottom:22px;font-size:17px}
+.rvdots{display:flex;justify-content:center;gap:4px;margin-top:30px}
+.rvdots button{width:48px;height:44px;display:grid;place-items:center}
+.rvdots button::before{content:"";width:28px;height:1px;background:var(--muted);transition:.4s}
+.rvdots button.on::before{background:var(--gold);height:2px;width:40px}
+.awards{display:flex;justify-content:center;gap:56px;margin-top:60px;flex-wrap:wrap;color:var(--muted);font-size:16.5px;text-align:center}
+.awards b{display:block;font-family:"Instrument Serif";font-size:48px;color:var(--green);font-weight:500;line-height:1.1}
+
+.loc{display:grid;grid-template-columns:1fr 1fr;gap:90px;align-items:center}
+.lrow{display:grid;grid-template-columns:150px 1fr;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);font-size:18.5px}
+.lrow small{font-size:14px;letter-spacing:.22em;color:var(--gold);font-weight:500;padding-top:3px}
+.lrow span{color:var(--muted)}
+.locimg{aspect-ratio:4/4.4}
+.locimg img{width:100%;height:100%;object-fit:cover}
+
+.cta{position:relative;padding:170px 0;color:#fff;text-align:center;overflow:hidden}
+.cta::after{content:"";position:absolute;inset:0;background:rgba(10,18,15,.6)}
+.cta .wrap{position:relative;z-index:2}
+.cta h2{font-size:clamp(36px,4.8vw,66px);font-weight:300;margin-bottom:16px}
+.cta p{color:#E4DED2;margin-bottom:40px;font-size:20px}
+
+footer{background:#0D1512;color:#9EA59F;padding:90px 0 34px;font-size:17px}
+.fgrid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:50px;margin-bottom:64px}
+footer h4{font-family:"Anuphan";font-weight:500;color:var(--gold2);font-size:15px;letter-spacing:.25em;margin-bottom:18px}
+footer .logo{align-items:flex-start;color:#fff}
+footer li{list-style:none;margin-bottom:9px}
+footer a:hover{color:#fff}
+.fbot{border-top:1px solid rgba(255,255,255,.08);padding-top:26px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:14.5px}
+.mbar{display:none}
+
+/* booking */
+.ov{position:fixed;inset:0;background:rgba(8,13,11,.55);opacity:0;pointer-events:none;transition:opacity .45s;z-index:90;backdrop-filter:blur(3px)}
+.ov.on{opacity:1;pointer-events:auto}
+.bk{position:fixed;top:0;right:0;height:100%;width:min(660px,100%);background:var(--paper);z-index:100;transform:translateX(100%);transition:transform .6s var(--ease);display:flex;flex-direction:column;visibility:hidden}
+.bk.on{transform:none;visibility:visible}
+.bh{padding:24px 36px 0}
+.bh .t{display:flex;justify-content:space-between;align-items:center}
+.bh h2{font-size:30px}
+.bh h2 small{display:block;font-family:"Instrument Serif";font-style:italic;font-size:20px;color:var(--gold);font-weight:400;line-height:1}
+.x{width:44px;height:44px;display:grid;place-items:center;color:var(--muted);border-radius:50%;transition:.3s}
+.x:hover{background:var(--stone);color:var(--ink)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:18px}
+.steps div{font-size:15px;color:var(--muted);padding:10px 0 14px;border-top:2px solid var(--line);transition:.4s}
+.steps div.on{border-color:var(--gold);color:var(--ink);font-weight:500}
+.steps div.past{border-color:var(--green);color:var(--green)}
+.bb{flex:1;overflow-y:auto;padding:24px 36px 30px;border-top:1px solid var(--line)}
+.bf{padding:16px 36px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:16px;background:#fff}
+.bf .sum small{display:block;font-size:15px;color:var(--muted)}
+.bf .sum b{font-family:"Instrument Serif";font-size:30px;font-weight:500;color:var(--green);line-height:1.15}
+.bf .acts{display:flex;gap:10px}
+.st{display:none}.st.on{display:block;animation:sin .5s var(--ease)}
+@keyframes sin{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
+.lab{font-size:14px;letter-spacing:.22em;color:var(--gold);font-weight:500;margin:4px 0 12px;display:block}
+.rng{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);margin-bottom:18px}
+.rng button{padding:12px 18px;text-align:left}
+.rng button+button{border-left:1px solid var(--line)}
+.rng small{display:block;font-size:14px;color:var(--muted)}
+.rng b{font-family:"Trirong";font-weight:400;font-size:18.5px}
+.rng button.act{background:#fff;box-shadow:inset 0 -2px 0 var(--gold)}
+.calnav{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.calnav button{width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--line);transition:.3s}
+.calnav button:hover:not([disabled]){background:var(--green);color:#fff}
+.calnav button[disabled]{opacity:.3;cursor:default}
+.cals{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.cal h4{font-size:19px;text-align:center;margin-bottom:8px}
+.cal .g{display:grid;grid-template-columns:repeat(7,1fr);text-align:center}
+.cal .wd{font-size:14px;color:var(--muted);padding:6px 0}
+.cal .d{height:46px;display:grid;place-items:center;font-size:17px;font-weight:400;position:relative;transition:background .2s}
+.cal .d:not([disabled]):hover{background:var(--stone)}
+.cal .d[disabled]{color:#C5C0B6;cursor:default}
+.cal .d.in{background:#EFE7D8}
+.cal .d.s,.cal .d.e{background:var(--green)!important;color:#fff}
+.cal .d.today::after{content:"";position:absolute;bottom:5px;width:4px;height:4px;border-radius:50%;background:var(--gold)}
+.calhint{font-size:16.5px;color:var(--muted);margin:14px 0 24px;min-height:24px}
+.gst{border:1px solid var(--line)}
+.gr{display:flex;justify-content:space-between;align-items:center;padding:12px 18px}
+.gr+.gr{border-top:1px solid var(--line)}
+.gr b{font-weight:500;display:block;font-size:18.5px}
+.gr small{color:var(--muted);font-size:15px}
+.stp{display:flex;align-items:center;gap:14px}
+.stp button{width:44px;height:44px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;font-size:20px;transition:.3s;line-height:1}
+.stp button:hover:not([disabled]){border-color:var(--green);background:var(--green);color:#fff}
+.stp button[disabled]{opacity:.3;cursor:default}
+.stp output{width:22px;text-align:center;font-family:"Trirong";font-size:18px}
+.ro{display:grid;grid-template-columns:150px 1fr;gap:18px;border:1px solid var(--line);padding:12px;margin-bottom:14px;cursor:pointer;transition:border-color .3s,box-shadow .3s;position:relative;background:#fff;text-align:left;width:100%}
+.ro:hover{border-color:var(--gold)}
+.ro.sel{border-color:var(--green);box-shadow:inset 0 0 0 1px var(--green)}
+.ro.sel::after{content:"";position:absolute;top:12px;right:12px;width:26px;height:26px;border-radius:50%;background:var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.4'%3E%3Cpath d='m6 12 4 4 8-8'/%3E%3C/svg%3E") center/16px no-repeat}
+.ro[aria-disabled=true]{opacity:.45;cursor:not-allowed;background:var(--paper)}
+.ro img{width:150px;height:110px;object-fit:cover}
+.ro h4{font-size:21px;padding-right:34px}
+.ro .s{font-size:15.5px;color:var(--muted)}
+.ro .p{margin-top:6px;font-size:16px;color:var(--muted)}
+.ro .p b{font-family:"Instrument Serif";font-size:28px;color:var(--green);font-weight:600}
+.ro .flag{display:inline-block;font-size:14px;padding:1px 10px;background:#F3E9D6;color:#8A6A35;margin-top:6px}
+.fld{display:grid;gap:14px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.in{display:flex;flex-direction:column;border-bottom:1px solid var(--line);padding:8px 0;transition:border-color .3s}
+.in:focus-within{border-color:var(--gold)}
+.in.err{border-color:#A9472F}
+.in label{font-size:14px;letter-spacing:.15em;color:var(--gold);font-weight:500}
+.in input,.in select,.in textarea{border:0;outline:none;background:none;font:inherit;font-size:18px;color:var(--ink);padding:4px 0;resize:none;font-weight:400}
+.pay{display:grid;gap:10px}
+.pay label{display:flex;gap:12px;align-items:center;border:1px solid var(--line);padding:14px 16px;cursor:pointer;font-size:17.5px;background:#fff;transition:.3s}
+.pay label:has(input:checked){border-color:var(--green);box-shadow:inset 0 0 0 1px var(--green)}
+.pay input{accent-color:var(--green);width:18px;height:18px}
+.recap{background:var(--ivory);padding:16px 18px;font-size:15px;margin-bottom:24px;display:grid;grid-template-columns:110px 1fr;gap:16px;align-items:center}
+.recap img{width:110px;height:80px;object-fit:cover}
+.recap b{font-family:"Trirong";font-weight:400;font-size:20px;display:block}
+.recap span{color:var(--muted);font-size:16px}
+.err-msg{color:#A9472F;font-size:16px;margin-top:12px;min-height:22px}
+.done{text-align:center}
+.seal{width:84px;height:84px;border-radius:50%;border:1px solid var(--gold);display:grid;place-items:center;margin:6px auto 22px}
+.seal svg{width:34px;height:34px;stroke:var(--green);stroke-dasharray:30;stroke-dashoffset:30}
+.st.on .seal svg{animation:draw .9s .3s var(--ease) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.code{display:inline-block;font-family:"Instrument Serif";font-size:30px;letter-spacing:.2em;color:var(--green);border-top:1px solid var(--gold);border-bottom:1px solid var(--gold);padding:4px 22px;margin:12px 0 26px}
+.tbl{text-align:left;font-size:17px;border-top:1px solid var(--line)}
+.tbl div{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px solid var(--line)}
+.tbl div span:first-child{color:var(--muted)}
+.tbl div span:last-child{text-align:right}
+.tbl .tot{font-weight:500;color:var(--green)}
+.linep{margin-top:30px;text-align:left;background:#7E9CC7;padding:16px;border-radius:12px}
+.linep .lh{display:flex;align-items:center;gap:10px;color:#fff;font-size:13px;margin-bottom:12px;font-weight:400}
+.linep .av{width:32px;height:32px;border-radius:50%;background:var(--green);color:var(--gold2);display:grid;place-items:center;font-family:"Instrument Serif";font-size:17px}
+.bubble{background:#fff;border-radius:4px 16px 16px 16px;padding:13px 16px;font-size:15.5px;line-height:1.7;max-width:94%;white-space:pre-line;font-weight:400}
+.linep small{display:block;color:#EEF3FA;font-size:13px;margin-top:10px}
+.sbl{margin-top:20px;font-size:15.5px;color:var(--muted);background:var(--ivory);padding:14px 18px;text-align:left}
+
+@media (max-width:1020px){
+  #menu2{display:none}
+  .menu{display:none}
+  .menu.open{display:flex;position:absolute;top:84px;left:0;right:0;flex-direction:column;gap:0;background:var(--ivory);color:var(--ink);padding:10px 32px 24px;box-shadow:0 20px 30px rgba(0,0,0,.08)}
+  .menu.open a{display:block;padding:12px 0}
+  .nav{justify-content:space-between}
+  .logo{align-items:flex-start;order:-1}
+  .burger{display:block}
+  header .btn{display:none}
+  .hbar{display:none}
+  .hcap{bottom:120px}
+  .dots{bottom:120px;right:14px}
+  .intro,.loc{grid-template-columns:1fr;gap:60px}
+  .ipics{height:480px}
+  .rrow,.rrow:nth-child(even){grid-template-columns:1fr;gap:34px;margin-top:80px}
+  .rrow:nth-child(even) .rimg{order:0}
+  .exp{grid-template-columns:1fr}
+  .ecard{aspect-ratio:4/3.4}
+  .ecard p{max-height:none;opacity:1;margin-top:10px}
+  .igrid{grid-template-columns:1fr 1fr;gap:40px 0}
+  .ii:nth-child(2){border-right:0}
+  .fgrid{grid-template-columns:1fr 1fr}
+  section{padding:96px 0}
+  .mbar{display:flex;position:fixed;z-index:40;left:0;right:0;bottom:0;background:var(--paper);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));gap:12px;align-items:center;justify-content:space-between;transform:translateY(110%);transition:transform .5s var(--ease)}
+  .mbar.on{transform:none}
+  .mbar small{display:block;font-size:12px;color:var(--muted)}
+  .mbar b{font-family:"Instrument Serif";font-size:24px;color:var(--green);font-weight:600;line-height:1}
+}
+@media (max-width:600px){
+  .wrap{padding:0 20px}
+  .demo{font-size:12px}
+  .dx{display:none}
+  .dots{display:none}
+  header{top:30px}
+  .logo .en{font-size:21px}
+  .stats b{font-size:44px}
+  .stats span{font-size:14.5px}
+  .ipics{height:360px}
+  .spec{grid-template-columns:1fr 1fr}
+  .strip img{height:320px}
+  .igrid{grid-template-columns:1fr}
+  .ii{border:0!important}
+  .fgrid{grid-template-columns:1fr}
+  .lrow{grid-template-columns:1fr;gap:2px}
+  .bh,.bb,.bf{padding-left:20px;padding-right:20px}
+  .steps div{font-size:13px}
+  .cals{grid-template-columns:1fr}
+  .cal.second{display:none}
+  .two{grid-template-columns:1fr}
+  .ro{grid-template-columns:100px 1fr;gap:14px}
+  .ro img{width:100px;height:90px}
+  .bf .sum b{font-size:24px}
+  .bf .btn{padding:12px 18px}
+  .rng b{font-size:16px}
+  .lrow{font-size:17.5px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .up{opacity:1;transform:none}
+  .wipe::after{display:none}
+  .wipe img,.slide img{transform:none}
+  .seal svg{stroke-dashoffset:0}
+}
+</style>
+</head>
+<body>
+
+<div class="demo">เว็บไซต์ตัวอย่างโดย <b>ทีม SBL</b> · ข้อมูลสมมติ<span class="dx"> ระบบจองทดลองใช้งานได้ แต่ไม่มีการจองจริง</span></div>
+
+<header id="hdr">
+  <div class="wrap nav">
+    <ul class="menu" id="menu">
+      <li><a href="#about">รีสอร์ท</a></li>
+      <li><a href="#rooms">ห้องพัก</a></li>
+      <li><a href="#exp">ประสบการณ์</a></li>
+      <li class="m-only"><a href="#gallery">แกลเลอรี</a></li>
+      <li class="m-only"><a href="#reviews">รีวิว</a></li>
+      <li class="m-only"><a href="#location">ติดต่อ</a></li>
+    </ul>
+    <a href="#top" class="logo" aria-label="Phinya Cove หน้าแรก"><span class="en">PHINYA COVE</span><small>RESORT &amp; SPA</small></a>
+    <ul class="menu" id="menu2">
+      <li><a href="#gallery">แกลเลอรี</a></li>
+      <li><a href="#reviews">รีวิว</a></li>
+      <li><a href="#location">ติดต่อ</a></li>
+    </ul>
+    <button class="btn ghost" data-book>จองห้องพัก</button>
+    <button class="burger" id="burger" aria-label="เปิดเมนู"><span></span><span></span></button>
+  </div>
+</header>
+
+<div class="hero" id="top">
+  <div class="slide on"><img src="img/hero.jpg" alt="สระว่ายน้ำของรีสอร์ทท่ามกลางภูเขาหินปูน"></div>
+  <div class="slide"><img src="img/night.jpg" alt="ศาลาไทยและสระว่ายน้ำยามค่ำ"></div>
+  <div class="slide"><img src="img/sala.jpg" alt="ศาลาริมสระยามพระอาทิตย์ตก"></div>
+  <div class="slide"><img src="img/pool-deck.jpg" alt="ระเบียงริมสระวิวทะเล"></div>
+  <div class="hcap wrap">
+    <span class="kicker">PHINYA BAY</span>
+    <h1>ความสงบอันประณีต<br>ณ เชิงผาริมทะเล</h1>
+    <p>รีสอร์ทบูติก 24 ห้องพักและวิลล่า ห่างหาดพิณญาเพียง 5 นาที</p>
+  </div>
+  <div class="dots" id="dots"></div>
+  <div class="hbar">
+    <div class="wrap">
+      <div class="hbox">
+        <button class="hf" data-book><small>เช็คอิน</small><span id="h-in">เลือกวัน</span></button>
+        <button class="hf" data-book><small>เช็คเอาท์</small><span id="h-out">เลือกวัน</span></button>
+        <button class="hf" data-book><small>ผู้เข้าพัก</small><span id="h-g">ผู้ใหญ่ 2 ท่าน</span></button>
+        <button class="btn" data-book>ตรวจสอบห้องว่าง</button>
+      </div>
+    </div>
+  </div>
+  <span class="scrollcue">SCROLL</span>
+</div>
+
+<section id="about">
+  <div class="wrap intro">
+    <div>
+      <span class="eyebrow up">Welcome to Phinya Cove</span>
+      <h2 class="h2 up">บ้านพักตากอากาศ<br><span class="nw">ที่สร้างเพื่อการพักผ่อน</span></h2>
+      <p class="lead up">Phinya Cove ตั้งอยู่บนพื้นที่สวนเขตร้อนกว่า 6 ไร่ เชิงผาหินปูนแห่งอ่าวพิณญา สถาปัตยกรรมไทยร่วมสมัยจากไม้สักและหินธรรมชาติ ผสานกับการบริการที่ใส่ใจในทุกรายละเอียด เพื่อมอบช่วงเวลาที่สงบและเป็นส่วนตัวแก่ผู้เข้าพักทุกท่าน</p>
+      <div class="stats up">
+        <div><b>24</b><span>ห้องพักและวิลล่า</span></div>
+        <div><b>5</b><span>นาทีถึงหาดพิณญา</span></div>
+        <div><b>9.4</b><span>คะแนนรีวิวเฉลี่ย</span></div>
+      </div>
+    </div>
+    <div class="ipics">
+      <div class="wipe a"><img src="img/room-garden.jpg" alt="ห้องพักการ์เด้นดีลักซ์"></div>
+      <div class="wipe b"><img src="img/dining.jpg" alt="ห้องอาหารริมสระยามค่ำ"></div>
+    </div>
+  </div>
+</section>
+
+<section id="rooms" class="rooms">
+  <div class="wrap">
+    <div class="center">
+      <span class="eyebrow up">Rooms &amp; Villas</span>
+      <h2 class="h2 up">ห้องพักและวิลล่า</h2>
+      <p class="lead up">ราคาต่อคืน รวมอาหารเช้าสำหรับ 2 ท่าน ภาษีมูลค่าเพิ่ม และค่าบริการแล้ว</p>
+    </div>
+    <div id="rlist"></div>
+  </div>
+</section>
+
+<div class="para" data-para>
+  <img src="img/night.jpg" alt="">
+  <blockquote class="up"><q><span class="nw">ทุกค่ำคืน แสงตะเกียง</span><span class="nw">จะทอดเงาลงบนผืนน้ำ</span><br><span class="nw">เป็นช่วงเวลาที่</span><span class="nw">ทั้งรีสอร์ทสงบที่สุด</span></q><cite>THE EVENING RITUAL</cite></blockquote>
+</div>
+
+<section id="exp">
+  <div class="wrap">
+    <div class="center">
+      <span class="eyebrow up">Experiences</span>
+      <h2 class="h2 up">ประสบการณ์ระหว่างการเข้าพัก</h2>
+      <p class="lead up">ทีมงานของเรายินดีจัดเตรียมทุกกิจกรรมให้ท่าน เพียงแจ้งความประสงค์ล่วงหน้า</p>
+    </div>
+    <div class="exp">
+      <div class="ecard up"><img src="img/sala.jpg" alt="ศาลาสปาริมสระ"><div class="tx"><h3>Sala Spa</h3><span class="ln"></span><p>นวดแผนไทยและนวดน้ำมันสมุนไพร ณ ศาลาริมสระ ในช่วงเวลาพระอาทิตย์ตก เปิดให้บริการทุกวัน 10:00–21:00 น.</p></div></div>
+      <div class="ecard up"><img src="img/dining.jpg" alt="ห้องอาหารริมสระ"><div class="tx"><h3>ห้องอาหาร Saeng</h3><span class="ln"></span><p>อาหารปักษ์ใต้และอาหารทะเลสดจากชาวประมงท้องถิ่น พร้อมบริการดินเนอร์ส่วนตัวริมสระสำหรับโอกาสพิเศษ</p></div></div>
+      <div class="ecard up"><img src="img/pool-deck.jpg" alt="วิวทะเลและหมู่เกาะ"><div class="tx"><h3>ล่องเรือชมหมู่เกาะ</h3><span class="ln"></span><p>เรือส่วนตัวสู่เกาะแสงจันทร์และหาดทรายลับ พร้อมอาหารกลางวันบนเกาะ จัดเตรียมโดยทีมงานของรีสอร์ท</p></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="incl">
+  <div class="wrap igrid">
+    <div class="ii up"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.2"><path d="M3 11h18M5 11V8a7 7 0 0 1 14 0v3M4 11l1.2 9h13.6L20 11"/></svg><b>อาหารเช้าทุกเช้า</b><span>บุฟเฟต์และเมนูตามสั่ง</span></div>
+    <div class="ii up"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.2"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2Z"/></svg><b>รถรับส่งสนามบิน</b><span>เมื่อเข้าพักตั้งแต่ 3 คืน</span></div>
+    <div class="ii up"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.2"><path d="M12 3c3 3 4.5 6 4.5 9S15 18 12 21c-3-3-4.5-6-4.5-9S9 6 12 3ZM3 12h18"/></svg><b>จองตรง ราคาดีที่สุด</b><span>ไม่มีค่าธรรมเนียมเพิ่มเติม</span></div>
+    <div class="ii up"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.2"><path d="M4 7h16M4 12h16M4 17h10M16 17l2 2 4-4"/></svg><b>ยกเลิกโดยไม่มีค่าใช้จ่าย</b><span>ก่อนวันเข้าพัก 7 วัน</span></div>
+  </div>
+</div>
+
+<section id="gallery">
+  <div class="wrap ghead">
+    <div>
+      <span class="eyebrow up">Gallery</span>
+      <h2 class="h2 up" style="margin:0">บรรยากาศภายในรีสอร์ท</h2>
+    </div>
+    <div class="arrows up">
+      <button id="gprev" aria-label="ภาพก่อนหน้า"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button id="gnext" aria-label="ภาพถัดไป"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+  </div>
+  <div class="strip" id="strip" tabindex="0" aria-label="แกลเลอรีภาพ กดลูกศรซ้ายขวาเพื่อเลื่อน"></div>
+</section>
+
+<section id="reviews" class="reviews">
+  <div class="wrap">
+    <div class="center">
+      <span class="eyebrow up">Guest Reviews</span>
+      <h2 class="h2 up">ความประทับใจจากผู้เข้าพัก</h2>
+    </div>
+    <div class="rvwrap" id="rvwrap"></div>
+    <div class="rvdots" id="rvdots"></div>
+    <div class="awards up">
+      <div><b>9.4</b>คะแนนเฉลี่ยจาก 1,280 รีวิว</div>
+      <div><b>96%</b>ผู้เข้าพักแนะนำต่อ</div>
+      <div><b>38%</b>ผู้เข้าพักกลับมาพักซ้ำ</div>
+    </div>
+  </div>
+</section>
+
+<section id="location">
+  <div class="wrap loc">
+    <div>
+      <span class="eyebrow up">Location &amp; Contact</span>
+      <h2 class="h2 up">การเดินทางและติดต่อ</h2>
+      <div class="up" style="margin-top:30px">
+        <div class="lrow"><small>ที่อยู่</small><span>99/9 ถนนเลียบหาดพิณญา (ที่อยู่สมมติ)</span></div>
+        <div class="lrow"><small>สนามบิน</small><span>ประมาณ 35 นาทีจากสนามบิน มีบริการรถรับส่ง</span></div>
+        <div class="lrow"><small>โทรศัพท์</small><span>0X-XXX-XXXX (ตัวอย่าง)</span></div>
+        <div class="lrow"><small>LINE</small><span>@your-line-id (ตัวอย่าง)</span></div>
+        <div class="lrow"><small>เวลา</small><span>เช็คอิน 14:00 น. · เช็คเอาท์ 12:00 น.</span></div>
+      </div>
+    </div>
+    <div class="wipe locimg"><img src="img/hero.jpg" alt="ภาพรีสอร์ทและภูเขาหินปูน"></div>
+  </div>
+</section>
+
+<div class="cta" data-para>
+  <img src="img/sala.jpg" alt="">
+  <div class="wrap up">
+    <span class="kicker">BOOK DIRECT</span>
+    <h2>สำรองห้องพักโดยตรงกับรีสอร์ท</h2>
+    <p>รับสิทธิ์อัปเกรดห้องพักเมื่อมีห้องว่าง และเครื่องดื่มต้อนรับในวันเข้าพัก</p>
+    <button class="btn" data-book>สำรองห้องพัก</button>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div><a href="#top" class="logo"><span class="en">PHINYA COVE</span><small>RESORT &amp; SPA</small></a><p style="margin-top:22px;max-width:300px">รีสอร์ทบูติกเชิงผาแห่งอ่าวพิณญา สำหรับผู้ที่แสวงหาความสงบและความเป็นส่วนตัว</p></div>
+      <div><h4>รีสอร์ท</h4><ul><li><a href="#rooms">ห้องพักและวิลล่า</a></li><li><a href="#exp">สปาและห้องอาหาร</a></li><li><a href="#gallery">แกลเลอรี</a></li></ul></div>
+      <div><h4>ข้อมูล</h4><ul><li>เช็คอิน 14:00 น.</li><li>เช็คเอาท์ 12:00 น.</li><li>ยกเลิกฟรีก่อน 7 วัน</li></ul></div>
+      <div><h4>ติดตาม</h4><ul><li><a href="https://facebook.com/" target="_blank" rel="noopener">Facebook</a></li><li><a href="https://instagram.com/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://line.me/" target="_blank" rel="noopener">LINE</a></li></ul></div>
+    </div>
+    <div class="fbot"><span>© 2026 Phinya Cove Resort &amp; Spa (ชื่อสมมติ)</span><span>เว็บไซต์ตัวอย่าง ออกแบบและพัฒนาโดย ทีม SBL</span></div>
+  </div>
+</footer>
+
+<div class="mbar" id="mbar"><div><small>ราคาเริ่มต้นต่อคืน</small><b>4,900 ฿</b></div><button class="btn" data-book>จองห้องพัก</button></div>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="ภาพขยาย">
+  <img id="lbimg" alt="">
+  <div class="cap" id="lbcap"></div>
+  <button class="lx" id="lbx" aria-label="ปิด"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+  <button class="lp" id="lbp" aria-label="ภาพก่อนหน้า"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M15 4l-8 8 8 8"/></svg></button>
+  <button class="lnx" id="lbn" aria-label="ภาพถัดไป"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M9 4l8 8-8 8"/></svg></button>
+</div>
+
+<div class="ov" id="ov"></div>
+<aside class="bk" id="bk" role="dialog" aria-modal="true" aria-label="สำรองห้องพัก">
+  <div class="bh">
+    <div class="t"><h2><small>Reservation</small>สำรองห้องพัก</h2><button class="x" id="bx" aria-label="ปิด"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <div class="steps" id="steps"><div>1 วันเข้าพัก</div><div>2 เลือกห้อง</div><div>3 ข้อมูลผู้จอง</div><div>4 ยืนยัน</div></div>
+  </div>
+  <div class="bb" id="bb">
+    <div class="st" id="st1">
+      <div class="rng"><button id="rIn"><small>เช็คอิน</small><b>เลือกวัน</b></button><button id="rOut"><small>เช็คเอาท์</small><b>เลือกวัน</b></button></div>
+      <div class="calnav"><button id="cprev" aria-label="เดือนก่อนหน้า"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M15 5l-7 7 7 7"/></svg></button><span class="lab" style="margin:0">เลือกวันเข้าพักและวันออก</span><button id="cnext" aria-label="เดือนถัดไป"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 5l7 7-7 7"/></svg></button></div>
+      <div class="cals" id="cals"></div>
+      <p class="calhint" id="calhint"></p>
+      <span class="lab">ผู้เข้าพัก</span>
+      <div class="gst">
+        <div class="gr"><div><b>ผู้ใหญ่</b><small>อายุ 12 ปีขึ้นไป</small></div><div class="stp"><button data-g="a" data-d="-1" aria-label="ลดจำนวนผู้ใหญ่">−</button><output id="ga">2</output><button data-g="a" data-d="1" aria-label="เพิ่มจำนวนผู้ใหญ่">+</button></div></div>
+        <div class="gr"><div><b>เด็ก</b><small>อายุ 2–11 ปี</small></div><div class="stp"><button data-g="c" data-d="-1" aria-label="ลดจำนวนเด็ก">−</button><output id="gc">0</output><button data-g="c" data-d="1" aria-label="เพิ่มจำนวนเด็ก">+</button></div></div>
+      </div>
+    </div>
+    <div class="st" id="st2">
+      <p class="calhint" id="sum2" style="margin-top:0"></p>
+      <div id="ros"></div>
+    </div>
+    <div class="st" id="st3">
+      <div class="recap" id="recap"></div>
+      <form class="fld" id="gform" novalidate>
+        <div class="two">
+          <div class="in" id="w-name"><label for="g-name">ชื่อ-นามสกุล *</label><input id="g-name" autocomplete="name" placeholder="ตามบัตรประชาชนหรือหนังสือเดินทาง"></div>
+          <div class="in" id="w-tel"><label for="g-tel">หมายเลขโทรศัพท์ *</label><input id="g-tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="08x-xxx-xxxx"></div>
+        </div>
+        <div class="in"><label for="g-mail">อีเมล</label><input id="g-mail" type="email" autocomplete="email" placeholder="สำหรับจัดส่งใบยืนยันการจอง"></div>
+        <div class="in"><label for="g-time">เวลาที่คาดว่าจะเดินทางถึง</label>
+          <select id="g-time"><option>14:00–16:00 น.</option><option>16:00–18:00 น.</option><option>18:00–20:00 น.</option><option>หลัง 20:00 น.</option></select></div>
+        <div class="in"><label for="g-note">คำขอพิเศษ</label><textarea id="g-note" rows="2" placeholder="เช่น ฉลองวันครบรอบ หรือต้องการรถรับที่สนามบิน"></textarea></div>
+        <div>
+          <span class="lab" style="margin-top:14px">วิธีชำระเงิน</span>
+          <div class="pay">
+            <label><input type="radio" name="pay" value="QR พร้อมเพย์ (มัดจำ 30%)" checked> ชำระมัดจำ 30% ผ่าน QR พร้อมเพย์</label>
+            <label><input type="radio" name="pay" value="ชำระเต็มจำนวน ณ วันเช็คอิน"> ชำระเต็มจำนวน ณ วันเช็คอิน</label>
+          </div>
+        </div>
+      </form>
+      <p class="err-msg" id="gerr"></p>
+    </div>
+    <div class="st" id="st4">
+      <div class="done">
+        <div class="seal"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></div>
+        <h2 style="font-size:28px">ขอบคุณสำหรับการสำรองห้องพัก</h2>
+        <p style="color:var(--muted)">หมายเลขการจองของท่าน</p>
+        <div class="code" id="code"></div>
+        <div class="tbl" id="tbl"></div>
+        <div class="linep">
+          <div class="lh"><div class="av">P</div>LINE ของรีสอร์ท · เมื่อสักครู่</div>
+          <div class="bubble" id="lmsg"></div>
+          <small>ตัวอย่างข้อความที่เจ้าของรีสอร์ทได้รับทาง LINE ทันทีที่มีการจอง</small>
+        </div>
+        <div class="sbl">นี่คือเว็บไซต์ตัวอย่าง ไม่มีการจองเกิดขึ้นจริง ในเว็บไซต์จริง ข้อมูลการจองจะบันทึกลงระบบหลังบ้าน เจ้าของรีสอร์ทสามารถดูตารางห้องพัก ปรับราคา และปิดห้องได้ด้วยตนเอง</div>
+      </div>
+    </div>
+  </div>
+  <div class="bf">
+    <div class="sum"><small id="sumL">กรุณาเลือกวันเข้าพัก</small><b id="sumT">–</b></div>
+    <div class="acts"><button class="btn ghost" id="bback" style="color:var(--green)">ย้อนกลับ</button><button class="btn dark" id="bnext">ถัดไป</button></div>
+  </div>
+</aside>
+
+<script>
+{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const baht=n=>n.toLocaleString('th-TH')+' ฿';
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const ROOMS=[
+  {id:'garden',name:'การ์เด้น ดีลักซ์',en:'Garden Deluxe',img:'img/room-garden.jpg',size:36,max:2,view:'สวนเขตร้อน',price:4900,total:10,
+   desc:'ห้องพักสไตล์ไทยร่วมสมัย ตกแต่งด้วยไม้สักและหวาย ประตูกระจกบานใหญ่เปิดสู่ระเบียงส่วนตัวที่รายล้อมด้วย<span class="nw">สวนเขตร้อน</span>'},
+  {id:'deluxe',name:'ดีลักซ์ วิวภูเขา',en:'Mountain View Deluxe',img:'img/room-deluxe.jpg',size:45,max:3,view:'ผาหินปูน',price:6900,total:8,
+   desc:'ห้องพักมุมผนังกระจกสองด้าน ชมทิวทัศน์ผาหินปูนได้จากเตียงนอน พร้อมอ่างอาบน้ำแบบตั้งอิสระริมหน้าต่าง'},
+  {id:'villa',name:'พูลวิลล่า',en:'Private Pool Villa',img:'img/room-villa.jpg',size:90,max:3,view:'สระส่วนตัว',price:12900,total:4,
+   desc:'วิลล่าแยกหลังพร้อมสระว่ายน้ำส่วนตัว ศาลาไม้ และห้องอาบน้ำกลางแจ้ง มอบความเป็นส่วนตัวอย่างสมบูรณ์'},
+  {id:'suite',name:'คลิฟ สวีท',en:'Cliff Suite',img:'img/room-suite.jpg',size:140,max:4,view:'ทะเลและผาหิน',price:18500,total:2,
+   desc:'สวีทบนเนินเขา ผนังกระจกสูงจรดเพดาน ห้องนั่งเล่นและห้องรับประทานอาหารแยก ชมพระอาทิตย์ตกเหนือท้องทะเล'}
+];
+const GAL=[['hero.jpg','สระว่ายน้ำหลัก'],['room-deluxe.jpg','ดีลักซ์ วิวภูเขา'],['night.jpg','ศาลาไทยยามค่ำ'],['dining.jpg','ห้องอาหาร Saeng'],['sala.jpg','ศาลาริมสระ'],['room-suite.jpg','คลิฟ สวีท'],['pool-deck.jpg','ระเบียงวิวทะเล'],['room-garden.jpg','การ์เด้น ดีลักซ์'],['room-villa.jpg','พูลวิลล่า']];
+const REV=[
+  ['บรรยากาศสงบและเป็นส่วนตัวอย่างยิ่ง พนักงานให้บริการอย่างใส่ใจในทุกรายละเอียด การจองผ่านเว็บไซต์สะดวก และได้รับการยืนยันทันที','คุณพิมพ์ชนก · เข้าพักแบบคู่รัก · ธันวาคม 2026'],
+  ['พูลวิลล่ากว้างขวางและสวยงามกว่าที่คาดไว้ อาหารเช้ามีเมนูปักษ์ใต้ให้เลือกหลากหลาย ครอบครัวของเราประทับใจเป็นอย่างมาก','คุณธนากร · เข้าพักกับครอบครัว · พฤศจิกายน 2026'],
+  ['ทิวทัศน์จากคลิฟ สวีทงดงามเป็นพิเศษในยามเย็น บริการสปาอยู่ในระดับยอดเยี่ยม ตั้งใจจะกลับมาพักอีกครั้งอย่างแน่นอน','คุณเมธาวี · เข้าพักกับเพื่อน · ตุลาคม 2026']
+];
+
+/* rooms */
+$('#rlist').innerHTML=ROOMS.map((r,i)=>`
+ <div class="rrow">
+   <div class="rimg wipe" data-lb="${GAL.findIndex(g=>'img/'+g[0]===r.img)}"><img src="${r.img}" alt="${r.name}"></div>
+   <div class="rtxt">
+     <span class="rnum up">ROOM ${String(i+1).padStart(2,'0')}</span>
+     <h3 class="up">${r.name}</h3><span class="en sub up">${r.en}</span>
+     <p class="up">${r.desc}</p>
+     <div class="spec up"><div><small>ขนาด</small>${r.size} ตร.ม.</div><div><small>ผู้เข้าพัก</small>สูงสุด ${r.max} ท่าน</div><div><small>ทิวทัศน์</small>${r.view}</div></div>
+     <div class="rprice up"><div><small>ราคาเริ่มต้นต่อคืน</small><b>${r.price.toLocaleString('th-TH')} <em>บาท</em></b></div><button class="btn dark" data-book data-room="${r.id}">สำรองห้องนี้</button></div>
+   </div>
+ </div>`).join('');
+
+/* hero slideshow */
+const slides=$$('.slide');let si=0,stimer;
+$('#dots').innerHTML=slides.map((_,i)=>`<button aria-label="ภาพที่ ${i+1}" class="${i?'':'on'}"><i></i></button>`).join('');
+const dots=$$('#dots button');
+function go(n){slides[si].classList.remove('on');dots[si].classList.remove('on');si=(n+slides.length)%slides.length;slides[si].classList.add('on');void dots[si].offsetWidth;dots[si].classList.add('on');clearTimeout(stimer);if(!RM)stimer=setTimeout(()=>go(si+1),6000)}
+dots.forEach((d,i)=>d.onclick=()=>go(i));
+if(!RM)stimer=setTimeout(()=>go(1),6000);
+
+/* header, parallax, mobile bar */
+const hdr=$('#hdr'),mbar=$('#mbar'),paras=$$('[data-para]');
+function onScroll(){
+  const y=scrollY;hdr.classList.toggle('solid',y>60);hdr.classList.toggle('mopen',$('#menu').classList.contains('open'));
+  mbar.classList.toggle('on',y>innerHeight*.7);
+  if(RM)return;
+  paras.forEach(p=>{const r=p.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;
+    const k=(r.top+r.height/2-innerHeight/2)/innerHeight;p.querySelector('img').style.transform=`translateY(${k*-12}%)`});
+}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+$('#burger').onclick=()=>{$('#menu').classList.toggle('open');onScroll()};
+$('#menu').addEventListener('click',e=>{if(e.target.tagName==='A'){$('#menu').classList.remove('open');onScroll()}});
+
+/* reveal */
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('vis');io.unobserve(x.target)}}),{threshold:.15,rootMargin:'0px 0px -40px 0px'});
+$$('.up,.wipe').forEach(el=>io.observe(el));
+setTimeout(()=>$$('.up,.wipe').forEach(el=>{const r=el.getBoundingClientRect();if(r.top<innerHeight)el.classList.add('vis')}),2500);
+
+/* gallery + lightbox */
+const strip=$('#strip');
+strip.innerHTML=GAL.map((g,i)=>`<figure data-lb="${i}"><img src="img/${g[0]}" alt="${g[1]}"><figcaption>${g[1]}</figcaption></figure>`).join('');
+const gstep=d=>{const f=strip.querySelector('figure');strip.scrollBy({left:d*(f.offsetWidth+22),behavior:RM?'auto':'smooth'})};
+$('#gprev').onclick=()=>gstep(-1);$('#gnext').onclick=()=>gstep(1);
+strip.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();gstep(-1)}if(e.key==='ArrowRight'){e.preventDefault();gstep(1)}});
+const lb=$('#lb');let li=0;
+function lbShow(i){li=(i+GAL.length)%GAL.length;$('#lbimg').src='img/'+GAL[li][0];$('#lbimg').alt=GAL[li][1];$('#lbcap').textContent=`${GAL[li][1]}  ·  ${li+1} / ${GAL.length}`}
+const lbClose=()=>{lb.classList.remove('on');if(!bk.classList.contains('on'))document.body.style.overflow=''};
+$('#lbx').onclick=lbClose;$('#lbp').onclick=()=>lbShow(li-1);$('#lbn').onclick=()=>lbShow(li+1);
+lb.addEventListener('click',e=>{if(e.target===lb)lbClose()});
+
+/* reviews */
+$('#rvwrap').innerHTML=REV.map((r,i)=>`<div class="rv ${i?'':'on'}"><div class="stars">★★★★★</div><q>${r[0]}</q><cite>${r[1]}</cite></div>`).join('');
+$('#rvdots').innerHTML=REV.map((_,i)=>`<button class="${i?'':'on'}" aria-label="รีวิวที่ ${i+1}"></button>`).join('');
+const rvs=$$('.rv'),rvd=$$('#rvdots button');let ri=0,rtimer;
+function rv(n){rvs[ri].classList.remove('on');rvd[ri].classList.remove('on');ri=(n+REV.length)%REV.length;rvs[ri].classList.add('on');rvd[ri].classList.add('on');clearInterval(rtimer);if(!RM)rtimer=setInterval(()=>rv(ri+1),7000)}
+rvd.forEach((b,i)=>b.onclick=()=>rv(i));
+if(!RM)rtimer=setInterval(()=>rv(ri+1),7000);
+
+/* dates */
+const pad=n=>String(n).padStart(2,'0');
+const key=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const parse=k=>{const [y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d)};
+const addD=(k,n)=>{const d=parse(k);d.setDate(d.getDate()+n);return key(d)};
+const nights=(a,b)=>Math.round((parse(b)-parse(a))/864e5);
+const thS=k=>parse(k).toLocaleDateString('th-TH',{day:'numeric',month:'short'});
+const thL=k=>parse(k).toLocaleDateString('th-TH',{weekday:'short',day:'numeric',month:'short',year:'numeric'});
+const TODAY=key(new Date());
+const MONTHS=['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
+
+const S={step:1,cin:addD(TODAY,14),cout:addD(TODAY,16),pick:'in',a:2,c:0,room:null};
+S.view=(d=>new Date(d.getFullYear(),d.getMonth(),1))(parse(S.cin));
+const guests=()=>`ผู้ใหญ่ ${S.a}${S.c?` เด็ก ${S.c}`:''} ท่าน`;
+
+function heroBar(){$('#h-in').textContent=S.cin?thL(S.cin):'เลือกวัน';$('#h-out').textContent=S.cout?thL(S.cout):'เลือกวัน';$('#h-g').textContent=guests()}
+
+function monthHTML(base,cls){
+  const y=base.getFullYear(),m=base.getMonth(),first=new Date(y,m,1).getDay(),days=new Date(y,m+1,0).getDate();
+  let h=`<div class="cal ${cls}"><h4>${MONTHS[m]} ${y+543}</h4><div class="g">`+['อา','จ','อ','พ','พฤ','ศ','ส'].map(w=>`<div class="wd">${w}</div>`).join('');
+  for(let i=0;i<first;i++)h+='<div></div>';
+  for(let d=1;d<=days;d++){
+    const k=`${y}-${pad(m+1)}-${pad(d)}`;
+    let c='d';if(k===S.cin)c+=' s';if(k===S.cout)c+=' e';if(S.cin&&S.cout&&k>S.cin&&k<S.cout)c+=' in';if(k===TODAY)c+=' today';
+    h+=`<button class="${c}" data-k="${k}" ${k<TODAY?'disabled':''} aria-label="${thL(k)}">${d}</button>`;
+  }
+  return h+'</div></div>';
+}
+function renderCal(msg){
+  $('#cals').innerHTML=monthHTML(S.view,'')+monthHTML(new Date(S.view.getFullYear(),S.view.getMonth()+1,1),'second');
+  const now=new Date();$('#cprev').disabled=S.view.getFullYear()===now.getFullYear()&&S.view.getMonth()===now.getMonth();
+  $('#rIn b').textContent=S.cin?thL(S.cin):'เลือกวัน';$('#rOut b').textContent=S.cout?thL(S.cout):'เลือกวัน';
+  $('#rIn').classList.toggle('act',S.pick==='in');$('#rOut').classList.toggle('act',S.pick==='out');
+  $('#calhint').textContent=msg||(S.cin&&S.cout?`เข้าพัก ${nights(S.cin,S.cout)} คืน · ${thS(S.cin)} – ${thS(S.cout)}`:S.cin?'กรุณาเลือกวันเช็คเอาท์':'กรุณาเลือกวันเช็คอิน');
+  $('#ga').textContent=S.a;$('#gc').textContent=S.c;
+  $$('.stp button').forEach(b=>{const g=b.dataset.g,v=S[g]+ +b.dataset.d;b.disabled=g==='a'?(v<1||v>4):(v<0||v>3)});
+  foot();
+}
+$('#cals').addEventListener('click',e=>{
+  const b=e.target.closest('.d');if(!b||b.disabled)return;const k=b.dataset.k;
+  if(S.pick==='in'||!S.cin||k<=S.cin){S.cin=k;S.cout=null;S.pick='out';renderCal();return}
+  if(nights(S.cin,k)>30){renderCal('เข้าพักได้สูงสุด 30 คืนต่อการจอง');return}
+  S.cout=k;S.pick='in';renderCal();
+});
+$('#rIn').onclick=()=>{S.pick='in';renderCal()};
+$('#rOut').onclick=()=>{if(S.cin){S.pick='out';renderCal()}};
+$('#cprev').onclick=()=>{S.view=new Date(S.view.getFullYear(),S.view.getMonth()-1,1);renderCal()};
+$('#cnext').onclick=()=>{S.view=new Date(S.view.getFullYear(),S.view.getMonth()+1,1);renderCal()};
+$$('.stp button').forEach(b=>b.onclick=()=>{S[b.dataset.g]+=+b.dataset.d;renderCal()});
+
+/* availability: sample, stable per room + check-in date */
+function left(r){let h=0;for(const ch of r.id+S.cin)h=(h*31+ch.charCodeAt(0))%997;const wk=parse(S.cin).getDay()>=5?2:0;return Math.max(0,Math.min(r.total,(h%(r.total+1))-wk+1))}
+function renderRooms(){
+  const n=nights(S.cin,S.cout),g=S.a+S.c;
+  $('#sum2').textContent=`${thL(S.cin)} – ${thL(S.cout)} · ${n} คืน · ${guests()}`;
+  $('#ros').innerHTML=ROOMS.map(r=>{
+    const l=left(r),fit=g<=r.max,ok=l>0&&fit;if(!ok&&S.room===r.id)S.room=null;
+    const flag=!fit?`รองรับสูงสุด ${r.max} ท่าน`:l===0?'ห้องเต็มในวันที่เลือก':l<=2?`เหลือเพียง ${l} ห้อง`:'';
+    return `<button class="ro ${S.room===r.id?'sel':''}" data-r="${r.id}" aria-disabled="${!ok}" aria-pressed="${S.room===r.id}">
+      <img src="${r.img}" alt="">
+      <div><h4>${r.name}</h4><div class="s">${r.size} ตร.ม. · สูงสุด ${r.max} ท่าน · ${r.view}</div>
+      <div class="p"><b>${baht(r.price*n)}</b> รวม ${n} คืน</div>${flag?`<span class="flag">${flag}</span>`:''}</div></button>`}).join('');
+  foot();
+}
+$('#ros').addEventListener('click',e=>{const b=e.target.closest('.ro');if(!b||b.getAttribute('aria-disabled')==='true')return;S.room=b.dataset.r;renderRooms()});
+
+/* booking flow */
+const bk=$('#bk'),ov=$('#ov');
+function calc(){const r=ROOMS.find(x=>x.id===S.room);if(!r||!S.cin||!S.cout)return null;const n=nights(S.cin,S.cout);return{r,n,t:r.price*n}}
+function foot(){
+  const c=calc(),dates=S.cin&&S.cout;
+  if(S.step===1){$('#sumL').textContent=dates?`${nights(S.cin,S.cout)} คืน · ${guests()}`:'กรุณาเลือกวันเข้าพัก';$('#sumT').textContent=dates?thS(S.cin)+' – '+thS(S.cout):'–';$('#bnext').disabled=!dates}
+  else{$('#sumL').textContent=c?`${c.r.name} · ${c.n} คืน`:'กรุณาเลือกห้องพัก';$('#sumT').textContent=c?baht(c.t):'–';$('#bnext').disabled=S.step===2&&!c}
+}
+function show(){
+  $$('#steps div').forEach((d,i)=>{d.className=i+1===S.step?'on':i+1<S.step?'past':''});
+  [1,2,3,4].forEach(i=>$('#st'+i).classList.toggle('on',S.step===i));
+  $('#bback').style.display=S.step===2||S.step===3?'':'none';
+  $('#bnext').textContent=['ค้นหาห้องว่าง','ดำเนินการต่อ','ยืนยันการจอง','เสร็จสิ้น'][S.step-1];
+  if(S.step===1)renderCal();if(S.step===2)renderRooms();
+  $('#bb').scrollTop=0;foot();
+}
+function open(room){
+  if(room)S.room=room;
+  S.step=room&&S.cin&&S.cout?2:1;
+  show();bk.classList.add('on');ov.classList.add('on');document.body.style.overflow='hidden';
+  setTimeout(()=>$('#bx').focus(),300);
+}
+function close(){bk.classList.remove('on');ov.classList.remove('on');document.body.style.overflow='';heroBar()}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-book]');
+  if(b){e.preventDefault();$('#menu').classList.remove('open');open(b.dataset.room);return}
+  const t=e.target.closest('[data-lb]');
+  if(t&&+t.dataset.lb>=0){lbShow(+t.dataset.lb);lb.classList.add('on');document.body.style.overflow='hidden'}
+});
+$('#bx').onclick=close;ov.onclick=close;
+document.addEventListener('keydown',e=>{
+  if(lb.classList.contains('on')){if(e.key==='Escape')lbClose();if(e.key==='ArrowLeft')lbShow(li-1);if(e.key==='ArrowRight')lbShow(li+1);return}
+  if(e.key==='Escape'&&bk.classList.contains('on'))close();
+});
+$('#bback').onclick=()=>{S.step--;show()};
+$('#bnext').onclick=()=>{
+  if(S.step===1){if(S.cin&&S.cout){S.step=2;show()}return}
+  if(S.step===2){
+    const c=calc();if(!c)return;
+    $('#recap').innerHTML=`<img src="${c.r.img}" alt=""><div><b>${c.r.name}</b><span>${thL(S.cin)} – ${thL(S.cout)}<br>${c.n} คืน · ${guests()} · ${baht(c.t)}</span></div>`;
+    $('#gerr').textContent='';S.step=3;show();return}
+  if(S.step===3){
+    const name=$('#g-name').value.trim(),telRaw=$('#g-tel').value.trim(),tel=telRaw.replace(/\D/g,'');
+    $('#w-name').classList.toggle('err',!name);$('#w-tel').classList.toggle('err',tel.length<9);
+    if(!name||tel.length<9){$('#gerr').textContent='กรุณากรอกชื่อ-นามสกุล และหมายเลขโทรศัพท์ให้ครบถ้วน';(!name?$('#g-name'):$('#g-tel')).focus();return}
+    const c=calc(),code='PC'+String(Date.now()).slice(-6),pay=document.querySelector('input[name=pay]:checked').value,note=$('#g-note').value.trim();
+    $('#code').textContent=code;
+    const rows=[['ห้องพัก',c.r.name],['เช็คอิน',thL(S.cin)+' · 14:00 น.'],['เช็คเอาท์',thL(S.cout)+' · 12:00 น.'],['ผู้เข้าพัก',guests()],['ชื่อผู้จอง',name],['การชำระเงิน',pay],['ยอดรวม',baht(c.t)]];
+    $('#tbl').replaceChildren(...rows.map((r,i)=>{const d=document.createElement('div');if(i===rows.length-1)d.className='tot';const a=document.createElement('span'),b=document.createElement('span');a.textContent=r[0];b.textContent=r[1];d.append(a,b);return d}));
+    $('#lmsg').textContent=`การจองใหม่ ${code}\n${c.r.name} 1 ห้อง\n${thL(S.cin)} – ${thL(S.cout)} (${c.n} คืน)\nคุณ${name} · ${telRaw}\n${guests()} · ถึงประมาณ ${$('#g-time').value}\nยอดรวม ${baht(c.t)} · ${pay}${note?`\nคำขอพิเศษ: ${note}`:''}`;
+    S.step=4;show();return}
+  close();$('#gform').reset();S.room=null;
+};
+
+heroBar();
+}
+</script>
+</body>
+</html>

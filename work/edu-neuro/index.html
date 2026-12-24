@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>หลักสูตรประสาทวิทยาศาสตร์ มหาวิทยาลัยเวียงธารา · WTU Neuroscience</title>
+<meta name="description" content="หลักสูตรวิทยาศาสตรมหาบัณฑิตและปรัชญาดุษฎีบัณฑิต สาขาวิชาประสาทวิทยาศาสตร์ บัณฑิตวิทยาลัย มหาวิทยาลัยเวียงธารา (เว็บไซต์ตัวอย่าง ข้อมูลสมมติ)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--t1:#0B4A50;--t2:#117378;--t3:#1C8F8F;--mint:#E5F2F0;--mint2:#CFE6E2;--am:#D9702F;--am2:#F3E1D2;--ink:#1F2A30;--mut:#5F6E74;--line:#DCE6E5;--gray:#F3F5F5;--ease:cubic-bezier(.22,.8,.24,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{overflow-x:clip;scroll-behavior:smooth;scroll-padding-top:84px}
+body{font-family:"Sarabun",sans-serif;color:var(--ink);background:#fff;font-size:16px;line-height:1.7;overflow-x:clip}
+h1,h2,h3,h4,.pf{font-family:"Prompt",sans-serif;font-weight:500;line-height:1.35}
+img,video{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+.wrap{max-width:1200px;margin:0 auto;padding:0 28px}
+:focus-visible{outline:2px solid var(--am);outline-offset:3px}
+svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+.demo{position:relative;z-index:90;background:#0d1f22;color:#b9cbcc;font-size:13px;text-align:center;padding:6px 16px;height:32px;line-height:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.demo b{color:#fff;font-weight:600}
+
+/* ===== header: white logo block + teal band (like reference) ===== */
+header{position:sticky;top:0;z-index:60;display:flex;background:#fff;transition:box-shadow .3s}
+header.solid{box-shadow:0 8px 24px rgba(11,74,80,.16)}
+.lb{flex:0 0 30%;display:flex;align-items:center;justify-content:flex-end;padding:0 44px 0 28px;height:100px;transition:height .35s var(--ease)}
+.logo{display:flex;align-items:center;gap:12px;line-height:1.15}
+.logo svg{width:52px;height:52px;flex:none;transition:width .35s,height .35s}
+.logo b{display:block;font-family:"Prompt";font-weight:600;font-size:22px;color:var(--t1);letter-spacing:-.01em}
+.logo small{display:block;font-size:11.5px;color:var(--mut);letter-spacing:.06em;text-transform:uppercase;margin-top:2px}
+.band{flex:1;background:linear-gradient(90deg,var(--t1) 0%,var(--t2) 70%,var(--t3) 100%);color:#fff;display:flex;flex-direction:column;justify-content:center;padding:0 max(28px,calc((100vw - 1200px)/2)) 0 40px;height:100px;transition:height .35s var(--ease),background .35s}
+header.solid .lb,header.solid .band{height:66px}
+header.solid .logo svg{width:40px;height:40px}
+header.solid .band{background:var(--t1)}
+.btop{display:flex;justify-content:flex-end;gap:12px;align-items:center;max-height:40px;overflow:hidden;transition:max-height .35s var(--ease),opacity .25s,margin .35s;margin-bottom:8px}
+header.solid .btop{max-height:0;opacity:0;margin-bottom:0}
+.srch{display:flex;align-items:center;background:#fff;border-radius:99px;height:32px;width:250px;padding:0 6px 0 16px}
+.srch input{flex:1;border:0;outline:0;background:none;font-size:14px;color:var(--ink);min-width:0}
+.srch button{color:var(--t2);display:grid;place-items:center;width:26px;height:26px}
+.lang{display:flex;background:rgba(255,255,255,.14);border-radius:99px;padding:3px;font-size:13px;font-weight:600}
+.lang button{color:#cfe6e4;border-radius:99px;padding:2px 12px;font-family:"Prompt"}
+.lang button.on{background:#fff;color:var(--t1)}
+nav.mn{display:flex;justify-content:flex-end;gap:26px;font-family:"Prompt";font-size:15.5px}
+nav.mn a{position:relative;padding:4px 0;white-space:nowrap;opacity:.92}
+nav.mn a::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;background:#F4B98F;transform:scaleX(0);transition:transform .3s var(--ease)}
+nav.mn a:hover,nav.mn a.on{opacity:1}
+nav.mn a:hover::after,nav.mn a.on::after{transform:none}
+nav.mn a.cta{background:var(--am);border-radius:99px;padding:4px 16px;opacity:1}
+nav.mn a.cta::after{display:none}
+.burger{display:none;width:44px;height:44px;place-items:center;color:var(--t1)}
+.burger i{display:block;width:22px;height:2px;background:currentColor;box-shadow:0 -7px 0 currentColor,0 7px 0 currentColor}
+.drawer{position:fixed;inset:0;z-index:95;background:rgba(8,40,44,.5);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.drawer.open{opacity:1;visibility:visible}
+.drawer aside{position:absolute;right:0;top:0;bottom:0;width:min(330px,86vw);background:#fff;padding:20px 26px;transform:translateX(100%);transition:transform .4s var(--ease);display:flex;flex-direction:column;overflow:auto}
+.drawer.open aside{transform:none}
+.drawer .x{align-self:flex-end;font-size:32px;line-height:1;color:var(--t1);width:40px;height:40px}
+.drawer aside a{padding:12px 0;border-bottom:1px solid var(--line);font-family:"Prompt";font-size:16px;color:var(--t1)}
+.drawer .srch{width:100%;border:1px solid var(--line);margin:10px 0 6px;height:40px}
+
+/* ===== hero: framed slide card ===== */
+.hero{position:relative;padding:56px 0 30px;background:
+ radial-gradient(ellipse at 8% 20%,rgba(28,143,143,.18),transparent 45%),
+ radial-gradient(ellipse at 95% 85%,rgba(217,112,47,.12),transparent 40%),linear-gradient(180deg,#F4FAF9,#fff);overflow:hidden}
+.hero .net{position:absolute;inset:0;width:100%;height:100%;opacity:.5;pointer-events:none}
+.stage{position:relative;max-width:1250px;margin:0 auto;padding:0 80px}
+.frame{position:relative;border:2px solid rgba(17,115,120,.35);border-radius:26px;padding:10px;background:rgba(255,255,255,.55);box-shadow:0 30px 60px -30px rgba(11,74,80,.35)}
+.slides{display:grid;background:#fff;border-radius:18px;overflow:hidden}
+.sl{grid-area:1/1;display:grid;grid-template-columns:1.05fr 1fr;align-items:stretch;opacity:0;visibility:hidden;transition:opacity .8s ease,visibility .8s}
+.sl.on{opacity:1;visibility:visible}
+.sc{padding:48px 30px 44px 54px;display:flex;flex-direction:column;justify-content:center}
+.sc>*{opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.sl.on .sc>*{opacity:1;transform:none}
+.sl.on .sc>*:nth-child(2){transition-delay:.1s}.sl.on .sc>*:nth-child(3){transition-delay:.2s}.sl.on .sc>*:nth-child(4){transition-delay:.3s}.sl.on .sc>*:nth-child(5){transition-delay:.4s}
+.kick{display:inline-flex;align-self:flex-start;align-items:center;gap:8px;font-family:"Prompt";font-size:13.5px;color:var(--t2);background:var(--mint);border-radius:99px;padding:4px 14px}
+.kick i{width:7px;height:7px;border-radius:50%;background:var(--am);display:block}
+.sc h1,.sc h2{font-size:clamp(26px,3vw,40px);font-weight:600;color:var(--t1);margin:14px 0 10px;line-height:1.28}
+.sc h1 em,.sc h2 em{font-style:normal;color:var(--am)}
+.sc p{color:var(--mut);font-size:16.5px;max-width:470px}
+.dl{display:inline-flex;align-self:flex-start;align-items:center;gap:12px;margin-top:20px;background:var(--am);color:#fff;border-radius:99px;padding:8px 10px 8px 22px;font-family:"Prompt";font-size:16px;box-shadow:0 10px 24px -8px rgba(217,112,47,.6);transition:background .3s,gap .3s}
+.dl span{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.2)}
+.dl:hover{background:#c2601f;gap:16px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:18px;font-size:14px;color:var(--mut)}
+.meta b{color:var(--t1);font-weight:600}
+.si{position:relative;overflow:hidden;min-height:400px}
+.si img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.07);transition:transform 7s ease-out}
+.sl.on .si img{transform:none}
+.si::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,#fff 0,rgba(255,255,255,0) 18%)}
+.arr{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;background:var(--t2);color:#fff;display:grid;place-items:center;z-index:5;box-shadow:0 8px 18px rgba(11,74,80,.25);transition:background .25s,transform .25s}
+.arr:hover{background:var(--t1)}
+.arr.p{left:16px}.arr.n{right:16px}
+.dots{display:flex;justify-content:center;gap:10px;margin-top:22px}
+.dots button{width:10px;height:10px;border-radius:99px;background:#C7D3D3;transition:width .35s var(--ease),background .3s}
+.dots button.on{background:var(--t2);width:30px}
+
+/* ===== section headings ===== */
+section{position:relative}
+.pad{padding:84px 0}
+.pill{display:inline-flex;flex-direction:column;align-items:center;background:linear-gradient(135deg,var(--t2),var(--t1));color:#fff;border-radius:99px;padding:10px 38px;font-family:"Prompt";line-height:1.25;box-shadow:0 0 0 4px #fff,0 0 0 5px rgba(17,115,120,.35),0 14px 30px -12px rgba(11,74,80,.5)}
+.pill b{font-weight:600;font-size:clamp(20px,2.2vw,26px)}
+.pill small{font-size:15px;opacity:.9}
+.ctr{text-align:center}
+.lh{display:flex;align-items:center;gap:0;margin-bottom:34px}
+.lh h2{font-size:clamp(19px,2vw,23px);font-weight:600;color:#fff;background:var(--t2);border-radius:8px;padding:5px 18px;box-shadow:0 0 0 3px #fff,0 0 0 4px var(--t2);white-space:nowrap}
+.lh .ln{flex:1;height:1px;background:var(--t2);opacity:.6;margin:0 0 0 4px}
+.lh a{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--t2);color:var(--t2);border-radius:99px;padding:4px 14px;font-size:14px;font-family:"Prompt";white-space:nowrap;background:#fff;transition:background .25s,color .25s}
+.lh a:hover{background:var(--t2);color:#fff}
+.uh{text-align:center;margin-bottom:34px}
+.uh h2{display:inline-block;font-size:clamp(20px,2.1vw,25px);font-weight:600;color:var(--t1);padding-bottom:6px;border-bottom:3px solid var(--am)}
+.uh p{color:var(--mut);margin-top:10px}
+
+/* ===== intro: double frame + video ===== */
+.intro{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.dbl{position:relative;padding:44px 46px 40px;border:1px solid rgba(17,115,120,.45);border-radius:6px}
+.dbl::before{content:"";position:absolute;inset:-9px 9px 9px -9px;border:1px solid rgba(217,112,47,.5);border-radius:6px;pointer-events:none}
+.dbl .eyb{font-family:"Prompt";color:var(--am);font-size:14.5px;letter-spacing:.04em}
+.dbl h2{font-size:clamp(23px,2.4vw,30px);color:var(--t1);font-weight:600;margin:6px 0 14px}
+.dbl p{color:#3d4b51;margin-bottom:12px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0 24px}
+.facts div{background:var(--mint);border-radius:10px;padding:10px 12px}
+.facts b{display:block;font-family:"Prompt";font-weight:600;font-size:24px;color:var(--t1);line-height:1.2}
+.facts span{font-size:13px;color:var(--mut)}
+.ob{display:inline-flex;align-items:center;gap:8px;background:var(--t1);color:#fff;border-radius:99px;padding:8px 22px;font-family:"Prompt";font-size:15px;box-shadow:0 0 0 3px #fff,0 0 0 4px var(--t1);transition:background .25s}
+.ob:hover{background:var(--t2)}
+.ob.l{background:#fff;color:var(--t1);box-shadow:none;border:1px solid var(--t1)}
+.ob.l:hover{background:var(--mint)}
+.vid{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:16/10;background:#0b2a2e;box-shadow:0 30px 60px -28px rgba(11,74,80,.6)}
+.vid video{width:100%;height:100%;object-fit:cover}
+.vid .cap{position:absolute;left:0;right:0;bottom:0;padding:50px 22px 18px;background:linear-gradient(180deg,transparent,rgba(6,30,33,.85));color:#fff;display:flex;justify-content:space-between;align-items:flex-end;gap:16px}
+.vid .cap b{font-family:"Prompt";font-weight:500;font-size:18px;display:block}
+.vid .cap span{font-size:13.5px;opacity:.8}
+.vp{width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.18);backdrop-filter:blur(6px);color:#fff;display:grid;place-items:center;flex:none;border:1px solid rgba(255,255,255,.35)}
+
+/* ===== curve gradient band (programs / admission) ===== */
+.curve{border-radius:42px 42px 0 0;background:linear-gradient(165deg,#E2F1EE 0%,#C6E2DD 55%,#B4D9D3 100%);overflow:hidden}
+.curve.b{border-radius:42px}
+.curve::before{content:"";position:absolute;right:-120px;top:-120px;width:460px;height:460px;border-radius:50%;background:rgba(255,255,255,.28)}
+.curve::after{content:"";position:absolute;left:-80px;bottom:-160px;width:380px;height:380px;border-radius:50%;background:rgba(255,255,255,.2)}
+.curve>.wrap{position:relative;z-index:1}
+
+/* generic rail slider */
+.rw{position:relative}
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 3*22px)/4);gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:6px 2px 14px;scroll-behavior:smooth}
+.rail::-webkit-scrollbar{display:none}
+.rail>*{scroll-snap-align:start}
+.rail.c3{grid-auto-columns:calc((100% - 2*22px)/3)}
+.ra{position:absolute;top:42%;width:40px;height:40px;border-radius:50%;background:var(--t2);color:#fff;display:grid;place-items:center;z-index:3;box-shadow:0 6px 14px rgba(11,74,80,.25);transition:opacity .25s,background .25s}
+.ra:hover{background:var(--t1)}
+.ra.p{left:-56px}.ra.n{right:-56px}
+.ra[disabled]{opacity:.35;cursor:default}
+.rd{display:flex;justify-content:center;gap:8px;margin-top:16px}
+.rd button{width:9px;height:9px;border-radius:99px;background:rgba(11,74,80,.25);transition:width .3s,background .3s}
+.rd button.on{width:24px;background:var(--t2)}
+
+/* program cards */
+.pc{background:#fff;border-radius:14px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 10px 28px -16px rgba(11,74,80,.45);transition:transform .35s var(--ease),box-shadow .35s}
+.pc:hover{transform:translateY(-5px);box-shadow:0 20px 34px -18px rgba(11,74,80,.55)}
+.pc .im{position:relative;aspect-ratio:16/10;overflow:hidden}
+.pc .im img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.pc:hover .im img{transform:scale(1.06)}
+.code{position:absolute;left:0;top:12px;background:var(--t1);color:#fff;font-family:"Prompt";font-size:13px;padding:3px 12px 3px 10px;border-radius:0 99px 99px 0}
+.code b{font-weight:600;font-size:15px;margin-left:4px}
+.pc .bd{padding:16px 18px 18px;display:flex;flex-direction:column;flex:1}
+.pc h3{font-size:17px;font-weight:600;color:var(--t1);line-height:1.4}
+.pc .en{font-size:13px;color:var(--mut);margin-top:2px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.chip{font-size:12.5px;background:var(--mint);color:var(--t2);border-radius:99px;padding:1px 10px;font-weight:500}
+.chip.o{background:var(--am2);color:#a24f1a}
+.pc ul{list-style:none;font-size:14px;color:#3d4b51;margin-bottom:14px}
+.pc li{display:flex;justify-content:space-between;border-bottom:1px dashed var(--line);padding:4px 0}
+.pc li b{color:var(--ink);font-weight:600}
+.pc .ft{margin-top:auto;display:flex;justify-content:space-between;align-items:center}
+.fee{font-size:13px;color:var(--mut);line-height:1.2}
+.fee b{display:block;font-family:"Prompt";font-weight:600;color:var(--am);font-size:18px}
+.rm{background:var(--t2);color:#fff;border-radius:99px;padding:5px 16px;font-size:14px;font-family:"Prompt";transition:background .25s}
+.rm:hover{background:var(--t1)}
+.mb{display:flex;justify-content:center;margin-top:26px}
+.mb a,.mb button{display:inline-flex;align-items:center;gap:8px;background:#fff;color:var(--t1);border-radius:99px;padding:7px 22px;font-family:"Prompt";font-size:15px;box-shadow:0 0 0 1px rgba(11,74,80,.2);transition:box-shadow .25s}
+.mb a:hover,.mb button:hover{box-shadow:0 0 0 2px var(--t2)}
+
+/* ===== course finder ===== */
+.fp{background:var(--gray);border-radius:14px;padding:18px;box-shadow:inset 0 0 0 6px #fff,0 0 0 1px #E2E8E8}
+.frow{display:grid;grid-template-columns:1.4fr repeat(4,1fr);gap:12px;padding:12px}
+.frow input,.frow select{width:100%;height:42px;border-radius:99px;border:1px solid #dfe6e6;background:#fff;padding:0 18px;font-size:15px;outline:0;appearance:none;-webkit-appearance:none}
+.frow select{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23117378' stroke-width='1.8'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 16px center;padding-right:36px;cursor:pointer}
+.frow input:focus,.frow select:focus{border-color:var(--t2)}
+.res{background:#fff;border-radius:10px;margin:4px 12px 8px;overflow:hidden}
+.rh{display:flex;justify-content:space-between;align-items:center;padding:12px 18px;font-size:14px;color:var(--mut);border-bottom:1px solid var(--line)}
+.rh b{color:var(--t1)}
+.ctab{width:100%;border-collapse:collapse;font-size:15px}
+.ctab th{text-align:left;font-weight:600;font-size:13px;color:var(--mut);padding:10px 18px;background:#FAFCFC;border-bottom:1px solid var(--line)}
+.ctab td{padding:11px 18px;border-bottom:1px solid #EEF2F2;vertical-align:top}
+.ctab tr:last-child td{border-bottom:0}
+.ctab tr.hide{display:none}
+.ctab .cd{font-family:"Prompt";color:var(--t2);white-space:nowrap}
+.ctab .nm b{display:block;font-weight:600;color:var(--ink)}
+.ctab .nm small{color:var(--mut);font-size:13px}
+.tg{display:inline-block;font-size:12px;border-radius:99px;padding:0 9px;white-space:nowrap}
+.tg.req{background:var(--t1);color:#fff}.tg.el{background:var(--mint);color:var(--t2)}
+.nores{display:none;padding:26px 18px;text-align:center;color:var(--mut)}
+.scroller{max-height:430px;overflow:auto}
+
+/* ===== admission rounds ===== */
+.rnd{background:#fff;border-radius:16px;padding:22px 24px 22px;display:flex;flex-direction:column;box-shadow:0 12px 30px -18px rgba(11,74,80,.5);position:relative;overflow:hidden}
+.rnd.hot{box-shadow:0 0 0 2px var(--am),0 18px 36px -18px rgba(217,112,47,.55)}
+.st{align-self:flex-start;font-family:"Prompt";font-size:12.5px;font-weight:600;border-radius:6px;padding:2px 10px;letter-spacing:.03em}
+.st.open{background:var(--am);color:#fff}.st.soon{background:var(--mint);color:var(--t2)}.st.rs{background:#E9EDEE;color:#44545a}
+.rnd h3{font-size:20px;font-weight:600;color:var(--t1);margin:12px 0 2px}
+.rnd .sub{font-size:14px;color:var(--mut)}
+.tl{list-style:none;margin:16px 0 18px;border-left:2px solid var(--mint2);padding-left:16px}
+.tl li{position:relative;font-size:14.5px;padding:3px 0}
+.tl li::before{content:"";position:absolute;left:-22px;top:11px;width:10px;height:10px;border-radius:50%;background:#fff;border:2px solid var(--t3)}
+.tl li.k::before{background:var(--am);border-color:var(--am)}
+.tl b{display:inline-block;min-width:118px;color:var(--t1);font-weight:600}
+.quota{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:18px}
+.quota div{border:1px solid var(--line);border-radius:10px;padding:8px 10px;text-align:center}
+.quota b{display:block;font-family:"Prompt";font-weight:600;font-size:20px;color:var(--t1);line-height:1.2}
+.quota span{font-size:12.5px;color:var(--mut)}
+.rnd .act{margin-top:auto;display:flex;gap:8px}
+.rnd .act button,.rnd .act a{flex:1;text-align:center;border-radius:99px;padding:8px 10px;font-family:"Prompt";font-size:15px;transition:background .25s}
+.ap{background:var(--am);color:#fff}.ap:hover{background:#c2601f}
+.ap.dis{background:#E3E8E8;color:#76858a;cursor:default}
+.dlb{border:1px solid var(--t2);color:var(--t2)}.dlb:hover{background:var(--mint)}
+.reqbox{margin-top:30px;background:rgba(255,255,255,.7);border-radius:16px;padding:22px 26px;display:grid;grid-template-columns:200px 1fr 1fr 1fr;gap:24px;font-size:14.5px}
+.reqbox h4{font-size:18px;color:var(--t1);font-weight:600}
+.reqbox h4+p{color:var(--mut);font-size:13.5px;margin-top:4px}
+.reqbox h5{font-family:"Prompt";font-weight:500;color:var(--t2);font-size:15px;margin-bottom:4px}
+.reqbox ul{padding-left:18px;color:#3d4b51}
+
+/* ===== scholarships (seats left) ===== */
+.sch{border:1px solid var(--line);border-radius:14px;padding:20px 20px 18px;display:flex;flex-direction:column;background:#fff;transition:border-color .3s,transform .35s var(--ease)}
+.sch:hover{border-color:var(--t3);transform:translateY(-4px)}
+.sch .top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.sch .ico{width:46px;height:46px;border-radius:12px;background:var(--mint);color:var(--t2);display:grid;place-items:center;flex:none}
+.sch .ico svg{width:24px;height:24px}
+.sch .amt{text-align:right;font-size:12.5px;color:var(--mut);line-height:1.25}
+.sch .amt b{display:block;font-family:"Prompt";font-weight:600;font-size:22px;color:var(--t1)}
+.sch h3{font-size:17px;font-weight:600;color:var(--ink);margin:14px 0 4px;line-height:1.4}
+.sch p{font-size:14px;color:var(--mut)}
+.seat{margin-top:auto;padding-top:16px}
+.seat .bar{height:7px;border-radius:99px;background:#EAF0F0;overflow:hidden}
+.seat .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--t3),var(--t2));border-radius:99px;transition:width 1.4s var(--ease)}
+.seat .lab{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);margin-top:6px}
+.seat .lab b{color:var(--am);font-weight:600}
+
+/* ===== research image tiles w/ label overlay ===== */
+.rbg{background:linear-gradient(180deg,#fff 0,#F2F6F6 18%,#F2F6F6 82%,#fff 100%)}
+.rt{position:relative;aspect-ratio:4/4.3;cursor:pointer;padding:10px}
+.rt .fr{position:absolute;inset:0;border:2px solid var(--t1);opacity:.75;transition:inset .4s var(--ease)}
+.rt:hover .fr{inset:-6px}
+.rt .ph{position:relative;width:100%;height:100%;overflow:hidden}
+.rt img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease)}
+.rt:hover img{transform:scale(1.07)}
+.rt .lb2{position:absolute;left:-10px;right:-10px;top:50%;transform:translateY(-50%);background:rgba(17,115,120,.93);color:#fff;text-align:center;padding:12px 14px;font-family:"Prompt";line-height:1.35;transition:background .3s}
+.rt:hover .lb2{background:rgba(217,112,47,.95)}
+.rt .lb2 b{display:block;font-weight:500;font-size:18px}
+.rt .lb2 small{font-size:13.5px;opacity:.9}
+
+/* ===== facilities circles ===== */
+.fac{display:grid;grid-template-columns:repeat(5,1fr);gap:20px;text-align:center}
+.fac>div{display:flex;flex-direction:column;align-items:center}
+.cir{width:128px;height:128px;border-radius:50%;display:grid;place-items:center;color:#fff;position:relative;transition:transform .4s var(--ease)}
+.cir::before{content:"";position:absolute;inset:-7px;border-radius:50%;border:3px solid currentColor;opacity:.0}
+.cir svg{width:60px;height:60px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.fac>div:hover .cir{transform:translateY(-6px) rotate(-4deg)}
+.k1{background:radial-gradient(circle at 30% 25%,#2aa6a3,#0B4A50);box-shadow:0 0 0 6px #fff,0 0 0 9px #9ccfcb}
+.k2{background:radial-gradient(circle at 30% 25%,#e89058,#b4521a);box-shadow:0 0 0 6px #fff,0 0 0 9px #f0c6a7}
+.k3{background:radial-gradient(circle at 30% 25%,#3c8fb0,#16526b);box-shadow:0 0 0 6px #fff,0 0 0 9px #a9cde0}
+.k4{background:radial-gradient(circle at 30% 25%,#6aa86e,#2e6534);box-shadow:0 0 0 6px #fff,0 0 0 9px #b9d9ba}
+.k5{background:radial-gradient(circle at 30% 25%,#9b8a6a,#5a4b30);box-shadow:0 0 0 6px #fff,0 0 0 9px #d8ccb5}
+.fac h3{font-size:16.5px;font-weight:600;color:var(--ink);margin-top:20px}
+.fac p{font-size:13.5px;color:var(--mut);margin-top:2px;max-width:200px}
+
+/* ===== faculty ===== */
+.fc{border-radius:14px;background:#fff;border:1px solid var(--line);padding:22px 20px 18px;display:flex;flex-direction:column;align-items:center;text-align:center;transition:box-shadow .3s,transform .35s var(--ease)}
+.fc:hover{box-shadow:0 18px 34px -20px rgba(11,74,80,.5);transform:translateY(-4px)}
+.av{width:86px;height:86px;border-radius:50%;display:grid;place-items:center;font-family:"Prompt";font-weight:600;font-size:28px;color:#fff;background:var(--t2);box-shadow:0 0 0 5px #fff,0 0 0 6px var(--mint2)}
+.av.a2{background:var(--am)}.av.a3{background:#3c7c9c}.av.a4{background:#4f7f56}.av.a5{background:#7a6a50}.av.a6{background:var(--t1)}
+.fc .rl{font-size:12.5px;color:var(--am);font-weight:600;margin-top:14px;letter-spacing:.02em}
+.fc h3{font-size:16.5px;font-weight:600;color:var(--t1);margin-top:2px}
+.fc .ex{font-size:14px;color:var(--mut);margin-top:4px;min-height:44px}
+.fc .chips{justify-content:center}
+.fc .pub{display:flex;gap:16px;font-size:12.5px;color:var(--mut);border-top:1px dashed var(--line);padding-top:10px;margin-top:auto;width:100%;justify-content:center}
+.fc .pub b{color:var(--ink);font-family:"Prompt";font-weight:600;font-size:15px;margin-right:3px}
+
+/* ===== voices ===== */
+.voices{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:22px;margin-top:64px}
+.vq{border-radius:16px;padding:24px 24px 20px;background:var(--mint);position:relative}
+.vq:first-child{background:var(--t1);color:#e4f1ef}
+.vq svg.qm{width:30px;height:30px;fill:var(--am);opacity:.9}
+.vq p{margin:8px 0 16px;font-size:15.5px}
+.vq:first-child p{font-size:17px}
+.who{display:flex;align-items:center;gap:12px}
+.who i{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-family:"Prompt";font-weight:600;background:#fff;color:var(--t1)}
+.vq:first-child .who i{background:var(--am);color:#fff}
+.who b{display:block;font-weight:600;line-height:1.3}
+.who small{font-size:13px;opacity:.75}
+
+/* ===== news ===== */
+.nbg{background:linear-gradient(180deg,var(--gray),#fff);border-radius:42px 42px 0 0}
+.nw{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.nc{background:#fff;border-radius:14px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 10px 26px -18px rgba(11,74,80,.5)}
+.nc .im{aspect-ratio:16/10.5;overflow:hidden;position:relative}
+.nc .im img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.nc:hover .im img{transform:scale(1.05)}
+.nc .date{position:absolute;left:14px;top:14px;background:#fff;border-radius:10px;text-align:center;padding:4px 10px;line-height:1.1;font-family:"Prompt";color:var(--t1)}
+.nc .date b{display:block;font-size:22px;font-weight:600}
+.nc .date small{font-size:12px}
+.nc .tt{background:var(--t2);color:#fff;padding:12px 18px;font-family:"Prompt";font-size:16.5px;line-height:1.45;min-height:78px;display:flex;align-items:center}
+.nc:nth-child(2) .tt{background:var(--t1)}.nc:nth-child(3) .tt{background:#9a4b1e}
+.nc .bd{padding:14px 18px 16px;display:flex;flex-direction:column;flex:1}
+.nc p{font-size:14.5px;color:var(--mut);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.nc .rmo{align-self:flex-end;margin-top:12px;border:1px solid var(--t2);color:var(--t2);border-radius:99px;padding:3px 16px;font-size:14px;font-family:"Prompt";transition:background .25s,color .25s}
+.nc .rmo:hover{background:var(--t2);color:#fff}
+
+/* ===== partners ===== */
+.pt{display:flex;flex-wrap:wrap;justify-content:center;gap:18px 54px;align-items:center;max-width:1000px;margin:0 auto}
+.pt span{font-family:"Prompt";color:#7d8b8f;line-height:1.15;text-align:center;transition:color .3s;filter:grayscale(1)}
+.pt span:hover{color:var(--t1)}
+.pt .p1{font-size:22px;font-weight:600;letter-spacing:.08em}
+.pt .p2{font-size:17px}.pt .p2 small{display:block;font-size:11px;letter-spacing:.1em}
+.pt .p3{font-size:24px;font-weight:600;font-style:italic}
+.pt .p4{font-size:15px;border:2px solid currentColor;padding:4px 10px;border-radius:6px;font-weight:600;letter-spacing:.05em}
+.pt .p5{font-size:20px;font-weight:500}
+
+/* ===== contact / form ===== */
+.ct{display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;align-items:start}
+.ci h2{font-size:clamp(24px,2.6vw,32px);color:var(--t1);font-weight:600;margin:6px 0 12px}
+.ci>p{color:var(--mut)}
+.cl{list-style:none;margin:22px 0;display:grid;gap:12px}
+.cl li{display:flex;gap:14px;align-items:flex-start}
+.cl .ic{width:40px;height:40px;border-radius:12px;background:var(--mint);color:var(--t2);display:grid;place-items:center;flex:none}
+.cl b{display:block;font-family:"Prompt";font-weight:500;color:var(--t1)}
+.cl span{font-size:14.5px;color:var(--mut)}
+.qa{border-top:1px solid var(--line);margin-top:8px}
+.qa details{border-bottom:1px solid var(--line)}
+.qa summary{cursor:pointer;list-style:none;padding:13px 30px 13px 0;font-family:"Prompt";font-size:15.5px;color:var(--ink);position:relative}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary::after{content:"+";position:absolute;right:4px;top:8px;font-size:22px;color:var(--t2);transition:transform .3s}
+.qa details[open] summary::after{transform:rotate(45deg)}
+.qa details p{padding:0 0 14px;font-size:14.5px;color:var(--mut)}
+.fm{background:#fff;border-radius:20px;padding:30px 32px;box-shadow:0 0 0 1px var(--line),0 30px 60px -36px rgba(11,74,80,.5)}
+.fm h3{font-size:22px;color:var(--t1);font-weight:600}
+.fm .sb{font-size:14px;color:var(--mut);margin:2px 0 18px}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--gray);border-radius:99px;padding:4px;margin-bottom:18px}
+.seg label{text-align:center;border-radius:99px;padding:8px 6px;font-family:"Prompt";font-size:15px;cursor:pointer;color:var(--mut);transition:background .25s,color .25s}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg input:checked+span{color:#fff}
+.seg label:has(input:checked){background:var(--t1);color:#fff}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fl{display:flex;flex-direction:column;gap:5px;margin-bottom:14px}
+.fl>span{font-size:14px;font-weight:600;color:#33434a}
+.fl>span i{color:var(--am);font-style:normal}
+.fl input,.fl select,.fl textarea{border:1px solid #D5DFDF;border-radius:10px;padding:10px 14px;font-size:15.5px;outline:0;background:#fff;width:100%;transition:border-color .2s,box-shadow .2s}
+.fl textarea{resize:vertical;min-height:84px}
+.fl input:focus,.fl select:focus,.fl textarea:focus{border-color:var(--t2);box-shadow:0 0 0 3px rgba(17,115,120,.12)}
+.fl.err input,.fl.err select{border-color:#c8432f}
+.fl .em{display:none;font-size:12.5px;color:#c8432f}
+.fl.err .em{display:block}
+.only-apply{display:contents}
+.fm.info .only-apply{display:none}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--mut);margin:4px 0 18px;cursor:pointer}
+.chk input{margin-top:5px;accent-color:var(--t2);width:16px;height:16px;flex:none}
+.chk.err{color:#c8432f}
+.sub2{width:100%;background:var(--am);color:#fff;border-radius:99px;padding:12px;font-family:"Prompt";font-size:17px;display:flex;justify-content:center;align-items:center;gap:10px;transition:background .25s}
+.sub2:hover{background:#c2601f}
+.ok{display:none}
+.fm.sent form{display:none}
+.fm.sent .ok{display:block}
+.ok .tick{width:56px;height:56px;border-radius:50%;background:var(--mint);color:var(--t2);display:grid;place-items:center}
+.ok .tick svg{width:28px;height:28px}
+.ok h4{font-size:22px;color:var(--t1);font-weight:600;margin:14px 0 2px}
+.ok>p{color:var(--mut);font-size:14.5px}
+.line{margin:18px 0;border-radius:16px;overflow:hidden;background:#8CABD9;background:linear-gradient(180deg,#9bb5dd,#89a8d6)}
+.line .lh2{background:#2b3540;color:#fff;font-size:13.5px;padding:9px 14px;display:flex;align-items:center;gap:10px}
+.line .lh2 i{width:26px;height:26px;border-radius:50%;background:var(--t2);display:grid;place-items:center;font-style:normal;font-size:11px;font-weight:700}
+.line .lb3{padding:14px 14px 16px;display:flex;gap:8px;align-items:flex-start}
+.line .ava{width:32px;height:32px;border-radius:50%;background:#06C755;color:#fff;display:grid;place-items:center;font-size:10px;font-weight:700;flex:none}
+.bub{background:#fff;border-radius:4px 16px 16px 16px;padding:10px 14px;font-size:13.5px;line-height:1.6;white-space:pre-line;color:#1f2a30;max-width:100%}
+.line .tm{align-self:flex-end;font-size:11px;color:#f3f6fb;white-space:nowrap}
+
+/* ===== footer (gray, multi-col like reference) ===== */
+footer{background:#E6EAEA;color:#45555b;font-size:14.5px;margin-top:20px}
+.fg{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr 1fr;gap:30px;padding:54px 28px 30px}
+footer h4{font-family:"Prompt";font-weight:500;color:var(--t1);font-size:16px;margin-bottom:8px}
+footer ul{list-style:none}
+footer li{padding:2px 0 2px 14px;position:relative}
+footer li::before{content:"";position:absolute;left:0;top:12px;width:5px;height:5px;border-radius:50%;background:var(--t3)}
+footer li a:hover{color:var(--t1);text-decoration:underline}
+footer .fd{font-size:14px;margin-top:14px;max-width:270px}
+.soc{display:flex;gap:8px;margin-top:14px}
+.soc a{width:36px;height:36px;border-radius:50%;background:#fff;color:var(--t1);display:grid;place-items:center;font-family:"Prompt";font-size:12px;font-weight:600}
+.fb{border-top:1px solid #cfd7d7;max-width:1200px;margin:0 auto;padding:16px 28px 22px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;color:#68777c}
+
+/* modal */
+.mdl{position:fixed;inset:0;z-index:100;background:rgba(8,36,40,.55);display:grid;place-items:center;padding:16px;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.mdl.open{opacity:1;visibility:visible}
+.mbx{background:#fff;border-radius:18px;width:min(620px,100%);max-height:calc(100vh - 32px);overflow:auto;transform:translateY(20px);transition:transform .4s var(--ease)}
+.mdl.open .mbx{transform:none}
+.mbx .mi{aspect-ratio:16/6;overflow:hidden}.mbx .mi img{width:100%;height:100%;object-fit:cover}
+.mbx .mc{padding:22px 28px 26px}
+.mbx .mx{position:sticky;top:10px;float:right;margin:10px 10px 0 0;width:38px;height:38px;border-radius:50%;background:#fff;box-shadow:0 4px 12px rgba(0,0,0,.15);font-size:24px;line-height:1;color:var(--t1);z-index:2}
+.mbx h3{font-size:22px;color:var(--t1);font-weight:600}
+.mbx .ms{color:var(--mut);font-size:14px}
+.mbx h4{font-size:15.5px;color:var(--t2);margin:16px 0 6px}
+.mbx table{width:100%;border-collapse:collapse;font-size:14.5px}
+.mbx td{border-bottom:1px solid var(--line);padding:7px 0}
+.mbx td:last-child{text-align:right;font-weight:600}
+.mbx ul{padding-left:20px;font-size:14.5px;color:#3d4b51}
+.mbx p{font-size:15px;color:#3d4b51;margin-top:8px}
+.mbx .ob{margin-top:20px}
+
+.fab{position:fixed;right:18px;bottom:18px;z-index:70;display:flex;align-items:center;gap:8px;background:var(--am);color:#fff;border-radius:99px;padding:11px 20px;font-family:"Prompt";font-size:15px;box-shadow:0 14px 30px -10px rgba(217,112,47,.7);transform:translateY(130%);transition:transform .45s var(--ease)}
+.fab.show{transform:none}
+
+.up{opacity:0;transform:translateY(26px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.up.in{opacity:1;transform:none}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.up,.sc>*{opacity:1;transform:none}}
+
+/* ===== responsive ===== */
+@media (max-width:1280px){.ra.p{left:-14px}.ra.n{right:-14px}}
+@media (max-width:1180px){
+ nav.mn{gap:18px;font-size:14.5px}
+ .lb{flex-basis:27%;padding-right:28px}
+}
+@media (max-width:1040px){
+ header{box-shadow:0 1px 0 var(--line)}
+ .band{display:none}
+ .lb,header.solid .lb{flex:1;justify-content:space-between;height:68px;padding:0 16px 0 22px}
+ header.solid .lb{height:60px}
+ .burger{display:grid}
+ .logo svg{width:42px;height:42px}
+ .stage{padding:0 22px}
+ .arr{display:none}
+ .rail{grid-auto-columns:calc((100% - 22px)/2)}
+ .rail.c3{grid-auto-columns:calc((100% - 22px)/2)}
+ .intro{grid-template-columns:1fr;gap:40px}
+ .frow{grid-template-columns:1fr 1fr}
+ .frow input{grid-column:1/-1}
+ .reqbox{grid-template-columns:1fr 1fr}
+ .fac{grid-template-columns:repeat(3,1fr);row-gap:36px}
+ .voices{grid-template-columns:1fr 1fr}.voices .vq:first-child{grid-column:1/-1}
+ .ct{grid-template-columns:1fr}
+ .fg{grid-template-columns:1fr 1fr 1fr}.fg>div:first-child{grid-column:1/-1}
+}
+@media (max-width:760px){
+ body{font-size:15.5px}
+ .wrap{padding:0 18px}
+ .pad{padding:60px 0}
+ .logo b{font-size:18px}.logo small{font-size:9.5px;letter-spacing:.03em}
+ .hero{padding:22px 0 20px}
+ .stage{padding:0 14px}
+ .frame{padding:6px;border-radius:20px}
+ .slides{border-radius:15px}
+ .sl{grid-template-columns:1fr;align-content:start}
+ .si{order:-1;min-height:0;aspect-ratio:16/10}
+ .si::before{background:linear-gradient(0deg,#fff 0,rgba(255,255,255,0) 22%)}
+ .sc{padding:6px 20px 24px}
+ .sc p{font-size:15px}
+ .rail,.rail.c3{grid-auto-columns:82%;gap:14px}
+ .ra{display:none}
+ .curve,.nbg{border-radius:28px 28px 0 0}
+ .curve.b{border-radius:28px}
+ .pill{padding:9px 26px}
+ .lh{flex-wrap:wrap;gap:12px}
+ .lh .ln{display:none}
+ .lh a{margin-left:auto}
+ .dbl{padding:30px 22px 26px}
+ .facts b{font-size:20px}
+ .frow{grid-template-columns:1fr;padding:6px}
+ .fp{padding:10px}
+ .res{margin:4px 6px 6px}
+ .ctab thead{display:none}
+ .ctab tr{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px;padding:12px 14px;border-bottom:1px solid #EEF2F2}
+ .ctab tr.hide{display:none}
+ .ctab td{padding:0;border:0}
+ .ctab td.cd{width:66px}
+ .ctab td.nm{flex:1 1 200px}
+ .ctab td.cr{margin-left:76px}
+ .ctab td.cr,.ctab td.sm{font-size:13px;color:var(--mut)}
+ .ctab td.cr::after{content:" หน่วยกิต ·"}
+ .reqbox{grid-template-columns:1fr;padding:20px}
+ .tl b{min-width:104px}
+ .fac{grid-template-columns:1fr 1fr;gap:30px 14px}
+ .cir{width:104px;height:104px}.cir svg{width:46px;height:46px}
+ .voices,.nw{grid-template-columns:1fr}
+ .voices{margin-top:44px}
+ .pt{gap:14px 30px}
+ .fm{padding:24px 18px}
+ .g2{grid-template-columns:1fr;gap:0}
+ .fg{grid-template-columns:1fr 1fr;padding:40px 18px 24px}
+ .fb{padding:16px 18px 80px}
+ .mbx .mc{padding:18px 20px 22px}
+}
+</style>
+</head>
+<body>
+<div class="demo">เว็บไซต์ตัวอย่างโดย <b>ทีม SBL</b> · ข้อมูลสมมติ</div>
+
+<header id="hd">
+  <div class="lb">
+    <a href="#top" class="logo" aria-label="หลักสูตรประสาทวิทยาศาสตร์ มหาวิทยาลัยเวียงธารา">
+      <svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="25" fill="#E5F2F0"/><g fill="none" stroke="#117378" stroke-width="2.4" stroke-linecap="round"><path d="M26 21 L26 9 M26 13 l-5-4 M26 13 l5-4"/><path d="M21.5 28.5 L11 34 M15 32 l-4-4.5"/><path d="M30.5 28.5 L37 33 L43 32 M37 33 l1 6"/><path d="M26 31 v6"/></g><circle cx="26" cy="26" r="6.5" fill="#0B4A50"/><circle cx="26" cy="9" r="2.4" fill="#D9702F"/><circle cx="11" cy="34" r="2.4" fill="#D9702F"/><circle cx="43" cy="32" r="2.4" fill="#D9702F"/><circle cx="26" cy="39" r="2.4" fill="#117378"/></svg>
+      <span><b>ประสาทวิทยาศาสตร์</b><small>Neuroscience · Wiang Thara Univ.</small></span>
+    </a>
+    <button class="burger" id="bg" aria-label="เปิดเมนู"><i></i></button>
+  </div>
+  <div class="band">
+    <div class="btop">
+      <form class="srch" data-search><input type="search" placeholder="ค้นหารายวิชา เช่น fMRI, สัมมนา" aria-label="ค้นหารายวิชา"><button aria-label="ค้นหา"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button></form>
+      <div class="lang" role="group" aria-label="ภาษา"><button class="on">TH</button><button>EN</button></div>
+    </div>
+    <nav class="mn" id="nav">
+      <a href="#top">หน้าแรก</a>
+      <a href="#program">หลักสูตร</a>
+      <a href="#admission">รับสมัคร</a>
+      <a href="#research">งานวิจัย</a>
+      <a href="#faculty">คณาจารย์</a>
+      <a href="#news">ข่าวและกิจกรรม</a>
+      <a href="#contact">ติดต่อ</a>
+      <a href="#apply" class="cta">สมัครเรียน</a>
+    </nav>
+  </div>
+</header>
+
+<div class="drawer" id="dr">
+  <aside>
+    <button class="x" id="dx" aria-label="ปิดเมนู">&times;</button>
+    <form class="srch" data-search><input type="search" placeholder="ค้นหารายวิชา" aria-label="ค้นหารายวิชา"><button aria-label="ค้นหา"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button></form>
+    <a href="#top">หน้าแรก</a><a href="#program">หลักสูตร</a><a href="#courses">ค้นหารายวิชา</a><a href="#admission">รับสมัคร</a><a href="#scholar">ทุนการศึกษา</a><a href="#research">งานวิจัย</a><a href="#faculty">คณาจารย์</a><a href="#news">ข่าวและกิจกรรม</a><a href="#contact">ติดต่อ</a>
+    <a href="#apply" class="ob" style="margin-top:18px;justify-content:center;border:0;color:#fff">สมัครเรียน / ขอรับข้อมูล</a>
+  </aside>
+</div>
+
+<main id="top">
+<!-- 1. hero slider -->
+<section class="hero" aria-label="ประกาศสำคัญ">
+  <svg class="net" viewBox="0 0 1440 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g stroke="#117378" stroke-opacity=".18" fill="none"><path d="M0 420 C 240 340 360 480 620 400 S 1100 300 1440 380"/><path d="M0 460 C 260 380 420 520 680 440 S 1120 340 1440 430"/><path d="M0 500 C 300 420 460 560 740 480 S 1160 380 1440 480"/><path d="M80 80 L190 140 L160 250 M190 140 L300 110 M1260 70 L1340 150 L1300 230 M1340 150 L1420 120"/></g><g fill="#117378" fill-opacity=".25"><circle cx="80" cy="80" r="5"/><circle cx="190" cy="140" r="7"/><circle cx="160" cy="250" r="4"/><circle cx="300" cy="110" r="4"/><circle cx="1260" cy="70" r="4"/><circle cx="1340" cy="150" r="7"/><circle cx="1300" cy="230" r="4"/><circle cx="1420" cy="120" r="4"/></g></svg>
+  <div class="stage">
+    <div class="frame">
+      <div class="slides" id="slides">
+        <article class="sl on">
+          <div class="sc">
+            <span class="kick"><i></i>เปิดรับสมัคร ภาคต้น ปีการศึกษา 2570</span>
+            <h1>หลักสูตร<span style="white-space:nowrap">ประสาทวิทยาศาสตร์</span><br>ป.โท – ป.เอก <em>รอบที่ 1</em></h1>
+            <p>รับสมัครผู้จบวิทยาศาสตร์สุขภาพ ชีววิทยา จิตวิทยา และวิศวกรรมชีวการแพทย์ ปิดรับใบสมัคร 15 ก.พ. 2570</p>
+            <div class="meta"><span>รับ <b>ป.โท 15 คน</b></span><span><b>ป.เอก 8 คน</b></span><span>ค่าสมัคร <b>800 บาท</b></span></div>
+            <a href="#apply" class="dl" data-plan="apply">สมัครเรียนออนไลน์<span><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+          </div>
+          <div class="si"><img src="img/h1.jpg" alt="นักวิจัยทำงานในห้องปฏิบัติการประสาทวิทยาศาสตร์" fetchpriority="high"></div>
+        </article>
+        <article class="sl">
+          <div class="sc">
+            <span class="kick"><i></i>ทุนผู้ช่วยวิจัย (RA) ปี 2570</span>
+            <h2>ทุนเต็มจำนวน + เงินเดือน<br><em>12,000 บาท</em>ต่อเดือน</h2>
+            <p>สำหรับนักศึกษา ป.เอก ที่เข้าร่วมโครงการวิจัยโรคพาร์กินสันและภาพถ่ายสมอง MRI 3 เทสลา รับ 6 ทุน</p>
+            <div class="meta"><span>ปิดรับ <b>31 ม.ค. 2570</b></span><span>ทุนคงเหลือ <b>4 จาก 6</b></span></div>
+            <a href="#scholar" class="dl">ดูเงื่อนไขทุน<span><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+          </div>
+          <div class="si"><img src="img/h2.jpg" alt="นักวิจัยชี้ภาพถ่ายสมอง MRI" loading="lazy"></div>
+        </article>
+        <article class="sl">
+          <div class="sc">
+            <span class="kick"><i></i>Open House · เสาร์ 23 ม.ค. 2570</span>
+            <h2>วันเปิดบ้านหลักสูตร<br>และ <em>ชมห้องแล็บจริง</em></h2>
+            <p>พบอาจารย์ที่ปรึกษา ฟังรุ่นพี่เล่าประสบการณ์ และเยี่ยมชมห้อง EEG กับห้องเพาะเลี้ยงเซลล์ประสาท 09:00–12:30 น.</p>
+            <div class="meta"><span>ห้องประชุม <b>อาคาร วพ. ชั้น 7</b></span><span>รับ <b>80 ที่นั่ง</b></span></div>
+            <a href="#apply" class="dl" data-plan="info">ลงชื่อเข้าร่วม<span><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+          </div>
+          <div class="si"><img src="img/h3.jpg" alt="งานสัมมนาวิชาการในหอประชุม" loading="lazy"></div>
+        </article>
+      </div>
+    </div>
+    <button class="arr p" id="hp" aria-label="สไลด์ก่อนหน้า"><svg class="i" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+    <button class="arr n" id="hn" aria-label="สไลด์ถัดไป"><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+  </div>
+  <div class="dots" id="hd2"></div>
+</section>
+
+<!-- 2. intro + video -->
+<section class="pad" id="about">
+  <div class="wrap intro">
+    <div class="dbl up">
+      <div class="eyb">Graduate Program in Neuroscience</div>
+      <h2>เรียนประสาทวิทยาศาสตร์จากห้องแล็บจริง ตั้งแต่เซลล์ประสาทถึงพฤติกรรม</h2>
+      <p>หลักสูตรบัณฑิตศึกษาแบบสหสาขา ดำเนินการร่วมกันระหว่างคณะแพทยศาสตร์ คณะวิทยาศาสตร์ และคณะจิตวิทยา มหาวิทยาลัยเวียงธารา เปิดสอนต่อเนื่องตั้งแต่ปี 2548</p>
+      <p>นักศึกษาทุกคนมีอาจารย์ที่ปรึกษาวิทยานิพนธ์ตั้งแต่ภาคการศึกษาแรก และได้ใช้เครื่องมือวิจัยของศูนย์ประสาทวิทยาศาสตร์โดยไม่เสียค่าใช้จ่ายเพิ่ม</p>
+      <div class="facts">
+        <div><b>312</b><span>มหาบัณฑิตและดุษฎีบัณฑิต</span></div>
+        <div><b>27</b><span>อาจารย์ประจำหลักสูตร</span></div>
+        <div><b>94%</b><span>มีงานทำ/ศึกษาต่อใน 1 ปี</span></div>
+      </div>
+      <a href="#program" class="ob"><svg class="i" viewBox="0 0 24 24"><path d="M4 19V6a2 2 0 0 1 2-2h12v15H6a2 2 0 0 0-2 2z"/><path d="M8 8h6"/></svg>ดูแผนการเรียนทั้งหมด</a>
+    </div>
+    <div class="vid up d2">
+      <video id="vd" src="img/lab.mp4" poster="img/lab.jpg" muted loop playsinline autoplay preload="metadata" aria-label="วิดีโอบรรยากาศห้องปฏิบัติการ"></video>
+      <div class="cap">
+        <div><b>หนึ่งวันในห้องแล็บของเรา</b><span>ศูนย์ประสาทวิทยาศาสตร์ อาคารวิทยาศาสตร์การแพทย์ ชั้น 6–7</span></div>
+        <button class="vp" id="vpb" aria-label="หยุดวิดีโอ"><svg class="i" viewBox="0 0 24 24" id="vpi"><path d="M9 6v12M15 6v12"/></svg></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. programs (curve band + card slider) -->
+<section class="curve pad" id="program">
+  <div class="wrap">
+    <div class="ctr up" style="margin-bottom:40px"><div class="pill"><b>หลักสูตรที่เปิดสอน</b><small>ปริญญาโท และ ปริญญาเอก</small></div></div>
+    <div class="rw up d1" data-rail>
+      <div class="rail">
+        <article class="pc">
+          <div class="im"><img src="img/p1.jpg" alt="นักศึกษาส่องกล้องจุลทรรศน์" loading="lazy"><span class="code">ป.โท<b>แผน ก1</b></span></div>
+          <div class="bd">
+            <h3>วิทยาศาสตรมหาบัณฑิต (ประสาทวิทยาศาสตร์) เน้นวิจัย</h3>
+            <div class="en">M.Sc. Neuroscience · Plan A1</div>
+            <div class="chips"><span class="chip">ทำวิทยานิพนธ์อย่างเดียว</span><span class="chip o">ภาษาไทย</span></div>
+            <ul><li>หน่วยกิตรวม<b>36</b></li><li>ระยะเวลา<b>2 ปี</b></li><li>รับ<b>5 คน</b></li></ul>
+            <div class="ft"><div class="fee">ค่าเล่าเรียน/ภาค<b>28,500 บาท</b></div><button class="rm" data-prog="0">รายละเอียด</button></div>
+          </div>
+        </article>
+        <article class="pc">
+          <div class="im"><img src="img/p2.jpg" alt="นักศึกษาจดบันทึกผลการทดลอง" loading="lazy"><span class="code">ป.โท<b>แผน ก2</b></span></div>
+          <div class="bd">
+            <h3>วิทยาศาสตรมหาบัณฑิต (ประสาทวิทยาศาสตร์) เรียนรายวิชา + วิทยานิพนธ์</h3>
+            <div class="en">M.Sc. Neuroscience · Plan A2</div>
+            <div class="chips"><span class="chip">รายวิชา 24 / วิทยานิพนธ์ 12</span></div>
+            <ul><li>หน่วยกิตรวม<b>36</b></li><li>ระยะเวลา<b>2 ปี</b></li><li>รับ<b>10 คน</b></li></ul>
+            <div class="ft"><div class="fee">ค่าเล่าเรียน/ภาค<b>28,500 บาท</b></div><button class="rm" data-prog="1">รายละเอียด</button></div>
+          </div>
+        </article>
+        <article class="pc">
+          <div class="im"><img src="img/p3.jpg" alt="ภาพถ่ายสมอง MRI" loading="lazy"><span class="code">ป.เอก<b>แบบ 2.1</b></span></div>
+          <div class="bd">
+            <h3>ปรัชญาดุษฎีบัณฑิต (ประสาทวิทยาศาสตร์) สำหรับผู้จบ ป.โท</h3>
+            <div class="en">Ph.D. Neuroscience · Type 2.1</div>
+            <div class="chips"><span class="chip">รายวิชา 12 / วิทยานิพนธ์ 36</span><span class="chip o">ไทย/อังกฤษ</span></div>
+            <ul><li>หน่วยกิตรวม<b>48</b></li><li>ระยะเวลา<b>3 ปี</b></li><li>รับ<b>5 คน</b></li></ul>
+            <div class="ft"><div class="fee">ค่าเล่าเรียน/ภาค<b>35,000 บาท</b></div><button class="rm" data-prog="2">รายละเอียด</button></div>
+          </div>
+        </article>
+        <article class="pc">
+          <div class="im"><img src="img/p4.jpg" alt="การทดสอบคลื่นไฟฟ้าสมองด้วยอุปกรณ์ EEG" loading="lazy"><span class="code">ป.เอก<b>แบบ 2.2</b></span></div>
+          <div class="bd">
+            <h3>ปรัชญาดุษฎีบัณฑิต (ประสาทวิทยาศาสตร์) ต่อตรงจาก ป.ตรี</h3>
+            <div class="en">Ph.D. Neuroscience · Type 2.2</div>
+            <div class="chips"><span class="chip">รายวิชา 24 / วิทยานิพนธ์ 48</span><span class="chip o">เกียรตินิยม</span></div>
+            <ul><li>หน่วยกิตรวม<b>72</b></li><li>ระยะเวลา<b>5 ปี</b></li><li>รับ<b>3 คน</b></li></ul>
+            <div class="ft"><div class="fee">ค่าเล่าเรียน/ภาค<b>35,000 บาท</b></div><button class="rm" data-prog="3">รายละเอียด</button></div>
+          </div>
+        </article>
+        <article class="pc">
+          <div class="im"><img src="img/r1.jpg" alt="นักวิจัยใช้ไปเปตในห้องปฏิบัติการ" loading="lazy"><span class="code">ป.เอก<b>แบบ 1.1</b></span></div>
+          <div class="bd">
+            <h3>ปรัชญาดุษฎีบัณฑิต (ประสาทวิทยาศาสตร์) วิทยานิพนธ์อย่างเดียว</h3>
+            <div class="en">Ph.D. Neuroscience · Type 1.1</div>
+            <div class="chips"><span class="chip">สำหรับผู้มีผลงานวิจัยแล้ว</span></div>
+            <ul><li>หน่วยกิตรวม<b>48</b></li><li>ระยะเวลา<b>3 ปี</b></li><li>รับ<b>2 คน</b></li></ul>
+            <div class="ft"><div class="fee">ค่าเล่าเรียน/ภาค<b>35,000 บาท</b></div><button class="rm" data-prog="4">รายละเอียด</button></div>
+          </div>
+        </article>
+      </div>
+      <button class="ra p" aria-label="ก่อนหน้า"><svg class="i" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+      <button class="ra n" aria-label="ถัดไป"><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+      <div class="rd"></div>
+    </div>
+    <div class="mb"><a href="#courses">ค้นหารายวิชาในหลักสูตร <svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+  </div>
+</section>
+
+<!-- 4. course finder (search + filter panel) -->
+<section class="pad" id="courses">
+  <div class="wrap">
+    <div class="lh up"><h2>ค้นหารายวิชา</h2><span class="ln"></span><a href="#" id="resetF"><svg class="i" viewBox="0 0 24 24" style="width:15px;height:15px"><path d="M4 12a8 8 0 1 0 3-6.2M4 4v4h4"/></svg>ล้างตัวกรอง</a></div>
+    <div class="fp up d1">
+      <div class="frow">
+        <input type="search" id="fq" placeholder="พิมพ์ชื่อวิชาหรือรหัสวิชา" aria-label="ค้นหาชื่อวิชา">
+        <select id="flv" aria-label="ระดับ"><option value="">ทุกระดับ</option><option value="M">ปริญญาโท</option><option value="D">ปริญญาเอก</option></select>
+        <select id="fty" aria-label="ประเภทวิชา"><option value="">ทุกประเภท</option><option value="req">วิชาบังคับ</option><option value="el">วิชาเลือก</option></select>
+        <select id="fsm" aria-label="ภาคการศึกษา"><option value="">ทุกภาคการศึกษา</option><option value="1">ภาคต้น</option><option value="2">ภาคปลาย</option><option value="3">ภาคฤดูร้อน</option></select>
+        <select id="fso" aria-label="เรียงตาม"><option value="code">เรียงตามรหัสวิชา</option><option value="cr">หน่วยกิตมาก–น้อย</option><option value="name">ชื่อวิชา ก–ฮ</option></select>
+      </div>
+      <div class="res">
+        <div class="rh"><span>พบ <b id="fcount">0</b> รายวิชา</span><span>หลักสูตรปรับปรุง พ.ศ. 2566</span></div>
+        <div class="scroller">
+          <table class="ctab">
+            <thead><tr><th>รหัสวิชา</th><th>ชื่อวิชา</th><th>หน่วยกิต</th><th>ภาค</th><th>ประเภท</th></tr></thead>
+            <tbody id="ctb"></tbody>
+          </table>
+          <div class="nores" id="nores">ไม่พบรายวิชาที่ตรงกับคำค้น ลองพิมพ์ใหม่หรือกด "ล้างตัวกรอง"</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. admission rounds (curve band, 3 cards with tag) -->
+<section class="curve b pad" id="admission" style="margin:0 14px">
+  <div class="wrap">
+    <div class="ctr up" style="margin-bottom:40px"><div class="pill"><b>กำหนดการรับสมัคร</b><small>ภาคการศึกษาต้น ปีการศึกษา 2570 (เปิดเรียน ส.ค. 2570)</small></div></div>
+    <div class="rw up d1" data-rail>
+      <div class="rail c3">
+        <article class="rnd hot">
+          <span class="st open">เปิดรับสมัคร</span>
+          <h3>รอบที่ 1 · รอบทั่วไป</h3>
+          <div class="sub">ป.โท แผน ก1, ก2 และ ป.เอก ทุกแบบ</div>
+          <ul class="tl">
+            <li><b>1 พ.ย. 2569</b>เปิดรับใบสมัครออนไลน์</li>
+            <li class="k"><b>15 ก.พ. 2570</b>ปิดรับใบสมัคร</li>
+            <li><b>7 มี.ค. 2570</b>สอบข้อเขียน</li>
+            <li><b>21 มี.ค. 2570</b>สอบสัมภาษณ์</li>
+            <li><b>4 เม.ย. 2570</b>ประกาศผล</li>
+          </ul>
+          <div class="quota"><div><b>15</b><span>ป.โท</span></div><div><b>8</b><span>ป.เอก</span></div><div><b>800฿</b><span>ค่าสมัคร</span></div></div>
+          <div class="act"><button class="ap" data-round="รอบที่ 1 · รอบทั่วไป">สมัครรอบนี้</button><button class="dlb" data-dl>ประกาศรับสมัคร (PDF)</button></div>
+        </article>
+        <article class="rnd">
+          <span class="st rs">ทุนผู้ช่วยวิจัย</span>
+          <h3>รอบทุน RA ล่วงหน้า</h3>
+          <div class="sub">เฉพาะ ป.เอก ในโครงการวิจัยที่มีทุน</div>
+          <ul class="tl">
+            <li><b>1 ธ.ค. 2569</b>เปิดรับ พร้อมเอกสารข้อเสนอวิจัย</li>
+            <li class="k"><b>31 ม.ค. 2570</b>ปิดรับใบสมัคร</li>
+            <li><b>14 ก.พ. 2570</b>นำเสนอข้อเสนอวิจัย 15 นาที</li>
+            <li><b>28 ก.พ. 2570</b>ประกาศผล</li>
+          </ul>
+          <div class="quota"><div><b>–</b><span>ป.โท</span></div><div><b>6</b><span>ป.เอก</span></div><div><b>0฿</b><span>ค่าสมัคร</span></div></div>
+          <div class="act"><button class="ap" data-round="รอบทุน RA ล่วงหน้า">สมัครรอบนี้</button><button class="dlb" data-dl>ประกาศรับสมัคร (PDF)</button></div>
+        </article>
+        <article class="rnd">
+          <span class="st soon">เปิดรับเร็วๆ นี้</span>
+          <h3>รอบที่ 2 · รับเพิ่ม</h3>
+          <div class="sub">เปิดเฉพาะแผนที่ยังมีที่ว่างหลังรอบที่ 1</div>
+          <ul class="tl">
+            <li><b>1 พ.ค. 2570</b>เปิดรับใบสมัครออนไลน์</li>
+            <li class="k"><b>15 มิ.ย. 2570</b>ปิดรับใบสมัคร</li>
+            <li><b>3 ก.ค. 2570</b>สอบสัมภาษณ์ (ไม่มีข้อเขียน)</li>
+            <li><b>17 ก.ค. 2570</b>ประกาศผล</li>
+          </ul>
+          <div class="quota"><div><b>5</b><span>ป.โท</span></div><div><b>2</b><span>ป.เอก</span></div><div><b>800฿</b><span>ค่าสมัคร</span></div></div>
+          <div class="act"><button class="ap dis" disabled>ยังไม่เปิดรับ</button><button class="dlb" data-notify>แจ้งเตือนเมื่อเปิด</button></div>
+        </article>
+      </div>
+      <button class="ra p" aria-label="ก่อนหน้า"><svg class="i" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+      <button class="ra n" aria-label="ถัดไป"><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+      <div class="rd"></div>
+    </div>
+    <div class="reqbox up">
+      <div><h4>คุณสมบัติผู้สมัคร</h4><p>สรุปจากประกาศรับสมัคร ฉบับ 1 พ.ย. 2569</p></div>
+      <div><h5>ปริญญาโท</h5><ul><li>ป.ตรี สาขาวิทยาศาสตร์ วิทยาศาสตร์สุขภาพ จิตวิทยา หรือวิศวกรรมชีวการแพทย์</li><li>GPAX ไม่ต่ำกว่า 2.75</li></ul></div>
+      <div><h5>ปริญญาเอก</h5><ul><li>แบบ 2.1: ป.โท GPAX 3.25 ขึ้นไป</li><li>แบบ 2.2: ป.ตรี เกียรตินิยม หรือ GPAX 3.50</li></ul></div>
+      <div><h5>ภาษาอังกฤษ</h5><ul><li>ป.โท: TOEFL ITP 450 / IELTS 5.0</li><li>ป.เอก: TOEFL ITP 500 / IELTS 5.5 (ยื่นภายหลังได้ 1 ปี)</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. scholarships (cards with seats left) -->
+<section class="pad" id="scholar">
+  <div class="wrap">
+    <div class="lh up"><h2>ทุนการศึกษา</h2><span class="ln"></span><a href="#apply" data-plan="info">สอบถามเรื่องทุน</a></div>
+    <div class="rw up d1" data-rail>
+      <div class="rail">
+        <article class="sch">
+          <div class="top"><span class="ico"><svg class="i" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6L5 18a2 2 0 0 0 1.8 3h10.4A2 2 0 0 0 19 18l-5-9V3"/><path d="M7.5 14h9"/></svg></span><div class="amt">เดือนละ<b>12,000฿</b>+ ค่าเล่าเรียน</div></div>
+          <h3>ทุนผู้ช่วยวิจัย (RA)</h3>
+          <p>ป.เอก ทำงานในโครงการวิจัยของอาจารย์ 20 ชม./สัปดาห์ ต่อทุนได้สูงสุด 3 ปี</p>
+          <div class="seat"><div class="bar"><i data-w="33"></i></div><div class="lab"><span>คงเหลือ <b>4</b> / 6 ทุน</span><span>ปิด 31 ม.ค. 70</span></div></div>
+        </article>
+        <article class="sch">
+          <div class="top"><span class="ico"><svg class="i" viewBox="0 0 24 24"><path d="M3 5h18v11H3z"/><path d="M8 20h8M12 16v4"/></svg></span><div class="amt">เดือนละ<b>8,000฿</b>10 เดือน/ปี</div></div>
+          <h3>ทุนผู้ช่วยสอน (TA)</h3>
+          <p>ช่วยสอนปฏิบัติการสรีรวิทยาและประสาทกายวิภาคให้นักศึกษาแพทย์ชั้นปีที่ 2</p>
+          <div class="seat"><div class="bar"><i data-w="40"></i></div><div class="lab"><span>คงเหลือ <b>3</b> / 5 ทุน</span><span>ปิด 15 ก.พ. 70</span></div></div>
+        </article>
+        <article class="sch">
+          <div class="top"><span class="ico"><svg class="i" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M7 10.5V16c0 1.5 2.2 3 5 3s5-1.5 5-3v-5.5"/></svg></span><div class="amt">ยกเว้นค่าเล่าเรียน<b>100%</b>ตลอดหลักสูตร</div></div>
+          <h3>ทุนเวียงธาราบัณฑิต</h3>
+          <p>ป.เอก แบบ 2.2 ผู้จบเกียรตินิยมอันดับ 1 พร้อมค่าครองชีพ 15,000 บาท/เดือน</p>
+          <div class="seat"><div class="bar"><i data-w="67"></i></div><div class="lab"><span>คงเหลือ <b>1</b> / 3 ทุน</span><span>ปิด 15 ก.พ. 70</span></div></div>
+        </article>
+        <article class="sch">
+          <div class="top"><span class="ico"><svg class="i" viewBox="0 0 24 24"><path d="M2 12h20M12 2c3 3 4.5 6.5 4.5 10S15 19 12 22c-3-3-4.5-6.5-4.5-10S9 5 12 2z"/><circle cx="12" cy="12" r="10"/></svg></span><div class="amt">สูงสุด<b>60,000฿</b>ต่อครั้ง</div></div>
+          <h3>ทุนนำเสนอผลงานต่างประเทศ</h3>
+          <p>ค่าเดินทาง ที่พัก และค่าลงทะเบียนประชุมวิชาการระดับนานาชาติ ปีละ 1 ครั้ง</p>
+          <div class="seat"><div class="bar"><i data-w="25"></i></div><div class="lab"><span>คงเหลือ <b>9</b> / 12 ทุน</span><span>เปิดรับตลอดปี</span></div></div>
+        </article>
+      </div>
+      <button class="ra p" aria-label="ก่อนหน้า"><svg class="i" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+      <button class="ra n" aria-label="ถัดไป"><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+      <div class="rd"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. research areas (framed image tiles with label overlay) -->
+<section class="rbg pad" id="research">
+  <div class="wrap">
+    <div class="uh up"><h2>กลุ่มวิจัยของหลักสูตร</h2><p>เลือกกลุ่มวิจัยตั้งแต่สมัคร อาจารย์ที่ปรึกษาจะติดต่อกลับเพื่อคุยหัวข้อวิทยานิพนธ์</p></div>
+    <div class="rw up d1" data-rail>
+      <div class="rail">
+        <div class="rt" data-lab="0" tabindex="0" role="button"><span class="fr"></span><div class="ph"><img src="img/r1.jpg" alt="งานวิจัยระดับเซลล์และโมเลกุล" loading="lazy"></div><div class="lb2"><b>Cellular &amp; Molecular</b><small>ประสาทชีววิทยาระดับเซลล์</small></div></div>
+        <div class="rt" data-lab="1" tabindex="0" role="button"><span class="fr"></span><div class="ph"><img src="img/r2.jpg" alt="นักศึกษาวิเคราะห์ข้อมูลด้วยคอมพิวเตอร์" loading="lazy"></div><div class="lb2"><b>Cognitive &amp; Computational</b><small>การรู้คิดและแบบจำลองสมอง</small></div></div>
+        <div class="rt" data-lab="2" tabindex="0" role="button"><span class="fr"></span><div class="ph"><img src="img/r3.jpg" alt="การทดสอบสารด้วยไปเปตหลายช่อง" loading="lazy"></div><div class="lb2"><b>Neuropharmacology</b><small>ประสาทเภสัชวิทยาและสมุนไพร</small></div></div>
+        <div class="rt" data-lab="3" tabindex="0" role="button"><span class="fr"></span><div class="ph"><img src="img/r4.jpg" alt="แพทย์ดูผลภาพถ่ายสมอง MRI" loading="lazy"></div><div class="lb2"><b>Clinical Neuroscience</b><small>โรคความเสื่อมของระบบประสาท</small></div></div>
+      </div>
+      <button class="ra p" aria-label="ก่อนหน้า"><svg class="i" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+      <button class="ra n" aria-label="ถัดไป"><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+      <div class="rd"></div>
+    </div>
+
+    <!-- 8. facilities circles -->
+    <div class="uh up" style="margin-top:80px"><h2>เครื่องมือวิจัยที่นักศึกษาใช้ได้</h2></div>
+    <div class="fac">
+      <div class="up"><span class="cir k1"><svg viewBox="0 0 48 48"><rect x="6" y="10" width="36" height="28" rx="14"/><circle cx="24" cy="24" r="7"/><path d="M4 38h40"/></svg></span><h3>MRI 3 เทสลา</h3><p>สแกนสมองเพื่อการวิจัย 8 ชม./สัปดาห์</p></div>
+      <div class="up d1"><span class="cir k2"><svg viewBox="0 0 48 48"><path d="M10 26c0-9 6-16 14-16s14 7 14 16"/><circle cx="14" cy="20" r="2"/><circle cx="24" cy="14" r="2"/><circle cx="34" cy="20" r="2"/><circle cx="19" cy="26" r="2"/><circle cx="29" cy="26" r="2"/><path d="M6 36h6l3-5 4 9 4-12 4 8h15"/></svg></span><h3>EEG 64 ช่อง</h3><p>ห้องเก็บเสียง พร้อม Eye-tracker</p></div>
+      <div class="up d2"><span class="cir k3"><svg viewBox="0 0 48 48"><path d="M20 6h8v8h-8zM24 14v6"/><path d="M18 20h12l-2 10H20z"/><path d="M14 40h20M24 30v10"/><path d="M34 22c4 2 6 6 5 11"/></svg></span><h3>Confocal Microscope</h3><p>ถ่ายภาพเซลล์ประสาทเรืองแสง</p></div>
+      <div class="up d3"><span class="cir k4"><svg viewBox="0 0 48 48"><path d="M6 32h6l4-14 5 22 5-28 4 20h12"/><path d="M38 10l4-4M36 8l6 6"/></svg></span><h3>Patch Clamp</h3><p>วัดไฟฟ้าสรีรวิทยาระดับเซลล์เดี่ยว</p></div>
+      <div class="up"><span class="cir k5"><svg viewBox="0 0 48 48"><path d="M8 18h32v20H8z"/><path d="M8 26h32M24 18v20"/><path d="M14 12l4-4 4 4M26 12l4-4 4 4"/></svg></span><h3>Behavior Lab</h3><p>เขาวงกตน้ำและกล่องทดสอบพฤติกรรม</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 9. faculty (card slider) -->
+<section class="pad" id="faculty">
+  <div class="wrap">
+    <div class="lh up"><h2>คณาจารย์ประจำหลักสูตร</h2><span class="ln"></span><a href="#" data-all-fac>อาจารย์ทั้งหมด 27 ท่าน</a></div>
+    <div class="rw up d1" data-rail>
+      <div class="rail">
+        <article class="fc"><span class="av">ธว</span><div class="rl">ประธานหลักสูตร</div><h3>รศ. ดร.ธนกฤต วงศ์สุริยา</h3><p class="ex">ไฟฟ้าสรีรวิทยาของเซลล์ประสาทฮิปโปแคมปัส</p><div class="chips"><span class="chip">Patch clamp</span><span class="chip">ความจำ</span></div><div class="pub"><span><b>48</b>ผลงาน</span><span><b>11</b>ศิษย์ ป.เอก</span></div></article>
+        <article class="fc"><span class="av a2">ณอ</span><div class="rl">หัวหน้ากลุ่มวิจัยการรู้คิด</div><h3>ผศ. ดร.ณัฐชยา อินทรประเสริฐ</h3><p class="ex">ความใส่ใจและการตัดสินใจในผู้สูงอายุด้วย EEG</p><div class="chips"><span class="chip">EEG</span><span class="chip">ผู้สูงอายุ</span></div><div class="pub"><span><b>26</b>ผลงาน</span><span><b>4</b>ศิษย์ ป.เอก</span></div></article>
+        <article class="fc"><span class="av a3">วก</span><div class="rl">อาจารย์ประจำ</div><h3>ศ. ดร.วรวุฒิ เกียรติไพบูลย์</h3><p class="ex">สารสกัดสมุนไพรไทยกับการปกป้องเซลล์ประสาท</p><div class="chips"><span class="chip">เภสัชวิทยา</span><span class="chip">สมุนไพร</span></div><div class="pub"><span><b>92</b>ผลงาน</span><span><b>19</b>ศิษย์ ป.เอก</span></div></article>
+        <article class="fc"><span class="av a4">พช</span><div class="rl">อาจารย์ประจำ</div><h3>ผศ. ดร.พิมพ์ลภัส ชัยมงคล</h3><p class="ex">แบบจำลองโครงข่ายประสาทและการเรียนรู้ของเครื่อง</p><div class="chips"><span class="chip">Python</span><span class="chip">Modeling</span></div><div class="pub"><span><b>21</b>ผลงาน</span><span><b>3</b>ศิษย์ ป.เอก</span></div></article>
+        <article class="fc"><span class="av a5">อล</span><div class="rl">อาจารย์พิเศษ · ประสาทแพทย์</div><h3>รศ. พญ.อรอุมา เลิศวิริยะกุล</h3><p class="ex">ตัวบ่งชี้ทางชีวภาพของโรคพาร์กินสันระยะเริ่มต้น</p><div class="chips"><span class="chip">พาร์กินสัน</span><span class="chip">คลินิก</span></div><div class="pub"><span><b>57</b>ผลงาน</span><span><b>6</b>ศิษย์ ป.เอก</span></div></article>
+        <article class="fc"><span class="av a6">กศ</span><div class="rl">อาจารย์ประจำ</div><h3>อ. ดร.กันตพงศ์ ศรีธารา</h3><p class="ex">การสร้างภาพสมองเชิงหน้าที่ fMRI และ connectivity</p><div class="chips"><span class="chip">fMRI</span><span class="chip">Imaging</span></div><div class="pub"><span><b>14</b>ผลงาน</span><span><b>1</b>ศิษย์ ป.เอก</span></div></article>
+      </div>
+      <button class="ra p" aria-label="ก่อนหน้า"><svg class="i" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+      <button class="ra n" aria-label="ถัดไป"><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+      <div class="rd"></div>
+    </div>
+
+    <div class="voices">
+      <figure class="vq up"><svg class="qm" viewBox="0 0 24 24"><path d="M10 7H6a2 2 0 0 0-2 2v4h4v4H4M20 7h-4a2 2 0 0 0-2 2v4h4v4h-4"/></svg><p>ปีแรกได้เข้าแล็บ EEG ตั้งแต่สัปดาห์ที่สาม อาจารย์ให้ลองตั้งโจทย์เอง ตอนจบได้ตีพิมพ์ในวารสาร Q2 หนึ่งเรื่อง ตอนนี้ทำงานเป็นนักวิจัยที่ศูนย์ฟื้นฟูผู้ป่วยโรคหลอดเลือดสมอง</p><figcaption class="who"><i>มด</i><span><b>มายด์</b><small>มหาบัณฑิต แผน ก2 รุ่นปี 2566</small></span></figcaption></figure>
+      <figure class="vq up d1"><svg class="qm" viewBox="0 0 24 24"><path d="M10 7H6a2 2 0 0 0-2 2v4h4v4H4M20 7h-4a2 2 0 0 0-2 2v4h4v4h-4"/></svg><p>ได้ทุน RA ทำให้ไม่ต้องทำงานพิเศษ มีเวลาอยู่กับการทดลองเต็มที่ และได้ไปนำเสนอที่ญี่ปุ่นด้วยทุนของหลักสูตร</p><figcaption class="who"><i>ตน</i><span><b>ต้น</b><small>ป.เอก ชั้นปีที่ 3</small></span></figcaption></figure>
+      <figure class="vq up d2"><svg class="qm" viewBox="0 0 24 24"><path d="M10 7H6a2 2 0 0 0-2 2v4h4v4H4M20 7h-4a2 2 0 0 0-2 2v4h4v4h-4"/></svg><p>จบเภสัชฯ มา กลัวเรื่องคณิตศาสตร์ วิชา Python ปรับพื้นให้จนวิเคราะห์ข้อมูลเองได้ ตอนนี้ทำงานฝ่ายวิจัยคลินิกบริษัทยา</p><figcaption class="who"><i>พร</i><span><b>แพร</b><small>มหาบัณฑิต แผน ก2 รุ่นปี 2565</small></span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- 10. news -->
+<section class="nbg pad" id="news">
+  <div class="wrap">
+    <div class="uh up"><h2>ข่าวและกิจกรรม</h2></div>
+    <div class="nw">
+      <article class="nc up"><div class="im"><img src="img/n1.jpg" alt="การบรรยายพิเศษในห้องสัมมนา" loading="lazy"><span class="date"><b>12</b><small>ธ.ค. 69</small></span></div><div class="tt">สัมมนา Neuro Talk ครั้งที่ 18 เรื่อง "การนอนกับความจำ"</div><div class="bd"><p>บรรยายโดยนักวิจัยรับเชิญจากเครือข่าย APNN เปิดให้นักศึกษาและบุคคลทั่วไปเข้าร่วมฟรี มีถ่ายทอดสดทางเพจ</p><button class="rmo" data-news="0">อ่านต่อ</button></div></article>
+      <article class="nc up d1"><div class="im"><img src="img/n2.jpg" alt="นักศึกษาในห้องเรียนบรรยาย" loading="lazy"><span class="date"><b>28</b><small>พ.ย. 69</small></span></div><div class="tt">นักศึกษา ป.เอก คว้ารางวัล Best Poster ในการประชุมวิชาการระดับภูมิภาค</div><div class="bd"><p>ผลงานศึกษาผลของสารสกัดใบบัวบกต่อเซลล์ประสาทที่ได้รับความเครียดออกซิเดชัน</p><button class="rmo" data-news="1">อ่านต่อ</button></div></article>
+      <article class="nc up d2"><div class="im"><img src="img/n3.jpg" alt="นักวิจัยสองคนทำงานในห้องปฏิบัติการ" loading="lazy"><span class="date"><b>15</b><small>พ.ย. 69</small></span></div><div class="tt">ลงนามความร่วมมือกับ Mekong Brain Institute แลกเปลี่ยนนักศึกษา 3 เดือน</div><div class="bd"><p>นักศึกษา ป.เอก ชั้นปีที่ 2 ขึ้นไป สมัครไปทำวิจัยระยะสั้นได้ปีละ 4 คน พร้อมค่าใช้จ่ายครบ</p><button class="rmo" data-news="2">อ่านต่อ</button></div></article>
+    </div>
+  </div>
+</section>
+
+<!-- 11. partners -->
+<section class="pad" style="padding-top:20px">
+  <div class="wrap">
+    <div class="uh up"><h2>เครือข่ายความร่วมมือ</h2></div>
+    <div class="pt up">
+      <span class="p1">MEKONG BRAIN<br><small style="font-size:11px;letter-spacing:.2em">INSTITUTE</small></span>
+      <span class="p2">โรงพยาบาลเวียงธาราเวชการ<small>WIANG THARA MEDICAL</small></span>
+      <span class="p3">APNN</span>
+      <span class="p4">LUMEN BIOIMAGING</span>
+      <span class="p5">สมาคมประสาทวิทยาศาสตร์ภาคเหนือ</span>
+      <span class="p1" style="font-size:19px">HELIX<span style="font-weight:400"> NEUROTECH</span></span>
+      <span class="p2">ศูนย์สัตว์ทดลองเวียงธารา<small>WTU ANIMAL CENTER</small></span>
+    </div>
+  </div>
+</section>
+
+<!-- 12. contact + apply form -->
+<section class="pad" id="contact" style="background:linear-gradient(180deg,#fff,#F3F8F7)">
+  <div class="wrap ct">
+    <div class="ci up">
+      <div class="pf" style="color:var(--am);font-size:14.5px;letter-spacing:.04em">ติดต่อหลักสูตร</div>
+      <h2>มีคำถามเรื่องการสมัคร คุยกับเจ้าหน้าที่ได้เลย</h2>
+      <p>เจ้าหน้าที่หลักสูตรตอบทาง LINE ภายในวันทำการ และนัดคุยกับอาจารย์ที่ปรึกษาก่อนสมัครได้</p>
+      <ul class="cl">
+        <li><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg></span><div><b>สำนักงานหลักสูตร</b><span>อาคารวิทยาศาสตร์การแพทย์ ชั้น 7 ห้อง 712 มหาวิทยาลัยเวียงธารา</span></div></li>
+        <li><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span><div><b>08x-xxx-xxxx</b><span>จันทร์–ศุกร์ 08:30–16:30 น.</span></div></li>
+        <li><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M4 5h16v14H4z"/><path d="M4 6l8 7 8-7"/></svg></span><div><b>neurosci.grad@wtu.example</b><span>ส่งเอกสารเพิ่มเติมหลังสมัคร</span></div></li>
+        <li><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M21 11.5c0-4.4-4-8-9-8s-9 3.6-9 8c0 4 3.2 7.2 7.6 7.9l1.4 2.1 1.4-2.1c4.4-.7 7.6-3.9 7.6-7.9z"/></svg></span><div><b>LINE @wtuneuro</b><span>ถามเรื่องเอกสาร ทุน และวันสอบ</span></div></li>
+      </ul>
+      <div class="qa">
+        <details><summary>ไม่ได้จบสายวิทยาศาสตร์ สมัครได้ไหม</summary><p>ผู้จบจิตวิทยาหรือวิศวกรรมสมัครได้ โดยต้องลงวิชาปรับพื้นฐาน "ประสาทกายวิภาคเบื้องต้น" (ไม่นับหน่วยกิต) ในภาคต้นปีแรก</p></details>
+        <details><summary>เรียนวันไหน ทำงานไปด้วยได้หรือไม่</summary><p>รายวิชาเรียนวันจันทร์–พฤหัสบดี ช่วงบ่าย แผน ก2 ทำงานควบคู่ได้ในปีแรก แต่ปีที่ 2 ต้องทำวิทยานิพนธ์ในแล็บอย่างน้อย 3 วันต่อสัปดาห์</p></details>
+        <details><summary>ค่าใช้จ่ายตลอดหลักสูตรประมาณเท่าไร</summary><p>ป.โท ประมาณ 114,000 บาท (4 ภาค) ป.เอก แบบ 2.1 ประมาณ 210,000 บาท (6 ภาค) ยังไม่รวมค่าตีพิมพ์ผลงาน ซึ่งหลักสูตรสนับสนุนบางส่วน</p></details>
+      </div>
+    </div>
+
+    <div class="fm up d1" id="apply">
+      <form id="af" novalidate>
+        <h3>สมัครเรียน / ขอรับข้อมูลหลักสูตร</h3>
+        <p class="sb">ใช้เวลาประมาณ 2 นาที เจ้าหน้าที่จะติดต่อกลับภายใน 1 วันทำการ</p>
+        <div class="seg" role="radiogroup" aria-label="ประเภทคำขอ">
+          <label><input type="radio" name="kind" value="apply" checked>ยื่นใบสมัครเบื้องต้น</label>
+          <label><input type="radio" name="kind" value="info">ขอรับข้อมูลหลักสูตร</label>
+        </div>
+        <div class="g2">
+          <label class="fl"><span>ชื่อ–นามสกุล <i>*</i></span><input name="name" autocomplete="name" placeholder="เช่น สมหญิง ใจดี"><small class="em">กรุณากรอกชื่อ–นามสกุล</small></label>
+          <label class="fl"><span>เบอร์โทร <i>*</i></span><input name="tel" type="tel" inputmode="tel" placeholder="08x-xxx-xxxx"><small class="em">กรอกเบอร์ 9–10 หลัก</small></label>
+        </div>
+        <label class="fl"><span>อีเมล <i>*</i></span><input name="email" type="email" autocomplete="email" placeholder="name@email.com"><small class="em">รูปแบบอีเมลไม่ถูกต้อง</small></label>
+        <div class="g2">
+          <label class="fl"><span>หลักสูตรที่สนใจ <i>*</i></span><select name="prog"><option value="">เลือกหลักสูตร</option><option>ป.โท แผน ก1 (เน้นวิจัย)</option><option>ป.โท แผน ก2 (รายวิชา + วิทยานิพนธ์)</option><option>ป.เอก แบบ 1.1</option><option>ป.เอก แบบ 2.1 (จบ ป.โท)</option><option>ป.เอก แบบ 2.2 (จบ ป.ตรี)</option><option>ยังไม่แน่ใจ ขอคำแนะนำ</option></select><small class="em">กรุณาเลือกหลักสูตร</small></label>
+          <span class="only-apply"><label class="fl"><span>รอบที่สมัคร</span><select name="round"><option>รอบที่ 1 · รอบทั่วไป</option><option>รอบทุน RA ล่วงหน้า</option></select></label></span>
+        </div>
+        <span class="only-apply"><div class="g2">
+          <label class="fl"><span>วุฒิล่าสุด / สาขา</span><input name="deg" placeholder="เช่น วท.บ. ชีววิทยา"></label>
+          <label class="fl"><span>GPAX</span><input name="gpa" inputmode="decimal" placeholder="เช่น 3.21"></label>
+        </div></span>
+        <label class="fl"><span>กลุ่มวิจัยที่สนใจ / คำถามถึงหลักสูตร</span><textarea name="msg" placeholder="เช่น สนใจงานวิจัยด้าน EEG และอยากทราบเรื่องทุน TA"></textarea></label>
+        <label class="chk" id="cchk"><input type="checkbox" name="ok"><span>ยินยอมให้หลักสูตรใช้ข้อมูลนี้เพื่อติดต่อกลับเรื่องการสมัครเท่านั้น</span></label>
+        <button class="sub2" type="submit">ส่งข้อมูล <svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      </form>
+      <div class="ok" aria-live="polite">
+        <span class="tick"><svg class="i" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+        <h4>ส่งแล้ว (ตัวอย่าง)</h4>
+        <p>นี่คือหน้าตัวอย่าง ข้อมูลไม่ได้ถูกส่งไปที่ใด ด้านล่างคือข้อความที่เจ้าหน้าที่หลักสูตรจะได้รับทาง LINE</p>
+        <div class="line">
+          <div class="lh2"><i>WTU</i>LINE OA · หลักสูตรประสาทวิทยาศาสตร์</div>
+          <div class="lb3"><span class="ava">BOT</span><div class="bub" id="lmsg"></div><span class="tm" id="ltm"></span></div>
+        </div>
+        <button class="ob l" id="again">กรอกใหม่อีกครั้ง</button>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap fg" style="max-width:1200px">
+    <div>
+      <a href="#top" class="logo"><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="25" fill="#fff"/><g fill="none" stroke="#117378" stroke-width="2.4" stroke-linecap="round"><path d="M26 21 L26 9 M26 13 l-5-4 M26 13 l5-4"/><path d="M21.5 28.5 L11 34 M15 32 l-4-4.5"/><path d="M30.5 28.5 L37 33 L43 32 M37 33 l1 6"/><path d="M26 31 v6"/></g><circle cx="26" cy="26" r="6.5" fill="#0B4A50"/><circle cx="26" cy="9" r="2.4" fill="#D9702F"/><circle cx="11" cy="34" r="2.4" fill="#D9702F"/><circle cx="43" cy="32" r="2.4" fill="#D9702F"/></svg><span><b>ประสาทวิทยาศาสตร์</b><small>Wiang Thara University</small></span></a>
+      <p class="fd">หลักสูตรบัณฑิตศึกษา สาขาวิชาประสาทวิทยาศาสตร์ บัณฑิตวิทยาลัย มหาวิทยาลัยเวียงธารา</p>
+      <div class="soc"><a href="#" aria-label="Facebook">FB</a><a href="#" aria-label="YouTube">YT</a><a href="#contact" aria-label="LINE">LINE</a></div>
+    </div>
+    <div><h4>หลักสูตร</h4><ul><li><a href="#program">ปริญญาโท แผน ก1</a></li><li><a href="#program">ปริญญาโท แผน ก2</a></li><li><a href="#program">ปริญญาเอก</a></li><li><a href="#courses">ค้นหารายวิชา</a></li></ul></div>
+    <div><h4>รับสมัคร</h4><ul><li><a href="#admission">กำหนดการ</a></li><li><a href="#admission">คุณสมบัติผู้สมัคร</a></li><li><a href="#scholar">ทุนการศึกษา</a></li><li><a href="#apply">สมัครออนไลน์</a></li></ul></div>
+    <div><h4>งานวิจัย</h4><ul><li><a href="#research">กลุ่มวิจัย</a></li><li><a href="#research">เครื่องมือวิจัย</a></li><li><a href="#faculty">คณาจารย์</a></li></ul><h4 style="margin-top:16px">ข่าวสาร</h4><ul><li><a href="#news">ข่าวและกิจกรรม</a></li></ul></div>
+    <div><h4>ติดต่อ</h4><ul><li>08x-xxx-xxxx</li><li>LINE @wtuneuro</li><li>จ.–ศ. 08:30–16:30 น.</li></ul></div>
+  </div>
+  <div class="fb"><span>© 2569 หลักสูตรประสาทวิทยาศาสตร์ มหาวิทยาลัยเวียงธารา (ชื่อสมมติ) · เว็บไซต์ตัวอย่างโดยทีม SBL</span><span>ภาพจาก Pexels และวิดีโอจาก Mixkit</span></div>
+</footer>
+
+<a href="#apply" class="fab" id="fab"><svg class="i" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>สมัครเรียน</a>
+
+<div class="mdl" id="mdl" role="dialog" aria-modal="true" aria-label="รายละเอียด"><div class="mbx"><button class="mx" id="mx" aria-label="ปิด">&times;</button><div id="mbody"></div></div></div>
+
+<script>
+(()=>{
+const hd=document.getElementById('hd'),fab=document.getElementById('fab'),formEl=document.getElementById('apply');
+const nearForm=()=>{const r=formEl.getBoundingClientRect();return r.top<innerHeight&&r.bottom>0};
+const onS=()=>{const y=scrollY;hd.classList.toggle('solid',y>40);fab.classList.toggle('show',y>700&&!nearForm())};
+addEventListener('scroll',onS,{passive:true});onS();
+})();
+</script>
+<script>
+(()=>{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+
+/* active nav */
+const links=$$('#nav a:not(.cta)');
+const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+links.forEach(a=>{const t=$(a.getAttribute('href'));if(t)io2.observe(t)});
+
+/* drawer */
+const dr=$('#dr');
+$('#bg').onclick=()=>dr.classList.add('open');
+$('#dx').onclick=()=>dr.classList.remove('open');
+dr.addEventListener('click',e=>{if(e.target===dr||e.target.closest('aside a'))dr.classList.remove('open')});
+
+/* lang toggle (demo) */
+$$('.lang button').forEach(b=>b.onclick=()=>{$$('.lang button').forEach(x=>x.classList.toggle('on',x===b))});
+
+/* hero slider */
+const sl=$$('#slides .sl'),dots=$('#hd2');let cur=0,tm;
+sl.forEach((_,i)=>{const b=document.createElement('button');b.setAttribute('aria-label','สไลด์ '+(i+1));b.onclick=()=>go(i,1);dots.appendChild(b)});
+const go=(i,user)=>{cur=(i+sl.length)%sl.length;sl.forEach((s,k)=>s.classList.toggle('on',k===cur));$$('button',dots).forEach((d,k)=>d.classList.toggle('on',k===cur));clearTimeout(tm);tm=setTimeout(()=>go(cur+1),6500)};
+$('#hp').onclick=()=>go(cur-1,1);$('#hn').onclick=()=>go(cur+1,1);
+let sx=null;const sw=$('#slides');
+sw.addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});
+sw.addEventListener('touchend',e=>{if(sx===null)return;const d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>45)go(cur+(d<0?1:-1),1);sx=null});
+go(0);
+
+/* video toggle */
+const vd=$('#vd'),vpb=$('#vpb'),vpi=$('#vpi');
+const setIco=()=>{vpi.innerHTML=vd.paused?'<path d="M8 5l11 7-11 7z"/>':'<path d="M9 6v12M15 6v12"/>';vpb.setAttribute('aria-label',vd.paused?'เล่นวิดีโอ':'หยุดวิดีโอ')};
+vpb.onclick=()=>{vd.paused?vd.play():vd.pause()};vd.addEventListener('play',setIco);vd.addEventListener('pause',setIco);
+let userPaused=false;vpb.addEventListener('click',()=>userPaused=vd.paused);
+if(matchMedia('(prefers-reduced-motion:reduce)').matches){vd.removeAttribute('autoplay');vd.pause();userPaused=true}
+new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){if(!userPaused)vd.play().catch(()=>{})}else vd.pause()}),{threshold:.25}).observe(vd);
+setIco();
+
+/* rails */
+$$('[data-rail]').forEach(w=>{
+  const r=$('.rail',w),p=$('.ra.p',w),n=$('.ra.n',w),rd=$('.rd',w);
+  const pages=()=>Math.max(1,Math.ceil((r.scrollWidth-4)/r.clientWidth));
+  const build=()=>{const k=pages();rd.innerHTML='';if(k<2){rd.style.display='none';p.style.display=n.style.display='none';return}
+    rd.style.display='';p.style.display=n.style.display='';
+    for(let i=0;i<k;i++){const b=document.createElement('button');b.setAttribute('aria-label','หน้า '+(i+1));b.onclick=()=>r.scrollTo({left:i*r.clientWidth});rd.appendChild(b)}upd()};
+  const upd=()=>{const max=r.scrollWidth-r.clientWidth;p.disabled=r.scrollLeft<4;n.disabled=r.scrollLeft>max-4;
+    const k=pages(),i=max<=0?0:Math.round(r.scrollLeft/max*(k-1));$$('button',rd).forEach((b,j)=>b.classList.toggle('on',j===i))};
+  p.onclick=()=>r.scrollBy({left:-r.clientWidth});n.onclick=()=>r.scrollBy({left:r.clientWidth});
+  r.addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true});
+  addEventListener('resize',build);build();
+});
+
+/* course finder */
+const C=[
+['3521601','ประสาทกายวิภาคศาสตร์ขั้นสูง','Advanced Neuroanatomy',3,'1','req','MD'],
+['3521602','สรีรวิทยาระบบประสาท','Neurophysiology',3,'1','req','MD'],
+['3521603','ประสาทชีววิทยาระดับเซลล์และโมเลกุล','Cellular and Molecular Neurobiology',3,'2','req','MD'],
+['3521611','ระเบียบวิธีวิจัยและสถิติทางประสาทวิทยาศาสตร์','Research Methods and Statistics',2,'1','req','M'],
+['3521651','จริยธรรมการวิจัยในมนุษย์และสัตว์ทดลอง','Research Ethics',1,'1','req','MD'],
+['3521690','สัมมนาประสาทวิทยาศาสตร์ 1','Neuroscience Seminar I',1,'1','req','M'],
+['3521691','สัมมนาประสาทวิทยาศาสตร์ 2','Neuroscience Seminar II',1,'2','req','M'],
+['3521721','ประสาทวิทยาศาสตร์การรู้คิด','Cognitive Neuroscience',3,'2','el','MD'],
+['3521722','การสร้างภาพสมองเชิงหน้าที่ด้วย fMRI และ EEG','Functional Brain Imaging: fMRI and EEG',3,'2','el','MD'],
+['3521731','ประสาทเภสัชวิทยา','Neuropharmacology',3,'1','el','MD'],
+['3521732','พยาธิสรีรวิทยาของโรคความเสื่อมของระบบประสาท','Neurodegenerative Disorders',3,'2','el','MD'],
+['3521741','ประสาทวิทยาศาสตร์เชิงคำนวณด้วย Python','Computational Neuroscience with Python',3,'1','el','MD'],
+['3521742','เทคนิคไฟฟ้าสรีรวิทยา (Patch Clamp)','Electrophysiology Techniques',2,'3','el','MD'],
+['3521743','การทดสอบพฤติกรรมในสัตว์ทดลอง','Behavioral Testing in Animal Models',2,'3','el','MD'],
+['3521811','ประเด็นก้าวหน้าทางประสาทวิทยาศาสตร์','Advanced Topics in Neuroscience',3,'1','req','D'],
+['3521812','การเขียนข้อเสนอโครงการวิจัยและขอทุน','Grant and Proposal Writing',2,'2','req','D'],
+['3521891','สัมมนาระดับดุษฎีบัณฑิต','Doctoral Seminar',1,'2','req','D'],
+['3521799','วิทยานิพนธ์ระดับมหาบัณฑิต','Master Thesis',12,'1','req','M'],
+['3521899','วิทยานิพนธ์ระดับดุษฎีบัณฑิต','Doctoral Dissertation',36,'1','req','D']];
+const SM={1:'ภาคต้น',2:'ภาคปลาย',3:'ฤดูร้อน'},LV={M:'ป.โท',D:'ป.เอก',MD:'ป.โท / ป.เอก'};
+const tb=$('#ctb');
+const render=()=>{const q=$('#fq').value.trim().toLowerCase(),lv=$('#flv').value,ty=$('#fty').value,sm=$('#fsm').value,so=$('#fso').value;
+  let L=C.filter(c=>(!q||(c[0]+c[1]+c[2]).toLowerCase().includes(q))&&(!lv||c[6].includes(lv))&&(!ty||c[5]===ty)&&(!sm||(c[4]===sm&&!/99$/.test(c[0]))));
+  L.sort((a,b)=>so==='cr'?b[3]-a[3]:so==='name'?a[1].localeCompare(b[1],'th'):a[0].localeCompare(b[0]));
+  tb.innerHTML=L.map(c=>`<tr><td class="cd">${c[0]}</td><td class="nm"><b>${c[1]}</b><small>${c[2]} · ${LV[c[6]]}</small></td><td class="cr">${c[3]}</td><td class="sm">${/99$/.test(c[0])?'ทุกภาค':SM[c[4]]}</td><td class="ty"><span class="tg ${c[5]}">${c[5]==='req'?'บังคับ':'เลือก'}</span></td></tr>`).join('');
+  $('#fcount').textContent=L.length;$('#nores').style.display=L.length?'none':'block'};
+['fq','flv','fty','fsm','fso'].forEach(id=>$('#'+id).addEventListener('input',render));render();
+$('#resetF').onclick=e=>{e.preventDefault();['fq','flv','fty','fsm'].forEach(id=>$('#'+id).value='');$('#fso').value='code';render()};
+$$('[data-search]').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();$('#fq').value=$('input',f).value;render();dr.classList.remove('open');$('#courses').scrollIntoView({behavior:'smooth'})}));
+
+/* modal */
+const M=$('#mdl'),MB=$('#mbody');
+const open=h=>{MB.innerHTML=h;M.classList.add('open');document.body.style.overflow='hidden';$('#mx').focus()};
+const close=()=>{M.classList.remove('open');document.body.style.overflow=''};
+$('#mx').onclick=close;M.addEventListener('click',e=>{if(e.target===M)close();if(e.target.closest('[data-close]'))close()});
+addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+
+const P=[
+{t:'ป.โท แผน ก1 (เน้นวิจัย)',img:'p1',d:'สำหรับผู้มีประสบการณ์วิจัยหรือเป็นผู้ช่วยวิจัยมาแล้ว ทำวิทยานิพนธ์ตั้งแต่ภาคแรก และลงสัมมนาแบบไม่นับหน่วยกิต',s:[['วิทยานิพนธ์','36 หน่วยกิต'],['สัมมนา (ไม่นับหน่วยกิต)','4 ภาค'],['รวม','36 หน่วยกิต']],f:[['ค่าเล่าเรียนต่อภาค','28,500 บาท'],['ค่าใช้จ่ายตลอดหลักสูตร (ประมาณ)','114,000 บาท']],e:['ตีพิมพ์ในวารสาร TCI 1 หรือนานาชาติ 1 เรื่อง','สอบวัดคุณสมบัติภาษาอังกฤษผ่านเกณฑ์']},
+{t:'ป.โท แผน ก2 (รายวิชา + วิทยานิพนธ์)',img:'p2',d:'แผนที่นักศึกษาเลือกมากที่สุด ปีแรกเรียนรายวิชาแกนและวิชาเลือกตามกลุ่มวิจัย ปีที่สองทำวิทยานิพนธ์เต็มเวลา',s:[['วิชาบังคับ','15 หน่วยกิต'],['วิชาเลือก','9 หน่วยกิต'],['วิทยานิพนธ์','12 หน่วยกิต'],['รวม','36 หน่วยกิต']],f:[['ค่าเล่าเรียนต่อภาค','28,500 บาท'],['ค่าใช้จ่ายตลอดหลักสูตร (ประมาณ)','114,000 บาท']],e:['นำเสนอผลงานในการประชุมวิชาการที่มี Proceedings หรือตีพิมพ์ 1 เรื่อง','สอบประมวลความรู้ผ่าน']},
+{t:'ป.เอก แบบ 2.1 (สำหรับผู้จบ ป.โท)',img:'p3',d:'เรียนรายวิชาขั้นสูงหนึ่งปี สอบวัดคุณสมบัติ (QE) ภายในภาคที่ 3 แล้วทำดุษฎีนิพนธ์ร่วมกับเครือข่ายวิจัยต่างประเทศได้',s:[['รายวิชา','12 หน่วยกิต'],['ดุษฎีนิพนธ์','36 หน่วยกิต'],['รวม','48 หน่วยกิต']],f:[['ค่าเล่าเรียนต่อภาค','35,000 บาท'],['ค่าใช้จ่ายตลอดหลักสูตร (ประมาณ)','210,000 บาท']],e:['ตีพิมพ์ระดับนานาชาติ (Scopus Q1–Q2) อย่างน้อย 1 เรื่อง','สอบวัดคุณสมบัติ (QE) ผ่าน']},
+{t:'ป.เอก แบบ 2.2 (ต่อตรงจาก ป.ตรี)',img:'p4',d:'สำหรับผู้จบ ป.ตรี ผลการเรียนดีเด่น เรียนรายวิชาเท่ากับ ป.โท แล้วต่อดุษฎีนิพนธ์โดยไม่ต้องสมัครใหม่ มีทุนเวียงธาราบัณฑิตรองรับ',s:[['รายวิชา','24 หน่วยกิต'],['ดุษฎีนิพนธ์','48 หน่วยกิต'],['รวม','72 หน่วยกิต']],f:[['ค่าเล่าเรียนต่อภาค','35,000 บาท'],['ค่าใช้จ่ายตลอดหลักสูตร (ประมาณ)','350,000 บาท']],e:['ตีพิมพ์ระดับนานาชาติ 2 เรื่อง (Q1–Q2 อย่างน้อย 1 เรื่อง)','สอบวัดคุณสมบัติ (QE) ผ่าน']},
+{t:'ป.เอก แบบ 1.1 (ดุษฎีนิพนธ์อย่างเดียว)',img:'r1',d:'สำหรับผู้จบ ป.โท ที่มีผลงานตีพิมพ์ระดับนานาชาติแล้ว และมีหัวข้อวิจัยชัดเจนกับอาจารย์ที่ปรึกษา',s:[['ดุษฎีนิพนธ์','48 หน่วยกิต'],['รวม','48 หน่วยกิต']],f:[['ค่าเล่าเรียนต่อภาค','35,000 บาท'],['ค่าใช้จ่ายตลอดหลักสูตร (ประมาณ)','210,000 บาท']],e:['ตีพิมพ์ระดับนานาชาติ 2 เรื่อง','สอบวัดคุณสมบัติ (QE) ผ่าน']}];
+const tbl=a=>'<table>'+a.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')+'</table>';
+$$('[data-prog]').forEach(b=>b.onclick=()=>{const p=P[+b.dataset.prog];open(`<div class="mi"><img src="img/${p.img}.jpg" alt=""></div><div class="mc"><h3>${p.t}</h3><p>${p.d}</p><h4>โครงสร้างหลักสูตร</h4>${tbl(p.s)}<h4>ค่าใช้จ่าย</h4>${tbl(p.f)}<h4>เงื่อนไขการสำเร็จการศึกษา</h4><ul>${p.e.map(x=>'<li>'+x+'</li>').join('')}</ul><a href="#apply" class="ob" data-close data-pick="${p.t}">สนใจหลักสูตรนี้</a></div>`)});
+
+const LB=[
+{t:'Cellular & Molecular Neuroscience',img:'r1',pi:'รศ. ดร.ธนกฤต วงศ์สุริยา',x:['กลไกการเกิดความจำระยะยาวในฮิปโปแคมปัส','เซลล์ประสาทจากสเต็มเซลล์ (iPSC) ของผู้ป่วย','การอักเสบในสมองกับภาวะซึมเศร้า'],n:'นักศึกษาปัจจุบัน 14 คน · ผลงานตีพิมพ์ปี 2568: 9 เรื่อง'},
+{t:'Cognitive & Computational Neuroscience',img:'r2',pi:'ผศ. ดร.ณัฐชยา อินทรประเสริฐ',x:['ความใส่ใจและการตัดสินใจในผู้สูงอายุ','แบบจำลองโครงข่ายประสาทกับการเรียนรู้','การวิเคราะห์ EEG ด้วย Machine Learning'],n:'นักศึกษาปัจจุบัน 11 คน · ผลงานตีพิมพ์ปี 2568: 6 เรื่อง'},
+{t:'Neuropharmacology',img:'r3',pi:'ศ. ดร.วรวุฒิ เกียรติไพบูลย์',x:['สารสกัดสมุนไพรไทยกับการปกป้องเซลล์ประสาท','ยากลุ่มใหม่สำหรับอาการปวดเรื้อรัง','ผลของกัญชาทางการแพทย์ต่อพฤติกรรม'],n:'นักศึกษาปัจจุบัน 12 คน · ผลงานตีพิมพ์ปี 2568: 11 เรื่อง'},
+{t:'Clinical Neuroscience',img:'r4',pi:'รศ. พญ.อรอุมา เลิศวิริยะกุล',x:['ตัวบ่งชี้ทางชีวภาพของโรคพาร์กินสัน','ภาพถ่ายสมองในผู้ป่วยภาวะสมองเสื่อม','การฟื้นฟูหลังโรคหลอดเลือดสมอง'],n:'นักศึกษาปัจจุบัน 9 คน · ร่วมกับโรงพยาบาลเวียงธาราเวชการ'}];
+$$('[data-lab]').forEach(el=>{const f=()=>{const l=LB[+el.dataset.lab];open(`<div class="mi"><img src="img/${l.img}.jpg" alt=""></div><div class="mc"><h3>${l.t}</h3><p class="ms">หัวหน้ากลุ่มวิจัย: ${l.pi}</p><h4>หัวข้อวิจัยที่รับนักศึกษา ปี 2570</h4><ul>${l.x.map(x=>'<li>'+x+'</li>').join('')}</ul><p>${l.n}</p><a href="#apply" class="ob" data-close data-msg="สนใจกลุ่มวิจัย ${l.t}">นัดคุยกับอาจารย์</a></div>`)};el.onclick=f;el.onkeydown=e=>{if(e.key==='Enter')f()}});
+
+const NW=[
+{t:'สัมมนา Neuro Talk ครั้งที่ 18 เรื่อง "การนอนกับความจำ"',img:'n1',d:'12 ธันวาคม 2569',b:'หลักสูตรจัดสัมมนา Neuro Talk เป็นประจำทุกเดือน ครั้งนี้ว่าด้วยบทบาทของการนอนหลับช่วงคลื่นช้าต่อการจัดเก็บความจำ พร้อมผลการศึกษาในนักศึกษามหาวิทยาลัยที่นอนน้อยกว่า 6 ชั่วโมงต่อคืน ผู้เข้าร่วมได้รับเกียรติบัตร และนักศึกษาในหลักสูตรนับเป็นชั่วโมงสัมมนาได้'},
+{t:'นักศึกษา ป.เอก คว้ารางวัล Best Poster',img:'n2',d:'28 พฤศจิกายน 2569',b:'นักศึกษา ป.เอก ชั้นปีที่ 3 กลุ่มวิจัยประสาทเภสัชวิทยา ได้รับรางวัล Best Poster Award จากการนำเสนอผลงานเรื่องผลของสารสกัดใบบัวบกต่อเซลล์ประสาทเพาะเลี้ยงที่ได้รับความเครียดออกซิเดชัน ในการประชุมวิชาการประสาทวิทยาศาสตร์ระดับภูมิภาค'},
+{t:'ความร่วมมือกับ Mekong Brain Institute',img:'n3',d:'15 พฤศจิกายน 2569',b:'หลักสูตรลงนามบันทึกความเข้าใจกับ Mekong Brain Institute ระยะเวลา 5 ปี ครอบคลุมการแลกเปลี่ยนนักศึกษา ป.เอก ไปทำวิจัยระยะสั้น 3 เดือน ปีละ 4 คน การใช้เครื่องมือร่วมกัน และการจัดประชุมวิชาการร่วมทุก 2 ปี'}];
+$$('[data-news]').forEach(b=>b.onclick=()=>{const n=NW[+b.dataset.news];open(`<div class="mi"><img src="img/${n.img}.jpg" alt=""></div><div class="mc"><p class="ms">${n.d}</p><h3>${n.t}</h3><p>${n.b}</p><button class="ob l" data-close style="margin-top:18px">ปิด</button></div>`)});
+
+$$('[data-dl]').forEach(b=>b.onclick=()=>open(`<div class="mc"><h3>ประกาศรับสมัคร (ตัวอย่าง)</h3><p>ในเว็บจริงปุ่มนี้จะเปิดไฟล์ PDF ประกาศรับสมัครฉบับเต็ม ซึ่งเจ้าหน้าที่อัปโหลดเองได้จากระบบหลังบ้าน</p><button class="ob" data-close style="margin-top:18px">เข้าใจแล้ว</button></div>`));
+$$('[data-notify]').forEach(b=>b.onclick=()=>{b.textContent='จะแจ้งเตือนทาง LINE แล้ว (ตัวอย่าง)';b.disabled=true});
+$('[data-all-fac]').onclick=e=>{e.preventDefault();open(`<div class="mc"><h3>คณาจารย์ทั้งหมด 27 ท่าน (ตัวอย่าง)</h3><p>ในเว็บจริงจะเป็นหน้ารายชื่ออาจารย์แยกตามกลุ่มวิจัย พร้อมลิงก์ผลงานตีพิมพ์ หลักสูตรเพิ่ม/แก้ไขรายชื่อเองได้จากระบบหลังบ้าน</p><button class="ob" data-close style="margin-top:18px">ปิด</button></div>`)};
+
+/* form */
+const fm=$('.fm'),af=$('#af');
+const setKind=v=>{fm.classList.toggle('info',v==='info');$$('input[name=kind]',af).forEach(r=>r.checked=r.value===v)};
+$$('input[name=kind]',af).forEach(r=>r.onchange=()=>setKind(r.value));
+document.addEventListener('click',e=>{
+  const a=e.target.closest('[data-plan],[data-round],[data-pick],[data-msg]');if(!a)return;
+  if(a.dataset.plan)setKind(a.dataset.plan);
+  if(a.dataset.round){setKind('apply');af.round.value=a.dataset.round;$('#apply').scrollIntoView({behavior:'smooth'})}
+  if(a.dataset.pick){const o=[...af.prog.options].find(o=>o.text===a.dataset.pick);if(o)af.prog.value=o.text}
+  if(a.dataset.msg){af.msg.value=a.dataset.msg}
+  if(fm.classList.contains('sent'))fm.classList.remove('sent');
+});
+const fld=n=>af[n].closest('.fl');
+af.addEventListener('submit',e=>{e.preventDefault();
+  const v=n=>af[n].value.trim();let bad=[];
+  const chk=(n,ok)=>{fld(n).classList.toggle('err',!ok);if(!ok)bad.push(af[n])};
+  chk('name',v('name').length>1);chk('tel',/^0\d{8,9}$/.test(v('tel').replace(/[\s-]/g,'')));chk('email',/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('email')));chk('prog',!!v('prog'));
+  const c=$('#cchk');c.classList.toggle('err',!af.ok.checked);if(!af.ok.checked)bad.push(af.ok);
+  if(bad.length){bad[0].focus();return}
+  const apply=af.kind.value==='apply';
+  const L=[apply?'[ใบสมัครเบื้องต้น · ใหม่]':'[ขอรับข้อมูลหลักสูตร]','ชื่อ: '+v('name'),'โทร: '+v('tel'),'อีเมล: '+v('email'),'หลักสูตร: '+v('prog')];
+  if(apply){L.push('รอบ: '+v('round'));if(v('deg'))L.push('วุฒิ: '+v('deg')+(v('gpa')?' (GPAX '+v('gpa')+')':''))}
+  if(v('msg'))L.push('ข้อความ: '+v('msg'));
+  L.push('— ตอบกลับภายใน 1 วันทำการ');
+  $('#lmsg').textContent=L.join('\n');
+  const d=new Date();$('#ltm').textContent=d.toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'});
+  fm.classList.add('sent');fm.scrollIntoView({behavior:'smooth',block:'start'});
+});
+$$('input,select',af).forEach(i=>i.addEventListener('input',()=>{const f=i.closest('.fl');if(f)f.classList.remove('err');if(i.name==='ok')$('#cchk').classList.remove('err')}));
+$('#again').onclick=()=>{af.reset();setKind('apply');fm.classList.remove('sent')};
+
+/* reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');$$('.bar i',e.target).forEach(b=>b.style.width=b.dataset.w+'%');io.unobserve(e.target)}}),{threshold:.12});
+$$('.up').forEach(el=>io.observe(el));
+})();
+</script>
+</body>
+</html>

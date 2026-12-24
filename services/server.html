@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ติดตั้ง n8n บนเซิร์ฟเวอร์ของคุณเอง ลดค่าโปรแกรมรายเดือน | System Builder Lab</title>
+<meta name="description" content="ติดตั้งเซิร์ฟเวอร์ของคุณเองสำหรับ SME: n8n ระบบอัตโนมัติไม่จำกัดจำนวนครั้ง ฐานข้อมูล และเว็บ บนเครื่องในชื่อคุณ จ่ายค่าเครื่องเดือนละไม่กี่ร้อยบาท ติดตั้งเริ่มต้น 1,500 บาท">
+<link rel="canonical" href="https://systemsbuilderlab.com/services/server">
+
+<link rel="alternate" hreflang="th" href="https://systemsbuilderlab.com/services/server">
+<link rel="alternate" hreflang="en" href="https://systemsbuilderlab.com/en/services/server">
+<link rel="alternate" hreflang="x-default" href="https://systemsbuilderlab.com/services/server">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="System Builder Lab">
+<meta property="og:locale" content="th_TH">
+<meta property="og:title" content="ระบบของคุณ บนเครื่องของคุณ — เซิร์ฟเวอร์">
+<meta property="og:description" content="ติดตั้งเซิร์ฟเวอร์ของคุณเองสำหรับ SME: n8n ระบบอัตโนมัติไม่จำกัดจำนวนครั้ง ฐานข้อมูล และเว็บ บนเครื่องในชื่อคุณ จ่ายค่าเครื่องเดือนละไม่กี่ร้อยบาท ติดตั้งเริ่มต้น 1,500 บาท">
+<meta property="og:url" content="https://systemsbuilderlab.com/services/server">
+<meta name="theme-color" content="#fafafc">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="preload" href="../assets/fonts/noto-sans-thai-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css?v=45cf0f13">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Service","name":"เซิร์ฟเวอร์ของคุณเอง","serviceType":"Self-hosted server setup (n8n, database)","provider":{"@id":"https://systemsbuilderlab.com/#org"},"areaServed":"TH","description":"ติดตั้งเซิร์ฟเวอร์ของคุณเองสำหรับ SME: n8n ระบบอัตโนมัติไม่จำกัดจำนวนครั้ง ฐานข้อมูล และเว็บ บนเครื่องในชื่อคุณ จ่ายค่าเครื่องเดือนละไม่กี่ร้อยบาท ติดตั้งเริ่มต้น 1,500 บาท","offers":[{"@type":"Offer","name":"ติดตั้ง n8n","priceCurrency":"THB","priceSpecification":{"@type":"PriceSpecification","minPrice":"1500","priceCurrency":"THB"}},{"@type":"Offer","name":"ย้ายระบบ","priceCurrency":"THB","priceSpecification":{"@type":"PriceSpecification","minPrice":"9900","priceCurrency":"THB"}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"หน้าแรก","item":"https://systemsbuilderlab.com/"},{"@type":"ListItem","position":2,"name":"เซิร์ฟเวอร์ของคุณเอง","item":"https://systemsbuilderlab.com/services/server"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"ต้องมีคนดูแลเซิร์ฟเวอร์ไหม","acceptedAnswer":{"@type":"Answer","text":"ระบบอัปเดตและสำรองข้อมูลเองได้ ถ้าไม่อยากดูแลเอง มีแผนดูแลรายเดือน เริ่มต้น 2,990 บาท"}},{"@type":"Question","name":"เครื่องอยู่ที่ไหน","acceptedAnswer":{"@type":"Answer","text":"เช่าจากผู้ให้บริการคลาวด์ในชื่อของคุณ เลือกศูนย์ข้อมูลในเอเชียได้"}},{"@type":"Question","name":"ถ้าเครื่องเสีย ข้อมูลหายไหม","acceptedAnswer":{"@type":"Answer","text":"เราตั้งสำรองข้อมูลอัตโนมัติทุกวัน กู้คืนได้"}},{"@type":"Question","name":"อยากเรียนทำเอง ได้ไหม","acceptedAnswer":{"@type":"Answer","text":"ได้ คู่มือ EP3 สอนทำเซิร์ฟเวอร์ของตัวเองด้วย Claude Code ทีละขั้น ดูที่ คู่มือ"}}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">ข้ามไปเนื้อหา</a>
+<div class="preview-bar" role="note"><b>Preview v6</b> · ข้อความพื้นเหลือง <span class="tbc">แบบนี้</span> ต้องยืนยันก่อนขึ้นเว็บจริง</div>
+<header class="gnav">
+  <nav class="gnav-in" aria-label="เมนูหลัก">
+    <ul class="gnav-list">
+      <li class="logo"><a class="gnav-link gnav-logo" href="../index.html" aria-label="System Builder Lab"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M23 9.5H13.3a3.25 3.25 0 0 0 0 6.5h5.4a3.25 3.25 0 0 1 0 6.5H9" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/></svg><span class="wm" aria-hidden="true">System Builder Lab</span></a></li>
+      <li class="d"><a class="gnav-link" href="../services/consulting.html">ที่ปรึกษา</a></li><li class="d"><a class="gnav-link" href="../workshop.html" data-fly="fly-learn" aria-expanded="false" aria-controls="fly-learn">เวิร์กช็อป Claude</a></li><li class="d"><a class="gnav-link" href="../services/database.html" data-fly="fly-services" aria-expanded="false" aria-controls="fly-services">ระบบหลังบ้าน</a></li><li class="d"><a class="gnav-link" href="../services/automation.html" data-fly="fly-services" aria-expanded="false" aria-controls="fly-services">ระบบอัตโนมัติ</a></li><li class="d"><a class="gnav-link" href="../services/website.html" data-fly="fly-services" aria-expanded="false" aria-controls="fly-services">เว็บไซต์</a></li><li class="d"><a class="gnav-link" href="../services/server.html" data-fly="fly-services" aria-expanded="false" aria-controls="fly-services">เซิร์ฟเวอร์</a></li><li class="d"><a class="gnav-link" href="../blog/index.html" data-fly="fly-learn" aria-expanded="false" aria-controls="fly-learn">บล็อก</a></li><li class="d"><a class="gnav-link" href="../about.html">เกี่ยวกับเรา</a></li><li class="d"><a class="gnav-link" href="../contact.html">ติดต่อ</a></li>
+      <li class="d"><a class="gnav-link gnav-lang" href="../en/services/server.html" hreflang="en" lang="en" aria-label="English version"><b>TH</b>&nbsp;/&nbsp;EN</a></li>
+      <li><a class="gnav-link gnav-icon" href="../contact.html" aria-label="คุยทาง LINE"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.2c3.5 0 6.3 2.2 6.3 5s-2.8 5-6.3 5c-.6 0-1.2-.1-1.8-.2L3 13.6l.8-2.6C2.5 10 1.7 8.7 1.7 7.2c0-2.8 2.8-5 6.3-5z" stroke-linejoin="round"/></svg></a></li>
+      <li><button class="gnav-link gnav-burger" aria-label="เปิดเมนู" aria-expanded="false" aria-controls="mnav"><span></span></button></li>
+    </ul>
+  </nav>
+  <div class="flyout" id="fly-services"><div class="flyout-in"><div class="group big"><h3>บริการทั้งหมด</h3><a href="../services/consulting.html">ที่ปรึกษาระบบและ AI</a><a href="../services/database.html">ระบบหลังบ้าน (ฐานข้อมูล)</a><a href="../services/automation.html">ระบบอัตโนมัติและ AI</a><a href="../services/website.html">เว็บไซต์</a><a href="../services/server.html">เซิร์ฟเวอร์ของคุณเอง</a></div><div class="group small"><h3>เลือกบริการ</h3><a href="../services/index.html">บริการทั้งหมด</a><a href="../services/index.html#compare">เปรียบเทียบแพ็กเกจ</a><a href="../about.html#how">วิธีทำงานกับเรา</a><a href="../services/index.html#faq">คำถามที่พบบ่อย</a></div><div class="group small"><h3>ธุรกิจที่เราช่วย</h3><a href="../services/index.html#shop">ร้านค้าออนไลน์</a><a href="../services/index.html#clinic">คลินิกและบริการ</a><a href="../services/index.html#food">ร้านอาหารและคาเฟ่</a><a href="../services/index.html#b2b">ขายส่งและ B2B</a></div></div></div>
+  <div class="flyout" id="fly-learn"><div class="flyout-in"><div class="group big"><h3>เรียนรู้</h3><a href="../workshop.html">เวิร์กช็อป Claude</a><a href="../guides.html">คู่มือฟรี</a><a href="../blog/index.html">บล็อก</a></div><div class="group small"><h3>คู่มือ</h3><a href="../guides/ep1.html">EP1 รู้จัก Claude</a><a href="../guides/ep2.html">EP2 สร้างระบบอัตโนมัติ</a><a href="../guides.html#ep3">EP3 เซิร์ฟเวอร์ของคุณเอง</a></div><div class="group small"><h3>ชุมชน</h3><a href="https://www.facebook.com/systemsbuilderlab">Facebook</a><a href="https://www.tiktok.com/@systemsbuilderlab">TikTok</a></div></div></div>
+</header>
+<div class="curtain" aria-hidden="true"></div>
+<nav class="mnav" id="mnav" aria-label="เมนูมือถือ">
+  <a href="../services/consulting.html">ที่ปรึกษา</a><a href="../workshop.html">เวิร์กช็อป Claude</a><a href="../services/database.html">ระบบหลังบ้าน</a><a href="../services/automation.html">ระบบอัตโนมัติ</a><a href="../services/website.html">เว็บไซต์</a><a href="../services/server.html">เซิร์ฟเวอร์</a><a href="../blog/index.html">บล็อก</a><a href="../about.html">เกี่ยวกับเรา</a><a href="../contact.html">ติดต่อ</a>
+  <h3>คุยทาง LINE</h3><div class="sub"><a href="https://line.me/R/ti/p/@systemsbuilderlab">LINE @systemsbuilderlab</a><a href="../en/services/server.html" lang="en">English</a></div>
+</nav>
+<nav class="lnav" aria-label="เซิร์ฟเวอร์">
+  <div class="lnav-in">
+    <span class="lnav-title">เซิร์ฟเวอร์</span>
+    <div class="lnav-links">
+      <a href="#overview" aria-current="true">ภาพรวม</a><a href="#cost">ประหยัดยังไง</a><a href="#stack">มีอะไรบ้าง</a><a href="#pricing">ราคา</a>
+      <a class="btn" href="../contact.html?service=server">สอบถาม</a>
+    </div>
+  </div>
+</nav>
+
+<main id="main" class="cx kx kx-sv" style="--ac:#0071e3;--ac2:#0071e3;--acs:#f5f5f7">
+  <p class="cx-strip">บอกค่าโปรแกรมที่จ่ายตอนนี้ เราคำนวณให้ฟรีว่าย้ายมาคุ้มไหม <a href="../contact.html">ติดต่อเรา</a></p>
+
+  <section class="cx-hero" id="overview" aria-labelledby="hero-h">
+    <p class="cx-eyebrow kx-c reveal">เซิร์ฟเวอร์ของคุณเอง</p>
+    <h1 class="cx-h1 reveal" id="hero-h">ระบบของคุณ<br><span class="kx-grad">บนเครื่องของคุณ</span></h1>
+    <div class="ctas reveal"><a class="btn" href="../contact.html?service=server">สอบถาม</a><a class="link" href="#pricing">ดูราคา</a></div>
+    <p class="cx-from reveal">ระบบอัตโนมัติ ฐานข้อมูล และเว็บ อยู่บนเซิร์ฟเวอร์ในชื่อคุณ ไม่มีค่าต่อผู้ใช้ ไม่จำกัดจำนวนครั้ง<br><span class="cx-from2">ติดตั้งเริ่มต้น 1,500 บาท · ค่าเครื่อง <span class="tbc">ประมาณ 200–600 บาท/เดือน</span></span></p>
+    <div class="kx-hart reveal"><div class="kx-glow"></div><div class="media kx-svh"><div class="window round" style="max-width:560px;padding:22px" role="img" aria-label="ตัวอย่างหน้าสถานะเซิร์ฟเวอร์: ระบบทั้งหมดทำงานปกติ">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px" aria-hidden="true"><b style="font-size:17px">เซิร์ฟเวอร์ · ร้านบ้านขนม</b><small style="color:#248a3d;font-size:13px">● ทุกระบบปกติ</small></div>
+        <div class="status" style="width:100%" aria-hidden="true">
+          <div class="node"><b>n8n ระบบอัตโนมัติ</b><small class="ok">● ทำงาน · 1,284 ครั้งวันนี้</small></div>
+          <div class="node"><b>ฐานข้อมูล PostgreSQL</b><small class="ok">● ทำงาน</small></div>
+          <div class="node"><b>เว็บไซต์</b><small class="ok">● ทำงาน</small></div>
+          <div class="node"><b>สำรองข้อมูล</b><small>ล่าสุด 02:00 น.</small></div>
+        </div>
+      </div></div></div>
+  </section>
+
+  <section class="kx-state" aria-label="ยิ่งธุรกิจโตค่าโปรแกรมรายหัวยิ่งแพงขึ้นทุกเดือน"><p class="reveal">ยิ่งธุรกิจโต<br><span>ค่าโปรแกรมรายหัวยิ่งแพงขึ้นทุกเดือน</span></p></section>
+
+  <section class="cx-sec bg-mist" id="cost" aria-labelledby="cost-h"><div class="wrap"><p class="cx-eyebrow kx-c reveal">ประหยัดยังไง</p><h2 class="cx-big reveal" id="cost-h">จ่ายค่าเครื่อง<br>ไม่ใช่ค่าต่อคน</h2><p class="cx-lede reveal">โปรแกรมสำเร็จรูปคิดเงินตามจำนวนผู้ใช้หรือจำนวนครั้ง เครื่องของคุณเองจ่ายเท่าเดิม ไม่ว่าทีมจะโตแค่ไหน</p><div class="sc-grid"><div class="sc-card reveal"><h3>ทีม 3 คน</h3><div class="sc-cols"><div class="sc-col"><div class="sc-bar"><i style="height:10%"></i></div><b>~2,100</b><span>โปรแกรมคิดรายหัว</span></div><div class="sc-col us"><div class="sc-bar"><i style="height:3%"></i></div><b>~400</b><span>เครื่องของคุณ</span></div></div><p class="sc-unit">บาท/เดือน</p><p class="sc-save">ประหยัดประมาณ <b>20,400</b> บาท/ปี</p></div><div class="sc-card reveal"><h3>ทีม 10 คน</h3><div class="sc-cols"><div class="sc-col"><div class="sc-bar"><i style="height:33%"></i></div><b>~7,000</b><span>โปรแกรมคิดรายหัว</span></div><div class="sc-col us"><div class="sc-bar"><i style="height:3%"></i></div><b>~400</b><span>เครื่องของคุณ</span></div></div><p class="sc-unit">บาท/เดือน</p><p class="sc-save">ประหยัดประมาณ <b>79,200</b> บาท/ปี</p></div><div class="sc-card reveal"><h3>ทีม 30 คน</h3><div class="sc-cols"><div class="sc-col"><div class="sc-bar"><i style="height:100%"></i></div><b>~21,000</b><span>โปรแกรมคิดรายหัว</span></div><div class="sc-col us"><div class="sc-bar"><i style="height:3%"></i></div><b>~400</b><span>เครื่องของคุณ</span></div></div><p class="sc-unit">บาท/เดือน</p><p class="sc-save">ประหยัดประมาณ <b>247,200</b> บาท/ปี</p></div></div><div class="kx-stats"><div class="kx-stat reveal"><b>ไม่จำกัด</b><p>จำนวนครั้งที่ระบบอัตโนมัติทำงาน</p></div><div class="kx-stat reveal"><b>0 <small>บาท</small></b><p>ค่าผู้ใช้เพิ่ม ทั้งทีมใช้ได้</p></div><div class="kx-stat reveal"><b>~400</b><p>บาท/เดือน ค่าเครื่องโดยประมาณ</p></div></div></div></section>
+
+  <section class="cx-sec" id="stack" aria-labelledby="stack-h"><div class="wrap"><p class="cx-eyebrow kx-c reveal">มีอะไรบนเครื่อง</p><h2 class="cx-big reveal" id="stack-h">ครบในเครื่องเดียว</h2><p class="cx-lede reveal">ทุกโปรแกรมเป็นโอเพนซอร์ส ไม่มีค่าลิขสิทธิ์รายเดือน</p><div class="st-wrap"><figure class="st-ph reveal"><img src="../assets/sv/server.jpg" alt="ห้องเซิร์ฟเวอร์" loading="lazy"><div class="st-panel"><p class="st-pt">เซิร์ฟเวอร์ของคุณ · ตัวอย่าง</p><ul><li><span class="dot"></span>n8n<em>1,284 ครั้งวันนี้</em></li><li><span class="dot"></span>PostgreSQL<em>42 ตาราง</em></li><li><span class="dot"></span>เว็บไซต์<em>99.9%</em></li><li><span class="dot"></span>สำรองข้อมูล<em>02:00 สำเร็จ</em></li></ul></div></figure><ul class="st-list"><li class="reveal"><img src="../assets/logos/brand/n8n.svg" alt="" width="36" height="36"><div><h3>n8n</h3><p>ระบบอัตโนมัติแบบเดียวกับ Make และ Zapier ทำงานได้ไม่จำกัดครั้ง</p></div></li><li class="reveal"><img src="../assets/logos/brand/postgresql.svg" alt="" width="36" height="36"><div><h3>PostgreSQL</h3><p>ฐานข้อมูลลูกค้าและออเดอร์ ไม่มีค่าต่อผู้ใช้</p></div></li><li class="reveal"><img src="../assets/logos/brand/coolify.svg" alt="" width="36" height="36"><div><h3>Coolify</h3><p>หน้าจัดการ ติดตั้งและอัปเดตโปรแกรมในคลิกเดียว</p></div></li><li class="reveal"><img src="../assets/logos/brand/cloudflare.svg" alt="" width="36" height="36"><div><h3>Cloudflare</h3><p>โดเมน HTTPS และป้องกันการโจมตี</p></div></li><li class="reveal"><span class="st-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></span><div><h3>สำรองข้อมูลทุกคืน</h3><p>สำรองอัตโนมัติทุกวัน กู้คืนได้</p></div></li></ul></div><div class="st-own reveal"><h3>ทุกอย่างอยู่ในชื่อคุณ</h3><p>เครื่อง โดเมน และข้อมูล จดในชื่อคุณ เลิกจ้างเราเมื่อไหร่ ระบบก็ยังเป็นของคุณ</p></div></div></section>
+
+  <section class="cx-sec bg-mist" id="steps" aria-labelledby="steps-h"><div class="wrap"><p class="cx-eyebrow kx-c reveal">ขั้นตอน</p><h2 class="cx-big reveal" id="steps-h">ย้ายมาได้<br>โดยไม่ต้องหยุดงาน</h2></div><div data-hs><div class="kx-hs reveal" aria-label="ย้ายมาได้<br>โดยไม่ต้องหยุดงาน"><article class="kx-step"><span class="kx-when">1</span><h3>คุยและคำนวณ</h3><p>ดูค่าโปรแกรมที่จ่ายอยู่ แล้วคำนวณว่าย้ายมาคุ้มไหม</p></article><article class="kx-step"><span class="kx-when">2</span><h3>เช่าเครื่องในชื่อคุณ</h3><p>เราช่วยเลือกขนาดและศูนย์ข้อมูลในเอเชีย</p></article><article class="kx-step"><span class="kx-when">3</span><h3>ติดตั้งและย้ายระบบ</h3><p>ติดตั้ง n8n ฐานข้อมูล แล้วย้ายระบบเดิมทีละตัว</p></article><article class="kx-step"><span class="kx-when">4</span><h3>ทดสอบคู่กัน</h3><p>ระบบเก่ายังทำงานระหว่างทดสอบ ปิดเมื่อมั่นใจ</p></article><article class="kx-step"><span class="kx-when">5</span><h3>สอนดูแล</h3><p>คู่มือ สอนดูแลเบื้องต้น และสำรองข้อมูลทุกวัน</p></article></div><div class="cx-arrows"><button type="button" aria-label="ก่อนหน้า">‹</button><button type="button" aria-label="ถัดไป">›</button></div></div></section>
+
+  <section class="cx-sec" id="read" aria-labelledby="read-h"><div class="wrap"><p class="cx-eyebrow kx-c reveal">อ่านก่อนตัดสินใจ</p><h2 class="cx-big reveal" id="read-h">เครื่องของตัวเอง<br>เหมาะกับใคร</h2><div class="kx-split reveal"><div class="kx-sart" style="background-image:url('../assets/blog/photos/own-server.jpg')"></div><div><p class="kx-k">บทความ</p><h3 id="read-h2">มีเซิร์ฟเวอร์ของตัวเอง คุ้มไหม</h3><p>ธุรกิจแบบไหนควรย้าย แบบไหนยังไม่ต้อง และค่าใช้จ่ายจริงต่อเดือน</p><p style="margin-top:18px"><a class="link" href="../blog/own-server.html">อ่านบทความ</a></p></div></div><div class="kx-split rev reveal"><div class="kx-sart" style="background-image:url('../assets/blog/photos/make-vs-n8n.jpg')"></div><div><p class="kx-k">บทความ</p><h3>Make กับ n8n เลือกอะไรดี</h3><p>เทียบตรง ๆ ทั้งความง่าย ราคา และงานที่เหมาะกับแต่ละตัว</p><p style="margin-top:18px"><a class="link" href="../blog/make-vs-n8n.html">อ่านบทความ</a></p></div></div></div></section>
+
+  <section class="cx-sec bg-mist" id="pricing" aria-labelledby="pricing-h">
+    <div class="wrap">
+      <div class="cx-head2"><h2 class="cx-h2 reveal" id="pricing-h">เลือกแบบที่ใช่</h2><p class="cx-sub reveal">ค่าเครื่องจ่ายกับผู้ให้บริการโดยตรงในชื่อคุณ เราไม่บวกเพิ่ม</p></div>
+      <div class="cx-tiers reveal"><div class="cx-tier" data-tier="0">
+          <h3>คุยฟรี</h3>
+          <p class="cx-for">อยากรู้ว่าย้ายมาคุ้มไหม</p>
+          <p class="cx-price">0 บาท<small>30 นาที</small></p>
+          <a class="btn secondary" href="../contact.html?service=server">สอบถาม</a>
+          <p class="cx-plus-k">ได้อะไร</p>
+          <ul><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span>ดูค่าโปรแกรมที่จ่ายอยู่</span></li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span>คำนวณค่าใช้จ่ายหลังย้าย</span></li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span>แนะนำขนาดเครื่อง</span></li></ul>
+        </div><div class="cx-tier" data-tier="1">
+          <h3>ติดตั้ง n8n</h3>
+          <p class="cx-for">อยากใช้ n8n บนเครื่องตัวเอง</p>
+          <p class="cx-price">1,500 บาท<small>เริ่มต้น · 1 วัน</small></p>
+          <a class="btn secondary" href="../contact.html?service=server">สอบถาม</a>
+          <p class="cx-plus-k">ได้อะไร</p>
+          <ul><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span>เช่าเครื่องในชื่อคุณ ช่วยเลือกขนาด</span></li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span>ติดตั้ง n8n + HTTPS</span></li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span>สอนดูแลเบื้องต้น + คู่มือ</span></li></ul>
+        </div><div class="cx-tier rec" data-tier="2">
+          <p class="cx-badge">แนะนำ</p><h3>ย้ายระบบ</h3>
+          <p class="cx-for">ใช้ Make หรือ Zapier อยู่ ค่าใช้จ่ายสูงขึ้นทุกเดือน</p>
+          <p class="cx-price">9,900 บาท<small>เริ่มต้น · 7–14 วัน</small></p>
+          <a class="btn" href="../contact.html?service=server">สอบถาม</a>
+          <p class="cx-plus-k">ทุกอย่างในติดตั้ง n8n และ</p>
+          <ul><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span>ย้ายระบบอัตโนมัติเดิม สูงสุด <span class="tbc">10 ระบบ</span></span></li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span>ฐานข้อมูล + สำรองข้อมูลรายวัน</span></li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span>ดูแลฟรี 30 วัน</span></li></ul>
+        </div><div class="cx-tier" data-tier="3">
+          <h3>Premium</h3>
+          <p class="cx-for">ทีมใหญ่ หลายสาขา อยากได้ระบบของตัวเองทั้งหมด</p>
+          <p class="cx-price">59,000 บาท<small>เริ่มต้น · 6–8 สัปดาห์</small></p>
+          <a class="btn secondary" href="../contact.html?service=server">สอบถาม</a>
+          <p class="cx-plus-k">ทุกอย่างในย้ายระบบ และ</p>
+          <ul><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span>เว็บ + ฐานข้อมูล + n8n บนเครื่องของคุณ</span></li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span>AI ตอบแชท LINE OA และสรุปยอด</span></li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span>แดชบอร์ดทีม แยกสิทธิ์ ตาม PDPA</span></li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span>สอน 2 ครั้ง</span></li></ul>
+        </div></div><div class="cx-cmp reveal" aria-label="เทียบแต่ละแบบ"><div class="cx-cr cx-chd"><p class="cx-ck"></p><p>คุยฟรี</p><p>ติดตั้ง n8n</p><p>ย้ายระบบ</p><p>Premium</p></div><div class="cx-cr"><p class="cx-ck">n8n บนเครื่องของคุณ</p><p>—</p><p>✓</p><p>✓</p><p>✓</p></div><div class="cx-cr"><p class="cx-ck">ย้ายระบบเดิม</p><p>—</p><p>—</p><p>สูงสุด <span class="tbc">10</span></p><p>ทั้งหมด</p></div><div class="cx-cr"><p class="cx-ck">ฐานข้อมูล + สำรองรายวัน</p><p>—</p><p>—</p><p>✓</p><p>✓</p></div><div class="cx-cr"><p class="cx-ck">เว็บ + AI + แดชบอร์ด</p><p>—</p><p>—</p><p>—</p><p>✓</p></div><div class="cx-cr"><p class="cx-ck">ระยะเวลา</p><p>30 นาที</p><p>1 วัน</p><p>7–14 วัน</p><p>6–8 สัปดาห์</p></div><div class="cx-cr"><p class="cx-ck">ดูแลฟรี</p><p>—</p><p>—</p><p>30 วัน</p><p>30 วัน</p></div></div><div class="kx-extra reveal"><div><small>หลังส่งงาน</small><h3>แผนดูแลรายเดือน</h3><p>อัปเดต ตรวจระบบ และแก้เมื่อเสีย ไม่ผูกมัด</p><p class="pr">เริ่มต้น <span class="tbc">2,990</span> บาท/เดือน</p></div><div><small>ค่าเครื่อง</small><h3>จ่ายตรงกับผู้ให้บริการ</h3><p>เช่าในชื่อคุณ ขนาดตามงาน เลือกศูนย์ข้อมูลในเอเชียได้</p><p class="pr"><span class="tbc">ประมาณ 200–600 บาท/เดือน</span></p></div></div>
+    </div>
+  </section>
+
+  <section class="cx-sec" id="faq" aria-labelledby="faq-h">
+    <div class="wrap">
+      <h2 class="cx-h2 reveal" id="faq-h" style="text-align:center">คำถามที่พบบ่อย</h2>
+      <div class="faq"><details><summary>ต้องมีคนดูแลเซิร์ฟเวอร์ไหม</summary><div class="ans">ระบบอัปเดตและสำรองข้อมูลเองได้ ถ้าไม่อยากดูแลเอง มีแผนดูแลรายเดือน <span class="tbc">เริ่มต้น 2,990 บาท</span></div></details><details><summary>เครื่องอยู่ที่ไหน</summary><div class="ans">เช่าจากผู้ให้บริการคลาวด์ในชื่อของคุณ <span class="tbc">เลือกศูนย์ข้อมูลในเอเชียได้</span></div></details><details><summary>ถ้าเครื่องเสีย ข้อมูลหายไหม</summary><div class="ans">เราตั้งสำรองข้อมูลอัตโนมัติทุกวัน กู้คืนได้</div></details><details><summary>อยากเรียนทำเอง ได้ไหม</summary><div class="ans">ได้ คู่มือ EP3 สอนทำเซิร์ฟเวอร์ของตัวเองด้วย Claude Code ทีละขั้น ดูที่ <a class="link" href="../guides.html">คู่มือ</a></div></details></div>
+    </div>
+  </section>
+
+  <section class="closing bg-mist" aria-labelledby="close-h">
+    <h2 class="headline-tile reveal" id="close-h">ตอนนี้จ่าย<br>ค่าโปรแกรมเท่าไหร่</h2>
+    <p class="subhead-promo muted reveal" style="margin-top:12px">บอกเรา แล้วเราคำนวณให้ว่าย้ายมาเครื่องของตัวเองคุ้มไหม</p>
+    <div class="ctas reveal"><a class="btn" href="../contact.html">ติดต่อเรา</a><a class="link" href="../services/index.html">ดูบริการทั้งหมด</a></div>
+  </section>
+
+  <section class="cx-notes" aria-label="หมายเหตุ"><div class="wrap"><ol><li>กราฟค่าใช้จ่ายเป็นตัวอย่าง คิดจากโปรแกรมที่คิดเงินประมาณ $20 ต่อคนต่อเดือน (ประมาณ 700 บาท) เทียบกับค่าเครื่องประมาณ 400 บาทต่อเดือน ราคาจริงขึ้นกับโปรแกรมและขนาดเครื่อง</li><li>ชื่อร้านและตัวเลขในภาพตัวอย่างเป็นข้อมูลสมมติ</li></ol></div></section>
+</main>
+<footer class="footer">
+  <div class="footer-in">
+    <div class="note"><p>ราคาทั้งหมดเป็นราคาเริ่มต้น ราคาจริงขึ้นกับขอบเขตงาน และสรุปในใบเสนอราคาก่อนเริ่มงาน</p><p>ค่าบริการของแพลตฟอร์ม เช่น LINE OA, Airtable และค่าใช้งาน AI ลูกค้าชำระกับผู้ให้บริการโดยตรง</p><p>ชื่อ ตัวเลข และข้อความในภาพตัวอย่างเป็นข้อมูลสมมุติ เพื่อแสดงหน้าตาของระบบ</p></div>
+    <nav class="crumbs" aria-label="breadcrumb"><a href="../index.html" aria-label="หน้าแรก"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M23 9.5H13.3a3.25 3.25 0 0 0 0 6.5h5.4a3.25 3.25 0 0 1 0 6.5H9" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/></svg></a> › <span>เซิร์ฟเวอร์ของคุณเอง</span></nav>
+    <div class="footer-cols"><div class="fcol"><h4><button class="fcol-btn" type="button">บริการ</button></h4><div class="fcol-links"><a href="../services/consulting.html">ที่ปรึกษาระบบและ AI</a><a href="../services/database.html">ระบบหลังบ้าน (ฐานข้อมูล)</a><a href="../services/automation.html">ระบบอัตโนมัติและ AI</a><a href="../services/website.html">เว็บไซต์</a><a href="../services/server.html">เซิร์ฟเวอร์ของคุณเอง</a></div></div><div class="fcol"><h4><button class="fcol-btn" type="button">เรียนรู้</button></h4><div class="fcol-links"><a href="../workshop.html">เวิร์กช็อป Claude</a><a href="../guides.html">คู่มือฟรี</a><a href="../blog/index.html">บล็อก</a><a href="../guides/ep1.html">EP1 รู้จัก Claude</a><a href="../guides/ep2.html">EP2 สร้างระบบอัตโนมัติ</a></div></div><div class="fcol"><h4><button class="fcol-btn" type="button">เลือกบริการ</button></h4><div class="fcol-links"><a href="../services/index.html">บริการทั้งหมด</a><a href="../services/index.html#compare">เปรียบเทียบแพ็กเกจ</a><a href="../about.html#how">วิธีทำงานกับเรา</a><a href="../services/index.html#faq">คำถามที่พบบ่อย</a></div></div><div class="fcol"><h4><button class="fcol-btn" type="button">เกี่ยวกับเรา</button></h4><div class="fcol-links"><a href="../about.html">ทีมของเรา</a><a href="../about.html#how">วิธีทำงาน</a><a href="../contact.html">ติดต่อ</a></div></div><div class="fcol"><h4><button class="fcol-btn" type="button">ติดตาม</button></h4><div class="fcol-links"><a href="https://line.me/R/ti/p/@systemsbuilderlab">LINE @systemsbuilderlab</a><a href="https://www.facebook.com/systemsbuilderlab">Facebook</a><a href="https://www.tiktok.com/@systemsbuilderlab">TikTok</a></div></div></div>
+    <p class="shop">ช่องทางอื่น: <a href="https://line.me/R/ti/p/@systemsbuilderlab">คุยกับเราทาง LINE</a> หรือดู <a href="../contact.html">ช่องทางติดต่อทั้งหมด</a></p>
+    <div class="base"><span>© 2026 System Builder Lab สงวนลิขสิทธิ์</span><nav><a href="../privacy.html">นโยบายความเป็นส่วนตัว</a><a href="../terms.html">ข้อกำหนดการใช้งาน</a></nav><span>ประเทศไทย · <a href="../en/services/server.html" lang="en" hreflang="en">English</a></span></div>
+  </div>
+</footer>
+<script src="../assets/site.js?v=104ae1e4" defer></script>
+</body>
+</html>
