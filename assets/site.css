@@ -736,7 +736,9 @@ dialog.sheet[open]{animation:pop .4s cubic-bezier(.2,.7,.2,1)}
 .wd-ph{position:absolute;right:0;bottom:-4px;width:138px;padding:6px;border-radius:30px;background:#1d1d1f;box-shadow:0 0 0 1.5px #c7c7cc,0 30px 40px -20px rgba(0,0,0,.5);z-index:2}
 .wd-ph .wd-scr{height:270px;border-radius:24px}
 .wd-ph .wd-scr::before{content:"";position:absolute;top:7px;left:50%;width:40px;height:12px;margin-left:-20px;border-radius:8px;background:#1d1d1f;z-index:1}
-@media (max-width:734px){ .tile .wd-media{padding:28px 22px 40px} .wd-stage{zoom:.62} }
+@media (max-width:734px){ .tile .wd-media{padding:28px 22px 40px} .wd-stage{transform:scale(.62);transform-origin:50% 100%;margin:-148px -103px 0} }
+@media (max-width:374px){ .wd-stage{transform:scale(.52);margin:-187px -130px 0} }
+/* transform, not zoom: Safari applies zoom a second time inside the iframes, which left a white gap on the right of both screens */
 
 /* v6.13 website tile: the real homepage hero, live, in each screen (only the first screen shows) */
 .wd-scr{background:#f5f5f7}

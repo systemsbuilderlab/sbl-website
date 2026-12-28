@@ -282,6 +282,9 @@
     var hero = document.querySelector('.tiles > .tile');
     var fit = function () { if (hero) { hero.style.minHeight = ''; var h = innerHeight - hero.getBoundingClientRect().top - scrollY; if (h > hero.offsetHeight) hero.style.minHeight = h + 'px'; } };
     fit(); addEventListener('resize', fit); addEventListener('load', fit);
+    /* fonts and the ribbon can settle after load: measure again, or a white strip stays under the hero */
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+    if ('ResizeObserver' in window) { var ro = new ResizeObserver(fit); [document.body, document.querySelector('.ribbon'), hero].forEach(function (el) { if (el) ro.observe(el); }); }
     return;
   }
   var frames = document.querySelectorAll('.wd-live[data-src]');
